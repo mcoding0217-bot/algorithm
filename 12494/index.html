@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수열 정렬하기 (정올 12494) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 12494번 수열 정렬하기(2026 KOI 1차 초3, 중2)를 쉬운 관찰로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl span{min-width:42px;padding:8px 5px;border-radius:10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}.tl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.big{font-size:24px}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>수열 정렬하기</h1>
+<p style="margin-top:12px">정올 12494번 문제예요. 2026 KOI 1차 초등 3번, 중등 2번이에요. 작은 수와 큰 수로 나누기를 몇 번 하면 순서대로 놓일까요?</p>
+<p><a href="https://jungol.co.kr/problem/12494" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>숫자들이 한 줄로 있어요.</li><li>기준 수 x를 하나 정해요. <b>x 이하인 수는 앞으로, x보다 큰 수는 뒤로</b> 보내요.</li><li>이때 앞으로 간 수끼리, 뒤로 간 수끼리의 순서는 그대로예요.</li><li>이것을 여러 번 해서 작은 수부터 큰 수까지 차례대로 놓아요.</li></ul><div id="p1"></div></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>차례대로 놓으려면 <b>가장 적게 몇 번</b> 해야 하는지 출력해요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>처음 자리와 마지막 자리 비교하기</b>예요. 수마다 처음 나온 자리와 마지막으로 나온 자리만 적어 두고, 꼭 필요한 횟수만 세는 <b>그리디(욕심쟁이)</b> 생각이에요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>이웃한 수끼리만 봐요</h3><p>나온 수가 1, 5, 9라면 이웃한 수는 (1, 5)와 (5, 9)예요. 1과 5가 순서대로이고, 5와 9도 순서대로면 전체가 순서대로예요.</p>
+<h3>섞여 있는지 알아보기</h3><p>1이 모두 5보다 앞에 있으려면, <b>마지막 1</b>이 <b>처음 5</b>보다 앞에 있어야 해요. 그렇지 않으면 섞여 있는 거예요.</p><div class="note"><b>섞였다</b> = 작은 수의 마지막 자리 &gt; 큰 수의 처음 자리</div>
+<h3>왜 섞인 쌍마다 한 번씩일까요?</h3><p>섞인 1과 5를 떼어 놓으려면 기준 x가 <b>1과 5 사이</b>여야 해요. 그 기준으로는 5와 9를 떼어 놓을 수 없어요. 한 번에 한 쌍만 풀 수 있으니, 섞인 쌍의 수만큼 꼭 필요해요. 그리고 그만큼만 하면 충분해요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>숫자를 읽으면서 수마다 <b>처음 자리</b>와 <b>마지막 자리</b>를 적어요.</li><li>작은 수부터 큰 수로 가면서, 나오지 않은 수는 건너뛰어요.</li><li>바로 앞 수의 마지막 자리가 지금 수의 처음 자리보다 뒤면 1을 더해요.</li><li>더한 수를 출력해요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>9</code></td><td class="l">숫자는 9개예요. 30만 개까지 나와요.</td></tr><tr><td class="l"><code>1 5 9 9 5 1 1 5 9</code></td><td class="l">차례대로 놓을 숫자들이에요. 같은 수가 여러 번 나와도 돼요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>먼저 섞인 쌍을 세고, 그다음 정말로 그 횟수 만에 되는지 해 봐요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 숫자로 해 보기</h3><p>첫 줄에 개수(12까지), 둘째 줄에 숫자를 써요. 숫자는 1부터 개수까지예요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+using namespace std;
+
+int first_[300005], last_[300005];   <span class="c">// 각 수가 처음, 마지막으로 나온 자리</span>
+
+int main() {
+    int n;
+    scanf("%d", &amp;n);
+    for (int i = 1; i &lt;= n; i++) {
+        int x;
+        scanf("%d", &amp;x);
+        if (first_[x] == 0) first_[x] = i;
+        last_[x] = i;
+    }
+
+    int answer = 0;
+    int before = 0;                       <span class="c">// 바로 앞의 작은 수</span>
+    for (int v = 1; v &lt;= n; v++) {
+        if (first_[v] == 0) continue;     <span class="c">// 나오지 않은 수</span>
+        <span class="c">// 작은 수의 마지막이 큰 수의 처음보다 뒤면 섞여 있어요</span>
+        if (before != 0 &amp;&amp; last_[before] &gt; first_[v]) answer++;
+        before = v;
+    }
+
+    printf("%d\n", answer);
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>first_[x]</code>: 수 x가 처음 나온 자리예요. 0이면 안 나온 수예요.</li><li><code>last_[x]</code>: 수 x가 마지막으로 나온 자리예요.</li><li><code>before</code>: 바로 앞에 본 작은 수예요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>나오지 않은 수도 비교하는 것. 1 다음이 5라면 1과 5를 비교해야 해요.</li><li>정말로 숫자를 옮기면서 세는 것. 30만 개면 시간이 모자라요.</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+// 그림 조각들
+const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
+const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
+const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
+const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
+const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
+const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
+// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
+function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
+ const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
+ $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
+ ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
+ $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
+
+$('p1').innerHTML='<p class="lab">처음</p>'+tiles([3,4,5,1,2,6],v=>[v<=2?C.y:C.b])+'<p class="lab">x = 2로 나누면</p>'+tiles([1,2,3,4,5,6],v=>[v<=2?C.y:C.b])+'<p>노란 수(2 이하)가 앞으로 왔어요. 한 번 만에 끝!</p>';
+play('9\n1 5 9 9 5 1 1 5 9',p=>{const [h,a]=p;if(p.length!==2||h.length!==1||a.length!==h[0])return M1;if(a.length>12)return '숫자는 12개까지 해 볼 수 있어요.';if(!within(a,1,a.length))return '숫자는 1부터 개수까지만 쓸 수 있어요.';
+ const u=[...new Set(a)].sort((x,y)=>x-y),st=[{h:`<p><b>준비</b></p><p>나온 수를 작은 순서로 적어요.</p><p class="big">${u.join(', ')}</p>`,v:tiles(a,(v,i)=>[C.b,i+1+'번째'])}],cut=[];
+ for(let k=1;k<u.length;k++){const x=u[k-1],y=u[k],l=a.lastIndexOf(x)+1,f=a.indexOf(y)+1,m=l>f;if(m)cut.push(x);st.push({h:`<p><b>${x}과(와) ${y} 비교</b></p><p>마지막 ${x}: ${l}번째<br>처음 ${y}: ${f}번째</p><p>${m?'<b class="ccw">섞여 있어요. 1번 필요해요.</b>':'<b class="cw">벌써 순서대로예요.</b>'}</p><p>지금까지 <b>${cut.length}번</b></p>`,v:tiles(a,(v,i)=>[v===x?C.y:v===y?C.g:C.n,i+1===l?'마지막':i+1===f?'처음':'&nbsp;'])})}
+ let b=a;cut.forEach((x,i)=>{b=[...b.filter(v=>v<=x),...b.filter(v=>v>x)];st.push({h:`<p><b>직접 해 보기 ${i+1}번째</b></p><p>x = ${x}로 나누어요. ${x} 이하는 앞으로, 큰 수는 뒤로!</p>`,v:tiles(b,v=>[v<=x?C.y:C.b])})});
+ st.push({h:`<p>차례대로 놓였어요!</p><p class="big">출력: <b>${cut.length}</b></p>`,v:tiles(b,()=>[C.g])});return {st,out:''+cut.length}},1);
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>

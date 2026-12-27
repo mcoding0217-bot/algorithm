@@ -1,0 +1,24 @@
+TITLE: 주사위 탑 쌓기
+DESC: 정올 21026번 주사위 탑 쌓기(2026 KOI 2차 초2, 중1)를 개수 세기로 푸는 방법을 그림으로 설명해요.
+LEAD: 2026 KOI 2차 초등 2번, 중등 1번이에요. 맞닿은 면의 수가 같게 쌓아서 탑을 가장 적게 만들어요.
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>주사위는 마주 보는 두 면의 합이 언제나 <b>7</b>이에요. 윗면이 3이면 아랫면은 4예요.</li><li>굴린 주사위를 <b>돌리지 않고</b> 그대로 들어서 쌓아요.</li><li>쌓을 때 <b>맞닿은 두 면의 수가 같아야</b> 해요.</li><li>모든 주사위를 써서 탑을 만들어요. 주사위 하나짜리 탑도 돼요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>만들 수 있는 <b>탑의 수 중 가장 적은 수</b>를 출력해요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>개수 세기</b>와 <b>그리디</b>예요. 윗면의 수가 1부터 6까지 몇 개씩인지 세면 계산 한 번으로 답이 나와요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>3 위에는 무엇이 올까요?</h3><p>아래 주사위의 윗면이 3이에요. 그러면 위 주사위의 아랫면도 3이어야 해요. 아랫면이 3이면 윗면은 7 - 3 = <b>4</b>예요!</p><p>그리고 4 위에는 다시 3이 와요. 탑은 언제나 <b>3, 4, 3, 4...</b>처럼 번갈아 쌓여요.</p><div id="p1"></div>
+<h3>짝꿍은 세 쌍뿐이에요</h3><p>(1, 6), (2, 5), (3, 4)끼리만 쌓을 수 있어요. 세 쌍은 서로 섞이지 않으니 따로 풀고 더해요.</p>
+<h3>번갈아 쌓으면 몇 개가 남을까요?</h3><p>빨강과 파랑을 번갈아 세우면, 한 줄에서 두 색의 개수는 <b>같거나 1개만</b> 달라요. 그래서 한 탑이 줄일 수 있는 개수 차이는 1이에요. 차이가 3이면 탑이 3개 필요해요.</p><div class="note"><b>한 짝꿍의 탑 수</b> = 두 개수의 차이<br>단, 개수가 같으면 0개가 아니라 <b>1개</b>예요. 주사위가 하나도 없을 때만 0개예요.</div></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>윗면이 1, 2, 3, 4, 5, 6인 주사위를 각각 세요.</li><li>짝꿍 (1, 6)의 개수 차이를 구해요. 둘 다 0개면 건너뛰어요.</li><li>차이와 1 중 큰 수를 답에 더해요.</li><li>(2, 5)와 (3, 4)도 똑같이 해요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4</code></td><td class="l">주사위는 4개예요. 20만 개까지 나와요.</td></tr><tr><td class="l"><code>3 3 5 4</code></td><td class="l">굴린 주사위들의 윗면에 적힌 수예요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>큰 숫자가 윗면, 작은 숫자가 아랫면이에요. 세로로 한 줄이 탑 하나예요.</p>
+<!--play 첫 줄에 주사위 수(20까지), 둘째 줄에 윗면의 수(1~6)를 써요.--></section>
+<!--notes-->
+<h3>코드 읽기</h3><ul><li><code>cnt[x]++</code>: 윗면이 x인 주사위를 하나 더 세요.</li><li><code>7 - x</code>: x의 짝꿍이에요.</li><li><code>abs(p - q)</code>: 두 수의 차이예요.</li><li><code>max(1, ...)</code>: 적어도 1개라는 뜻이에요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>두 개수가 같을 때 0개라고 하는 것. 탑 1개는 꼭 있어야 해요.</li><li>주사위가 없는 짝꿍도 1개로 세는 것</li></ul>
+<!--js-->
+const tower=l=>`<div style="display:flex;flex-direction:column-reverse;gap:3px">${l.map(v=>`<div style="width:50px;border-radius:9px;text-align:center;background:${v<4?C.y:C.b};line-height:1.2;padding:3px 0"><b style="font-size:20px">${v}</b><br><small style="font-size:13px">아래 ${7-v}</small></div>`).join('')}</div>`;
+const towers=L=>`<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;background:#fff;border-radius:16px;padding:14px">${L.map(tower).join('')}</div>`;
+const build=(x,p,q)=>{if(!(p+q))return [];const [a,b,m,l]=p>=q?[x,7-x,p,q]:[7-x,x,q,p],t=[];for(let i=0;i<l;i++)t.push(a,b);const r=m-l;if(r)t.push(a);return [t,...Array.from({length:Math.max(0,r-1)},()=>[a])]};
+$('p1').innerHTML=towers([[3,4,3,4,3]]);
+play('5\n1 1 6 1 1',p=>{const [h,a]=p;if(p.length!==2||h.length!==1||a.length!==h[0])return M1;if(a.length<2||a.length>20)return '주사위는 2개부터 20개까지 해 볼 수 있어요.';if(!within(a,1,6))return '주사위의 수는 1부터 6까지예요.';const c=Array(7).fill(0);a.forEach(v=>c[v]++);let t=0,all=[];
+ const st=[{h:`<p><b>개수 세기</b></p><p>윗면의 수를 세요.</p><p>${[1,2,3,4,5,6].map(i=>`${i}: ${c[i]}개`).join('<br>')}</p>`,v:towers(a.map(v=>[v]))}];
+ for(let x=1;x<4;x++){const P=c[x],Q=c[7-x],w=P+Q?Math.max(1,Math.abs(P-Q)):0,b=build(x,P,Q);t+=w;all.push(...b);st.push({h:`<p><b>짝꿍 (${x}, ${7-x})</b></p><p>${x}: ${P}개, ${7-x}: ${Q}개</p><p>${P+Q?`차이는 ${Math.abs(P-Q)}${P===Q?'. 그래도 탑은 1개 있어야 해요.':''}`:'주사위가 없어서 건너뛰어요.'}</p><p class="big">탑 <b>${w}개</b></p><p>지금까지 ${t}개</p>`,v:b.length?towers(b):''})}
+ st.push({h:`<p>세 짝꿍을 모두 더했어요!</p><p class="big">출력: <b>${t}</b></p>`,v:towers(all)});return {st,out:''+t}},-1);

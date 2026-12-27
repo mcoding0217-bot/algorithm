@@ -1,0 +1,22 @@
+TITLE: 수열 정렬하기
+DESC: 정올 12494번 수열 정렬하기(2026 KOI 1차 초3, 중2)를 쉬운 관찰로 푸는 방법을 그림으로 설명해요.
+LEAD: 2026 KOI 1차 초등 3번, 중등 2번이에요. 작은 수와 큰 수로 나누기를 몇 번 하면 순서대로 놓일까요?
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>숫자들이 한 줄로 있어요.</li><li>기준 수 x를 하나 정해요. <b>x 이하인 수는 앞으로, x보다 큰 수는 뒤로</b> 보내요.</li><li>이때 앞으로 간 수끼리, 뒤로 간 수끼리의 순서는 그대로예요.</li><li>이것을 여러 번 해서 작은 수부터 큰 수까지 차례대로 놓아요.</li></ul><div id="p1"></div></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>차례대로 놓으려면 <b>가장 적게 몇 번</b> 해야 하는지 출력해요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>처음 자리와 마지막 자리 비교하기</b>예요. 수마다 처음 나온 자리와 마지막으로 나온 자리만 적어 두고, 꼭 필요한 횟수만 세는 <b>그리디(욕심쟁이)</b> 생각이에요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>이웃한 수끼리만 봐요</h3><p>나온 수가 1, 5, 9라면 이웃한 수는 (1, 5)와 (5, 9)예요. 1과 5가 순서대로이고, 5와 9도 순서대로면 전체가 순서대로예요.</p>
+<h3>섞여 있는지 알아보기</h3><p>1이 모두 5보다 앞에 있으려면, <b>마지막 1</b>이 <b>처음 5</b>보다 앞에 있어야 해요. 그렇지 않으면 섞여 있는 거예요.</p><div class="note"><b>섞였다</b> = 작은 수의 마지막 자리 &gt; 큰 수의 처음 자리</div>
+<h3>왜 섞인 쌍마다 한 번씩일까요?</h3><p>섞인 1과 5를 떼어 놓으려면 기준 x가 <b>1과 5 사이</b>여야 해요. 그 기준으로는 5와 9를 떼어 놓을 수 없어요. 한 번에 한 쌍만 풀 수 있으니, 섞인 쌍의 수만큼 꼭 필요해요. 그리고 그만큼만 하면 충분해요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>숫자를 읽으면서 수마다 <b>처음 자리</b>와 <b>마지막 자리</b>를 적어요.</li><li>작은 수부터 큰 수로 가면서, 나오지 않은 수는 건너뛰어요.</li><li>바로 앞 수의 마지막 자리가 지금 수의 처음 자리보다 뒤면 1을 더해요.</li><li>더한 수를 출력해요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>9</code></td><td class="l">숫자는 9개예요. 30만 개까지 나와요.</td></tr><tr><td class="l"><code>1 5 9 9 5 1 1 5 9</code></td><td class="l">차례대로 놓을 숫자들이에요. 같은 수가 여러 번 나와도 돼요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>먼저 섞인 쌍을 세고, 그다음 정말로 그 횟수 만에 되는지 해 봐요.</p>
+<!--play 첫 줄에 개수(12까지), 둘째 줄에 숫자를 써요. 숫자는 1부터 개수까지예요.--></section>
+<!--notes-->
+<h3>코드 읽기</h3><ul><li><code>first_[x]</code>: 수 x가 처음 나온 자리예요. 0이면 안 나온 수예요.</li><li><code>last_[x]</code>: 수 x가 마지막으로 나온 자리예요.</li><li><code>before</code>: 바로 앞에 본 작은 수예요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>나오지 않은 수도 비교하는 것. 1 다음이 5라면 1과 5를 비교해야 해요.</li><li>정말로 숫자를 옮기면서 세는 것. 30만 개면 시간이 모자라요.</li></ul>
+<!--js-->
+$('p1').innerHTML='<p class="lab">처음</p>'+tiles([3,4,5,1,2,6],v=>[v<=2?C.y:C.b])+'<p class="lab">x = 2로 나누면</p>'+tiles([1,2,3,4,5,6],v=>[v<=2?C.y:C.b])+'<p>노란 수(2 이하)가 앞으로 왔어요. 한 번 만에 끝!</p>';
+play('9\n1 5 9 9 5 1 1 5 9',p=>{const [h,a]=p;if(p.length!==2||h.length!==1||a.length!==h[0])return M1;if(a.length>12)return '숫자는 12개까지 해 볼 수 있어요.';if(!within(a,1,a.length))return '숫자는 1부터 개수까지만 쓸 수 있어요.';
+ const u=[...new Set(a)].sort((x,y)=>x-y),st=[{h:`<p><b>준비</b></p><p>나온 수를 작은 순서로 적어요.</p><p class="big">${u.join(', ')}</p>`,v:tiles(a,(v,i)=>[C.b,i+1+'번째'])}],cut=[];
+ for(let k=1;k<u.length;k++){const x=u[k-1],y=u[k],l=a.lastIndexOf(x)+1,f=a.indexOf(y)+1,m=l>f;if(m)cut.push(x);st.push({h:`<p><b>${x}과(와) ${y} 비교</b></p><p>마지막 ${x}: ${l}번째<br>처음 ${y}: ${f}번째</p><p>${m?'<b class="ccw">섞여 있어요. 1번 필요해요.</b>':'<b class="cw">벌써 순서대로예요.</b>'}</p><p>지금까지 <b>${cut.length}번</b></p>`,v:tiles(a,(v,i)=>[v===x?C.y:v===y?C.g:C.n,i+1===l?'마지막':i+1===f?'처음':'&nbsp;'])})}
+ let b=a;cut.forEach((x,i)=>{b=[...b.filter(v=>v<=x),...b.filter(v=>v>x)];st.push({h:`<p><b>직접 해 보기 ${i+1}번째</b></p><p>x = ${x}로 나누어요. ${x} 이하는 앞으로, 큰 수는 뒤로!</p>`,v:tiles(b,v=>[v<=x?C.y:C.b])})});
+ st.push({h:`<p>차례대로 놓였어요!</p><p class="big">출력: <b>${cut.length}</b></p>`,v:tiles(b,()=>[C.g])});return {st,out:''+cut.length}},1);

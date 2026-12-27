@@ -61,6 +61,8 @@ li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
 textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
 .cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
 .lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl span{min-width:42px;padding:8px 5px;border-radius:10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}.tl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
 <a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
@@ -141,6 +143,21 @@ const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));ret
 // 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
 const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
 const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+// 그림 조각들
+const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
+const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
+const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
+const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
+const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
+const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
+// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
+function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
+ const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
+ $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
+ ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
+ $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
 
 const EX=[[3,7],[5,2],[15,7],[13,14]],D=[[0,1],[0,-1],[-1,0],[1,0]];
 function make(ps){const b=Array.from({length:102},()=>Array(102).fill(0));ps.forEach(([x,y])=>{for(let i=1;i<11;i++)for(let j=1;j<11;j++)b[y+j][x+i]=1});return b}

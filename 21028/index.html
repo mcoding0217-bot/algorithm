@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 (정올 21028) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 21028번 게임(2026 KOI 2차 초4, 중3)을 우선순위 큐로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl span{min-width:42px;padding:8px 5px;border-radius:10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}.tl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.big{font-size:24px}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>게임</h1>
+<p style="margin-top:12px">정올 21028번 문제예요. 2026 KOI 2차 초등 4번, 중등 3번이에요. 밥의 방해를 이기고 출구에 갈 수 있을까요?</p>
+<p><a href="https://jungol.co.kr/problem/21028" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>방들이 통로로 이어져 있어요. 두 방 사이에 통로가 여러 개일 수도 있어요.</li><li>앨리스는 지금 방의 통로 중 <b>k개</b>를 골라요.</li><li>밥은 그중 <b>하나</b>를 골라요. 앨리스는 그 통로로 가야 해요.</li><li>통로가 k개보다 적으면 앨리스는 움직일 수 없어요.</li><li>앨리스가 <b>출구가 있는 방</b>에 가면 이겨요. 밥은 못 가게 방해해요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>시작하는 방 s와 k가 주어져요. 앨리스가 <b>반드시 이길 수 있으면 YES</b>, 아니면 NO를 출력해요. 이런 질문이 여러 개예요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>우선순위 큐</b>를 쓰는 <b>다익스트라</b>와 닮은 알고리즘이에요. 우선순위 큐는 <b>가장 큰 것부터</b> 꺼내 주는 상자예요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>좋은 통로만 k개 골라야 해요</h3><p>이기는 방으로 가는 통로를 <b>좋은 통로</b>라고 해요. 고른 k개 중 하나라도 나쁜 통로면 밥이 그것을 골라요. 그래서 <b>좋은 통로가 k개 이상</b>이어야 이겨요.</p>
+<h3>방마다 "힘"을 정해요</h3><p>k가 작을수록 이기기 쉬워요. 그래서 방마다 <b>이길 수 있는 가장 큰 k</b>를 하나만 알면 돼요. 이것을 방의 힘이라고 할게요.</p><div class="note"><b>질문에 답하기</b><br>k가 방의 힘 이하면 YES, 더 크면 NO예요.</div>
+<h3>출구부터 거꾸로 퍼져요</h3><p>출구의 힘은 <b>끝없이 커요</b>(∞). 이미 도착했으니까요. 출구에서 이웃 방으로 힘이 퍼져 나가요.</p><p>어떤 방의 힘은 다음 둘 중 <b>작은 수</b>예요.</p><ul><li>힘이 정해진 방으로 가는 통로의 개수</li><li>그 방들의 힘 중 가장 작은 수</li></ul><p>힘이 <b>큰 방부터</b> 확정해요. 그러면 나중에 더 좋은 길이 나타나서 답이 바뀌는 일이 없어요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>출구를 모두 우선순위 큐에 넣어요. 힘은 ∞예요.</li><li>힘이 가장 큰 방을 꺼내서 힘을 확정해요.</li><li>이웃 방의 <b>좋은 통로 수</b>를 늘려요.</li><li>이웃 방의 새 힘 = (방금 꺼낸 방의 힘, 좋은 통로 수) 중 작은 수예요. 전보다 크면 큐에 넣어요.</li><li>큐가 빌 때까지 해요. 한 번도 안 꺼낸 방의 힘은 0이에요.</li><li>질문마다 k와 힘을 비교해요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4 3 4</code></td><td class="l">방 4개, 통로 정보 3줄, 질문 4개예요.</td></tr><tr><td class="l"><code>1 0 0 0</code></td><td class="l">1이면 출구가 있는 방이에요. 1번 방만 출구예요.</td></tr><tr><td class="l"><code>1 2 2</code><br>...</td><td class="l">1번 방과 2번 방 사이에 통로가 2개예요.</td></tr><tr><td class="l"><code>1 3</code><br>...</td><td class="l">1번 방에서 시작하고 k는 3이에요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>선 위의 수는 통로 개수, 방 아래의 수는 힘이에요. 초록 방은 힘이 확정된 방, 노란 방은 방금 꺼낸 방이에요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 숫자로 해 보기</h3><p>예제와 같은 모양으로 써요. 방은 8개까지, 질문은 60개까지예요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+typedef long long ll;
+const ll INF = 2000000000000000000LL;
+
+vector&lt;pair&lt;int, ll&gt; &gt; road[200005];  <span class="c">// (이웃 방, 통로 개수)</span>
+ll power_[200005];   <span class="c">// 이 방에서 이길 수 있는 가장 큰 k</span>
+ll sum_[200005];     <span class="c">// 힘이 정해진 방으로 가는 통로 개수</span>
+bool done_[200005];  <span class="c">// 힘이 정해졌나?</span>
+
+<span class="c">// 입력이 아주 많아서 scanf보다 빠르게 읽어요</span>
+ll readNum() {
+    int c = getchar();
+    while (c &lt; '0') c = getchar();
+    ll v = 0;
+    while (c &gt;= '0') {
+        v = v * 10 + (c - '0');
+        c = getchar();
+    }
+    return v;
+}
+
+int main() {
+    int n, m, q;
+    n = readNum();
+    m = readNum();
+    q = readNum();
+
+    priority_queue&lt;pair&lt;ll, int&gt; &gt; pq;    <span class="c">// 힘이 큰 방부터 꺼내요</span>
+    for (int i = 1; i &lt;= n; i++) {
+        int e;
+        e = readNum();
+        if (e == 1) {                     <span class="c">// 출구는 k가 얼마든 이겨요</span>
+            power_[i] = INF;
+            pq.push(make_pair(INF, i));
+        }
+    }
+    for (int i = 0; i &lt; m; i++) {
+        int a, b;
+        ll c;
+        a = readNum();
+        b = readNum();
+        c = readNum();
+        road[a].push_back(make_pair(b, c));
+        road[b].push_back(make_pair(a, c));
+    }
+
+    while (!pq.empty()) {
+        int y = pq.top().second;
+        pq.pop();
+        if (done_[y]) continue;
+        done_[y] = true;                  <span class="c">// y번 방의 힘 확정!</span>
+
+        for (auto &amp;r : road[y]) {
+            int x = r.first;
+            if (done_[x]) continue;
+            sum_[x] += r.second;          <span class="c">// 좋은 통로가 늘었어요</span>
+            ll k = min(power_[y], sum_[x]);
+            if (k &gt; power_[x]) {
+                power_[x] = k;
+                pq.push(make_pair(k, x));
+            }
+        }
+    }
+
+    while (q--) {
+        int s;
+        ll k;
+        s = readNum();
+        k = readNum();
+        puts(k &lt;= power_[s] ? "YES" : "NO");
+    }
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>power_[x]</code>: x번 방의 힘이에요.</li><li><code>sum_[x]</code>: 힘이 정해진 방으로 가는 통로의 개수예요.</li><li><code>pq.top()</code>: 큐에서 힘이 가장 큰 방이에요.</li><li><code>readNum()</code>: 숫자를 빠르게 읽는 함수예요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li><code>int</code>를 쓰는 것. k가 아주 커서 <code>long long</code>이 필요해요.</li><li>질문마다 게임을 처음부터 푸는 것. 질문이 20만 개라 시간이 모자라요.</li><li>빙글빙글 도는 길을 이기는 길로 세는 것. 출구부터 거꾸로 가면 걱정 없어요.</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+// 그림 조각들
+const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
+const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
+const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
+const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
+const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
+const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
+// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
+function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
+ const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
+ $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
+ ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
+ $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
+
+play('4 3 4\n1 0 0 0\n1 2 2\n2 3 3\n3 4 1\n1 3\n2 2\n3 3\n4 1',p=>{const [h,A,...r]=p;if(h.length!==3||!A||A.length!==h[0]||r.length!==h[1]+h[2])return M1;const [n,m,qn]=h,E=r.slice(0,m),Q=r.slice(m);if(E.some(e=>e.length!==3)||Q.some(e=>e.length!==2))return M1;if(n>8||qn>60||qn<1)return '방은 8개까지, 질문은 60개까지 해 볼 수 있어요.';if(!within(A,0,1)||E.some(([a,b,c])=>a<1||b>n||a>=b||c<1)||new Set(E.map(e=>e[0]+','+e[1])).size<m||Q.some(([s,k])=>s<1||s>n||k<1))return '출구는 0이나 1, 통로는 작은 방 번호부터 쓰고 같은 두 방은 한 번만 써요.';
+ const P=A.map(a=>a?Infinity:0),S=Array(n).fill(0),D=Array(n).fill(false),f=v=>v===Infinity?'∞':v,pos=A.map((_,i)=>{const t=-Math.PI/2+i*2*Math.PI/n;return n===1?[200,140]:[200+130*Math.cos(t),130+95*Math.sin(t)]});
+ const pic=now=>svg(400,275,E.map(([a,b,c])=>{const [x,y]=pos[a-1],[u,v]=pos[b-1];return ln(x,y,u,v,'#9fbccd',4)}).join('')+E.map(([a,b,c])=>{const [x,y]=pos[a-1],[u,v]=pos[b-1],X=x*.6+u*.4,Y=y*.6+v*.4;return `<rect x="${X-13}" y="${Y-11}" width="26" height="22" rx="6" fill="#fff"/>`+tx(X,Y+6,c,16,C.sub)}).join('')+pos.map(([x,y],i)=>ci(x,y,19,i===now?C.y:D[i]?C.g:C.n,A[i]?C.red:C.ink)+tx(x,y+6,i+1,18)+tx(x,y+36,'힘 '+f(P[i]),14,C.red)).join(''));
+ const st=[{h:'<p><b>준비</b></p><p>빨간 테두리가 출구예요. 출구의 힘은 ∞, 다른 방은 아직 0이에요.</p>',v:pic(-1)}];
+ for(;;){let y=-1;P.forEach((v,i)=>{if(!D[i]&&v>0&&(y<0||v>P[y]))y=i});if(y<0)break;D[y]=true;const t=[];E.forEach(([a,b,c])=>{const x=a-1===y?b-1:b-1===y?a-1:-1;if(x<0||D[x])return;S[x]+=c;const k=Math.min(P[y],S[x]);t.push(`${x+1}번 방: 좋은 통로 ${S[x]}개, 힘 ${k>P[x]?`<b>${k}</b>`:f(P[x])+' 그대로'}`);if(k>P[x])P[x]=k});st.push({h:`<p><b>${y+1}번 방 확정 (힘 ${f(P[y])})</b></p><p>${t.join('<br>')||'새로 바뀌는 이웃 방이 없어요.'}</p>`,v:pic(y)})}
+ const o=Q.map(([s,k])=>k<=P[s-1]?'YES':'NO');st.push({h:`<p>힘을 모두 알았어요. 질문에 답해요.</p><p>${Q.slice(0,8).map(([s,k],i)=>`${s}번 방(힘 ${f(P[s-1])}), k = ${k}: <b class="${o[i]==='YES'?'cw':'ccw'}">${o[i]}</b>`).join('<br>')}${Q.length>8?'<br>...':''}</p>`,v:pic(-1)});return {st,out:o.join(' ')}},-1);
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>

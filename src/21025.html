@@ -1,0 +1,21 @@
+TITLE: 거리두기
+DESC: 정올 21025번 거리두기(2026 KOI 2차 초1)를 그리디로 푸는 방법을 그림으로 설명해요.
+LEAD: 2026 KOI 2차 초등 1번이에요. 간격을 지키면서 1번 학생을 가장 오른쪽에 세워 봐요.
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>학생들이 번호 순서대로 왼쪽부터 오른쪽으로 서요.</li><li>학생마다 <b>넘어가면 안 되는 선 A</b>가 있어요. A와 같거나 더 왼쪽에 서야 해요.</li><li>옆 학생과는 <b>K 이상</b> 떨어져야 해요.</li><li>자리는 0보다 작은 수(-1, -2...)여도 돼요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p><b>1번 학생이 가장 오른쪽에 서는 방법</b>을 찾아서 모든 학생의 자리를 출력해요. 방법이 여러 개면 아무거나 하나만 출력해요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>그리디(욕심쟁이)</b>예요. 그때그때 <b>가장 좋은 것</b>을 고르는 방법이에요. 여기서는 학생마다 "갈 수 있는 가장 오른쪽"을 골라요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>왜 뒤에서부터 할까요?</h3><p>좁은 복도에 줄을 섰다고 생각해 봐요. 앞사람이 앞으로 가 줘야 내가 앞으로 갈 수 있어요. 맨 오른쪽 학생이 <b>오른쪽으로 끝까지</b> 가 주면 뒤의 모두에게 자리가 넓어져요.</p><p>그래서 맨 끝 번호부터 자리를 정해요.</p>
+<h3>내 자리 정하기</h3><p>내가 지켜야 할 것은 두 가지예요.</p><ul><li>내 선 A를 넘지 않기</li><li>오른쪽 친구 자리에서 K만큼 뺀 곳을 넘지 않기</li></ul><div class="note"><b>둘 중 더 작은 수가 내 자리예요.</b><br>내 자리 = min(내 선 A, 오른쪽 친구 자리 - K)</div><p>min은 "더 작은 수"라는 뜻이에요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>N번 학생은 자기 선에 딱 맞춰 서요.</li><li>N - 1번 학생부터 1번 학생까지 거꾸로 와요.</li><li>학생마다 A와 "오른쪽 친구 자리 - K" 중 작은 수에 서요.</li><li>1번 학생부터 자리를 출력해요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4 3</code></td><td class="l">학생은 4명, 옆 학생과 3 이상 떨어져요.</td></tr><tr><td class="l"><code>2 1 5 9</code></td><td class="l">1번 학생의 선은 2, 2번은 1, 3번은 5, 4번은 9예요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>빨간 막대가 넘으면 안 되는 선, 노란 동그라미가 학생의 자리예요.</p>
+<!--play 첫 줄에 학생 수(8까지)와 K(0~10), 둘째 줄에 선 A(1~100)를 써요.--></section>
+<!--notes-->
+<h3>코드 읽기</h3><ul><li><code>for (int i = n - 1; i &gt;= 1; i--)</code>: 뒤에서 앞으로 와요.</li><li><code>min(a[i], b[i + 1] - k)</code>: 두 수 중 작은 수예요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>앞에서부터 정하는 것. 뒤 학생의 선을 몰라서 틀려요.</li><li>자리가 0보다 작으면 안 된다고 생각하는 것</li></ul><div class="note"><b>예제와 출력이 달라도 정답이에요.</b><br>이 코드는 셋째 예제에서 <code>-2 1 5 9</code>를 출력해요. 예제는 <code>-2 1 5 8</code>이에요. 1번 학생의 자리가 똑같이 가장 크고 약속도 모두 지켰으니 둘 다 맞아요.</div>
+<!--js-->
+play('4 3\n2 1 5 9',p=>{const [h,a]=p;if(p.length!==2||h.length!==2||a.length!==h[0])return M1;const [n,k]=h;if(n>8)return '학생은 8명까지 해 볼 수 있어요.';if(!within(a,1,100)||!within([k],0,10))return '선은 1부터 100까지, K는 0부터 10까지예요.';
+ const b=[];b[n-1]=a[n-1];for(let i=n-2;i>=0;i--)b[i]=Math.min(a[i],b[i+1]-k);const m=Math.min(...b)-1,M=Math.max(...a)+1,X=v=>30+(v-m)/(M-m)*340;
+ const pic=(i,all)=>svg(400,n*52+8,a.map((v,j)=>{const y=j*52+30;return ln(14,y,386,y,'#d5e2ea',4)+ln(X(v),y-21,X(v),y+21,C.red,5)+(j>=i?ci(X(b[j]),y,14,j===i&&!all?C.y:C.g)+tx(X(b[j]),y+6,b[j],b[j]>99||b[j]<-9?12:16):'')+tx(16,y-8,j+1+'번',13,C.sub,'start')}).join(''));
+ const st=[{h:`<p><b>준비</b></p><p>빨간 막대까지만 갈 수 있어요. 옆 학생과는 ${k} 이상 떨어져요. ${n}번 학생부터 정할게요.</p>`,v:pic(n)}];
+ for(let i=n-1;i>=0;i--)st.push({h:i===n-1?`<p><b>${n}번 학생</b></p><p>오른쪽에 아무도 없어요. 자기 선까지 가요.</p><p class="big">자리: <b>${b[i]}</b></p>`:`<p><b>${i+1}번 학생</b></p><p>내 선: ${a[i]}<br>오른쪽 친구 자리 - ${k}: ${b[i+1]} - ${k} = ${b[i+1]-k}</p><p class="big">더 작은 수: <b>${b[i]}</b></p>`,v:pic(i)});
+ st.push({h:`<p>모두 섰어요!</p><p class="big">출력: <b>${b.join(' ')}</b></p>`,v:pic(0,1)});return {st,out:b.join(' ')}},-1);

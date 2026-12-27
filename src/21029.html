@@ -1,0 +1,26 @@
+TITLE: 수열 연산
+DESC: 정올 21029번 수열 연산(2026 KOI 2차 중4)을 순서 관찰과 그리디로 푸는 방법을 그림으로 설명해요.
+LEAD: 2026 KOI 2차 중등 4번이에요. 바꾸기와 합치기로 한 줄의 숫자를 다른 줄로 만들어 봐요.
+<section id="s1"><h2>1. 문제 요약</h2><p>숫자 줄 A가 있어요. 두 가지 일을 마음껏 할 수 있어요.</p><ul><li><b>교환</b>: 옆에 있는 두 수가 <b>(작은 수, 큰 수)</b> 순서면 자리를 바꿔요. (큰 수, 작은 수)가 되면 다시는 못 바꿔요.</li><li><b>합치기</b>: 옆에 있는 두 수를 <b>작은 수 하나</b>로 합쳐요. 큰 수가 사라져요.</li></ul><div id="p1"></div></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>A를 줄 B로 만들 수 있는지 알아내요. 만들 수 있으면 <code>YES</code>와 <b>한 일을 차례대로</b> 출력하고, 없으면 <code>NO</code>를 출력해요. 가장 적게 할 필요는 없어요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>그리디</b>와 <b>중간 목표 만들기</b>예요. A에서 B로 바로 가기 어려우니, 사이에 쉬운 목표 C를 하나 만들어요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>약속 1. 큰 수가 앞이면 순서가 굳어요</h3><p>A에서 큰 수가 작은 수보다 앞에 있으면 그 순서는 <b>영원히</b> 그대로예요. B에서 순서가 뒤집혀 있으면 NO예요.</p>
+<h3>약속 2. 사라질 수에게는 도우미가 필요해요</h3><p>B에 없는 수는 사라져야 해요. 합치기에서는 큰 수가 사라지니까, 사라질 수 v 옆에 <b>v보다 작은 수</b>가 와야 해요. 이 작은 수를 도우미라고 할게요.</p><p>그런데 A에서 v보다 앞에 있던 <b>더 큰 수</b>는 v가 넘어갈 수 없어요. 그래서 도우미는 그 큰 수들보다 <b>뒤에</b> 있어야 해요. 그런 도우미가 B에 없으면 NO예요.</p>
+<h3>중간 목표 C</h3><p>사라질 수를 모두 <b>자기 도우미 바로 앞</b>에 끼워 넣은 줄이에요. 도우미가 같으면 큰 수부터 놓아요. C까지는 교환만으로 갈 수 있고, C에서 합치기만 하면 B가 돼요!</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>B의 두 수마다 약속 1을 지켰는지 봐요.</li><li>사라질 수 v마다, v보다 크고 A에서 v보다 앞인 수들이 B의 어디까지 있는지 찾아요.</li><li>그 뒤에서 <b>처음 만나는 v보다 작은 수</b>를 도우미로 정해요. 없으면 NO예요.</li><li>중간 목표 C를 만들어요.</li><li>C의 첫 수부터, 그 수를 A에서 찾아 앞으로 한 칸씩 교환해 와요.</li><li>앞에서부터 보면서 사라질 수를 옆의 수와 합쳐요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4 2</code></td><td class="l">A는 숫자 4개, B는 2개예요.</td></tr><tr><td class="l"><code>1 4 2 3</code></td><td class="l">처음 줄 A예요. 1부터 4까지 한 번씩 나와요.</td></tr><tr><td class="l"><code>3 1</code></td><td class="l">만들고 싶은 줄 B예요.</td></tr></table></div><p>출력에서 <code>1 i</code>는 i번째와 다음 수를 교환하기, <code>2 i</code>는 i번째와 다음 수를 합치기예요.</p></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>초록 수는 끝까지 남을 수, 빨간 수는 사라질 수, 노란 수는 방금 움직인 수예요.</p>
+<!--play 첫 줄에 A의 개수(7까지)와 B의 개수, 둘째 줄에 A, 셋째 줄에 B를 써요.--></section>
+<!--notes-->
+<h3>코드 읽기</h3><ul><li><code>posA[v]</code>, <code>posB[v]</code>: 수 v가 A와 B에서 몇 번째인지예요. posB가 0이면 사라질 수예요.</li><li><code>group_[q]</code>: B의 q번째 수를 도우미로 고른 수들이에요.</li><li><code>op</code>: 한 일을 적는 공책이에요.</li><li><code>out</code>: 출력이 수백만 줄일 수 있어서 모아 두었다가 한 번에 써요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>가장 작은 수 1을 없애려고 하는 것. 1을 없앨 더 작은 수가 없으니 NO예요.</li><li>합친 다음에 번호가 하나씩 당겨지는 것을 잊는 것</li></ul><div class="note"><b>예제와 출력이 달라도 정답이에요.</b><br>방법이 여러 가지라서 교환 순서가 예제와 다를 수 있어요. 규칙을 지키며 B를 만들면 맞아요.</div>
+<!--js-->
+$('p1').innerHTML='<p class="lab">교환: 1과 4는 (작은 수, 큰 수)라서 바꿀 수 있어요</p>'+tiles([1,4,'→',4,1],v=>[v==='→'?'transparent':C.y])+'<p class="lab">합치기: 작은 수 1만 남아요</p>'+tiles([4,1,'→',1],v=>[v==='→'?'transparent':C.b]);
+play('4 2\n1 4 2 3\n3 1',p=>{const [h,a,b]=p;if(p.length!==3||h.length!==2||a.length!==h[0]||b.length!==h[1])return M1;const [n,m]=h;if(n>7||m>n||m<1)return 'A는 7개까지 해 볼 수 있어요. B는 A보다 길 수 없어요.';if(!within([...a,...b],1,n)||new Set(a).size<n||new Set(b).size<m)return 'A에는 1부터 개수까지 한 번씩, B에는 서로 다른 수를 써요.';
+ const keep=v=>b.includes(v),pic=(x,now=[])=>'<p class="lab">지금 줄</p>'+tiles(x,(v,i)=>[now.includes(v)?C.y:keep(v)?C.g:C.r,i+1])+'<p class="lab">목표 B</p>'+tiles(b,()=>[C.g]),st=[{h:`<p><b>준비</b></p><p>남을 수: ${b.join(', ')}<br>사라질 수: ${a.filter(v=>!keep(v)).join(', ')||'없음'}</p>`,v:pic(a)}],no=(t,w)=>{st.push({h:`<p>${t}</p><p class="big">출력: <b>NO</b></p>`,v:pic(a,w)});return {st,out:'NO'}};
+ for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)if(b[i]<b[j]&&a.indexOf(b[i])>a.indexOf(b[j]))return no(`A에서 큰 수 ${b[j]} 다음에 작은 수 ${b[i]} 순서예요. 이 순서는 바꿀 수 없는데 B에서는 반대예요.`,[b[i],b[j]]);
+ st.push({h:'<p><b>약속 1 검사</b></p><p>남을 수들의 순서에 문제가 없어요.</p>',v:pic(a)});const g=b.map(()=>[]);
+ for(let v=n;v;v--)if(!keep(v)){let q=0;b.forEach((x,i)=>{if(x>v&&a.indexOf(x)<a.indexOf(v))q=i+1});while(q<m&&b[q]>v)q++;if(q>=m)return no(`사라질 수 ${v}의 도우미가 없어요.`,[v]);g[q].push(v);st.push({h:`<p><b>${v}의 도우미 찾기</b></p><p>${v}보다 작고 자리도 알맞은 수는 <b>${b[q]}</b></p><p>${v} → ${b[q]} 바로 앞에 놓을래요.</p>`,v:pic(a,[v,b[q]])})}
+ const c=b.flatMap((x,i)=>[...g[i],x]);st.push({h:`<p><b>중간 목표 C</b></p><p class="big">${c.join(' ')}</p><p>먼저 교환으로 C를 만들어요.</p>`,v:pic(a)});let x=[...a];const op=[];
+ c.forEach((v,i)=>{for(let j=x.indexOf(v);j>i;j--){[x[j-1],x[j]]=[x[j],x[j-1]];op.push('1 '+j);st.push({h:`<p><b>교환</b> <code>1 ${j}</code></p><p>${x[j]}과(와) ${x[j-1]}의 자리를 바꿔요.</p>`,v:pic([...x],[x[j-1],x[j]])})}});let w=1;
+ c.forEach(v=>{if(keep(v)){w++;return}const o=x[w];x.splice(w-1,1);op.push('2 '+w);st.push({h:`<p><b>합치기</b> <code>2 ${w}</code></p><p>${v}과(와) ${o} 중 작은 수 ${o}만 남아요. ${v}은(는) 사라졌어요.</p>`,v:pic([...x],[o])})});
+ st.push({h:`<p>B와 똑같아졌어요!</p><p>출력: <b>YES</b><br>${op.length}<br>${op.join('<br>')}</p>`,v:pic(x)});return {st,out:['YES',op.length,...op].join(' ')}},2);

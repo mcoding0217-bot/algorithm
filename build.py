@@ -14,12 +14,17 @@ make("2725.html", R / "2725" / "index.html", rd("2725.cpp"))
 make("1664.html", R / "1664" / "index.html", rd("1664.cpp"))
 
 # 1116부터는 공통 틀 page.html에 내용을 끼워 넣는다. 내용 파일: 첫 3줄 TITLE/DESC/LEAD, 본문, <!--notes-->, <!--js-->
+# 본문의 <!--play 안내--> 자리에는 단계 보기와 내 입력 칸이 들어간다
+PLAY = """<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 숫자로 해 보기</h3><p>%s</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form>"""
 def page(no):
     head = rd(f"{no}.html").split("\n", 3)
     body, rest = head[3].split("<!--notes-->"); notes, js = rest.split("<!--js-->")
+    body = re.sub(r"<!--play (.*?)-->", lambda m: PLAY % m[1], body)
     code = re.sub(r"(//.*)", r'<span class="c">\1</span>', html.escape(rd(f"{no}.cpp"), quote=False)).rstrip()
     v = {"NO": str(no), "FONT": FONT, "CSS": rd("style.css"), "BODY": body, "NOTES": notes, "JS": js, "CODE": code}
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     t = re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("page.html"))
     (R / str(no)).mkdir(exist_ok=True); (R / str(no) / "index.html").write_text(t, encoding="utf-8", newline="\n")
-for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 1512, 1977, 1219, 1729, 1813, 1662): page(no)
+for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 1512, 1977, 1219, 1729, 1813, 1662,
+           12498, 12499, 12494, 12491, 12492, 12493, 21025, 21026, 21027, 21028, 21029, 21030, 21031, 21032): page(no)

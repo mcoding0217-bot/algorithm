@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>친구 (정올 12491) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 12491번 친구(2026 KOI 1차 중1, 고1)를 정렬과 투 포인터로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl span{min-width:42px;padding:8px 5px;border-radius:10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}.tl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.big{font-size:24px}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>친구</h1>
+<p style="margin-top:12px">정올 12491번 문제예요. 2026 KOI 1차 중등 1번, 고등 1번이에요. 학생이 50만 명일 때 친구 수를 빨리 세어 봐요.</p>
+<p><a href="https://jungol.co.kr/problem/12491" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>학생마다 집의 위치 X와 학교 번호 S가 있어요.</li><li><b>같은 학교</b>면 거리가 <b>K1 이하</b>일 때 친구예요.</li><li><b>다른 학교</b>면 거리가 <b>K2 이하</b>일 때 친구예요.</li><li><a href="../12498/">이웃(12498번)</a>과 비슷하지만 학생이 <b>50만 명</b>까지 나와요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>학생마다 <b>친구가 몇 명인지</b> 입력된 순서대로 출력해요. 나는 빼고 세요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>정렬</b>과 <b>투 포인터(두 손가락)</b>예요. 집을 위치 순서로 세우고, 두 손가락으로 "여기부터 여기까지"를 가리키며 세요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>두 손가락으로 세기</h3><p>집을 왼쪽부터 차례로 세워요. 나와 가까운 집은 <b>한 덩어리로 붙어 있어요</b>. 왼쪽 손가락은 덩어리의 처음, 오른쪽 손가락은 덩어리의 끝을 가리켜요.</p><div id="p1"></div><p>다음 학생으로 넘어가면 덩어리도 오른쪽으로 움직여요. 손가락은 <b>오른쪽으로만</b> 가고 되돌아오지 않아요. 그래서 50만 명도 금방 세요.</p>
+<h3>다른 학교 친구는 빼기로 구해요</h3><p>다른 학교만 골라 세기는 어려워요. 그래서 이렇게 해요.</p><div class="note"><b>친구 수</b> = 거리 K2 이하 <b>모두</b> - 거리 K2 이하 <b>같은 학교</b> + 거리 K1 이하 <b>같은 학교</b></div><p>앞의 빼기가 "K2 이하인 다른 학교 학생"이 돼요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>모든 학생을 집 위치 순서로 정렬해요.</li><li>두 손가락으로 거리 K2 이하인 학생을 모두 세어 <b>더해요</b>.</li><li>이번에는 같은 학교끼리 모아서 정렬해요.</li><li>학교마다 두 손가락으로 K2 이하를 세어 <b>빼요</b>.</li><li>학교마다 두 손가락으로 K1 이하를 세어 <b>더해요</b>.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>7 3 5</code></td><td class="l">학생은 7명, K1은 3, K2는 5예요.</td></tr><tr><td class="l"><code>9 2</code></td><td class="l">1번 학생의 집은 9, 학교는 2번이에요.</td></tr><tr><td class="l"><code>1 1</code><br>...</td><td class="l">2번 학생부터 나머지 학생이에요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>동그라미 색이 학교예요. 안의 숫자는 학생 번호, 아래 숫자는 집 위치예요. 파란 줄은 K2까지, 빨간 줄은 K1까지예요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 숫자로 해 보기</h3><p>첫 줄에 학생 수(10까지), K1, K2를 쓰고, 한 줄에 한 명씩 집 위치(1~60)와 학교 번호를 써요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Student { int x, s, id; };
+Student st[500005];
+int answer[500005];
+
+bool byX(const Student &amp;a, const Student &amp;b) { return a.x &lt; b.x; }
+bool bySchool(const Student &amp;a, const Student &amp;b) {
+    if (a.s != b.s) return a.s &lt; b.s;
+    return a.x &lt; b.x;
+}
+
+<span class="c">// l번부터 r번 앞까지의 학생끼리, 거리 k 이하인 사람 수를 sign배로 더해요</span>
+void countNear(int l, int r, int k, int sign) {
+    int left = l, right = l;
+    for (int i = l; i &lt; r; i++) {
+        while (st[i].x - st[left].x &gt; k) left++;
+        while (right &lt; r &amp;&amp; st[right].x - st[i].x &lt;= k) right++;
+        answer[st[i].id] += sign * (right - left - 1);   <span class="c">// 나는 빼요</span>
+    }
+}
+
+<span class="c">// 입력이 아주 많아서 scanf보다 빠르게 읽어요</span>
+int readNum() {
+    int c = getchar();
+    while (c &lt; '0') c = getchar();
+    int v = 0;
+    while (c &gt;= '0') {
+        v = v * 10 + (c - '0');
+        c = getchar();
+    }
+    return v;
+}
+
+int main() {
+    int n, k1, k2;
+    n = readNum();
+    k1 = readNum();
+    k2 = readNum();
+    for (int i = 0; i &lt; n; i++) {
+        st[i].x = readNum();
+        st[i].s = readNum();
+        st[i].id = i;
+    }
+
+    <span class="c">// 1. 학교를 따지지 않고 거리 K2 이하를 모두 세요</span>
+    sort(st, st + n, byX);
+    countNear(0, n, k2, 1);
+
+    <span class="c">// 2. 같은 학교끼리는 K2로 센 것을 빼고 K1으로 다시 세요</span>
+    sort(st, st + n, bySchool);
+    for (int l = 0; l &lt; n; ) {
+        int r = l;
+        while (r &lt; n &amp;&amp; st[r].s == st[l].s) r++;
+        countNear(l, r, k2, -1);
+        countNear(l, r, k1, 1);
+        l = r;
+    }
+
+    for (int i = 0; i &lt; n; i++) printf("%d ", answer[i]);
+    printf("\n");
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>countNear(l, r, k, sign)</code>: 거리 k 이하인 사람을 세요. sign이 1이면 더하고 -1이면 빼요.</li><li><code>left</code>, <code>right</code>: 두 손가락이에요.</li><li><code>right - left - 1</code>: 덩어리의 사람 수에서 나를 뺀 수예요.</li><li><code>id</code>: 정렬하면 순서가 바뀌니까 원래 번호를 적어 둬요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>모두가 모두를 보는 것. 50만 × 50만은 너무 많아요.</li><li>정렬한 순서로 답을 출력하는 것. 입력 순서로 출력해야 해요.</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+// 그림 조각들
+const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
+const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
+const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
+const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
+const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
+const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
+// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
+function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
+ const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
+ $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
+ ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
+ $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
+
+const SC=['#cfe3fa','#ffd84d','#bfe6cb','#f7c6d9','#e3d3f5','#ffd2a8'];
+const line=(q,i,a,b,on)=>{const m=Math.min(...q.map(x=>x[0]))-2,M=Math.max(...q.map(x=>x[0]))+2,X=v=>22+(Math.min(M,Math.max(m,v))-m)/(M-m)*356,ord=q.map((_,j)=>j).sort((x,y)=>q[x][0]-q[y][0]);let s=ln(10,95,390,95,'#9fbccd',4);if(i>=0){s+=ln(X(q[i][0]-b),24,X(q[i][0]+b),24,C.blue,8)+ln(X(q[i][0]-a),42,X(q[i][0]+a),42,C.red,8)}
+ ord.forEach((j,k)=>{const x=X(q[j][0]),y=k%2?112:78;s+=ci(x,y,15,SC[(q[j][1]-1)%6],j===i?C.red:on(j)?C.ink:'#c5d3dd')+tx(x,y+6,j+1,16,on(j)||j===i?C.ink:'#6b7c8a')+tx(x,k%2?146:58,q[j][0],13,C.sub)});return svg(400,155,s)};
+play('7 3 5\n9 2\n1 1\n14 3\n6 2\n17 3\n4 1\n8 1',p=>{const [h,...q]=p;if(h.length!==3||q.length!==h[0]||q.some(x=>x.length!==2))return M1;const [n,a,b]=h;if(n<2||n>10)return '학생은 2명부터 10명까지 해 볼 수 있어요.';if(!within(q.map(x=>x[0]),1,60)||new Set(q.map(x=>x[0])).size<n)return '집 위치는 1부터 60까지이고, 서로 달라야 해요.';if(!within(q.map(x=>x[1]),1,n))return '학교 번호는 1부터 학생 수까지예요.';if(a<1||b<1)return 'K1과 K2는 1 이상이에요.';
+ const o=[],st=q.map(([x,s],i)=>{const cnt=f=>q.filter((y,j)=>j!==i&&f(Math.abs(y[0]-x),y[1]===s)).length,A=cnt(d=>d<=b),B=cnt((d,e)=>e&&d<=b),D=cnt((d,e)=>e&&d<=a),r=A-B+D;o.push(r);return {h:`<p><b>${i+1}번 학생 (집 ${x}, ${s}번 학교)</b></p><p>K2 이하 모두: ${A}명<br>K2 이하 같은 학교: ${B}명<br>K1 이하 같은 학교: ${D}명</p><p class="big">${A} - ${B} + ${D} = <b>${r}명</b></p>`,v:line(q,i,a,b,j=>Math.abs(q[j][0]-x)<=(q[j][1]===s?a:b))}});
+ st.push({h:`<p>모두 세었어요!</p><p class="big">출력: <b>${o.join(' ')}</b></p>`,v:line(q,-1,a,b,()=>true)});return {st,out:o.join(' ')}},0);
+$('p1').innerHTML=tiles([1,4,6,8,9,14,17],(v,i)=>[v===8?C.y:i>0&&i<5?C.g:C.n,i===1?'왼손':i===4?'오른손':v===8?'나':'&nbsp;'])+'<p class="lab">집 8에서 거리 5 이하인 집들이 한 덩어리예요.</p>';
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>

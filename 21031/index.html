@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>곡예 (정올 21031) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 21031번 곡예(2026 KOI 2차 고3)를 범위 넓히기와 두 배씩 뛰기로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl span{min-width:42px;padding:8px 5px;border-radius:10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}.tl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.big{font-size:24px}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>곡예</h1>
+<p style="margin-top:12px">정올 21031번 문제예요. 2026 KOI 2차 고등 3번이에요. 두 곡예사가 부딪히지 않고 원하는 자리에 갈 수 있을까요?</p>
+<p><a href="https://jungol.co.kr/problem/21031" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>한 줄로 된 칸 위에 앨리스(Alice)와 밥(Bob)이 서 있어요. 앨리스는 <b>언제나 밥보다 왼쪽</b>에 있어야 해요.</li><li>앨리스는 <b>오른쪽으로만</b>, 밥은 <b>왼쪽으로만</b> 한 칸씩 걸어요.</li><li>점프대가 있는 칸에서는 정해진 칸으로 점프할 수 있어요. 둘 다 쓸 수 있어요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>앨리스와 밥이 a, b에서 시작해 <b>c, d에 설 수 있으면 YES</b>, 없으면 NO를 출력해요. 질문은 50만 개까지 나와요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><ul><li><b>범위 넓히기</b>: 두 사람이 벌어질 수 있는 가장 넓은 범위를 찾아요.</li><li><b>두 배씩 뛰기(더블링)</b>: 1번, 2번, 4번, 8번 넓힌 결과를 차례로 구해요.</li><li><b>희소 표(스파스 테이블)</b>: 구간의 가장 작은 수와 큰 수를 바로 알려 주는 표예요.</li></ul></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>넓을수록 좋아요</h3><p>앨리스가 2번, 밥이 6번에 있으면 걸어서 (3, 5)도 (2, 4)도 될 수 있어요. 걸으면 <b>사이가 좁아지기만</b> 해요. 그러니까 가장 넓게 벌어진 모습 하나만 알면, 그 안의 자리는 모두 갈 수 있어요!</p>
+<h3>넓혀 주는 것은 점프대뿐이에요</h3><ul><li>앨리스가 <b>왼쪽으로 가는 점프대</b>를 쓰면 왼쪽 끝이 넓어져요.</li><li>밥이 <b>오른쪽으로 가는 점프대</b>를 쓰면 오른쪽 끝이 넓어져요.</li></ul><p>범위 안의 점프대만 쓸 수 있어요. 넓어지면 새 점프대가 생기고, 그러면 또 넓어져요. 더 넓어지지 않을 때까지 해요.</p><div class="note"><b>조심해요!</b> 앨리스는 밥이 있는 칸에 설 수 없어요. 그래서 앨리스는 범위의 오른쪽 끝 칸 점프대를 못 써요. 밥은 왼쪽 끝 칸 점프대를 못 써요.</div>
+<h3>두 배씩 뛰기</h3><p>한 번씩 넓히면 20만 번이나 걸릴 수 있어요. 그런데 "한 번 넓힌 결과"를 다시 한 번 넓히면 두 번이에요. <b>두 번 결과를 두 번</b> 하면 네 번이에요.</p><div class="scroll"><table class="t"><tr><th class="l">계산한 횟수</th><td>1</td><td>2</td><td>3</td><td>...</td><td>18</td></tr><tr><th class="l">넓힌 횟수</th><td>2</td><td>4</td><td>8</td><td>...</td><td>26만</td></tr></table></div><p>18번쯤 계산하면 충분해요!</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>칸과 칸 사이를 <b>틈</b>이라고 해요. a번 칸과 b번 칸 사이에는 틈이 b - a개 있어요.</li><li>틈마다 점프대로 닿는 가장 왼쪽과 오른쪽을 적어요.</li><li>두 배씩 뛰기로 틈마다 <b>끝까지 넓힌 범위</b>를 구해요.</li><li>질문이 오면 a와 b 사이 틈들의 범위를 모두 합쳐요. 희소 표로 바로 구해요.</li><li>c와 d가 그 범위 안이면 YES예요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>6 2</code></td><td class="l">칸은 6개, 점프대는 2개예요.</td></tr><tr><td class="l"><code>3 5</code><br><code>4 2</code></td><td class="l">3번 칸에서 5번 칸으로, 4번 칸에서 2번 칸으로 점프해요.</td></tr><tr><td class="l"><code>4</code></td><td class="l">질문은 4개예요.</td></tr><tr><td class="l"><code>2 4 3 4</code><br>...</td><td class="l">앨리스 2번, 밥 4번에서 시작해 앨리스 3번, 밥 4번으로 가고 싶어요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>노란 칸이 지금 범위예요. 파란 화살표는 오른쪽 점프대, 빨간 화살표는 왼쪽 점프대예요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 숫자로 해 보기</h3><p>예제와 같은 모양으로 써요. 칸은 12개까지, 질문은 150개까지예요. 과정은 앞의 4개만 보여 줘요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+const int MAX = 200005;
+int n, m;
+int lo[18][MAX], hi[18][MAX];   <span class="c">// 2의 거듭제곱 길이 구간의 최솟값, 최댓값</span>
+int lg[MAX];
+int nl[MAX], nh[MAX];
+
+<span class="c">// 한 틈의 값으로 구간 표를 채워요</span>
+void build() {
+    for (int k = 1; (1 &lt;&lt; k) &lt;= n - 1; k++)
+        for (int g = 1; g + (1 &lt;&lt; k) - 1 &lt;= n - 1; g++) {
+            lo[k][g] = min(lo[k - 1][g], lo[k - 1][g + (1 &lt;&lt; (k - 1))]);
+            hi[k][g] = max(hi[k - 1][g], hi[k - 1][g + (1 &lt;&lt; (k - 1))]);
+        }
+}
+int getLo(int l, int r) { int k = lg[r - l + 1]; return min(lo[k][l], lo[k][r - (1 &lt;&lt; k) + 1]); }
+int getHi(int l, int r) { int k = lg[r - l + 1]; return max(hi[k][l], hi[k][r - (1 &lt;&lt; k) + 1]); }
+
+<span class="c">// 입력이 아주 많아서 scanf보다 빠르게 읽어요</span>
+int readNum() {
+    int c = getchar();
+    while (c &lt; '0') c = getchar();
+    int v = 0;
+    while (c &gt;= '0') {
+        v = v * 10 + (c - '0');
+        c = getchar();
+    }
+    return v;
+}
+
+int main() {
+    n = readNum();
+    m = readNum();
+    for (int i = 2; i &lt;= n; i++) lg[i] = lg[i / 2] + 1;
+
+    <span class="c">// g번 틈은 g번 칸과 g+1번 칸 사이예요</span>
+    <span class="c">// lo, hi는 그 틈에서 닿는 가장 왼쪽 틈과 오른쪽 틈이에요</span>
+    for (int g = 1; g &lt; n; g++) lo[0][g] = hi[0][g] = g;
+    for (int i = 0; i &lt; m; i++) {
+        int x, y;
+        x = readNum();
+        y = readNum();
+        if (y &lt; x) {                 <span class="c">// 왼쪽 점프는 Alice가 써요</span>
+            if (x &lt; n) lo[0][x] = min(lo[0][x], y);
+        } else {                     <span class="c">// 오른쪽 점프는 Bob이 써요</span>
+            if (x &gt; 1) hi[0][x - 1] = max(hi[0][x - 1], y - 1);
+        }
+    }
+
+    <span class="c">// 1번, 2번, 4번, 8번... 넓힌 결과를 차례로 구해요</span>
+    while (true) {
+        build();
+        bool changed = false;
+        for (int g = 1; g &lt; n; g++) {
+            nl[g] = getLo(lo[0][g], hi[0][g]);
+            nh[g] = getHi(lo[0][g], hi[0][g]);
+        }
+        for (int g = 1; g &lt; n; g++) {
+            if (nl[g] != lo[0][g] || nh[g] != hi[0][g]) changed = true;
+            lo[0][g] = nl[g];
+            hi[0][g] = nh[g];
+        }
+        if (!changed) break;         <span class="c">// 더 넓어지지 않으면 끝</span>
+    }
+
+    int q;
+    q = readNum();
+    while (q--) {
+        int a, b, c, d;
+        a = readNum();
+        b = readNum();
+        c = readNum();
+        d = readNum();
+        int left = getLo(a, b - 1);         <span class="c">// Alice가 갈 수 있는 가장 왼쪽 칸</span>
+        int right = getHi(a, b - 1) + 1;    <span class="c">// Bob이 갈 수 있는 가장 오른쪽 칸</span>
+        puts(left &lt;= c &amp;&amp; d &lt;= right ? "YES" : "NO");
+    }
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>lo[0][g]</code>, <code>hi[0][g]</code>: g번 틈에서 닿는 가장 왼쪽 틈과 오른쪽 틈이에요.</li><li><code>build()</code>: 희소 표를 채워요.</li><li><code>getLo(l, r)</code>: l부터 r까지의 틈 중 가장 작은 값이에요.</li><li><code>if (!changed) break;</code>: 더 넓어지지 않으면 끝내요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>질문마다 하나씩 움직여 보는 것. 질문이 50만 개라 시간이 모자라요.</li><li>앨리스가 밥의 칸에 있는 점프대를 쓴다고 생각하는 것</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+// 그림 조각들
+const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
+const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
+const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
+const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
+const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
+const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
+// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
+function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
+ const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
+ $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
+ ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
+ $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
+
+play('6 2\n3 5\n4 2\n4\n2 4 3 4\n2 3 2 5\n2 3 4 5\n3 4 1 2',p=>{const [h,...r]=p;if(h.length!==2||r.length<h[1]+2)return M1;const [n,m]=h,E=r.slice(0,m),q=r[m],Q=r.slice(m+1);if(E.some(e=>e.length!==2)||q.length!==1||Q.length!==q[0]||Q.some(x=>x.length!==4))return M1;if(n<2||n>12||Q.length>150)return '칸은 2개부터 12개까지, 질문은 150개까지예요.';if(!within(E.flat(),1,n)||!within(Q.flat(),1,n)||E.some(e=>e[0]===e[1])||Q.some(([a,b,c,d])=>a>=b||c>=d))return '칸 번호를 확인해 주세요. 앨리스는 언제나 밥보다 왼쪽이에요.';
+ const w=380/n,X=i=>10+(i-.5)*w,pic=(a,b,A,B,u)=>{const k=E.length;return svg(400,190,`<defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs>`+Array.from({length:n},(_,i)=>`<rect x="${10+i*w+1.5}" y="115" width="${w-3}" height="34" rx="5" fill="${i+1>=a&&i+1<=b?C.y:C.n}"/>`+tx(X(i+1),138,i+1,15)).join('')+E.map(([x,y],i)=>{const t=112-Math.min(95,30+Math.abs(x-y)*14);return `<path d="M${X(x)} 112Q${(X(x)+X(y))/2} ${t-18} ${X(y)} 112" fill="none" stroke="${y>x?C.blue:C.red}" stroke-width="${i===u?6:3}" ${i===u?'':'opacity=".6"'} marker-end="url(#ah)"/>`}).join('')+(A?tx(X(A),174,'앨리스',14,C.red)+tx(X(B),174,'밥',14,C.blue):''))};
+ const st=[],o=Q.map(([a,b,c,d],k)=>{let l=a,g=b;const s=k<4;if(s)st.push({h:`<p><b>질문 ${k+1}</b></p><p>앨리스 ${a}번, 밥 ${b}번에서 시작해요.<br>목표: 앨리스 ${c}번, 밥 ${d}번</p>`,v:pic(l,g,a,b)});for(let ch=true;ch;){ch=false;for(let i=0;i<m;i++){const [x,y]=E[i];if(y<x&&x>=l&&x<g&&y<l){l=y;ch=true;if(s)st.push({h:`<p><b>질문 ${k+1}: 왼쪽으로 넓히기</b></p><p>앨리스가 ${x}번 칸까지 걸어가서 ${y}번 칸으로 점프해요.</p><p>범위: <b>${l}번부터 ${g}번</b></p>`,v:pic(l,g,l,g,i)})}else if(y>x&&x>l&&x<=g&&y>g){g=y;ch=true;if(s)st.push({h:`<p><b>질문 ${k+1}: 오른쪽으로 넓히기</b></p><p>밥이 ${x}번 칸까지 걸어가서 ${y}번 칸으로 점프해요.</p><p>범위: <b>${l}번부터 ${g}번</b></p>`,v:pic(l,g,l,g,i)})}}}
+  const ok=l<=c&&d<=g;if(s)st.push({h:`<p><b>질문 ${k+1}의 답</b></p><p>더 넓힐 수 없어요. 가장 넓은 범위는 ${l}번부터 ${g}번까지예요.</p><p>목표 ${c}번과 ${d}번이 범위 ${ok?'안에 있어요.':'밖에 있어요.'}</p><p class="big"><b class="${ok?'cw':'ccw'}">${ok?'YES':'NO'}</b></p>`,v:pic(l,g,ok?c:l,ok?d:g)});return ok?'YES':'NO'});
+ return {st,out:o.join(' ')}},4);
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>
