@@ -1,0 +1,50 @@
+TITLE: 최댓값
+DESC: 정올 1116번 최댓값을 최댓값 찾기 알고리즘으로 푸는 방법을 그림으로 설명해요.
+LEAD: 숫자 81개 중에서 가장 큰 수를 찾고, 어디에 있는지도 알아내요.
+<section id="s1"><h2>1. 문제 요약</h2>
+<ul><li>가로 9칸, 세로 9칸인 판에 숫자가 81개 적혀 있어요.</li><li>가장 큰 수를 찾아요. 이런 수를 <b>최댓값</b>이라고 해요.</li><li>그 수가 몇 번째 줄, 몇 번째 칸에 있는지도 찾아요.</li></ul>
+<div class="note"><b>행</b>은 가로줄이에요. 위에서부터 1행, 2행으로 세요.<br><b>열</b>은 세로줄이에요. 왼쪽부터 1열, 2열로 세요.</div></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2>
+<ol><li>첫째 줄에 최댓값을 출력해요.</li><li>둘째 줄에 최댓값의 행 번호와 열 번호를 빈칸으로 띄워 출력해요.</li><li>최댓값이 여러 개면 그중 한 곳만 출력해요. 어느 곳이든 정답이에요.</li></ol></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2>
+<div class="scroll"><table><tr><th class="l">알고리즘</th><th class="l">이 문제에서 하는 일</th></tr>
+<tr><td class="l"><b>최댓값 찾기</b></td><td class="l">지금까지 본 수 중 1등을 기억하고, 더 큰 수가 나오면 바꿔요.</td></tr>
+<tr><td class="l"><b>완전 탐색</b></td><td class="l">81칸을 하나도 빼놓지 않고 차례대로 모두 살펴봐요.</td></tr></table></div></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2>
+<h3>팔씨름 대회처럼 생각하기</h3>
+<p>친구들이 한 명씩 나와서 지금 1등과 겨뤄요. 이긴 사람이 1등 자리에 앉아요. 마지막 친구까지 겨루고 나면, 1등 자리에 앉은 친구가 가장 힘이 세요.</p>
+<p>숫자 3, 23, 85, 34로 해 볼게요. 1등 자리는 0으로 시작해요.</p>
+<div class="scroll"><table><tr><th>나온 수</th><th>지금 1등</th><th>비교</th><th>새 1등</th></tr>
+<tr><td>3</td><td>0</td><td>3이 더 커요</td><td><b>3</b></td></tr><tr><td>23</td><td>3</td><td>23이 더 커요</td><td><b>23</b></td></tr><tr><td>85</td><td>23</td><td>85가 더 커요</td><td><b>85</b></td></tr><tr><td>34</td><td>85</td><td>34가 더 작아요</td><td>85 그대로</td></tr></table></div>
+<h3>왜 꼭 정답일까요?</h3>
+<p>1등은 더 큰 수가 나올 때만 바뀌어요. 그래서 1등 자리의 수는 언제나 '지금까지 본 수 중 가장 큰 수'예요. 81개를 다 보면 81개 중 가장 큰 수가 남아요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2>
+<p>수만 기억하면 어디에 있었는지 잊어버려요. 그래서 상자를 <b>세 개</b> 준비해요.</p>
+<ul><li><code>best</code>: 지금까지 가장 큰 수</li><li><code>bestRow</code>: 그 수의 행 번호</li><li><code>bestCol</code>: 그 수의 열 번호</li></ul>
+<ol><li>1행부터 9행까지, 행마다 1열부터 9열까지 차례로 봐요. <b>반복문 두 개</b>를 겹쳐 쓰면 돼요.</li><li>수를 하나 읽고 <code>best</code>와 비교해요.</li><li>더 크면 상자 세 개를 <b>한꺼번에</b> 바꿔요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2>
+<p>한 줄에 9개씩, 모두 9줄이 나와요. 예제의 첫 두 줄이에요.</p>
+<div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>3 23 85 34 17 74 25 52 65</code></td><td class="l">1행의 숫자 9개</td></tr><tr><td class="l"><code>10 7 39 42 88 52 14 72 63</code></td><td class="l">2행의 숫자 9개</td></tr></table></div>
+<ul><li>숫자는 1부터 99까지의 자연수예요.</li><li>몇 개인지는 알려 주지 않아요. 언제나 81개예요.</li></ul></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2>
+<p>파란 칸이 지금 보는 수, 노란 칸이 지금 1등이에요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div>
+<div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn b" id="jump">1등이 바뀔 때까지</button><button class="btn b" id="end">끝까지</button></div>
+<div class="btns"><button class="btn" id="first">처음부터</button><button class="btn b" id="rnd">다른 숫자로</button><button class="btn b" id="ex">문제 예제로</button></div></div>
+<div class="scroll" id="grid"></div></div></section>
+<!--notes-->
+<h3>코드 읽기</h3><ul><li><code>best = 0</code>: 자연수는 모두 0보다 커서 첫 번째 수가 꼭 1등이 돼요.</li><li><code>for</code> 두 개: 바깥쪽은 행, 안쪽은 열을 하나씩 늘려요.</li><li><code>if (x &gt; best)</code>: 더 클 때만 바꿔요. 같은 수가 또 나오면 먼저 나온 곳을 그대로 둬요.</li></ul>
+<h3>틀리기 쉬운 곳</h3><ul><li>행과 열의 순서를 바꿔 출력하는 것</li><li>번호를 0부터 세는 것. 이 문제는 1부터 세요.</li><li>수만 바꾸고 위치를 안 바꾸는 것</li></ul>
+<!--js-->
+const EX='3 23 85 34 17 74 25 52 65 10 7 39 42 88 52 14 72 63 87 42 18 78 53 45 18 84 53 34 28 64 85 12 16 75 36 55 21 77 45 35 28 75 90 76 1 25 87 65 15 28 11 37 28 74 65 27 75 41 7 89 78 64 39 47 47 70 45 23 65 3 41 44 87 13 82 38 31 12 29 29 80'.split(' ').map(Number);
+const grid=(a,see,hit)=>`<table class="t">${Array.from({length:9},(_,r)=>`<tr>${a.slice(r*9,r*9+9).map((v,c)=>{const i=r*9+c;return `<td class="${i===hit?'hit':i===see?'see':''}">${v}</td>`}).join('')}</tr>`).join('')}</table>`;
+$('hero').innerHTML=grid(EX,-1,42);
+let A,k,B;
+const at=i=>`${Math.floor(i/9)+1}행 ${i%9+1}열`;
+function load(a){A=a;k=0;B=[-1];a.forEach((v,i)=>{const b=B[i];B.push(b<0||v>a[b]?i:b)});show()}
+function show(){const i=k-1,b=B[Math.min(k,81)],o=k?B[Math.min(k-1,81)]:-1;
+ $('say').innerHTML=!k?'<p>1등 자리는 <b>0</b>으로 시작해요. 1행 1열부터 볼게요.</p>':k===82?`<p>81칸을 다 봤어요.</p><p style="font-size:24px">출력: <b>${A[b]}</b><br><b>${Math.floor(b/9)+1} ${b%9+1}</b></p>`:`<p><b>${at(i)}의 수는 ${A[i]}</b></p><p>${b===i?`1등 ${o<0?0:A[o]}보다 커요. 1등을 ${A[i]}(으)로 바꾸고 위치도 적어요.`:`1등 ${A[o]}보다 크지 않아요. 그대로 둬요.`}</p><p>지금 1등: <b>${A[b]}</b> (${at(b)})</p>`;
+ $('grid').innerHTML=grid(A,i,b);$('prev').disabled=!k;$('next').disabled=$('jump').disabled=$('end').disabled=k===82;$('next').textContent=k===81?'답 보기':'다음'}
+$('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};$('end').onclick=()=>{k=82;show()};
+$('jump').onclick=()=>{do k++;while(k<82&&B[k]!==k-1);show()};
+$('rnd').onclick=()=>load(Array.from({length:81},()=>1+Math.floor(Math.random()*99)));$('ex').onclick=()=>load(EX);load(EX);

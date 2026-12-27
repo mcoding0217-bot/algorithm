@@ -1,0 +1,48 @@
+TITLE: 보드게임
+DESC: 정올 1869번 보드게임을 동적 계획법으로 푸는 방법을 그림으로 설명해요.
+LEAD: 카드 색과 길 색을 맞추며 마을을 돌아다녀요. 가장 높은 점수는 몇 점일까요?
+<section id="s1"><h2>1. 문제 요약</h2>
+<ul><li>1번 마을에서 시작해서, 길로 이어진 옆 마을로 움직여요.</li><li>한 번 움직일 때마다 카드를 1번부터 차례대로 한 장씩 내요. 순서를 바꿀 수 없어요.</li><li>카드 색과 지나간 길의 색이 같으면 <b>10점</b>을 얻어요. 다르면 0점이에요.</li><li>왔던 길을 되돌아가도 되고, 같은 길을 여러 번 지나도 돼요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>카드 N장으로 얻을 수 있는 <b>가장 높은 점수</b>를 출력해요. 어떤 마을에서 끝나도 괜찮아요.</p>
+<h3>직접 해 보기</h3><p>버튼을 눌러서 이어진 마을로 움직여 보세요. 40점을 만들 수 있나요?</p>
+<div class="two"><div><div id="psay" aria-live="polite" style="min-height:8em"></div><div class="btns" id="go"></div><div class="btns"><button class="btn" id="again">다시 하기</button></div></div><div class="pic" id="play"></div></div></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>동적 계획법</b>(다이나믹 프로그래밍, DP)이에요.</p>
+<p>큰 문제를 작은 문제로 나누고, 작은 문제의 답을 <b>표에 적어 두었다가 다시 쓰는</b> 방법이에요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2>
+<h3>모든 길을 다 가 보면 안 될까요?</h3><p>한 번 움직일 때마다 갈 곳이 3군데라면, 두 번이면 9가지, 세 번이면 27가지예요. 카드가 1000장이면 컴퓨터도 끝낼 수 없어요.</p>
+<h3>좋은 점수 하나만 기억하기</h3><p>카드를 2장 낸 뒤 똑같이 3번 마을에 도착한 두 친구가 있어요.</p>
+<div class="steps"><b class="use">민지: 20점</b><b>준호: 10점</b></div>
+<p>둘 다 같은 마을에 있고 남은 카드도 같아요. 앞으로 할 수 있는 일이 똑같으니, 준호가 민지를 이길 방법은 없어요. 그래서 <b>20점만 기억</b>하고 10점은 잊어도 돼요.</p>
+<div class="note">카드를 한 장 낼 때마다 <b>마을마다 최고 점수 하나</b>만 적어요. 이것이 동적 계획법의 핵심이에요.</div></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2>
+<p>표의 한 칸은 이런 뜻이에요: <b>카드를 i장 내고 v번 마을에 있을 때의 최고 점수</b></p>
+<ol><li>시작할 때는 1번 마을만 0점이에요. 다른 마을은 아직 갈 수 없으니 '·'로 적어요. 코드에서는 -1이에요.</li><li>카드를 한 장 내고 모든 길을 살펴봐요.</li><li><b>이전 마을의 점수 + 이번 점수</b>(10점 또는 0점)를 구해요.</li><li>한 마을에 오는 길이 여러 개면 가장 큰 점수만 적어요.</li><li>카드를 다 낼 때까지 되풀이하고, 표에서 가장 큰 점수를 출력해요.</li></ol>
+<h3>한 칸만 자세히 보기</h3><p>예제에서 2번째 카드(G)를 내고 <b>3번 마을</b>에 오는 방법이에요.</p>
+<div class="scroll"><table><tr><th>어디에서</th><th>전 점수</th><th>길 색</th><th>이번 점수</th><th>합</th></tr><tr><td>1번 마을</td><td>·</td><td>G</td><td>갈 수 없어요</td><td>·</td></tr><tr class="on"><td>2번 마을</td><td>10</td><td>G</td><td>+10</td><td><b>20</b></td></tr><tr><td>4번 마을</td><td>10</td><td>B</td><td>+0</td><td>10</td></tr></table></div>
+<p>가장 큰 20을 적어요.</p>
+<h3>얼마나 빠를까요?</h3><p>카드 1000장마다 길 10,000개를 양쪽으로 봐요. 1000 × 10,000 × 2 = 2천만 번이라 1초 안에 끝나요.</p></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2>
+<div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>5</code></td><td class="l">카드가 5장이에요.</td></tr><tr><td class="l"><code>R G R B G</code></td><td class="l">카드 색이에요. R은 빨강, G는 초록, B는 파랑이에요.</td></tr><tr><td class="l"><code>4 5</code></td><td class="l">마을 4개, 길 5개예요.</td></tr><tr><td class="l"><code>1 2 R</code></td><td class="l">1번과 2번 마을을 잇는 빨간 길이에요. 양쪽으로 다닐 수 있어요.</td></tr><tr><td class="l"><code>1 3 G</code><br><code>2 3 G</code><br><code>1 4 R</code><br><code>4 3 B</code></td><td class="l">나머지 길 4개예요.</td></tr></table></div>
+<p>카드는 1000장, 마을은 500개, 길은 10,000개까지 나와요.</p></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>'다음'을 누르면 카드를 한 장 내고 표를 한 줄 채워요. 노란 칸이 그 줄의 최고 점수예요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite" style="min-height:14em"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div class="pic" id="map"></div></div><div class="scroll" id="tb"></div>
+<h3>내 카드로 해 보기</h3><form id="f"><label>카드 색 (R, G, B를 띄어쓰기로 구분, 10장까지)<input id="cards" value="R G R B G"></label><p class="err" id="err" role="alert"></p><div class="btns"><button class="btn">이 카드로 시작</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+<!--notes-->
+<h3>코드 읽기</h3><ul><li><code>now</code>: 이번 카드를 내기 전의 점수 표예요.</li><li><code>next</code>: 이번 카드를 낸 뒤의 점수 표예요. 다 채우면 <code>now</code>로 옮겨요.</li><li><code>-1</code>: 아직 올 수 없는 마을이에요. 0점과 헷갈리지 않게 해 줘요.</li><li><code>max(...)</code>: 여러 길로 올 수 있을 때 큰 점수만 남겨요.</li></ul>
+<h3>틀리기 쉬운 곳</h3><ul><li>길을 한쪽으로만 다닐 수 있다고 생각하는 것</li><li>표 하나에 바로 덮어쓰는 것. 카드 한 장으로 두 번 움직인 것처럼 돼요.</li><li>갈 수 없는 마을을 0점으로 적는 것</li></ul>
+<!--js-->
+const E=[[1,2,'R'],[1,3,'G'],[2,3,'G'],[1,4,'R'],[4,3,'B']],C={R:'#d8402a',G:'#1d8a4a',B:'#1668c7'},P={1:[50,50],2:[250,50],3:[250,210],4:[50,210]},EX=['R','G','R','B','G'];
+const chip=(c,on)=>`<span style="display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:2px 8px;margin:2px;color:#fff;background:${C[c]};${on?'outline:4px solid #ffd84d':''}">${c}</span>`;
+const map=(me,lab)=>`<svg viewBox="0 0 300 260" role="img" aria-label="마을 4개와 색깔 길 5개">${E.map(([a,b,c])=>{const [x,y]=P[a],[u,v]=P[b],mx=(x+u)/2,my=(y+v)/2;return `<path d="M${x} ${y}L${u} ${v}" stroke="${C[c]}" stroke-width="8"/><circle cx="${mx}" cy="${my}" r="13" fill="#fff" stroke="${C[c]}" stroke-width="3"/><text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="${C[c]}">${c}</text>`}).join('')}${[1,2,3,4].map(v=>`<circle cx="${P[v][0]}" cy="${P[v][1]}" r="27" fill="${v===me?'#ffd84d':'#fff'}" stroke="#1c2b3a" stroke-width="3"/><text x="${P[v][0]}" y="${P[v][1]-(lab?7:0)}" text-anchor="middle" dominant-baseline="central" font-size="${lab?15:22}" font-weight="700" fill="#1c2b3a">${lab?v+'번':v}</text>${lab?`<text x="${P[v][0]}" y="${P[v][1]+11}" text-anchor="middle" dominant-baseline="central" font-size="16" fill="#1c2b3a">${lab[v]<0?'·':lab[v]+'점'}</text>`:''}`).join('')}</svg>`;
+$('hero').innerHTML=map(1);
+let me,ci,sc;
+function play(m=''){$('play').innerHTML=map(me);$('psay').innerHTML=`<p>${EX.map((c,i)=>i<ci?`<span style="opacity:.3">${chip(c)}</span>`:chip(c,i===ci)).join('')}</p><p>${m||'1번 마을에서 시작해요.'}</p><p>점수: <b>${sc}점</b>${ci===5?sc===40?'. 최고 점수예요!':'. 최고 점수는 40점이에요.':''}</p>`;
+ $('go').innerHTML='';if(ci<5)E.forEach(([a,b,c])=>{if(a!==me&&b!==me)return;const t=a===me?b:a,x=document.createElement('button');x.className='btn b';x.textContent=`${t}번 마을로`;x.onclick=()=>{const ok=c===EX[ci];sc+=ok?10:0;me=t;const d=EX[ci++];play(`카드 ${d}, 길 ${c}: ${ok?'같아서 10점!':'달라서 0점'}`)};$('go').append(x)})}
+$('again').onclick=()=>{me=1;ci=sc=0;play()};$('again').click();
+function load(cs){const rows=[[,0,-1,-1,-1]],st=[{n:0,h:'<p><b>시작</b></p><p>1번 마을만 0점이에요. 다른 마을은 아직 갈 수 없어요.</p>'}];
+ cs.forEach((c,i)=>{const o=rows[i],nx=[,-1,-1,-1,-1],how=[,[],[],[],[]];E.forEach(([a,b,k])=>[[a,b],[b,a]].forEach(([s,t])=>{if(o[s]<0)return;const p=c===k?10:0;how[t].push([s,o[s],p]);nx[t]=Math.max(nx[t],o[s]+p)}));rows.push(nx);
+  st.push({n:i+1,h:`<p><b>${i+1}번째 카드</b> ${chip(c)}</p>${[1,2,3,4].map(v=>`<p style="margin:0">${v}번 마을: ${how[v].length?how[v].map(([s,q,p])=>`${s}번에서 ${q}+${p}`).join(', ')+` → <b>${nx[v]}</b>`:'올 수 없어요'}</p>`).join('')}`})});
+ const ans=Math.max(...rows.flat());st.push({n:cs.length,h:`<p>카드를 모두 냈어요. 표에서 가장 큰 점수가 답이에요.</p><p style="font-size:26px">출력: <b>${ans}</b></p>`});
+ stepper(st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=map(0,rows[s.n]);$('tb').innerHTML=`<table class="t"><tr><th>낸 카드</th>${[1,2,3,4].map(v=>`<th>${v}번 마을</th>`).join('')}</tr>${rows.map((r,i)=>`<tr><td>${i?`${i}장 ${chip(cs[i-1])}`:'0장'}</td>${r.slice(1).map(v=>i>s.n?'<td></td>':`<td class="${v>=0&&v===Math.max(...r.slice(1))?'hit':''}">${v<0?'·':v}</td>`).join('')}</tr>`).join('')}</table>`})}
+$('ex').onclick=()=>{$('cards').value=EX.join(' ');$('err').textContent='';load(EX)};
+$('f').onsubmit=e=>{e.preventDefault();const c=$('cards').value.toUpperCase().trim().split(/[\s,]+/),ok=c.length<=10&&c.every(x=>/^[RGB]$/.test(x));$('err').textContent=ok?'':'R, G, B만 띄어쓰기로 나눠서 10장까지 써 주세요.';if(ok)load(c)};load(EX);
