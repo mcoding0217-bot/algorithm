@@ -22,4 +22,4 @@ def page(no):
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     t = re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("page.html"))
     (R / str(no)).mkdir(exist_ok=True); (R / str(no) / "index.html").write_text(t, encoding="utf-8", newline="\n")
-for no in (1116, 1124, 1869, 1694, 1635): page(no)
+for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 1512, 1977, 1219, 1729, 1813, 1662): page(no)

@@ -1,0 +1,38 @@
+TITLE: 색종이(중)
+DESC: 정올 1671번 색종이(중)를 격자 칠하기와 이웃 칸 확인으로 푸는 방법을 그림으로 설명해요.
+LEAD: 검은 색종이를 겹쳐 붙이면 울퉁불퉁한 모양이 돼요. 그 둘레의 길이를 구해 봐요.
+<section id="s1"><h2>1. 문제 요약</h2>
+<ul><li>가로 100, 세로 100인 흰 도화지가 있어요.</li><li>가로 10, 세로 10인 검은 색종이를 여러 장 붙여요. 겹쳐도 돼요.</li><li>검은 부분의 가장자리를 따라 걸으면 몇 걸음인지 구해요. 이 길이를 <b>둘레</b>라고 해요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>검은 부분의 <b>둘레의 길이</b>를 출력해요.</p>
+<ul><li>색종이가 겹쳐서 안으로 숨은 변은 세지 않아요.</li><li>검은 부분 안에 흰 구멍이 있으면, 구멍의 가장자리도 둘레예요.</li></ul></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2>
+<div class="scroll"><table><tr><th class="l">알고리즘</th><th class="l">이 문제에서 하는 일</th></tr><tr><td class="l"><b>시뮬레이션</b></td><td class="l">문제에 나온 그대로 표에 색종이를 칠해요.</td></tr><tr><td class="l"><b>완전 탐색</b></td><td class="l">모든 칸을 하나씩 보면서 위, 아래, 왼쪽, 오른쪽 이웃을 확인해요.</td></tr></table></div></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2>
+<h3>둘레는 검은 칸과 흰 칸 사이의 선</h3><p>검은 칸 하나에는 변이 네 개 있어요. 이웃이 <b>흰 칸</b>이면 그 사이의 변은 둘레예요. 이웃이 <b>검은 칸</b>이면 두 칸이 붙어 있으니 둘레가 아니에요.</p>
+<p>칸을 눌러서 칠해 보세요. 칸 안의 숫자는 그 칸이 가진 둘레의 수예요.</p>
+<div class="two"><div><p id="toy" aria-live="polite"></p><div class="btns"><button class="btn b" id="wipe">모두 지우기</button></div></div><div id="pad"></div></div>
+<div class="note">모양이 아무리 복잡해도 괜찮아요. 칸마다 이웃 네 개만 보면 되니까요.</div></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2>
+<ol><li>도화지를 100 × 100개의 작은 칸으로 나눈 표를 만들어요.</li><li>색종이마다 100칸을 검게 칠해요. 이미 검은 칸은 또 칠해도 그대로예요.</li><li>검은 칸마다 네 이웃을 봐요. 흰 칸이 있을 때마다 답에 1을 더해요.</li></ol>
+<div class="note"><b>도화지 끝은 어떻게 할까요?</b> 표 바깥을 보면 오류가 나요. 그래서 표를 상하좌우로 한 줄씩 크게 만들고 흰 칸으로 남겨요. 도화지 끝에 붙은 색종이도 둘레가 잘 세어져요.</div></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2>
+<div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4</code></td><td class="l">색종이가 4장이에요.</td></tr><tr><td class="l"><code>3 7</code></td><td class="l">왼쪽에서 3, 아래에서 7만큼 떨어진 곳에 붙여요.</td></tr><tr><td class="l"><code>5 2</code><br><code>15 7</code><br><code>13 14</code></td><td class="l">나머지 색종이 3장의 위치예요.</td></tr></table></div><p>색종이는 100장까지 나와요. 이 문제는 메모리를 3MiB만 쓸 수 있어서, 참과 거짓만 담는 작은 상자 <code>bool</code>로 표를 만들어요.</p></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>색종이를 붙이고, 아랫줄부터 한 줄씩 둘레를 세요. 빨간 선이 센 둘레예요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div class="pic" id="map"></div></div>
+<h3>내 색종이로 해 보기</h3><form id="f"><label>색종이 위치 (한 줄에 하나씩, 0~90, 10장까지)<textarea id="ps"></textarea></label><p class="err" id="err" role="alert"></p><div class="btns"><button class="btn">이 숫자로 시작</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+<!--notes-->
+<h3>코드 읽기</h3><ul><li><code>black[102][102]</code>: 100칸에 바깥 흰 줄을 더한 표예요.</li><li><code>x + 1</code>: 번호를 한 칸 밀어서 0번 줄을 비워 둬요.</li><li><code>if</code> 네 개: 위, 아래, 왼쪽, 오른쪽을 따로 확인해요. 한 칸이 둘레를 4개까지 가질 수 있어서 <code>else</code>를 쓰면 안 돼요.</li></ul>
+<h3>틀리기 쉬운 곳</h3><ul><li>도화지 끝에 붙은 변을 빼먹는 것</li><li>색종이 둘레 40을 더하고 겹친 넓이를 빼는 것. 둘레와 넓이는 달라요.</li></ul>
+<!--js-->
+const EX=[[3,7],[5,2],[15,7],[13,14]],D=[[0,1],[0,-1],[-1,0],[1,0]];
+function make(ps){const b=Array.from({length:102},()=>Array(102).fill(0));ps.forEach(([x,y])=>{for(let i=1;i<11;i++)for(let j=1;j<11;j++)b[y+j][x+i]=1});return b}
+function edges(b){const e=[];for(let y=1;y<101;y++)for(let x=1;x<101;x++)if(b[y][x])D.forEach(([dx,dy])=>{if(!b[y+dy][x+dx])e.push([y,dx?[x-1+(dx>0),y-1,x-1+(dx>0),y]:[x-1,y-1+(dy>0),x,y-1+(dy>0)]])});return e}
+const pic=(ps,ed,M)=>`<svg viewBox="-1 -1 ${M+2} ${M+2}" role="img" aria-label="도화지에 붙인 색종이 ${ps.length}장"><rect width="${M}" height="${M}" fill="#fff" stroke="#9fbccd" stroke-width=".2"/>${ps.map(([a,b])=>`<rect x="${a}" y="${M-b-10}" width="10" height="10" fill="#8fa3b5"/>`).join('')}<path d="${ed.map(([,[a,b,c,d]])=>`M${a} ${M-b}L${c} ${M-d}`).join('')}" stroke="#d8402a" stroke-width="${M/55}" stroke-linecap="round"/></svg>`;
+$('hero').innerHTML=pic(EX,edges(make(EX)),28);
+let P=Array.from({length:8},()=>Array(8).fill(0));P[3][3]=P[3][4]=P[4][3]=1;
+function pad(){const c=(r,k)=>D.filter(([a,b])=>!((P[r+a]||[])[k+b])).length;let t=0;P.forEach((l,r)=>l.forEach((v,k)=>{if(v)t+=c(r,k)}));cells($('pad'),8,8,(r,k)=>P[r][k]?[c(r,k),'#a9bccb','칠한 칸']:['','#eef4f8','빈칸'],(r,k)=>{P[r][k]^=1;pad()});$('toy').innerHTML=`지금 모양의 둘레: <b style="font-size:26px">${t}</b>`}pad();
+$('wipe').onclick=()=>{P=P.map(l=>l.map(()=>0));pad()};
+function load(ps){$('ps').value=ps.map(p=>p.join(' ')).join('\n');const M=Math.min(100,Math.max(28,...ps.flat().map(v=>v+13))),st=ps.map((p,i)=>({n:i+1,y:0,h:`<p><b>${i+1}번째 색종이 (${p[0]}, ${p[1]})</b></p><p>100칸을 칠해요.</p>`})),E=edges(make(ps));let t=0;
+ for(let y=1;y<101;y++){const k=E.filter(e=>e[0]===y).length;if(k){t+=k;st.push({n:ps.length,y,h:`<p><b>아래에서 ${y}번째 줄</b></p><p>이 줄의 검은 칸이 가진 둘레는 ${k}개예요.</p><p>지금까지 <b>${t}</b></p>`})}}
+ st.push({n:ps.length,y:100,h:`<p>모든 줄을 다 봤어요.</p><p style="font-size:26px">출력: <b>${t}</b></p>`});stepper(st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=pic(ps.slice(0,s.n),E.filter(e=>e[0]<=s.y),M)})}
+$('ex').onclick=()=>{$('err').textContent='';load(EX)};ask(()=>{const p=nums($('ps').value);if(!p||p.length>10||!p.every(q=>q.length===2&&q.every(v=>v>=0&&v<=90)))return '한 줄에 숫자 두 개씩, 0부터 90까지 써 주세요. 색종이는 10장까지예요.';load(p)});load(EX);

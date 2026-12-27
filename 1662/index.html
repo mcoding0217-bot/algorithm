@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비숍 (정올 1662) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 1662번 비숍을 백트래킹으로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>비숍</h1>
+<p style="margin-top:12px">정올 1662번 문제예요. 대각선으로 움직이는 비숍을 서로 잡을 수 없게 가장 많이 놓아 봐요.</p>
+<p><a href="https://jungol.co.kr/problem/1662" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>비숍은 대각선으로 몇 칸이든 움직여 다른 말을 잡아요.</li><li>체스판에는 비숍을 놓을 수 없는 칸이 있어요. 그래도 그 칸을 <b>지나갈 수는 있어요</b>.</li><li>비숍끼리 서로 잡을 수 없게 놓아요. 같은 대각선에 두 개가 있으면 안 돼요.</li></ul>
+<h3>직접 놓아 보기</h3><p>흰 칸을 눌러 비숍을 놓아 보세요. 7개를 놓을 수 있나요?</p><div class="two"><div><p id="gsay" aria-live="polite" style="min-height:4em"></p><div class="btns"><button class="btn b" id="wipe">모두 치우기</button></div></div><div id="game"></div></div></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>놓을 수 있는 비숍의 <b>가장 많은 개수</b>를 출력해요. 예제의 답은 <b>7</b>이에요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>백트래킹</b>이에요. 하나씩 놓아 보다가 막히면 <b>한 걸음 되돌아가서</b> 다른 방법을 해 보는 알고리즘이에요.</p><p>여기에 <b>나누어 풀기</b>와 <b>가지치기</b>를 더해서 빠르게 만들어요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>백트래킹: 미로 찾기처럼</h3><p>미로에서 갈림길을 만나면 한쪽으로 가 봐요. 막히면 갈림길로 돌아와 다른 쪽으로 가요. 비숍도 똑같아요. <b>놓기 → 다음으로 가기 → 되돌리기</b>를 되풀이하면 모든 방법을 빠짐없이 볼 수 있어요.</p>
+<h3>나누어 풀기: 검은 칸과 흰 칸</h3><p>체스판을 두 가지 색으로 번갈아 칠해 보세요. 대각선으로 움직이면 <b>언제나 같은 색</b>만 밟아요. 파란 칸의 비숍은 노란 칸의 비숍을 절대 잡을 수 없어요. 그래서 두 색을 따로 풀고 답을 더해요.</p><div class="two"><p id="csay" aria-live="polite"></p><div id="color"></div></div>
+<h3>가지치기: 가망 없으면 그만</h3><p>지금 3개를 놓았고 앞으로 많아야 2개를 더 놓을 수 있는데, 이미 5개짜리 방법을 찾았다면? 더 해 봐도 1등을 넘을 수 없어요. 바로 그만두면 시간이 아주 많이 절약돼요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>한 색을 골라요.</li><li>그 색의 <b>↘ 대각선을 하나씩</b> 봐요. 한 대각선에는 비숍을 하나까지만 놓을 수 있어요.</li><li>놓을 수 있는 칸마다 놓아 봐요. 그 칸의 <b>↙ 대각선</b>에 비숍이 이미 있으면 놓을 수 없어요.</li><li>다음 ↘ 대각선으로 가요. 돌아오면 비숍을 치우고 다른 칸을 해 봐요.</li><li>이 대각선에 아무것도 안 놓는 방법도 해 봐요.</li><li>두 색의 가장 많은 개수를 더해 출력해요.</li></ol><div class="note"><b>대각선 번호 붙이기</b><br>↘ 대각선은 <code>열 - 행</code>이 모두 같아요.<br>↙ 대각선은 <code>행 + 열</code>이 모두 같아요.</div></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>5</code></td><td class="l">체스판은 5 × 5칸이에요. 10까지 나와요.</td></tr><tr><td class="l"><code>1 1 0 1 1</code></td><td class="l">첫 번째 행이에요. 1은 놓을 수 있는 칸, 0은 놓을 수 없는 칸이에요.</td></tr><tr><td class="l"><code>0 1 0 0 0</code><br>...</td><td class="l">나머지 행이에요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>백트래킹을 하다가 <b>1등이 바뀌는 순간</b>만 모아서 보여 줘요. 회색 칸은 놓을 수 없는 칸이에요.</p><div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 체스판 만들기</h3><p>칸을 누르면 놓을 수 있는 칸(1)과 없는 칸(0)이 바뀌어요.</p><div class="two"><div><p id="ans" aria-live="polite"></p><div class="btns" id="sizes"></div><div class="btns"><button class="btn" id="use">이 판으로 과정 보기</button><button class="btn b" id="ex">문제 예제로</button></div></div><div id="edit"></div></div></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int n, best;
+int board[10][10];
+bool used[20];      <span class="c">// ↙ 대각선에 비숍이 이미 있으면 true</span>
+
+<span class="c">// line번 ↘ 대각선에 비숍을 놓아 보기. count는 지금까지 놓은 수</span>
+void solve(int line, int count) {
+    if (line &gt; 2 * n - 2) {              <span class="c">// 마지막 대각선까지 다 봤어요</span>
+        best = max(best, count);
+        return;
+    }
+    <span class="c">// 남은 대각선마다 하나씩 다 놓아도 1등을 못 이기면 그만 (가지치기)</span>
+    int left = (2 * n - 2 - line) / 2 + 1;
+    if (count + left &lt;= best) return;
+
+    <span class="c">// ↘ 대각선에서는 (열 - 행)이 모두 같아요: line - (n - 1)</span>
+    for (int r = 0; r &lt; n; r++) {
+        int c = r + line - (n - 1);
+        if (c &lt; 0 || c &gt;= n) continue;
+        if (board[r][c] == 0 || used[r + c]) continue;
+        used[r + c] = true;              <span class="c">// 놓기</span>
+        solve(line + 2, count + 1);
+        used[r + c] = false;             <span class="c">// 되돌리기</span>
+    }
+    solve(line + 2, count);              <span class="c">// 이 대각선에는 안 놓기</span>
+}
+
+int main() {
+    cin &gt;&gt; n;
+    for (int r = 0; r &lt; n; r++)
+        for (int c = 0; c &lt; n; c++) cin &gt;&gt; board[r][c];
+
+    int answer = 0;
+    for (int color = 0; color &lt; 2; color++) {   <span class="c">// 검은 칸과 흰 칸을 따로 풀기</span>
+        best = 0;
+        solve(color, 0);
+        answer += best;
+    }
+    cout &lt;&lt; answer &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>line</code>: ↘ 대각선 번호예요. 2씩 늘리면 같은 색만 볼 수 있어요.</li><li><code>used[r + c]</code>: 그 ↙ 대각선에 비숍이 있는지 적어 둬요.</li><li><code>used[r + c] = false</code>: 돌아온 뒤에 비숍을 치우는 부분이에요. 이것이 백트래킹이에요.</li><li><code>count + left &lt;= best</code>: 1등을 이길 수 없으면 그만두는 가지치기예요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>두 색을 나누지 않고 한꺼번에 푸는 것. 크기 10에서 시간이 모자라요.</li><li>되돌리기를 빼먹는 것</li><li>0인 칸이 비숍의 길을 막는다고 생각하는 것. 이 문제에서는 지나갈 수 있어요.</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+
+const EX=['11011','01000','10101','10000','10111'].map(r=>[...r].map(Number));
+function solve(g){const n=g.length,st=[{b:[],h:'<p><b>준비</b></p><p>아직 비숍이 없어요. 파란 칸부터 풀게요.</p>'}];let done=[];
+ [0,1].forEach(co=>{let best=[];const used={};let tries=0;(function go(l,b){tries++;if(l>2*n-2){if(b.length>best.length){best=b.slice();st.push({b:[...done,...b],h:`<p><b>${co?'노란':'파란'} 칸 풀기</b></p><p>${b.length}개를 놓는 방법을 찾았어요. 새 1등이에요!</p>${co?`<p>파란 칸 ${done.length}개 + 노란 칸 ${b.length}개</p>`:''}`})}return}if(b.length+((2*n-2-l)>>1)+1<=best.length)return;for(let r=0;r<n;r++){const c=r+l-(n-1);if(c<0||c>=n||!g[r][c]||used[r+c])continue;used[r+c]=1;go(l+2,[...b,r+','+c]);used[r+c]=0}go(l+2,b)})((n-1)%2?1-co:co,[]);
+  done=[...done,...best];st.push({b:done,h:`<p><b>${co?'노란':'파란'} 칸 끝</b></p><p>${best.length}개보다 많이 놓는 방법은 없어요.</p>`})});
+ st.push({b:done,h:`<p>두 색의 답을 더해요.</p><p style="font-size:26px">출력: <b>${done.length}</b></p>`});return {st,t:done.length}}
+const draw=(el,g,b,click)=>cells(el,g.length,g.length,(r,c)=>[b.includes(r+','+c)?'♝':'',g[r][c]?(r+c)%2?'#fff0b3':'#cfe3fa':'#b7c3cd',b.includes(r+','+c)?'비숍':g[r][c]?'놓을 수 있는 칸':'놓을 수 없는 칸'],click);
+draw($('hero'),EX,solve(EX).st.slice(-1)[0].b);
+let P=[];function game(){const bad=new Set();P.forEach(p=>P.forEach(q=>{const [a,b]=p.split(',').map(Number),[c,d]=q.split(',').map(Number);if(p!==q&&(a+b===c+d||a-b===c-d))bad.add(p)}));cells($('game'),5,5,(r,c)=>{const k=r+','+c,o=P.includes(k);return [o?'♝':'',!EX[r][c]?'#b7c3cd':bad.has(k)?'#f5a592':'#f0f6fb',o?'비숍':EX[r][c]?'빈칸':'놓을 수 없는 칸']},(r,c)=>{const k=r+','+c;if(!EX[r][c])return;P=P.includes(k)?P.filter(x=>x!==k):[...P,k];game()});$('gsay').innerHTML=`비숍 <b style="font-size:24px">${P.length}개</b><br>${bad.size?'<span class="ccw">빨간 칸의 비숍은 서로 잡을 수 있어요.</span>':P.length>=7?'<span class="cw">7개, 가장 많이 놓았어요!</span>':'좋아요. 더 놓아 보세요.'}`}game();$('wipe').onclick=()=>{P=[];game()};
+const col=(r,c)=>{cells($('color'),5,5,(a,b)=>[a===r&&b===c?'♝':Math.abs(a-r)===Math.abs(b-c)?'●':'',(a+b)%2?'#fff0b3':'#cfe3fa',Math.abs(a-r)===Math.abs(b-c)?'비숍이 갈 수 있는 칸':(a+b)%2?'노란 칸':'파란 칸'],col);$('csay').innerHTML=`칸을 눌러 비숍을 옮겨 보세요. ●는 갈 수 있는 칸이에요. 지금은 모두 <b>${(r+c)%2?'노란':'파란'} 칸</b>이에요.`};col(2,2);
+let g=EX.map(r=>r.slice());const load=()=>{const h=g.map(r=>r.slice());stepper(solve(h).st,s=>{$('say').innerHTML=s.h;draw($('map'),h,s.b)})};
+function edit(){$('ans').innerHTML=`이 판의 답: <b style="font-size:26px">${solve(g).t}</b>`;draw($('edit'),g,[],(r,c)=>{g[r][c]^=1;edit()})}
+[3,4,5,6,7,8].forEach(n=>{const b=document.createElement('button');b.className='btn b';b.textContent=n+'칸';b.onclick=()=>{g=Array.from({length:n},()=>Array(n).fill(1));edit()};$('sizes').append(b)});
+$('use').onclick=load;$('ex').onclick=()=>{g=EX.map(r=>r.slice());edit();load()};edit();load();
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>

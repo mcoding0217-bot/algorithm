@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>양팔저울 (정올 1813) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 1813번 양팔저울을 부등식과 글자 없애기(소거)로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>양팔저울</h1>
+<p style="margin-top:12px">정올 1813번 문제예요. 추의 무게를 몰라도, 저울 실험 결과만 보고 어느 쪽이 무거운지 알아맞혀요.</p>
+<p><a href="https://jungol.co.kr/problem/1813" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>A그램, B그램, 1그램짜리 추가 있어요. A와 B가 몇 그램인지는 <b>몰라요</b>. 3.5처럼 소수일 수도 있어요.</li><li>저울 실험 결과가 몇 개 있어요. 어느 쪽이 무거웠는지 알려 줘요.</li><li>새 문제 5개를 저울 없이, 실험 결과만 보고 맞혀요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><div class="scroll"><table><tr><th>출력</th><th class="l">뜻</th></tr><tr><td><b>&gt;</b></td><td class="l">왼쪽이 언제나 무거워요.</td></tr><tr><td><b>&lt;</b></td><td class="l">오른쪽이 언제나 무거워요.</td></tr><tr><td><b>?</b></td><td class="l">둘 다 될 수 있어서 알 수 없어요.</td></tr></table></div></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><div class="scroll"><table><tr><th class="l">알고리즘</th><th class="l">이 문제에서 하는 일</th></tr><tr><td class="l"><b>반대로 가정하기</b></td><td class="l">'왼쪽이 무겁다'와 '오른쪽이 무겁다'를 하나씩 믿어 보고, 말이 되는지 확인해요.</td></tr><tr><td class="l"><b>글자 없애기</b><br>(푸리에-모츠킨 소거법)</td><td class="l">식을 더해서 B를 없애고 A를 없애요. 숫자만 남으면 말이 되는지 바로 알 수 있어요.</td></tr></table></div></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>저울을 식으로 바꾸기</h3><p>왼쪽 추는 더하고 오른쪽 추는 빼요. 양쪽에 똑같이 있는 추는 없어져요. 결과가 <b>0보다 크면 왼쪽이 무거운 것</b>이에요.</p><div class="note">[A, A, B, 1, 1] &gt; [A, A, A, 1, 1, 1]<br>양쪽에서 A 두 개와 1 두 개를 빼면: [B] &gt; [A, 1]<br>식으로 쓰면: <b>B - A - 1 &gt; 0</b></div>
+<h3>믿어 보고 따져 보기</h3><p>탐정처럼 생각해요. 'A가 범인이라면?' 하고 믿어 봤더니 말이 안 되는 일이 생기면, A는 범인이 아니에요.</p><p>예제의 첫 문제 [A]와 [B, 1]이에요. <b>왼쪽이 무겁다</b>고 믿어 볼게요.</p>
+<div class="scroll"><table><tr><td class="l">믿어 본 식</td><td>A - B - 1 &gt; 0</td></tr><tr><td class="l">실험 결과 2</td><td>B - A - 1 &gt; 0</td></tr><tr class="on"><td class="l"><b>두 식을 더하면</b></td><td><b>-2 &gt; 0</b></td></tr></table></div><p>-2가 0보다 크다니, 말이 안 돼요! 그래서 왼쪽은 무거울 수 없어요. 답은 <b>&lt;</b>예요.</p>
+<h3>글자 없애기</h3><p>0보다 큰 두 수를 더하면 언제나 0보다 커요. 그래서 +B가 있는 식과 -B가 있는 식을 더하면 B가 사라져요. 개수가 다르면 먼저 몇 배를 해서 맞춰요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>실험 결과를 모두 '~ &gt; 0' 모양의 식으로 바꿔요. 오른쪽이 무거웠으면 양쪽을 바꿔서 써요.</li><li>추의 무게는 0보다 크니까 <b>A &gt; 0</b>, <b>B &gt; 0</b>도 넣어요.</li><li>문제마다 '왼쪽이 무겁다'는 식을 넣고 말이 되는지 확인해요.<ul><li>+B와 -B가 있는 식을 모두 짝지어 더해서 B를 없애요.</li><li>+A와 -A가 있는 식을 모두 짝지어 더해서 A를 없애요.</li><li>남은 숫자가 하나라도 0 이하면 말이 안 돼요.</li></ul></li><li>'오른쪽이 무겁다'도 똑같이 확인해요.</li><li>왼쪽만 말이 되면 &gt;, 오른쪽만 말이 되면 &lt;, 둘 다 되면 ?예요.</li></ol><div class="note">덧셈과 곱셈만 쓰니까 정수로 정확하게 계산할 수 있어요.</div></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>2</code></td><td class="l">실험 결과가 2개예요.</td></tr><tr><td class="l"><code>B B &lt; A A B 1 1 $</code></td><td class="l">왼쪽에 B 두 개, 오른쪽에 A 두 개, B 한 개, 1그램 두 개를 올렸더니 오른쪽이 무거웠어요. <code>$</code>는 줄의 끝이에요.</td></tr><tr><td class="l"><code>A | B 1 $</code></td><td class="l">물어보는 문제예요. <code>|</code>가 왼쪽과 오른쪽을 나눠요. 언제나 5개예요.</td></tr></table></div><p>실험은 10개까지, 한쪽에 올리는 추는 1,000개까지예요.</p></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>가로가 A의 무게, 세로가 B의 무게예요. 색칠된 곳이 실험 결과에 맞는 무게예요. <span class="cw">파란 곳은 왼쪽이 무거운 경우</span>, <span class="ccw">빨간 곳은 오른쪽이 무거운 경우</span>예요.</p><div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div class="pic" id="map"></div></div>
+<h3>내 문제로 해 보기</h3><p>예제의 실험 결과 2개로 새 문제를 풀어 봐요. A, B, 1을 띄어쓰기로 나눠 써요.</p><form id="f"><label>왼쪽 접시<input id="il" value="A A"></label><label>오른쪽 접시<input id="ir" value="B 1"></label><p class="err" id="err" role="alert"></p><div class="btns"><button class="btn">알아맞히기</button></div></form><p id="my" aria-live="polite"></p><div class="pic" id="mymap" style="max-width:320px"></div></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+<span class="c">// a * A + b * B + c &gt; 0 이라는 뜻의 식</span>
+struct Rule { long long a, b, c; };
+
+<span class="c">// 한 줄을 읽어 (왼쪽 추 - 오른쪽 추)로 정리하기</span>
+Rule readLine(char&amp; sign) {
+    Rule r = {0, 0, 0};
+    int side = 1;                  <span class="c">// 왼쪽은 +1, 오른쪽은 -1</span>
+    char ch;
+    while (cin &gt;&gt; ch &amp;&amp; ch != '$') {
+        if (ch == 'A') r.a += side;
+        else if (ch == 'B') r.b += side;
+        else if (ch == '1') r.c += side;
+        else { sign = ch; side = -1; }   <span class="c">// &lt;, &gt;, | 를 만나면 오른쪽 시작</span>
+    }
+    return r;
+}
+
+Rule flip(Rule r) {                <span class="c">// 양쪽 접시 바꾸기</span>
+    r.a = -r.a; r.b = -r.b; r.c = -r.c;
+    return r;
+}
+
+<span class="c">// 모든 식을 한꺼번에 만족하는 A와 B가 있을까?</span>
+bool possible(const vector&lt;Rule&gt;&amp; rules) {
+    <span class="c">// 1. B 없애기: B가 +인 식과 -인 식을 짝지어 더하기</span>
+    vector&lt;Rule&gt; onlyA;
+    for (size_t i = 0; i &lt; rules.size(); i++) {
+        if (rules[i].b == 0) onlyA.push_back(rules[i]);
+        if (rules[i].b &lt;= 0) continue;
+        for (size_t j = 0; j &lt; rules.size(); j++) {
+            if (rules[j].b &gt;= 0) continue;
+            long long p = -rules[j].b, q = rules[i].b;
+            Rule r = { rules[i].a * p + rules[j].a * q, 0,
+                       rules[i].c * p + rules[j].c * q };
+            onlyA.push_back(r);
+        }
+    }
+    <span class="c">// 2. A 없애기: 남은 숫자가 0보다 크지 않으면 말이 안 돼요</span>
+    for (size_t i = 0; i &lt; onlyA.size(); i++) {
+        if (onlyA[i].a == 0 &amp;&amp; onlyA[i].c &lt;= 0) return false;
+        if (onlyA[i].a &lt;= 0) continue;
+        for (size_t j = 0; j &lt; onlyA.size(); j++) {
+            if (onlyA[j].a &gt;= 0) continue;
+            long long p = -onlyA[j].a, q = onlyA[i].a;
+            if (onlyA[i].c * p + onlyA[j].c * q &lt;= 0) return false;
+        }
+    }
+    return true;
+}
+
+int main() {
+    int k;
+    cin &gt;&gt; k;
+    vector&lt;Rule&gt; rules;
+    Rule plusA = {1, 0, 0}, plusB = {0, 1, 0};
+    rules.push_back(plusA);        <span class="c">// 추의 무게는 0보다 커요</span>
+    rules.push_back(plusB);
+
+    char sign = '&gt;';
+    for (int i = 0; i &lt; k; i++) {
+        Rule r = readLine(sign);
+        rules.push_back(sign == '&gt;' ? r : flip(r));
+    }
+
+    for (int i = 0; i &lt; 5; i++) {
+        Rule q = readLine(sign);
+        rules.push_back(q);                  <span class="c">// 왼쪽이 무겁다고 해 보기</span>
+        bool leftOk = possible(rules);
+        rules.back() = flip(q);              <span class="c">// 오른쪽이 무겁다고 해 보기</span>
+        bool rightOk = possible(rules);
+        rules.pop_back();
+
+        if (leftOk &amp;&amp; !rightOk) cout &lt;&lt; "&gt;\n";
+        else if (!leftOk &amp;&amp; rightOk) cout &lt;&lt; "&lt;\n";
+        else cout &lt;&lt; "?\n";
+    }
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>Rule</code>: a × A + b × B + c &gt; 0이라는 식을 숫자 세 개로 적은 거예요.</li><li><code>readLine</code>: <code>$</code>가 나올 때까지 읽으며 왼쪽은 +1, 오른쪽은 -1을 해요.</li><li><code>possible</code>: B를 없애고 A를 없앤 뒤, 말이 되는지 알려 줘요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>A &gt; 0, B &gt; 0을 빼먹는 것. 예제의 세 번째 문제가 틀려요.</li><li>A와 B를 정수라고 생각하고 하나씩 넣어 보는 것. 소수일 수 있어요.</li><li>정답이 하나로 정해지지 않으면 ?를 출력해야 해요.</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+
+const G=[[2,-1,2],[-1,1,-1]],Q=[['A','B 1'],['A A B','B B'],['A A A A A A 1 1 1','A B'],['A A B 1 1','A 1'],['B B A A A','B 1 1']];
+const rule=(l,r)=>{const o=[0,0,0];l.split(/\s+/).filter(Boolean).forEach(c=>o['AB1'.indexOf(c)]++);r.split(/\s+/).filter(Boolean).forEach(c=>o['AB1'.indexOf(c)]--);return o};
+function possible(R){const o=R.filter(r=>!r[1]);R.forEach(p=>R.forEach(q=>{if(p[1]>0&&q[1]<0)o.push([p[0]*-q[1]+q[0]*p[1],0,p[2]*-q[1]+q[2]*p[1]])}));return o.every(p=>p[0]||p[2]>0)&&o.every(p=>o.every(q=>!(p[0]>0&&q[0]<0)||p[2]*-q[0]+q[2]*p[0]>0))}
+const judge=q=>{const B=[[1,0,0],[0,1,0],...G],L=possible([...B,q]),R=possible([...B,q.map(v=>-v)]);return [L,R,L&&!R?'&gt;':!L&&R?'&lt;':'?']};
+function map(n,q){const M=6,S=48,k=M/S;let s='';for(let i=0;i<S;i++)for(let j=0;j<S;j++){const a=(i+.5)*k,b=(j+.5)*k;if(!G.slice(0,n).every(g=>g[0]*a+g[1]*b+g[2]>0))continue;const v=q?q[0]*a+q[1]*b+q[2]:0;s+=`<rect x="${i*k}" y="${M-(j+1)*k}" width="${k+.01}" height="${k+.01}" fill="${!q?'#ffe07a':v>0?'#8dbcf0':'#f5a592'}"/>`}
+ return `<svg viewBox="-.9 -.4 ${M+1.3} ${M+1.5}" role="img" aria-label="A와 B의 무게로 가능한 곳"><rect width="${M}" height="${M}" fill="#f3f7fa"/>${s}<path d="M0 0V${M}H${M}" fill="none" stroke="#1c2b3a" stroke-width=".05"/><g font-size=".34" fill="#1c2b3a" text-anchor="middle">${[1,2,3,4,5].map(v=>`<text x="${v}" y="${M+.42}">${v}</text><text x="-.28" y="${M-v+.12}">${v}</text>`).join('')}<text x="${M/2}" y="${M+.9}">A의 무게</text><text x="-.35" y="-.08">B</text></g></svg>`}
+const sc=(t,l,r)=>{const box=(s,x,y)=>`<rect x="${x-46}" y="${y-13}" width="92" height="24" rx="6" fill="#dcebff"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#1c2b3a">${s}</text>`;return `<svg viewBox="0 0 240 150" role="img" aria-label="기울어진 양팔저울"><path d="M120 60V130M85 132H155" stroke="#b98a5a" stroke-width="8" stroke-linecap="round"/><path d="M58 ${60+t}L182 ${60-t}" stroke="#1c2b3a" stroke-width="5" stroke-linecap="round"/>${box(l,58,40+t)}${box(r,182,40-t)}</svg>`};
+$('hero').innerHTML=sc(-16,'B B','A A B 1 1');
+const nice=q=>{const t=[[q[0],'A'],[q[1],'B'],[q[2],'']].filter(v=>v[0]).map(([v,n],i)=>(v<0?(i?' - ':'-'):i?' + ':'')+(Math.abs(v)===1&&n?'':Math.abs(v))+n).join('');return t||'0'};
+const st=[{n:0,h:'<p><b>처음</b></p><p>A와 B가 0보다 크다는 것만 알아요. 모든 곳이 가능해요.</p>'},{n:1,h:`<p><b>실험 결과 1</b></p><p>B B &lt; A A B 1 1</p><p>식: ${nice(G[0])} &gt; 0</p>`},{n:2,h:`<p><b>실험 결과 2</b></p><p>A A B 1 1 &gt; A A A 1 1 1</p><p>식: ${nice(G[1])} &gt; 0</p><p>두 결과에 모두 맞는 무게만 남았어요.</p>`}],ans=[];
+const tell=(l,r)=>{const q=rule(l,r),[L,R,a]=judge(q);return [q,a,`<p>왼쪽 - 오른쪽 = ${nice(q)}</p><p>왼쪽이 무겁다고 믿으면: <b>${L?'말이 돼요':'말이 안 돼요'}</b><br>오른쪽이 무겁다고 믿으면: <b>${R?'말이 돼요':'말이 안 돼요'}</b></p><p>답: <b style="font-size:24px">${a}</b></p>`]};
+Q.forEach(([l,r],i)=>{const [q,a,h]=tell(l,r);ans.push(a);st.push({n:2,q,h:`<p><b>문제 ${i+1}: ${l} | ${r}</b></p>${h}`})});st.push({n:2,h:`<p>다섯 문제를 모두 풀었어요.</p><p style="font-size:24px">출력: <b>${ans.join(' &nbsp; ')}</b></p><p>한 줄에 하나씩 출력해요.</p>`});
+stepper(st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=map(s.n,s.q)});
+ask(()=>{const c=i=>$(i).value.toUpperCase().trim(),l=c('il'),r=c('ir'),ok=s=>/^[AB1](\s+[AB1])*$/.test(s)&&s.length<60;if(!ok(l)||!ok(r))return 'A, B, 1만 띄어쓰기로 나눠서 써 주세요.';const q=rule(l,r);if(!q.some(v=>v))return '양쪽이 똑같아서 저울이 평평해요. 다르게 올려 주세요.';const t=tell(l,r);$('my').innerHTML=t[2];$('mymap').innerHTML=map(2,q)});
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>

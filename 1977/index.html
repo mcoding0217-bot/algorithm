@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계란 (정올 1977) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 1977번 계란을 그리디와 시뮬레이션으로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>계란</h1>
+<p style="margin-top:12px">정올 1977번 문제예요. 바구니 네 개에 나뉜 계란을 한 바구니에 모아요. 한 번에 두 바구니에서 하나씩 꺼내 다른 바구니에 담아요.</p>
+<p><a href="https://jungol.co.kr/problem/1977" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>바구니 네 개에 계란이 나뉘어 있어요.</li><li>한 번 작업할 때, <b>서로 다른 두 바구니</b>에서 계란을 하나씩 꺼내요.</li><li>꺼낸 계란 두 개를 <b>다른 바구니 하나</b>에 담아요. 꺼낸 바구니에는 담을 수 없어요.</li><li>모든 계란을 한 바구니에 모아요.</li></ul>
+<h3>직접 해 보기</h3><p>꺼낼 바구니 두 개를 누르고, 담을 바구니를 눌러요.</p><div class="btns" id="bs"></div><p id="gsay" aria-live="polite" style="min-height:3.5em"></p><div class="btns"><button class="btn" id="again">다시 하기</button></div></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>처음부터 한 바구니에 다 모일 때까지, <b>바구니의 모습을 한 줄씩</b> 모두 출력해요. 작업 횟수가 적을수록 좋아요.</p><p>답은 여러 가지예요. 규칙을 지키고 횟수가 충분히 적으면 정답이에요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><div class="scroll"><table><tr><th class="l">알고리즘</th><th class="l">이 문제에서 하는 일</th></tr><tr><td class="l"><b>그리디</b> (욕심쟁이 방법)</td><td class="l">지금 상황에서 가장 좋은 작업을 골라요.</td></tr><tr><td class="l"><b>시뮬레이션</b></td><td class="l">고른 작업을 그대로 따라 하며 모습을 적어요.</td></tr><tr><td class="l"><b>완전 탐색</b></td><td class="l">어느 바구니에 모을지, 첫 작업을 무엇으로 할지 모두 해 보고 가장 짧은 것을 골라요.</td></tr></table></div></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><p>모을 바구니를 <b>목표 바구니</b>라고 해요. 가장 좋은 작업은 다른 두 바구니에서 하나씩 꺼내 목표에 <b>두 개를 담는 것</b>이에요. 그런데 바로 못 하는 때가 두 가지 있어요.</p>
+<h3>문제 1: 남은 계란이 홀수예요</h3><p>한 번에 두 개씩 담으니까, 목표 밖의 계란이 홀수면 하나가 남아요. 그럴 때는 목표에서 하나를 잠깐 꺼내 써요. 목표 밖의 계란이 하나 늘어서 <b>짝수</b>가 돼요.</p>
+<h3>문제 2: 한 바구니에만 너무 많아요</h3><p>바구니 a에 5개, b에 1개, c에 0개가 있어요. a와 b에서 꺼내면 b가 금방 비어서 a의 짝이 없어요. 그래서 <b>a의 계란을 나눠</b> 다른 바구니에 옮겨 둬요. a가 나머지 둘의 합보다 많지 않으면 끝까지 짝지을 수 있어요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><p>목표가 아닌 바구니를 많은 순서로 a, b, c라고 해요. 목표에 다 모일 때까지 되풀이해요.</p><ol><li>a + b + c가 <b>홀수</b>고 목표에 계란이 있으면: 목표와 a에서 꺼내 c에 담아요.</li><li>a가 b + c보다 <b>많으면</b>: a와 b에서 꺼내 c에 담아요. b가 비었으면 목표와 a에서 꺼내 b에 담아요.</li><li>둘 다 아니면: a와 b에서 꺼내 <b>목표에 담아요</b>.</li></ol>
+<p>네 바구니를 한 번씩 목표로 해 봐요. 또 첫 작업도 할 수 있는 것을 모두 해 봐요. 그중 <b>가장 짧은 방법</b>을 출력해요.</p><div class="note">첫 작업까지 해 보는 까닭은 특별한 경우가 있어서예요. 계란이 (4, 1, 0, 0)일 때 규칙만 따르면 5번인데, 첫 작업을 잘 고르면 4번에 끝나요.</div></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4</code></td><td class="l">채점할 때 쓰는 작업 횟수 기준이에요. 가장 짧은 방법을 찾으니까 우리는 읽기만 하고 쓰지 않아요.</td></tr><tr><td class="l"><code>3 1 0 0</code></td><td class="l">바구니마다 든 계란의 수예요.</td></tr></table></div><p>계란은 모두 합쳐 4개부터 3,000개까지예요.</p></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>노란 바구니에서 꺼내 초록 바구니에 담아요.</p><div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div class="pic" id="map"></div></div><h3>출력할 내용</h3><div id="out" class="scroll" style="font-family:Consolas,monospace"></div>
+<h3>내 계란으로 해 보기</h3><form id="f"><label>바구니 네 개의 계란 수 (띄어쓰기로 구분, 합 4~40)<input id="ps"></label><p class="err" id="err" role="alert"></p><div class="btns"><button class="btn">이 숫자로 시작</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+typedef vector&lt;int&gt; State;   <span class="c">// 바구니 네 개에 든 계란 수</span>
+
+<span class="c">// x와 y에서 하나씩 꺼내 z에 두 개 담기</span>
+void work(State&amp; s, int x, int y, int z) {
+    s[x]--;
+    s[y]--;
+    s[z] += 2;
+}
+
+<span class="c">// t번 바구니에 모두 모으기. 지나온 상태를 path에 적고, 막히면 false</span>
+bool collect(State s, int t, vector&lt;State&gt;&amp; path) {
+    while (true) {
+        <span class="c">// 나머지 세 바구니를 계란이 많은 순서 a, b, c로 정하기</span>
+        int o[3], k = 0;
+        for (int i = 0; i &lt; 4; i++) if (i != t) o[k++] = i;
+        for (int i = 0; i &lt; 2; i++)
+            for (int j = 0; j &lt; 2 - i; j++)
+                if (s[o[j]] &lt; s[o[j + 1]]) swap(o[j], o[j + 1]);
+        int a = o[0], b = o[1], c = o[2];
+        int rest = s[a] + s[b] + s[c];   <span class="c">// 아직 못 모은 계란</span>
+        if (rest == 0) return true;
+
+        if (rest % 2 == 1 &amp;&amp; s[t] &gt; 0) work(s, t, a, c);   <span class="c">// 홀수면 짝수로 만들기</span>
+        else if (s[a] &gt; s[b] + s[c]) {                     <span class="c">// a가 너무 많으면 나누기</span>
+            if (s[b] &gt; 0) work(s, a, b, c);
+            else if (s[t] &gt; 0) work(s, t, a, b);
+            else return false;
+        }
+        else if (s[b] &gt; 0) work(s, a, b, t);               <span class="c">// 두 개씩 모으기</span>
+        else return false;
+        path.push_back(s);
+    }
+}
+
+int main() {
+    int k;
+    cin &gt;&gt; k;
+    State start(4);
+    for (int i = 0; i &lt; 4; i++) cin &gt;&gt; start[i];
+
+    vector&lt;State&gt; best;
+    bool found = false;
+    <span class="c">// 첫 작업을 모두 해 보고(x == y면 첫 작업 없이), 모을 바구니도 모두 해 보기</span>
+    for (int x = 0; x &lt; 4; x++)
+        for (int y = x; y &lt; 4; y++)
+            for (int z = 0; z &lt; 4; z++) {
+                State s = start;
+                vector&lt;State&gt; first(1, start);
+                if (x == y) {
+                    if (x &gt; 0 || z &gt; 0) continue;   <span class="c">// 첫 작업 없이는 한 번만</span>
+                } else {
+                    if (z == x || z == y || s[x] == 0 || s[y] == 0) continue;
+                    work(s, x, y, z);
+                    first.push_back(s);
+                }
+                for (int t = 0; t &lt; 4; t++) {
+                    vector&lt;State&gt; path = first;
+                    if (!collect(s, t, path)) continue;
+                    if (!found || path.size() &lt; best.size()) {
+                        best = path;
+                        found = true;
+                    }
+                }
+            }
+
+    for (size_t i = 0; i &lt; best.size(); i++)
+        cout &lt;&lt; best[i][0] &lt;&lt; " " &lt;&lt; best[i][1] &lt;&lt; " "
+             &lt;&lt; best[i][2] &lt;&lt; " " &lt;&lt; best[i][3] &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>work(s, x, y, z)</code>: x와 y에서 하나씩 꺼내 z에 두 개를 담아요.</li><li><code>collect</code>: 목표 바구니 t에 다 모일 때까지 규칙을 따라 해요.</li><li><code>path</code>: 지나온 모습을 차례로 적은 목록이에요.</li><li><code>best</code>: 지금까지 찾은 가장 짧은 방법이에요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>처음 모습을 출력하지 않는 것</li><li>빈 바구니에서 꺼내는 것</li><li>처음부터 한 바구니에 다 모여 있는 경우를 잊는 것. 그때는 처음 모습만 출력해요.</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+
+const EX=[3,1,0,0];
+const pic=(s,from=[],to=-1)=>`<svg viewBox="0 0 200 215" role="img" aria-label="바구니의 계란 ${s.join(', ')}개">${s.map((n,i)=>{const x=i%2*100+8,y=(i>>1)*106+4,k=Math.min(n,20);return `<rect x="${x}" y="${y}" width="84" height="80" rx="14" fill="${from.includes(i)?'#ffe88f':i===to?'#bfe3cb':'#f3e3cf'}"/>${Array.from({length:k},(_,j)=>`<ellipse cx="${x+12+j%5*15}" cy="${y+14+(j/5|0)*17}" rx="5.4" ry="7" fill="#fff" stroke="#c79a63" stroke-width="1.4"/>`).join('')}<text x="${x+42}" y="${y+96}" font-size="14" font-weight="700" text-anchor="middle" fill="#1c2b3a">${n}개</text>`}).join('')}</svg>`;
+$('hero').innerHTML=pic(EX);
+let G,S,cnt;function game(m){$('bs').innerHTML='';G.forEach((n,i)=>{const b=document.createElement('button');b.className='btn '+(S.includes(i)?'':'b');b.textContent=`${i+1}번 바구니: ${n}개`;b.onclick=()=>{if(S.includes(i))S=S.filter(x=>x!==i);else if(S.length<2){if(!G[i])return game('빈 바구니에서는 꺼낼 수 없어요.');S.push(i)}else{G[S[0]]--;G[S[1]]--;G[i]+=2;S=[];cnt++}game()};$('bs').append(b)});
+ const end=G.filter(x=>x).length===1;$('gsay').innerHTML=m||(end?`<span class="cw">${cnt}번 만에 모았어요!</span>${cnt===3?' 가장 적은 횟수예요.':' 3번 만에도 할 수 있어요.'}`:`${S.length<2?`꺼낼 바구니를 ${2-S.length}개 더 골라요.`:'이제 담을 바구니를 골라요.'} 지금까지 ${cnt}번 했어요.`)}
+$('again').onclick=()=>{G=EX.slice();S=[];cnt=0;game()};$('again').click();
+function collect(s,t,path){s=s.slice();for(;;){const [a,b,c]=[0,1,2,3].filter(i=>i!==t).sort((x,y)=>s[y]-s[x]),r=s[a]+s[b]+s[c];if(!r)return path;let w,m;if(r%2&&s[t]){w=[t,a,c];m=`목표 밖의 계란이 ${r}개, 홀수예요. 목표에서 하나 꺼내 짝수로 만들어요.`}else if(s[a]>s[b]+s[c]){m=`${a+1}번 바구니에 너무 많아서 나눠 담아요.`;if(s[b])w=[a,b,c];else if(s[t])w=[t,a,b];else return null}else if(s[b]){w=[a,b,t];m='두 바구니에서 하나씩 꺼내 목표에 담아요.'}else return null;s[w[0]]--;s[w[1]]--;s[w[2]]+=2;path.push({s:s.slice(),w,m})}}
+function solve(z){let best=null,T;const go=(s,p)=>{for(let t=0;t<4;t++){const r=collect(s,t,p.slice());if(r&&(!best||r.length<best.length)){best=r;T=t}}};go(z,[]);for(let x=0;x<4;x++)for(let y=x+1;y<4;y++)for(let c=0;c<4;c++)if(c!==x&&c!==y&&z[x]&&z[y]){const s=z.slice();s[x]--;s[y]--;s[c]+=2;go(s,[{s,w:[x,y,c],m:'첫 작업을 모두 해 보고 고른 가장 좋은 첫 작업이에요.'}])}return [best,T]}
+function load(z){$('ps').value=z.join(' ');const [b,T]=solve(z),st=[{s:z,w:[],h:`<p><b>처음 모습</b></p><p>모두 해 보니 ${T+1}번 바구니를 목표로 하면 ${b.length}번으로 가장 짧아요.</p>`},...b.map((p,i)=>({...p,h:`<p><b>${i+1}번째 작업</b></p><p>${p.m}</p><p>${p.w[0]+1}번과 ${p.w[1]+1}번에서 꺼내 ${p.w[2]+1}번에 담아요.</p>`})),{s:b.length?b[b.length-1].s:z,w:[],h:`<p>한 바구니에 다 모았어요.</p><p style="font-size:22px">작업 <b>${b.length}번</b>. 아래처럼 처음 모습까지 ${b.length+1}줄을 출력해요.</p>`}];
+ stepper(st,(k,i)=>{$('say').innerHTML=k.h;$('map').innerHTML=pic(k.s,k.w.slice(0,2),k.w[2]);$('out').innerHTML=st.slice(0,Math.min(i,b.length)+1).map(q=>q.s.join(' ')).join('<br>')})}
+$('ex').onclick=()=>{$('err').textContent='';load(EX)};ask(()=>{const p=nums($('ps').value);if(!p||p.length>1||p[0].length!==4||p[0].some(v=>v<0))return '0 이상의 정수 네 개를 써 주세요.';const t=p[0].reduce((a,b)=>a+b);if(t<4||t>40)return '계란의 합은 4개부터 40개까지로 해 주세요.';load(p[0])});load(EX);
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>

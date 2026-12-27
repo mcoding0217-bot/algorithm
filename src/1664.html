@@ -127,7 +127,7 @@ for(let i=0;i<7;i++){const b=document.createElement('button');b.className='btn b
 let S,K,k;
 function load(n,kk,a){K=kk;k=0;S=[];let N=n,w=1,got=0,p=make(kk,a),r=make(kk,[0]);
  const put=(h,hr,hp)=>S.push({h,r,p,w,got,hr,hp});
- put(`<p><b>준비</b></p><p>N = ${n}이에요. <code>power</code>에는 1번 돌린 표, <code>result</code>에는 0번 돌린 표를 넣어요.</p>`);
+ put(`<p><b>준비: N = ${n}</b></p><p><code>power</code>에는 1번 돌린 표, <code>result</code>에는 0번 돌린 표를 넣어요.</p>`);
  while(N>0){
   if(N%2){r=join(r,p);got+=w;put(`<p><b>N = ${N}, 홀수예요</b></p><p><code>result</code>에 ${w}번 표를 합쳐요. 이제 <code>result</code>는 ${got}번 돌린 표예요.</p>`,1)}
   else put(`<p><b>N = ${N}, 짝수예요</b></p><p><code>result</code>는 그대로 둬요.</p>`);
