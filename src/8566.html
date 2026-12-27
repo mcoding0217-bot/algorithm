@@ -1,0 +1,18 @@
+TITLE: 허수아비
+DESC: 정올 8566번 허수아비(2025 KOI) 문제를 그리디와 우선순위 큐로 푸는 방법을 그림으로 설명해요.
+LEAD: 2025 KOI 1차 초등 3번이에요. 허수아비를 가장 적게 세워서 화살을 막아 봐요.
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>화살이 힘 P로 날아와요.</li><li>자리마다 허수아비를 하나씩 세울 수 있어요. 자리마다 <b>방어력</b>이 정해져 있어요.</li><li>화살은 허수아비를 뚫을 때마다 방어력만큼 힘이 줄어요. 힘이 방어력 이하면 멈춰요.</li><li>쉽게 말하면, 세운 허수아비의 <b>방어력 합이 P 이상</b>이면 화살이 멈춰요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>1번 자리까지만 쓸 때, 2번 자리까지 쓸 때, ... N번 자리까지 쓸 때마다 <b>필요한 허수아비의 가장 적은 수</b>를 출력해요. 막을 수 없으면 -1이에요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>그리디(욕심쟁이)</b>와 <b>우선순위 큐</b>예요. 우선순위 큐는 물건을 아무렇게나 넣어도 <b>가장 작은 것</b>을 바로 꺼내 주는 신기한 상자예요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>튼튼한 것부터!</h3><p>적은 수로 막으려면 가장 튼튼한 허수아비부터 쓰면 돼요. 이것이 그리디예요.</p><h3>상자에 튼튼한 것만 남겨요</h3><p>자리가 하나 늘 때마다 새 허수아비를 상자에 넣어요. 그다음 <b>가장 약한 것</b>을 빼도 막을 수 있는지 봐요. 막을 수 있으면 빼요. 몇 번이고 되풀이해요.</p><h3>뺀 것이 나중에 필요하지 않을까요?</h3><p>괜찮아요. 더 튼튼한 것들만으로 벌써 막을 수 있어요. 자리가 늘어나면 더 튼튼한 것이 생길 뿐이라, 약한 것을 다시 쓸 일은 없어요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>새 허수아비를 상자에 넣고 합에 더해요.</li><li>합에서 가장 약한 것을 빼도 P 이상이면 꺼내 버려요.</li><li>더 뺄 수 없을 때까지 해요.</li><li>합이 P 이상이면 상자 속 개수가 답이에요.</li><li>합이 P보다 작으면 -1이에요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>5 10</code></td><td class="l">자리는 5개, 화살의 힘 P는 10이에요.</td></tr><tr><td class="l"><code>3 6 1 1 10</code></td><td class="l">1번 자리부터 5번 자리까지의 방어력이에요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>초록 칸이 상자에 있는 허수아비, 노란 칸이 방금 넣은 허수아비, 빨간 칸이 이번에 뺀 허수아비예요.</p>
+<!--play 첫 줄에 자리 수(12까지)와 화살의 힘, 둘째 줄에 방어력을 써요.--></section>
+<!--notes-->
+<h3>코드 읽기</h3><ul><li><code>priority_queue&lt;..., greater&lt;...&gt; &gt;</code>: 가장 작은 수가 맨 위에 오는 상자예요.</li><li><code>box.top()</code>: 가장 약한 허수아비예요. <code>box.pop()</code>은 꺼내 버려요.</li><li><code>sum</code>: 상자 속 방어력의 합이에요.</li><li><code>readNum()</code>: 숫자를 빠르게 읽는 함수예요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>합을 <code>int</code>에 담는 것. 합이 아주 커질 수 있어서 <code>long long</code>이 좋아요.</li><li>자리마다 처음부터 다시 정렬하는 것. 자리가 50만 개라 시간이 모자라요.</li></ul>
+<!--js-->
+play('5 10\n3 6 1 1 10',p=>{const [h,a]=p;if(p.length!==2||h.length!==2||a.length!==h[0])return M1;const [n,P]=h;if(n>12)return '자리는 12개까지 해 볼 수 있어요.';if(!within([...a,P],1,9999999))return '방어력과 힘은 1 이상이에요.';
+ let bx=[],s=0;const o=[],out=[],st=a.map((x,i)=>{bx.push(i);s+=x;const rm=[],s0=s;for(;;){const k=bx.reduce((u,v)=>a[v]<a[u]?v:u);if(s-a[k]<P)break;s-=a[k];bx=bx.filter(v=>v!==k);rm.push(k);out.push(k)}const r=s>=P?bx.length:-1;o.push(r);const B=[...bx];
+  return {h:`<p><b>${i+1}번 자리까지 쓸 때</b></p><p>방어력 ${x}짜리를 넣어요. 합: ${s0}</p><p>${rm.length?`약한 ${rm.map(k=>a[k]).join(', ')}을(를) 빼도 막을 수 있어요. 합: ${s}`:s>=P?'하나라도 빼면 못 막아요.':`합이 ${P}보다 작아서 못 막아요.`}</p><p class="big">답: <b>${r}</b></p>`,v:tiles(a,(v,j)=>[rm.includes(j)?C.r:B.includes(j)?j===i?C.y:C.g:'#f3f7fa',j>i?'아직':rm.includes(j)?'빼기':B.includes(j)?'상자':'버림'])}});
+ st.push({h:`<p>모두 구했어요!</p><p class="big">출력: <b>${o.join(' ')}</b></p>`,v:tiles(a,(v,j)=>[C.b,'답 '+o[j]])});return {st,out:o.join(' ')}},2);

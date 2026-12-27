@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>택배 운송 (정올 8571) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 8571번 택배 운송(2025 KOI) 문제를 구간 덮기와 세그먼트 트리로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl span{min-width:42px;padding:8px 5px;border-radius:10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}.tl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.big{font-size:24px}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>택배 운송</h1>
+<p style="margin-top:12px">정올 8571번 문제예요. 2025 KOI 1차 고등 3번이에요. 로봇들이 이어달리기로 택배를 옮겨요.</p>
+<p><a href="https://jungol.co.kr/problem/8571" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>물류센터들이 도로로 이어져 있어요. 어느 두 센터든 가는 길은 <b>하나뿐</b>이에요.</li><li>로봇은 처음 놓인 센터에서 <b>정해진 거리 안</b>이라면 어디든 갈 수 있어요. 도로 중간에도 설 수 있어요.</li><li>한 로봇이 택배를 내려놓으면 다른 로봇이 그 자리에서 들고 가요.</li><li>로봇이 새로 오거나 떠나요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>로봇이 바뀔 때마다 1번 센터의 택배를 N번 센터까지 <b>옮길 수 있으면 YES</b>, 아니면 NO를 출력해요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p>나무 모양 길을 <b>한 줄로 펴서</b> 구간 덮기 문제로 바꾸고, <b>세그먼트 트리</b>로 풀어요. 세그먼트 트리는 구간의 정보를 빨리 고치고 빨리 물어보는 표예요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>중요한 길은 딱 하나</h3><p>택배는 1번에서 N번으로 가야 해요. 가는 길이 하나뿐이니, 그 길에 <b>빈틈이 하나도 없으면</b> 옮길 수 있어요.</p><h3>로봇이 덮는 구간</h3><p>로봇이 그 길 위에 있으면 왼쪽과 오른쪽으로 힘만큼 덮어요. 길 밖에 있으면 먼저 <b>길까지 걸어 나와야</b> 해요. 나오느라 쓴 만큼 힘이 줄어요.</p><div class="note"><b>남은 힘</b> = 로봇의 힘 - 길까지의 거리<br>남은 힘이 0보다 작으면 길에 못 나와요.</div><h3>페인트칠을 해요</h3><p>로봇마다 자기 구간에 페인트를 칠한다고 생각해요. <b>칠해진 길이가 전체 길이와 같으면</b> 빈틈이 없는 거예요!</p><p>로봇이 떠나면 페인트를 한 겹 벗겨요. 세그먼트 트리는 칸마다 "몇 겹 칠했나"와 "칠해진 길이"를 적어 둬서 금방 고쳐요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>1번에서 N번까지 가는 길을 찾아요.</li><li>센터마다 길의 어느 곳으로 나오는지, 거리가 얼마인지 구해요.</li><li>로봇마다 덮는 구간의 왼쪽 끝과 오른쪽 끝을 계산해요.</li><li>끝점들을 모아 작은 등수로 바꿔요.</li><li>로봇이 오면 구간에 1을 더하고, 떠나면 1을 빼요.</li><li>칠해진 길이가 전체와 같으면 YES예요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4 3</code></td><td class="l">센터는 4개, 로봇이 바뀌는 일은 3번이에요.</td></tr><tr><td class="l"><code>1 2 3</code><br><code>...</code></td><td class="l">1번과 2번 센터를 잇는 도로예요. 길이는 3이에요.</td></tr><tr><td class="l"><code>1 2 5</code></td><td class="l">맨 앞이 1이면 로봇이 와요. 2번 센터에 힘 5짜리 로봇이에요.</td></tr><tr><td class="l"><code>2 1</code></td><td class="l">맨 앞이 2면 로봇이 떠나요. 1번째 일에서 온 로봇이에요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>긴 줄이 1번에서 마지막 센터까지의 길이에요. 노란 부분이 로봇이 덮은 곳, 아래 파란 줄이 로봇마다 덮는 구간이에요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 숫자로 해 보기</h3><p>첫 줄에 센터 수(10까지)와 일의 수(15까지), 그다음 도로, 그다음 로봇이 바뀌는 일을 써요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+typedef long long ll;
+const int MAX = 200005;
+vector&lt;pair&lt;int, ll&gt; &gt; road[MAX];
+int parent_[MAX];
+ll dist_[MAX];        <span class="c">// 1번에서의 거리</span>
+ll place[MAX];        <span class="c">// 1번~N번 길의 어느 곳으로 이어지나</span>
+ll away[MAX];         <span class="c">// 그 길에서 얼마나 떨어져 있나</span>
+bool onPath[MAX];
+ll l_[MAX], r_[MAX];  <span class="c">// 로봇이 덮는 구간</span>
+int type_[MAX], who[MAX];
+
+vector&lt;ll&gt; xs;        <span class="c">// 구간의 끝점들</span>
+int cover_[1 &lt;&lt; 20];  <span class="c">// 이 칸을 통째로 덮은 로봇 수</span>
+ll len_[1 &lt;&lt; 20];     <span class="c">// 이 칸에서 덮인 길이</span>
+
+<span class="c">// 입력이 아주 많아서 scanf보다 빠르게 읽어요</span>
+long long readNum() {
+    int c = getchar();
+    while (c != '-' &amp;&amp; (c &lt; '0' || c &gt; '9')) c = getchar();
+    bool minus = (c == '-');
+    if (minus) c = getchar();
+    long long v = 0;
+    while (c &gt;= '0' &amp;&amp; c &lt;= '9') {
+        v = v * 10 + (c - '0');
+        c = getchar();
+    }
+    return minus ? -v : v;
+}
+
+<span class="c">// 구간 [l, r]을 덮는 로봇 수를 v만큼 바꿔요</span>
+void change(int node, int s, int e, int l, int r, int v) {
+    if (r &lt;= s || e &lt;= l) return;
+    if (l &lt;= s &amp;&amp; e &lt;= r) {
+        cover_[node] += v;
+    } else {
+        int mid = (s + e) / 2;
+        change(node * 2, s, mid, l, r, v);
+        change(node * 2 + 1, mid, e, l, r, v);
+    }
+    if (cover_[node] &gt; 0) len_[node] = xs[e] - xs[s];
+    else if (e - s == 1) len_[node] = 0;
+    else len_[node] = len_[node * 2] + len_[node * 2 + 1];
+}
+
+int main() {
+    int n = readNum(), q = readNum();
+    for (int i = 1; i &lt; n; i++) {
+        int u = readNum(), v = readNum();
+        ll w = readNum();
+        road[u].push_back(make_pair(v, w));
+        road[v].push_back(make_pair(u, w));
+    }
+
+    <span class="c">// 1번에서 가까운 순서로 모든 센터를 방문해요</span>
+    vector&lt;int&gt; order(1, 1);
+    for (int i = 0; i &lt; (int)order.size(); i++) {
+        int u = order[i];
+        for (auto &amp;r : road[u]) {
+            if (r.first == parent_[u]) continue;
+            parent_[r.first] = u;
+            dist_[r.first] = dist_[u] + r.second;
+            order.push_back(r.first);
+        }
+    }
+    for (int v = n; v != 0; v = parent_[v]) onPath[v] = true;
+    ll total = dist_[n];                       <span class="c">// 1번~N번 길의 길이</span>
+
+    for (int v : order) {
+        if (onPath[v]) {
+            place[v] = dist_[v];
+        } else {
+            place[v] = place[parent_[v]];
+            away[v] = away[parent_[v]] + dist_[v] - dist_[parent_[v]];
+        }
+    }
+
+    xs.push_back(0);
+    xs.push_back(total);
+    for (int j = 1; j &lt;= q; j++) {
+        type_[j] = readNum();
+        if (type_[j] == 1) {
+            int a = readNum();
+            ll b = readNum() - away[a];        <span class="c">// 길까지 가고 남은 힘</span>
+            who[j] = j;
+            l_[j] = r_[j] = 0;
+            if (b &gt; 0) {
+                l_[j] = max(0LL, place[a] - b);
+                r_[j] = min(total, place[a] + b);
+            }
+            xs.push_back(l_[j]);
+            xs.push_back(r_[j]);
+        } else {
+            who[j] = readNum();
+        }
+    }
+    sort(xs.begin(), xs.end());
+    xs.erase(unique(xs.begin(), xs.end()), xs.end());
+
+    int size = xs.size() - 1;
+    for (int j = 1; j &lt;= q; j++) {
+        int k = who[j];
+        int l = lower_bound(xs.begin(), xs.end(), l_[k]) - xs.begin();
+        int r = lower_bound(xs.begin(), xs.end(), r_[k]) - xs.begin();
+        if (l &lt; r) change(1, 0, size, l, r, type_[j] == 1 ? 1 : -1);
+        puts(len_[1] == total ? "YES" : "NO");
+    }
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>place[v]</code>: v번 센터가 길의 어느 곳으로 나오는지예요.</li><li><code>away[v]</code>: 길에서 떨어진 거리예요.</li><li><code>cover_</code>: 그 칸을 통째로 덮은 로봇 수, <code>len_</code>: 덮인 길이예요.</li><li><code>change(...)</code>: 구간의 로봇 수를 1 늘리거나 줄여요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>로봇이 센터에서만 택배를 주고받는다고 생각하는 것. 도로 중간도 돼요.</li><li>떠난 로봇의 구간을 다시 계산하지 않고 다른 구간을 빼는 것</li><li>거리를 <code>int</code>에 담는 것. <code>long long</code>이 필요해요.</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+// 그림 조각들
+const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
+const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
+const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
+const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
+const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
+const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
+// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
+function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
+ const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
+ $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
+ ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
+ $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
+play('6 7\n1 2 4\n2 3 6\n3 4 5\n2 5 2\n3 6 3\n1 1 3\n1 5 6\n1 6 5\n1 4 4\n2 3\n1 3 1\n2 1',p=>{const h=p[0],[n,Q]=h;if(h.length!==2||p.length!==n+Q)return M1;const E=p.slice(1,n),q=p.slice(n);if(E.some(e=>e.length!==3)||q.some(z=>z.length!==(z[0]===1?3:2)))return M1;if(n<2||n>10||Q<1||Q>15)return '센터는 2개부터 10개까지, 일은 15개까지예요.';if(E.some(([u,v,w])=>u<1||v<1||u>n||v>n||u===v||w<1))return '도로의 센터 번호와 길이를 확인해 주세요.';
+ const G=Array.from({length:n+1},()=>[]);E.forEach(([u,v,w])=>{G[u].push([v,w]);G[v].push([u,w])});const pa={1:0},ds={1:0},od=[1];for(const u of od)G[u].forEach(([v,w])=>{if(!(v in pa)){pa[v]=u;ds[v]=ds[u]+w;od.push(v)}});if(od.length<n)return '모든 센터가 도로로 이어져 있어야 해요.';const on=[];for(let v=n;v;v=pa[v])on.unshift(v);const L=ds[n],pl={},aw={};od.forEach(v=>{if(on.includes(v)){pl[v]=ds[v];aw[v]=0}else{pl[v]=pl[pa[v]];aw[v]=aw[pa[v]]+ds[v]-ds[pa[v]]}});
+ const live={},gone={};for(let j=0;j<Q;j++){const z=q[j];if(z[0]===1){if(z[1]<1||z[1]>n||z[2]<1)return '로봇의 센터 번호와 힘을 확인해 주세요.'}else if(z[0]!==2||z[1]<1||z[1]>j||q[z[1]-1][0]!==1||gone[z[1]])return '떠나는 로봇의 번호를 확인해 주세요.';else gone[z[1]]=1}
+ const X=v=>25+v/L*350,mg=()=>{const r=[];Object.values(live).filter(z=>z[1]>z[0]).sort((a,b)=>a[0]-b[0]).forEach(([a,b])=>{const t=r[r.length-1];if(t&&a<=t[1])t[1]=Math.max(t[1],b);else r.push([a,b])});return r},pic=()=>{const k=Object.keys(live);return svg(400,95+k.length*24,ln(X(0),40,X(L),40,'#d5e2ea',14)+mg().map(([a,b])=>ln(X(a),40,X(b),40,C.y,14)).join('')+on.map(v=>ci(X(ds[v]),40,12,'#fff')+tx(X(ds[v]),45,v,15)+tx(X(ds[v]),20,ds[v],13,C.sub)).join('')+k.map((j,i)=>{const [a,b]=live[j],y=78+i*24;return b>a?ln(X(a),y,X(b),y,C.blue,6)+tx(X(b)+8>375?X(a)-6:X(b)+8,y+5,j,14,C.ink,X(b)+8>375?'end':'start'):tx(200,y+5,`${j}번째 일의 로봇: 길에 못 나와요`,13,C.sub)}).join(''))};
+ const st=[{h:`<p><b>길 펴기</b></p><p>1번에서 ${n}번까지 가는 길: ${on.join(' → ')}</p><p>길이: ${L}</p>${od.filter(v=>aw[v]).map(v=>`<p>${v}번 센터는 길에서 ${aw[v]}만큼 떨어져 있어요.</p>`).join('')}`,v:pic()}],o=q.map((z,j)=>{let t;if(z[0]===1){const [,a,b]=z,r=b-aw[a];live[j+1]=r>0?[Math.max(0,pl[a]-r),Math.min(L,pl[a]+r)]:[0,0];t=`${a}번 센터에 힘 ${b}짜리 로봇이 왔어요.`+(aw[a]?` 길까지 나오느라 ${aw[a]}을(를) 써요.`:'')+(r>0?`<br>덮는 구간: ${live[j+1].join('부터 ')}까지`:'<br>힘이 모자라 길에 못 나와요.')}else{delete live[z[1]];t=`${z[1]}번째 일에서 온 로봇이 떠났어요.`}const c=mg().reduce((s,[a,b])=>s+b-a,0),r=c===L?'YES':'NO';st.push({h:`<p><b>${j+1}번째 일</b></p><p>${t}</p><p>덮인 길이: ${c} / ${L}</p><p class="big"><b class="${r==='YES'?'cw':'ccw'}">${r}</b></p>`,v:pic()});return r});return {st,out:o.join(' ')}},4);
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>

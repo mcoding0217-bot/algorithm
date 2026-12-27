@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무궁화 꽃이 피었습니다 (정올 8570) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 8570번 무궁화 꽃이 피었습니다(2025 KOI) 문제를 다익스트라로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl span{min-width:42px;padding:8px 5px;border-radius:10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}.tl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.big{font-size:24px}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>무궁화 꽃이 피었습니다</h1>
+<p style="margin-top:12px">정올 8570번 문제예요. 2025 KOI 1차 고등 2번이에요. 술래가 눈을 감은 동안 몰래 움직여요.</p>
+<p><a href="https://jungol.co.kr/problem/8570" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>건물들이 <b>한쪽으로만 가는 길</b>로 이어져 있어요.</li><li>술래 한국이는 a초 동안 눈을 감고, b초 동안 눈을 떠요. 이것을 계속 되풀이해요.</li><li>정올이는 1번 건물에서 N번 건물로 가요.</li><li>술래가 눈을 떴을 때 <b>길 위</b>나 <b>창문 있는 건물</b>에 있으면 들켜요. 창문 없는 건물에 숨어 있으면 괜찮아요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>들키지 않고 N번 건물에 가는 <b>가장 빠른 시간</b>을 출력해요. 갈 수 없으면 -1이에요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>다익스트라</b>예요. 출발한 곳에서 <b>가장 가까운 곳부터 차례대로</b> 가장 빠른 시간을 확정하는 알고리즘이에요. 길찾기 앱에서도 쓰는 방법이에요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>한 판씩 나누어 생각해요</h3><p>술래가 눈을 감았다가 뜨는 것을 <b>한 판</b>이라고 해요. 눈을 감는 순간에는 언제나 창문 없는 건물에 있어야 해요.</p><p>그래서 한 판마다 이렇게 물어봐요. "숨어 있던 건물에서 출발해 <b>a초 안에</b> 어느 건물까지 갈 수 있을까?"</p><h3>숨을 곳이 점점 늘어나요</h3><p>이번 판에 a초 안에 도착한 창문 없는 건물은 새 숨을 곳이 돼요. 다음 판에는 거기서도 출발할 수 있어요.</p><h3>다익스트라 한 줄 설명</h3><p>아직 확정하지 않은 건물 중 시간이 가장 적은 건물을 꺼내요. 거기서 이어진 길로 가 보고, 더 빠르면 시간을 고쳐요. 가장 가까운 것부터 꺼내니까 한 번 확정한 답은 바뀌지 않아요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>1번 건물을 숨은 곳으로 정해요.</li><li>숨은 곳에서 0초에 출발하는 다익스트라를 해요. <b>a초를 넘는 길은 가지 않아요.</b></li><li>N번 건물에 갔으면 끝이에요. 시간은 (지나간 판 수) × (a + b) + (이번 판에 걸린 시간)이에요.</li><li>아니면 새로 도착한 창문 없는 건물을 숨은 곳에 더하고 다음 판으로 가요.</li><li>새로 숨을 곳이 하나도 없으면 -1이에요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4 4</code></td><td class="l">건물은 4개, 길은 4개예요.</td></tr><tr><td class="l"><code>1 2 3</code><br><code>...</code></td><td class="l">1번 건물에서 2번 건물로 가는 길이고 3초 걸려요.</td></tr><tr><td class="l"><code>0 0 0 0</code></td><td class="l">건물마다 창문이 있으면 1, 없으면 0이에요.</td></tr><tr><td class="l"><code>3 8</code></td><td class="l">3초 동안 눈을 감고, 8초 동안 눈을 떠요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>초록 건물이 숨어 있는 곳, 노란 건물이 이번 판에 도착한 곳이에요. 빨간 테두리는 창문이 있는 건물이에요. 아래 숫자는 눈을 감은 뒤 걸린 시간이에요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 숫자로 해 보기</h3><p>예제와 같은 모양으로 써요. 건물은 3개부터 7개까지예요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;functional&gt;
+using namespace std;
+
+typedef long long ll;
+const ll INF = 4000000000000000000LL;
+
+int main() {
+    int n, m;
+    scanf("%d %d", &amp;n, &amp;m);
+    vector&lt;vector&lt;pair&lt;int, ll&gt; &gt; &gt; road(n + 1);
+    for (int i = 0; i &lt; m; i++) {
+        int x, y;
+        ll t;
+        scanf("%d %d %lld", &amp;x, &amp;y, &amp;t);
+        road[x].push_back(make_pair(y, t));
+    }
+    vector&lt;int&gt; window(n + 1);
+    for (int i = 1; i &lt;= n; i++) scanf("%d", &amp;window[i]);
+    ll a, b;
+    scanf("%lld %lld", &amp;a, &amp;b);
+
+    vector&lt;ll&gt; dist(n + 1, INF);   <span class="c">// 눈을 감은 뒤 몇 초 만에 갈 수 있나</span>
+    vector&lt;bool&gt; safe(n + 1, false);
+    vector&lt;int&gt; start(1, 1);       <span class="c">// 이번에 새로 출발하는 안전한 건물</span>
+    safe[1] = true;
+
+    for (ll round = 0; !start.empty(); round++) {
+        <span class="c">// 안전한 건물에서 0초에 출발하는 다익스트라</span>
+        priority_queue&lt;pair&lt;ll, int&gt;, vector&lt;pair&lt;ll, int&gt; &gt;, greater&lt;pair&lt;ll, int&gt; &gt; &gt; pq;
+        for (int s : start) {
+            dist[s] = 0;
+            pq.push(make_pair(0LL, s));
+        }
+        start.clear();
+
+        while (!pq.empty()) {
+            ll now = pq.top().first;
+            int u = pq.top().second;
+            pq.pop();
+            if (now &gt; dist[u]) continue;
+            if (window[u] == 0 &amp;&amp; !safe[u]) {
+                safe[u] = true;             <span class="c">// 창문이 없으니 숨을 수 있어요</span>
+                start.push_back(u);         <span class="c">// 다음번에는 여기서 출발해요</span>
+            }
+            for (auto &amp;r : road[u]) {
+                ll t = now + r.second;
+                if (t &lt;= a &amp;&amp; t &lt; dist[r.first]) {   <span class="c">// 눈을 뜨기 전에 도착해야 해요</span>
+                    dist[r.first] = t;
+                    pq.push(make_pair(t, r.first));
+                }
+            }
+        }
+
+        if (dist[n] &lt;= a) {
+            printf("%lld\n", round * (a + b) + dist[n]);
+            return 0;
+        }
+    }
+    printf("-1\n");
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>dist[u]</code>: 술래가 눈을 감은 뒤 u번 건물까지 걸리는 가장 짧은 시간이에요.</li><li><code>safe[u]</code>: 숨은 적이 있는 건물이에요.</li><li><code>start</code>: 다음 판에 새로 출발할 건물들이에요.</li><li><code>t &lt;= a</code>: 눈을 뜨기 전에 도착하는지 물어봐요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>딱 a초에 도착하면 들킨다고 생각하는 것. 창문 없는 건물이면 괜찮아요.</li><li>창문 있는 건물을 못 지나간다고 생각하는 것. 눈을 감은 동안에는 지나갈 수 있어요.</li><li>시간을 <code>int</code>에 담는 것. <code>long long</code>이 필요해요.</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+// 그림 조각들
+const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
+const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
+const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
+const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
+const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
+const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
+// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
+function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
+ const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
+ $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
+ ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
+ $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
+play('4 4\n1 2 3\n1 3 4\n2 4 3\n3 4 1\n0 0 0 0\n3 8',p=>{const h=p[0],[n,m]=h;if(h.length!==2||p.length!==m+3)return M1;const E=p.slice(1,m+1),c=p[m+1],[a,b]=p[m+2];if(E.some(e=>e.length!==3)||c.length!==n||p[m+2].length!==2)return M1;if(n<3||n>7)return '건물은 3개부터 7개까지 해 볼 수 있어요.';if(E.some(([x,y,t])=>x<1||y<1||x>n||y>n||x===y||t<1)||!within(c,0,1)||c[0]||c[n-1]||a<1||b<1)return '건물 번호와 시간을 확인해 주세요. 1번과 마지막 건물에는 창문이 없어요.';
+ const pos=c.map((_,i)=>{const t=Math.PI+i*2*Math.PI/n;return [200+145*Math.cos(t),125+92*Math.sin(t)]}),T=Array(n).fill(Infinity),safe=[0],pic=(old,sh)=>svg(400,265,`<defs><marker id="aw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7d99ab"/></marker></defs>`+E.map(([x,y,t])=>{const [q,r]=pos[x-1],[u,v]=pos[y-1],d=Math.hypot(u-q,v-r),X=(u-q)/d,Y=(v-r)/d;return `<path d="M${q+X*20-Y*5} ${r+Y*20+X*5}L${u-X*21-Y*5} ${v-Y*21+X*5}" stroke="#7d99ab" stroke-width="3" marker-end="url(#aw)"/>`}).join('')+E.map(([x,y,t])=>{const [q,r]=pos[x-1],[u,v]=pos[y-1],d=Math.hypot(u-q,v-r),X=q*.58+u*.42-(v-r)/d*6,Y=r*.58+v*.42+(u-q)/d*6;return `<rect x="${X-12}" y="${Y-10}" width="24" height="20" rx="5" fill="#fff"/>`+tx(X,Y+5,t,14,C.sub)}).join('')+pos.map(([x,y],i)=>ci(x,y,18,old.includes(i)?C.g:sh&&T[i]<=a?C.y:C.n,c[i]?C.red:C.ink)+tx(x,y+6,i+1,17)+(sh&&T[i]<=a?tx(x,y+35,T[i]+'초',14,C.blue).replace('<text','<text stroke="#fff" stroke-width="6" paint-order="stroke"'):'')).join(''));
+ const st=[{h:`<p><b>준비</b></p><p>1번 건물에 숨어 있어요. 술래가 ${a}초 동안 눈을 감을 때마다 움직여요.</p>`,v:pic([0])}];let nw=[0],r=-1;for(let k=0;nw.length;k++){const old=[...safe],q=nw.map(i=>(T[i]=0,i));nw=[];while(q.length){q.sort((x,y)=>T[x]-T[y]);const u=q.shift();if(!c[u]&&!safe.includes(u)){safe.push(u);nw.push(u)}E.forEach(([x,y,t])=>{if(x-1===u&&T[u]+t<=a&&T[u]+t<T[y-1]){T[y-1]=T[u]+t;q.push(y-1)}})}const ok=T[n-1]<=a;if(ok)r=k*(a+b)+T[n-1];st.push({h:`<p><b>${k+1}번째 판 (${k*(a+b)}초부터)</b></p><p>${ok?`${n}번 건물에 ${T[n-1]}초 만에 도착했어요!`:nw.length?`새로 숨을 수 있는 건물: ${nw.map(i=>i+1+'번').join(', ')}`:'새로 숨을 수 있는 건물이 없어요.'}</p>${ok?`<p>${k} × (${a} + ${b}) + ${T[n-1]} = <b>${r}</b></p>`:''}`,v:pic(old,1)});if(ok)break}
+ st.push({h:`<p>${r<0?'더 갈 수 없어요.':'가장 빠른 시간이에요!'}</p><p class="big">출력: <b>${r}</b></p>`,v:pic(safe,1)});return {st,out:''+r}},1);
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>

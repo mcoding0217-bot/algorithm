@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>축제 (정올 8598) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 8598번 축제(2025 KOI) 문제를 트리 DP와 작은 것을 큰 것에 합치기로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl span{min-width:42px;padding:8px 5px;border-radius:10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}.tl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.big{font-size:24px}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>축제</h1>
+<p style="margin-top:12px">정올 8598번 문제예요. 2025 KOI 2차 고등 4번이에요. 통행료를 걷을 도로를 골라 가장 많은 돈을 모아요.</p>
+<p><a href="https://jungol.co.kr/problem/8598" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>도시들이 나무 모양으로 이어져 있어요. 1번 도시가 맨 위예요.</li><li>도로마다 통행료를 걷으면 얻는 돈이 있어요.</li><li>어느 두 도시 사이를 가더라도 통행료를 내는 도로는 <b>K개 이하</b>여야 해요.</li><li>i번 도시에서 축제를 하면 <b>i번 도시와 그 아래 도로</b>에서만 걷을 수 있어요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>도시마다 그곳에서 축제를 할 때 모을 수 있는 <b>가장 많은 돈</b>을 출력해요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><ul><li><b>트리 DP</b>: 아래쪽 도시의 답으로 위쪽 도시의 답을 만들어요.</li><li><b>작은 것을 큰 것에 합치기</b>: 짧은 목록을 긴 목록에 합쳐서 일을 줄여요.</li></ul></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>돈 목록을 만들어요</h3><p>도시마다 <b>돈 목록</b>을 하나씩 가져요. 목록의 1번 수는 "아래로 내려가며 유료 도로를 1개까지 허락할 때 버는 돈", 2번 수는 "2개까지 허락하면 <b>더 버는 돈</b>"이에요.</p><p>허락을 늘릴수록 더 버는 돈은 점점 줄어요. 그래서 목록은 언제나 <b>큰 수부터</b> 놓여요. 목록을 모두 더하면 그 도시의 답이에요!</p><h3>위로 가는 도로 하나를 더하면</h3><p>그 도로의 돈을 목록에 <b>알맞은 자리에 끼워 넣으면</b> 끝이에요. 목록이 K개를 넘으면 가장 작은 수를 버려요.</p><h3>두 가지를 합치면</h3><p>왼쪽 가지에서 오른쪽 가지로 갈 때는 두 가지의 유료 도로를 모두 지나요. 그래서 <b>둘을 더해 K 이하</b>여야 해요.</p><ul><li>목록의 <b>앞쪽 절반</b>: 둘 다 K의 절반까지는 함께 써도 돼요. 같은 자리끼리 <b>더해요</b>.</li><li>목록의 <b>뒤쪽 절반</b>: 한쪽이 하나 더 쓰면 다른 쪽이 하나 양보해야 해요. 그래서 상대의 수를 <b>빼요</b>. 0보다 작으면 안 하는 게 나으니 버려요.</li><li>K가 홀수일 때 <b>한가운데</b>: 한쪽만 쓸 수 있어요. 둘 중 큰 수를 골라요.</li></ul></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>번호가 큰 도시부터 봐요. 그러면 아래쪽 도시가 먼저 끝나요.</li><li>지금 도시의 목록을 모두 더해 답으로 적어요.</li><li>위로 가는 도로의 돈을 목록에 끼워 넣어요.</li><li>K개를 넘으면 가장 작은 수를 버려요.</li><li>부모 도시의 목록과 합쳐요. 이때 <b>짧은 목록을 긴 목록에</b> 합치면 바뀌는 칸이 적어서 빨라요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>7 3</code></td><td class="l">도시는 7개, K는 3이에요.</td></tr><tr><td class="l"><code>1 5</code><br><code>1 5</code></td><td class="l">2번 도시와 3번 도시의 부모는 1번이고, 도로의 돈은 5예요.</td></tr><tr><td class="l"><code>2 3</code><br><code>2 3</code><br><code>3 3</code><br><code>3 3</code></td><td class="l">4번부터 7번 도시까지의 부모와 돈이에요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>번호가 큰 도시부터 풀어요. 노란 도시가 지금 도시이고, 도로 옆 숫자가 돈이에요. 아래에 돈 목록이 있어요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 숫자로 해 보기</h3><p>첫 줄에 도시 수(11까지)와 K, 다음 줄부터 2번 도시의 부모와 돈, 3번 도시의 부모와 돈... 을 써요. 부모 번호는 자기 번호보다 작아요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+#include &lt;vector&gt;
+#include &lt;set&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+typedef long long ll;
+const int MAX = 300005;
+int n, k;
+int parent_[MAX];
+ll w[MAX], answer[MAX];
+multiset&lt;ll&gt; gain[MAX];   <span class="c">// 도로를 하나 더 허락할 때마다 늘어나는 돈들</span>
+ll total[MAX];            <span class="c">// gain에 든 수의 합</span>
+
+<span class="c">// B를 A에 합쳐요. 언제나 짧은 쪽을 긴 쪽에 합쳐요</span>
+void join(int x, int y) {
+    if (gain[x].size() &lt; gain[y].size()) {
+        swap(gain[x], gain[y]);
+        swap(total[x], total[y]);
+    }
+    multiset&lt;ll&gt; &amp;A = gain[x], &amp;B = gain[y];
+    int a = A.size(), b = B.size();
+    if (b == 0) return;
+
+    vector&lt;ll&gt; big(1, 0), small(1, 0);     <span class="c">// 큰 수부터 1번, 2번...</span>
+    small.insert(small.end(), B.rbegin(), B.rend());
+
+    <span class="c">// A의 앞쪽 b개와, 상대 때문에 줄어들 뒤쪽 수를 꺼내요</span>
+    for (int i = 1; i &lt;= b; i++) {
+        multiset&lt;ll&gt;::iterator it = A.end();
+        --it;
+        big.push_back(*it);
+        A.erase(it);
+    }
+    vector&lt;ll&gt; tail;                       <span class="c">// 뒤쪽 수 (작은 것부터)</span>
+    int from = max(b + 1, k + 1 - b);
+    for (int i = a; i &gt;= from; i--) {
+        tail.push_back(*A.begin());
+        A.erase(A.begin());
+    }
+
+    vector&lt;ll&gt; made;
+    for (int i = 1; i &lt;= b; i++) {
+        int other = k + 1 - i;             <span class="c">// 상대가 양보할 자리</span>
+        if (i &lt; other) made.push_back(big[i] + small[i]);
+        else if (i == other) made.push_back(max(big[i], small[i]));
+        else made.push_back(max(big[i] - small[other], small[i] - big[other]));
+    }
+    for (int i = 0; i &lt; (int)tail.size(); i++)
+        made.push_back(tail[i] - small[k + 1 - (a - i)]);
+
+    total[x] += total[y];
+    for (int i = 1; i &lt;= b; i++) total[x] -= big[i] + small[i];
+    for (ll v : tail) total[x] -= v;
+    for (ll v : made)
+        if (v &gt; 0) {
+            A.insert(v);
+            total[x] += v;
+        }
+    B.clear();
+}
+
+int main() {
+    scanf("%d %d", &amp;n, &amp;k);
+    for (int i = 2; i &lt;= n; i++) scanf("%d %lld", &amp;parent_[i], &amp;w[i]);
+
+    <span class="c">// 번호가 큰 도시부터 보면 아래쪽 도시가 먼저 끝나요</span>
+    for (int i = n; i &gt;= 1; i--) {
+        answer[i] = total[i];
+        if (i == 1) break;
+        gain[i].insert(w[i]);              <span class="c">// 위로 가는 도로를 넣어요</span>
+        total[i] += w[i];
+        if ((int)gain[i].size() &gt; k) {     <span class="c">// K개가 넘으면 가장 작은 것을 버려요</span>
+            total[i] -= *gain[i].begin();
+            gain[i].erase(gain[i].begin());
+        }
+        join(parent_[i], i);
+    }
+    for (int i = 1; i &lt;= n; i++) printf("%lld\n", answer[i]);
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>gain[i]</code>: i번 도시의 돈 목록이에요. <code>multiset</code>은 넣으면 저절로 순서대로 놓이는 상자예요.</li><li><code>total[i]</code>: 목록의 합이에요.</li><li><code>join(x, y)</code>: 두 목록을 합쳐요.</li><li><code>k + 1 - i</code>: 내가 i번째를 쓸 때 상대가 양보하는 자리예요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>아래로 내려가는 길만 생각하는 것. 한 가지에서 다른 가지로 가는 길도 K개 이하여야 해요.</li><li>언제나 부모 목록에 자식 목록을 합치는 것. 긴 쪽을 옮기면 시간이 모자라요.</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+// 그림 조각들
+const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
+const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
+const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
+const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
+const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
+const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
+// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
+function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
+ const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
+ $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
+ ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
+ $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
+play('7 3\n1 5\n1 5\n2 3\n2 3\n3 3\n3 3',p=>{const [h,...q]=p;if(h.length!==2||q.length!==h[0]-1||q.some(x=>x.length!==2))return M1;const [n,K]=h;if(n<2||n>11||K<1||K>=n)return '도시는 2개부터 11개까지, K는 도시 수보다 작아야 해요.';if(q.some(([a,w],i)=>a<1||a>i+1||w<0))return '부모 번호는 자기 번호보다 작아야 하고, 돈은 0 이상이에요.';
+ const pa=[0,0,...q.map(x=>x[0])],w=[0,0,...q.map(x=>x[1])],pos={};let lx=0;const lay=(v,d)=>{const k=[];for(let c=v+1;c<=n;c++)if(pa[c]===v){lay(c,d+1);k.push(c)}pos[v]=[k.length?k.reduce((s,c)=>s+pos[c][0],0)/k.length:lx++,d]};lay(1,0);const D=Math.max(...Object.values(pos).map(z=>z[1])),X=v=>30+(lx<2?170:pos[v][0]/(lx-1)*340),gp=D>4?44:60,Y=v=>24+pos[v][1]*gp,A=[],G=Array.from({length:n+1},()=>[]),S=l=>l.reduce((x,y)=>x+y,0);
+ const pic=i=>svg(400,D*gp+50,q.map((_,j)=>ln(X(j+2),Y(j+2),X(pa[j+2]),Y(pa[j+2]),j+2>i&&i?C.green:'#c5d3dd',5)).join('')+q.map((_,j)=>tx((X(j+2)+X(pa[j+2]))/2,(Y(j+2)+Y(pa[j+2]))/2+5,w[j+2],15,C.ink).replace('<text','<text stroke="#fff" stroke-width="6" paint-order="stroke"')).join('')+Array.from({length:n},(_,j)=>ci(X(j+1),Y(j+1),15,j+1===i?C.y:j+1>i?C.g:C.n)+tx(X(j+1),Y(j+1)+6,j+1,16)).join('')),ls=(t,l)=>`<p class="lab">${t}</p>`+(l.length?tiles(l,(v,i)=>[C.y,i+1]):'<p>비어 있어요</p>');
+ const mix=(a,b)=>{const r=[];for(let d=1;d<=Math.max(a.length,b.length);d++){const e=K+1-d,x=a[d-1]||0,y=b[d-1]||0;r.push(d<e?x+y:d===e?Math.max(x,y):Math.max(0,x-(b[e-1]||0),y-(a[e-1]||0)))}return r.filter(v=>v>0)};const st=[];
+ for(let i=n;i;i--){A[i]=S(G[i]);const me=[...G[i]];if(i===1){st.push({h:`<p><b>1번 도시</b></p><p>맨 위 도시까지 왔어요.</p><p class="big">답: ${me.join(' + ')||0}${me.length>1?` = <b>${A[1]}</b>`:''}</p>`,v:pic(1)+ls('1번 도시의 돈 목록',me)});break}const l=[...me,w[i]].sort((x,y)=>y-x).slice(0,K),old=G[pa[i]];G[pa[i]]=mix(old,l);st.push({h:`<p><b>${i}번 도시</b></p><p>답: 목록의 합 <b>${A[i]}</b></p><p>위로 가는 도로의 돈 ${w[i]}을(를) 끼워 넣고, 부모인 ${pa[i]}번 도시의 목록과 합쳐요.</p>`,v:pic(i)+ls('돈을 끼워 넣은 목록',l)+ls(`합친 뒤 ${pa[i]}번 도시의 목록`,G[pa[i]])})}
+ const o=A.slice(1);st.push({h:`<p>모든 도시의 답을 구했어요!</p><p class="big">출력: <b>${o.join(', ')}</b></p><p>한 줄에 하나씩 출력해요.</p>`,v:tiles(o,(v,i)=>[C.g,i+1+'번'])});return {st,out:o.join(' ')}},4);
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>

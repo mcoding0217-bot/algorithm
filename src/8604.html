@@ -1,0 +1,18 @@
+TITLE: 장애물
+DESC: 정올 8604번 장애물(2025 KOI) 문제를 그리디로 푸는 방법을 그림으로 설명해요.
+LEAD: 2025 KOI 2차 초등 1번이에요. 걷기와 점프로 장애물을 모두 뛰어넘어요.
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>0번 자리에서 오른쪽으로 가요. <b>걷기는 1칸, 점프는 2칸</b>이에요.</li><li>장애물은 꼭 <b>점프로 뛰어넘어야</b> 해요. 장애물 바로 앞 칸에서 점프해서 바로 뒤 칸에 내려요.</li><li>모든 장애물을 뛰어넘어야 해요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>걷기와 점프를 합쳐 <b>가장 적은 이동 횟수</b>를 출력해요. 모두 넘을 수 없으면 -1이에요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>그리디(욕심쟁이)</b>예요. 갈 수 있으면 언제나 크게 2칸씩 가는 것이 가장 좋아요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>꼭 밟아야 하는 칸</h3><p>장애물이 5번에 있으면 4번에서 뛰어 6번에 내려야 해요. 그러니까 4번과 6번은 <b>무조건 밟는 칸</b>이에요.</p><h3>그 사이는 자유예요</h3><p>6번에서 다음 점프할 칸까지는 마음대로 가도 돼요. 2칸씩 가면 가장 빨라요. 1칸이 남으면 한 번만 걸어요.</p><div class="note"><b>거리가 4면</b> 2 + 2, 두 번이에요.<br><b>거리가 5면</b> 2 + 2 + 1, 세 번이에요.<br>코드에서는 <code>(거리 + 1) / 2</code>로 계산해요.</div><h3>못 넘는 때</h3><p>장애물이 4번과 5번에 붙어 있으면, 4번을 넘어 5번에 내려야 해요. 그런데 5번을 넘으려면 4번에서 뛰어야 해요. 되돌아갈 수 없으니 불가능해요.</p></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>지금 자리를 0으로 정해요.</li><li>장애물 X마다 점프할 칸은 X - 1이에요. 지금 자리에서 거리를 구해요.</li><li>거리가 0보다 작으면 -1을 출력하고 끝내요.</li><li>거리만큼 2칸씩 가는 횟수를 더해요.</li><li>장애물을 넘는 점프 1번을 더하고, 지금 자리를 X + 1로 바꿔요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>3</code></td><td class="l">장애물은 3개예요.</td></tr><tr><td class="l"><code>2 5 11</code></td><td class="l">장애물이 있는 자리예요. 작은 수부터 나와요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>빨간 칸이 장애물, 노란 동그라미가 나예요. 초록 선은 점프, 파란 선은 걷기예요.</p>
+<!--play 첫 줄에 장애물 수(8까지), 둘째 줄에 장애물 자리(1~24)를 작은 수부터 써요.--></section>
+<!--notes-->
+<h3>코드 읽기</h3><ul><li><code>now</code>: 지금 서 있는 자리예요.</li><li><code>gap</code>: 점프할 칸까지의 거리예요.</li><li><code>(gap + 1) / 2</code>: 2로 나누고, 남으면 1을 더한 것과 같아요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>장애물이 붙어 있을 때 -1을 출력하지 않는 것</li><li>처음부터 끝까지 무조건 2칸씩 점프하는 것. 장애물을 밟을 수도 있어요.</li></ul>
+<!--js-->
+play('3\n2 5 11',p=>{const [h,a]=p;if(p.length!==2||h.length!==1||a.length!==h[0])return M1;if(a.length>8||!within(a,1,24)||a.some((v,i)=>i&&v<=a[i-1]))return '장애물은 8개까지, 자리는 1부터 24까지 작은 수부터 써요.';
+ const M=a[a.length-1]+1,w=384/(M+1),X=v=>8+(v+.5)*w,mv=[],pic=(at)=>svg(400,150,Array.from({length:M+1},(_,i)=>`<rect x="${X(i)-w/2+1}" y="100" width="${w-2}" height="32" rx="4" fill="${a.includes(i)?C.r:C.n}"/>`+tx(X(i),121,i,M>16?11:14)).join('')+mv.map(([s,e])=>`<path d="M${X(s)} 88Q${(X(s)+X(e))/2} ${e-s===2?20:58} ${X(e)} 88" fill="none" stroke="${e-s===2?C.green:C.blue}" stroke-width="4"/>`).join('')+ci(X(at),86,9,C.y)),st=[{h:'<p><b>출발!</b></p><p>0번 자리에 서 있어요.</p>',v:pic(0)}];let now=0,t=0;
+ for(let i=0;i<a.length;i++){const x=a[i],g=x-1-now;if(g<0){st.push({h:`<p>지금 ${now}번에 있어요. ${x}번 장애물을 넘으려면 ${x-1}번에서 뛰어야 하는데, 이미 지나왔어요.</p><p class="big">출력: <b>-1</b></p>`,v:pic(now)});return {st,out:'-1'}}const s=now;while(now<x-1){const e=Math.min(now+2,x-1);mv.push([now,e]);now=e}const c=Math.ceil(g/2);t+=c+1;mv.push([now,x+1]);now=x+1;st.push({h:`<p><b>${x}번 장애물</b></p><p>${s}번에서 ${x-1}번까지 거리 ${g}: ${c}번 이동<br>장애물 뛰어넘기: 1번</p><p class="big">지금까지 <b>${t}번</b></p>`,v:pic(now)})}
+ st.push({h:`<p>모두 뛰어넘었어요!</p><p class="big">출력: <b>${t}</b></p>`,v:pic(now)});return {st,out:''+t}},-1);

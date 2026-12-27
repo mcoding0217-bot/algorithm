@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부산 관광 (정올 8568) 풀이 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="정올 8568번 부산 관광(2025 KOI) 문제를 동적 계획법로 푸는 방법을 그림으로 설명해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.t th,.t td{padding:7px 6px}.t .hit{background:var(--goal)}.t .see{background:var(--cwbg)}
+.pic svg{display:block;width:100%;height:auto;background:#fff;border-radius:16px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.steps b{background:var(--cwbg);border-radius:12px;padding:6px 14px}.steps b.use{background:var(--goal)}
+textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.cells{display:grid;gap:3px;max-width:420px}.cells button{aspect-ratio:1;padding:0;border:0;border-radius:6px;font:700 17px/1 Jua,"Malgun Gothic",sans-serif;color:var(--ink);cursor:pointer}.cells button:disabled{cursor:default}
+.lab{margin:0 0 6px;font-size:16px;color:var(--sub)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl span{min-width:42px;padding:8px 5px;border-radius:10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}.tl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.big{font-size:24px}
+@media(max-width:760px){.pic{max-width:400px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<header class="hero"><div><h1>부산 관광</h1>
+<p style="margin-top:12px">정올 8568번 문제예요. 2025 KOI 1차 중등 2번, 고등 1번이에요. 두 친구의 교통 티켓을 가장 싸게 사 봐요.</p>
+<p><a href="https://jungol.co.kr/problem/8568" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
+<div class="pic" id="hero"></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>한국이와 정올이가 부산에서 N일 동안 지내요. 날마다 관광을 할지 말지 정해 두었어요.</li><li>관광하는 날에는 <b>쓸 수 있는 표</b>가 있어야 해요.</li><li>표는 네 가지예요. 1일권, 3일권, 5일권은 <b>한 명</b>이 써요. 묶음권은 <b>두 명이 4일</b> 동안 써요.</li><li>표는 산 날부터 날짜가 줄어들어요.</li></ul></section>
+<section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>두 사람이 관광하는 날마다 표를 가지고 있도록 할 때 드는 <b>가장 적은 돈</b>을 출력해요.</p></section>
+<section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>동적 계획법(DP)</b>이에요. 큰 문제를 작은 문제로 나누고, <b>한 번 구한 답을 표에 적어 두고 다시 쓰는</b> 방법이에요.</p></section>
+<section id="s4"><h2>4. 알고리즘 설명</h2><h3>오늘 아침에 알아야 할 것은 두 가지뿐</h3><p>내일부터 돈이 얼마나 들지 생각할 때, 지난번에 무슨 표를 샀는지는 몰라도 돼요. 이것만 알면 돼요.</p><ul><li>한국이의 표가 며칠 남았나?</li><li>정올이의 표가 며칠 남았나?</li></ul><p>남은 날은 많아야 4일이에요. 그래서 경우의 수가 5 × 5 = 25가지뿐이에요.</p><h3>25칸 표에 가장 싼 값만 적어요</h3><p>"한국이 2일, 정올이 0일 남음"이 되는 방법이 여러 가지여도, <b>가장 싼 값 하나</b>만 적어요. 비싼 방법은 이길 수 없으니 버려요.</p><div class="note"><b>하루가 지나면</b><br>오늘 살 표를 모두 해 보기 → 관광하는데 표가 없으면 버리기 → 남은 날을 1씩 줄이기 → 내일 표에 가장 싼 값 적기</div></section>
+<section id="s5"><h2>5. 이 문제에 어떻게 적용할까요?</h2><ol><li>처음에는 두 사람 모두 0일 남음, 돈은 0원이에요.</li><li>날마다 25칸을 모두 봐요.</li><li>한국이 4가지(안 사기, 1일권, 3일권, 5일권) × 정올이 4가지 × 묶음권 2가지를 모두 해 봐요.</li><li>관광하는 사람에게 표가 없으면 그 방법은 버려요.</li><li>내일 칸에 더 싼 값이면 적어요.</li><li>마지막 날이 지난 뒤 25칸 중 가장 싼 값을 출력해요.</li></ol></section>
+<section id="s6"><h2>6. 입력 데이터 설명</h2><div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>9</code></td><td class="l">9일 동안 지내요.</td></tr><tr><td class="l"><code>011011101</code></td><td class="l">한국이의 일정이에요. 1은 관광하는 날, 0은 쉬는 날이에요.</td></tr><tr><td class="l"><code>110001110</code></td><td class="l">정올이의 일정이에요.</td></tr><tr><td class="l"><code>3 7 12 15</code></td><td class="l">차례대로 1일권, 3일권, 5일권, 묶음권의 값이에요.</td></tr></table></div></section>
+<section id="s7"><h2>7. 결과가 나오는 과정</h2><p>가장 싼 방법을 하루씩 따라가요. 노란 칸이 관광하는 날, 색 줄이 산 표예요. 초록 줄은 혼자 쓰는 표, 파란 줄은 묶음권이에요.</p>
+<div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
+<h3>내 숫자로 해 보기</h3><p>예제와 같은 모양으로 네 줄을 써요. 날은 15일까지예요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
+
+<section id="s8"><h2>8. C++ 소스코드</h2>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<pre tabindex="0"><code id="code">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+const int BIG = 1000000000;
+
+int main() {
+    int n;
+    string a, b;
+    int p1, p3, p5, pp;
+    cin &gt;&gt; n &gt;&gt; a &gt;&gt; b &gt;&gt; p1 &gt;&gt; p3 &gt;&gt; p5 &gt;&gt; pp;
+
+    int days[4] = {0, 1, 3, 5};        <span class="c">// 안 사기, 1일권, 3일권, 5일권</span>
+    int price[4] = {0, p1, p3, p5};
+
+    <span class="c">// now[i][j] = 한국이 표가 i일, 정올이 표가 j일 남았을 때 가장 적은 돈</span>
+    int now[6][6], next_[6][6];
+    for (auto &amp;r : now) for (int &amp;v : r) v = BIG;
+    now[0][0] = 0;
+
+    for (int d = 0; d &lt; n; d++) {
+        for (auto &amp;r : next_) for (int &amp;v : r) v = BIG;
+
+        for (int i = 0; i &lt; 6; i++)
+            for (int j = 0; j &lt; 6; j++) {
+                if (now[i][j] == BIG) continue;
+                <span class="c">// 오늘 살 표를 모두 해 봐요 (x: 한국이, y: 정올이, k: 묶음권)</span>
+                for (int x = 0; x &lt; 4; x++)
+                    for (int y = 0; y &lt; 4; y++)
+                        for (int k = 0; k &lt; 2; k++) {
+                            int l = max(max(i, days[x]), k * 4);
+                            int r = max(max(j, days[y]), k * 4);
+                            if (a[d] == '1' &amp;&amp; l == 0) continue;   <span class="c">// 표가 없어요</span>
+                            if (b[d] == '1' &amp;&amp; r == 0) continue;
+                            int cost = now[i][j] + price[x] + price[y] + k * pp;
+                            int nl = max(l - 1, 0), nr = max(r - 1, 0);
+                            next_[nl][nr] = min(next_[nl][nr], cost);
+                        }
+            }
+        swap(now, next_);
+    }
+
+    int answer = BIG;
+    for (auto &amp;r : now) for (int v : r) answer = min(answer, v);
+    cout &lt;&lt; answer &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+
+<h3>코드 읽기</h3><ul><li><code>now[i][j]</code>: 한국이 표가 i일, 정올이 표가 j일 남았을 때 가장 적은 돈이에요.</li><li><code>next_</code>: 내일의 표예요.</li><li><code>max(i, days[x])</code>: 원래 표와 새 표 중 더 오래 쓸 수 있는 날수예요.</li><li><code>BIG</code>: 아직 만들 수 없는 칸이라는 표시예요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>5일권이 3일권보다 언제나 비싸다고 생각하는 것. 더 쌀 수도 있어요.</li><li>쉬는 날에는 표를 못 산다고 생각하는 것</li></ul>
+</section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 이전/다음 단계 보기: list의 단계마다 draw를 불러요
+function stepper(list,draw){let k=0;const show=()=>{draw(list[k],k);$('prev').disabled=!k;$('next').disabled=k>=list.length-1;$('next').textContent=k===list.length-2?'답 보기':'다음'};
+ $('next').onclick=()=>{k++;show()};$('prev').onclick=()=>{k--;show()};$('first').onclick=()=>{k=0;show()};show()}
+// 눌러 볼 수 있는 칸: f(행, 열)은 [글자, 배경색, 이름]을 돌려줘요
+function cells(el,R,C,f,click){const k=[...el.children].indexOf(document.activeElement);el.className='cells';el.style.gridTemplateColumns=`repeat(${C},1fr)`;el.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const [t,bg,n]=f(r,c),b=document.createElement('button');b.type='button';b.textContent=t;b.style.background=bg;if(t==='♝')b.style.fontSize='34px';b.setAttribute('aria-label',`${r+1}행 ${c+1}열 ${n||t}`);if(click)b.onclick=()=>click(r,c);else b.disabled=true;el.append(b)}if(k>=0&&el.children[k])el.children[k].focus()}
+// 여러 줄의 정수를 읽어요. 잘못 쓰면 null
+const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));return l.every(a=>a.every(v=>/^-?\d{1,7}$/.test(v)))?l.map(a=>a.map(Number)):null};
+// 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
+const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
+const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
+// 그림 조각들
+const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
+const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
+const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
+const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
+const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
+const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
+// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
+function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
+ const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
+ $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
+ ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
+ $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
+play('9\n011011101\n110001110\n3 7 12 15',p=>{const [n,A,B,c]=p;if(n<1||n>15||A.length!==n||B.length!==n)return '날은 15일까지이고, 두 일정의 길이가 날 수와 같아야 해요.';if(!within(c,1,10000))return '표의 값은 1부터 10000까지예요.';
+ const D=[0,1,3,5],N=['','1일권','3일권','5일권'],pr=[0,c[0],c[1],c[2]];let now={'0,0':{c:0,l:[]}};for(let d=0;d<n;d++){const nx={};for(const k in now){const [i,j]=k.split(',').map(Number),s=now[k];for(let x=0;x<4;x++)for(let y=0;y<4;y++)for(let z=0;z<2;z++){const l=Math.max(i,D[x],z*4),r=Math.max(j,D[y],z*4);if(A[d]&&!l||B[d]&&!r)continue;const t=s.c+pr[x]+pr[y]+z*c[3],K=Math.max(l-1,0)+','+Math.max(r-1,0);if(!nx[K]||t<nx[K].c)nx[K]={c:t,l:[...s.l,[x,y,z]]}}}now=nx}
+ const b=Object.values(now).reduce((u,v)=>v.c<u.c?v:u),w=360/n,X=i=>32+i*w;const pic=d=>{let s='';[[A,'한국',10],[B,'정올',100]].forEach(([a,nm,y],k)=>{s+=tx(2,y+26,nm,14,C.sub,'start');a.forEach((v,i)=>s+=`<rect x="${X(i)+1}" y="${y}" width="${w-2}" height="40" rx="5" fill="${v?C.y:C.n}" ${i===d?`stroke="${C.red}" stroke-width="3"`:''}/>`+tx(X(i)+w/2,y+26,i+1,15));b.l.slice(0,d+1).forEach((t,i)=>{const bar=(L,col,h)=>s+=ln(X(i)+5,y+h,X(Math.min(n,i+L))-5,y+h,col,7);if(t[k])bar(D[t[k]],C.green,50);if(t[2])bar(4,C.blue,62)})});return svg(400,180,s)};
+ let m=0;const st=b.l.map(([x,y,z],d)=>{m+=pr[x]+pr[y]+z*c[3];const buy=[x&&`한국이 ${N[x]} (${pr[x]}원)`,y&&`정올이 ${N[y]} (${pr[y]}원)`,z&&`묶음권 (${c[3]}원)`].filter(Boolean);return {h:`<p><b>${d+1}일째</b></p><p>관광: ${[A[d]&&'한국이',B[d]&&'정올이'].filter(Boolean).join(', ')||'둘 다 쉬어요'}</p><p>${buy.length?'사는 표: '+buy.join(', '):'표를 사지 않아요.'}</p><p class="big">지금까지 <b>${m}원</b></p>`,v:pic(d)}});st.push({h:`<p>모든 방법 중 가장 싸요!</p><p class="big">출력: <b>${b.c}</b></p>`,v:pic(n)});return {st,out:''+b.c}},-1,t=>{const l=t.trim().split('\n').map(x=>x.trim());return l.length===4&&/^\d+$/.test(l[0])&&/^[01]+$/.test(l[1])&&/^[01]+$/.test(l[2])&&/^\d+ +\d+ +\d+ +\d+$/.test(l[3])?[+l[0],[...l[1]].map(Number),[...l[2]].map(Number),l[3].split(/ +/).map(Number)]:null});
+
+$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
+</script></body></html>
