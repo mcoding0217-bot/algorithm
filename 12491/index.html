@@ -181,7 +181,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 const SC=['#cfe3fa','#ffd84d','#bfe6cb','#f7c6d9','#e3d3f5','#ffd2a8'];
 const line=(q,i,a,b,on)=>{const m=Math.min(...q.map(x=>x[0]))-2,M=Math.max(...q.map(x=>x[0]))+2,X=v=>22+(Math.min(M,Math.max(m,v))-m)/(M-m)*356,ord=q.map((_,j)=>j).sort((x,y)=>q[x][0]-q[y][0]);let s=ln(10,95,390,95,'#9fbccd',4);if(i>=0){s+=ln(X(q[i][0]-b),24,X(q[i][0]+b),24,C.blue,8)+ln(X(q[i][0]-a),42,X(q[i][0]+a),42,C.red,8)}
  ord.forEach((j,k)=>{const x=X(q[j][0]),y=k%2?112:78;s+=ci(x,y,15,SC[(q[j][1]-1)%6],j===i?C.red:on(j)?C.ink:'#c5d3dd')+tx(x,y+6,j+1,16,on(j)||j===i?C.ink:'#6b7c8a')+tx(x,k%2?146:58,q[j][0],13,C.sub)});return svg(400,155,s)};

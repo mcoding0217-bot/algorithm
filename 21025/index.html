@@ -139,7 +139,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 play('4 3\n2 1 5 9',p=>{const [h,a]=p;if(p.length!==2||h.length!==2||a.length!==h[0])return M1;const [n,k]=h;if(n>8)return '학생은 8명까지 해 볼 수 있어요.';if(!within(a,1,100)||!within([k],0,10))return '선은 1부터 100까지, K는 0부터 10까지예요.';
  const b=[];b[n-1]=a[n-1];for(let i=n-2;i>=0;i--)b[i]=Math.min(a[i],b[i+1]-k);const m=Math.min(...b)-1,M=Math.max(...a)+1,X=v=>30+(v-m)/(M-m)*340;
  const pic=(i,all)=>svg(400,n*52+8,a.map((v,j)=>{const y=j*52+30;return ln(14,y,386,y,'#d5e2ea',4)+ln(X(v),y-21,X(v),y+21,C.red,5)+(j>=i?ci(X(b[j]),y,14,j===i&&!all?C.y:C.g)+tx(X(b[j]),y+6,b[j],b[j]>99||b[j]<-9?12:16):'')+tx(16,y-8,j+1+'번',13,C.sub,'start')}).join(''));

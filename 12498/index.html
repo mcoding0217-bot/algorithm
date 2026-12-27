@@ -139,7 +139,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 play('5 1 2\n1 1 1 2 2',p=>{const [h,s]=p;if(p.length!==2||h.length!==3||s.length!==h[0])return M1;const [n,a,b]=h;if(n<2||n>15)return '학생은 2명부터 15명까지 해 볼 수 있어요.';if(!within(s,1,2))return '학교 번호는 1이나 2예요.';if(!within([a,b],1,n-1))return 'K1과 K2는 1부터 학생 수 - 1까지예요.';
  const o=[],st=s.map((x,i)=>{const nb=(y,j)=>j!==i&&Math.abs(i-j)<=(x===y?a:b);const same=s.filter((y,j)=>nb(y,j)&&y===x).length,c=s.filter(nb).length;o.push(c);
  return {h:`<p><b>${i+1}번 학생 (${x}번 학교)</b></p><p>같은 학교 이웃 (거리 ${a} 이하): ${same}명<br>다른 학교 이웃 (거리 ${b} 이하): ${c-same}명</p><p class="big">이웃: <b>${c}명</b></p>`,v:tiles(s,(y,j)=>[j===i?C.y:nb(y,j)?C.g:C.n,j===i?'나':'거리 '+Math.abs(i-j),`${j+1}번<br><small>${y}번 학교</small>`])}});

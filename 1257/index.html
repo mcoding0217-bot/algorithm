@@ -145,21 +145,6 @@ const nums=t=>{const l=t.trim().split('\n').map(x=>x.trim().split(/[\s,]+/));ret
 // 폼: go()가 돌려준 말이 있으면 안내로 보여 줘요
 const ask=go=>{$('f').onsubmit=e=>{e.preventDefault();$('err').textContent=go()||''}};
 const row=(h,a,f)=>`<tr><td class="l">${h}</td>${a.map((v,i)=>`<td class="${f&&f(i)||''}">${v}</td>`).join('')}</tr>`;
-// 그림 조각들
-const C={y:'#ffd84d',g:'#bfe6cb',b:'#cfe3fa',n:'#e6edf2',r:'#f5a592',ink:'#1c2b3a',sub:'#46586a',red:'#d8402a',blue:'#1668c7',green:'#1d8a4a'};
-const tiles=(a,f)=>`<div class="tl">${a.map((v,i)=>{const [c,s,t]=f?f(v,i):[C.b];return `<span style="background:${c}">${t??v}${s!=null?`<small>${s}</small>`:''}</span>`}).join('')}</div>`;
-const svg=(w,h,s)=>`<div class="pic"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg></div>`;
-const tx=(x,y,t,z=16,c=C.ink,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
-const ln=(a,b,c,d,o=C.ink,w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" ${e}/>`;
-const ci=(x,y,r,f,s=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
-const M1='줄 수나 숫자 개수가 맞지 않아요. 예제 모양을 다시 봐 주세요.';
-const within=(a,l,h)=>a.every(v=>v>=l&&v<=h);
-// 예제와 내 입력을 단계로 보여 줘요. run은 {st:[{h,v}],out} 또는 안내 글을 돌려줘요
-function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?run(p):'숫자를 빈칸으로 나누어 써 주세요.'};
- const go=t=>{const r=calc(t);if(typeof r==='string')return r;stepper(r.st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=s.v});return ''};
- $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
- ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
- $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
 
 const EX=[[1,8],[3,9],[2,2],[4,1],[6,4],[10,10],[9,7],[7,6]];
 const pic=(w,on,cut)=>{const M=Math.max(...w.flat())+1;return `<svg viewBox="0 0 12 ${M+.6}" role="img" aria-label="전봇대 두 개와 전깃줄 ${w.length}개"><path d="M2 .3V${M+.3}M10 .3V${M+.3}" stroke="#b98a5a" stroke-width=".35"/>${w.map(([a,b],i)=>`<path d="M2 ${a}L10 ${b}" stroke="${cut&&cut[i]?'#d8402a':i===on?'#1668c7':cut?'#1d8a4a':'#8fa3b5'}" stroke-width="${i===on?.22:.12}" ${cut&&cut[i]?'stroke-dasharray=".3 .25"':''}/><text x="1.5" y="${a+.2}" font-size=".65" text-anchor="end" fill="#1c2b3a">${a}</text><text x="10.5" y="${b+.2}" font-size=".65" fill="#1c2b3a">${b}</text>`).join('')}<text x="2" y="${M+.5}" font-size=".6" text-anchor="middle"> </text></svg>`};

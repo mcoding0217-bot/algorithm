@@ -195,7 +195,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 play('4 3 4\n1 0 0 0\n1 2 2\n2 3 3\n3 4 1\n1 3\n2 2\n3 3\n4 1',p=>{const [h,A,...r]=p;if(h.length!==3||!A||A.length!==h[0]||r.length!==h[1]+h[2])return M1;const [n,m,qn]=h,E=r.slice(0,m),Q=r.slice(m);if(E.some(e=>e.length!==3)||Q.some(e=>e.length!==2))return M1;if(n>8||qn>60||qn<1)return '방은 8개까지, 질문은 60개까지 해 볼 수 있어요.';if(!within(A,0,1)||E.some(([a,b,c])=>a<1||b>n||a>=b||c<1)||new Set(E.map(e=>e[0]+','+e[1])).size<m||Q.some(([s,k])=>s<1||s>n||k<1))return '출구는 0이나 1, 통로는 작은 방 번호부터 쓰고 같은 두 방은 한 번만 써요.';
  const P=A.map(a=>a?Infinity:0),S=Array(n).fill(0),D=Array(n).fill(false),f=v=>v===Infinity?'∞':v,pos=A.map((_,i)=>{const t=-Math.PI/2+i*2*Math.PI/n;return n===1?[200,140]:[200+130*Math.cos(t),130+95*Math.sin(t)]});
  const pic=now=>svg(400,275,E.map(([a,b,c])=>{const [x,y]=pos[a-1],[u,v]=pos[b-1];return ln(x,y,u,v,'#9fbccd',4)}).join('')+E.map(([a,b,c])=>{const [x,y]=pos[a-1],[u,v]=pos[b-1],X=x*.6+u*.4,Y=y*.6+v*.4;return `<rect x="${X-13}" y="${Y-11}" width="26" height="22" rx="6" fill="#fff"/>`+tx(X,Y+6,c,16,C.sub)}).join('')+pos.map(([x,y],i)=>ci(x,y,19,i===now?C.y:D[i]?C.g:C.n,A[i]?C.red:C.ink)+tx(x,y+6,i+1,18)+tx(x,y+36,'힘 '+f(P[i]),14,C.red)).join(''));

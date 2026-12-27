@@ -143,7 +143,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 const tower=l=>`<div style="display:flex;flex-direction:column-reverse;gap:3px">${l.map(v=>`<div style="width:50px;border-radius:9px;text-align:center;background:${v<4?C.y:C.b};line-height:1.2;padding:3px 0"><b style="font-size:20px">${v}</b><br><small style="font-size:13px">아래 ${7-v}</small></div>`).join('')}</div>`;
 const towers=L=>`<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;background:#fff;border-radius:16px;padding:14px">${L.map(tower).join('')}</div>`;
 const build=(x,p,q)=>{if(!(p+q))return [];const [a,b,m,l]=p>=q?[x,7-x,p,q]:[7-x,x,q,p],t=[];for(let i=0;i<l;i++)t.push(a,b);const r=m-l;if(r)t.push(a);return [t,...Array.from({length:Math.max(0,r-1)},()=>[a])]};

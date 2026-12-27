@@ -197,7 +197,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 $('p1').innerHTML='<p class="lab">교환: 1과 4는 (작은 수, 큰 수)라서 바꿀 수 있어요</p>'+tiles([1,4,'→',4,1],v=>[v==='→'?'transparent':C.y])+'<p class="lab">합치기: 작은 수 1만 남아요</p>'+tiles([4,1,'→',1],v=>[v==='→'?'transparent':C.b]);
 play('4 2\n1 4 2 3\n3 1',p=>{const [h,a,b]=p;if(p.length!==3||h.length!==2||a.length!==h[0]||b.length!==h[1])return M1;const [n,m]=h;if(n>7||m>n||m<1)return 'A는 7개까지 해 볼 수 있어요. B는 A보다 길 수 없어요.';if(!within([...a,...b],1,n)||new Set(a).size<n||new Set(b).size<m)return 'A에는 1부터 개수까지 한 번씩, B에는 서로 다른 수를 써요.';
  const keep=v=>b.includes(v),pic=(x,now=[])=>'<p class="lab">지금 줄</p>'+tiles(x,(v,i)=>[now.includes(v)?C.y:keep(v)?C.g:C.r,i+1])+'<p class="lab">목표 B</p>'+tiles(b,()=>[C.g]),st=[{h:`<p><b>준비</b></p><p>남을 수: ${b.join(', ')}<br>사라질 수: ${a.filter(v=>!keep(v)).join(', ')||'없음'}</p>`,v:pic(a)}],no=(t,w)=>{st.push({h:`<p>${t}</p><p class="big">출력: <b>NO</b></p>`,v:pic(a,w)});return {st,out:'NO'}};

@@ -144,7 +144,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 $('p1').innerHTML='<p class="lab">처음</p>'+tiles([3,4,5,1,2,6],v=>[v<=2?C.y:C.b])+'<p class="lab">x = 2로 나누면</p>'+tiles([1,2,3,4,5,6],v=>[v<=2?C.y:C.b])+'<p>노란 수(2 이하)가 앞으로 왔어요. 한 번 만에 끝!</p>';
 play('9\n1 5 9 9 5 1 1 5 9',p=>{const [h,a]=p;if(p.length!==2||h.length!==1||a.length!==h[0])return M1;if(a.length>12)return '숫자는 12개까지 해 볼 수 있어요.';if(!within(a,1,a.length))return '숫자는 1부터 개수까지만 쓸 수 있어요.';
  const u=[...new Set(a)].sort((x,y)=>x-y),st=[{h:`<p><b>준비</b></p><p>나온 수를 작은 순서로 적어요.</p><p class="big">${u.join(', ')}</p>`,v:tiles(a,(v,i)=>[C.b,i+1+'번째'])}],cut=[];

@@ -185,7 +185,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 play('3\n2 1 2\n2 2 3\n1 2',p=>{const [h,...L0]=p;if(h.length!==1||L0.length!==h[0]||L0.some(x=>x.length!==x[0]+1))return M1;const n=h[0];if(n>8)return '학생은 8명까지 해 볼 수 있어요.';const L=L0.map(x=>x.slice(1));if(L.some(x=>!x.length||!within(x,1,n)||new Set(x).size<x.length))return '간식 번호는 1부터 학생 수까지이고, 한 학생이 같은 번호를 두 번 쓸 수 없어요.';
  const gone={},rm=L.map(x=>x.length),q=[],o=[],pic=(who,now)=>L.map((x,i)=>`<p class="lab" style="margin-top:8px">${i+1}번 학생 ${o.includes(i+1)?`(${o.indexOf(i+1)+1}번째로 들어갔어요)`:`(남은 간식 ${rm[i]}개)`}</p>`+tiles(x,s=>[s===now&&i===who?C.y:gone[s]?C.n:C.g,null,'🍪'+s])).join('');
  rm.forEach((r,i)=>r===1&&q.push(i));const Q=()=>q.length?q.map(i=>i+1+'번').join(', '):'아무도 없어요';const st=[{h:`<p><b>준비</b></p><p>좋아하는 간식이 딱 1개인 학생이 줄을 서요.</p><p>줄: <b>${Q()}</b></p>`,v:pic()}];let why='들어갈 수 있는 학생이 없어요. 모두 2개 이상 남았어요.';

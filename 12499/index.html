@@ -151,7 +151,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 const K={R:['✊','바위','S','P'],S:['✌️','가위','P','R'],P:['✋','보','R','S']};
 $('p1').innerHTML=tiles(['R','S','P'],(c,i)=>[[C.y,C.g,C.r][i],['나','먹이','천적'][i],K[c][0]+'<br>'+K[c][1]]);
 play('6\nRPSRPP',([n,a])=>{if(+n!==a.length)return '사람 수와 글자 수가 달라요.';if(n>12)return '12명까지 해 볼 수 있어요.';let o='';const s=[...a],st=s.map((c,i)=>{const [,nm,pr,en]=K[c],side=(w,x)=>{const e=x.filter(v=>v===en).length,q=x.filter(v=>v===pr).length,ok=!e||q>0;return [ok,`<b>${w}</b>: 천적 ${e}명, 먹이 ${q}명 → <b class="${ok?'cw':'ccw'}">${ok?'안전해요':'막을 수 없어요'}</b>`]},l=side('왼쪽',s.slice(0,i)),r=side('오른쪽',s.slice(i+1)),y=l[0]&&r[0];o+=y?1:0;

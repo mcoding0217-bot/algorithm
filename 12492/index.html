@@ -213,7 +213,6 @@ function play(ex,run,hero,parse=nums){const calc=t=>{const p=parse(t);return p?r
  $('t').value=ex;go(ex);$('hero').innerHTML=calc(ex).st.slice(hero)[0].v;
  ask(()=>{const e=go($('t').value);if(!e)$('say').scrollIntoView({block:'center'});return e});
  $('ex').onclick=()=>{$('t').value=ex;$('err').textContent=go(ex)};window.answer=t=>{const r=calc(t);return typeof r==='string'?'!'+r:r.out}}
-
 play('4\n6 10 20 1\n2 4 4\n3 21 15',p=>{const [h,A,Cn,L]=p;if(p.length!==4||h.length!==1||A.length!==h[0]||Cn.length!==h[0]-1||L.length!==h[0]-1)return M1;const n=h[0];if(n<2||n>9)return '쉼터는 2개부터 9개까지 해 볼 수 있어요.';if(Cn.some((c,j)=>c<j+2||c>n))return 'j번째로 잇는 쉼터 번호는 j보다 크고 쉼터 수 이하여야 해요.';if(!within([...A,...L],1,9999999))return '밀집도와 길이는 1 이상이에요.';
  const G=Array.from({length:n+1},()=>[]);Cn.forEach((c,j)=>{G[j+1].push([c,L[j]]);G[c].push([j+1,L[j]])});const dist=(u,v)=>{const go=(x,f,d)=>{if(x===v)return d;for(const [y,l] of G[x])if(y!==f){const r=go(y,x,d+l);if(r>=0)return r}return -1};return go(u,0,0)};
  const pos={};let lx=0;const lay=(v,f,d)=>{const k=G[v].filter(e=>e[0]!==f).map(e=>e[0]);k.forEach(c=>lay(c,v,d+1));pos[v]=[k.length?k.reduce((s,c)=>s+pos[c][0],0)/k.length:lx++,d]};lay(n,0,0);const D=Math.max(...Object.values(pos).map(q=>q[1])),X=v=>45+(lx<2?155:pos[v][0]/(lx-1)*290),Y=v=>34+pos[v][1]*(D>3?52:72);

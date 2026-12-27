@@ -20,6 +20,7 @@ PLAY = """<div class="two"><div><div class="say" id="say" aria-live="polite"></d
 def page(no):
     head = rd(f"{no}.html").split("\n", 3)
     body, rest = head[3].split("<!--notes-->"); notes, js = rest.split("<!--js-->")
+    if "<!--play " in body: js = rd("play.js") + js.lstrip("\n")   # 새 형식 페이지만 도우미를 쓴다
     body = re.sub(r"<!--play (.*?)-->", lambda m: PLAY % m[1], body)
     code = re.sub(r"(//.*)", r'<span class="c">\1</span>', html.escape(rd(f"{no}.cpp"), quote=False)).rstrip()
     v = {"NO": str(no), "FONT": FONT, "CSS": rd("style.css"), "BODY": body, "NOTES": notes, "JS": js, "CODE": code}
