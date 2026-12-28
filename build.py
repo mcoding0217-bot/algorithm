@@ -22,7 +22,7 @@ def menu(up, on):
     return f'<nav class="menu" aria-label="메뉴">{links(TOP, up, top)}</nav>' + (f'<nav class="menu sub" aria-label="{label}">{links(sub, up, on)}</nav>' if sub else "")
 # 대회문제의 소스코드 칸: <번호>.cpp와 <번호>.py를 나란히 넣고 단추로 고른다
 # .py 끝의 "#! 이름 :: 뜻" 줄은 코드 읽기, "::"가 없는 "#! " 줄은 안내 상자가 된다
-SLOW = (12493, 8597, 8609, 12491, 8607, 21030, 8569, 1869, 8571)   # 가장 큰 데이터에서 파이썬이 2초 넘게 걸린 문제
+SLOW = (12493, 8597, 12491)   # 가장 큰 데이터에서 파이썬이 2초 넘게 걸린 문제
 def paint(code, mark):
     return re.sub(f"({mark}.*)", r'<span class="c">\1</span>', html.escape(code, quote=False)).rstrip()
 def code8(no, notes):
@@ -32,7 +32,7 @@ def code8(no, notes):
     code, memo = re.split(r"^(?=#! )", rd(f"{no}.py"), maxsplit=1, flags=re.M)
     memo = [l[3:] for l in memo.strip().split("\n")]
     items = [l.split(" :: ", 1) for l in memo if " :: " in l]; more = [l for l in memo if " :: " not in l]
-    if no in SLOW: more.append("파이썬은 C++보다 느려요. 가장 큰 데이터에서는 몇 초가 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.")
+    if no in SLOW: more.append("파이썬은 C++보다 느려요. 가장 큰 데이터에서는 2~4초쯤 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.")
     py = "<ul>" + "".join(f"<li><code>{html.escape(k, quote=False)}</code>: {v}</li>" for k, v in items) + "</ul>" + "".join(f'<div class="note">{l}</div>' for l in more)
     v = {"CPP": paint(rd(f"{no}.cpp"), "//"), "PYCODE": paint(code, "#"), "CPPREAD": read, "PYREAD": py, "REST": rest}
     return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("code.html")).rstrip()

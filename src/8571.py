@@ -1,20 +1,20 @@
 import sys
-def main():
-    num = map(int, sys.stdin.buffer.read().split())
 
-    n = next(num)
-    q = next(num)
+def main():
+    num = list(map(int, sys.stdin.buffer.read().split()))
+    n = num[0]
+    q = num[1]
     road = [[] for i in range(n + 1)]
-    for i in range(n - 1):
-        u = next(num)
-        v = next(num)
-        w = next(num)
+    for i in range(2, 3 * n - 1, 3):
+        u = num[i]
+        v = num[i + 1]
+        w = num[i + 2]
         road[u].append((v, w))
         road[v].append((u, w))
 
     # 1번에서 가까운 순서로 모든 센터를 방문해요
     parent = [0] * (n + 1)
-    dist = [0] * (n + 1)            # 1번에서의 거리
+    dist = [0] * (n + 1)        # 1번에서의 거리
     order = [1]
     for u in order:
         for v, w in road[u]:
@@ -27,80 +27,87 @@ def main():
     while v != 0:
         on_path[v] = True
         v = parent[v]
-    total = dist[n]                 # 1번~N번 길의 길이
+    total = dist[n]             # 1번~N번 길의 길이
 
-    place = [0] * (n + 1)           # 1번~N번 길의 어느 곳으로 이어지나
-    away = [0] * (n + 1)            # 그 길에서 얼마나 떨어져 있나
+    # place[v]: 1번~N번 길의 어느 곳으로 이어지나
+    place = [0] * (n + 1)
     for v in order:
-        if on_path[v]:
-            place[v] = dist[v]
-        else:
-            p = parent[v]
-            place[v] = place[p]
-            away[v] = away[p] + dist[v] - dist[p]
+        place[v] = dist[v] if on_path[v] else place[parent[v]]
 
-    robot = [None]                  # 일마다 (왼쪽 끝, 오른쪽 끝, +1 또는 -1)
+    # 일마다 (왼쪽 끝, 오른쪽 끝, 로봇이 오면 1, 떠나면 -1)
+    robot = [None]
+    i = 3 * n - 1
     for j in range(q):
-        if next(num) == 1:
-            a = next(num)
-            b = next(num) - away[a]         # 길까지 가고 남은 힘
+        if num[i] == 1:
+            a = num[i + 1]
+            p = place[a]
+            b = num[i + 2] - (dist[a] - p)      # 길까지 가고 남은 힘
             if b > 0:
-                robot.append((max(0, place[a] - b), min(total, place[a] + b), 1))
+                robot.append((max(0, p - b), min(total, p + b), 1))
             else:
                 robot.append((0, 0, 1))
+            i += 3
         else:
-            l, r, sign = robot[next(num)]
+            l, r, sign = robot[num[i + 1]]
             robot.append((l, r, -1))
+            i += 2
 
     # 끝점들을 모아 작은 등수로 바꿔요
     xs = {0, total}
     for l, r, sign in robot[1:]:
         xs.add(l)
         xs.add(r)
-    index = {}
-    for x in sorted(xs):
-        index[x] = len(index)
-    size = len(xs) - 1              # 끝점 사이 칸의 수
+    xs = sorted(xs)
+    index = dict(zip(xs, range(len(xs))))
+    size = len(xs) - 1          # 끝점 사이 칸의 수
 
     base = 1
-    while base < size + 2:
+    while base < size + 1:
         base *= 2
-    cover = [0] * (4 * base)        # 이 칸을 통째로 덮은 로봇 수
-    full = [False] * (4 * base)     # 이 칸에 빈틈이 없으면 True
-    for i in range(base):
-        if i == 0 or i > size:      # 쓰지 않는 칸은 처음부터 True
-            full[base + i] = True
+    # 칸의 값 = -(덮은 로봇 수). 가장 큰 값이 0보다 작으면 빈틈이 없어요
+    # gap[p] = 오른쪽 절반의 가장 큰 값 - 왼쪽 절반의 가장 큰 값
+    top = [0] * (2 * base)
+    gap = [0] * base
+    for i in range(size, base):             # 쓰지 않는 칸은 아주 작은 값
+        top[base + i] = -10 ** 9
     for i in range(base - 1, 0, -1):
-        full[i] = full[2 * i] and full[2 * i + 1]
+        gap[i] = top[2 * i + 1] - top[2 * i]
+        top[i] = max(top[2 * i], top[2 * i + 1])
+    best = top[1]               # 전체에서 가장 큰 값
 
     out = []
     for l, r, sign in robot[1:]:
         if l < r:
-            # 구간 바로 바깥의 두 칸에서 위로 올라가며 고쳐요
-            a = base + index[l]
-            b = base + index[r] + 1
-            while a ^ b != 1:
-                if a % 2 == 0:
-                    c = a + 1
-                    cover[c] += sign
-                    full[c] = cover[c] > 0 or (full[2 * c] and full[2 * c + 1])
-                if b % 2 == 1:
-                    c = b - 1
-                    cover[c] += sign
-                    full[c] = cover[c] > 0 or (full[2 * c] and full[2 * c + 1])
-                a //= 2
-                b //= 2
-                full[a] = cover[a] > 0 or (full[2 * a] and full[2 * a + 1])
-                full[b] = cover[b] > 0 or (full[2 * b] and full[2 * b + 1])
-            while a > 1:
-                a //= 2
-                full[a] = cover[a] > 0 or (full[2 * a] and full[2 * a + 1])
-        out.append("YES" if full[1] else "NO")
+            # l부터 끝까지 -sign, r부터 끝까지 +sign
+            for p, d in ((base + index[l], -sign), (base + index[r], sign)):
+                up = d                      # 가장 큰 값이 바뀐 만큼
+                while p > 1:
+                    if p % 2 == 0:          # 왼쪽이면 오른쪽 절반은 모두 d만큼 바뀌어요
+                        p //= 2
+                        if up != d:
+                            g = gap[p]
+                            gap[p] = g + d
+                            if d > 0:
+                                if g >= 0:
+                                    up = d
+                            elif g > 0:
+                                up = d
+                    else:                   # 오른쪽이면 왼쪽 절반은 그대로예요
+                        p //= 2
+                        if up:
+                            g = gap[p]
+                            gap[p] = g + d
+                            if d > 0:
+                                if g < 0:
+                                    up = 0
+                            elif g <= 0:
+                                up = 0
+                best += up
+        out.append("YES" if best < 0 else "NO")
     print("\n".join(out))
 
 main()
-#! place[v], away[v] :: v번 센터가 길의 어느 곳으로 나오는지, 길에서 얼마나 떨어져 있는지예요.
-#! cover :: 그 칸을 통째로 덮은 로봇 수예요.
-#! full :: 그 칸에 빈틈이 없으면 True예요. <code>full[1]</code>이 길 전체예요.
-#! C++는 덮인 길이를 재귀로 구해요. 파이썬은 빈틈이 있는지만 보고, 재귀 대신 아래에서 위로 올라가서 더 빨라요.
-#! main() :: 모든 일을 함수 하나에 넣었어요. 파이썬은 함수 안에서 더 빨리 돌아요.
+#! place[v] :: v번 센터가 길의 어느 곳으로 나오는지예요.
+#! gap[p] :: 오른쪽 절반과 왼쪽 절반의 가장 큰 값이 얼마나 다른지예요. 차이만 적으면 고칠 곳이 적어요.
+#! best :: 0보다 작으면 모든 칸이 덮였다는 뜻이에요.
+#! C++는 구간을 나눠 덮인 길이를 구해요. 파이썬은 구간의 <b>시작과 끝, 두 곳만</b> 고치고 빈틈이 있는지만 봐서 더 빨라요.

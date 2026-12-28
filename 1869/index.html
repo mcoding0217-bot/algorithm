@@ -71,8 +71,8 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=49e36e0b">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=49e36e0b">C++언어</a><a href="../python/?v=49e36e0b">파이썬</a><a href="../algo/?v=49e36e0b" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>보드게임</h1>
 <p style="margin-top:12px">정올 1869번 문제예요. 카드 색과 길 색을 맞추며 마을을 돌아다녀요. 가장 높은 점수는 몇 점일까요?</p>
 <p><a href="https://jungol.co.kr/problem/1869" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
@@ -149,51 +149,59 @@ int main() {
     return 0;
 }</code></pre></div>
 <div class="py" hidden><pre tabindex="0"><code>import sys
-def main():
-    data = iter(sys.stdin.read().split())
+data = iter(sys.stdin.read().split())
 
-    n = int(next(data))
-    card = [next(data) for i in range(n)]
-    m = int(next(data))
-    k = int(next(data))
+n = int(next(data))
+card = [next(data) for i in range(n)]
+m = int(next(data))
+k = int(next(data))
 
-    <span class="c"># near[v]: v번 마을의 이웃들, same[색][v]: 그 색 길로 이어진 이웃들</span>
-    near = [[] for v in range(m + 1)]
-    same = {}
-    for color in "RGB":
-        same[color] = [[] for v in range(m + 1)]
-    for i in range(k):
-        a = int(next(data))
-        b = int(next(data))
-        color = next(data)
-        near[a].append(b)           <span class="c"># 길은 양쪽으로 다닐 수 있어요</span>
-        near[b].append(a)
-        same[color][a].append(b)
-        same[color][b].append(a)
+<span class="c"># near[v]: v번 마을의 이웃들, same[색][v]: 그 색 길로 이어진 이웃들 (모두 집합)</span>
+near = [set() for v in range(m + 1)]
+same = {}
+for color in "RGB":
+    same[color] = [set() for v in range(m + 1)]
+for i in range(k):
+    a = int(next(data))
+    b = int(next(data))
+    color = next(data)
+    near[a].add(b)              <span class="c"># 길은 양쪽으로 다닐 수 있어요</span>
+    near[b].add(a)
+    same[color][a].add(b)
+    same[color][b].add(a)
 
-    <span class="c"># now[v]: 지금 v번 마을에 있을 때의 최고 점수, -1은 올 수 없다는 뜻</span>
-    now = [-1] * (m + 1)
-    now[1] = 0                      <span class="c"># 1번 마을에서 0점으로 시작</span>
-    answer = 0
+<span class="c"># 점수가 높은 마을부터 이웃에게 점수를 나눠 줘요. 먼저 받은 점수가 가장 높아요</span>
+def spread(road, point, after):
+    left = {v for v in range(1, m + 1) if road[v]}      <span class="c"># 아직 못 받은 마을들</span>
+    for u in order:
+        new = road[u] &amp; left
+        if new:
+            left -= new
+            score = now[u] + point
+            for v in new:
+                if score &gt; after[v]:
+                    after[v] = score
+            if not left:                    <span class="c"># 모두 받았으면 끝</span>
+                break
 
-    for c in card:                  <span class="c"># 카드를 한 장씩 내기</span>
-        after = [-1] * (m + 1)
-        for v in range(1, m + 1):
-            if near[v]:             <span class="c"># 이웃 중에서 점수가 가장 높은 곳</span>
-                after[v] = max([now[u] for u in near[v]])
-            if same[c][v]:          <span class="c"># 카드와 색이 같은 길로 오면 10점 더</span>
-                best = max([now[u] for u in same[c][v]])
-                if best &gt;= 0:
-                    after[v] = max(after[v], best + 10)
-        now = after
-        answer = max(answer, max(now))
+<span class="c"># now[v]: 지금 v번 마을에 있을 때의 최고 점수, -1은 올 수 없다는 뜻</span>
+now = [-1] * (m + 1)
+now[1] = 0                      <span class="c"># 1번 마을에서 0점으로 시작</span>
+answer = 0
 
-    print(answer)
+for c in card:                  <span class="c"># 카드를 한 장씩 내기</span>
+    order = [v for v in range(1, m + 1) if now[v] &gt;= 0]
+    order.sort(key=now.__getitem__, reverse=True)       <span class="c"># 점수가 높은 마을부터</span>
+    after = [-1] * (m + 1)
+    spread(near, 0, after)
+    spread(same[c], 10, after)  <span class="c"># 카드와 색이 같은 길로 가면 10점 더</span>
+    now = after
+    answer = max(answer, max(now))
 
-main()</code></pre></div>
+print(answer)</code></pre></div>
 <div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
 <div class="cpp"><h3>코드 읽기</h3><ul><li><code>now</code>: 이번 카드를 내기 전의 점수 표예요.</li><li><code>next</code>: 이번 카드를 낸 뒤의 점수 표예요. 다 채우면 <code>now</code>로 옮겨요.</li><li><code>-1</code>: 아직 올 수 없는 마을이에요. 0점과 헷갈리지 않게 해 줘요.</li><li><code>max(...)</code>: 여러 길로 올 수 있을 때 큰 점수만 남겨요.</li></ul></div>
-<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>now[v]</code>: 지금 v번 마을에 있을 때의 최고 점수예요. 못 오면 -1이에요.</li><li><code>after</code>: 카드를 한 장 더 낸 뒤의 표예요.</li><li><code>same[색][v]</code>: 그 색 길로 v번 마을과 이어진 이웃들이에요.</li><li><code>main()</code>: 모든 일을 함수 하나에 넣었어요. 파이썬은 함수 안에서 더 빨리 돌아요.</li></ul><div class="note">C++는 길을 하나씩 보지만, 여기서는 마을마다 이웃을 한꺼번에 봐요. 파이썬에서는 이쪽이 더 빨라요.</div><div class="note">파이썬은 C++보다 느려요. 가장 큰 데이터에서는 몇 초가 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.</div></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>now[v]</code>: 지금 v번 마을에 있을 때의 최고 점수예요. 못 오면 -1이에요.</li><li><code>order</code>: 점수가 높은 마을부터 줄 세운 리스트예요.</li><li><code>road[u] &amp; left</code>: u번 마을의 이웃 중에서 아직 점수를 못 받은 마을들이에요.</li></ul><div class="note">C++는 모든 길을 하나씩 봐요. 파이썬은 점수가 높은 마을부터 나눠 줘서, 이미 받은 마을은 다시 보지 않아요. 그래서 훨씬 빨라요.</div></div>
 
 <h3>틀리기 쉬운 곳</h3><ul><li>길을 한쪽으로만 다닐 수 있다고 생각하는 것</li><li>표 하나에 바로 덮어쓰는 것. 카드 한 장으로 두 번 움직인 것처럼 돼요.</li><li>갈 수 없는 마을을 0점으로 적는 것</li></ul>
 </section>

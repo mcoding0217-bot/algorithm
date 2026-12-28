@@ -1,56 +1,61 @@
 import sys
-def main():
-    num = map(int, sys.stdin.buffer.read().split())
 
-    n = next(num)
-    s = []                          # 크기
-    c = []                          # 용량
-    for i in range(n):
-        s.append(next(num))
-        c.append(next(num))
+def main():
+    num = list(map(int, sys.stdin.buffer.read().split()))
+    n = num[0]
 
     # 큰 수를 작은 등수로 바꿔요
-    index = {}
-    for x in sorted(set(s + c)):
-        index[x] = len(index)
-
+    xs = sorted(set(num[1:]))
+    index = dict(zip(xs, range(len(xs))))
     base = 1
-    while base < len(index) + 2:
+    while base < len(xs):
         base *= 2
-    top = [0] * (2 * base)          # 이 칸에서 가장 많이 겹친 수
-    add = [0] * (2 * base)          # 이 칸 전체에 더한 수
 
+    # gap[p] = 오른쪽 절반의 가장 많이 겹친 수 - 왼쪽 절반의 가장 많이 겹친 수
+    gap = [0] * base
+    best = 0                    # 전체에서 가장 많이 겹친 수
     out = []
-    for i in range(n):
-        # 용량보다 크고 크기 이하인 곳에 1을 더해요
-        # 구간 바로 바깥의 두 칸에서 위로 올라가며 고쳐요
-        a = base + index[c[i]] + 1
-        b = base + index[s[i]] + 2
-        while a ^ b != 1:
-            if a % 2 == 0:
-                top[a + 1] += 1
-                add[a + 1] += 1
-            if b % 2 == 1:
-                top[b - 1] += 1
-                add[b - 1] += 1
-            a //= 2
-            b //= 2
-            x = top[2 * a]
-            y = top[2 * a + 1]
-            top[a] = (x if x > y else y) + add[a]
-            x = top[2 * b]
-            y = top[2 * b + 1]
-            top[b] = (x if x > y else y) + add[b]
-        while a > 1:
-            a //= 2
-            x = top[2 * a]
-            y = top[2 * a + 1]
-            top[a] = (x if x > y else y) + add[a]
-        out.append(top[1])          # 가장 많이 겹친 수가 답
+    for i in range(1, 2 * n, 2):
+        # 1. 용량 바로 뒤부터 끝까지 1을 더해요
+        p = base + index[num[i + 1]]
+        up = 1                  # 가장 많이 겹친 수가 바뀐 만큼
+        while p > 1:
+            if p % 2 == 0:      # 왼쪽이면 오른쪽 절반은 모두 1 늘어요
+                p //= 2
+                if up == 0:
+                    if gap[p] >= 0:
+                        up = 1
+                    gap[p] += 1
+            else:               # 오른쪽이면 왼쪽 절반은 그대로예요
+                p //= 2
+                if up == 1:
+                    if gap[p] < 0:
+                        up = 0
+                    gap[p] += 1
+        best += up
+
+        # 2. 크기 바로 뒤부터 끝까지 1을 빼요
+        p = base + index[num[i]]
+        up = -1
+        while p > 1:
+            if p % 2 == 0:
+                p //= 2
+                if up == 0:
+                    if gap[p] > 0:
+                        up = -1
+                    gap[p] -= 1
+            else:
+                p //= 2
+                if up == -1:
+                    if gap[p] <= 0:
+                        up = 0
+                    gap[p] -= 1
+        best += up
+        out.append(best)        # 가장 많이 겹친 수가 답
     print("\n".join(map(str, out)))
 
 main()
 #! index :: 큰 수를 작은 등수로 바꿔 주는 딕셔너리예요.
-#! top, add :: 가장 많이 겹친 수와, 그 칸 전체에 더한 수예요. <code>top[1]</code>이 답이에요.
-#! C++는 재귀로 구간을 나눠요. 파이썬은 재귀가 느려서, 아래에서 위로 올라가며 고쳐요.
-#! main() :: 모든 일을 함수 하나에 넣었어요. 파이썬은 함수 안에서 더 빨리 돌아요.
+#! gap[p] :: 오른쪽 절반과 왼쪽 절반의 차이예요. 차이만 적으면 고칠 곳이 적어요.
+#! up :: 아래쪽에서 가장 많이 겹친 수가 바뀐 만큼이에요. 위로 올라가며 전해 줘요.
+#! C++는 구간을 여러 칸으로 나눠서 더해요. 파이썬은 <b>"여기부터 끝까지 1 더하기"와 "여기부터 끝까지 1 빼기"</b>, 두 번으로 바꿔서 더 빨라요.

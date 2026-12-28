@@ -71,8 +71,8 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=49e36e0b">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=49e36e0b">C++언어</a><a href="../python/?v=49e36e0b">파이썬</a><a href="../algo/?v=49e36e0b" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>점프</h1>
 <p style="margin-top:12px">정올 12493번 문제예요. 2026 KOI 1차 고등 3번이에요. 발판을 밟고 위로 올라가며 갈 수 있는 발판을 세어 봐요.</p>
 <p><a href="https://jungol.co.kr/problem/12493" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
@@ -183,83 +183,106 @@ int main() {
     return 0;
 }</code></pre></div>
 <div class="py" hidden><pre tabindex="0"><code>import sys
+import gc
 from bisect import bisect_right
-num = map(int, sys.stdin.buffer.read().split())
 
-n = next(num)
-d = next(num)
-x = [next(num) for i in range(n)]
-answer = [n - i for i in range(n)]      <span class="c"># 나와 내 뒤의 모든 발판</span>
+gc.disable()        <span class="c"># 메모리 자동 정리를 끄면 더 빨라요</span>
 
-SIZE = 1
-while SIZE &lt; n + 2:
-    SIZE *= 2
+def main():
+    num = list(map(int, sys.stdin.buffer.read().split()))
+    n = num[0]
+    d = num[1]
+    answer = [n - i for i in range(n)]      <span class="c"># 나와 내 뒤의 모든 발판</span>
 
-<span class="c"># 위쪽으로 놓치는 발판 수를 answer에서 빼요</span>
-def solve(x):
-    v = sorted(x)
-    me = [bisect_right(v, h) for h in x]            <span class="c"># 내 순위</span>
-    end = [bisect_right(v, h + d) for h in x]       <span class="c"># 갈 수 있는 끝 순위</span>
+    <span class="c"># 위쪽으로 놓치는 발판 수를 answer에서 빼요</span>
+    def solve(x, order):
+        v = [x[i] for i in order]
+        me = [0] * n                        <span class="c"># 내 순위</span>
+        end = [0] * n                       <span class="c"># 갈 수 있는 끝 순위</span>
+        r = 0
+        for i in order:
+            r += 1
+            me[i] = r
+            end[i] = bisect_right(v, x[i] + d)
 
-    <span class="c"># 1. 뒤에서부터 다음 최고 발판을 찾아요</span>
-    seg = [n] * (2 * SIZE)                  <span class="c"># 구간에서 가장 작은 번호를 찾는 표</span>
-    up = [n] * n                            <span class="c"># 다음 최고 발판 (없으면 n)</span>
-    later = [[] for i in range(n + 1)]
-    for i in range(n - 1, -1, -1):
-        <span class="c"># 순위 me + 1부터 end까지에서 가장 작은 번호 찾기</span>
-        best = n
-        l = me[i] + 1 + SIZE
-        r = end[i] + 1 + SIZE
-        while l &lt; r:
-            if l &amp; 1:
-                if seg[l] &lt; best:
-                    best = seg[l]
-                l += 1
-            if r &amp; 1:
-                r -= 1
-                if seg[r] &lt; best:
-                    best = seg[r]
-            l &gt;&gt;= 1
-            r &gt;&gt;= 1
-        up[i] = best
-        later[best].append(i)
-        p = me[i] + SIZE
-        while p &gt; 0:                        <span class="c"># 지금 번호가 언제나 가장 작아요</span>
-            seg[p] = i
-            p &gt;&gt;= 1
+        <span class="c"># 1. 뒤에서부터 다음 최고 발판을 찾아요</span>
+        <span class="c"># 가로를 d칸씩 방으로 나누면, 갈 수 있는 더 높은 발판은 내 방이나 다음 방에 있어요</span>
+        up = [n] * n                        <span class="c"># 다음 최고 발판 (없으면 n)</span>
+        later = [[] for i in range(n + 1)]
+        big = {}        <span class="c"># 방마다: 앞쪽일수록 낮은 발판만 남긴 번호들</span>
+        low = {}        <span class="c"># 방마다: 앞쪽일수록 높은 발판만 남긴 (위치, 번호)</span>
+        for i in range(n - 1, -1, -1):
+            h = x[i]
+            room = h // d
 
-    <span class="c"># 2. 뒤에서부터 못 가는 발판 수를 세요</span>
-    tree = [0] * (n + 1)                    <span class="c"># 개수를 세는 표 (펜윅 트리)</span>
-    above = [0] * (n + 1)                   <span class="c"># 너무 높아서 못 가는 발판 수</span>
-    for i in range(n - 1, -1, -1):
-        <span class="c"># i와 up[i] 사이에서 너무 높은 발판 수 = (i 뒤 전체) - (up[i]부터 뒤)</span>
-        c = above[i] + above[up[i]]
-        k = end[i] + 1
-        while k &lt;= n:
-            c += tree[k]
-            k += k &amp; -k
-        above[i] = c
-        answer[i] -= c
+            <span class="c"># 내 방에서: 나보다 높은 첫 발판</span>
+            if room in big:
+                st = big[room]
+                while st and x[st[-1]] &lt;= h:
+                    st.pop()
+                best = st[-1] if st else n
+                st.append(i)
+            else:
+                big[room] = [i]
+                best = n
 
-        k = me[i]                           <span class="c"># 내 발판을 표에 넣기</span>
-        while k &gt; 0:
-            tree[k] += 1
-            k -= k &amp; -k
+            <span class="c"># 다음 방에서: h + d보다 높지 않은 첫 발판</span>
+            if room + 1 in low:
+                place, who = low[room + 1]
+                k = bisect_right(place, h + d)
+                if k &gt; 0 and who[k - 1] &lt; best:
+                    best = who[k - 1]
+            up[i] = best
+            later[best].append(i)
 
-        for p in later[i]:                  <span class="c"># up[p]가 i인 발판들의 뺄 수</span>
-            c = 0
-            k = end[p] + 1
+            <span class="c"># 다음 방으로 쓰일 때를 위해 나를 넣어요</span>
+            if room in low:
+                place, who = low[room]
+                while place and place[-1] &gt;= h:
+                    place.pop()
+                    who.pop()
+                place.append(h)
+                who.append(i)
+            else:
+                low[room] = ([h], [i])
+
+        <span class="c"># 2. 뒤에서부터 못 가는 발판 수를 세요</span>
+        tree = [0] * (n + 1)                <span class="c"># 개수를 세는 표 (펜윅 트리)</span>
+        above = [0] * (n + 1)               <span class="c"># 너무 높아서 못 가는 발판 수</span>
+        for i in range(n - 1, -1, -1):
+            <span class="c"># i와 up[i] 사이에서 너무 높은 발판 수 = (i 뒤 전체) - (up[i]부터 뒤)</span>
+            c = above[i] + above[up[i]]
+            k = end[i] + 1
             while k &lt;= n:
                 c += tree[k]
                 k += k &amp; -k
-            above[p] = -c
+            above[i] = c
+            answer[i] -= c
 
-solve(x)                        <span class="c"># 너무 높은 발판 빼기</span>
-solve([-h for h in x])          <span class="c"># 뒤집어서 너무 낮은 발판 빼기</span>
-print(*answer)</code></pre></div>
+            k = me[i]                       <span class="c"># 내 발판을 표에 넣기</span>
+            while k &gt; 0:
+                tree[k] += 1
+                k &amp;= k - 1
+
+            for p in later[i]:              <span class="c"># up[p]가 i인 발판들의 뺄 수</span>
+                c = 0
+                k = end[p] + 1
+                while k &lt;= n:
+                    c += tree[k]
+                    k += k &amp; -k
+                above[p] = -c
+
+    x = num[2:]
+    order = sorted(range(n), key=x.__getitem__)     <span class="c"># 왼쪽 발판부터</span>
+    solve(x, order)                         <span class="c"># 너무 높은 발판 빼기</span>
+    order.reverse()
+    solve([-h for h in x], order)           <span class="c"># 뒤집어서 너무 낮은 발판 빼기</span>
+    print(*answer)
+
+main()</code></pre></div>
 <div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
 <div class="cpp"><h3>코드 읽기</h3><ul><li><code>up[i]</code>: 다음 기록 발판이에요. 없으면 n + 1이에요.</li><li><code>above[i]</code>: 너무 오른쪽이라 못 가는 발판의 수예요.</li><li><code>from_</code>, <code>to_</code>: 큰 위치 값을 작은 순위로 바꾼 거예요.</li><li><code>solve()</code>를 두 번 불러요. 두 번째는 거울처럼 뒤집은 다음이에요.</li></ul></div>
-<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>up[i]</code>: 다음 최고 발판이에요. 없으면 n이에요.</li><li><code>above[i]</code>: i번에서 출발했을 때 너무 높아서 못 가는 발판 수예요.</li><li><code>seg, tree</code>: 가장 작은 번호를 찾는 표와 개수를 세는 표예요.</li></ul><div class="note">파이썬은 C++보다 느려요. 가장 큰 데이터에서는 몇 초가 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.</div></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>up[i]</code>: 다음 최고 발판이에요. 없으면 n이에요.</li><li><code>big, low</code>: 방마다 쓸모 있는 발판만 남겨 둔 스택이에요.</li><li><code>above[i]</code>: i번에서 출발했을 때 너무 높아서 못 가는 발판 수예요.</li><li><code>gc.disable()</code>: 파이썬은 일하는 중간에 안 쓰는 메모리를 치워요. 짧은 프로그램이라 꺼 두어도 괜찮아요.</li></ul><div class="note">C++는 큰 표에서 다음 최고 발판을 찾아요. 파이썬은 발판을 <b>d칸짜리 방</b>으로 나누고, 두 방만 살펴봐서 더 빨라요.</div><div class="note">파이썬은 C++보다 느려요. 가장 큰 데이터에서는 2~4초쯤 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.</div></div>
 <h3>틀리기 쉬운 곳</h3><ul><li>발판마다 위층을 모두 보는 것. 30만 × 30만은 너무 많아요.</li><li>바로 위층으로만 점프한다고 생각하는 것. 여러 층을 건너뛸 수 있어요.</li></ul>
 </section>
 </div>

@@ -1,47 +1,40 @@
 import sys
-num = map(int, sys.stdin.buffer.read().split())
+from bisect import bisect_left, bisect_right
+from itertools import repeat
 
-n = next(num)
-k1 = next(num)
-k2 = next(num)
-x = []                          # 집의 위치
-s = []                          # 학교
-for i in range(n):
-    x.append(next(num))
-    s.append(next(num))
-answer = [0] * n
+def main():
+    num = list(map(int, sys.stdin.buffer.read().split()))
+    n, k1, k2 = num[:3]
+    x = num[3::2]               # 집의 위치
+    s = num[4::2]               # 학교
 
-# who에 있는 학생끼리, 거리 k 이하인 사람 수를 sign배로 더해요
-def count_near(who, k, sign):
-    home = [x[i] for i in who]
-    size = len(home)
-    left = 0
-    right = 0
-    for i in range(size):
-        me = home[i]
-        while me - home[left] > k:
-            left += 1
-        while right < size and home[right] - me <= k:
-            right += 1
-        answer[who[i]] += sign * (right - left - 1)     # 나는 빼요
+    # 줄 세운 위치 line에서, 사람마다 거리 k 이하인 사람 수를 세요 (나도 들어가요)
+    def count_near(line, k):
+        first = map(bisect_left, repeat(line), [p - k for p in line])
+        last = map(bisect_right, repeat(line), [p + k for p in line])
+        return [b - a for a, b in zip(first, last)]
 
-# 1. 학교를 따지지 않고 거리 K2 이하를 모두 세요
-order = sorted(range(n), key=x.__getitem__)             # 집 순서로 줄 세우기
-count_near(order, k2, 1)
+    # 1. 학교를 따지지 않고 거리 K2 이하를 모두 세요
+    order = sorted(range(n), key=x.__getitem__)         # 집 순서로 줄 세우기
+    near = count_near([x[i] for i in order], k2)
+    answer = [0] * n
+    for i, c in zip(order, near):
+        answer[i] = c
 
-# 2. 같은 학교끼리는 K2로 센 것을 빼고 K1으로 다시 세요
-school = {}                     # 학교마다 다니는 학생들 (집 순서)
-for i in order:
-    if s[i] in school:
-        school[s[i]].append(i)
-    else:
-        school[s[i]] = [i]
-for who in school.values():
-    if len(who) > 1:
-        count_near(who, k2, -1)
-        count_near(who, k1, 1)
+    # 2. 같은 학교끼리는 K2로 센 것을 빼고 K1으로 다시 세요
+    # 학교마다 아주 멀리 떼어 놓으면, 다른 학교 학생은 저절로 세지 않아요
+    FAR = max(x) + k2 + 1
+    order.sort(key=s.__getitem__)                       # 학교 순서, 같으면 집 순서
+    line = [s[i] * FAR + x[i] for i in order]
+    minus = count_near(line, k2)
+    plus = count_near(line, k1)
+    for i, a, b in zip(order, minus, plus):
+        answer[i] += b - a - 1                          # 나는 빼요
 
-print(*answer)
-#! count_near(who, k, sign) :: who 안에서 거리 k 이하인 사람을 세요. sign이 -1이면 빼요.
-#! left, right :: 가까운 학생들의 왼쪽 끝과 오른쪽 끝이에요. 앞으로만 움직여요.
-#! school :: 학교마다 다니는 학생들을 모은 딕셔너리예요.
+    print(*answer)
+
+main()
+#! count_near(line, k) :: 줄 세운 위치에서 거리 k 이하인 사람을 세요.
+#! map(bisect_left, …) :: 모든 사람의 왼쪽 끝을 이분 탐색으로 한꺼번에 찾아요.
+#! FAR :: 학교 사이를 떼어 놓는 거리예요. K2보다 훨씬 멀어서 다른 학교와 섞이지 않아요.
+#! C++는 왼쪽 끝과 오른쪽 끝을 한 칸씩 옮겨요. 파이썬은 for로 옮기는 것보다 <code>bisect</code>에 한꺼번에 맡기는 것이 더 빨라요.

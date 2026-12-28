@@ -71,8 +71,8 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=49e36e0b">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=49e36e0b">C++언어</a><a href="../python/?v=49e36e0b">파이썬</a><a href="../algo/?v=49e36e0b" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>수열과 쿼리</h1>
 <p style="margin-top:12px">정올 8597번 문제예요. 2025 KOI 2차 중등 4번, 고등 3번이에요. 모든 수에 X를 더했을 때 가장 큰 구간 합을 찾아요.</p>
 <p><a href="https://jungol.co.kr/problem/8597" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
@@ -187,102 +187,135 @@ int main() {
     return 0;
 }</code></pre></div>
 <div class="py" hidden><pre tabindex="0"><code>import sys
-num = map(int, sys.stdin.buffer.read().split())
+import gc
+from operator import sub
 
-n = next(num)
-q = next(num)
-s = [0]                         <span class="c"># s[i] = 앞에서부터 i개의 합</span>
-for i in range(n):
-    s.append(s[-1] + next(num))
-best = [None] * (n + 1)         <span class="c"># best[len] = 길이가 len인 구간의 큰 합</span>
+gc.disable()        <span class="c"># 메모리 자동 정리를 끄면 더 빨라요</span>
 
-<span class="c"># 점들의 테두리 a 뒤에 테두리 b를 이어 붙여요</span>
-<span class="c"># sign이 1이면 아래쪽 테두리, -1이면 위쪽 테두리</span>
-def join(a, b, sign):
-    for k in range(len(b)):
-        i = b[k]
-        size = len(a)
-        while len(a) &gt;= 2:
-            y = a[-1]
-            z = a[-2]
-            <span class="c"># 기울기가 알맞게 꺾이면 그대로, 아니면 가운데 점을 버려요</span>
-            if ((s[i] - s[y]) * (y - z) - (s[y] - s[z]) * (i - y)) * sign &gt; 0:
+def main():
+    num = list(map(int, sys.stdin.buffer.read().split()))
+    n = num[0]
+    s = [0]                     <span class="c"># s[i] = 앞에서부터 i개의 합</span>
+    for v in num[2:n + 2]:
+        s.append(s[-1] + v)
+    best = [None] * (n + 1)     <span class="c"># best[len] = 길이가 len인 구간의 큰 합</span>
+
+    <span class="c"># 짧은 길이는 모든 구간을 한꺼번에 빼서 바로 구해요</span>
+    SMALL = 8
+    for size in range(1, min(SMALL, n) + 1):
+        best[size] = max(map(sub, s[size:], s))
+
+    <span class="c"># 테두리 a 뒤에 점들 b를 하나씩 붙여요. b도 테두리면 same이 True</span>
+    def join_low(a, b, same):               <span class="c"># 아래쪽 테두리</span>
+        for k in range(len(b)):
+            i = b[k]
+            size = len(a)
+            while len(a) &gt;= 2:
+                y = a[-1]
+                z = a[-2]
+                if (s[i] - s[y]) * (y - z) &gt; (s[y] - s[z]) * (i - y):
+                    break
+                a.pop()                     <span class="c"># 알맞게 꺾이지 않으면 버려요</span>
+            a.append(i)
+            if same and k &gt; 0 and len(a) &gt; size:
+                a += b[k + 1:]              <span class="c"># 버린 점이 없으면 나머지는 그대로</span>
                 break
-            a.pop()
-        a.append(i)
-        if k &gt; 0 and len(a) &gt; size:     <span class="c"># 버린 점이 없으면 나머지는 그대로 붙여요</span>
-            a += b[k + 1:]
-            break
-    return a
+        return a
 
-<span class="c"># l번부터 r번까지의 (아래쪽 테두리, 위쪽 테두리)를 돌려줘요</span>
-def solve(l, r):
-    if l == r:
-        return [l], [l]
-    mid = (l + r) // 2
-    L, up = solve(l, mid)               <span class="c"># 왼쪽 점들은 아래쪽 테두리</span>
-    down, R = solve(mid + 1, r)         <span class="c"># 오른쪽 점들은 위쪽 테두리</span>
+    def join_high(a, b, same):              <span class="c"># 위쪽 테두리</span>
+        for k in range(len(b)):
+            i = b[k]
+            size = len(a)
+            while len(a) &gt;= 2:
+                y = a[-1]
+                z = a[-2]
+                if (s[i] - s[y]) * (y - z) &lt; (s[y] - s[z]) * (i - y):
+                    break
+                a.pop()
+            a.append(i)
+            if same and k &gt; 0 and len(a) &gt; size:
+                a += b[k + 1:]
+                break
+        return a
 
-    <span class="c"># 가장 짧은 구간에서 시작해, 더 많이 늘어나는 쪽으로 넓혀요</span>
-    i = len(L) - 1
-    j = 0
-    end = len(R) - 1
-    x = L[i]
-    y = R[0]
-    while True:
-        value = s[y] - s[x]
-        if best[y - x] is None or value &gt; best[y - x]:
-            best[y - x] = value
-        if i == 0 and j == end:
-            break
-        if i == 0:
-            right = True
-        elif j == end:
-            right = False
-        else:
-            y2 = R[j + 1]
-            x2 = L[i - 1]
-            right = (s[y2] - s[y]) * (x - x2) &gt; (s[x] - s[x2]) * (y2 - y)
-        if right:
-            j += 1
-            y = R[j]
-        else:
-            i -= 1
-            x = L[i]
-    return join(L, down, 1), join(up, R, -1)
+    <span class="c"># l번부터 r번까지의 (아래쪽 테두리, 위쪽 테두리)를 돌려줘요</span>
+    def solve(l, r):
+        if r - l &lt;= SMALL:                  <span class="c"># 짧은 구간은 위에서 벌써 구했어요</span>
+            <span class="c"># 다음 수가 더 커지는 점은 아래쪽, 더 작아지는 점은 위쪽에만 쓸모 있어요</span>
+            low = [i for i in range(l + 1, r) if num[i + 1] &lt; num[i + 2]]
+            high = [i for i in range(l + 1, r) if num[i + 1] &gt; num[i + 2]]
+            if l &lt; r:
+                low.append(r)
+                high.append(r)
+            return join_low([l], low, False), join_high([l], high, False)
+        mid = (l + r) // 2
+        L, up = solve(l, mid)               <span class="c"># 왼쪽 점들은 아래쪽 테두리</span>
+        down, R = solve(mid + 1, r)         <span class="c"># 오른쪽 점들은 위쪽 테두리</span>
 
-solve(0, n)
+        <span class="c"># 가장 짧은 구간에서 시작해, 더 많이 늘어나는 쪽으로 넓혀요</span>
+        i = len(L) - 1
+        j = 0
+        end = len(R) - 1
+        x = L[i]
+        y = R[0]
+        while True:
+            value = s[y] - s[x]
+            old = best[y - x]
+            if old is None or value &gt; old:
+                best[y - x] = value
+            if i == 0 and j == end:
+                break
+            if i == 0:
+                right = True
+            elif j == end:
+                right = False
+            else:
+                y2 = R[j + 1]
+                x2 = L[i - 1]
+                right = (s[y2] - s[y]) * (x - x2) &gt; (s[x] - s[x2]) * (y2 - y)
+            if right:
+                j += 1
+                y = R[j]
+            else:
+                i -= 1
+                x = L[i]
+        return join_low(L, down, True), join_high(up, R, True)
 
-<span class="c"># 길이별 점에서도 위쪽 테두리만 남겨요</span>
-h = []
-for size in range(1, n + 1):
-    if best[size] is None:
-        continue
-    while len(h) &gt;= 2:
-        y = h[-1]
-        x = h[-2]
-        if (best[y] - best[x]) * (size - y) &gt; (best[size] - best[y]) * (y - x):
-            break
-        h.pop()
-    h.append(size)
+    solve(0, n)
 
-out = []
-for i in range(q):
-    x = next(num)
-    <span class="c"># 다음 길이가 더 좋은 동안 오른쪽으로 (이분 탐색)</span>
-    lo = 0
-    hi = len(h) - 1
-    while lo &lt; hi:
-        mid = (lo + hi) // 2
-        if best[h[mid]] + h[mid] * x &lt; best[h[mid + 1]] + h[mid + 1] * x:
-            lo = mid + 1
-        else:
-            hi = mid
-    out.append(best[h[lo]] + h[lo] * x)
-print("\n".join(map(str, out)))</code></pre></div>
+    <span class="c"># 길이별 점에서도 위쪽 테두리만 남겨요</span>
+    h = []
+    for size in range(1, n + 1):
+        if best[size] is None:
+            continue
+        while len(h) &gt;= 2:
+            y = h[-1]
+            x = h[-2]
+            if (best[y] - best[x]) * (size - y) &gt; (best[size] - best[y]) * (y - x):
+                break
+            h.pop()
+        h.append(size)
+
+    out = []
+    for x in num[n + 2:]:
+        <span class="c"># 다음 길이가 더 좋은 동안 오른쪽으로 (이분 탐색)</span>
+        lo = 0
+        hi = len(h) - 1
+        while lo &lt; hi:
+            mid = (lo + hi) // 2
+            a = h[mid]
+            b = h[mid + 1]
+            if best[a] + a * x &lt; best[b] + b * x:
+                lo = mid + 1
+            else:
+                hi = mid
+        out.append(best[h[lo]] + h[lo] * x)
+    print("\n".join(map(str, out)))
+
+main()</code></pre></div>
 <div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
 <div class="cpp"><h3>코드 읽기</h3><ul><li><code>best[len]</code>: 길이가 len인 구간의 큰 합이에요.</li><li><code>steeper(...)</code>: 어느 쪽이 더 가파르게 늘어나는지 비교해요.</li><li><code>__int128</code>: 아주아주 큰 수를 담는 상자예요. 곱한 수가 <code>long long</code>을 넘어서 써요.</li><li><code>solve(l, r)</code>: 반으로 나누어 푸는 함수예요. 자기 자신을 다시 불러요.</li></ul></div>
-<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>best[len]</code>: 길이가 len인 구간의 큰 합이에요. 답이 될 수 없는 길이는 비어 있을 수도 있어요.</li><li><code>solve(l, r)</code>: 반으로 나눠서 풀고, 두 쪽에 걸친 구간을 찾아요.</li><li><code>join(a, b, sign)</code>: 두 테두리를 하나로 이어요. C++는 모든 점을 다시 보지만, 여기서는 테두리 점만 봐요.</li></ul><div class="note">파이썬은 C++보다 느려요. 가장 큰 데이터에서는 몇 초가 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.</div></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>best[len]</code>: 길이가 len인 구간의 큰 합이에요. 답이 될 수 없는 길이는 비어 있을 수도 있어요.</li><li><code>max(map(sub, …))</code>: 길이가 같은 구간들의 합을 한꺼번에 구해서 가장 큰 것을 골라요.</li><li><code>solve(l, r)</code>: 반으로 나눠서 풀고, 두 쪽에 걸친 구간을 찾아요.</li><li><code>gc.disable()</code>: 파이썬은 일하는 중간에 안 쓰는 메모리를 치워요. 짧은 프로그램이라 꺼 두어도 괜찮아요.</li></ul><div class="note">C++는 점이 하나 남을 때까지 나누고 모든 점을 다시 봐요. 파이썬은 짧은 길이를 먼저 구해서 덜 나누고, 테두리 점만 봐서 더 빨라요.</div><div class="note">파이썬은 C++보다 느려요. 가장 큰 데이터에서는 2~4초쯤 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.</div></div>
 <h3>틀리기 쉬운 곳</h3><ul><li>아무것도 안 고르고 0이라고 답하는 것. 수를 하나 이상 골라야 해요.</li><li>질문마다 처음부터 구하는 것. 100만 × 100만은 너무 많아요.</li></ul>
 </section>
 </div>

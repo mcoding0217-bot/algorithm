@@ -71,8 +71,8 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=49e36e0b">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=49e36e0b">C++언어</a><a href="../python/?v=49e36e0b">파이썬</a><a href="../algo/?v=49e36e0b" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>로봇</h1>
 <p style="margin-top:12px">정올 8609번 문제예요. 2025 KOI 2차 중등 3번이에요. 로봇이 걷고 뛰면서 어디까지 갈까요?</p>
 <p><a href="https://jungol.co.kr/problem/8609" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
@@ -170,69 +170,76 @@ int main() {
     return 0;
 }</code></pre></div>
 <div class="py" hidden><pre tabindex="0"><code>import sys
-from bisect import bisect_right
-def main():
-    num = map(int, sys.stdin.buffer.read().split())
+import gc
+from bisect import bisect_left, bisect_right
 
-    n = next(num)
-    x = []
-    power = []
-    for i in range(n):
-        x.append(next(num))
-        power.append(next(num))
+gc.disable()        <span class="c"># 메모리 자동 정리를 끄면 더 빨라요</span>
+
+def main():
+    num = list(map(int, sys.stdin.buffer.read().split()))
+    n = num[0]
+    x = num[1:2 * n + 1:2]
+    power = num[2:2 * n + 1:2]
+    q = num[2 * n + 1]
 
     <span class="c"># 점프대마다 다음 점프대와, 맨 오른쪽 점프대까지 가는 시간을 구해요</span>
-    to = [n - 1] * n
+    <span class="c"># come[j]: 다음 점프대가 j인 점프대들</span>
     time = [0] * n
+    come = [[] for i in range(n)]
     for i in range(n - 2, -1, -1):
         p = power[i]
-        t = 0
-        while x[i] + p &lt; x[i + 1]:
-            t += 1 + p                      <span class="c"># 뛰었다가 제자리로 돌아와요</span>
+        t = 1
+        need = x[i + 1] - x[i]
+        while p &lt; need:
+            t += 1 + p                  <span class="c"># 뛰었다가 제자리로 돌아와요</span>
             p *= 2
         land = x[i] + p
-        j = bisect_right(x, land) - 1
-        to[i] = j
-        time[i] = time[j] + t + 1 + (land - x[j])
+        j = bisect_right(x, land, i + 1) - 1
+        come[j].append(i)
+        time[i] = time[j] + t + land - x[j]
 
-    <span class="c"># 점프대를 1, 2, 4, 8...번 옮겨 간 곳</span>
-    jump = [to]
-    for k in range(1, n.bit_length()):
-        jump.append([jump[-1][j] for j in jump[-1]])
-    jump.reverse()                          <span class="c"># 큰 점프부터</span>
-
-    out = []
-    q = next(num)
-    for i in range(q):
-        s = next(num)
-        t = next(num)
-        i = bisect_right(x, s) - 1          <span class="c"># 왼쪽에서 처음 만날 점프대</span>
+    <span class="c"># 질문마다 처음 만날 점프대를 찾아 모아 둬요</span>
+    out = [0] * q
+    ask = [[] for i in range(n)]
+    for k in range(q):
+        s = num[2 * n + 2 + 2 * k]
+        t = num[2 * n + 3 + 2 * k]
+        i = bisect_right(x, s) - 1      <span class="c"># 왼쪽에서 처음 만날 점프대</span>
         if i &lt; 0 or t &lt;= s - x[i]:
-            out.append(s - t)               <span class="c"># 만나기 전에 시간이 끝나요</span>
-            continue
-        t -= s - x[i]
-
-        goal = time[i] - t                  <span class="c"># 남은 시간이 이보다 작아지면 안 돼요</span>
-        for table in jump:
-            if time[table[i]] &gt;= goal:
-                i = table[i]
-        t = time[i] - goal
-
-        <span class="c"># 이제 i번 점프대에서 남은 시간만큼 직접 움직여요</span>
-        p = power[i]
-        while t &gt; 1 + p:
-            t -= 1 + p
-            p *= 2
-        if t == 0:
-            out.append(x[i])
+            out[k] = s - t              <span class="c"># 만나기 전에 시간이 끝나요</span>
         else:
-            out.append(x[i] + p - (t - 1))
+            ask[i].append((k, t - (s - x[i])))
+
+    <span class="c"># 맨 오른쪽 점프대에서 거꾸로 따라가며, 지나온 길을 적어 둬요</span>
+    line = [0] * n                      <span class="c"># 지나온 점프대들의 time (작은 수부터)</span>
+    who = [0] * n                       <span class="c"># 지나온 점프대들의 번호</span>
+    st = [(n - 1, 0)]
+    while st:
+        i, depth = st.pop()
+        line[depth] = time[i]
+        who[depth] = i
+        for k, t in ask[i]:
+            <span class="c"># 남은 시간으로 갈 수 있는 가장 먼 점프대 (이분 탐색)</span>
+            goal = time[i] - t
+            d = bisect_left(line, goal, 0, depth + 1)
+            a = who[d]
+            t = line[d] - goal
+
+            <span class="c"># 이제 a번 점프대에서 남은 시간만큼 직접 움직여요</span>
+            p = power[a]
+            while t &gt; 1 + p:
+                t -= 1 + p
+                p *= 2
+            out[k] = x[a] if t == 0 else x[a] + p - (t - 1)
+        for j in come[i]:
+            st.append((j, depth + 1))
+
     print("\n".join(map(str, out)))
 
 main()</code></pre></div>
 <div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
 <div class="cpp"><h3>코드 읽기</h3><ul><li><code>to_[k][i]</code>: i번 점프대에서 2를 k번 곱한 만큼 옮겨 간 점프대예요. <code>time_</code>은 걸린 시간이에요.</li><li><code>upper_bound(...)</code>: 이분 탐색으로 자리를 빨리 찾아요.</li><li><code>FAR</code>: 아주 긴 시간이라는 표시예요.</li><li><code>power *= 2</code>: 힘을 두 배로 만들어요.</li></ul></div>
-<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>to[i]</code>: i번 점프대 다음에 만나는 점프대예요.</li><li><code>time[i]</code>: i번 점프대에서 맨 오른쪽 점프대까지 가는 시간이에요. 두 점프대의 time을 빼면 그 사이의 시간이 나와요.</li><li><code>jump</code>: 점프대를 1번, 2번, 4번… 옮겨 간 곳을 적은 표예요.</li><li><code>main()</code>: 모든 일을 함수 하나에 넣었어요. 파이썬은 함수 안에서 더 빨리 돌아요.</li></ul><div class="note">파이썬은 C++보다 느려요. 가장 큰 데이터에서는 몇 초가 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.</div></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>time[i]</code>: i번 점프대에서 맨 오른쪽 점프대까지 가는 시간이에요. 두 점프대의 time을 빼면 그 사이의 시간이 나와요.</li><li><code>come[j]</code>: 다음 점프대가 j번인 점프대들이에요. 거꾸로 따라갈 때 써요.</li><li><code>line, who</code>: 맨 오른쪽 점프대에서 지금 점프대까지 지나온 길이에요.</li><li><code>gc.disable()</code>: 파이썬은 일하는 중간에 안 쓰는 메모리를 치워요. 짧은 프로그램이라 꺼 두어도 괜찮아요.</li></ul><div class="note">C++는 1번, 2번, 4번…씩 옮겨 간 큰 표를 만들어요. 파이썬은 질문을 모아 두고, 지나온 길에서 <b>이분 탐색 한 번</b>으로 답을 찾아요.</div></div>
 <h3>틀리기 쉬운 곳</h3><ul><li>1초씩 움직여 보는 것. 시간이 10의 17제곱까지 나와서 끝나지 않아요.</li><li class="cpp">시간을 더하다가 수가 넘치는 것. 그래서 <code>FAR</code>보다 커지지 않게 막아요.</li></ul>
 </section>
 </div>
