@@ -10,6 +10,7 @@
 - `cprintf/` `cscanf/` `cif/`…`cpointer/`, `ccheck1/`~`ccheck9/`: C언어 배우기 13개와 확인문제 9개 (내용은 `src/lessons/c*.html`, `src/carray*.html`, `src/checks/c*.txt`)
 - `pyprint/`~`pyclass/`, `pycheck1/`~`pycheck9/`: 파이썬 배우기 13개, 메모장으로 실행하는 방법(`pynotepad/`), 확인문제 9개 (내용은 `src/lessons/py*.html`, `src/checks/py*.txt`)
 - `pzstart/`~`pzstate/`, `pzgame1/`~`pzgame6/`, `pzmake/`, `pzcheck1/`~`pzcheck4/`: 파이게임 제로 명령어 11개, 게임 6개, 나만의 게임, 확인문제 4개
+- `pznotepad/`: 메모장으로 파이게임 제로 게임을 실행하는 방법(파이썬 3.12 기준, 3.14부터는 pygame이 설치되지 않음)
   - 설명은 `src/lessons/pz*.html`, 실행되는 코드는 `src/pz/pz*.txt`(게임의 ` #@3`은 3단계부터 나오는 줄), 문제는 `src/checks/pz*.txt`
   - 브라우저 실행기는 `src/pz/engine.py`와 `src/pz/engine.js` → `pgzero/engine.js`. 그림과 소리는 `src/pz/art.py`가 `pgzero/images`, `pgzero/sounds`에 만들어요.
   - 점검(진짜 pgzero 1.2.1이 있어야 해요): `py src/pz/test.py`(실행기와 진짜를 프레임마다 비교), `test_checks.py`(확인문제 답), `test_play.py`(게임 이기기, 지기, 다시 하기), `test_maze.py`(미로)
