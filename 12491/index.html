@@ -69,14 +69,14 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../" aria-current="true">알고리즘</a><a href="../cout/">cout</a><a href="../cin/">cin</a><a href="../if/">if</a><a href="../for/">for</a><a href="../for2/">다중 for</a><a href="../array/">1차원 배열</a><a href="../array2/">2차원 배열</a><a href="../string/">string</a><a href="../function/">함수</a></nav>
+<a class="brand" href="../?v=71fbcc7a">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../?v=71fbcc7a" aria-current="true">알고리즘</a><a href="../cout/?v=71fbcc7a">cout</a><a href="../cin/?v=71fbcc7a">cin</a><a href="../if/?v=71fbcc7a">if</a><a href="../for/?v=71fbcc7a">for</a><a href="../while/?v=71fbcc7a">while</a><a href="../for2/?v=71fbcc7a">다중 for</a><a href="../array/?v=71fbcc7a">1차원 배열</a><a href="../array2/?v=71fbcc7a">2차원 배열</a><a href="../string/?v=71fbcc7a">string</a><a href="../function/?v=71fbcc7a">함수</a></nav>
 <header class="hero"><div><h1>친구</h1>
 <p style="margin-top:12px">정올 12491번 문제예요. 2026 KOI 1차 중등 1번, 고등 1번이에요. 학생이 50만 명일 때 친구 수를 빨리 세어 봐요.</p>
 <p><a href="https://jungol.co.kr/problem/12491" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
 <div class="pic" id="hero"></div></header>
 <nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
-<section id="s1"><h2>1. 문제 요약</h2><ul><li>학생마다 집의 위치 X와 학교 번호 S가 있어요.</li><li><b>같은 학교</b>면 거리가 <b>K1 이하</b>일 때 친구예요.</li><li><b>다른 학교</b>면 거리가 <b>K2 이하</b>일 때 친구예요.</li><li><a href="../12498/">이웃(12498번)</a>과 비슷하지만 학생이 <b>50만 명</b>까지 나와요.</li></ul></section>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>학생마다 집의 위치 X와 학교 번호 S가 있어요.</li><li><b>같은 학교</b>면 거리가 <b>K1 이하</b>일 때 친구예요.</li><li><b>다른 학교</b>면 거리가 <b>K2 이하</b>일 때 친구예요.</li><li><a href="../12498/?v=71fbcc7a">이웃(12498번)</a>과 비슷하지만 학생이 <b>50만 명</b>까지 나와요.</li></ul></section>
 <section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>학생마다 <b>친구가 몇 명인지</b> 입력된 순서대로 출력해요. 나는 빼고 세요.</p></section>
 <section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>정렬</b>과 <b>투 포인터(두 손가락)</b>예요. 집을 위치 순서로 세우고, 두 손가락으로 "여기부터 여기까지"를 가리키며 세요.</p></section>
 <section id="s4"><h2>4. 알고리즘 설명</h2><h3>두 손가락으로 세기</h3><p>집을 왼쪽부터 차례로 세워요. 나와 가까운 집은 <b>한 덩어리로 붙어 있어요</b>. 왼쪽 손가락은 덩어리의 처음, 오른쪽 손가락은 덩어리의 끝을 가리켜요.</p><div id="p1"></div><p>다음 학생으로 넘어가면 덩어리도 오른쪽으로 움직여요. 손가락은 <b>오른쪽으로만</b> 가고 되돌아오지 않아요. 그래서 50만 명도 금방 세요.</p>

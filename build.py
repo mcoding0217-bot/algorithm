@@ -1,10 +1,10 @@
 """src/를 고친 뒤 py build.py 로 index.html과 문제별 <번호>/index.html을 다시 만든다."""
-import html, pathlib, re
+import hashlib, html, pathlib, re
 R = pathlib.Path(__file__).resolve().parent; S = R / "src"
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-MENU = (("algo", "알고리즘"), ("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("for2", "다중 for"),
+MENU = (("algo", "알고리즘"), ("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("for2", "다중 for"),
         ("array", "1차원 배열"), ("array2", "2차원 배열"), ("string", "string"), ("function", "함수"))
 def menu(up, on):
     return '<nav class="menu" aria-label="메뉴">' + "".join(f'<a href="{up}{"" if k == "algo" else k + "/"}"{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in MENU) + "</nav>"
@@ -50,4 +50,10 @@ def lesson(name):
          "HERO": hero.strip(), "BODY": out.strip(), "TOC": toc, "NEXT": "".join(f'<a class="btn" href="../{"" if k == "algo" else k + "/"}">{n}{" 문제 풀러 가기" if k == "algo" else " 배우기"}</a>' for k, n in nx)}
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("lesson.html")), encoding="utf-8", newline="\n")
-for name in ("cout", "cin", "if", "for", "for2", "string", "function"): lesson(name)
+for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function"): lesson(name)
+
+# 브라우저가 예전 페이지를 10분쯤 기억해서 메뉴가 옛날 모습으로 보이는 일을 막는다.
+# 사이트 안의 링크마다 판 번호를 붙이면, 내용을 고칠 때마다 번호가 바뀌어 새 페이지를 받아 온다.
+VER = hashlib.md5(b"".join(p.read_bytes() for p in sorted([*S.rglob("*.*"), R / "build.py"]))).hexdigest()[:8]
+for f in [R / "index.html", *(p for p in R.glob("*/index.html") if p.parent != S)]:
+    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', f.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
