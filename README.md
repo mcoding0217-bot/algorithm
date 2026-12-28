@@ -12,7 +12,7 @@
   - 설명은 `src/lessons/pz*.html`, 실행되는 코드는 `src/pz/pz*.txt`(게임의 ` #@3`은 3단계부터 나오는 줄), 문제는 `src/checks/pz*.txt`
   - 브라우저 실행기는 `src/pz/engine.py`와 `src/pz/engine.js` → `pgzero/engine.js`. 그림과 소리는 `src/pz/art.py`가 `pgzero/images`, `pgzero/sounds`에 만들어요.
   - 점검(진짜 pgzero 1.2.1이 있어야 해요): `py src/pz/test.py`(실행기와 진짜를 프레임마다 비교), `test_checks.py`(확인문제 답), `test_play.py`(게임 이기기, 지기, 다시 하기), `test_maze.py`(미로)
-- `jblog/`~`jbclass/`, `jbcheck1/`~`jbcheck9/`: 자바스크립트 기초 문법 수업 14개와 확인문제 9개. 글은 `src/lessons/jb*.html`, 예제와 설명 줄은 `src/jb/jb*.txt`, 문제는 `src/checks/jb1~9.txt`. 점검은 `S=임시폴더 py src/jb/test/head.py jblog src/jb/test/k1.js 8851` (k1 예제, k2 확인문제, k3 카드, k4 화면, k5 오류 안내)
+- `jblog/`~`jbclass/`, `jbcheck1/`~`jbcheck9/`: 자바스크립트 기초 문법 수업 14개, 메모장으로 실행하는 방법(`jbnotepad/`),와 확인문제 9개. 글은 `src/lessons/jb*.html`, 예제와 설명 줄은 `src/jb/jb*.txt`, 문제는 `src/checks/jb1~9.txt`. 점검은 `S=임시폴더 py src/jb/test/head.py jblog src/jb/test/k1.js 8851` (k1 예제, k2 확인문제, k3 카드, k4 화면, k5 오류 안내)
 - `jsstart/`~`jsstate/`, `jsgame1/`~`jsgame6/`, `jsmake/`, `jscheck1/`~`jscheck5/`, `jsdict/`: 자바스크립트 게임 명령어 16개, 게임 6개, 나만의 게임, 확인문제 5개, 명령어 사전
   - 설명은 `src/lessons/js*.html`(`<!--k`가 명령어 카드이고, 사전은 카드를 모아 저절로 만들어져요), 실행되는 코드는 `src/js/js*.txt`, 문제는 `src/checks/js*.txt`
   - 게임 도구는 `src/js/core.js`, 실행기는 파이게임 제로와 함께 쓰는 `src/pz/engine.js` → `jsgame/engine.js`. 내려받는 꾸러미는 `jsgame/tool.js`, `jsgame/start.html`

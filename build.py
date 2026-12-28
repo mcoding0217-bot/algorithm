@@ -34,7 +34,7 @@ JSMENU = (("jsstart", "게임 창"), ("jsvar", "변수"), ("jsif", "if"), ("jsfo
           ("jsgame1", "과일 받기"), ("jsgame2", "두더지 잡기"), ("jsgame3", "공룡 점프"), ("jsgame4", "벽돌 깨기"), ("jsgame5", "우주 전투"), ("jsgame6", "미로 탈출"), ("jscheck5", "확인문제 5"),
           ("jsmake", "나만의 게임"), ("jsdict", "명령어 사전"))
 # 자바스크립트 기초 문법 안의 메뉴. 파이썬과 순서가 같고, 주소는 jb로 시작한다. 예제는 src/jb/<이름>.txt, 단계 보기와 실행 칸은 src/jb/auto.js, coder.js
-JBMENU = (("jblog", "console.log"), ("jbvar", "변수"), ("jbprompt", "prompt"), ("jbif", "if"), ("jbfor", "for"), ("jbwhile", "while"), ("jbcheck1", "확인문제 1"),
+JBMENU = (("jblog", "console.log"), ("jbnotepad", "메모장으로 실행"), ("jbvar", "변수"), ("jbprompt", "prompt"), ("jbif", "if"), ("jbfor", "for"), ("jbwhile", "while"), ("jbcheck1", "확인문제 1"),
           ("jbfor2", "다중 for"), ("jbcheck2", "확인문제 2"), ("jbarray", "배열"), ("jbcheck3", "확인문제 3"), ("jbarray2", "2차원 배열"), ("jbcheck4", "확인문제 4"),
           ("jbstring", "문자열"), ("jbcheck5", "확인문제 5"), ("jbfunction", "함수"), ("jbcheck6", "확인문제 6"), ("jbrecursion", "재귀함수"), ("jbcheck7", "확인문제 7"),
           ("jbobject", "객체"), ("jbcheck8", "확인문제 8"), ("jbclass", "클래스"), ("jbcheck9", "확인문제 9"))
@@ -144,6 +144,7 @@ def jbprogs(name):
         src = "\n".join(ls)
         if title == "run": run = "coder('r1',{" + ",".join([*o, "code:" + dump(src), "try:" + dump(tries)]) + "});\n"
         else: progs.append("{" + ",".join(["name:" + dump(title), *(["fn:true"] if re.search(r"^(function|class) ", src, re.M) else []), *o, "src:" + dump(src)]) + "}")
+    if not progs: return run
     return "tracer('t1',[\n" + ",\n".join(progs) + "].map(auto));\n" + run
 def lesson(name):
     head = rd(f"lessons/{name}.html").split("\n", 3)
@@ -223,12 +224,12 @@ INTRO.update({k: INTRO["pz" + k[2:]] for k, _ in JSMENU if "pz" + k[2:] in INTRO
 INTRO.update(jsstart="창을 띄우고 기호 읽기", jsvar="상자에 넣고 바꾸고 계산하기", jsif="조건에 따라 다르게 하기", jsfor="여러 번 되풀이하기", jsfunc="일을 맡아 하는 기계 만들기", jsarray="여러 값을 한 줄로 담기", jsdraw="네모, 동그라미, 선 그리기",
              jsmove="저절로 움직이고 튕기기", jsmany="배열로 한꺼번에 다루기", jsdict="모든 명령어를 찾아보기")
 INTRO.update({"jb" + k: INTRO[k] for k in ("if", "for", "while", "for2", "string", "function", "recursion")})
-INTRO.update(jblog="화면에 출력하고 계산하기", jbvar="상자에 넣고 바꾸기", jbprompt="글자와 숫자 입력받기", jbarray="여러 값을 한 줄로 저장하기", jbarray2="표 모양으로 저장하기", jbobject="이름표를 붙여 저장하기", jbclass="값과 할 일을 하나로 묶기")
+INTRO.update(jbnotepad="내 컴퓨터에서 html 파일로 열기", jblog="화면에 출력하고 계산하기", jbvar="상자에 넣고 바꾸기", jbprompt="글자와 숫자 입력받기", jbarray="여러 값을 한 줄로 저장하기", jbarray2="표 모양으로 저장하기", jbobject="이름표를 붙여 저장하기", jbclass="값과 할 일을 하나로 묶기")
 for name, items, rng in (("javascript", JBMENU, "자바스크립트를 console.log부터 클래스까지"), ("c", CMENU, "C언어를 printf부터 포인터까지"), ("cpp", MENU, "C++언어를 cout부터 포인터까지"), ("python", PYMENU, "파이썬을 print부터 클래스까지"), ("pgzero", PZMENU, "파이게임 제로로 게임 만들기를 게임 창부터 완성 게임 6개까지"), ("jsgame", JSMENU, "자바스크립트로 게임 만들기를 변수부터 완성 게임 6개까지")):
     cards, since = "", []
     for k, n in items:
         if "check" in k: d = ", ".join(since) + " 30문제"; since = []
-        else: d = INTRO[k]; since.append(n)
+        else: d = INTRO[k]; since += [n] if k != "jbnotepad" else []
         cards += f'<li><a href="../{k}/"{" class=ck" if "check" in k else ""}><h2>{n}</h2><p>{d}</p></a></li>'
     f = R / name / "index.html"; make("course.html", f, nav=menu("../", name)); t = f.read_text(encoding="utf-8")
     for a, b in (("TITLE", dict(TOP)[name]), ("RANGE", rng), ("CARDS", cards)): t = t.replace("{{" + a + "}}", b)

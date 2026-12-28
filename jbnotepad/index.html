@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메모장으로 실행하기 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="메모장에 자바스크립트를 쓰고 html 파일로 저장해서 브라우저로 실행하는 방법을 그림으로 알려 줘요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bx{display:flex;gap:4px;margin:8px 0 4px;max-width:560px}
+.bx>*{flex:1 1 0;max-width:84px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center}
+.bx b{white-space:nowrap;overflow-wrap:normal;display:flex;align-items:center;justify-content:center;height:58px;border-radius:10px;background:var(--cwbg);font-size:clamp(16px,4.6vw,23px);line-height:1}
+.bx small{display:block;font-size:15px;line-height:1.7;color:var(--sub);white-space:nowrap}
+.bx .has b{background:#c9ecd4}.bx .now b{background:var(--goal)}.bx .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.bx .now small{color:var(--ink);font-weight:700}
+.bx button{cursor:pointer}.bx button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.nm{font-weight:700}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.tr h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}
+.tr .bl{margin-bottom:14px}
+.ln{display:block;min-height:1.6em;margin:0 -8px;padding:0 8px;border-radius:6px}.ln.on{background:var(--goal)}
+.in{font:700 20px/1.7 Consolas,"D2Coding",monospace}.in div+div{margin-top:6px}.in div{display:flex;flex-wrap:wrap;gap:5px}
+.in span{padding:0 9px;border-radius:8px;background:#eef4f8}.in .rd{background:#c9ecd4}.in .now{background:var(--goal)}
+.vars{display:flex;flex-wrap:wrap;gap:8px}.vars span{background:#eef4f8;border-radius:10px;padding:4px 14px}.vars .now{background:var(--goal)}
+.out{min-height:58px;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 20px/1.6 Consolas,"D2Coding",monospace}
+.st{min-height:5.6em;background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.st p{margin:0}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pk button[aria-pressed=true]{background:var(--cw);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}.own label{margin:0;flex:1 1 240px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ctl label{margin:0;width:110px}
+select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:18px 0 8px}.q:first-child{border:0;padding-top:4px}
+.q .btn.ok{background:#bfe6cb;color:var(--ink)}.q .btn.x{background:var(--ccwbg);color:#a32c10}
+.q pre{margin:8px 0}.ex{min-height:1.75em}
+.big{font-size:22px}
+@media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}
+.cmds{display:grid;gap:14px;margin:14px 0}.cmd{border:2px solid #cfe3f0;border-radius:16px;padding:16px 18px;background:#fbfdff}.cmd h3{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.cmd h3 code{font-size:18px;white-space:normal;overflow-wrap:anywhere}
+.cmd>p{margin:0 0 10px}.cmd dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 12px;margin:0}.cmd dt{font-weight:700;color:var(--sub)}.cmd dd{margin:0;min-width:0}.cmd dd p,.cmd dd ul{margin:0}.cmd dd ul{padding-left:18px}.cmd pre{margin:0;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.kd{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap;font-family:"Gowun Dodum",sans-serif}.kd.a{background:#fff0b3;color:#6b4a00}.kd.b{background:#d9f0e1;color:#17603a}
+@media(max-width:560px){.cmd dl{grid-template-columns:minmax(0,1fr);gap:4px}.cmd{padding:14px}}
+.find{display:block;width:100%;max-width:480px;font:inherit;font-size:19px;padding:12px 16px;border:2px solid #9fbccd;border-radius:14px;background:#fff;color:var(--ink)}
+.cd{display:block;width:100%;font:17px/1.6 Consolas,"D2Coding",monospace;padding:12px 14px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink);overflow-x:auto;white-space:pre;resize:vertical;tab-size:2}
+.er p{margin:10px 0 0;background:var(--ccwbg);border-radius:12px;padding:10px 14px}.own.ip{margin:0}.cmd>p code{white-space:normal;overflow-wrap:anywhere}
+.hv pre{overflow-x:auto}#r1 ul{margin:0;padding-left:22px}
+.out{white-space:pre;overflow-x:auto;line-height:1.45}
+.own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
+.vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
+.vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.vb .tg b{box-shadow:0 0 0 4px var(--cw)}
+.lst .bx{margin:4px 0 0}.lst .tgb b{box-shadow:0 0 0 3px var(--cw)}
+.hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.yes{color:#17703a}.nope{color:#a32c10}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=2ab06cf1">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=2ab06cf1">C언어</a><a href="../cpp/?v=2ab06cf1">C++언어</a><a href="../python/?v=2ab06cf1">파이썬</a><a href="../pgzero/?v=2ab06cf1">파이게임 제로</a><a href="../javascript/?v=2ab06cf1" aria-current="true">자바스크립트</a><a href="../jsgame/?v=2ab06cf1">자바스크립트 게임</a><a href="../algo/?v=2ab06cf1">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="자바스크립트 메뉴"><a href="../jblog/?v=2ab06cf1">console.log</a><a href="../jbnotepad/?v=2ab06cf1" aria-current="true">메모장으로 실행</a><a href="../jbvar/?v=2ab06cf1">변수</a><a href="../jbprompt/?v=2ab06cf1">prompt</a><a href="../jbif/?v=2ab06cf1">if</a><a href="../jbfor/?v=2ab06cf1">for</a><a href="../jbwhile/?v=2ab06cf1">while</a><a href="../jbcheck1/?v=2ab06cf1" class=ck>확인문제 1</a><a href="../jbfor2/?v=2ab06cf1">다중 for</a><a href="../jbcheck2/?v=2ab06cf1" class=ck>확인문제 2</a><a href="../jbarray/?v=2ab06cf1">배열</a><a href="../jbcheck3/?v=2ab06cf1" class=ck>확인문제 3</a><a href="../jbarray2/?v=2ab06cf1">2차원 배열</a><a href="../jbcheck4/?v=2ab06cf1" class=ck>확인문제 4</a><a href="../jbstring/?v=2ab06cf1">문자열</a><a href="../jbcheck5/?v=2ab06cf1" class=ck>확인문제 5</a><a href="../jbfunction/?v=2ab06cf1">함수</a><a href="../jbcheck6/?v=2ab06cf1" class=ck>확인문제 6</a><a href="../jbrecursion/?v=2ab06cf1">재귀함수</a><a href="../jbcheck7/?v=2ab06cf1" class=ck>확인문제 7</a><a href="../jbobject/?v=2ab06cf1">객체</a><a href="../jbcheck8/?v=2ab06cf1" class=ck>확인문제 8</a><a href="../jbclass/?v=2ab06cf1">클래스</a><a href="../jbcheck9/?v=2ab06cf1" class=ck>확인문제 9</a></nav>
+<header class="hero"><div><h1>메모장으로 실행하기</h1><p style="margin-top:12px">설치할 것이 없어요. <b>메모장에 쓰고, .html로 저장하고, 두 번 누르면</b> 내 컴퓨터에서 자바스크립트가 실행돼요.</p></div>
+<div class="hv"><svg viewBox="0 0 320 150" style="display:block;width:100%" role="img" aria-label="메모장에 쓰고, html로 저장하고, 브라우저로 열어요"><g stroke="#1c2b3a" stroke-width="3"><rect x="8" y="22" width="80" height="80" rx="8" fill="#fff0b3"/><rect x="120" y="22" width="80" height="80" rx="8" fill="#c9ecd4"/><rect x="232" y="22" width="80" height="80" rx="8" fill="#cfe6ff"/></g><path d="M22 44h50M22 60h38M22 76h46" stroke="#1c2b3a" stroke-width="4"/><path d="M93 62h20m-8-7l8 7-8 7M205 62h20m-8-7l8 7-8 7" fill="none" stroke="#1c2b3a" stroke-width="3"/><path d="M232 42h80" stroke="#1c2b3a" stroke-width="3"/><g font-size="17" font-weight="700" text-anchor="middle" fill="#1c2b3a"><text x="160" y="68">.html</text><text x="272" y="79">안녕</text><text x="48" y="130">쓰기</text><text x="160" y="130">저장하기</text><text x="272" y="130">열기</text></g></svg></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 왜 html 파일이에요?</a><a href="#s2">2 차근차근 따라 하기</a><a href="#s3">3 코드를 고쳤을 때</a><a href="#s4">4 작은 창으로 보여 주기</a><a href="#s5">5 내 코드를 파일로 만들기</a><a href="#s6">6 안 될 때 살펴보기</a><a href="#s7">7 퀴즈로 확인해요</a></nav>
+<section id="s1"><h2>1. 왜 html 파일이에요?</h2><p>자바스크립트는 <b>브라우저</b>(크롬, 엣지)가 알아들어요. 브라우저가 여는 파일이 <b>html 파일</b>이에요. 그래서 html 파일 안에 자바스크립트를 넣어서 열어요.</p><div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class=l><code>&lt;meta charset="utf-8"&gt;</code></td><td class=l>한글이 깨지지 않게 해요. 맨 윗줄에 써요.</td></tr><tr><td class=l><code>&lt;script&gt;</code></td><td class=l>"여기부터 자바스크립트예요"라는 뜻이에요.</td></tr><tr><td class=l><code>&lt;/script&gt;</code></td><td class=l>"여기까지 자바스크립트예요"라는 뜻이에요. 빗금(/)이 있어요.</td></tr></table></div></section>
+<section id="s2"><h2>2. 차근차근 따라 하기</h2>
+<h3>① 메모장을 열고 써요</h3><p>키보드의 윈도우 키를 누르고 <b>메모장</b>이라고 치면 나와요. 아래의 코드를 그대로 써요.</p>
+<pre><code>&lt;meta charset="utf-8"&gt;
+&lt;script&gt;
+console.log("안녕");
+console.log(3 + 5);
+&lt;/script&gt;</code></pre>
+<h3>② html 파일로 저장해요</h3><p>메모장에서 <b>파일 → 다른 이름으로 저장</b>을 누르고, 저장할 곳은 찾기 쉽게 <b>바탕 화면</b>으로 골라요. 그다음 세 칸을 확인해요.</p>
+<svg viewBox="0 0 560 210" style="display:block;width:100%;max-width:560px;margin:10px 0" role="img" aria-label="파일 이름은 hello.html, 파일 형식은 모든 파일, 인코딩은 UTF-8로 고르고 저장을 눌러요"><rect x="3" y="3" width="554" height="204" rx="12" fill="#fff" stroke="#9fbccd" stroke-width="3"/><g fill="#fff0b3" stroke="#e0a100" stroke-width="2"><rect x="140" y="24" width="396" height="36" rx="6"/><rect x="140" y="72" width="396" height="36" rx="6"/><rect x="140" y="120" width="200" height="36" rx="6"/></g><rect x="436" y="164" width="100" height="34" rx="8" fill="#1668c7"/><g font-size="18" font-weight="700" fill="#1c2b3a"><text x="22" y="48">파일 이름</text><text x="22" y="96">파일 형식</text><text x="22" y="144">인코딩</text><text x="154" y="48">hello.html</text><text x="154" y="96">모든 파일</text><text x="154" y="144">UTF-8</text><text x="486" y="187" fill="#fff" text-anchor="middle">저장</text></g></svg>
+<h3>③ 파일을 두 번 눌러요</h3><p>바탕 화면의 <b>hello.html</b>을 두 번 누르면 브라우저가 열려요. <b>하얀 화면만 나와도 괜찮아요!</b> console.log의 결과는 콘솔이라는 곳에 나와요.</p>
+<h3>④ 콘솔을 열어요</h3><p><b>F12</b>를 누르고 위쪽에서 <b>Console</b>(콘솔)을 골라요. F12가 안 되면 <b>Ctrl + Shift + J</b>를 눌러요.</p>
+<svg viewBox="0 0 560 210" style="display:block;width:100%;max-width:560px;margin:10px 0" role="img" aria-label="브라우저 오른쪽에 콘솔이 열리고 안녕과 8이 나와요"><rect x="3" y="3" width="554" height="204" rx="12" fill="#fff" stroke="#9fbccd" stroke-width="3"/><path d="M3 44h554M270 44v163M270 82h287" stroke="#9fbccd" stroke-width="3"/><rect x="368" y="50" width="92" height="28" rx="6" fill="#ffd84d"/><g font-size="17" font-weight="700" fill="#1c2b3a"><text x="20" y="30">hello.html</text><text x="136" y="132" text-anchor="middle" fill="#5d6f7d">하얀 화면</text><text x="284" y="70">Elements</text><text x="414" y="70" text-anchor="middle">Console</text><text x="286" y="112">안녕</text><text x="286" y="146">8</text></g></svg></section>
+<section id="s3"><h2>3. 코드를 고쳤을 때</h2><ol><li>메모장에서 코드를 고쳐요.</li><li><b>Ctrl + S</b>를 눌러 저장해요.</li><li>브라우저에서 <b>F5</b>를 누르면 새 코드로 다시 실행돼요.</li></ol>
+<div class="note"><b>파일을 다시 고치려면</b><br>hello.html을 두 번 누르면 메모장이 아니라 브라우저가 열려요. 파일에서 <b>마우스 오른쪽 단추 → 연결 프로그램 → 메모장</b>을 골라요.</div></section>
+<section id="s4"><h2>4. 작은 창으로 보여 주기</h2><p>콘솔을 열지 않고 바로 보고 싶을 때는 <code>alert</code>를 써요.</p><div class="cmds"><div class="cmd"><h3><code>alert(값);</code><span class="kd a">자바스크립트</span></h3><p>작은 창을 띄워 <b>값을 보여 줘요.</b> 확인을 누를 때까지 다음 줄로 가지 않아요.</p><dl><dt>괄호 안</dt><dd><ul><li><b>값</b> 글자나 숫자</li></ul></dd><dt>예</dt><dd><pre>alert("안녕");</pre></dd><dt>결과</dt><dd>안녕이 적힌 작은 창이 떠요</dd></dl></div></div><p>이 사이트의 실행 칸에서는 창을 띄울 수 없어요. <code>alert</code>는 메모장으로 만든 파일에서 써 보세요.</p></section>
+<section id="s5"><h2>5. 내 코드를 파일로 만들기</h2><p>아래에 자바스크립트만 써 보세요. 앞뒤에 붙일 줄까지 넣은 <b>메모장에 쓸 모양</b>을 보여 줘요. 저장하기를 누르면 hello.html 파일로 받을 수도 있어요.</p>
+<h3>내 코드</h3><textarea class="cd" id="na" rows="4" spellcheck="false" autocapitalize="off" wrap="off" aria-label="내 자바스크립트 코드"></textarea>
+<h3>메모장에 쓸 모양</h3><pre tabindex="0"><code id="nb"></code></pre><div class="btns"><button class="btn b" id="nc">복사하기</button><button class="btn" id="nd">hello.html 저장하기</button></div></section>
+<section id="s6"><h2>6. 안 될 때 살펴보기</h2>
+<h3>브라우저가 아니라 메모장이 열려요</h3><p>이름이 <code>hello.html.txt</code>가 된 거예요. 다시 저장하면서 파일 형식을 꼭 <b>모든 파일</b>로 골라요.</p>
+<h3>코드가 하얀 화면에 그대로 보여요</h3><p><code>&lt;script&gt;</code>를 빼먹었거나 철자가 틀렸어요.</p>
+<h3>한글이 이상한 글자로 나와요</h3><p>첫 줄에 <code>&lt;meta charset="utf-8"&gt;</code>을 쓰고, 인코딩을 <b>UTF-8</b>로 저장해요.</p>
+<h3>콘솔에 빨간 글자가 나와요</h3><p>코드에 틀린 곳이 있어요. 오른쪽 끝에 <code>hello.html:3</code>처럼 나오면 <b>메모장의 3번째 줄</b>을 살펴봐요.</p>
+<h3>고쳤는데 그대로예요</h3><p>메모장에서 저장(Ctrl + S)했는지 보고, 브라우저에서 F5를 눌러요.</p>
+<h3>.js로 저장했어요</h3><p><code>hello.js</code>는 두 번 눌러도 브라우저에서 열리지 않아요. <b>.html</b>로 저장해요.</p></section>
+<section id="s7"><h2>7. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../jbvar/?v=2ab06cf1">변수 배우기</a></div></section>
+</div>
+<script>
+const PY='js',CL=false;
+const $=i=>document.getElementById(i);
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가'),ro=v=>v+(/[036]$/.test(v)?'으로':'로');
+const cp=v=>Array.isArray(v)?v.map(cp):v&&typeof v==='object'?{...v}:v;
+// 파이썬에서는 글자에 따옴표를 붙여 숫자와 구별해요
+const val=x=>PY==='js'?(typeof x==='string'||x&&typeof x==='object'?show(x,1):x):PY&&typeof x==='string'?`'${x}'`:PY&&typeof x==='boolean'?(x?'True':'False'):x;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOP=CL?'#include <stdio.h>\n\n':'#include <iostream>\nusing namespace std;\n\n',inMain=c=>TOP+'int main() {\n'+c.trim().split('\n').map(x=>x&&'    '+x).join('\n')+'\n\n    return 0;\n}';
+// 입력 검사: 정수 n개, 저마다 lo부터 hi까지
+const ints=(n,lo,hi)=>t=>t.length===n&&t.every(v=>/^-?\d{1,4}$/.test(v)&&+v>=lo&&+v<=hi)?'':`${lo}부터 ${hi}까지의 정수를 ${n}개 써 주세요.`;
+const PROGS=[];
+// 프로그램을 실행하며 단계를 모아요. p.run(s, 입력)에서 s.at(코드 조각, 설명)을 부르면 한 단계가 돼요
+function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:text.trim()?text.trim().split('\n').map(l=>l.trim().split(/\s+/)):[],t=lines.flat();
+ const s={frames:[{name:'main',v:{}}],out:'',rd:0,li:0,str:null,m:{},
+  // 파이썬의 input(): 한 줄을 통째로 읽어요
+  ln(){const l=lines[this.li++];this.rd+=l.length;return l},get v(){return this.frames[this.frames.length-1].v},
+  read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
+  at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},m:{...this.m},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,cp(v)]))}))})}};
+ p.run(s,t);st.lines=lines;return st}
+function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
+ el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>${PY==='js'?'자바스크립트':PY?'파이썬':CL?'C언어':'C++'} 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl bi"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl bv"><h4>변수 상자</h4><div class="vs"></div></div><div class="bl bs"><h4></h4><div class="bx"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label><span></span><textarea spellcheck="false" autocapitalize="off"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],o=st[k-1];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  // p.addr가 있으면 상자의 주소를 적고, 포인터가 가리키는 상자에 테두리를 그려요
+  const A=p.addr||{},ptr=x=>Object.keys(A).find(k=>A[k]===x),aim=s.frames.flatMap(f=>Object.values(f.v)).map(ptr);
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const p2=x=>ptr(x)?' → '+ptr(x):'',cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''&&!PY?'no':val(p[a])!==val(x)?'now':''}${!dot&&A[a]&&aim.includes(a)?' tg':''}"><b>${x==null?'?':x===''&&!PY?'빈칸':esc(val(x))}</b><small>${dot==='['?`['${esc(a)}']`:dot+a}${p2(x)}${!dot&&A[a]?'<br>'+A[a]:''}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   // 리스트는 번호가 붙은 칸으로 그려요. m은 지금 보고 있는 칸이에요
+   const list=(a,v,p,m)=>{const row=(r,q,h)=>`<div class="bx">${r.map((x,i)=>`<div class="${val(q[i])!==val(x)?'now':'has'}${String(m)===h+i?' tgb':''}"><b>${esc(val(x))}</b><small>${h?`[${h.slice(0,-1)}]`:''}[${i}]</small></div>`).join('')}</div>`;
+    return `<div class="fr lst" style="margin-top:8px"><p>${a} ${PY==='js'?'배열':'리스트'}</p>${!v.length?'비어 있어요. []':Array.isArray(v[0])?v.map((r,i)=>row(r,p[i]||[],i+',')).join(''):row(v,p,'')}</div>`};
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>Array.isArray(v)?list(a,v,old[a]||[],s.m[a]):`<div class="fr top" style="margin-top:8px"><p>${a}${p.dict?' 딕셔너리':PY==='js'&&a!=='this'?' 객체':''}</p>${cells(v,old[a]||{},p.dict?'[':'.')}</div>`).join('');
+   return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${PY&&f.name==='main'?'함수 밖':f.name+' 함수'}</p>${box}</div>`:box}).join('');
+  q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
+  q('.out').textContent=s.out||' '};
+ // 파이썬은 input()마다 한 줄을 읽으니 줄을 나눈 모양도 맞아야 해요
+ const rows=t=>{if(!PY||p.line)return '';const n=x=>x.trim().split('\n').map(l=>l.trim().split(/\s+/).length).join(),w=p.rows?p.rows(t.trim().split(/\s+/)):n(p.inp);return n(t)===w?'':'줄을 나눈 모양을 확인해 주세요. '+p.ask};
+ const load=()=>{st=trace(p,text);k=0;q('pre code').innerHTML=p.code.split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  q('.bi').hidden=q('.own').hidden=!p.inp;q('.bv').hidden=!st.some(s=>s.frames.some(f=>Object.keys(f.v).length));el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',progs[b.dataset.k]===p));draw()};
+ const pick=x=>{p=x;text=p.inp||'';q('.err').textContent='';q('.own textarea').value=text;q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');load()};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>pick(progs[b.dataset.k]));
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.replace(/\s+$/,''),er=p.check(p.line?[t]:t.trim()?t.trim().split(/\s+/):[])||rows(t);q('.err').textContent=er;if(er)return;text=t;load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=p.code+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ pick(p)}
+// 퀴즈: [질문, 코드, 보기, 정답 번호, 설명, 점검용 입력(null이면 자동 점검 안 함)]
+let QUIZ=[];
+function quiz(Q,hint){QUIZ=Q;let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+ Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${esc(x)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. '+hint}});$('quiz').append(d)});score()}
+const opts=(a,d)=>a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
+// 문법이 틀린 줄 찾기, if 안에 등호를 하나만 쓴 곳 찾기 (게임 실행기와 기초 문법이 함께 쓴다)
+const where=(code,er)=>new Promise(r=>{const w=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'}))),end=l=>{clearTimeout(t);w.terminate();r({...er,line:l})},t=setTimeout(()=>end(0),1500);w.onerror=e=>{e.preventDefault();end(e.lineno||0)}});
+const lint=code=>{const L=code.replace(/\/\*[^]*?\*\//g,s=>s.replace(/[^\n]/g,' ')).split('\n');for(let i=0;i<L.length;i++){const s=L[i].replace(/"[^"]*"|'[^']*'/g,'""').replace(/\/\/.*/,'');const m=s.match(/\b(?:if|while)\s*\((.*)/);if(m&&/[^=!<>]=(?![=>])/.test(m[1].split('{')[0]))return{type:'OneEqual',msg:'',line:i+1};if(/\bfor\s*\(\s*(let|var)\s+\w+\s*=[^;]*,[^;]*[<>][^;]*$/.test(s))return{type:'ForComma',msg:'',line:i+1}}return null};
+// 자바스크립트 오류를 쉬운 말로 풀어요
+const GAME=typeof IMGS!=='undefined';
+function easy(e){const m=e.msg||'',t=e.type;let r;const c=x=>`<code>${esc(x)}</code>`;
+ if(t==='Timeout')return '끝나지 않는 반복이 있는 것 같아요. <code>while</code>이나 <code>for</code>의 조건을 확인해요.'+(GAME?' 게임을 움직일 때는 1초에 60번 저절로 불리는 <code>update()</code>를 써요.':'');
+ if(t==='OneEqual')return '<code>=</code>는 "넣기"예요. 같은지 물어볼 때는 등호 세 개 <code>===</code>를 써요. 자바스크립트는 이 실수를 알려 주지 않아서 이 화면이 대신 찾아 줘요.';
+ if(t==='ForComma')return '<code>for</code>의 괄호 안은 쉼표가 아니라 쌍반점(;)으로 나눠요. <code>for (let i = 0; i < 3; i++)</code>처럼 써요.'.replace('< 3','&lt; 3');
+ if(t==='SyntaxError'){
+  if(/shorthand property/i.test(m))return '객체의 중괄호 안에서는 <code>=</code> 대신 쌍점(:)을 써요. <code>{ age: 12 }</code>처럼 써요.';
+  if(/Unexpected end|missing } |end of script/i.test(m))return '중괄호를 열고 닫지 않았어요. <code>{</code>의 개수와 <code>}</code>의 개수가 같은지 세어 봐요.';
+  if(r=m.match(/Identifier '(\S+)' has already|redeclaration of \w+ (\S+)/))return `${c(r[1]||r[2])} 이름의 상자를 두 번 만들었어요. 처음 만들 때만 <code>let</code>을 쓰고, 값을 바꿀 때는 <code>let</code> 없이 써요.`;
+  if(/missing \) after|Unexpected token '\{'/.test(m))return '소괄호를 닫지 않았어요. <code>(</code>와 <code>)</code>가 짝이 맞는지 봐요. 쉼표가 빠졌을 때도 있어요.';
+  if(/Unexpected token '}'/.test(m))return '중괄호 <code>}</code>가 하나 더 있거나, 바로 앞줄이 끝나지 않았어요.';
+  if(/Invalid or unexpected token|unterminated|not terminated/i.test(m))return '따옴표를 닫지 않았거나, 쓸 수 없는 글자가 들어 있어요.';
+  if(/Missing initializer/.test(m))return '<code>const</code>는 만들 때 바로 값을 넣어야 해요.';
+  if(/Unexpected identifier/.test(m))return '낱말 사이에 무엇이 빠졌어요. 쉼표, <code>+</code>, 괄호, 명령어의 철자를 확인해요.';
+  return '괄호, 따옴표, 쉼표가 빠졌는지 살펴보세요. 바로 윗줄이 틀렸을 때도 있어요.'}
+ if(r=m.match(/^(\S+) is not defined|Can't find variable: (\S+)/)){const n=r[1]||r[2];if(/^(true|false|if|for|function|let|const|console)$/i.test(n))return `${c(n)}. 대문자와 소문자를 확인해요. 자바스크립트는 <code>${n.toLowerCase()}</code>처럼 모두 소문자로 써요.`;return `아직 없는 이름을 썼어요: ${c(n)}<br>철자와 대문자, 소문자를 확인해요. 새 상자라면 앞에 <code>let</code>을 붙여 먼저 만들고, 글자라면 따옴표로 감싸요.`}
+ if(/before initialization|uninitialized/.test(m))return '상자를 만들기 전에 먼저 썼어요. <code>let</code>이나 <code>const</code>로 만드는 줄을 위로 옮겨요.';
+ if(/constant variable|const |readonly/.test(m)&&t==='TypeError')return '<code>const</code>로 만든 상자는 값을 바꿀 수 없어요. 바뀌는 값이면 <code>const</code> 대신 <code>let</code>으로 만들어요.';
+ if(/without 'new'|requires 'new'/.test(m))return '<code>new</code>가 빠졌어요. '+(GAME?'<code>new Actor("cat", 300, 200)</code>처럼 앞에':'클래스로 객체를 만들 때는 이름 앞에')+' <code>new</code>를 써요.';
+ if(/is not a constructor/.test(m))return '<code>new</code> 뒤의 이름을 확인해요. '+(GAME?'<code>Actor</code>, <code>Rect</code>처럼 첫 글자가 대문자예요.':'클래스의 이름과 철자, 대문자가 똑같아야 해요.');
+ if(r=m.match(/^(.*?) is not a function/))return `${c(r[1])} 함수가 없어요. 점(.) 뒤의 철자를 확인해요.${GAME?' 배열에는 <code>draw()</code>를 쓸 수 없으니 <code>for</code>로 하나씩 꺼내요.':''}`;
+ if(/undefined|null/.test(m)&&t==='TypeError')return '비어 있는 것(undefined)에 점(.)이나 대괄호를 붙였어요. 배열에 없는 번호를 꺼냈거나, 값을 아직 넣지 않았어요.';
+ if(t==='NoImage')return `그런 이름의 그림이 없어요: ${c(m)}<br>쓸 수 있는 그림: ${Object.keys(IMGS).join(', ')}`;
+ if(t==='NoSound')return `그런 이름의 소리가 없어요: ${c(m)}<br>쓸 수 있는 소리: ${SNDS.join(', ')}`;
+ if(t==='NoColor')return `그런 색은 없어요: ${c(m)}<br><code>"red"</code>, <code>"skyblue"</code>처럼 영어 이름을 따옴표로 감싸서 써요.`;
+ if(t==='NoKey')return `그런 키는 없어요: ${c(m)}<br><code>keyboard.left</code>는 소문자, <code>keys.LEFT</code>는 대문자로 써요.`;
+ if(t==='NotNumber')return `숫자가 있어야 할 곳에 숫자가 아닌 것이 있어요. (${esc(m)})<br>괄호 안에 빠뜨린 것이 없는지, 순서가 맞는지 확인해요. <code>undefined</code>는 "없음", <code>NaN</code>은 "계산할 수 없음"이라는 뜻이에요.`;
+ if(t==='NotFunction')return '함수 <b>이름만</b> 써야 해요. <code>tick()</code>이 아니라 <code>tick</code>이라고 써요.';
+ if(t==='NotBox')return '<code>colliderect</code> 괄호 안에는 배우나 네모 <b>하나</b>를 넣어요. 배열이면 <code>for</code>로 하나씩 꺼내요. 마우스 위치라면 <code>collidepoint(x, y)</code>를 써요.';
+ if(t==='NoTween')return '그런 움직임은 없어요. <code>"linear"</code>, <code>"accelerate"</code>, <code>"decelerate"</code>, <code>"accel_decel"</code>, <code>"bounce_end"</code>, <code>"out_elastic"</code> 가운데 하나를 써요.';
+ if(t==='EmptyList')return '빈 배열에서는 고를 수 없어요.';if(t==='NotList')return '<code>remove(배열, 지울 것)</code>처럼 배열을 먼저 써요.';
+ if(t==='RangeError'&&/call stack|recursion/.test(m))return '함수가 자기 자신을 끝없이 부르고 있어요.';
+ return '이 줄을 천천히 다시 읽어 보세요.'}
+// 자바스크립트 기초: 코드에 적어 둔 설명 줄로 "한 단계씩 보기"를 저절로 만들어요
+// //> 설명: 바로 윗줄을 실행한 뒤, //< 설명: 바로 아랫줄을 실행하기 전, //@조각| 설명: 그 조각이 있는 줄. [a:i]를 붙이면 a의 i번 칸에 테두리
+const yn=b=>b?'<b class="yes">참(true)</b>':'<b class="nope">거짓(false)</b>',pn=x=>x<0?`(${x})`:x;
+function show(v,d=0){return typeof v==='string'?d?`"${v}"`:v:typeof v==='function'?`함수 ${v.name}`:Array.isArray(v)?d>3?'[...]':`[${v.map(x=>show(x,d+1)).join(', ')}]`:v&&typeof v==='object'?d>3?'{...}':`${v.constructor&&v.constructor!==Object?v.constructor.name+' ':''}{${Object.entries(v).map(([k,x])=>k+': '+show(x,d+1)).join(', ')}}`:String(v)}
+function auto(p){const L=[],P=[];
+ for(const x of p.src.split('\n')){const m=x.match(/^\s*\/\/([<>]|@(.+?)\|)(?:\[(\w+):(.+?)\])? ?(.*)$/);m?P.push({n:L.length,k:m[1],key:m[2],a:m[3],i:m[4],h:m[5]}):L.push(x)}
+ // 함수가 어디부터 어디까지인지, 그 안에서 만든 이름은 무엇인지
+ const F=[{from:0,to:L.length,names:new Set()}];
+ L.forEach((x,i)=>{const m=x.match(/^(\s*)(?:function (\w+)|(?!if|for|while|else)(\w+))\((.*)\) \{$/);if(m)F.push({from:i,to:L.findIndex((y,j)=>j>i&&y===m[1]+'}'),name:m[2]||m[3],args:m[4],me:!m[2],names:new Set(m[4].split(', ').filter(Boolean))})});
+ const at=i=>F.filter(f=>i>=f.from&&i<=f.to).at(-1);
+ L.forEach((x,i)=>{for(const m of x.matchAll(/\b(?:let|const) (\w+|\[[^\]]+\])/g))m[1].replace(/\w+/g,n=>at(i).names.add(n))});
+ F.forEach(f=>f.me&&f.names.add('this'));
+ const step=q=>{let l=q.k==='>'?q.n-1:q.k==='<'?q.n:L.findIndex(x=>x.includes(q.key));if(l<0)throw Error('없는 줄: '+q.key);const f=at(q.k==='<'?q.n:q.n-1);const g=f.from&&q.n===f.to+1?F[0]:f;
+  return `_s(${l},()=>\`${q.h}\`,{${[...g.names].map(n=>`${n}:()=>${n}`).join(',')}},${q.a?`{${q.a}:()=>${q.i}}`:'null'});`};
+ const out=[];L.forEach((x,i)=>{P.filter(q=>q.n===i).forEach(q=>out.push(step(q)));F.forEach(f=>{if(f.name&&f.to===i)out.push('}finally{_r()}')});out.push(x);F.forEach(f=>{if(f.name&&f.from===i)out.push(`_c(\`${f.name}(${f.args.split(', ').filter(Boolean).map(a=>`\${show(${a},1)}`).join(', ')})\`);try{`)})});P.filter(q=>q.n===L.length).forEach(q=>out.push(step(q)));
+ p.code=L.join('\n');const body=out.join('\n');
+ p.run=s=>{const _s=(l,h,v,m)=>{const V={};for(const k in v)try{const x=v[k]();if(typeof x!=='function')V[k]=x}catch(e){}s.frames.at(-1).v=V;s.m={};if(m)for(const k in m)s.m[k]=String(m[k]());s.at(L[l],h(),L.slice(0,l).filter(x=>x.includes(L[l])).length)};
+  Function('_s','_c','_r','prompt','console',body)(_s,n=>s.call(n,{}),()=>s.ret(),()=>s.ln().join(' '),{log:(...a)=>{s.out+=a.map(x=>show(x)).join(' ')+'\n'}})};
+ return p}
+// 직접 실행해 보기: 일꾼(worker) 안에서 돌려서 끝나지 않는 반복도 멈출 수 있어요
+function runJS(code,input,ms=3000){return new Promise(res=>{const W='(()=>{'+show+`;onmessage=({data:d})=>{let n=0,k=0;const L=d.i?d.i.split('\\n'):[];console.log=(...a)=>{if(++n<=300)postMessage({p:a.map(x=>show(x)).join(' ')});else if(n===301)postMessage({p:'... 너무 많아서 여기까지만 보여 줘요.'})};self.prompt=()=>{if(k>=L.length){const e=Error('');e.name='NoInput';throw e}return L[k++]};
+ const u=URL.createObjectURL(new Blob([d.c],{type:'text/javascript'}));try{importScripts(u);postMessage({ok:1})}catch(e){const m=String(e&&e.stack).match(new RegExp(u.split('/').pop()+':([0-9]+)'));postMessage({err:{type:e&&e.name||'Error',msg:String(e&&e.message||e),line:m?+m[1]:0}})}}})()`;
+ const w=new Worker(URL.createObjectURL(new Blob([W],{type:'text/javascript'}))),out=[],end=async err=>{clearTimeout(t);w.terminate();if(err&&err.type==='SyntaxError'&&!err.line)err=await where(code,err);res({out,err})},t=setTimeout(()=>end({type:'Timeout',msg:''}),ms);
+ w.onmessage=({data:d})=>d.p!=null?out.push(d.p):end(d.err);w.postMessage({c:code,i:input})})}
+function coder(id,p){const el=$(id);el.innerHTML=`<div class="tr"><div><h4>자바스크립트 코드</h4><div class="ed"><textarea class="cd" spellcheck="false" autocapitalize="off" wrap="off" aria-label="자바스크립트 코드"></textarea></div><div class="btns"><button class="btn go">실행하기</button><button class="btn b rs">처음 코드로</button></div></div>
+ <div><div class="own ip"><label>입력 데이터 (prompt가 한 줄씩 받아요)<textarea spellcheck="false"></textarea></label></div><h4 style="margin-top:12px">출력 화면</h4><div class="out" aria-live="polite"> </div><div class="er" role="alert"></div></div></div><h3>바꿔 보기</h3><ul>${p.try.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ const q=s=>el.querySelector(s),ta=q('.cd'),ip=q('.ip textarea'),fit=()=>{ta.rows=Math.max(5,ta.value.split('\n').length+1);q('.ip').hidden=!/prompt/.test(ta.value)};
+ const go=async()=>{const b=q('.go');b.disabled=true;q('.er').innerHTML='';q('.out').textContent=' ';const odd=lint(ta.value),r=odd?{out:[],err:odd}:await runJS(ta.value,ip.value.replace(/\r|\n+$/g,''));b.disabled=false;const e=r.err;
+  q('.out').textContent=r.out.join('\n')||(e?' ':'(보여 줄 것이 없어요. console.log를 썼는지 확인해요.)');
+  if(e)q('.er').innerHTML=`<p><b>${e.line?e.line+'번째 줄을 봐요.':'프로그램이 멈췄어요.'}</b> ${e.type==='NoInput'?'입력이 모자라요. 입력 데이터 칸에 한 줄을 더 써 주세요.':easy(e)}</p>`};
+ q('.go').onclick=go;q('.rs').onclick=()=>{ta.value=p.code;ip.value=p.inp||'';q('.er').innerHTML='';q('.out').textContent=' ';fit()};ta.oninput=fit;
+ ta.onkeydown=e=>{if(e.isComposing)return;const ins=t=>{e.preventDefault();if(!document.execCommand('insertText',false,t)){ta.setRangeText(t,ta.selectionStart,ta.selectionEnd,'end');fit()}},l=ta.value.slice(0,ta.selectionStart).split('\n').pop();
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go()}else if(e.key==='Enter')ins('\n'+l.match(/^ */)[0]+(/[{(\[]\s*(\/\/.*)?$/.test(l)?'  ':''));else if(e.key==='Tab'&&!e.shiftKey)ins('  ');else if(e.key==='Escape')q('.go').focus()};
+ el.set=(c,i='')=>{ta.value=c;ip.value=i;fit()};q('.rs').onclick()}
+const page=()=>`<meta charset="utf-8">\n<script>\n${$('na').value.trimEnd()}\n<\/script>\n`,nw=()=>{$('nb').textContent=page();$('na').rows=Math.max(4,$('na').value.split('\n').length+1)};
+$('na').value='const name = "민지";\nconsole.log("안녕", name);\nalert("다 했어요!");';$('na').oninput=nw;nw();
+$('nc').onclick=async()=>{const b=$('nc');let ok=true;try{await navigator.clipboard.writeText(page())}catch(e){const a=document.createElement('textarea');a.value=page();document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'복사했어요!':'직접 선택해 주세요';setTimeout(()=>b.textContent='복사하기',2000)};
+$('nd').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([page()],{type:'text/html'}));a.href=u;a.download='hello.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+quiz([
+['메모장에 쓴 자바스크립트를 브라우저로 열려면 어떤 이름으로 저장할까요?','console.log("안녕");',['hello.txt','hello.html','hello.js'],1,'브라우저가 여는 파일은 html이에요.',null],
+['저장할 때 파일 형식은 무엇으로 고를까요?','파일 이름: hello.html\n파일 형식: ____',['텍스트 문서','모든 파일'],1,'텍스트 문서로 두면 hello.html.txt가 될 수 있어요.',null],
+['자바스크립트가 시작되는 곳을 알리는 것은?','<meta charset="utf-8">\n____\nconsole.log(1);\n<\/script>',['<script>','<\/script>','<start>'],0,'끝나는 곳에는 빗금(/)이 있는 것을 써요.',null],
+['console.log의 결과는 어디에서 볼까요?','console.log("안녕");',['하얀 화면 가운데','F12를 눌러 연 콘솔','메모장'],1,'F12를 누르고 Console을 골라요.',null],
+['메모장에서 코드를 고치고 저장했어요. 브라우저에서 무엇을 누를까요?','Ctrl + S 다음에 ____',['F5','F12','Enter'],0,'F5를 누르면 파일을 다시 읽어요.',null]],'위의 그림을 다시 살펴보세요.');
+</script></body></html>
