@@ -1,0 +1,240 @@
+f 화면에 출력하는 명령을 쓰세요.
+____ << "Hello";
+> out: Hello
+> ans: cout
+> why: 화면에 출력할 때는 cout을 써요.
+---
+o
+cout << 7 + 2;
+> ans: 9
+> why: 따옴표가 없으니 계산해서 9가 나와요.
+---
+o
+cout << "7 + 2";
+> ans: 7 + 2
+> why: 따옴표 안의 글자는 계산하지 않고 그대로 나와요.
+---
+f A와 B가 서로 다른 줄에 나오게 하세요.
+cout << "A" << "____" << "B";
+> out: A\nB
+> ans: \n
+> why: \n은 줄을 바꾸라는 표시예요.
+---
+o
+cout << "1";
+cout << "2";
+cout << 3;
+> ans: 123
+> why: 줄을 바꾸라고 하지 않아서 한 줄에 붙어 나와요.
+---
+e 틀린 줄을 찾으세요. 화면에 Good이 나와야 해요.
+int a = 3;
+cout << Good;
+cout << a;
+> ans: 2 ;; cout << "Good";
+> out: Good3
+> why: 글자는 큰따옴표로 감싸야 해요. "Good"이 맞아요.
+---
+f 정수를 담는 상자 a를 만드세요.
+____ a;
+cin >> a;
+cout << a;
+> in: 12
+> out: 12
+> ans: int
+> why: 정수를 담는 상자는 int로 만들어요.
+---
+f 입력받는 기호를 쓰세요.
+int a;
+cin ____ a;
+cout << a + 1;
+> in: 5
+> out: 6
+> ans: >>
+> why: 입력은 상자 쪽으로 보내니까 >>예요.
+---
+o
+int a, b;
+cin >> a >> b;
+cout << b;
+> in: 4 9
+> ans: 9
+> why: 4는 a에, 9는 b에 들어가요.
+---
+o
+int a, b;
+cin >> a >> b;
+cout << a * b;
+> in: 6 3
+> ans: 18
+> why: a는 6, b는 3이에요. 6 × 3 = 18이에요.
+---
+e 틀린 줄을 찾으세요. 입력한 수에 10을 더해요.
+int n;
+cin << n;
+cout << n + 10;
+> in: 5
+> out: 15
+> ans: 2 ;; cin >> n;
+> why: cin은 >>를 써요. <<는 cout에 써요.
+---
+c 입력이 3 8일 때 상자 x에는 무엇이 들어갈까요?
+int x, y;
+cin >> y >> x;
+> opt: 3 ;; 8 ;; 11
+> ans: 2
+> why: y를 먼저 썼으니 3은 y에, 8은 x에 들어가요.
+---
+f n이 10보다 크면 big을 출력하게 하세요.
+int n;
+cin >> n;
+if (n ____ 10) {
+    cout << "big";
+}
+> in: 11
+> out: big
+> ans: >
+> why: "보다 크다"는 >예요.
+---
+f n이 5와 같은지 물어보세요.
+int n = 5;
+if (n ____ 5) cout << "same";
+else cout << "no";
+> out: same
+> ans: ==
+> why: 같은지 물어볼 때는 등호를 두 개 써요.
+---
+o
+int n = 8;
+if (n % 2 == 0) cout << "even";
+else cout << "odd";
+> ans: even
+> why: 8을 2로 나눈 나머지는 0이에요. 참이라서 even이 나와요.
+---
+o
+int s = 80;
+if (s >= 90) cout << "A";
+else if (s >= 80) cout << "B";
+else cout << "C";
+> ans: B
+> why: 80은 90 이상이 아니지만 80 이상은 맞아요.
+---
+f 조건이 거짓일 때 실행할 부분이에요. 알맞은 말을 쓰세요.
+int n = 3;
+if (n > 5) cout << "yes";
+____ cout << "no";
+> out: no
+> ans: else
+> why: else는 "그렇지 않으면"이라는 뜻이에요.
+---
+f 10 이상이고 20 이하일 때만 ok가 나오게 하세요.
+int n = 25;
+if (n >= 10 ____ n <= 20) cout << "ok";
+else cout << "no";
+> out: no
+> ans: && ;; and
+> why: 둘 다 맞아야 하니까 &&(그리고)를 써요.
+---
+e 틀린 줄을 찾으세요. n이 3일 때만 yes가 나와야 해요.
+int n = 7;
+if (n = 3) cout << "yes";
+else cout << "no";
+> out: no
+> ans: 2 ;; if (n == 3) cout << "yes";
+> why: =는 상자에 넣는 기호예요. 같은지 물어볼 때는 ==를 써요.
+---
+f 1부터 5까지 출력하게 하세요.
+for (int i = 1; i <= ____; i++) {
+    cout << i << " ";
+}
+> out: 1 2 3 4 5
+> ans: 5
+> why: i가 5 이하인 동안 반복하면 5까지 나와요.
+---
+o
+for (int i = 0; i < 4; i++) {
+    cout << i;
+}
+> ans: 0123
+> why: 0부터 시작해서 4보다 작을 때까지예요. 0, 1, 2, 3이 붙어 나와요.
+---
+f 반복할 때마다 i가 1씩 커지게 하세요.
+for (int i = 1; i <= 3; ____) {
+    cout << "*";
+}
+> out: ***
+> ans: i++ ;; ++i ;; i+=1 ;; i=i+1
+> why: i++는 i를 1 키워요.
+---
+o
+int sum = 0;
+for (int i = 1; i <= 4; i++) {
+    sum = sum + i;
+}
+cout << sum;
+> ans: 10
+> why: 1 + 2 + 3 + 4 = 10이에요.
+---
+o
+for (int i = 10; i >= 6; i = i - 2) {
+    cout << i << " ";
+}
+> ans: 10 8 6
+> why: 10부터 2씩 줄어들어요. 6도 조건에 맞아요.
+---
+c 이 코드는 별을 몇 개 찍을까요?
+for (int i = 0; i <= 5; i++) {
+    cout << "*";
+}
+> opt: 4개 ;; 5개 ;; 6개
+> ans: 3
+> why: i는 0, 1, 2, 3, 4, 5로 모두 6번이에요.
+---
+f "~하는 동안 계속" 반복하는 명령을 쓰세요.
+int i = 1;
+____ (i <= 3) {
+    cout << i;
+    i++;
+}
+> out: 123
+> ans: while
+> why: while은 조건이 참인 동안 반복해요.
+---
+o
+int i = 3;
+while (i > 0) {
+    cout << i << " ";
+    i--;
+}
+> ans: 3 2 1
+> why: 3부터 1씩 줄어들고, 0이 되면 멈춰요.
+---
+c 이 코드는 왜 끝나지 않을까요?
+int i = 1;
+while (i <= 3) {
+    cout << i;
+}
+> opt: i를 바꾸는 줄이 없어서 ;; 조건이 처음부터 거짓이라서 ;; cout을 써서
+> ans: 1
+> why: i가 계속 1이라 조건이 늘 참이에요. i++;가 필요해요.
+---
+f 0을 입력하면 반복을 바로 끝내게 하세요.
+int x;
+while (true) {
+    cin >> x;
+    if (x == 0) ____;
+    cout << x << " ";
+}
+> in: 5 7 0
+> out: 5 7
+> ans: break ;; return 0
+> why: break를 만나면 반복 밖으로 바로 나가요.
+---
+o
+int n = 1;
+while (n < 10) {
+    n = n * 3;
+}
+cout << n;
+> ans: 27
+> why: 1, 3, 9, 27로 커져요. 9는 10보다 작아서 한 번 더 곱해요.

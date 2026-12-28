@@ -1,13 +1,15 @@
 """src/를 고친 뒤 py build.py 로 index.html과 문제별 <번호>/index.html을 다시 만든다."""
-import hashlib, html, pathlib, re
+import hashlib, html, json, pathlib, re
 R = pathlib.Path(__file__).resolve().parent; S = R / "src"
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-MENU = (("algo", "알고리즘"), ("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("for2", "다중 for"),
-        ("array", "1차원 배열"), ("array2", "2차원 배열"), ("string", "string"), ("function", "함수"), ("struct", "구조체"), ("pointer", "포인터"))
+MENU = (("algo", "알고리즘"), ("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
+        ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
+        ("string", "string"), ("check5", "확인문제 5"), ("function", "함수"), ("check6", "확인문제 6"), ("struct", "구조체"), ("check7", "확인문제 7"),
+        ("pointer", "포인터"), ("check8", "확인문제 8"))
 def menu(up, on):
-    return '<nav class="menu" aria-label="메뉴">' + "".join(f'<a href="{up}{"" if k == "algo" else k + "/"}"{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in MENU) + "</nav>"
+    return '<nav class="menu" aria-label="메뉴">' + "".join(f'<a href="{up}{"" if k == "algo" else k + "/"}"{" class=ck" if k[:5] == "check" else ""}{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in MENU) + "</nav>"
 def make(src, out, code="", nav=menu("../", "algo")):
     t = rd(src)
     c = re.sub(r"(//.*)", r'<span class="c">\1</span>', html.escape(code, quote=False)).rstrip()
@@ -39,18 +41,46 @@ for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 151
            8565, 8566, 8567, 8568, 8569, 8570, 8571, 8604, 8605, 8606, 8607, 8608, 8609, 8595, 8596, 8597, 8598): page(no)
 
 # 문법 학습 페이지: src/lessons/<이름>.html. 첫 3줄 TITLE/DESC/LEAD, 그림, <!--body-->, 본문(section마다 h2), <!--js-->
+NAMES = dict(MENU)
+def nextlink(name):
+    at = [k for k, _ in MENU].index(name); k, n = (MENU[at + 1:] or MENU)[0]
+    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{"" if k == "algo" else k + "/"}">{n}{" 문제 풀러 가기" if k == "algo" else " 풀기" if k[:5] == "check" else " 배우기"}</a>'
 def lesson(name):
     head = rd(f"lessons/{name}.html").split("\n", 3)
     hero, rest = head[3].split("<!--body-->"); body, js = rest.split("<!--js-->")
     parts = re.split(r"<section><h2>(.*?)</h2>", body); toc = ""; out = parts[0]
     for i in range(1, len(parts), 2):
         n = i // 2 + 1; toc += f'<a href="#s{n}">{n} {parts[i]}</a>'; out += f'<section id="s{n}"><h2>{n}. {parts[i]}</h2>{parts[i + 1]}'
-    at = [k for k, _ in MENU].index(name); nx = MENU[at + 1:at + 2] or MENU[:1]
     v = {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip(), "MENU": menu("../", name), "ENGINE": rd("lesson.js").rstrip(), "JS": js.strip(),
-         "HERO": hero.strip(), "BODY": out.strip(), "TOC": toc, "NEXT": "".join(f'<a class="btn" href="../{"" if k == "algo" else k + "/"}">{n}{" 문제 풀러 가기" if k == "algo" else " 배우기"}</a>' for k, n in nx)}
+         "HERO": hero.strip(), "BODY": out.strip(), "TOC": toc, "NEXT": nextlink(name)}
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("lesson.html")), encoding="utf-8", newline="\n")
 for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function", "struct", "pointer"): lesson(name)
+
+# 확인문제: src/checks/<번호>.txt. 문제는 --- 로 나누고, 첫 줄은 종류(f 빈칸, o 결과, e 틀린 줄, c 고르기)와 질문, 그다음은 코드,
+# "> in/out/ans/opt/why: "는 입력, 결과, 정답(;;로 여러 개), 보기, 설명. e의 정답은 "줄 번호 ;; 고친 줄"
+def check(no, *topics):
+    data = []
+    for block in rd(f"checks/{no}.txt").strip().split("\n---\n"):
+        ls = block.split("\n"); t, _, q = ls[0].partition(" ")
+        m = dict(l[2:].split(": ", 1) for l in ls[1:] if l.startswith("> "))
+        d = {"t": t, "q": q or "화면에 무엇이 나올까요?", "c": "\n".join(l for l in ls[1:] if not l.startswith("> ")), "why": m["why"]}
+        multi = lambda s: s.replace("\\n", "\n")
+        for k in ("in", "out"):
+            if k in m: d[k] = multi(m[k])
+        a = m["ans"].split(" ;; ")
+        if t == "f": d["ans"] = a
+        elif t == "o": d["ans"] = [multi(m["ans"])]
+        elif t == "e": d["ans"] = int(a[0]); d["fix"] = a[1]
+        else: d["ans"] = int(a[0]); d["opt"] = m["opt"].split(" ;; ")
+        data.append(d)
+    assert len(data) == 30, (no, len(data))
+    name = f"check{no}"
+    v = {"TITLE": NAMES[name], "TOPIC": ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css"), "MENU": menu("../", name), "NEXT": nextlink(name),
+         "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
+         "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
+    (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("check.html")), encoding="utf-8", newline="\n")
+for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (4, "array2"), (5, "string"), (6, "function"), (7, "struct"), (8, "pointer")): check(*a)
 
 # 브라우저가 예전 페이지를 10분쯤 기억해서 메뉴가 옛날 모습으로 보이는 일을 막는다.
 # 사이트 안의 링크마다 판 번호를 붙이면, 내용을 고칠 때마다 번호가 바뀌어 새 페이지를 받아 온다.

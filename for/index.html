@@ -18,8 +18,8 @@ a{color:#0b5cad}
 .brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
 .menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
 .menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
-@media(max-width:520px){.menu{gap:8px}.menu a{font-size:16px;padding:12px}}
-.menu a:hover{background:var(--goal)}.menu a[aria-current]{background:var(--cw);color:#fff}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:15px;padding:11px 10px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current]{background:var(--cw);color:#fff}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
 .toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
 .toc a:hover{background:var(--goal)}
@@ -98,8 +98,8 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 [hidden]{display:none!important}
 .yes{color:#17703a}.nope{color:#a32c10}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=e5ea9f75">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../?v=e5ea9f75">알고리즘</a><a href="../cout/?v=e5ea9f75">cout</a><a href="../cin/?v=e5ea9f75">cin</a><a href="../if/?v=e5ea9f75">if</a><a href="../for/?v=e5ea9f75" aria-current="true">for</a><a href="../while/?v=e5ea9f75">while</a><a href="../for2/?v=e5ea9f75">다중 for</a><a href="../array/?v=e5ea9f75">1차원 배열</a><a href="../array2/?v=e5ea9f75">2차원 배열</a><a href="../string/?v=e5ea9f75">string</a><a href="../function/?v=e5ea9f75">함수</a><a href="../struct/?v=e5ea9f75">구조체</a><a href="../pointer/?v=e5ea9f75">포인터</a></nav>
+<a class="brand" href="../?v=55f5412a">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../?v=55f5412a">알고리즘</a><a href="../cout/?v=55f5412a">cout</a><a href="../cin/?v=55f5412a">cin</a><a href="../if/?v=55f5412a">if</a><a href="../for/?v=55f5412a" aria-current="true">for</a><a href="../while/?v=55f5412a">while</a><a href="../check1/?v=55f5412a" class=ck>확인문제 1</a><a href="../for2/?v=55f5412a">다중 for</a><a href="../check2/?v=55f5412a" class=ck>확인문제 2</a><a href="../array/?v=55f5412a">1차원 배열</a><a href="../check3/?v=55f5412a" class=ck>확인문제 3</a><a href="../array2/?v=55f5412a">2차원 배열</a><a href="../check4/?v=55f5412a" class=ck>확인문제 4</a><a href="../string/?v=55f5412a">string</a><a href="../check5/?v=55f5412a" class=ck>확인문제 5</a><a href="../function/?v=55f5412a">함수</a><a href="../check6/?v=55f5412a" class=ck>확인문제 6</a><a href="../struct/?v=55f5412a">구조체</a><a href="../check7/?v=55f5412a" class=ck>확인문제 7</a><a href="../pointer/?v=55f5412a">포인터</a><a href="../check8/?v=55f5412a" class=ck>확인문제 8</a></nav>
 <header class="hero"><div><h1>for</h1><p style="margin-top:12px">for는 <b>같은 일을 여러 번 반복</b>하는 명령이에요. 코드 몇 줄로 100번, 1000번도 할 수 있어요.</p></div>
 <div class="hv"><pre><code>for (int i = 1; i <= 5; i++) {
     cout << i << " ";
@@ -122,7 +122,7 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 <h3>for 뒤에 세미콜론을 쓰는 것</h3><p><code>for (...);</code>라고 쓰면 아무 일도 하지 않고 숫자만 세다가 끝나요.</p>
 <h3>합을 담을 상자를 0으로 만들지 않는 것</h3><p><code>int sum;</code>만 쓰면 무슨 값이 들어 있는지 몰라요. <code>int sum = 0;</code>으로 시작해요.</p></section>
 <section id="s6"><h2>6. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
-<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" href="../while/?v=e5ea9f75">while 배우기</a></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../while/?v=55f5412a">while 배우기</a></div></section>
 </div>
 <script>
 const $=i=>document.getElementById(i);
