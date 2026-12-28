@@ -4,7 +4,7 @@ R = pathlib.Path(__file__).resolve().parent; S = R / "src"
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴 3개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("cpp", "C++언어"), ("python", "파이썬"), ("algo", "알고리즘"))
+TOP = (("cpp", "C++언어"), ("python", "파이썬"), ("algo", "대회문제(KOI)"))
 # C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
 MENU = (("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
@@ -50,7 +50,7 @@ for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 151
 NAMES = dict(MENU)
 def nextlink(name):
     at = [k for k, _ in MENU].index(name); k, n = (MENU[at + 1:] or TOP[-1:])[0]
-    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 문제 풀러 가기" if k == "algo" else " 풀기" if k[:5] == "check" else " 배우기"}</a>'
+    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 풀러 가기" if k == "algo" else " 풀기" if k[:5] == "check" else " 배우기"}</a>'
 def lesson(name):
     head = rd(f"lessons/{name}.html").split("\n", 3)
     hero, rest = head[3].split("<!--body-->"); body, js = rest.split("<!--js-->")

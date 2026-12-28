@@ -19,7 +19,7 @@ a{color:#0b5cad}
 .menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
 .menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
 .menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
-@media(max-width:520px){.menu{gap:6px}.menu a{padding:11px 18px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
 .menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
 .toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
@@ -99,8 +99,8 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 [hidden]{display:none!important}
 .yes{color:#17703a}.nope{color:#a32c10}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=fe1c0aa4">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=fe1c0aa4" aria-current="true">C++언어</a><a href="../python/?v=fe1c0aa4">파이썬</a><a href="../algo/?v=fe1c0aa4">알고리즘</a></nav><nav class="menu sub" aria-label="C++언어 메뉴"><a href="../cout/?v=fe1c0aa4">cout</a><a href="../cin/?v=fe1c0aa4">cin</a><a href="../if/?v=fe1c0aa4">if</a><a href="../for/?v=fe1c0aa4">for</a><a href="../while/?v=fe1c0aa4">while</a><a href="../check1/?v=fe1c0aa4" class=ck>확인문제 1</a><a href="../for2/?v=fe1c0aa4" aria-current="true">다중 for</a><a href="../check2/?v=fe1c0aa4" class=ck>확인문제 2</a><a href="../array/?v=fe1c0aa4">1차원 배열</a><a href="../check3/?v=fe1c0aa4" class=ck>확인문제 3</a><a href="../array2/?v=fe1c0aa4">2차원 배열</a><a href="../check4/?v=fe1c0aa4" class=ck>확인문제 4</a><a href="../string/?v=fe1c0aa4">string</a><a href="../check5/?v=fe1c0aa4" class=ck>확인문제 5</a><a href="../function/?v=fe1c0aa4">함수</a><a href="../check6/?v=fe1c0aa4" class=ck>확인문제 6</a><a href="../recursion/?v=fe1c0aa4">재귀함수</a><a href="../check7/?v=fe1c0aa4" class=ck>확인문제 7</a><a href="../struct/?v=fe1c0aa4">구조체</a><a href="../check8/?v=fe1c0aa4" class=ck>확인문제 8</a><a href="../pointer/?v=fe1c0aa4">포인터</a><a href="../check9/?v=fe1c0aa4" class=ck>확인문제 9</a></nav>
+<a class="brand" href="../?v=c2848c2e">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=c2848c2e" aria-current="true">C++언어</a><a href="../python/?v=c2848c2e">파이썬</a><a href="../algo/?v=c2848c2e">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="C++언어 메뉴"><a href="../cout/?v=c2848c2e">cout</a><a href="../cin/?v=c2848c2e">cin</a><a href="../if/?v=c2848c2e">if</a><a href="../for/?v=c2848c2e">for</a><a href="../while/?v=c2848c2e">while</a><a href="../check1/?v=c2848c2e" class=ck>확인문제 1</a><a href="../for2/?v=c2848c2e" aria-current="true">다중 for</a><a href="../check2/?v=c2848c2e" class=ck>확인문제 2</a><a href="../array/?v=c2848c2e">1차원 배열</a><a href="../check3/?v=c2848c2e" class=ck>확인문제 3</a><a href="../array2/?v=c2848c2e">2차원 배열</a><a href="../check4/?v=c2848c2e" class=ck>확인문제 4</a><a href="../string/?v=c2848c2e">string</a><a href="../check5/?v=c2848c2e" class=ck>확인문제 5</a><a href="../function/?v=c2848c2e">함수</a><a href="../check6/?v=c2848c2e" class=ck>확인문제 6</a><a href="../recursion/?v=c2848c2e">재귀함수</a><a href="../check7/?v=c2848c2e" class=ck>확인문제 7</a><a href="../struct/?v=c2848c2e">구조체</a><a href="../check8/?v=c2848c2e" class=ck>확인문제 8</a><a href="../pointer/?v=c2848c2e">포인터</a><a href="../check9/?v=c2848c2e" class=ck>확인문제 9</a></nav>
 <header class="hero"><div><h1>다중 for</h1><p style="margin-top:12px">다중 for는 <b>for 안에 또 for가 있는 것</b>이에요. 별 그림이나 구구단처럼 <b>여러 줄, 여러 칸</b>을 만들 때 써요.</p></div>
 <div class="hv"><pre><code>for (int i = 1; i <= 3; i++) {
     for (int j = 1; j <= 4; j++) {
@@ -111,7 +111,7 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 ****
 ****</div></div></header>
 <nav class="toc" aria-label="차례"><a href="#s1">1 다중 for가 뭐예요?</a><a href="#s2">2 코드 모양 읽기</a><a href="#s3">3 직접 만들어 보기</a><a href="#s4">4 반복되는 과정</a><a href="#s5">5 틀리기 쉬운 곳</a><a href="#s6">6 퀴즈로 확인해요</a></nav>
-<section id="s1"><h2>1. 다중 for가 뭐예요?</h2><p><a href="../for/?v=fe1c0aa4">for</a>는 같은 일을 반복해요. 그 "같은 일"이 또 반복이라면 for 안에 for를 써요.</p>
+<section id="s1"><h2>1. 다중 for가 뭐예요?</h2><p><a href="../for/?v=c2848c2e">for</a>는 같은 일을 반복해요. 그 "같은 일"이 또 반복이라면 for 안에 for를 써요.</p>
 <div class="note"><b>시계를 떠올려 봐요.</b><br>긴바늘(분)이 <b>한 바퀴를 다 돌아야</b> 짧은바늘(시)이 한 칸 가요. 안쪽 for가 긴바늘, 바깥쪽 for가 짧은바늘이에요.</div>
 <p>안쪽 for가 <b>처음부터 끝까지 다 돌면</b> 바깥쪽 for가 한 번 끝난 거예요.</p></section>
 <section id="s2"><h2>2. 코드 모양 읽기</h2><pre><code>for (int i = 1; i &lt;= 3; i++) {
@@ -132,7 +132,7 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 <h3>삼각형인데 조건이 n인 것</h3><p>줄마다 별의 수가 달라지려면 안쪽 조건에 <b>i</b>가 들어가야 해요. <code>j &lt;= i</code>처럼요.</p>
 <h3>너무 많이 반복하는 것</h3><p>1000번 안에 1000번이면 100만 번이에요. 다중 for는 반복 횟수를 <b>곱해서</b> 생각해요.</p></section>
 <section id="s6"><h2>6. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
-<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../check2/?v=fe1c0aa4">확인문제 2 풀기</a></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../check2/?v=c2848c2e">확인문제 2 풀기</a></div></section>
 </div>
 <script>
 const $=i=>document.getElementById(i);
