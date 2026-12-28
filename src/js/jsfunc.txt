@@ -1,0 +1,49 @@
+=== 만들고 부르기
+> say: 함수는 <b>만들기만 해서는</b> 아무 일도 하지 않아요. <code>hello()</code>라고 <b>불러야</b> 일을 해요.
+> try: <code>hello();</code>를 세 번 더 써 보세요.
+function hello() {
+  console.log("안녕!");
+  console.log("만나서 반가워");
+}
+
+hello();
+console.log("---");
+hello();
+=== 재료 넣기
+> say: 괄호 안에 재료를 넣으면 같은 함수로 다른 일을 해요. <code>name</code>과 <code>age</code>가 재료를 받는 상자예요.
+> try: 친구의 이름과 나이로 불러 보세요.
+function introduce(name, age) {
+  console.log(name + "는 " + age + "살이에요");
+}
+
+introduce("민지", 10);
+introduce("수호", 12);
+=== 결과 돌려받기
+> say: <code>return</code>은 결과를 <b>돌려주고</b> 함수를 끝내요. 돌려받은 값은 상자에 넣거나 바로 쓸 수 있어요.
+> try: 세 수를 더하는 <code>add3</code> 함수를 만들어 보세요.
+function add(a, b) {
+  return a + b;
+}
+
+const sum = add(3, 4);
+console.log(sum);
+console.log(add(10, 20));
+console.log(add(1, 2) * 10);
+=== 함수로 나무 심기
+> say: 나무 하나를 그리는 일을 <code>tree</code> 함수로 만들었어요. 위치만 바꿔서 부르면 숲이 돼요!
+> try: <code>tree(500, 300);</code>을 넣어 보세요.
+> try: <code>"나무"</code>를 <code>"꽃"</code>으로 바꾸면 모두 한꺼번에 바뀌어요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+function tree(x, y) {
+  screen.draw.text("나무", x, y, { fontsize: 50, color: "darkgreen", center: true });
+  screen.draw.text("|", x, y + 35, { fontsize: 40, color: "brown", center: true });
+}
+
+function draw() {
+  screen.fill("honeydew");
+  tree(100, 100);
+  tree(250, 220);
+  tree(420, 130);
+}

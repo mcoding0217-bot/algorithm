@@ -1,0 +1,51 @@
+=== 하늘과 해와 땅
+> say: 먼저 그린 것이 뒤에 있어요. 하늘을 칠하고, 해를 그리고, 땅을 그려요.
+> try: 해를 왼쪽 위로 옮겨 보세요.
+> try: 해가 땅에 반쯤 가려지게 해 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+function draw() {
+  screen.fill("skyblue");
+  screen.draw.filled_circle(500, 90, 50, "gold");
+  screen.draw.filled_rect(0, 300, 600, 100, "lightgreen");
+}
+=== 선과 테두리
+> say: <code>filled_</code>가 없으면 테두리만 그려요.
+> try: 네모 안에 X 모양으로 선 두 개를 그어 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+function draw() {
+  screen.fill("white");
+  screen.draw.line(50, 50, 550, 50, "red");
+  screen.draw.circle(150, 220, 80, "blue");
+  screen.draw.rect(330, 140, 180, 160, "green");
+}
+=== 웃는 얼굴
+> say: 동그라미와 네모를 겹쳐서 얼굴을 만들어요. 얼굴을 <b>먼저</b> 그려야 눈이 보여요.
+> try: 코와 볼을 그려 넣어 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+function draw() {
+  screen.fill("lightcyan");
+  screen.draw.filled_circle(300, 200, 130, "yellow");
+  screen.draw.filled_circle(250, 160, 18, "black");
+  screen.draw.filled_circle(350, 160, 18, "black");
+  screen.draw.filled_rect(240, 240, 120, 24, "red");
+}
+=== 무지개 막대
+> say: 배열과 for를 쓰면 막대 일곱 개를 세 줄로 그려요.
+> try: 막대가 점점 길어지게 너비를 <code>100 + i * 70</code>으로 바꿔 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const colors = ["red", "orange", "yellow", "green", "blue", "navy", "purple"];
+
+function draw() {
+  screen.fill("white");
+  for (let i = 0; i < colors.length; i++) {
+    screen.draw.filled_rect(50, 30 + i * 48, 500, 40, colors[i]);
+  }
+}

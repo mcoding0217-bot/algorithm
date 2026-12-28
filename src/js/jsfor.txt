@@ -1,0 +1,45 @@
+=== 수 세기
+> say: <code>i</code>가 1부터 5까지 1씩 커지며 다섯 번 되풀이해요.
+> try: <code>5</code>를 <code>10</code>으로 바꿔 보세요.
+> try: <code>i++</code>를 <code>i += 2</code>로 바꾸면 어떤 수가 나올까요?
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+console.log("끝");
+=== 글자 줄 세우기
+> say: <code>i</code>가 커질 때마다 x가 100씩 커져서 옆으로 줄을 서요.
+> try: <code>i * 100</code>을 <code>i * 60</code>으로, <code>6</code>을 <code>10</code>으로 바꿔 보세요.
+> try: y의 <code>170</code>을 <code>i * 60</code>으로 바꾸면 계단이 돼요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+function draw() {
+  screen.fill("skyblue");
+  for (let i = 0; i < 6; i++) {
+    screen.draw.text(i, 30 + i * 100, 170, { fontsize: 80, color: "white" });
+  }
+}
+=== 반복 안의 반복
+> say: 줄마다 다섯 칸을 채워요. 바깥 for는 <b>줄</b>, 안쪽 for는 <b>칸</b>이에요. 모두 4 × 5 = 20번이에요.
+> try: 4를 6으로 바꿔 줄을 늘려 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+function draw() {
+  screen.fill("lightyellow");
+  for (let row = 0; row < 4; row++) {
+    for (let column = 0; column < 5; column++) {
+      screen.draw.text(row + "," + column, 60 + column * 100, 40 + row * 90, { fontsize: 50, color: "orange" });
+    }
+  }
+}
+=== while
+> say: <code>while</code>은 괄호 안의 조건이 맞는 <b>동안</b> 되풀이해요. 동전을 2배씩 늘려 100개가 넘을 때까지 세요.
+> try: <code>coin * 2</code>를 <code>coin * 3</code>으로 바꿔 보세요.
+let coin = 1;
+let day = 0;
+while (coin <= 100) {
+  coin = coin * 2;
+  day++;
+  console.log(day + "일: " + coin + "개");
+}

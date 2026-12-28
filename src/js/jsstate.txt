@@ -1,0 +1,148 @@
+=== 시작 화면 만들기
+> say: <code>state</code>라는 상자에 지금 화면의 이름을 적어요. <code>"start"</code>면 시작 화면을, <code>"play"</code>면 게임을 그려요.
+> keys: 스페이스 키로 시작, ← → 키로 움직이기
+> pad: LEFT RIGHT SPACE
+> try: 시작 화면의 제목과 색을 바꿔 보세요.
+> try: 시작 화면에 캐릭터 그림도 넣어 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 300, 340);
+let state = "start";
+
+function draw() {
+  if (state === "start") {
+    screen.fill("gold");
+    screen.draw.text("고양이 게임", 300, 160, { fontsize: 90, color: "white", center: true });
+    screen.draw.text("스페이스를 눌러요", 300, 270, { fontsize: 45, color: "brown", center: true });
+  }
+  if (state === "play") {
+    screen.fill("skyblue");
+    cat.draw();
+  }
+}
+
+function update() {
+  if (state === "play") {
+    if (keyboard.left) {
+      cat.x -= 5;
+    }
+    if (keyboard.right) {
+      cat.x += 5;
+    }
+  }
+}
+
+function on_key_down(key) {
+  if (key === keys.SPACE && state === "start") {
+    state = "play";
+  }
+}
+=== 목숨과 게임 끝
+> say: 폭탄에 닿을 때마다 하트가 하나씩 줄어요. 하트가 0개가 되면 <code>state</code>를 <code>"end"</code>로 바꿔요.
+> keys: 마우스로 피해요
+> try: 하트를 5개로 늘려 보세요.
+> try: 하트 그림을 화면 오른쪽 위로 옮겨 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 300, 350);
+const bomb = new Actor("bomb", 300, 0);
+const heart = new Actor("heart", 30, 30);
+let life = 3;
+let state = "play";
+
+function draw() {
+  screen.fill("lightgreen");
+  cat.draw();
+  bomb.draw();
+  for (let i = 0; i < life; i++) {
+    heart.x = 30 + i * 40;
+    heart.draw();
+  }
+  if (state === "end") {
+    screen.draw.text("게임 끝", 300, 200, { fontsize: 100, color: "red", center: true });
+  }
+}
+
+function update() {
+  if (state === "end") {
+    return;
+  }
+  bomb.y += 8;
+  if (bomb.colliderect(cat)) {
+    life -= 1;
+    sounds.boom.play();
+    bomb.y = HEIGHT + 100;
+    if (life === 0) {
+      state = "end";
+    }
+  }
+  if (bomb.top > HEIGHT) {
+    bomb.x = random.randint(30, 570);
+    bomb.y = 0;
+  }
+}
+
+function on_mouse_move(x, y) {
+  cat.x = x;
+}
+=== 다시 하기
+> say: 처음으로 돌려놓을 것을 <code>reset</code> 함수에 모두 모아요. 게임이 끝난 뒤 스페이스를 누르면 reset을 불러서 <b>처음부터 다시</b> 해요.
+> keys: 별을 마우스로 눌러요. 끝나면 스페이스 키
+> pad: SPACE
+> try: 가장 높은 점수를 <code>best</code>에 적어 두고 보여 주세요. reset에서는 best를 바꾸지 않아요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const star = new Actor("star", 300, 200);
+let score = 0;
+let timeLeft = 10;
+let state = "play";
+
+function reset() {
+  score = 0;
+  timeLeft = 10;
+  state = "play";
+  star.x = 300;
+  star.y = 200;
+}
+
+function draw() {
+  screen.fill("lightcyan");
+  screen.draw.text("점수: " + score, 20, 20, { fontsize: 44, color: "navy" });
+  screen.draw.text("시간: " + timeLeft, 440, 20, { fontsize: 44, color: "navy" });
+  if (state === "play") {
+    star.draw();
+  } else {
+    screen.draw.text("시간 끝!", 300, 170, { fontsize: 80, color: "red", center: true });
+    screen.draw.text("스페이스: 다시 하기", 300, 260, { fontsize: 45, color: "navy", center: true });
+  }
+}
+
+function tick() {
+  if (state === "play") {
+    timeLeft -= 1;
+    if (timeLeft === 0) {
+      state = "end";
+      sounds.over.play();
+    }
+  }
+}
+
+function on_mouse_down(x, y) {
+  if (state === "play" && star.collidepoint(x, y)) {
+    score += 1;
+    sounds.coin.play();
+    star.x = random.randint(30, 570);
+    star.y = random.randint(80, 370);
+  }
+}
+
+function on_key_down(key) {
+  if (key === keys.SPACE && state === "end") {
+    reset();
+  }
+}
+
+clock.schedule_interval(tick, 1);

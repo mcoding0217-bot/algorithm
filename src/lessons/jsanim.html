@@ -1,0 +1,34 @@
+TITLE: 움직임 꾸미기와 소리
+DESC: animate로 부드럽게 움직이고, 그림을 번갈아 보여 주고, 소리를 내는 방법을 배워요.
+LEAD: 같은 게임도 <b>부드러운 움직임과 소리</b>가 있으면 훨씬 재미있어요.
+<img class="shot" src="../jsgame/shots/jsanim.png" width="600" height="400" alt="움직임 꾸미기와 소리 예제 화면">
+<!--body-->
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+animate(배우, { 도착할 값, duration: 초 }) :: 배우를 정한 시간 동안 <b>스르륵</b> 옮겨요. :: 배우: 움직일 배우 | x, y, angle: 도착할 위치나 각도. 필요한 것만 써요 | duration: 걸리는 시간(초) | tween: 움직이는 모양. 안 쓰면 똑같은 빠르기예요 | on_finished: 다 움직인 다음에 부를 함수 :: animate(robot, { x: 500, y: 200, duration: 1 }); :: 1초 동안 (500, 200)으로 가요 :: 도구
+sounds.coin.play() :: 소리를 내요. <code>coin</code> 자리에 소리 이름을 써요. :: 비워 둬요 :: sounds.win.play(); :: 이겼을 때의 소리가 나요 :: 도구
+sounds.coin.stop() :: 나고 있는 소리를 <b>멈춰요.</b> :: 비워 둬요 :: sounds.win.stop(); :: 소리가 뚝 그쳐요 :: 도구
+{ 이름: 값, 이름: 값 } :: 값에 <b>이름표를 붙여</b> 한 묶음으로 만들어요. 객체라고 불러요. 점을 찍어 꺼내요. :: 이름: 이름표 | 값: 넣을 것 :: const spot = { x: 120, y: 200 }; :: spot.x는 120이에요 :: js
+--></section>
+<section><h2>tween의 종류</h2><!--t
+"linear" :: 처음부터 끝까지 똑같은 빠르기로 가요.
+"accelerate" :: 천천히 출발해서 점점 빨라져요.
+"decelerate" :: 빨리 출발해서 점점 느려져요.
+"accel_decel" :: 빨라졌다가 느려져요.
+"bounce_end" :: 도착해서 공처럼 통통 튀어요.
+"out_elastic" :: 도착해서 고무줄처럼 흔들려요.
+--></section>
+<section><h2>그림을 번갈아 보여 주기</h2><p>발이 다른 그림 두 장을 0.1초나 0.2초마다 바꾸면 걷는 것처럼 보여요. <b>만화 영화를 만드는 방법</b>과 같아요.</p><div class="gal" style="max-width:380px"><div><img src="../pgzero/images/dino1.png" alt="">dino1</div><div><img src="../pgzero/images/dino2.png" alt="">dino2</div></div></section>
+<section><h2>소리 들어 보기</h2><p>눌러서 들어 보세요. 적힌 글자가 소리 이름이에요.</p><div class="btns" id="snds"></div></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>animate를 update 안에 쓰는 것</h3><p>1초에 60번 새로 시작해서 이상하게 움직여요. 키나 마우스를 <b>누르는 순간 한 번만</b> 불러요.</p>
+<h3>중괄호를 빼먹는 것</h3><p>도착할 값은 <code>{ x: 500, duration: 1 }</code>처럼 중괄호로 묶어요. 이름과 값 사이는 등호가 아니라 <b>쌍점(:)</b>이에요.</p>
+<h3>update 안에서 소리를 계속 내는 것</h3><p>"드르르륵" 소리가 나요. 닿은 순간 한 번만 나게 해요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+$('snds').innerHTML=PZ.SNDS.map(n=>`<button class="btn b" data-n="${n}">${n}</button>`).join('');$('snds').querySelectorAll('button').forEach(b=>b.onclick=()=>PZ.sound(b.dataset.n));
+quiz([
+['2초 동안 x를 100으로 옮기는 코드는?','animate(cat, ____);',['{ x: 100, duration: 2 }','x = 100, 2','{ x = 100 }'],0,'중괄호 안에 이름표와 쌍점으로 써요.'],
+['도착해서 통통 튀게 하려면?','animate(ball, { y: 300, tween: ____ });',['"linear"','"accelerate"','"bounce_end"'],2,'bounce는 "튀다", end는 "끝"이에요.'],
+['sounds 폴더의 jump.wav를 들려주는 코드는?','if (key === keys.SPACE) {\n  ____\n}',['sounds.jump.play();','play(jump.wav);','sounds.play.jump();'],0,'sounds 다음에 파일 이름, 그다음 play()예요.'],
+['spot.y는 얼마일까요?','const spot = { x: 120, y: 200 };',['120','200','320'],1,'y라는 이름표가 붙은 값은 200이에요.']],'위의 설명을 천천히 다시 읽어 보세요.');

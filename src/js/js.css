@@ -1,0 +1,5 @@
+.cmds{display:grid;gap:14px;margin:14px 0}.cmd{border:2px solid #cfe3f0;border-radius:16px;padding:16px 18px;background:#fbfdff}.cmd h3{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.cmd h3 code{font-size:18px;white-space:normal;overflow-wrap:anywhere}
+.cmd>p{margin:0 0 10px}.cmd dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 12px;margin:0}.cmd dt{font-weight:700;color:var(--sub)}.cmd dd{margin:0;min-width:0}.cmd dd p,.cmd dd ul{margin:0}.cmd dd ul{padding-left:18px}.cmd pre{margin:0;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.kd{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap;font-family:"Gowun Dodum",sans-serif}.kd.a{background:#fff0b3;color:#6b4a00}.kd.b{background:#d9f0e1;color:#17603a}
+@media(max-width:560px){.cmd dl{grid-template-columns:minmax(0,1fr);gap:4px}.cmd{padding:14px}}
+.find{display:block;width:100%;max-width:480px;font:inherit;font-size:19px;padding:12px 16px;border:2px solid #9fbccd;border-radius:14px;background:#fff;color:var(--ink)}

@@ -1,0 +1,314 @@
+f 과일 받기: 무엇이든 위로 보내는 함수예요. 빈칸을 채우세요.
+const apple = new Actor("apple", 300, 420);
+
+function goUp(thing) {
+  ____.y = -30;
+}
+
+goUp(apple);
+console.log(apple.y);
+> out: -30
+> ans: thing
+> why: 괄호로 받은 이름 thing을 써야 사과도 폭탄도 보낼 수 있어요.
+---
+o 과일 받기: 화면에 무엇이 나올까요?
+let score = 0;
+for (const fruit of ["사과", "바나나", "사과"]) {
+  if (fruit === "사과") {
+    score += 1;
+  } else {
+    score += 3;
+  }
+}
+console.log(score);
+> ans: 5
+> why: 사과 두 개는 2점, 바나나는 3점이에요.
+---
+f 과일 받기: 바구니가 사과를 받았는지 물어보세요.
+const basket = new Actor("basket", 300, 365);
+const apple = new Actor("apple", 310, 350);
+if (apple.colliderect(____)) {
+  console.log("받았다");
+}
+> out: 받았다
+> ans: basket
+> why: 사과가 바구니에 닿았는지 물어봐요.
+---
+c 과일 받기: 폭탄의 처음 y를 -200으로 한 까닭은?
+const apple = new Actor("apple", 300, 0);
+const bomb = new Actor("bomb", 100, -200);
+> opt: 폭탄이 위로 올라가게 하려고 ;; 사과보다 늦게 내려오게 하려고 ;; 폭탄을 크게 하려고
+> ans: 2
+> why: 화면보다 훨씬 위에서 출발하니까 더 늦게 보여요.
+---
+c 과일 받기: score를 const로 만들면 어떻게 될까요?
+const score = 0;
+score += 1;
+> opt: 점수가 두 배로 올라요 ;; 오류가 나요 ;; 아무 일도 없어요
+> ans: 2
+> why: const로 만든 상자는 바꿀 수 없어서 오류가 나요.
+---
+f 두더지 잡기: 구멍 하나를 아무거나 고르세요.
+const holes = [{ x: 120, y: 200 }, { x: 300, y: 200 }];
+const spot = random.____(holes);
+> ans: choice
+> why: choice는 배열에서 하나를 골라요.
+> test: holes.includes(spot)
+---
+o 두더지 잡기: 화면에 무엇이 나올까요?
+const holes = [{ x: 120, y: 200 }, { x: 300, y: 200 }];
+console.log(holes[1].x);
+> ans: 300
+> why: 1번 구멍은 두 번째에 있어요. 그 x는 300이에요.
+---
+f 두더지 잡기: 아직 안 잡힌 두더지일 때만 점수를 주세요.
+const mole = new Actor("mole", 300, 200);
+let score = 0;
+
+function on_mouse_down(x, y) {
+  if (mole.collidepoint(x, y) ____ mole.image === "mole") {
+    score += 1;
+    mole.image = "mole_hit";
+  }
+}
+> ans: &&
+> why: 두 가지가 모두 맞아야 하니까 &&예요.
+> test: click(300, 200) ;; click(300, 200) ;; score === 1
+---
+e 두더지 잡기: 점점 빨라져야 하는데 점점 느려져요. 틀린 줄을 찾으세요.
+let wait = 1;
+
+function moveMole() {
+  if (wait > 0.5) {
+    wait += 0.1;
+  }
+}
+> ans: 5 ;; wait -= 0.1;
+> why: 기다리는 시간이 짧아져야 빨라져요.
+> test: moveMole() ;; wait < 1
+---
+c 두더지 잡기: 왜 schedule_interval이 아니라 schedule을 썼을까요?
+function moveMole() {
+  wait -= 0.02;
+  clock.schedule(moveMole, wait);
+}
+> opt: 기다리는 시간을 매번 바꾸려고 ;; 한 번만 움직이려고 ;; 소리를 내려고
+> ans: 1
+> why: 불릴 때마다 새 시간으로 다시 부탁해요.
+---
+f 공룡 점프: 중력을 만드세요. 매번 아래로 가는 빠르기가 1씩 커져요.
+const dino = new Actor("dino1", 100, 200);
+let vy = -10;
+
+function update() {
+  dino.y += vy;
+  vy ____ 1;
+}
+> ans: +=
+> why: vy에 1씩 더하면 올라가다가 느려지고 다시 떨어져요.
+> test: up(3) ;; vy === -7
+---
+o 공룡 점프: update가 3번 불린 다음 dino.y는 얼마일까요?
+const dino = new Actor("dino1", 100, 200);
+let vy = -10;
+
+function update() {
+  dino.y += vy;
+  vy += 1;
+}
+> ans: 173
+> why: 10, 9, 8만큼 올라가요. 모두 27이니까 200 - 27 = 173이에요.
+> test: up(3) ;; dino.y
+---
+c 공룡 점프: vy가 0이면 공룡은 어디쯤 있을까요?
+dino.y += vy;
+vy += 1;
+> opt: 막 뛰어오를 때 ;; 가장 높은 곳 ;; 땅에 닿기 바로 전
+> ans: 2
+> why: 올라가는 빠르기가 0이 되면 꼭대기예요.
+---
+f 공룡 점프: 땅보다 내려가면 땅에 맞추세요.
+const GROUND = 320;
+const dino = new Actor("dino1", 100, 290);
+let vy = 5;
+
+function update() {
+  dino.y += vy;
+  if (dino.bottom >= GROUND) {
+    dino.bottom = ____;
+    vy = 0;
+  }
+}
+> ans: GROUND ;; 320
+> why: 발끝을 땅의 높이에 맞춰요.
+> test: up(1) ;; dino.bottom === 320 && vy === 0
+---
+e 공룡 점프: 하늘에서도 계속 점프가 돼요. 고칠 줄을 찾으세요.
+const GROUND = 320;
+const dino = new Actor("dino1", 100, 100);
+let vy = 3;
+
+function on_key_down(key) {
+  if (key === keys.SPACE) {
+    vy = -17;
+  }
+}
+> ans: 6 ;; if (key === keys.SPACE && dino.bottom >= GROUND) {
+> why: 땅에 있을 때만 점프하게 해야 해요.
+> test: key("SPACE") ;; vy === 3
+---
+c 공룡 점프: 구름을 선인장보다 천천히 움직이면 어떻게 보일까요?
+cactus.x -= 6;
+cloud.x -= 1;
+> opt: 구름이 멀리 있는 것처럼 보여요 ;; 구름이 커 보여요 ;; 구름이 사라져요
+> ans: 1
+> why: 차를 타면 먼 산이 천천히 지나가는 것과 같아요.
+---
+o 벽돌 깨기: 화면에 무엇이 나올까요?
+const bricks = [];
+for (let row = 0; row < 3; row++) {
+  for (let column = 0; column < 8; column++) {
+    bricks.push(row);
+  }
+}
+console.log(bricks.length);
+> ans: 24
+> why: 8개씩 3줄이니까 3 × 8 = 24예요.
+---
+f 벽돌 깨기: 벽돌의 x를 정하세요. 한 칸은 60이에요.
+for (let column = 0; column < 3; column++) {
+  console.log(column ____ 60);
+}
+> out: 0\n60\n120
+> ans: *
+> why: 0번 칸은 0, 1번 칸은 60, 2번 칸은 120이에요.
+---
+f 벽돌 깨기: 벽돌 하나를 깨면 반복을 멈추세요.
+const ball = new Rect(50, 50, 16, 16);
+const bricks = [new Rect(40, 40, 56, 20), new Rect(45, 45, 56, 20)];
+for (const brick of bricks) {
+  if (ball.colliderect(brick)) {
+    remove(bricks, brick);
+    ____;
+  }
+}
+console.log(bricks.length);
+> out: 1
+> ans: break
+> why: break는 반복을 바로 끝내요. 한 번에 하나만 깨져요.
+---
+o 벽돌 깨기: 화면에 무엇이 나올까요?
+const paddle = new Rect(250, 370, 100, 14);
+const ball = new Rect(332, 360, 16, 16);
+console.log((ball.centerx - paddle.centerx) / 8);
+> ans: 5
+> why: 공의 가운데는 340, 막대의 가운데는 300이에요. 40을 8로 나누면 5예요.
+---
+f 벽돌 깨기: 공이 내려올 때만 막대에 튕기게 하세요.
+const ball = new Rect(290, 365, 16, 16);
+const paddle = new Rect(250, 370, 100, 14);
+let vy = 4;
+if (ball.colliderect(paddle) && vy ____ 0) {
+  vy = -vy;
+}
+console.log(vy);
+> out: -4
+> ans: >
+> why: vy가 0보다 크면 아래로 내려오는 중이에요.
+---
+f 우주 전투: 레이저가 우주선의 머리에서 나오게 하세요.
+const ship = new Actor("ship", 300, 360);
+const lasers = [];
+
+function on_key_down(key) {
+  if (key === keys.SPACE) {
+    lasers.push(new Actor("laser", ship.x, ship.____));
+  }
+}
+> ans: top
+> why: top은 위쪽 끝이에요.
+> test: key("SPACE") ;; lasers[0].y === 330
+---
+e 우주 전투: 레이저가 아래로 가요. 틀린 줄을 찾으세요.
+const lasers = [new Actor("laser", 300, 300)];
+
+function update() {
+  for (const laser of [...lasers]) {
+    laser.y += 10;
+    if (laser.bottom < 0) {
+      remove(lasers, laser);
+    }
+  }
+}
+> ans: 5 ;; laser.y -= 10;
+> why: 위로 가려면 y를 줄여야 해요.
+> test: up(1) ;; lasers[0].y === 290
+---
+o 우주 전투: 레이저 3개, 외계인 5마리예요. 무엇이 나올까요?
+let n = 0;
+for (let laser = 0; laser < 3; laser++) {
+  for (let ufo = 0; ufo < 5; ufo++) {
+    n++;
+  }
+}
+console.log(n);
+> ans: 15
+> why: 레이저마다 외계인 5마리를 모두 견주어요. 3 × 5 = 15예요.
+---
+f 우주 전투: 맨 앞의 터진 그림을 빼세요.
+const booms = ["첫째", "둘째"];
+booms.____();
+console.log(booms[0]);
+> out: 둘째
+> ans: shift
+> why: shift는 맨 앞의 것을 빼요. pop은 맨 뒤예요.
+---
+o 미로 탈출: 화면에 무엇이 나올까요?
+const MAP = [
+  "#####",
+  "#  *#",
+  "#####"
+];
+console.log(MAP[1][3]);
+> ans: *
+> why: 1번 줄의 3번 글자예요. 0부터 세요.
+---
+f 미로 탈출: 3번 칸의 가운데 x를 구하세요. 한 칸은 40이에요.
+const c = 3;
+console.log(c * 40 + ____);
+> out: 140
+> ans: 20
+> why: 한 칸의 절반인 20을 더하면 가운데예요.
+---
+f 미로 탈출: 가려는 칸이 벽이 아닐 때만 옮기세요.
+const MAP = ["####", "#  #", "####"];
+let column = 1;
+const c = column + 1;
+if (MAP[1][c] ____ "#") {
+  column = c;
+}
+console.log(column);
+> out: 2
+> ans: !== ;; !=
+> why: !==는 "같지 않다"예요.
+---
+e 미로 탈출: 유령이 벽에서 돌아서지 않아요. 틀린 줄을 찾으세요.
+const MAP = ["######", "#    #", "######"];
+let ghostColumn = 4;
+let ghostDir = 1;
+
+function moveGhost() {
+  if (MAP[1][ghostColumn + ghostDir] === "#") {
+    ghostDir = ghostDir;
+  }
+  ghostColumn += ghostDir;
+}
+> ans: 7 ;; ghostDir = -ghostDir;
+> why: 부호를 뒤집어야 반대로 가요.
+> test: moveGhost() ;; ghostColumn === 3
+---
+c 게임을 만들 때 가장 좋은 방법은?
+// 어떻게 만들까요?
+> opt: 처음부터 끝까지 다 쓴 다음에 실행해요 ;; 한 가지를 만들 때마다 실행해 봐요 ;; 오류가 나면 모두 지워요
+> ans: 2
+> why: 조금씩 만들고 바로 실행하면 어디가 틀렸는지 찾기 쉬워요.

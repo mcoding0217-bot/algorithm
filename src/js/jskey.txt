@@ -1,0 +1,82 @@
+=== 누르는 동안 움직이기
+> say: 방향키를 <b>누르고 있는 동안</b> 고양이가 움직여요.
+> keys: ← ↑ ↓ → 키
+> pad: LEFT UP DOWN RIGHT
+> try: 빠르기 <code>5</code>를 바꿔 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 300, 200);
+
+function draw() {
+  screen.fill("lightgreen");
+  cat.draw();
+}
+
+function update() {
+  if (keyboard.left) {
+    cat.x -= 5;
+  }
+  if (keyboard.right) {
+    cat.x += 5;
+  }
+  if (keyboard.up) {
+    cat.y -= 5;
+  }
+  if (keyboard.down) {
+    cat.y += 5;
+  }
+}
+=== 누르는 순간 한 번
+> say: 스페이스를 <b>누를 때마다 한 번씩</b> 40만큼 가요. 꾹 누르고 있어도 한 번이에요. R 키를 누르면 처음 자리로 가요.
+> keys: 스페이스 키, R 키
+> pad: SPACE
+> try: ↑ 키를 누르면 위로 40만큼 가게 해 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const robot = new Actor("robot", 40, 200);
+
+function draw() {
+  screen.fill("lavender");
+  robot.draw();
+  screen.draw.text("스페이스: 가기   R: 처음으로", 20, 20, { fontsize: 36, color: "purple" });
+}
+
+function on_key_down(key) {
+  if (key === keys.SPACE) {
+    robot.x += 40;
+  }
+  if (key === keys.R) {
+    robot.x = 40;
+  }
+}
+=== 밖으로 못 나가게
+> say: 끝을 넘으면 끝에 <b>딱 붙여요.</b>
+> keys: ← → 키
+> pad: LEFT RIGHT
+> try: 위와 아래로도 움직이고, 그쪽으로도 못 나가게 해 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const fish = new Actor("fish", 300, 200);
+
+function draw() {
+  screen.fill("aquamarine");
+  fish.draw();
+}
+
+function update() {
+  if (keyboard.left) {
+    fish.x -= 6;
+  }
+  if (keyboard.right) {
+    fish.x += 6;
+  }
+  if (fish.left < 0) {
+    fish.left = 0;
+  }
+  if (fish.right > WIDTH) {
+    fish.right = WIDTH;
+  }
+}

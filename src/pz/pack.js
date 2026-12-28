@@ -1,0 +1,3 @@
+const README='\ufeff게임 실행하는 방법\r\n\r\n1. 압축을 풀어요. (압축 안에서 바로 열면 그림을 찾지 못해요.)\r\n2. 명령 프롬프트에서 pip install pgzero 를 한 번만 해요.\r\n3. game.py를 IDLE로 열고 F5를 눌러요.\r\n\r\nimages 폴더에는 그림, sounds 폴더에는 소리가 있어요.\r\n내 그림을 넣을 때는 images 폴더에 영어 소문자 이름의 png 파일로 저장해요.\r\n그림과 소리는 명문코딩컴퓨터학원에서 만들었어요. 내 게임에 마음껏 써도 돼요.\r\n';
+async function pack(code){const get=async p=>[`my_game/${p}`,new Uint8Array(await(await fetch(BASE+p+'?v='+VER)).arrayBuffer())];
+ return zip([['my_game/game.py',code.replace(/\s*$/,'\n')],['my_game/readme.txt',README],...await Promise.all([...Object.keys(IMGS).map(n=>get(`images/${n}.png`)),...SNDS.map(n=>get(`sounds/${n}.wav`))])])}

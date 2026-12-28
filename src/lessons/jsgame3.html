@@ -1,0 +1,20 @@
+TITLE: 게임 3: 공룡 점프
+DESC: 달려오는 선인장을 뛰어넘는 게임을 자바스크립트로 만들며 중력을 배워요.
+LEAD: 달려오는 선인장을 뛰어넘는 게임이에요. <b>점프와 중력</b>을 만드는 방법을 배워요.
+<img class="shot" src="../jsgame/shots/jsgame3.png" width="600" height="400" alt="게임 3: 공룡 점프 예제 화면">
+<!--body-->
+<section><h2>어떤 게임이에요?</h2><ul><li>스페이스 키로 점프해요.</li><li>선인장을 넘을 때마다 1점이고 점점 빨라져요.</li><li>부딪히면 끝나요.</li></ul><h3>무엇이 필요할까요?</h3><!--t
+GROUND :: 땅의 높이. 절대 바뀌지 않는 값은 대문자로 써서 알아보기 쉽게 해요.
+vy :: 위아래로 움직이는 빠르기. 점프의 비밀이에요!
+speed :: 선인장이 다가오는 빠르기
+dino, cactus, cloud :: 공룡, 선인장, 구름
+--></section>
+<section><h2>단계별로 만들기</h2><p>1단계부터 차례대로 눌러 가며 실행해 보세요. 처음에는 노란 줄만 읽어도 돼요. 손으로 직접 쳐 보면 훨씬 잘 외워져요.</p><div id="t1"></div></section>
+<section><h2>꼭 알아 둘 방법</h2><h3>점프는 빠르기를 바꾸는 것</h3><p>공을 위로 던지면 처음에는 빠르다가 점점 느려지고, 꼭대기에서 잠깐 멈춘 뒤 다시 빨라지며 떨어져요. <code>vy</code>에 매번 1씩 더하면 똑같이 돼요.</p><div class="scroll"><table><tr><th class="l">언제</th><th>vy</th><th class="l">공룡은</th></tr><tr><td class="l">점프하는 순간</td><td>-17</td><td class="l">위로 빠르게 올라가요</td></tr><tr><td class="l">조금 뒤</td><td>-5</td><td class="l">위로 천천히 올라가요</td></tr><tr><td class="l">꼭대기</td><td>0</td><td class="l">잠깐 멈춰요</td></tr><tr><td class="l">내려올 때</td><td>10</td><td class="l">아래로 빨리 떨어져요</td></tr><tr><td class="l">땅에 닿으면</td><td>0</td><td class="l">땅 위에 서요</td></tr></table></div><h3>하늘에서 또 점프하지 못하게</h3><p><code>dino.bottom >= GROUND</code>를 물어봐요. <b>땅에 있을 때만</b> 점프할 수 있어요.</p><h3>세상이 움직이는 게임</h3><p>공룡은 옆으로 움직이지 않아요. 선인장과 구름이 왼쪽으로 와요. 구름을 천천히 움직이면 <b>멀리 있는 것처럼</b> 보여요.</p></section>
+<section><h2>내 게임으로 바꾸기</h2><p>6단계 코드를 고쳐서 나만의 게임으로 만들어요.</p><ul><li><b>쉬움</b> 배경을 노을 색으로 바꾸고, 공룡 대신 고양이가 뛰게 해요. <code>walk</code> 함수와 부르는 줄은 지워요.</li><li><b>보통</b> 두 번까지 점프할 수 있게 해요. 점프한 횟수를 세면 돼요.</li><li><b>어려움</b> 선인장 위에 동전을 띄우고, 먹으면 점수를 줘요.</li></ul></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['vy가 -17이면 공룡은 어느 쪽으로 갈까요?','dino.y += vy;',['위로','아래로','옆으로'],0,'y에 -17을 더하면 y가 작아져서 위로 가요.'],
+['중력을 만드는 줄은 어느 것일까요?','dino.y += vy;\nvy += 1;\ncactus.x -= speed;',['dino.y += vy;','vy += 1;','cactus.x -= speed;'],1,'매번 아래로 가는 빠르기가 1씩 더해져요.'],
+['이 조건은 왜 필요할까요?','if (dino.bottom >= GROUND) {\n  vy = -17;\n}',['땅에 있을 때만 점프하려고','더 높이 뛰려고','소리를 내려고'],0,'없으면 하늘에서도 계속 점프할 수 있어요.']],'위의 설명을 천천히 다시 읽어 보세요.');

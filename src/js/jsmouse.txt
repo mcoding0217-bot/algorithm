@@ -1,0 +1,60 @@
+=== 누른 곳으로 가기
+> say: 마우스를 누르면 <code>on_mouse_down</code>이 불리고, 누른 위치가 <code>x</code>와 <code>y</code>에 들어와요.
+> keys: 게임 화면을 눌러요
+> try: <code>console.log(x, y);</code>를 넣어 어디를 눌렀는지 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 300, 200);
+
+function draw() {
+  screen.fill("skyblue");
+  cat.draw();
+}
+
+function on_mouse_down(x, y) {
+  cat.x = x;
+  cat.y = y;
+}
+=== 따라다니기
+> say: 마우스가 움직일 때마다 우주선이 따라와요.
+> keys: 마우스를 움직여요
+> try: <code>ship.y = y;</code>를 지우면 옆으로만 움직여요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const ship = new Actor("ship", 300, 200);
+
+function draw() {
+  screen.fill("lightcyan");
+  ship.draw();
+}
+
+function on_mouse_move(x, y) {
+  ship.x = x;
+  ship.y = y;
+}
+=== 풍선 누르기
+> say: <code>collidepoint</code>로 <b>풍선을 눌렀는지</b> 물어봐요. 맞히면 점수가 오르고 풍선이 다른 곳으로 가요.
+> keys: 풍선을 마우스로 눌러요
+> try: 빈 곳을 누르면 점수가 1점 줄게 해 보세요. <code>else</code>를 써요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const balloon = new Actor("balloon", 300, 200);
+let score = 0;
+
+function draw() {
+  screen.fill("lightyellow");
+  balloon.draw();
+  screen.draw.text("점수: " + score, 20, 20, { fontsize: 48, color: "red" });
+}
+
+function on_mouse_down(x, y) {
+  if (balloon.collidepoint(x, y)) {
+    score += 1;
+    sounds.pop.play();
+    balloon.x = random.randint(40, 560);
+    balloon.y = random.randint(90, 360);
+  }
+}

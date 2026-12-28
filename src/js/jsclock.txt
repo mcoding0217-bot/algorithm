@@ -1,0 +1,99 @@
+=== 1초마다 부르기
+> say: <code>clock.schedule_interval(tick, 1)</code>은 "tick 함수를 <b>1초마다</b> 불러 줘!"라는 부탁이에요. 함수 이름 뒤에 괄호를 쓰지 않아요.
+> try: <code>1</code>을 <code>0.1</code>로 바꾸면 열 배 빨라져요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+let seconds = 0;
+
+function draw() {
+  screen.fill("lightyellow");
+  screen.draw.text(seconds, 300, 200, { fontsize: 150, color: "orange", center: true });
+}
+
+function tick() {
+  seconds += 1;
+}
+
+clock.schedule_interval(tick, 1);
+=== 남은 시간
+> say: 10부터 거꾸로 세요. 0이 되면 <code>clock.unschedule(tick)</code>으로 <b>부탁을 취소</b>해요.
+> try: 10초를 30초로 바꿔 보세요.
+> try: <code>clock.unschedule(tick);</code> 앞에 <code>//</code>를 붙이면 0 다음에 무엇이 나올까요?
+const WIDTH = 600;
+const HEIGHT = 400;
+
+let timeLeft = 10;
+
+function draw() {
+  screen.fill("skyblue");
+  screen.draw.text(timeLeft, 300, 170, { fontsize: 150, color: "white", center: true });
+  if (timeLeft === 0) {
+    screen.draw.text("시간 끝!", 300, 310, { fontsize: 70, color: "red", center: true });
+  }
+}
+
+function tick() {
+  timeLeft -= 1;
+  if (timeLeft === 0) {
+    clock.unschedule(tick);
+    sounds.over.play();
+  }
+}
+
+clock.schedule_interval(tick, 1);
+=== 조금 뒤에 한 번
+> say: 고양이를 누르면 웃어요. <code>clock.schedule(normal, 1)</code>은 <b>1초 뒤에 딱 한 번</b> normal을 불러서 원래 모습으로 돌려놓아요.
+> keys: 고양이를 마우스로 눌러요
+> try: <code>1</code>을 <code>3</code>으로 바꾸면 더 오래 웃어요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 300, 200);
+
+function draw() {
+  screen.fill("mistyrose");
+  cat.draw();
+}
+
+function normal() {
+  cat.image = "cat";
+}
+
+function on_mouse_down(x, y) {
+  if (cat.collidepoint(x, y)) {
+    cat.image = "cat_happy";
+    sounds.pop.play();
+    clock.schedule(normal, 1);
+  }
+}
+=== 도망 다니는 별
+> say: 별이 1초마다 다른 곳으로 도망가요. 도망가기 전에 눌러 보세요!
+> keys: 별을 마우스로 눌러요
+> try: <code>1</code>을 <code>0.7</code>로 바꾸면 더 어려워져요.
+> try: 별을 누르자마자 <code>moveStar();</code>를 부르게 해 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const star = new Actor("star", 300, 200);
+let score = 0;
+
+function draw() {
+  screen.fill("lightcyan");
+  star.draw();
+  screen.draw.text("점수: " + score, 20, 20, { fontsize: 48, color: "navy" });
+}
+
+function moveStar() {
+  star.x = random.randint(30, 570);
+  star.y = random.randint(80, 370);
+}
+
+function on_mouse_down(x, y) {
+  if (star.collidepoint(x, y)) {
+    score += 1;
+    sounds.coin.play();
+  }
+}
+
+clock.schedule_interval(moveStar, 1);

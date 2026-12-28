@@ -1,0 +1,51 @@
+=== 고양이 세우기
+> say: <code>new Actor("cat", 300, 200)</code>으로 고양이를 만들고, draw 안에서 <code>cat.draw()</code>로 그려요.
+> try: <code>"cat"</code>을 <code>"robot"</code>이나 <code>"dino1"</code>로 바꿔 보세요.
+> try: 별 <code>"star"</code>도 하나 더 만들어 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 300, 200);
+
+function draw() {
+  screen.fill("skyblue");
+  cat.draw();
+}
+=== 땅에 세우기
+> say: <code>bottom</code>을 땅의 높이에 맞추면 발끝이 땅에 딱 닿아요.
+> try: <code>cat.bottom = 300;</code>을 <code>cat.top = 300;</code>으로 바꾸면 어떻게 될까요?
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 150, 0);
+const tree = new Actor("tree", 450, 0);
+const star = new Actor("star", 300, 80);
+cat.bottom = 300;
+tree.bottom = 300;
+
+function draw() {
+  screen.fill("skyblue");
+  screen.draw.filled_rect(0, 300, 600, 100, "lightgreen");
+  tree.draw();
+  cat.draw();
+  star.draw();
+  screen.draw.text("cat.x = " + cat.x, 20, 340, { fontsize: 40 });
+}
+=== 돌리기와 모습 바꾸기
+> say: <code>angle</code>은 각도, <code>image</code>는 그림 이름이에요. 만든 다음에도 바꿀 수 있어요.
+> try: 각도를 <code>45</code>, <code>180</code>으로 바꿔 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const ship1 = new Actor("ship", 150, 200);
+const ship2 = new Actor("ship", 300, 200);
+const cat = new Actor("cat", 450, 200);
+ship2.angle = 90;
+cat.image = "cat_happy";
+
+function draw() {
+  screen.fill("lightcyan");
+  ship1.draw();
+  ship2.draw();
+  cat.draw();
+}

@@ -2,7 +2,7 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 대회문제(KOI)(`algo/`, 문제 목록) 5개예요.
+위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트 게임(`jsgame/`), 대회문제(KOI)(`algo/`, 문제 목록) 6개예요.
 
 - `cout/` `cin/` `if/` `for/` `while/` `for2/` `string/` `function/` `recursion/` `struct/` `pointer/`: C++ 문법 배우기 (C++언어 메뉴)
 - `check1/`~`check9/`: 확인문제 30개씩 (내용은 `src/checks/`)
@@ -12,6 +12,10 @@
   - 설명은 `src/lessons/pz*.html`, 실행되는 코드는 `src/pz/pz*.txt`(게임의 ` #@3`은 3단계부터 나오는 줄), 문제는 `src/checks/pz*.txt`
   - 브라우저 실행기는 `src/pz/engine.py`와 `src/pz/engine.js` → `pgzero/engine.js`. 그림과 소리는 `src/pz/art.py`가 `pgzero/images`, `pgzero/sounds`에 만들어요.
   - 점검(진짜 pgzero 1.2.1이 있어야 해요): `py src/pz/test.py`(실행기와 진짜를 프레임마다 비교), `test_checks.py`(확인문제 답), `test_play.py`(게임 이기기, 지기, 다시 하기), `test_maze.py`(미로)
+- `jsstart/`~`jsstate/`, `jsgame1/`~`jsgame6/`, `jsmake/`, `jscheck1/`~`jscheck5/`, `jsdict/`: 자바스크립트 게임 명령어 14개, 게임 6개, 나만의 게임, 확인문제 5개, 명령어 사전
+  - 설명은 `src/lessons/js*.html`(`<!--k`가 명령어 카드이고, 사전은 카드를 모아 저절로 만들어져요), 실행되는 코드는 `src/js/js*.txt`, 문제는 `src/checks/js*.txt`
+  - 게임 도구는 `src/js/core.js`, 실행기는 파이게임 제로와 함께 쓰는 `src/pz/engine.js` → `jsgame/engine.js`. 내려받는 꾸러미는 `jsgame/tool.js`, `jsgame/start.html`
+  - 점검: 게임 칸이 있는 페이지에서 `src/js/test.js`를 불러와 `JT.programs()`(예제 모두 실행), `JT.checks()`(확인문제 답), `JT.play(걸음)`(게임 이기기, 지기, 다시 하기), `JT.sweep()`(진짜 단추로 그려 보기)
 - `array/`: 1차원 배열 배우기 (C++언어 메뉴)
 - `array2/`: 2차원 배열 배우기 (C++언어 메뉴)
 - `2725/`: 정올 2725 복불복

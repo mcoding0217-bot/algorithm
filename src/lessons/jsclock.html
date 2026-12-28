@@ -1,0 +1,24 @@
+TITLE: 시간 (clock)
+DESC: clock으로 몇 초마다, 몇 초 뒤에 함수를 부르고 남은 시간을 세는 방법을 배워요.
+LEAD: clock은 <b>알람 시계</b>예요. "1초마다 불러 줘", "3초 뒤에 불러 줘"라고 부탁할 수 있어요.
+<img class="shot" src="../jsgame/shots/jsclock.png" width="600" height="400" alt="시간 (clock) 예제 화면">
+<!--body-->
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+clock.schedule_interval(함수, 초) :: 함수를 정한 시간<b>마다 계속</b> 불러요. :: 함수: 부를 함수의 이름. 괄호를 붙이지 않아요 | 초: 몇 초마다 :: clock.schedule_interval(tick, 1); :: 1초마다 tick이 불려요 :: 도구
+clock.schedule(함수, 초) :: 함수를 정한 시간 <b>뒤에 한 번만</b> 불러요. :: 함수: 부를 함수의 이름 | 초: 몇 초 뒤에 :: clock.schedule(bye, 3); :: 3초 뒤에 bye가 한 번 불려요 :: 도구
+clock.unschedule(함수) :: 부탁을 <b>취소</b>해요. :: 함수: 그만 부를 함수의 이름 :: clock.unschedule(tick); :: tick이 더는 불리지 않아요 :: 도구
+-->
+<div class="note"><b>함수 이름 뒤에 괄호를 쓰지 않아요.</b><br><code>tick</code>은 함수의 <b>이름</b>이에요. "이 함수를 나중에 불러 줘"라고 이름을 알려 주는 거예요. <code>tick()</code>이라고 쓰면 <b>지금 바로</b> 불러 버려요.</div></section>
+<section><h2>언제 쓰면 좋아요?</h2><ul><li>남은 시간을 1초씩 줄일 때</li><li>적이 2초마다 한 마리씩 나오게 할 때</li><li>터지는 그림을 잠깐만 보여 줄 때</li><li>그림 두 장을 번갈아 보여 줄 때</li></ul></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>update 안에 schedule_interval을 쓰는 것</h3><p>1초에 60번 부탁하게 돼요! 부탁은 <b>함수 밖의 맨 아래</b>에서 한 번만 해요.</p>
+<h3>1000을 쓰는 것</h3><p>이 도구는 <b>초</b>로 세요. 1초는 <code>1</code>이에요. 자바스크립트에 원래 있는 <code>setTimeout</code>은 1초를 1000으로 써서 헷갈리기 쉬워요.</p>
+<h3>0에서 멈추지 않는 것</h3><p>취소하지 않으면 -1, -2로 계속 줄어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['적을 2초마다 나오게 하는 코드는?','function newEnemy() {\n  ...\n}',['clock.schedule(newEnemy, 2);','clock.schedule_interval(newEnemy, 2);','newEnemy(2);'],1,'interval은 "사이 시간"이라는 뜻이에요. 계속 불러 줘요.'],
+['틀린 곳은 어디일까요?','clock.schedule_interval(tick(), 1);',['tick 뒤의 괄호','1','clock'],0,'함수 이름만 써요. 괄호를 붙이면 지금 바로 불려요.'],
+['5초 뒤에 timeLeft는 얼마일까요?','let timeLeft = 20;\n\nfunction tick() {\n  timeLeft -= 1;\n}\n\nclock.schedule_interval(tick, 1);',['5','15','19'],1,'1초에 1씩 다섯 번 줄어서 15예요.'],
+['세는 일을 멈추려면?','if (timeLeft === 0) {\n  ____\n}',['clock.unschedule(tick);','clock.stop();','tick = 0;'],0,'unschedule로 부탁을 취소해요.']],'위의 설명을 천천히 다시 읽어 보세요.');

@@ -1,0 +1,44 @@
+TITLE: 게임 창과 글자
+DESC: 자바스크립트로 첫 게임 창을 띄우고 글자를 쓰는 방법과 기호 읽는 방법을 배워요.
+LEAD: 자바스크립트는 <b>인터넷 브라우저가 알아듣는 말</b>이에요. 설치할 것이 없어서 바로 게임을 만들 수 있어요.
+<img class="shot" src="../jsgame/shots/jsstart.png" width="600" height="400" alt="게임 창과 글자 예제 화면">
+<!--body-->
+<section><h2>자바스크립트가 뭐예요?</h2><p>홈페이지에서 단추가 눌리고, 그림이 움직이고, 게임이 되는 것은 거의 모두 자바스크립트가 하는 일이에요. 우리는 여기에 <b>게임 도구</b>를 더해서 짧은 명령어로 게임을 만들어요.</p>
+<p>게임은 <b>공책 귀퉁이에 그린 만화</b>와 같아요. 그림을 1초에 60번쯤 다시 그려서 움직이는 것처럼 보이게 해요. 그림을 그리는 일은 <code>draw</code>라는 이름의 함수가 맡아요.</p></section>
+<section><h2>기호 읽는 방법</h2><p>자바스크립트에는 기호가 많아요. 뜻을 알면 무섭지 않아요!</p><pre><code>const WIDTH = 600;
+const HEIGHT = 400;
+
+function draw() {
+  screen.fill("skyblue");
+}</code></pre><!--t
+{ } :: <b>중괄호</b>예요. 할 일을 묶는 상자예요. <code>{</code>에서 시작하고 <code>}</code>에서 끝나요.
+( ) :: <b>소괄호</b>예요. 명령에 필요한 재료를 넣어요.
+" " :: <b>따옴표</b>예요. 글자는 꼭 따옴표로 감싸요. 숫자는 감싸지 않아요.
+; :: <b>쌍반점</b>이에요. 한 문장이 끝났다는 뜻이에요. 우리말의 마침표와 같아요.
+. :: <b>점</b>이에요. "~의"라고 읽어요. <code>screen.fill</code>은 "screen의 fill"이에요.
+// :: 뒤에 쓴 글은 <b>설명</b>이에요. 컴퓨터는 읽지 않고 넘어가요.
+--></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+const WIDTH = 600; :: 게임 창의 <b>너비</b>를 정해요. 이름은 꼭 대문자로 써요. :: 600: 가로의 점 개수 :: const WIDTH = 300; :: 창이 좁아져요 :: 도구
+const HEIGHT = 400; :: 게임 창의 <b>높이</b>를 정해요. :: 400: 세로의 점 개수 :: const HEIGHT = 600; :: 창이 길어져요 :: 도구
+function draw() { } :: 화면을 그리는 함수예요. 만들어 두면 1초에 60번쯤 <b>저절로 불려요.</b> 그리는 명령은 모두 이 중괄호 안에 써요. :: 비워 둬요 :: function draw() { screen.fill("pink"); } :: 분홍색 화면이 나와요 :: 도구
+screen.fill(색) :: 화면 전체를 한 가지 색으로 칠해요. 앞에 그린 것이 모두 덮이니까 <b>draw의 맨 처음</b>에 써요. :: 색: 영어 색 이름. 따옴표로 감싸요 :: screen.fill("gold"); :: 화면이 금색이 돼요 :: 도구
+screen.draw.text(글, x, y, { 꾸미기 }) :: 화면에 글자를 써요. 한글도 돼요. :: 글: 보여 줄 글자나 숫자 | x, y: 글자의 왼쪽 위가 놓일 위치 | fontsize: 글자 크기 | color: 글자 색 | center: true라고 쓰면 글자의 가운데를 위치에 맞춰요 :: screen.draw.text("안녕", 300, 200, { fontsize: 60, color: "red", center: true }); :: 화면 한가운데에 빨간 "안녕"이 나와요 :: 도구
+--></section>
+<section><h2>화면의 위치 (x, y)</h2><p>왼쪽 위 구석이 <b>(0, 0)</b>이에요. 오른쪽으로 가면 x가 커지고, <b>아래로 가면 y가 커져요.</b></p>
+<svg viewBox="0 0 640 300" style="display:block;width:100%;max-width:560px" role="img" aria-label="왼쪽 위가 0, 0이고 오른쪽 아래가 600, 400인 화면"><rect x="70" y="40" width="360" height="240" rx="6" fill="#bfe3ff"/><path d="M70 40h400m-14-9l14 9-14 9" fill="none" stroke="#c93b1c" stroke-width="4"/><path d="M70 40v250m-9-14l9 14 9-14" fill="none" stroke="#1668c7" stroke-width="4"/><g fill="#1c2b3a"><circle cx="70" cy="40" r="7"/><circle cx="250" cy="160" r="7"/><circle cx="430" cy="280" r="7"/></g><g font-size="20" font-weight="700" fill="#1c2b3a"><text x="40" y="26">(0, 0)</text><text x="264" y="166">(300, 200) 가운데</text><text x="444" y="286">(600, 400)</text></g><text x="482" y="47" font-size="20" font-weight="700" fill="#c93b1c">x가 커져요</text><text x="10" y="180" font-size="20" font-weight="700" fill="#1668c7">y</text></svg></section>
+<section><h2>직접 해 보기</h2><p>"실행하기"를 누르면 게임 화면이 나와요. 코드를 고친 뒤 다시 실행해 보세요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="t1"></div></section>
+<section><h2>내 컴퓨터에서 만들기</h2><ol><li><b>게임 꾸러미 받기</b>를 누르고 압축을 풀어요.</li><li><code>index.html</code>을 두 번 눌러요. 브라우저에서 게임이 바로 시작돼요. <b>설치할 것은 없어요.</b></li><li><code>game.js</code>를 메모장이나 VS Code로 열어 고치고 저장해요.</li><li>브라우저에서 <b>F5</b>를 누르면 고친 게임이 나와요.</li></ol>
+<div class="note"><b>자바스크립트 말과 게임 도구</b><br>명령어 카드에 <span class="kd a">자바스크립트</span>라고 적힌 것은 어느 홈페이지에서나 쓰는 말이에요. <span class="kd b">게임 도구</span>라고 적힌 것은 게임을 쉽게 만들려고 우리 학원에서 만든 명령어예요. 꾸러미 안의 <code>tool.js</code>가 있어야 쓸 수 있어요.</div>
+<h3>파이게임 제로를 먼저 배웠다면</h3><p>명령어 이름이 거의 같아요. 다른 점만 보면 돼요.</p><div class="scroll"><table><tr><th class="l">파이게임 제로</th><th class="l">자바스크립트</th></tr><tr><td class="l"><code>def draw():</code>와 들여쓰기</td><td class="l"><code>function draw() { }</code></td></tr><tr><td class="l"><code>score = 0</code></td><td class="l"><code>let score = 0;</code></td></tr><tr><td class="l"><code>global score</code></td><td class="l">쓰지 않아요</td></tr><tr><td class="l"><code>Actor("cat", (300, 200))</code></td><td class="l"><code>new Actor("cat", 300, 200)</code></td></tr><tr><td class="l"><code>and</code>, <code>or</code>, <code>not</code></td><td class="l"><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td></tr><tr><td class="l"><code>True</code>, <code>False</code></td><td class="l"><code>true</code>, <code>false</code></td></tr></table></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>중괄호를 닫지 않는 것</h3><p><code>{</code>를 썼으면 <code>}</code>도 꼭 써요. 열자마자 닫는 것을 먼저 써 두면 잊지 않아요.</p>
+<h3>대문자와 소문자를 섞는 것</h3><p><code>Screen</code>과 <code>screen</code>은 다른 이름이에요. <code>function</code>도 모두 소문자예요.</p>
+<h3>글자를 먼저 쓰고 fill을 하는 것</h3><p><code>screen.fill</code>이 글자를 덮어서 안 보여요. fill을 먼저 써요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['화면의 왼쪽 위 구석은 어디일까요?','const WIDTH = 600;\nconst HEIGHT = 400;',['(0, 0)','(600, 400)','(0, 400)'],0,'왼쪽 위가 (0, 0)이에요.'],
+['빠진 기호는 무엇일까요?','function draw() {\n  screen.fill("pink");\n',['}',')','"'],0,'{를 열었으니 }로 닫아야 해요.'],
+['이 글자는 어디쯤 나올까요?','screen.draw.text("안녕", 10, 350, { color: "red" });',['왼쪽 위','왼쪽 아래','오른쪽 아래'],1,'x가 10이라 왼쪽, y가 350이라 아래쪽이에요.'],
+['글자가 보이지 않아요. 왜 그럴까요?','function draw() {\n  screen.draw.text("안녕", 100, 100);\n  screen.fill("skyblue");\n}',['글자가 너무 작아서','fill이 글자를 덮어서','한글이라서'],1,'나중에 한 일이 앞에 보여요. fill을 먼저 써요.']],'위의 설명을 천천히 다시 읽어 보세요.');

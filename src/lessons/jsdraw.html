@@ -1,0 +1,28 @@
+TITLE: 도형 그리기
+DESC: 네모, 동그라미, 선으로 게임 화면을 그리는 명령을 배워요.
+LEAD: 그림 파일이 없어도 <b>네모, 동그라미, 선</b>으로 무엇이든 그릴 수 있어요.
+<img class="shot" src="../jsgame/shots/jsdraw.png" width="600" height="400" alt="도형 그리기 예제 화면">
+<!--body-->
+<section><h2>그리는 순서가 중요해요</h2><p>색종이를 한 장씩 겹쳐 붙인다고 생각해 봐요. 먼저 붙인 것은 뒤에 있고, 나중에 붙인 것이 앞에 보여요. 그래서 <b>하늘 → 땅 → 캐릭터 → 글자</b> 차례로 그려요.</p></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+screen.draw.filled_circle(x, y, 반지름, 색) :: 속을 <b>칠한</b> 동그라미를 그려요. :: x, y: 동그라미의 한가운데 | 반지름: 가운데에서 끝까지의 길이 | 색: 영어 색 이름 :: screen.draw.filled_circle(300, 200, 50, "red"); :: 한가운데에 빨간 공이 나와요 :: 도구
+screen.draw.circle(x, y, 반지름, 색) :: <b>테두리만</b> 있는 동그라미를 그려요. :: x, y: 동그라미의 한가운데 | 반지름: 가운데에서 끝까지의 길이 | 색: 테두리의 색 :: screen.draw.circle(300, 200, 50, "blue"); :: 파란 테두리가 나와요 :: 도구
+screen.draw.filled_rect(x, y, 너비, 높이, 색) :: 속을 칠한 네모를 그려요. :: x, y: 네모의 <b>왼쪽 위</b> 구석 | 너비: 옆으로 얼마나 | 높이: 아래로 얼마나 | 색: 영어 색 이름 :: screen.draw.filled_rect(0, 300, 600, 100, "green"); :: 아래쪽에 초록 땅이 생겨요 :: 도구
+screen.draw.rect(x, y, 너비, 높이, 색) :: 테두리만 있는 네모를 그려요. :: x, y: 네모의 <b>왼쪽 위</b> 구석 | 너비: 옆으로 얼마나 | 높이: 아래로 얼마나 | 색: 테두리의 색 :: screen.draw.rect(50, 50, 200, 100, "black"); :: 검은 테두리 네모가 나와요 :: 도구
+screen.draw.line(x1, y1, x2, y2, 색) :: 두 점을 잇는 선을 그려요. :: x1, y1: 시작하는 곳 | x2, y2: 끝나는 곳 | 색: 영어 색 이름 :: screen.draw.line(0, 0, 600, 400, "red"); :: 화면을 가로지르는 선이 나와요 :: 도구
+new Rect(x, y, 너비, 높이) :: 네모의 <b>정보</b>를 만들어요. 상자에 넣어 두고 움직이거나 부딪혔는지 물어볼 수 있어요. 그릴 때는 <code>filled_rect(네모, 색)</code>이라고 써요. :: x, y: 네모의 <b>왼쪽 위</b> 구석 | 너비: 옆으로 얼마나 | 높이: 아래로 얼마나 :: const bar = new Rect(250, 370, 100, 14); :: bar라는 네모가 생겨요 :: 도구
+--></section>
+<section><h2>색 이름</h2><p>색은 영어 이름으로 써요. <code>"rgb(255, 200, 0)"</code>처럼 빨강, 초록, 파랑의 양을 0부터 255까지로 써도 돼요.</p><div class="gal" id="cols"></div></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>네모의 위치를 가운데로 생각하는 것</h3><p>동그라미의 위치는 <b>한가운데</b>, 네모의 위치는 <b>왼쪽 위</b>예요.</p>
+<h3>색에 따옴표를 빼는 것</h3><p><code>red</code>라고만 쓰면 red라는 상자를 찾아요. <code>"red"</code>라고 써요.</p>
+<h3>재료를 하나 빠뜨리는 것</h3><p><code>filled_circle(300, 200, "red")</code>는 반지름이 없어요. 넷을 모두 써요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+$('cols').innerHTML='red tomato orange gold yellow lightyellow lightgreen limegreen green aquamarine skyblue dodgerblue royalblue navy lavender purple violet pink hotpink brown white black'.split(' ').map(c=>`<div><span style="display:block;height:44px;border-radius:8px;margin-bottom:6px;background:${c}"></span>${c}</div>`).join('');
+quiz([
+['동그라미의 반지름은 얼마일까요?','screen.draw.filled_circle(300, 200, 50, "red");',['300','200','50'],2,'x, y 다음이 반지름이에요.'],
+['네모의 높이는 얼마일까요?','screen.draw.filled_rect(10, 20, 300, 80, "blue");',['20','300','80'],2,'x, y, 너비, 높이 차례예요.'],
+['어느 것이 앞에 보일까요?','screen.draw.filled_circle(300, 200, 80, "gold");\nscreen.draw.filled_circle(300, 200, 40, "red");',['금색 동그라미','빨간 동그라미','둘 다 안 보여요'],1,'나중에 그린 빨간 동그라미가 앞에 보여요.'],
+['네모의 (x, y)는 어디일까요?','screen.draw.rect(100, 50, 200, 100, "black");',['네모의 한가운데','네모의 왼쪽 위','네모의 오른쪽 아래'],1,'네모는 왼쪽 위 구석이 기준이에요.']],'위의 설명을 천천히 다시 읽어 보세요.');

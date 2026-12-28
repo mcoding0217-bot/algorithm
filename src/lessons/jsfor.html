@@ -1,0 +1,27 @@
+TITLE: 반복 (for, while)
+DESC: for와 while로 같은 일을 여러 번 하는 방법을 배워요.
+LEAD: 별을 100개 그리려면 100줄을 써야 할까요? <b>반복문을 쓰면 세 줄</b>이면 돼요.
+<img class="shot" src="../jsgame/shots/jsfor.png" width="600" height="400" alt="반복 (for, while) 예제 화면">
+<!--body-->
+<section><h2>for를 읽는 방법</h2><p>괄호 안에는 세 가지가 들어 있고, 사이에 쌍반점(<code>;</code>)이 두 개 있어요.</p><pre><code>for (let i = 0; i &lt; 3; i++) {
+  console.log(i);
+}</code></pre><div class="scroll"><table><tr><th class="l">자리</th><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class="l">시작</td><td class="l"><code>let i = 0</code></td><td class="l">i를 0부터 시작해요. 처음에 <b>한 번만</b> 해요.</td></tr><tr><td class="l">조건</td><td class="l"><code>i &lt; 3</code></td><td class="l">i가 3보다 작은 <b>동안</b> 계속해요.</td></tr><tr><td class="l">바꾸기</td><td class="l"><code>i++</code></td><td class="l">한 번 할 때마다 i를 1 키워요.</td></tr></table></div>
+<h3>차례대로 따라가 보기</h3><div class="scroll"><table><tr><th>i</th><th class="l">i &lt; 3 인가요?</th><th class="l">하는 일</th></tr><tr><td>0</td><td class="l">네</td><td class="l">0이 나와요</td></tr><tr><td>1</td><td class="l">네</td><td class="l">1이 나와요</td></tr><tr><td>2</td><td class="l">네</td><td class="l">2가 나와요</td></tr><tr><td>3</td><td class="l"><b>아니요</b></td><td class="l">끝나요. 3은 나오지 않아요</td></tr></table></div></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+for (시작; 조건; 바꾸기) { } :: 조건이 맞는 동안 중괄호 안의 일을 <b>되풀이해요.</b> 몇 번 할지 알 때 좋아요. :: 시작: 세는 상자를 만들어요 | 조건: 계속할지 물어봐요 | 바꾸기: 세는 상자를 바꿔요 :: for (let i = 0; i < 5; i++) { } :: i가 0, 1, 2, 3, 4로 바뀌며 다섯 번 해요 :: js
+while (조건) { } :: 조건이 맞는 <b>동안</b> 되풀이해요. 몇 번 할지 모를 때 좋아요. :: 조건: 계속할지 물어봐요 :: while (coin <= 100) { coin = coin * 2; } :: coin이 100을 넘으면 멈춰요 :: js
+break; :: 반복을 <b>바로 끝내고</b> 밖으로 나가요. :: 괄호가 없어요 :: if (i === 3) { break; } :: i가 3이 되면 반복이 끝나요 :: js
+continue; :: 이번 것만 <b>건너뛰고</b> 다음으로 가요. :: 괄호가 없어요 :: if (i === 3) { continue; } :: 3만 빼고 계속해요 :: js
+--></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>한 번 더 하거나 덜 하는 것</h3><p><code>i = 0; i < 5</code>는 다섯 번, <code>i = 0; i <= 5</code>는 여섯 번이에요. 끝의 수가 들어가는지 확인해요.</p>
+<h3>쉼표로 나누는 것</h3><p>for의 괄호 안은 쉼표가 아니라 <b>쌍반점</b>으로 나눠요.</p>
+<h3>끝나지 않는 while</h3><p>중괄호 안에서 조건의 값을 바꾸지 않으면 영원히 돌아요. 이 화면에서는 5초 뒤에 멈춰 줘요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['몇 번 되풀이할까요?','for (let i = 0; i < 4; i++) {\n  console.log("안녕");\n}',['3번','4번','5번'],1,'i가 0, 1, 2, 3일 때 해서 4번이에요.'],
+['마지막에 나오는 수는?','for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}',['2','3','4'],1,'i <= 3이라서 3까지 나와요.'],
+['모두 몇 번일까요?','for (let row = 0; row < 3; row++) {\n  for (let c = 0; c < 4; c++) {\n    console.log("*");\n  }\n}',['7번','12번','34번'],1,'줄 3개마다 칸 4개라서 3 × 4 = 12번이에요.'],
+['괄호 안을 나누는 기호는?','for (let i = 0 ? i < 5 ? i++) { }',[', 쉼표','; 쌍반점',': 쌍점'],1,'쌍반점 두 개로 세 부분을 나눠요.']],'위의 설명을 천천히 다시 읽어 보세요.');

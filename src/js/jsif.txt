@@ -1,0 +1,46 @@
+=== 둘 가운데 하나
+> say: 점수가 60 이상이면 "합격", 아니면 "다시 도전"이 나와요. <code>score</code>를 바꿔 가며 실행해 보세요.
+> try: <code>score</code>를 <code>59</code>, <code>60</code>, <code>61</code>로 바꿔 보세요. 60일 때는 어느 쪽일까요?
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const score = 75;
+
+function draw() {
+  if (score >= 60) {
+    screen.fill("lightgreen");
+    screen.draw.text("합격", 300, 200, { fontsize: 120, color: "darkgreen", center: true });
+  } else {
+    screen.fill("mistyrose");
+    screen.draw.text("다시 도전", 300, 200, { fontsize: 120, color: "tomato", center: true });
+  }
+}
+=== 여러 갈래
+> say: 위에서부터 차례로 물어보고, <b>처음으로 맞는 곳 하나만</b> 해요.
+> try: <code>score</code>를 95, 75, 40으로 바꿔 보세요.
+> try: 100점일 때만 "만점!"이 나오게 맨 위에 하나 더 넣어 보세요.
+const score = 75;
+
+if (score >= 90) {
+  console.log("금메달");
+} else if (score >= 70) {
+  console.log("은메달");
+} else {
+  console.log("동메달");
+}
+console.log("끝");
+=== 두 가지 함께 묻기
+> say: <code>&&</code>는 <b>둘 다</b> 맞을 때, <code>||</code>는 <b>하나라도</b> 맞을 때, <code>!</code>는 <b>거꾸로</b>예요.
+> try: <code>coin</code>과 <code>hasKey</code>를 바꿔서 세 줄이 모두 나오게 해 보세요.
+let coin = 5;
+let hasKey = true;
+
+if (coin >= 3 && hasKey) {
+  console.log("문을 열 수 있어요");
+}
+if (coin >= 10 || hasKey) {
+  console.log("힌트를 볼 수 있어요");
+}
+if (!hasKey) {
+  console.log("열쇠를 찾아요");
+}

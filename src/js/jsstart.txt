@@ -1,0 +1,34 @@
+=== 빈 창 만들기
+> say: 가장 짧은 게임이에요. 하늘색 창 하나만 나와요. 앞으로 만들 게임은 모두 여기에서 시작해요.
+> try: <code>"skyblue"</code>를 <code>"pink"</code>나 <code>"lightgreen"</code>으로 바꿔 보세요.
+> try: <code>600</code>을 <code>300</code>으로 바꾸면 창이 좁아져요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+function draw() {
+  screen.fill("skyblue");
+}
+=== 글자 쓰기
+> say: 글자를 써요. <b>한글도 바로 돼요!</b> 괄호 안에는 쓸 글자, x, y, 꾸미기를 차례대로 넣어요.
+> try: 내 이름으로 바꿔 보세요.
+> try: <code>fontsize</code>의 숫자를 키워 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+function draw() {
+  screen.fill("skyblue");
+  screen.draw.text("안녕! 자바스크립트", 60, 150, { fontsize: 70, color: "white" });
+}
+=== 위치 알기
+> say: 네 곳에 글자를 써서 위치를 확인해요. <code>center: true</code>를 쓰면 글자의 <b>가운데</b>가 그 위치에 와요. 화면에 마우스를 올리면 위치가 나와요.
+> try: <code>(500, 200)</code>에도 글자를 써 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+function draw() {
+  screen.fill("lightyellow");
+  screen.draw.text("(0, 0)", 0, 0, { fontsize: 40, color: "red" });
+  screen.draw.text("(450, 0)", 450, 0, { fontsize: 40, color: "blue" });
+  screen.draw.text("(0, 350)", 0, 350, { fontsize: 40, color: "green" });
+  screen.draw.text("한가운데", 300, 200, { fontsize: 60, color: "purple", center: true });
+}

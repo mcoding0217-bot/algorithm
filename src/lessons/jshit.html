@@ -1,0 +1,28 @@
+TITLE: 부딪히기와 점수
+DESC: colliderect로 부딪힘을 알아내고 점수를 올리거나 게임을 끝내는 방법을 배워요.
+LEAD: 별을 먹고, 폭탄을 피하고, 적을 맞히는 일은 모두 <b>"닿았나요?"</b>라는 질문 하나로 만들어요.
+<img class="shot" src="../jsgame/shots/jshit.png" width="600" height="400" alt="부딪히기와 점수 예제 화면">
+<!--body-->
+<section><h2>네모가 겹치면 닿은 거예요</h2><p>컴퓨터는 그림 모양을 보지 않고 <b>그림을 감싼 네모</b>를 봐요. 두 네모가 조금이라도 겹치면 닿았다고 해요.</p>
+<svg viewBox="0 0 560 170" style="display:block;width:100%;max-width:560px" role="img" aria-label="왼쪽은 네모가 떨어져서 false, 오른쪽은 네모가 겹쳐서 true"><g fill="none" stroke-width="3"><rect x="20" y="30" width="90" height="90" stroke="#1668c7"/><rect x="160" y="50" width="56" height="56" stroke="#e0a100"/><rect x="330" y="30" width="90" height="90" stroke="#1668c7"/><rect x="400" y="80" width="56" height="56" stroke="#e0a100"/></g><image href="../pgzero/images/cat.png" x="20" y="30" width="90" height="90"/><image href="../pgzero/images/star.png" x="160" y="50" width="56" height="56"/><image href="../pgzero/images/cat.png" x="330" y="30" width="90" height="90"/><image href="../pgzero/images/star.png" x="400" y="80" width="56" height="56"/><rect x="400" y="80" width="20" height="40" fill="#ff5c5c" opacity=".6"/><g font-size="20" font-weight="700"><text x="60" y="160" fill="#c93b1c">안 닿음: false</text><text x="340" y="160" fill="#17703a">닿음: true</text></g></svg></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+cat.colliderect(star) :: 두 배우가 <b>닿았으면</b> true예요. Rect와도 물어볼 수 있어요. :: star: 닿았는지 볼 상대 하나 :: if (cat.colliderect(star)) { score += 1; } :: 닿으면 점수가 올라요 :: 도구
+cat.distance_to(star) :: 두 배우 사이의 <b>거리</b>예요. :: star: 거리를 잴 상대 :: cat.distance_to(star) < 100 :: 100보다 가까우면 true예요 :: 도구
+random.randint(1, 6) :: 두 수 사이에서 정수 하나를 <b>아무거나</b> 뽑아요. 양쪽 끝도 나올 수 있어요. 자바스크립트 말로만 쓰면 <code>Math.floor(Math.random() * 6) + 1</code>이에요. :: 1: 가장 작은 수 | 6: 가장 큰 수 :: star.x = random.randint(30, 570); :: 별이 아무 곳으로나 가요 :: 도구
+random.choice(배열) :: 배열에서 하나를 <b>아무거나</b> 골라요. :: 배열: 고를 것들 :: random.choice(["가위", "바위", "보"]) :: 셋 가운데 하나가 나와요 :: 도구
+return; :: update 안에 쓰면 거기서 끝나서 <b>아래의 일을 모두 건너뛰어요.</b> 게임을 멈출 때 써요. :: 괄호가 없어요 :: if (gameOver) { return; } :: 게임이 끝나면 움직이지 않아요 :: js
+sounds.coin.play() :: <b>소리</b>를 한 번 내요. :: 비워 둬요 :: sounds.boom.play(); :: "쾅" 소리가 나요 :: 도구
+--></section>
+<section><h2>점수를 얻는 세 가지 일</h2><p>별을 먹었을 때는 늘 이 세 가지를 함께 해요.</p><ol><li><b>점수 올리기</b> <code>score += 1;</code></li><li><b>별을 다른 곳으로 옮기기</b>. 안 옮기면 1초에 60점씩 올라요!</li><li><b>소리 내기</b> <code>sounds.coin.play();</code></li></ol></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>점수가 확 올라가는 것</h3><p>닿아 있는 동안 update가 계속 불려서 그래요. 닿자마자 별을 옮겨요.</p>
+<h3>배열을 넣는 것</h3><p><code>cat.colliderect(stars)</code>처럼 여러 개를 한꺼번에 물을 수 없어요. for로 하나씩 꺼내서 물어봐요.</p>
+<h3>점수를 const로 만드는 것</h3><p>점수는 바뀌니까 <code>let score = 0;</code>이에요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['우주선이 외계인에 닿았는지 묻는 코드는?','if (____) {\n  life -= 1;\n}',['ship.colliderect(ufo)','ship.collidepoint(ufo)','ship + ufo'],0,'배우와 배우는 colliderect로 물어봐요.'],
+['점수가 순식간에 100점이 됐어요. 왜 그럴까요?','function update() {\n  if (cat.colliderect(star)) {\n    score += 1;\n  }\n}',['별을 옮기지 않아서','score가 0이라서','star가 작아서'],0,'닿아 있는 동안 1초에 60번쯤 점수가 올라요.'],
+['나올 수 없는 수는?','random.randint(1, 3)',['1','3','4'],2,'1, 2, 3만 나와요.'],
+['gameOver가 true이면 bomb은 어떻게 될까요?','function update() {\n  if (gameOver) {\n    return;\n  }\n  bomb.y += 5;\n}',['계속 떨어져요','멈춰요','위로 가요'],1,'return에서 함수가 끝나니까 아래 줄은 하지 않아요.']],'위의 설명을 천천히 다시 읽어 보세요.');

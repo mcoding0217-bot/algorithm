@@ -1,0 +1,30 @@
+TITLE: 키보드
+DESC: keyboard와 on_key_down으로 키보드를 써서 캐릭터를 움직이는 방법을 배워요.
+LEAD: 키보드를 쓰는 방법은 두 가지예요. <b>누르고 있는 동안 계속</b> 하는 것과 <b>누르는 순간 한 번만</b> 하는 것이에요.
+<img class="shot" src="../jsgame/shots/jskey.png" width="600" height="400" alt="키보드 예제 화면">
+<!--body-->
+<section><h2>두 가지 방법</h2><div class="scroll"><table><tr><th class="l"></th><th class="l">keyboard.left</th><th class="l">on_key_down(key)</th></tr><tr><td class="l"><b>언제?</b></td><td class="l">누르고 있는 동안 계속 true</td><td class="l">누르는 순간 한 번 불려요</td></tr><tr><td class="l"><b>어디에 써요?</b></td><td class="l">update 안에서 if로 물어봐요</td><td class="l">함수를 따로 만들어요</td></tr><tr><td class="l"><b>무엇에 좋아요?</b></td><td class="l">걷기, 운전하기</td><td class="l">점프, 총 쏘기, 다시 하기</td></tr><tr><td class="l"><b>키 이름</b></td><td class="l">소문자 <code>keyboard.space</code></td><td class="l">대문자 <code>keys.SPACE</code></td></tr></table></div></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+keyboard.left :: ← 키를 <b>누르고 있으면</b> true예요. <code>right</code>, <code>up</code>, <code>down</code>, <code>space</code>, <code>a</code>, <code>b</code>도 있어요. :: 괄호가 없어요 :: if (keyboard.left) { cat.x -= 5; } :: 누르는 동안 왼쪽으로 가요 :: 도구
+function on_key_down(key) { } :: 어떤 키든 <b>누르는 순간</b> 한 번 불려요. :: key: 누른 키가 여기에 들어와요 :: function on_key_down(key) { console.log(key); } :: 누른 키의 이름이 나와요 :: 도구
+function on_key_up(key) { } :: 키에서 손을 <b>떼는 순간</b> 한 번 불려요. :: key: 뗀 키 :: function on_key_up(key) { console.log("뗐어요"); } :: 손을 떼면 "뗐어요"가 나와요 :: 도구
+keys.SPACE :: 스페이스 키의 이름이에요. <code>keys.LEFT</code>, <code>keys.RETURN</code>(엔터), <code>keys.A</code>, <code>keys.K_1</code>(숫자 1)도 있어요. :: 괄호가 없어요 :: if (key === keys.SPACE) { } :: 스페이스를 눌렀을 때만 해요 :: 도구
+--></section>
+<section><h2>직접 해 보기</h2><p>실행한 다음 키를 눌러 보세요. 키가 안 먹으면 <b>게임 화면을 한 번 눌러요.</b></p><div id="t1"></div></section>
+<section><h2>화면 밖으로 못 나가게 하는 방법</h2><p>끝을 넘으면 끝에 <b>딱 붙여요.</b></p><pre><code>if (cat.left &lt; 0) {
+  cat.left = 0;
+}
+if (cat.right &gt; WIDTH) {
+  cat.right = WIDTH;
+}</code></pre></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>대문자와 소문자를 섞는 것</h3><p><code>keyboard.space</code>는 소문자, <code>keys.SPACE</code>는 대문자예요.</p>
+<h3>왼쪽과 오른쪽을 else if로 묶는 것</h3><p>따로따로 <code>if</code>를 쓰면 두 키를 함께 눌러 비스듬히 갈 수 있어요. 묶으면 한 방향만 돼요.</p>
+<h3>한글 상태에서 키를 누르는 것</h3><p>이 도구는 한글 상태여도 A, D 같은 키를 알아들어요. 그래도 안 되면 <b>한/영 키</b>를 눌러 영어로 바꿔 봐요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['자동차가 → 키를 누르는 동안 계속 가게 하려면?','function update() {\n  if (____) {\n    car.x += 5;\n  }\n}',['keyboard.right','keys.RIGHT','on_key_down'],0,'누르고 있는 동안은 keyboard.right로 물어봐요.'],
+['스페이스를 3초 동안 꾹 누르고 있으면 robot은 얼마나 갈까요?','function on_key_down(key) {\n  if (key === keys.SPACE) {\n    robot.x += 40;\n  }\n}',['40','120','계속 가요'],0,'누르는 순간 한 번만 불리니까 40만 가요.'],
+['알맞은 것은?','function on_key_down(key) {\n  if (key === ____) {\n    jump();\n  }\n}',['keyboard.up','keys.UP','keys.up'],1,'on_key_down에서는 keys.UP처럼 대문자로 견주어요.'],
+['고양이의 왼쪽 끝이 -8이 됐어요. 이 코드 다음에는?','if (cat.left < 0) {\n  cat.left = 0;\n}',['-8 그대로','0','8'],1,'0보다 작으니까 0으로 바꿔서 화면 끝에 붙여요.']],'위의 설명을 천천히 다시 읽어 보세요.');

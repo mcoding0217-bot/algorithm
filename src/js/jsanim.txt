@@ -1,0 +1,111 @@
+=== 스르륵 옮기기
+> say: <code>animate</code>는 캐릭터를 <b>정한 시간 동안 부드럽게</b> 옮겨 줘요. update를 쓰지 않아도 돼요.
+> keys: 게임 화면을 눌러요
+> try: <code>duration: 1</code>을 <code>0.3</code>이나 <code>3</code>으로 바꿔 보세요.
+> try: 중괄호 안에 <code>angle: robot.angle + 360</code>도 넣어 보세요. 돌면서 가요!
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const robot = new Actor("robot", 100, 200);
+
+function draw() {
+  screen.fill("skyblue");
+  robot.draw();
+}
+
+function on_mouse_down(x, y) {
+  animate(robot, { x: x, y: y, duration: 1 });
+}
+=== 여러 가지 움직임
+> say: <code>tween</code>은 움직이는 모양이에요. 스페이스를 누르면 네 개가 같은 시간 동안 서로 다르게 움직여요.
+> keys: 스페이스 키
+> pad: SPACE
+> try: <code>"out_elastic"</code>이나 <code>"accelerate"</code>로도 바꿔 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const tweens = ["linear", "decelerate", "bounce_end", "accel_decel"];
+const balls = [];
+for (let i = 0; i < 4; i++) {
+  balls.push(new Actor("ball", 60, 60 + i * 90));
+}
+
+function draw() {
+  screen.fill("lightyellow");
+  for (let i = 0; i < 4; i++) {
+    screen.draw.text(tweens[i], 230, 45 + i * 90, { fontsize: 40, color: "orange" });
+    balls[i].draw();
+  }
+}
+
+function on_key_down(key) {
+  if (key === keys.SPACE) {
+    for (let i = 0; i < 4; i++) {
+      balls[i].x = 60;
+      animate(balls[i], { x: 540, duration: 2, tween: tweens[i] });
+    }
+  }
+}
+=== 걷는 모습
+> say: 그림 두 장을 번갈아 보여 주면 <b>걷는 것처럼</b> 보여요. 0.2초마다 그림을 바꿔요.
+> try: <code>0.2</code>를 <code>0.05</code>로 바꾸면 후다닥 뛰어요.
+> try: <code>dino.x += 2;</code>를 지우면 제자리에서 걸어요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const dino = new Actor("dino1", 0, 268);
+
+function draw() {
+  screen.fill("skyblue");
+  screen.draw.filled_rect(0, 300, 600, 100, "lightgreen");
+  dino.draw();
+}
+
+function update() {
+  dino.x += 2;
+  if (dino.left > WIDTH) {
+    dino.right = 0;
+  }
+}
+
+function walk() {
+  if (dino.image === "dino1") {
+    dino.image = "dino2";
+  } else {
+    dino.image = "dino1";
+  }
+}
+
+clock.schedule_interval(walk, 0.2);
+=== 소리 내기
+> say: <code>sounds.coin.play()</code>는 coin 소리를 내요. 숫자 키를 누르면 다른 소리가 나요.
+> keys: 1, 2, 3, 4 키
+> try: <code>laser</code>, <code>over</code>, <code>jump</code> 소리도 5, 6, 7 키에 넣어 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+let message = "1, 2, 3, 4를 눌러요";
+
+function draw() {
+  screen.fill("mistyrose");
+  screen.draw.text(message, 300, 200, { fontsize: 70, color: "tomato", center: true });
+}
+
+function on_key_down(key) {
+  if (key === keys.K_1) {
+    message = "동전";
+    sounds.coin.play();
+  }
+  if (key === keys.K_2) {
+    message = "뽁";
+    sounds.pop.play();
+  }
+  if (key === keys.K_3) {
+    message = "쾅";
+    sounds.boom.play();
+  }
+  if (key === keys.K_4) {
+    message = "이겼다";
+    sounds.win.play();
+  }
+}

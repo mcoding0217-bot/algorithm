@@ -3,10 +3,11 @@ import hashlib, html, json, pathlib, re, struct, sys
 sys.dont_write_bytecode = True; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "src" / "pz"))
 from load import programs
 R = pathlib.Path(__file__).resolve().parent; S = R / "src"
+esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
-# 모든 페이지 위쪽의 메뉴 5개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("algo", "대회문제(KOI)"))
+# 모든 페이지 위쪽의 메뉴 6개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("jsgame", "자바스크립트 게임"), ("algo", "대회문제(KOI)"))
 # C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
 MENU = (("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
@@ -25,7 +26,14 @@ PZMENU = (("pzstart", "게임 창"), ("pzdraw", "도형 그리기"), ("pzactor",
           ("pzclock", "시간"), ("pzlist", "여러 개"), ("pzanim", "꾸미기와 소리"), ("pzstate", "시작과 끝"), ("pzcheck3", "확인문제 3"),
           ("pzgame1", "과일 받기"), ("pzgame2", "두더지 잡기"), ("pzgame3", "공룡 점프"), ("pzgame4", "벽돌 깨기"), ("pzgame5", "우주 전투"), ("pzgame6", "미로 탈출"), ("pzcheck4", "확인문제 4"),
           ("pzmake", "나만의 게임"))
-COURSE = {"c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로")}
+# 자바스크립트 게임 안의 메뉴. 주소는 js로 시작한다. 게임 코드는 src/js/<이름>.txt, 게임 도구는 src/js/core.js
+JSMENU = (("jsstart", "게임 창"), ("jsvar", "변수"), ("jsif", "if"), ("jsfor", "for와 while"), ("jscheck1", "확인문제 1"),
+          ("jsfunc", "함수"), ("jsarray", "배열"), ("jsdraw", "도형 그리기"), ("jscheck2", "확인문제 2"),
+          ("jsactor", "캐릭터"), ("jsmove", "움직이기"), ("jskey", "키보드"), ("jsmouse", "마우스"), ("jshit", "부딪히기"), ("jscheck3", "확인문제 3"),
+          ("jsclock", "시간"), ("jsmany", "여러 개"), ("jsanim", "꾸미기와 소리"), ("jsstate", "시작과 끝"), ("jscheck4", "확인문제 4"),
+          ("jsgame1", "과일 받기"), ("jsgame2", "두더지 잡기"), ("jsgame3", "공룡 점프"), ("jsgame4", "벽돌 깨기"), ("jsgame5", "우주 전투"), ("jsgame6", "미로 탈출"), ("jscheck5", "확인문제 5"),
+          ("jsmake", "나만의 게임"), ("jsdict", "명령어 사전"))
+COURSE = {"c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
 def links(items, up, on):
     return "".join(f'<a href="{up}{k}/"{" class=ck" if "check" in k else ""}{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in items)
@@ -45,7 +53,7 @@ def code8(no, notes):
     memo = [l[3:] for l in memo.strip().split("\n")]
     items = [l.split(" :: ", 1) for l in memo if " :: " in l]; more = [l for l in memo if " :: " not in l]
     if no in SLOW: more.append("가장 큰 데이터에서는 시간이 오래 걸려요. 정올에 낼 때 언어를 <b>PyPy 3</b>로 고르면 같은 코드가 보통 훨씬 빨리 돌아요. 그래도 시간 초과가 나면 C++로 제출해요.")
-    py = "<ul>" + "".join(f"<li><code>{html.escape(k, quote=False)}</code>: {v}</li>" for k, v in items) + "</ul>" + "".join(f'<div class="note">{l}</div>' for l in more)
+    py = "<ul>" + "".join(f"<li><code>{esc(k)}</code>: {v}</li>" for k, v in items) + "</ul>" + "".join(f'<div class="note">{l}</div>' for l in more)
     v = {"CPP": paint(rd(f"{no}.cpp"), "//"), "PYCODE": paint(code, "#"), "CPPREAD": read, "PYREAD": py, "REST": rest}
     return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("code.html")).rstrip()
 def make(src, out, no=0, nav=menu("../", "algo")):
@@ -81,31 +89,49 @@ for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 151
            8565, 8566, 8567, 8568, 8569, 8570, 8571, 8604, 8605, 8606, 8607, 8608, 8609, 8595, 8596, 8597, 8598): page(no)
 
 # 문법 학습 페이지: src/lessons/<이름>.html. 첫 3줄 TITLE/DESC/LEAD, 그림, <!--body-->, 본문(section마다 h2), <!--js-->
-NAMES = dict(MENU + PYMENU + CMENU + PZMENU)
+NAMES = dict(MENU + PYMENU + CMENU + PZMENU + JSMENU)
 def nextlink(name):
     M = COURSE[course(name)][0]
     at = [k for k, _ in M].index(name); k, n = (M[at + 1:] or TOP[-1:])[0]
-    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 풀러 가기" if k == "algo" else " 풀기" if "check" in k else " 만들기" if k[:6] == "pzgame" or k == "pzmake" else " 배우기"}</a>'
+    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 풀러 가기" if k == "algo" else " 풀기" if "check" in k else " 만들기" if k[:6] in ("pzgame", "jsgame") or k in ("pzmake", "jsmake") else " 보기" if k == "jsdict" else " 배우기"}</a>'
+# 명령어 카드: <!--k 다음 줄마다 "쓰는 모양 :: 하는 일 :: 괄호 안(| 로 나눔) :: 예 :: 결과 :: 도구나 js"
+def cards(text):
+    out = ""
+    for l in text.split("\n"):
+        use, does, args, ex, res, kind = l.split(" :: ")
+        if ": " in args: args = "<ul>" + "".join("<li><b>%s</b> %s</li>" % tuple(a.split(": ", 1)) if ": " in a else f"<li>{a}</li>" for a in args.split(" | ")) + "</ul>"
+        else: args = f"<p>{args}</p>"
+        tag = '<span class="kd b">게임 도구</span>' if kind == "도구" else '<span class="kd a">자바스크립트</span>'
+        ex = re.sub(r" \{ (.*) \}$", r" {\n  \1\n}", ex) if re.match(r"(function|if|for|while|else)\b", ex) and re.search(r"\{ \S.* \}$", ex) else ex
+        out += f'<div class="cmd"><h3><code>{esc(use)}</code>{tag}</h3><p>{does}</p><dl><dt>괄호 안</dt><dd>{args}</dd><dt>예</dt><dd><pre>{esc(ex)}</pre></dd><dt>결과</dt><dd>{res}</dd></dl></div>'
+    return f'<div class="cmds">{out}</div>'
 def lesson(name):
     head = rd(f"lessons/{name}.html").split("\n", 3)
     hero, rest = head[3].split("<!--body-->"); body, js = rest.split("<!--js-->")
     # <!--t 다음 줄부터 "코드 :: 뜻"을 쓰면 표가 된다
     tr = lambda l: "<tr><td class=l><code>%s</code></td><td class=l>%s</td></tr>" % tuple(l.split(" :: "))
     body = re.sub(r"<!--t\n(.*?)\n-->", lambda m: '<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr>' + "".join(map(tr, m[1].split("\n"))) + "</table></div>", body, flags=re.S)
+    body = re.sub(r"<!--k\n(.*?)\n-->", lambda m: cards(m[1]), body, flags=re.S)
     parts = re.split(r"<section><h2>(.*?)</h2>", body); toc = ""; out = parts[0]
     for i in range(1, len(parts), 2):
         n = i // 2 + 1; toc += f'<a href="#s{n}">{n} {parts[i]}</a>'; out += f'<section id="s{n}"><h2>{n}. {parts[i]}</h2>{parts[i + 1]}'
     v = {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip(), "MENU": menu("../", name), "ENGINE": rd("lesson.js").rstrip(), "JS": js.strip(),
-         "HERO": hero.strip(), "BODY": out.strip(), "TOC": toc, "NEXT": nextlink(name), "PY": "true" if course(name) in ("python", "pgzero") else "false", "CL": "true" if course(name) == "c" else "false"}
-    if course(name) == "pgzero":      # 게임을 바로 실행하는 칸
-        v["LESSON"] += "\n" + rd("pz/pz.css").rstrip()
-        v["ENGINE"] += '\n</script><script src="../pgzero/engine.js?v={{VER}}"></script><script>'
+         "HERO": hero.strip(), "BODY": out.strip(), "TOC": toc, "NEXT": nextlink(name), "PY": "true" if course(name) in ("python", "pgzero", "jsgame") else "false", "CL": "true" if course(name) == "c" else "false"}
+    if course(name) in ("pgzero", "jsgame"):      # 게임을 바로 실행하는 칸
+        v["LESSON"] += "\n" + rd("pz/pz.css").rstrip() + ("\n" + rd("js/js.css").rstrip() if course(name) == "jsgame" else "")
+        v["ENGINE"] += '\n</script><script src="../%s/engine.js?v={{VER}}"></script><script>' % course(name)
         v["JS"] = "runner('t1'," + json.dumps(programs(name), ensure_ascii=False).replace("</", "<\\/") + ");\n" + v["JS"]
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("lesson.html")), encoding="utf-8", newline="\n")
 for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function", "recursion", "struct", "pointer",
              "pyprint", "pyinput", "pyif", "pyfor", "pywhile", "pyfor2", "pylist", "pylist2", "pystring", "pyfunction", "pyrecursion", "pydict", "pyclass",
-             "cprintf", "cscanf", "cif", "cfor", "cwhile", "cfor2", "cstring", "cfunction", "crecursion", "cstruct", "cpointer", *(k for k, _ in PZMENU if "check" not in k)): lesson(name)
+             "cprintf", "cscanf", "cif", "cfor", "cwhile", "cfor2", "cstring", "cfunction", "crecursion", "cstruct", "cpointer", *(k for k, _ in PZMENU + JSMENU if "check" not in k and k != "jsdict")): lesson(name)
+
+# 명령어 사전: 자바스크립트 게임의 명령어 카드를 모두 모아 찾아볼 수 있게 한다
+groups = "".join(f'<section data-g><h2>{n}</h2><p><a href="../{k}/">{n} 배우러 가기</a></p>' + "".join(cards(m) for m in re.findall(r"<!--k\n(.*?)\n-->", rd(f"lessons/{k}.html"), re.S)) + "</section>"
+                 for k, n in JSMENU if "check" not in k and k not in ("jsdict", "jsmake") and "<!--k" in rd(f"lessons/{k}.html"))
+v = {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip() + "\n" + rd("js/js.css").rstrip(), "MENU": menu("../", "jsdict"), "GROUPS": groups}
+(R / "jsdict").mkdir(exist_ok=True); (R / "jsdict" / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("js/dict.html")), encoding="utf-8", newline="\n")
 
 # 확인문제: src/checks/<번호>.txt. 문제는 --- 로 나누고, 첫 줄은 종류(f 빈칸, o 결과, e 틀린 줄, c 고르기)와 질문, 그다음은 코드,
 # "> in/out/ans/opt/why: "는 입력, 결과, 정답(;;로 여러 개), 보기, 설명. e의 정답은 "줄 번호 ;; 고친 줄"
@@ -125,8 +151,8 @@ def check(no, *topics):
         else: d["ans"] = int(a[0]); d["opt"] = m["opt"].split(" ;; ")
         data.append(d)
     assert len(data) == 30, (no, len(data))
-    lang, num = re.fullmatch(r"([a-z]*)(\d)", str(no)).groups(); py = lang in ("py", "pz"); name = f"{lang}check{num}"
-    v = {"PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "": ""}[lang] + NAMES[name], "TOPIC": ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css"), "MENU": menu("../", name), "NEXT": nextlink(name),
+    lang, num = re.fullmatch(r"([a-z]*)(\d)", str(no)).groups(); py = lang in ("py", "pz", "js"); name = f"{lang}check{num}"
+    v = {"PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "js": "자바스크립트 게임 ", "": ""}[lang] + NAMES[name], "TOPIC": ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css"), "MENU": menu("../", name), "NEXT": nextlink(name),
          "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("check.html")), encoding="utf-8", newline="\n")
@@ -134,7 +160,9 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("py1", "pyprint", "pyinput", "pyif", "pyfor", "pywhile"), ("py2", "pyfor2"), ("py3", "pylist"), ("py4", "pylist2"), ("py5", "pystring"), ("py6", "pyfunction"), ("py7", "pyrecursion"), ("py8", "pydict"), ("py9", "pyclass"),
           ("c1", "cprintf", "cscanf", "cif", "cfor", "cwhile"), ("c2", "cfor2"), ("c3", "carray"), ("c4", "carray2"), ("c5", "cstring"), ("c6", "cfunction"), ("c7", "crecursion"), ("c8", "cstruct"), ("c9", "cpointer"),
           ("pz1", "pzstart", "pzdraw", "pzactor", "pzupdate"), ("pz2", "pzkey", "pzmouse", "pzhit"), ("pz3", "pzclock", "pzlist", "pzanim", "pzstate"),
-          ("pz4", "pzgame1", "pzgame2", "pzgame3", "pzgame4", "pzgame5", "pzgame6")): check(*a)
+          ("pz4", "pzgame1", "pzgame2", "pzgame3", "pzgame4", "pzgame5", "pzgame6"),
+          ("js1", "jsstart", "jsvar", "jsif", "jsfor"), ("js2", "jsfunc", "jsarray", "jsdraw"), ("js3", "jsactor", "jsmove", "jskey", "jsmouse", "jshit"), ("js4", "jsclock", "jsmany", "jsanim", "jsstate"),
+          ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6")): check(*a)
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
@@ -146,7 +174,10 @@ INTRO.update(pyprint="화면에 출력하기", pyinput="글자와 숫자 입력�
 INTRO.update(pzstart="창을 띄우고 위치 읽기", pzdraw="네모, 동그라미, 글자 그리기", pzactor="그림 캐릭터 세우기", pzupdate="저절로 움직이고 튕기기", pzkey="키를 눌러 움직이기", pzmouse="누르고 따라다니기",
              pzhit="닿으면 점수 얻기", pzclock="1초마다, 3초 뒤에 부르기", pzlist="리스트로 한꺼번에 다루기", pzanim="부드러운 움직임과 소리", pzstate="시작 화면과 다시 하기", pzgame1="떨어지는 사과 받기", pzgame2="마우스로 재빨리 잡기",
              pzgame3="중력을 만들어 점프하기", pzgame4="그림 없이 도형으로 만들기", pzgame5="레이저로 외계인 막기", pzgame6="글자 지도로 미로 만들기", pzmake="틀을 골라 내 게임 만들기")
-for name, items, rng in (("c", CMENU, "C언어를 printf부터 포인터까지"), ("cpp", MENU, "C++언어를 cout부터 포인터까지"), ("python", PYMENU, "파이썬을 print부터 클래스까지"), ("pgzero", PZMENU, "파이게임 제로로 게임 만들기를 게임 창부터 완성 게임 6개까지")):
+INTRO.update({k: INTRO["pz" + k[2:]] for k, _ in JSMENU if "pz" + k[2:] in INTRO})
+INTRO.update(jsstart="창을 띄우고 기호 읽기", jsvar="상자에 넣고 바꾸고 계산하기", jsif="조건에 따라 다르게 하기", jsfor="여러 번 되풀이하기", jsfunc="일을 맡아 하는 기계 만들기", jsarray="여러 값을 한 줄로 담기", jsdraw="네모, 동그라미, 선 그리기",
+             jsmove="저절로 움직이고 튕기기", jsmany="배열로 한꺼번에 다루기", jsdict="모든 명령어를 찾아보기")
+for name, items, rng in (("c", CMENU, "C언어를 printf부터 포인터까지"), ("cpp", MENU, "C++언어를 cout부터 포인터까지"), ("python", PYMENU, "파이썬을 print부터 클래스까지"), ("pgzero", PZMENU, "파이게임 제로로 게임 만들기를 게임 창부터 완성 게임 6개까지"), ("jsgame", JSMENU, "자바스크립트로 게임 만들기를 변수부터 완성 게임 6개까지")):
     cards, since = "", []
     for k, n in items:
         if "check" in k: d = ", ".join(since) + " 30문제"; since = []
@@ -162,7 +193,16 @@ VER = hashlib.md5(b"".join(p.read_bytes() for p in sorted([*(p for p in S.rglob(
 # 파이게임 제로 실행기: 그림 크기, 색 이름, 소리 이름을 앞에 붙여 한 파일로 만든다
 size = lambda f: struct.unpack(">II", f.read_bytes()[16:24])
 IMGS = {f.stem: size(f) for f in sorted((R / "pgzero/images").glob("*.png"))}; SNDS = [f.stem for f in sorted((R / "pgzero/sounds").glob("*.wav"))]
-v = {"PRELUDE": json.dumps(f"IMAGES={IMGS}\nCOLORS={json.loads(rd('pz/colors.json'))}\nSOUNDS={SNDS}\n" + rd("pz/engine.py"), ensure_ascii=False), "IMGS": json.dumps(IMGS), "SNDS": json.dumps(SNDS), "VER": VER}
-(R / "pgzero" / "engine.js").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("pz/engine.js")), encoding="utf-8", newline="\n")
+def fillin(s, **v): return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]] if m[1] in v else m[0], s)
+def engine(out, prelude, mode, easy, pack):
+    t = fillin(rd("pz/engine.js"), PAINT=rd("pz/paint.js").rstrip(), EASY=rd(easy).rstrip(), PACK=rd(pack).rstrip())
+    (R / out).mkdir(exist_ok=True); (R / out / "engine.js").write_text(fillin(t, PRELUDE=json.dumps(prelude, ensure_ascii=False), JSMODE=mode, IMGS=json.dumps(IMGS), SNDS=json.dumps(SNDS), VER=VER), encoding="utf-8", newline="\n")
+engine("pgzero", f"IMAGES={IMGS}\nCOLORS={json.loads(rd('pz/colors.json'))}\nSOUNDS={SNDS}\n" + rd("pz/engine.py"), "false", "pz/easy.js", "pz/pack.js")
+# 자바스크립트 게임 도구: 사이트의 실행기에도 들어가고, 내려받는 꾸러미에는 tool.js로 들어간다
+core = fillin(rd("js/core.js"), IMGS=json.dumps(IMGS), SNDS=json.dumps(SNDS), COLS=rd("js/colors.txt").strip())
+engine("jsgame", core, "true", "js/easy.js", "js/pack.js")
+esc_js = "const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');\n"
+(R / "jsgame" / "tool.js").write_text(core + f"(()=>{{\nconst IMGS={json.dumps(IMGS)},SNDS={json.dumps(SNDS)};\n" + esc_js + rd("pz/paint.js") + rd("js/easy.js") + rd("js/play.js") + "})();\n", encoding="utf-8", newline="\n")
+(R / "jsgame" / "start.html").write_text(rd("js/start.html"), encoding="utf-8", newline="\n")
 for f in [R / "index.html", *(p for p in R.glob("*/index.html") if p.parent != S)]:
     f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', f.read_text(encoding="utf-8").replace("{{VER}}", VER)), encoding="utf-8", newline="\n")

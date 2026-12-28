@@ -1,0 +1,34 @@
+TITLE: 조건 (if)
+DESC: if와 else로 조건에 따라 다른 일을 하는 방법을 배워요.
+LEAD: if는 <b>"만약 ~라면"</b>이에요. 부딪혔는지, 점수가 넘었는지, 키를 눌렀는지를 모두 if로 물어봐요.
+<img class="shot" src="../jsgame/shots/jsif.png" width="600" height="400" alt="조건 (if) 예제 화면">
+<!--body-->
+<section><h2>갈림길을 만들어요</h2><p>비가 오면 우산을 가져가고, 아니면 그냥 가요. 괄호 안의 질문이 맞으면(<code>true</code>) 중괄호 안의 일을 하고, 틀리면(<code>false</code>) 건너뛰어요.</p><pre><code>if (score &gt;= 60) {
+  console.log("합격");
+} else {
+  console.log("다시 도전");
+}</code></pre></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+if (조건) { } :: 조건이 <b>맞을 때만</b> 중괄호 안의 일을 해요. :: 조건: 맞다, 틀리다로 대답할 수 있는 질문 :: if (life === 0) { console.log("끝"); } :: life가 0일 때만 "끝"이 나와요 :: js
+else { } :: 바로 앞의 if가 <b>틀렸을 때</b> 할 일이에요. 조건을 쓰지 않아요. :: 괄호가 없어요 :: if (a > b) { } else { console.log("아니요"); } :: a가 b보다 크지 않으면 "아니요"가 나와요 :: js
+else if (조건) { } :: 앞의 것이 틀렸을 때 <b>한 번 더</b> 물어봐요. 여러 개 이어 쓸 수 있어요. :: 조건: 새로 물어볼 것 :: else if (score >= 70) { } :: 앞에서 아니라고 했고 70 이상일 때만 해요 :: js
+=== :: 양쪽이 <b>같은가요?</b> 등호를 세 개 써요. :: 양쪽에 견줄 것을 써요 :: 3 === 3 :: true예요 :: js
+!== :: 양쪽이 <b>다른가요?</b> :: 양쪽에 견줄 것을 써요 :: 3 !== 5 :: true예요 :: js
+> < >= <= :: 크다, 작다, 크거나 같다, 작거나 같다예요. :: 양쪽에 숫자를 써요 :: 60 >= 60 :: 같으니까 true예요 :: js
+&& :: 양쪽이 <b>둘 다</b> 맞아야 true예요. "그리고"라고 읽어요. :: 양쪽에 조건을 써요 :: 5 > 3 && 2 > 4 :: 하나가 틀려서 false예요 :: js
+|| :: 양쪽 가운데 <b>하나라도</b> 맞으면 true예요. "또는"이라고 읽어요. :: 양쪽에 조건을 써요 :: 5 > 3 || 2 > 4 :: 하나가 맞아서 true예요 :: js
+! :: 맞다와 틀리다를 <b>뒤집어요.</b> "아니다"라고 읽어요. :: 뒤에 조건을 써요 :: !true :: false예요 :: js
+true, false :: "맞다"와 "틀리다"예요. 따옴표를 쓰지 않고, 모두 소문자예요. :: 괄호가 없어요 :: let gameOver = false; :: 아직 안 끝났다고 적어 둬요 :: js
+--></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>등호를 하나만 쓰는 것</h3><p><code>if (life = 0)</code>은 묻는 것이 아니라 life에 <b>0을 넣어 버려요!</b> 자바스크립트는 오류도 내지 않아서 찾기 어려워요. 이 사이트의 실행 화면은 이 실수를 찾아서 알려 줘요.</p>
+<h3>큰 수부터 묻지 않는 것</h3><p>95점에게 <code>score >= 70</code>을 먼저 물으면 은메달에서 끝나요. <b>큰 수부터</b> 물어요.</p>
+<h3>중괄호 앞에 쌍반점을 쓰는 것</h3><p><code>if (a > b); {</code>처럼 쓰면 if가 거기서 끝나서 중괄호 안의 일을 언제나 해요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['같은지 물어보는 기호는?','if (life ____ 0) {\n  console.log("끝");\n}',['=','===','=>'],1,'하나는 "넣기", 세 개는 "같나요?"예요.'],
+['무엇이 나올까요?','const score = 80;\nif (score >= 90) {\n  console.log("금");\n} else if (score >= 70) {\n  console.log("은");\n} else {\n  console.log("동");\n}',['금','은','동'],1,'90 이상은 아니고 70 이상은 맞아서 "은"이에요.'],
+['무엇이 나올까요?','console.log(3 > 1 && 5 > 9);',['true','false','3'],1,'둘 다 맞아야 하는데 5 > 9가 틀려서 false예요.'],
+['gameOver가 false일 때 !gameOver는?','let gameOver = false;\nconsole.log(!gameOver);',['true','false','오류'],0,'!는 거꾸로예요. false의 거꾸로는 true예요.']],'위의 설명을 천천히 다시 읽어 보세요.');

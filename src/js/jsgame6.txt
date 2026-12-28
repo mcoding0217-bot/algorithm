@@ -1,0 +1,153 @@
+=== 1 글자로 지도 그리기
+> say: 글자 지도를 읽어서 <code>#</code>이 있는 칸마다 벽을 그려요. 한 칸은 40이에요.
+> try: 지도의 <code>#</code> 하나를 지워 보세요. 벽에 구멍이 나요!
+=== 2 로봇 놓기
+> say: 로봇의 자리를 <b>몇 번째 줄(row), 몇 번째 칸(column)</b>으로 기억해요. <code>place</code> 함수가 줄과 칸을 화면 위치로 바꿔 줘요.
+> try: 로봇을 5번 줄 7번 칸에 놓아 보세요.
+=== 3 벽을 피해 걷기
+> say: 가려는 칸을 먼저 계산하고, <b>벽이 아닐 때만</b> 옮겨요.
+> keys: ← ↑ ↓ → 키
+> pad: LEFT UP DOWN RIGHT
+> try: <code>MAP[r][c] !== "#"</code>을 <code>true</code>로 바꾸면 벽을 뚫고 가요.
+=== 4 보석 모으기
+> say: 지도에서 <code>*</code>를 찾아 보석 배열을 만들어요. 로봇이 보석의 칸에 가면 보석을 지워요.
+> keys: ← ↑ ↓ → 키
+> pad: LEFT UP DOWN RIGHT
+> try: 지도에 보석을 더 넣어 보세요.
+=== 5 유령 피하기
+> say: 유령이 0.4초마다 한 칸씩 왔다 갔다 해요. 닿으면 처음 자리로 돌아가요.
+> keys: ← ↑ ↓ → 키
+> pad: LEFT UP DOWN RIGHT
+> try: 유령을 더 느리게 해 보세요.
+=== 6 깃발과 걸음 수
+> say: 보석을 모두 모으고 깃발에 가면 이겨요. 몇 걸음에 왔는지도 세요. <b>완성!</b>
+> keys: ← ↑ ↓ → 키
+> pad: LEFT UP DOWN RIGHT
+> try: 지도를 새로 그려 보세요. 한 줄은 꼭 15글자예요.
+=== code
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const MAP = [
+  "###############",
+  "#     #       #", #@1-3
+  "#  *  #     * #", #@4
+  "# ### # ##### #",
+  "# #   #   #   #",
+  "# # ##### # # #",
+  "#   #     # # #", #@1-3
+  "#   #*    # # #", #@4
+  "### # ##### # #",
+  "#   #     # # #", #@1-3
+  "#   #     # #*#", #@4
+  "#     ###   # #", #@1-3
+  "# *   ###   # #", #@4-5
+  "# *   ###   #F#", #@6
+  "###############"
+];
+
+const wall = new Actor("wall", 0, 0);
+const robot = new Actor("robot", 0, 0); #@2
+let row = 1; #@2
+let column = 1; #@2
+const gem = new Actor("gem", 0, 0); #@4
+const gems = []; #@4
+for (let r = 0; r < 10; r++) { #@4
+  for (let c = 0; c < 15; c++) { #@4
+    if (MAP[r][c] === "*") { #@4
+      gems.push({ row: r, column: c }); #@4
+    } #@4
+  } #@4
+} #@4
+const ghost = new Actor("ghost", 0, 0); #@5
+let ghostColumn = 9; #@5
+let ghostDir = 1; #@5
+const flag = new Actor("flag", 0, 0); #@6
+let steps = 0; #@6
+let win = false; #@6
+
+function place(actor, r, c) {
+  actor.x = c * 40 + 20;
+  actor.y = r * 40 + 20;
+  actor.draw();
+}
+
+function draw() {
+  screen.fill("honeydew");
+  for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 15; c++) {
+      if (MAP[r][c] === "#") {
+        place(wall, r, c);
+      }
+      if (MAP[r][c] === "F") { #@6
+        place(flag, r, c); #@6
+      } #@6
+    }
+  }
+  for (const g of gems) { #@4
+    place(gem, g.row, g.column); #@4
+  } #@4
+  place(ghost, 5, ghostColumn); #@5
+  place(robot, row, column); #@2
+  screen.draw.text("보석: " + gems.length, 10, 8, { fontsize: 40, color: "navy" }); #@4
+  screen.draw.text("걸음: " + steps, 440, 8, { fontsize: 40, color: "navy" }); #@6
+  if (win) { #@6
+    screen.draw.text("탈출 성공!", 300, 200, { fontsize: 100, color: "red", center: true }); #@6
+  } #@6
+}
+ #@3
+function on_key_down(key) { #@3
+  if (win) { #@6
+    return; #@6
+  } #@6
+  let r = row; #@3
+  let c = column; #@3
+  if (key === keys.UP) { #@3
+    r -= 1; #@3
+  } #@3
+  if (key === keys.DOWN) { #@3
+    r += 1; #@3
+  } #@3
+  if (key === keys.LEFT) { #@3
+    c -= 1; #@3
+  } #@3
+  if (key === keys.RIGHT) { #@3
+    c += 1; #@3
+  } #@3
+  if (MAP[r][c] !== "#") { #@3
+    if (r !== row || c !== column) { #@6
+      steps += 1; #@6
+    } #@6
+    row = r; #@3
+    column = c; #@3
+  } #@3
+  for (const g of [...gems]) { #@4
+    if (g.row === row && g.column === column) { #@4
+      remove(gems, g); #@4
+      sounds.coin.play(); #@4
+    } #@4
+  } #@4
+  if (MAP[row][column] === "F" && gems.length === 0) { #@6
+    win = true; #@6
+    sounds.win.play(); #@6
+  } #@6
+  checkGhost(); #@5
+} #@3
+ #@5
+function checkGhost() { #@5
+  if (row === 5 && column === ghostColumn) { #@5
+    row = 1; #@5
+    column = 1; #@5
+    sounds.boom.play(); #@5
+  } #@5
+} #@5
+ #@5
+function moveGhost() { #@5
+  if (MAP[5][ghostColumn + ghostDir] === "#") { #@5
+    ghostDir = -ghostDir; #@5
+  } #@5
+  ghostColumn += ghostDir; #@5
+  checkGhost(); #@5
+} #@5
+ #@5
+clock.schedule_interval(moveGhost, 0.4); #@5

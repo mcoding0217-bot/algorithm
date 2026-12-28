@@ -1,0 +1,43 @@
+=== 담고 꺼내기
+> say: 배열은 <b>칸이 여러 개인 상자</b>예요. 번호는 <b>0부터</b> 세요.
+> try: <code>fruits[2]</code>도 출력해 보세요.
+> try: 없는 번호 <code>fruits[9]</code>를 출력하면 무엇이 나올까요?
+const fruits = ["사과", "바나나", "포도"];
+console.log(fruits[0]);
+console.log(fruits[1]);
+fruits[1] = "딸기";
+console.log(fruits);
+console.log(fruits.length);
+=== 넣고 빼기
+> say: <code>push</code>는 맨 뒤에 넣고, <code>pop</code>은 맨 뒤에서 빼요. <code>remove</code>는 골라서 빼요.
+> try: 물고기를 두 마리 더 넣어 보세요.
+const bag = [];
+bag.push("연필");
+bag.push("지우개");
+bag.push("공책");
+console.log(bag);
+remove(bag, "지우개");
+console.log(bag);
+bag.pop();
+console.log(bag);
+=== 하나씩 꺼내기
+> say: <code>for (const f of foods)</code>는 배열에서 <b>하나씩 꺼내</b> f라고 불러요.
+> try: 음식을 더 넣어 보세요. for는 고치지 않아도 돼요!
+const foods = ["김밥", "떡볶이", "라면"];
+for (const f of foods) {
+  console.log(f + " 맛있다!");
+}
+=== 색 이름 배열
+> say: 배열에 담은 색을 하나씩 꺼내 글자로 그려요. 여기서는 번호도 필요해서 <code>i</code>로 돌아요.
+> try: 색을 더 넣어 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const colors = ["red", "orange", "gold", "green", "blue"];
+
+function draw() {
+  screen.fill("white");
+  for (let i = 0; i < colors.length; i++) {
+    screen.draw.text(colors[i], 60 + i * 60, 40 + i * 60, { fontsize: 60, color: colors[i] });
+  }
+}

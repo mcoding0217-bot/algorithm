@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자바스크립트 게임 명령어 사전 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="자바스크립트 게임에 쓰는 모든 명령어를 뜻, 괄호 안에 넣는 것, 예와 함께 찾아봐요.">
+{{FONT}}<style>{{CSS}}
+{{LESSON}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+{{MENU}}
+<h1 style="font-size:clamp(34px,7vw,52px)">명령어 사전</h1>
+<p style="margin:12px 0">배운 명령어가 모두 모여 있어요. 영어 명령이나 우리말로 찾아보세요. 예를 들면 <b>push</b>, <b>동그라미</b>, <b>소리</b>처럼요.</p>
+<p><span class="kd a">자바스크립트</span> 어느 홈페이지에서나 쓰는 말이에요. <span class="kd b">게임 도구</span> 게임을 쉽게 만들려고 더한 명령어예요.</p>
+<label for="find"><b>찾을 말</b></label>
+<input class="find" id="find" type="search" autocomplete="off" spellcheck="false">
+<p id="cnt" aria-live="polite"></p>
+{{GROUPS}}
+</div><script>
+const all=[...document.querySelectorAll('.cmd')],low=s=>s.toLowerCase().replace(/\s+/g,'');all.forEach(c=>c.t=low(c.textContent));
+const find=document.getElementById('find');
+function go(){const q=low(find.value);let n=0;for(const c of all){c.hidden=!c.t.includes(q);if(!c.hidden)n++}
+document.querySelectorAll('[data-g]').forEach(g=>g.hidden=!g.querySelector('.cmd:not([hidden])'));
+document.getElementById('cnt').textContent=!q?`명령어 카드가 모두 ${n}장이에요.`:n?`${n}장을 찾았어요.`:'찾는 명령어가 없어요. 더 짧은 말로 찾아보세요.'}
+find.oninput=go;go();
+</script></body></html>

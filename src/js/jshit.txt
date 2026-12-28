@@ -1,0 +1,98 @@
+=== 별 먹기
+> say: 고양이가 별에 닿으면 점수를 올리고, 별을 <b>아무 곳</b>으로 옮겨요.
+> keys: 마우스를 움직여요
+> try: 별 하나에 10점을 주세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 100, 200);
+const star = new Actor("star", 400, 200);
+let score = 0;
+
+function draw() {
+  screen.fill("skyblue");
+  star.draw();
+  cat.draw();
+  screen.draw.text("점수: " + score, 20, 20, { fontsize: 48, color: "white" });
+}
+
+function update() {
+  if (cat.colliderect(star)) {
+    score += 1;
+    sounds.coin.play();
+    star.x = random.randint(30, 570);
+    star.y = random.randint(80, 370);
+  }
+}
+
+function on_mouse_move(x, y) {
+  cat.x = x;
+  cat.y = y;
+}
+=== 폭탄 피하기
+> say: 폭탄에 닿으면 <code>gameOver</code>가 true가 되고, update가 <code>return</code>으로 바로 끝나서 모두 멈춰요.
+> keys: ← → 키
+> pad: LEFT RIGHT
+> try: 폭탄이 더 빨리 떨어지게 해 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 300, 350);
+const bomb = new Actor("bomb", 300, 0);
+let gameOver = false;
+
+function draw() {
+  screen.fill("lightgreen");
+  cat.draw();
+  bomb.draw();
+  if (gameOver) {
+    screen.draw.text("게임 끝", 300, 200, { fontsize: 100, color: "red", center: true });
+  }
+}
+
+function update() {
+  if (gameOver) {
+    return;
+  }
+  if (keyboard.left) {
+    cat.x -= 6;
+  }
+  if (keyboard.right) {
+    cat.x += 6;
+  }
+  bomb.y += 6;
+  if (bomb.top > HEIGHT) {
+    bomb.y = 0;
+    bomb.x = random.randint(30, 570);
+  }
+  if (cat.colliderect(bomb)) {
+    gameOver = true;
+    sounds.boom.play();
+  }
+}
+=== 거리 재기
+> say: <code>distance_to</code>는 두 배우 사이의 거리예요. 가까워지면 화면 색이 바뀌어요.
+> keys: 마우스를 움직여요
+> try: <code>150</code>을 바꿔 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const cat = new Actor("cat", 100, 300);
+const ghost = new Actor("ghost", 400, 200);
+
+function draw() {
+  const far = cat.distance_to(ghost);
+  if (far < 150) {
+    screen.fill("mistyrose");
+  } else {
+    screen.fill("lavender");
+  }
+  ghost.draw();
+  cat.draw();
+  screen.draw.text("거리: " + Math.round(far), 20, 20, { fontsize: 44, color: "purple" });
+}
+
+function on_mouse_move(x, y) {
+  cat.x = x;
+  cat.y = y;
+}

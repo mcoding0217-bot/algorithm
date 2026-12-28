@@ -1,0 +1,63 @@
+=== 별이 움직여요
+> say: <code>update</code>는 1초에 60번쯤 저절로 불려요. 불릴 때마다 x를 2씩 키워요.
+> try: <code>2</code>를 <code>10</code>으로 바꿔 보세요.
+> try: 왼쪽으로 가게 하려면 어떻게 할까요?
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const star = new Actor("star", 0, 200);
+
+function draw() {
+  screen.fill("skyblue");
+  star.draw();
+}
+
+function update() {
+  star.x += 2;
+}
+=== 다시 나타나기
+> say: 오른쪽 끝을 지나면 왼쪽 밖으로 보내요. 끝없이 지나가요.
+> try: 구름 <code>"cloud"</code>를 천천히 지나가게 해 보세요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const car = new Actor("car", 0, 280);
+
+function draw() {
+  screen.fill("lightyellow");
+  screen.draw.filled_rect(0, 300, 600, 100, "lightgray");
+  car.draw();
+}
+
+function update() {
+  car.x += 4;
+  if (car.left > WIDTH) {
+    car.right = 0;
+  }
+}
+=== 벽에 튕기기
+> say: <code>vx</code>와 <code>vy</code>는 옆과 위아래로 가는 빠르기예요. 벽에 닿으면 부호를 뒤집어요.
+> try: <code>vx</code>와 <code>vy</code>를 다르게 해 보세요.
+> try: <code>ball.angle += 5;</code>를 넣으면 굴러가요.
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const ball = new Actor("ball", 100, 100);
+let vx = 4;
+let vy = 3;
+
+function draw() {
+  screen.fill("lightyellow");
+  ball.draw();
+}
+
+function update() {
+  ball.x += vx;
+  ball.y += vy;
+  if (ball.left < 0 || ball.right > WIDTH) {
+    vx = -vx;
+  }
+  if (ball.top < 0 || ball.bottom > HEIGHT) {
+    vy = -vy;
+  }
+}

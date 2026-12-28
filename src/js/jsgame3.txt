@@ -1,0 +1,116 @@
+=== 1 땅과 공룡
+> say: 땅의 높이를 <code>GROUND</code>에 적어 두고, 공룡의 발끝을 땅에 맞춰요.
+> try: 땅의 색을 바꿔 보세요.
+=== 2 점프와 중력
+> say: 스페이스를 누르면 <code>vy</code>가 -17이 되어 위로 가요. 매번 1씩 더하면 점점 느려지다가 떨어져요. 이것이 <b>중력</b>이에요!
+> keys: 스페이스 키로 점프
+> pad: SPACE
+> try: <code>-17</code>을 <code>-25</code>로 바꿔 보세요.
+=== 3 선인장이 와요
+> say: 공룡은 제자리에 있고 <b>선인장이 왼쪽으로</b> 와요. 화면을 벗어나면 오른쪽에서 다시 나와요.
+> keys: 스페이스 키로 점프
+> pad: SPACE
+> try: <code>speed</code>를 바꿔 보세요.
+=== 4 부딪히면 끝
+> say: 선인장에 닿으면 그림을 바꾸고 멈춰요. 스페이스를 누르면 다시 시작해요.
+> keys: 스페이스 키로 점프, 끝나면 스페이스 키로 다시 하기
+> pad: SPACE
+> try: "아야!"를 다른 말로 바꿔 보세요.
+=== 5 점수와 빠르기
+> say: 선인장을 하나 넘을 때마다 1점이고, 조금씩 빨라져요.
+> keys: 스페이스 키로 점프, 끝나면 스페이스 키로 다시 하기
+> pad: SPACE
+> try: <code>0.3</code>을 <code>1</code>로 바꾸면 금방 어려워져요.
+=== 6 달리는 모습
+> say: 0.1초마다 그림을 바꿔서 달리게 하고, 구름을 천천히 움직여요. <b>완성!</b>
+> keys: 스페이스 키로 점프, 끝나면 스페이스 키로 다시 하기
+> pad: SPACE
+> try: 나무 <code>"tree"</code>를 선인장보다 천천히 지나가게 해 보세요. 멀리 있는 것처럼 보여요.
+=== code
+const WIDTH = 600;
+const HEIGHT = 400;
+
+const GROUND = 320;
+
+const dino = new Actor("dino1", 100, 0);
+dino.bottom = GROUND;
+const cactus = new Actor("cactus", 700, 0); #@3
+cactus.bottom = GROUND; #@3
+const cloud = new Actor("cloud", 400, 80); #@6
+let vy = 0; #@2
+let speed = 6; #@3
+let state = "play"; #@4
+let score = 0; #@5
+
+function draw() {
+  screen.fill("skyblue");
+  cloud.draw(); #@6
+  screen.draw.filled_rect(0, GROUND, WIDTH, 80, "sandybrown");
+  cactus.draw(); #@3
+  dino.draw();
+  screen.draw.text("점수: " + score, 20, 20, { fontsize: 44, color: "navy" }); #@5
+  if (state === "end") { #@4
+    screen.draw.text("아야!", 300, 150, { fontsize: 90, color: "red", center: true }); #@4
+    screen.draw.text("스페이스: 다시 하기", 300, 230, { fontsize: 45, color: "navy", center: true }); #@4
+  } #@4
+}
+ #@2
+function update() { #@2
+  if (state === "end") { #@4
+    return; #@4
+  } #@4
+  dino.y += vy; #@2
+  vy += 1; #@2
+  if (dino.bottom >= GROUND) { #@2
+    dino.bottom = GROUND; #@2
+    vy = 0; #@2
+  } #@2
+ #@3
+  cactus.x -= speed; #@3
+  if (cactus.right < 0) { #@3
+    cactus.x = WIDTH + random.randint(50, 300); #@3
+    score += 1; #@5
+    speed += 0.3; #@5
+  } #@3
+ #@4
+  if (dino.colliderect(cactus)) { #@4
+    state = "end"; #@4
+    dino.image = "dino_hit"; #@4
+    sounds.boom.play(); #@4
+  } #@4
+ #@6
+  cloud.x -= 1; #@6
+  if (cloud.right < 0) { #@6
+    cloud.left = WIDTH; #@6
+  } #@6
+} #@2
+ #@6
+function walk() { #@6
+  if (state === "play") { #@6
+    if (dino.image === "dino1") { #@6
+      dino.image = "dino2"; #@6
+    } else { #@6
+      dino.image = "dino1"; #@6
+    } #@6
+  } #@6
+} #@6
+ #@2
+function on_key_down(key) { #@2
+  if (key !== keys.SPACE) { #@2
+    return; #@2
+  } #@2
+  if (state === "end") { #@4
+    state = "play"; #@4
+    score = 0; #@5
+    speed = 6; #@5
+    vy = 0; #@4
+    dino.image = "dino1"; #@4
+    cactus.x = 700; #@4
+  } else if (dino.bottom >= GROUND) { #@4
+  if (dino.bottom >= GROUND) { #@2-3
+    vy = -17; #@2
+    sounds.jump.play(); #@2
+  } #@2
+} #@2
+ #@6
+clock.schedule_interval(walk, 0.1); #@6

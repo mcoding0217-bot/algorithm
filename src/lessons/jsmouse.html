@@ -1,0 +1,26 @@
+TITLE: 마우스
+DESC: 마우스로 누르고 움직여서 캐릭터를 다루는 방법을 배워요.
+LEAD: 마우스를 <b>누르거나 움직이면</b> 게임 도구가 우리 함수를 불러 주고, 어디인지도 알려 줘요.
+<img class="shot" src="../jsgame/shots/jsmouse.png" width="600" height="400" alt="마우스 예제 화면">
+<!--body-->
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+function on_mouse_down(x, y) { } :: 마우스를 <b>누르는 순간</b> 불려요. 휴대폰에서는 손가락으로 누를 때예요. :: x, y: 누른 위치가 들어와요 :: function on_mouse_down(x, y) { cat.x = x; } :: 누른 곳의 x로 고양이가 가요 :: 도구
+function on_mouse_up(x, y) { } :: 마우스에서 손을 <b>떼는 순간</b> 불려요. :: x, y: 뗀 위치 :: function on_mouse_up(x, y) { console.log("뗐어요"); } :: 손을 떼면 "뗐어요"가 나와요 :: 도구
+function on_mouse_move(x, y) { } :: 마우스가 <b>움직일 때마다</b> 불려요. :: x, y: 지금 마우스 위치 :: function on_mouse_move(x, y) { bar.centerx = x; } :: 막대가 마우스를 따라와요 :: 도구
+cat.collidepoint(x, y) :: 그 위치가 배우 그림 <b>안</b>이면 true예요. 눌렀는지 알아볼 때 써요. :: x, y: 물어볼 위치 :: if (cat.collidepoint(x, y)) { } :: 고양이를 눌렀을 때만 해요 :: 도구
+function on_mouse_down(x, y, button) { } :: 어느 단추인지도 알고 싶을 때 이렇게 써요. :: button: "LEFT", "MIDDLE", "RIGHT" 가운데 하나 :: if (button === "RIGHT") { } :: 오른쪽 단추일 때만 해요 :: 도구
+--></section>
+<section><h2>눌렀는지 알아내는 그림</h2><p><code>collidepoint</code>는 그림을 감싼 <b>네모</b> 안인지 물어봐요. 그래서 풍선의 빈 구석을 눌러도 true예요.</p>
+<svg viewBox="0 0 420 190" style="display:block;width:100%;max-width:420px" role="img" aria-label="풍선을 감싼 네모 안은 true, 밖은 false"><rect x="150" y="20" width="110" height="160" fill="#fff0b3" stroke="#e0a100" stroke-width="3" stroke-dasharray="7 5"/><image href="../pgzero/images/balloon.png" x="150" y="20" width="110" height="160"/><g font-size="19" font-weight="700"><circle cx="205" cy="80" r="7" fill="#17703a"/><circle cx="164" cy="166" r="7" fill="#17703a"/><circle cx="330" cy="70" r="7" fill="#c93b1c"/><text x="20" y="86" fill="#17703a">안이면 true</text><path d="M124 80h72M124 86l34 74" stroke="#17703a" stroke-width="2"/><text x="290" y="110" fill="#c93b1c">밖이면 false</text></g></svg></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>함수 이름을 바꾸는 것</h3><p><code>on_mouse_down</code>은 정해진 이름이에요. <code>mouse_down</code>이라고 쓰면 아무도 불러 주지 않아요. 오류도 안 나서 찾기 어려워요!</p>
+<h3>colliderect와 헷갈리는 것</h3><p>마우스 위치는 점이니까 <code>collidepoint</code>, 배우와 배우는 <code>colliderect</code>를 써요.</p>
+<h3>x와 y의 순서를 바꾸는 것</h3><p>언제나 <b>x가 먼저</b>, y가 나중이에요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['마우스를 누르는 순간 불리는 함수는?','function ____(x, y) {\n  cat.x = x;\n}',['on_mouse_down','on_mouse_move','on_key_down'],0,'down은 "눌렀다"라는 뜻이에요.'],
+['(120, 300)을 눌렀어요. 무엇이 나올까요?','function on_mouse_down(x, y) {\n  console.log(y);\n}',['120','300','420'],1,'두 번째인 y에는 300이 들어와요.'],
+['막대가 마우스를 따라 옆으로만 움직이게 하려면?','function on_mouse_move(x, y) {\n  ____\n}',['bar.y = y;','bar.x = x;','bar = x;'],1,'x만 바꾸면 옆으로만 움직여요.'],
+['두더지를 눌렀는지 물어보는 코드는?','function on_mouse_down(x, y) {\n  if (____) {\n    score += 1;\n  }\n}',['mole.colliderect(x, y)','mole === x','mole.collidepoint(x, y)'],2,'점이 그림 안에 있는지는 collidepoint로 물어봐요.']],'위의 설명을 천천히 다시 읽어 보세요.');

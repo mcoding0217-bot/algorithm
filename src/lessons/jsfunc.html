@@ -1,0 +1,31 @@
+TITLE: 함수 (function)
+DESC: function으로 일을 묶고, 재료를 넣고, 결과를 돌려받는 방법을 배워요.
+LEAD: 함수는 <b>일을 맡아 하는 기계</b>예요. 한 번 만들어 두면 이름만 불러서 몇 번이든 쓸 수 있어요.
+<img class="shot" src="../jsgame/shots/jsfunc.png" width="600" height="400" alt="함수 (function) 예제 화면">
+<!--body-->
+<section><h2>기계를 만들고 단추를 눌러요</h2><p>함수를 만드는 것은 기계를 <b>조립</b>하는 일이고, 부르는 것은 <b>단추를 누르는</b> 일이에요. 조립만 해서는 아무 일도 일어나지 않아요.</p>
+<svg viewBox="0 0 560 130" style="display:block;width:100%;max-width:560px" role="img" aria-label="재료 3과 4가 add 함수에 들어가서 7이 나와요"><rect x="190" y="25" width="180" height="80" rx="16" fill="#e6dcff" stroke="#7a4fe0" stroke-width="3"/><g font-weight="700" text-anchor="middle" fill="#1c2b3a"><text x="280" y="60" font-size="24">add</text><text x="280" y="88" font-size="17">return a + b</text><text x="70" y="74" font-size="28">3, 4</text><text x="480" y="74" font-size="28">7</text><text x="70" y="106" font-size="17">재료</text><text x="480" y="106" font-size="17">결과</text></g><path d="M115 65h62m-11-8l11 8-11 8M383 65h62m-11-8l11 8-11 8" fill="none" stroke="#1c2b3a" stroke-width="4"/></svg></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+function 이름() { } :: 함수를 <b>만들어요.</b> 아직 일을 하지는 않아요. :: 비워 두거나 재료를 받을 이름을 써요 :: function hello() { console.log("안녕"); } :: hello라는 함수가 생겨요 :: js
+이름(); :: 함수를 <b>불러서</b> 일을 시켜요. 괄호를 꼭 붙여요. :: 넣을 재료. 없으면 비워 둬요 :: hello(); :: "안녕"이 나와요 :: js
+function 이름(재료1, 재료2) { } :: 재료를 받는 함수예요. 부를 때 넣은 값이 <b>차례대로</b> 들어와요. :: 재료1, 재료2: 받을 상자의 이름 :: function add(a, b) { console.log(a + b); } :: add(3, 4);를 부르면 7이 나와요 :: js
+return 값; :: 결과를 <b>돌려주고</b> 함수를 바로 끝내요. 값을 쓰지 않으면 그냥 끝내기만 해요. :: 값: 돌려줄 것 :: return a + b; :: 부른 곳에 더한 값이 돌아와요 :: js
+--></section>
+<section><h2>저절로 불리는 함수</h2><p>우리가 만들어 두면 게임 도구가 <b>알아서 불러 주는</b> 함수가 있어요. 이름이 정해져 있어서 다르게 쓰면 불리지 않아요.</p><!--t
+draw() :: 1초에 60번쯤. 화면을 그려요.
+update() :: 1초에 60번쯤. 위치를 바꿔요. 나중에 배워요.
+on_key_down(key) :: 키를 누를 때마다. 나중에 배워요.
+on_mouse_down(x, y) :: 마우스를 누를 때마다. 나중에 배워요.
+--></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>만들고 부르지 않는 것</h3><p>아무 일도 없으면 <code>hello();</code>처럼 부르는 줄이 있는지 봐요.</p>
+<h3>재료의 순서를 바꾸는 것</h3><p><code>introduce(10, "민지")</code>라고 하면 이름에 10이 들어가요. 받는 순서대로 넣어요.</p>
+<h3>안에서 만든 상자를 밖에서 쓰는 것</h3><p>중괄호 안에서 <code>let</code>으로 만든 상자는 <b>그 안에서만</b> 쓸 수 있어요. 게임 내내 기억할 값은 함수 밖의 맨 위에 만들어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['무엇이 나올까요?','function hi() {\n  console.log("안녕");\n}',['안녕','아무것도 안 나와요','hi'],1,'만들기만 하고 부르지 않았어요.'],
+['무엇이 나올까요?','function twice(n) {\n  return n * 2;\n}\nconsole.log(twice(7));',['7','14','n * 2'],1,'n에 7이 들어가고 7 × 2를 돌려줘요.'],
+['b에 들어가는 값은?','function sub(a, b) {\n  return a - b;\n}\nsub(9, 2);',['9','2','7'],1,'차례대로 a에 9, b에 2가 들어가요.'],
+['몇 번 "안녕"이 나올까요?','function hi() {\n  console.log("안녕");\n  return;\n  console.log("안녕");\n}\nhi();',['0번','1번','2번'],1,'return에서 함수가 끝나서 아래 줄은 하지 않아요.']],'위의 설명을 천천히 다시 읽어 보세요.');
