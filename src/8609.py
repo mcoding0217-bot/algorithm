@@ -17,11 +17,13 @@ def main():
     come = [[] for i in range(n)]
     for i in range(n - 2, -1, -1):
         p = power[i]
-        t = 1
         need = x[i + 1] - x[i]
-        while p < need:
-            t += 1 + p                  # 뛰었다가 제자리로 돌아와요
-            p *= 2
+        t = 1
+        if p < need:
+            # 두 배씩 k번 커져야 다음 점프대에 닿아요. 그동안은 제자리로 돌아와요
+            k = ((need - 1) // p).bit_length()
+            t += k + p * ((1 << k) - 1)
+            p <<= k
         land = x[i] + p
         j = bisect_right(x, land, i + 1) - 1
         come[j].append(i)
@@ -55,10 +57,14 @@ def main():
             t = line[d] - goal
 
             # 이제 a번 점프대에서 남은 시간만큼 직접 움직여요
+            # 다음 점프대에 닿기 전까지 m번 뛰었다가 돌아와요
             p = power[a]
-            while t > 1 + p:
-                t -= 1 + p
-                p *= 2
+            if t > 1 + p:
+                m = (t // p + 1).bit_length()
+                while m + p * ((1 << m) - 1) >= t:
+                    m -= 1
+                t -= m + p * ((1 << m) - 1)
+                p <<= m
             out[k] = x[a] if t == 0 else x[a] + p - (t - 1)
         for j in come[i]:
             st.append((j, depth + 1))
@@ -67,6 +73,7 @@ def main():
 
 main()
 #! time[i] :: i번 점프대에서 맨 오른쪽 점프대까지 가는 시간이에요. 두 점프대의 time을 빼면 그 사이의 시간이 나와요.
+#! bit_length() :: 두 배를 몇 번 해야 하는지 바로 알려 줘요. 하나씩 곱해 보지 않아도 돼요.
 #! come[j] :: 다음 점프대가 j번인 점프대들이에요. 거꾸로 따라갈 때 써요.
 #! line, who :: 맨 오른쪽 점프대에서 지금 점프대까지 지나온 길이에요.
 #! C++는 1번, 2번, 4번…씩 옮겨 간 큰 표를 만들어요. 파이썬은 질문을 모아 두고, 지나온 길에서 <b>이분 탐색 한 번</b>으로 답을 찾아요.

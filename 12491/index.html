@@ -71,14 +71,14 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=49e36e0b">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=49e36e0b">C++언어</a><a href="../python/?v=49e36e0b">파이썬</a><a href="../algo/?v=49e36e0b" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=a9366436">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=a9366436">C++언어</a><a href="../python/?v=a9366436">파이썬</a><a href="../algo/?v=a9366436" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>친구</h1>
 <p style="margin-top:12px">정올 12491번 문제예요. 2026 KOI 1차 중등 1번, 고등 1번이에요. 학생이 50만 명일 때 친구 수를 빨리 세어 봐요.</p>
 <p><a href="https://jungol.co.kr/problem/12491" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
 <div class="pic" id="hero"></div></header>
 <nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 소스코드</a></nav>
-<section id="s1"><h2>1. 문제 요약</h2><ul><li>학생마다 집의 위치 X와 학교 번호 S가 있어요.</li><li><b>같은 학교</b>면 거리가 <b>K1 이하</b>일 때 친구예요.</li><li><b>다른 학교</b>면 거리가 <b>K2 이하</b>일 때 친구예요.</li><li><a href="../12498/?v=49e36e0b">이웃(12498번)</a>과 비슷하지만 학생이 <b>50만 명</b>까지 나와요.</li></ul></section>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li>학생마다 집의 위치 X와 학교 번호 S가 있어요.</li><li><b>같은 학교</b>면 거리가 <b>K1 이하</b>일 때 친구예요.</li><li><b>다른 학교</b>면 거리가 <b>K2 이하</b>일 때 친구예요.</li><li><a href="../12498/?v=a9366436">이웃(12498번)</a>과 비슷하지만 학생이 <b>50만 명</b>까지 나와요.</li></ul></section>
 <section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>학생마다 <b>친구가 몇 명인지</b> 입력된 순서대로 출력해요. 나는 빼고 세요.</p></section>
 <section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>정렬</b>과 <b>투 포인터(두 손가락)</b>예요. 집을 위치 순서로 세우고, 두 손가락으로 "여기부터 여기까지"를 가리키며 세요.</p></section>
 <section id="s4"><h2>4. 알고리즘 설명</h2><h3>두 손가락으로 세기</h3><p>집을 왼쪽부터 차례로 세워요. 나와 가까운 집은 <b>한 덩어리로 붙어 있어요</b>. 왼쪽 손가락은 덩어리의 처음, 오른쪽 손가락은 덩어리의 끝을 가리켜요.</p><div id="p1"></div><p>다음 학생으로 넘어가면 덩어리도 오른쪽으로 움직여요. 손가락은 <b>오른쪽으로만</b> 가고 되돌아오지 않아요. 그래서 50만 명도 금방 세요.</p>
@@ -159,6 +159,7 @@ int main() {
 <div class="py" hidden><pre tabindex="0"><code>import sys
 from bisect import bisect_left, bisect_right
 from itertools import repeat
+from operator import sub
 
 def main():
     num = list(map(int, sys.stdin.buffer.read().split()))
@@ -170,20 +171,24 @@ def main():
     def count_near(line, k):
         first = map(bisect_left, repeat(line), [p - k for p in line])
         last = map(bisect_right, repeat(line), [p + k for p in line])
-        return [b - a for a, b in zip(first, last)]
+        return map(sub, last, first)
 
     <span class="c"># 1. 학교를 따지지 않고 거리 K2 이하를 모두 세요</span>
-    order = sorted(range(n), key=x.__getitem__)         <span class="c"># 집 순서로 줄 세우기</span>
-    near = count_near([x[i] for i in order], k2)
+    <span class="c"># (위치, 번호)를 수 하나로 합쳐서 줄 세우면 더 빨라요</span>
+    ONE = 1 &lt;&lt; 20
+    pack = sorted([a * ONE + i for i, a in enumerate(x)])
+    order = [v % ONE for v in pack]                     <span class="c"># 집 순서로 줄 세운 번호</span>
+    near = count_near([v // ONE for v in pack], k2)
     answer = [0] * n
     for i, c in zip(order, near):
         answer[i] = c
 
     <span class="c"># 2. 같은 학교끼리는 K2로 센 것을 빼고 K1으로 다시 세요</span>
     <span class="c"># 학교마다 아주 멀리 떼어 놓으면, 다른 학교 학생은 저절로 세지 않아요</span>
-    FAR = max(x) + k2 + 1
-    order.sort(key=s.__getitem__)                       <span class="c"># 학교 순서, 같으면 집 순서</span>
-    line = [s[i] * FAR + x[i] for i in order]
+    FAR = max(x) + max(k1, k2) + 1
+    pack = sorted([(b * FAR + a) * ONE + i for i, (a, b) in enumerate(zip(x, s))])
+    order = [v % ONE for v in pack]
+    line = [v // ONE for v in pack]
     minus = count_near(line, k2)
     plus = count_near(line, k1)
     for i, a, b in zip(order, minus, plus):
@@ -194,7 +199,7 @@ def main():
 main()</code></pre></div>
 <div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
 <div class="cpp"><h3>코드 읽기</h3><ul><li><code>countNear(l, r, k, sign)</code>: 거리 k 이하인 사람을 세요. sign이 1이면 더하고 -1이면 빼요.</li><li><code>left</code>, <code>right</code>: 두 손가락이에요.</li><li><code>right - left - 1</code>: 덩어리의 사람 수에서 나를 뺀 수예요.</li><li><code>id</code>: 정렬하면 순서가 바뀌니까 원래 번호를 적어 둬요.</li></ul></div>
-<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>count_near(line, k)</code>: 줄 세운 위치에서 거리 k 이하인 사람을 세요.</li><li><code>map(bisect_left, …)</code>: 모든 사람의 왼쪽 끝을 이분 탐색으로 한꺼번에 찾아요.</li><li><code>FAR</code>: 학교 사이를 떼어 놓는 거리예요. K2보다 훨씬 멀어서 다른 학교와 섞이지 않아요.</li></ul><div class="note">C++는 왼쪽 끝과 오른쪽 끝을 한 칸씩 옮겨요. 파이썬은 for로 옮기는 것보다 <code>bisect</code>에 한꺼번에 맡기는 것이 더 빨라요.</div><div class="note">파이썬은 C++보다 느려요. 가장 큰 데이터에서는 2~4초쯤 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.</div></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>count_near(line, k)</code>: 줄 세운 위치에서 거리 k 이하인 사람을 세요.</li><li><code>map(bisect_left, …)</code>: 모든 사람의 왼쪽 끝을 이분 탐색으로 한꺼번에 찾아요.</li><li><code>pack</code>: 위치와 번호를 수 하나로 합쳐 줄 세운 리스트예요. 나머지로 번호를, 몫으로 위치를 다시 꺼내요.</li><li><code>FAR</code>: 학교 사이를 떼어 놓는 거리예요. K1, K2보다 멀어서 다른 학교와 섞이지 않아요.</li></ul><div class="note">C++는 왼쪽 끝과 오른쪽 끝을 한 칸씩 옮겨요. 파이썬은 for로 옮기는 것보다 <code>bisect</code>에 한꺼번에 맡기는 것이 더 빨라요.</div><div class="note">가장 큰 데이터에서는 시간이 오래 걸려요. 정올에 낼 때 언어를 <b>PyPy 3</b>로 고르면 같은 코드가 보통 훨씬 빨리 돌아요. 그래도 시간 초과가 나면 C++로 제출해요.</div></div>
 <h3>틀리기 쉬운 곳</h3><ul><li>모두가 모두를 보는 것. 50만 × 50만은 너무 많아요.</li><li>정렬한 순서로 답을 출력하는 것. 입력 순서로 출력해야 해요.</li></ul>
 </section>
 </div>

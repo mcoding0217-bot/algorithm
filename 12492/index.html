@@ -71,8 +71,8 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=49e36e0b">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=49e36e0b">C++언어</a><a href="../python/?v=49e36e0b">파이썬</a><a href="../algo/?v=49e36e0b" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=a9366436">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=a9366436">C++언어</a><a href="../python/?v=a9366436">파이썬</a><a href="../algo/?v=a9366436" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>산책로</h1>
 <p style="margin-top:12px">정올 12492번 문제예요. 2026 KOI 1차 중등 3번, 고등 2번이에요. 길고 한적한 산책길을 찾아봐요.</p>
 <p><a href="https://jungol.co.kr/problem/12492" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
@@ -261,7 +261,7 @@ for j in order:
 print(answer[1], answer[2])</code></pre></div>
 <div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
 <div class="cpp"><h3>코드 읽기</h3><ul><li><code>team[v]</code>: 묶음의 대표를 찾아가는 표예요.</li><li><code>endA</code>, <code>endB</code>: 묶음에서 가장 먼 두 쉼터예요.</li><li><code>up[k][v]</code>: v에서 위로 2를 k번 곱한 만큼 올라간 쉼터예요.</li><li><code>crowd(j)</code>: j번 산책로의 붐빔이에요.</li></ul></div>
-<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>find(x)</code>: x번 쉼터가 들어 있는 묶음의 대표를 찾아요.</li><li><code>pair[p]</code>: 묶음에서 가장 먼 거리와 그 두 쉼터예요.</li><li><code>top</code>: 쉼터마다 큰길의 맨 위예요. 거리를 구할 때 큰길을 한 번에 건너뛰어요.</li></ul><div class="note">C++는 1칸, 2칸, 4칸…씩 올라가는 표를 만들어요. 파이썬에서는 표가 너무 커서, 큰길을 따라 건너뛰는 방법으로 바꿨어요.</div><div class="note">답이 여러 가지일 때는 C++ 풀이와 다른 두 쉼터가 나올 수 있어요. 만족도는 같아요.</div></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>find(x)</code>: x번 쉼터가 들어 있는 묶음의 대표를 찾아요.</li><li><code>pair[p]</code>: 묶음에서 가장 먼 거리와 그 두 쉼터예요.</li><li><code>top</code>: 쉼터마다 큰길의 맨 위예요. 거리를 구할 때 큰길을 한 번에 건너뛰어요.</li></ul><div class="note">C++는 1칸, 2칸, 4칸…씩 올라가는 표를 만들어요. 파이썬에서는 표가 너무 커서, 큰길을 따라 건너뛰는 방법으로 바꿨어요.</div><div class="note">답이 여러 가지일 때는 C++ 풀이와 다른 두 쉼터가 나올 수 있어요. 만족도는 같아요.</div><div class="note">가장 큰 데이터에서는 시간이 오래 걸려요. 정올에 낼 때 언어를 <b>PyPy 3</b>로 고르면 같은 코드가 보통 훨씬 빨리 돌아요. 그래도 시간 초과가 나면 C++로 제출해요.</div></div>
 <h3>틀리기 쉬운 곳</h3><ul><li class="cpp"><code>int</code>를 쓰는 것. 밀집도가 아주 커서 <code>long long</code>이 필요해요.</li><li>1등의 시작값을 0으로 두는 것. 만족도가 0보다 작을 수도 있어요.</li></ul><div class="note"><b>예제와 순서가 달라도 정답이에요.</b><br>둘째 예제에서 이 코드는 <code>3 1</code>을 출력해요. 예제의 <code>1 3</code>과 같은 길이라서 맞아요.</div>
 </section>
 </div>

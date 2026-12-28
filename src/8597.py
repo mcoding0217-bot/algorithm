@@ -1,5 +1,7 @@
 import sys
 import gc
+from bisect import bisect_left
+from itertools import accumulate, repeat
 from operator import sub
 
 gc.disable()        # 메모리 자동 정리를 끄면 더 빨라요
@@ -7,9 +9,7 @@ gc.disable()        # 메모리 자동 정리를 끄면 더 빨라요
 def main():
     num = list(map(int, sys.stdin.buffer.read().split()))
     n = num[0]
-    s = [0]                     # s[i] = 앞에서부터 i개의 합
-    for v in num[2:n + 2]:
-        s.append(s[-1] + v)
+    s = [0] + list(accumulate(num[2:n + 2]))        # s[i] = 앞에서부터 i개의 합
     best = [None] * (n + 1)     # best[len] = 길이가 len인 구간의 큰 합
 
     # 짧은 길이는 모든 구간을 한꺼번에 빼서 바로 구해요
@@ -108,25 +108,23 @@ def main():
             h.pop()
         h.append(size)
 
-    out = []
-    for x in num[n + 2:]:
-        # 다음 길이가 더 좋은 동안 오른쪽으로 (이분 탐색)
-        lo = 0
-        hi = len(h) - 1
-        while lo < hi:
-            mid = (lo + hi) // 2
-            a = h[mid]
-            b = h[mid + 1]
-            if best[a] + a * x < best[b] + b * x:
-                lo = mid + 1
-            else:
-                hi = mid
-        out.append(best[h[lo]] + h[lo] * x)
-    print("\n".join(map(str, out)))
+    # turn[k]: X가 이 수보다 크면 k번보다 다음 길이가 더 좋아요
+    turn = []
+    for k in range(len(h) - 1):
+        a = h[k]
+        b = h[k + 1]
+        turn.append((best[a] - best[b]) // (b - a))
+
+    # 질문마다 가장 좋은 길이를 이분 탐색으로 한꺼번에 찾기
+    xs = num[n + 2:]
+    total = [best[size] for size in h]
+    where = map(bisect_left, repeat(turn), xs)
+    print("\n".join([str(total[k] + h[k] * x) for k, x in zip(where, xs)]))
 
 main()
 #! best[len] :: 길이가 len인 구간의 큰 합이에요. 답이 될 수 없는 길이는 비어 있을 수도 있어요.
 #! max(map(sub, …)) :: 길이가 같은 구간들의 합을 한꺼번에 구해서 가장 큰 것을 골라요.
+#! turn :: 더 긴 길이가 더 좋아지기 시작하는 X들이에요. 미리 구해 두면 질문마다 이분 탐색 한 번이면 돼요.
 #! solve(l, r) :: 반으로 나눠서 풀고, 두 쪽에 걸친 구간을 찾아요.
 #! C++는 점이 하나 남을 때까지 나누고 모든 점을 다시 봐요. 파이썬은 짧은 길이를 먼저 구해서 덜 나누고, 테두리 점만 봐서 더 빨라요.
 #! gc.disable() :: 파이썬은 일하는 중간에 안 쓰는 메모리를 치워요. 짧은 프로그램이라 꺼 두어도 괜찮아요.
