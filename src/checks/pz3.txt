@@ -1,0 +1,297 @@
+f tick을 1초마다 부르게 하세요.
+seconds = 0
+
+def tick():
+    global seconds
+    seconds += 1
+
+clock.____(tick, 1.0)
+> ans: schedule_interval
+> why: interval은 "사이 시간"이에요. 그 시간마다 계속 불러요.
+> test: wait(3.5) ;; seconds == 3
+---
+f bye를 2초 뒤에 한 번만 부르게 하세요.
+n = 0
+
+def bye():
+    global n
+    n += 1
+
+clock.____(bye, 2.0)
+> ans: schedule ;; schedule_unique
+> why: schedule은 정한 시간 뒤에 한 번만 불러요.
+> test: wait(9) ;; n == 1
+---
+e 1초마다 부르려고 해요. 틀린 줄을 찾으세요.
+n = 0
+
+def tick():
+    global n
+    n += 1
+
+clock.schedule_interval(tick(), 1.0)
+> ans: 7 ;; clock.schedule_interval(tick, 1.0)
+> why: 함수 이름만 써요. 괄호를 붙이면 지금 바로 불려요.
+> test: wait(2.5) ;; n == 2
+---
+o 6초 뒤에 time_left는 얼마일까요?
+time_left = 30
+
+def tick():
+    global time_left
+    time_left -= 1
+
+clock.schedule_interval(tick, 1.0)
+> ans: 24
+> why: 1초에 1씩 여섯 번 줄어요. 30 - 6 = 24예요.
+> test: wait(6.2) ;; time_left
+---
+o 10초 뒤에 n은 얼마일까요?
+n = 0
+
+def add():
+    global n
+    n += 1
+
+clock.schedule_interval(add, 2.0)
+> ans: 5
+> why: 2초마다 한 번이니까 10초 동안 5번이에요.
+> test: wait(10.2) ;; n
+---
+f 0이 되면 세는 일을 취소하세요.
+time_left = 3
+
+def tick():
+    global time_left
+    time_left -= 1
+    if time_left == 0:
+        clock.____(tick)
+
+clock.schedule_interval(tick, 1.0)
+> ans: unschedule
+> why: un이 붙으면 "취소"예요.
+> test: wait(8) ;; time_left == 0
+---
+c time.sleep(3)을 update 안에 쓰면 어떻게 될까요?
+import time
+
+def update():
+    time.sleep(3)
+> opt: 3초 뒤에 게임이 끝나요 ;; 게임이 자꾸 얼어요 ;; 아무 일도 없어요
+> ans: 2
+> why: 게임 전체가 기다려요. 기다릴 때는 clock을 써요.
+---
+f 빈 리스트를 만들고 별을 넣으세요.
+stars = []
+stars.____(Actor("star", (100, 100)))
+print(len(stars))
+> out: 1
+> ans: append
+> why: append는 리스트 맨 뒤에 넣어요.
+---
+o 무엇이 나올까요?
+coins = []
+for i in range(6):
+    coins.append(Actor("coin", (i * 50, 200)))
+print(len(coins))
+> ans: 6
+> why: range(6)은 6번 돌아요.
+---
+o 무엇이 나올까요?
+coins = []
+for i in range(4):
+    coins.append(Actor("coin", (100 + i * 50, 200)))
+print(int(coins[2].x))
+> ans: 200
+> why: 2번 동전은 i가 2일 때 만들었어요. 100 + 2 × 50 = 200이에요.
+---
+f 리스트의 풍선을 하나씩 꺼내 모두 그리세요.
+balloons = [Actor("balloon", (100, 200)), Actor("balloon", (300, 200))]
+
+def draw():
+    screen.fill("white")
+    for b ____ balloons:
+        b.draw()
+> ans: in
+> why: for b in balloons는 balloons에서 하나씩 꺼내 b라고 불러요.
+> test: px(300, 190) != C("white")
+---
+e 모든 동전을 떨어뜨리려고 해요. 틀린 줄을 찾으세요.
+coins = [Actor("coin", (100, 0)), Actor("coin", (200, 0))]
+
+def update():
+    for coin in coins:
+        coins.y += 3
+> ans: 5 ;; coin.y += 3
+> why: 꺼낸 하나는 coin이에요. coins는 상자 전체예요.
+> test: up(2) ;; coins[1].y == 6
+---
+f 도는 동안 안전하게 지우려고 해요. 복사본을 만드세요.
+bombs = [Actor("bomb", (50, 500)), Actor("bomb", (90, 500)), Actor("bomb", (90, 100))]
+
+for b in bombs____:
+    if b.y > 400:
+        bombs.remove(b)
+print(len(bombs))
+> out: 1
+> ans: [:] ;; .copy()
+> why: [:]는 리스트를 처음부터 끝까지 복사해요.
+---
+f 닿은 물고기를 리스트에서 지우세요.
+cat = Actor("cat", (300, 200))
+fishes = [Actor("fish", (300, 200)), Actor("fish", (50, 50))]
+
+def update():
+    for fish in fishes[:]:
+        if cat.colliderect(fish):
+            fishes.____(fish)
+> ans: remove
+> why: remove는 그것을 찾아서 빼요.
+> test: up(1) ;; len(fishes) == 1
+---
+o 무엇이 나올까요?
+fishes = ["a", "b", "c", "d"]
+fishes.remove("b")
+fishes.append("e")
+print(len(fishes))
+> ans: 4
+> why: 4개에서 하나를 빼고 하나를 넣었으니 그대로 4개예요.
+---
+f 남은 벽돌이 없으면 이겼다고 하세요.
+bricks = []
+if len(bricks) == ____:
+    print("win")
+> out: win
+> ans: 0
+> why: 개수가 0이면 하나도 안 남은 거예요.
+---
+c coins.clear()를 하면 어떻게 될까요?
+coins = [Actor("coin"), Actor("coin")]
+coins.clear()
+> opt: 맨 뒤 하나만 지워져요 ;; 모두 지워져요 ;; 화면이 하얘져요
+> ans: 2
+> why: clear는 리스트를 텅 비워요.
+---
+f 로봇을 2초 동안 부드럽게 옮기세요.
+robot = Actor("robot", (0, 0))
+____(robot, duration=2, pos=(200, 100))
+> ans: animate
+> why: animate는 정한 시간 동안 스르륵 옮겨 줘요.
+> test: wait(2.5) ;; robot.pos == (200, 100)
+---
+f 3초 동안 움직이게 하세요.
+robot = Actor("robot", (0, 100))
+animate(robot, ____=3, x=300)
+> ans: duration
+> why: duration은 걸리는 시간이에요.
+> test: wait(1.5) ;; 140 < robot.x < 160
+---
+o 1초 뒤에 ball.x는 얼마쯤일까요? 10의 자리까지 써요.
+ball = Actor("ball", (100, 200))
+animate(ball, duration=2, x=300)
+> ans: 200
+> why: 2초 동안 200을 가요. 1초면 절반인 100을 가서 200쯤이에요.
+> test: wait(1.0) ;; round(ball.x / 10) * 10
+---
+c 끝에서 공처럼 통통 튀는 움직임은?
+animate(ball, tween="____", y=300)
+> opt: linear ;; accelerate ;; bounce_end
+> ans: 3
+> why: bounce는 "튀다"라는 뜻이에요.
+---
+f sounds 폴더의 coin.wav를 들려주세요.
+sounds.coin.____()
+> ans: play
+> why: play는 "틀다"라는 뜻이에요.
+> test: True
+---
+f 두 그림을 번갈아 보여 주세요.
+dino = Actor("dino1")
+
+def walk():
+    if dino.image == "dino1":
+        dino.image = ____
+    else:
+        dino.image = "dino1"
+> ans: "dino2"
+> why: 1번이면 2번으로, 2번이면 1번으로 바꿔요. 그림 이름은 따옴표로 감싸요.
+> test: walk() ;; dino.image == "dino2"
+---
+f 게임하는 중일 때만 움직이게 하세요.
+cat = Actor("cat", (100, 200))
+state = "start"
+
+def update():
+    if state == ____:
+        cat.x += 5
+
+state = "play"
+> ans: "play"
+> why: state가 "play"인지 물어봐요. 글자는 따옴표로 감싸요.
+> test: up(2) ;; cat.x == 110
+---
+e 스페이스를 눌러도 시작하지 않아요. 고칠 줄을 찾으세요.
+state = "start"
+
+def on_key_down(key):
+    print("key")
+    if key == keys.SPACE:
+        state = "play"
+> ans: 4 ;; global state
+> why: 함수 밖의 state를 바꾸려면 global state가 있어야 해요. print 줄 자리에 넣으면 돼요.
+> test: key("SPACE") ;; state == "play"
+---
+o 하트는 모두 몇 번 그려질까요?
+life = 3
+n = 0
+for i in range(life):
+    n += 1
+print(n)
+> ans: 3
+> why: 남은 목숨 3만큼 돌아요.
+---
+o 폭탄에 두 번 맞았어요. 무엇이 나올까요?
+life = 3
+state = "play"
+for hit in range(2):
+    life -= 1
+    if life == 0:
+        state = "end"
+print(life, state)
+> ans: 1 play
+> why: 3에서 두 번 줄어 1이 남았어요. 0이 아니니까 아직 게임하는 중이에요.
+---
+f 다시 할 때 목숨을 3으로 돌려놓으세요.
+life = 0
+
+def reset():
+    global life
+    life = ____
+
+reset()
+print(life)
+> out: 3
+> ans: 3
+> why: reset에서는 모두 처음 값으로 돌려놓아요.
+---
+c 다시 시작했는데 바로 끝나 버려요. 무엇을 빠뜨렸을까요?
+def reset():
+    global score, state
+    score = 0
+    state = "play"
+> opt: life를 돌려놓는 것 ;; 소리를 내는 것 ;; 배경을 칠하는 것
+> ans: 1
+> why: 목숨이 0인 채로 시작해서 바로 끝나요.
+---
+e 끝난 다음에는 점수가 오르면 안 돼요. 틀린 줄을 찾으세요.
+star = Actor("star", (300, 200))
+score = 0
+state = "end"
+
+def on_mouse_down(pos):
+    global score
+    if state != "play" or star.collidepoint(pos):
+        score += 1
+> ans: 7 ;; if state == "play" and star.collidepoint(pos):
+> why: 게임하는 중이고, 별을 눌렀을 때만 점수가 올라야 해요.
+> test: click(300, 200) ;; score == 0

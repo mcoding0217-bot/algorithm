@@ -1,0 +1,18 @@
+.pz h4{margin:0 0 6px;font-size:16px;font-weight:700;color:var(--sub);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pz h4 span{font-weight:400}
+.pz .st{min-height:0}.pz .hint{margin-top:6px!important;font-size:16px;color:var(--sub)}.pz .hint i{display:inline-block;width:22px;height:14px;border-radius:4px;background:#ffe88f;margin-right:8px;vertical-align:-1px}
+.pzg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.pzs{position:sticky;top:10px}
+.ed{display:flex;border:2px solid #9fbccd;border-radius:14px;overflow:hidden;background:#fff;font:15px/1.6 Consolas,"D2Coding",monospace}
+.gu{flex:none;padding:12px 0;background:#eef4f8;color:#5d6f7d;text-align:right;user-select:none}.gu div{padding:0 8px;min-width:34px}
+.ar{position:relative;flex:1;overflow-x:auto}.ar pre,.ar textarea{margin:0;border:0;border-radius:0;padding:12px 10px;font:inherit;white-space:pre;tab-size:4}
+.ar pre{position:absolute;inset:0 auto auto 0;min-width:100%;background:none;color:transparent;overflow:visible;pointer-events:none}.ar pre span{display:block;margin:0 -10px;padding:0 10px;min-height:1.6em}
+.ar textarea{position:relative;display:block;min-width:100%;background:none;color:var(--ink);resize:none;overflow:hidden;outline-offset:-3px}
+.nw{background:#ffe88f}.bad{background:#ffc9b8!important}
+.cvb{position:relative}.cvb canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 3px #9fbccd;touch-action:none;cursor:crosshair}.cvb canvas:focus{outline:0;box-shadow:0 0 0 4px var(--cw)}
+.cvb .ov{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:#dff1ffd9;border-radius:12px;font-weight:700;pointer-events:none}
+.hk{margin:0;font-size:16px;color:var(--sub)}.hk.hey::after{content:" 게임 화면을 한 번 눌러야 키가 움직여요.";color:var(--ccw);font-weight:700}
+.pad{display:none;flex-wrap:wrap;gap:8px;margin:10px 0}.pad .btn{min-width:56px;min-height:52px;touch-action:none;user-select:none}@media(pointer:coarse),(max-width:760px){.pad{display:flex}}
+.er p{margin:10px 0 0;background:var(--ccwbg);border-radius:12px;padding:10px 14px}.er .raw{background:none;padding:0 4px;margin:4px 0 0;font:14px/1.5 Consolas,monospace;color:var(--sub)}
+.po{margin-top:10px;max-height:170px;overflow:auto;padding:10px 14px}.tw{margin-top:14px}.tw ul{margin:0}
+@media(max-width:760px){.pzg{grid-template-columns:minmax(0,1fr)}.pzs{position:static}}
+.shot{display:block;width:100%;height:auto;border-radius:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:12px 0}.gal div{background:#dff1ff;border-radius:12px;padding:10px 6px;text-align:center;font:14px/1.5 Consolas,monospace}.gal img{display:block;height:64px;max-width:100%;object-fit:contain;margin:0 auto 6px}.gal small{display:block;color:var(--sub)}

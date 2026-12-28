@@ -1,0 +1,63 @@
+=== 캐릭터 한 명
+> say: <code>Actor("cat")</code>은 고양이 그림으로 캐릭터를 만들어요. 만들기만 하면 안 보여요. <code>draw</code> 안에서 <code>cat.draw()</code>를 해야 보여요.
+> try: <code>"cat"</code>을 <code>"robot"</code>이나 <code>"dino1"</code>로 바꿔 보세요.
+> try: <code>cat.draw()</code> 앞에 <code>#</code>을 붙이면 어떻게 될까요?
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+cat = Actor("cat", (300, 200))
+
+def draw():
+    screen.fill("skyblue")
+    cat.draw()
+
+pgzrun.go()
+=== 여러 명 놓기
+> say: 캐릭터마다 이름을 다르게 지어요. <code>x</code>와 <code>y</code>를 따로 정할 수도 있고, <code>bottom</code>으로 바닥에 딱 맞출 수도 있어요.
+> try: 별을 화면 왼쪽 위로 옮겨 보세요.
+> try: 물고기 <code>fish = Actor("fish", (450, 200))</code>도 넣어 보세요. 그리는 줄도 잊지 마세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+tree = Actor("tree", (450, 260))
+tree.bottom = 300
+cat = Actor("cat")
+cat.x = 150
+cat.bottom = 300
+star = Actor("star", (300, 80))
+
+def draw():
+    screen.fill("skyblue")
+    screen.draw.filled_rect(Rect((0, 300), (600, 100)), "lightgreen")
+    tree.draw()
+    cat.draw()
+    star.draw()
+    screen.draw.text("cat.x = " + str(cat.x), (20, 340), fontsize=40, color="black")
+
+pgzrun.go()
+=== 돌리고 바꾸기
+> say: <code>angle</code>은 돌린 각도예요. 시계 반대 방향으로 돌아요. <code>image</code>에 다른 그림 이름을 넣으면 <b>모습이 바뀌어요.</b>
+> try: <code>90</code>을 <code>45</code>, <code>180</code>으로 바꿔 보세요.
+> try: 각도에 <code>-90</code>을 넣으면 어느 쪽으로 돌까요?
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+ship1 = Actor("ship", (150, 200))
+ship2 = Actor("ship", (300, 200))
+ship2.angle = 90
+cat = Actor("cat", (450, 200))
+cat.image = "cat_happy"
+
+def draw():
+    screen.fill("lightcyan")
+    ship1.draw()
+    ship2.draw()
+    cat.draw()
+
+pgzrun.go()

@@ -1,0 +1,91 @@
+=== 1 구멍 여섯 개
+> say: 구멍의 위치 여섯 개를 <b>리스트</b>에 적어요. 구멍 그림 하나를 자리를 옮겨 가며 여섯 번 그려요.
+> try: 위치를 더 적어서 구멍을 늘려 보세요.
+=== 2 두더지 나타나기
+> say: 두더지의 아래쪽 가운데(<code>midbottom</code>)를 0번 구멍에 맞춰요. 구멍을 먼저, 두더지를 나중에 그려요.
+> try: <code>holes[0]</code>의 번호를 1부터 5까지 바꿔 보세요.
+=== 3 1초마다 옮기기
+> say: <code>random.choice(holes)</code>는 구멍 하나를 <b>아무거나</b> 골라요. 시계에게 1초마다 불러 달라고 부탁해요.
+> try: <code>1.0</code>을 <code>0.3</code>으로 바꿔 보세요.
+=== 4 잡으면 점수
+> say: 누른 곳이 두더지 안이면 잡은 거예요. 그림을 바꾸고 소리를 내요. 이미 잡은 두더지는 또 점수를 주지 않아요.
+> keys: 두더지를 마우스로 눌러요
+> try: <code>and mole.image == "mole"</code>을 지우고 두더지를 여러 번 눌러 보세요. 무엇이 문제일까요?
+=== 5 남은 시간
+> say: 20초가 지나면 게임이 끝나요. 끝나면 두더지를 잡아도 점수가 오르지 않아요.
+> keys: 두더지를 마우스로 눌러요
+> try: 시간을 30초로 바꿔 보세요.
+=== 6 점점 빨라지기
+> say: 이번에는 <b>한 번만 부르는</b> <code>clock.schedule</code>을 써요. 두더지가 옮겨 갈 때마다 다음 약속을 조금 더 빨리 잡아요. <b>완성!</b>
+> keys: 두더지를 마우스로 눌러요. 끝나면 스페이스 키
+> pad: SPACE
+> try: 빈 곳을 누르면 점수가 1 줄어들게 해 보세요.
+> try: 가장 높은 점수를 적어 두는 <code>best</code>를 만들어 보세요.
+=== code
+import pgzrun
+import random #@3
+
+WIDTH = 600
+HEIGHT = 400
+
+holes = [(120, 200), (300, 200), (480, 200),
+         (120, 340), (300, 340), (480, 340)]
+hole = Actor("hole")
+mole = Actor("mole") #@2
+mole.midbottom = holes[0] #@2
+score = 0 #@4
+time_left = 20 #@5
+wait = 1.0 #@6
+
+def draw():
+    screen.fill("lightgreen")
+    for pos in holes:
+        hole.pos = pos
+        hole.draw()
+    mole.draw() #@2
+    screen.draw.text("Score: " + str(score), (20, 20), fontsize=48, color="darkgreen") #@4
+    screen.draw.text("Time: " + str(time_left), (420, 20), fontsize=48, color="darkgreen") #@5
+    if time_left == 0: #@5
+        screen.draw.text("TIME OVER", center=(300, 270), fontsize=80, color="red") #@5
+        screen.draw.text("SPACE: again", center=(300, 370), fontsize=45, color="black") #@6
+
+def move_mole(): #@3
+    global wait #@6
+    if time_left == 0: #@6
+        return #@6
+    mole.image = "mole" #@4
+    mole.midbottom = random.choice(holes) #@3
+    if wait > 0.5: #@6
+        wait -= 0.02 #@6
+    clock.schedule(move_mole, wait) #@6
+ #@3
+def on_mouse_down(pos): #@4
+    global score #@4
+    if time_left == 0: #@5
+        return #@5
+    if mole.collidepoint(pos) and mole.image == "mole": #@4
+        score += 1 #@4
+        mole.image = "mole_hit" #@4
+        sounds.pop.play() #@4
+ #@4
+def tick(): #@5
+    global time_left #@5
+    if time_left > 0: #@5
+        time_left -= 1 #@5
+        if time_left == 0: #@5
+            sounds.over.play() #@5
+ #@5
+def on_key_down(key): #@6
+    global score, time_left, wait #@6
+    if key == keys.SPACE and time_left == 0: #@6
+        score = 0 #@6
+        time_left = 20 #@6
+        wait = 1.0 #@6
+        clock.unschedule(move_mole) #@6
+        move_mole() #@6
+ #@6
+clock.schedule_interval(move_mole, 1.0) #@3-5
+move_mole() #@6
+clock.schedule_interval(tick, 1.0) #@5
+ #@3
+pgzrun.go()

@@ -1,0 +1,103 @@
+=== 리스트에 담아 그리기
+> say: 풍선 다섯 개를 <code>balloons</code> 리스트에 담아요. <code>for</code>로 하나씩 꺼내서 모두 그려요.
+> try: <code>range(5)</code>를 <code>range(10)</code>으로, <code>100</code>을 <code>60</code>으로 바꿔 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+balloons = []
+for i in range(5):
+    balloons.append(Actor("balloon", (100 + i * 100, 200)))
+
+def draw():
+    screen.fill("skyblue")
+    for b in balloons:
+        b.draw()
+
+pgzrun.go()
+=== 모두 움직이기
+> say: 동전 20개가 비처럼 떨어져요. 바닥을 지나면 위로 다시 올라가요. 코드는 짧은데 20개가 모두 움직여요!
+> try: <code>20</code>을 <code>100</code>으로 바꿔 보세요.
+> try: <code>coin.y += 3</code>을 <code>coin.y += random.randint(1, 6)</code>으로 바꿔 보세요.
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+
+coins = []
+for i in range(20):
+    x = random.randint(20, 580)
+    y = random.randint(0, 400)
+    coins.append(Actor("coin", (x, y)))
+
+def draw():
+    screen.fill("lightcyan")
+    for coin in coins:
+        coin.draw()
+
+def update():
+    for coin in coins:
+        coin.y += 3
+        if coin.top > HEIGHT:
+            coin.bottom = 0
+            coin.x = random.randint(20, 580)
+
+pgzrun.go()
+=== 누를 때마다 늘리기
+> say: 화면을 누를 때마다 별을 새로 만들어 리스트에 <code>append</code>해요. 별이 몇 개인지는 <code>len(stars)</code>로 알아요.
+> keys: 게임 화면을 여러 번 눌러요
+> try: 별이 떨어지게 update를 만들어 보세요.
+> try: 스페이스를 누르면 <code>stars.clear()</code>로 모두 지우게 해 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+stars = []
+
+def draw():
+    screen.fill("lavender")
+    for star in stars:
+        star.draw()
+    screen.draw.text("Stars: " + str(len(stars)), (20, 20), fontsize=48, color="purple")
+
+def on_mouse_down(pos):
+    stars.append(Actor("star", pos))
+    sounds.pop.play()
+
+pgzrun.go()
+=== 닿은 것만 지우기
+> say: 고양이에 닿은 물고기만 <code>remove</code>로 지워요. 지우면서 돌 때는 <code>fishes[:]</code>처럼 <b>복사본</b>을 써야 빠뜨리지 않아요.
+> keys: 마우스를 움직여요
+> try: 다 먹으면 <code>"YUM!"</code>이 나오게 해 보세요. <code>if len(fishes) == 0:</code>을 쓰면 돼요.
+> try: 물고기를 30마리로 늘려 보세요.
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+
+cat = Actor("cat", (300, 200))
+fishes = []
+for i in range(12):
+    fishes.append(Actor("fish", (random.randint(30, 570), random.randint(80, 370))))
+
+def draw():
+    screen.fill("aquamarine")
+    for fish in fishes:
+        fish.draw()
+    cat.draw()
+    screen.draw.text("Fish: " + str(len(fishes)), (20, 20), fontsize=48, color="navy")
+
+def update():
+    for fish in fishes[:]:
+        if cat.colliderect(fish):
+            fishes.remove(fish)
+            sounds.coin.play()
+
+def on_mouse_move(pos):
+    cat.pos = pos
+
+pgzrun.go()

@@ -1,0 +1,46 @@
+=== 빈 창 만들기
+> say: 가장 짧은 게임이에요. 하늘색 창 하나만 나와요. 앞으로 만들 게임은 모두 여기에서 시작해요.
+> try: <code>"skyblue"</code>를 <code>"pink"</code>나 <code>"lightgreen"</code>으로 바꿔 보세요.
+> try: <code>WIDTH = 600</code>을 <code>300</code>으로 바꾸면 창이 좁아져요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+TITLE = "My First Game"
+
+def draw():
+    screen.fill("skyblue")
+
+pgzrun.go()
+=== 글자 쓰기
+> say: <code>screen.draw.text</code>로 창에 글자를 써요. 괄호 안에 <b>쓸 글자, 위치, 크기, 색</b>을 차례대로 넣어요.
+> try: <code>"Hello!"</code>를 내 영어 이름으로 바꿔 보세요.
+> try: <code>fontsize=80</code>을 <code>30</code>으로 바꿔 보세요.
+> try: <code>(200, 150)</code>의 두 숫자를 하나씩 바꾸면서 글자가 어디로 가는지 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+def draw():
+    screen.fill("skyblue")
+    screen.draw.text("Hello!", (200, 150), fontsize=80, color="white")
+
+pgzrun.go()
+=== 위치 알기
+> say: 게임 화면 위에서 마우스를 움직이면 <b>마우스 위치</b>가 나와요. 글자에 적힌 숫자와 견주어 보세요.
+> try: 마우스를 움직여 (500, 300)인 곳을 찾아보세요. 그다음 글자를 하나 더 써서 맞는지 확인해요.
+> try: <code>center=(300, 200)</code>에서 <code>center=</code>를 지우면 글자가 어떻게 움직이나요?
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+def draw():
+    screen.fill("lightyellow")
+    screen.draw.text("0, 0", (0, 0), fontsize=40, color="red")
+    screen.draw.text("300, 0", (300, 0), fontsize=40, color="blue")
+    screen.draw.text("0, 300", (0, 300), fontsize=40, color="green")
+    screen.draw.text("CENTER", center=(300, 200), fontsize=60, color="purple")
+
+pgzrun.go()

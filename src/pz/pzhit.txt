@@ -1,0 +1,127 @@
+=== 부딪혔는지 알기
+> say: <code>cat.colliderect(star)</code>는 고양이 네모와 별 네모가 <b>겹치면 True</b>예요. 마우스로 고양이를 별에 대 보세요.
+> keys: 마우스를 움직여요
+> try: <code>"HIT!"</code>를 다른 영어 말로 바꿔 보세요.
+> try: 별의 위치를 바꿔 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+cat = Actor("cat", (100, 200))
+star = Actor("star", (400, 200))
+
+def draw():
+    screen.fill("skyblue")
+    star.draw()
+    cat.draw()
+    if cat.colliderect(star):
+        screen.draw.text("HIT!", center=(300, 60), fontsize=80, color="red")
+
+def on_mouse_move(pos):
+    cat.pos = pos
+
+pgzrun.go()
+=== 별 먹고 점수 얻기
+> say: 별에 닿으면 점수가 1 오르고, 별은 <code>random.randint</code>로 뽑은 <b>아무 곳</b>으로 옮겨 가요.
+> keys: ← ↑ ↓ → 키
+> pad: LEFT UP DOWN RIGHT
+> try: 별 하나에 10점씩 주게 바꿔 보세요.
+> try: <code>star.x = ...</code>와 <code>star.y = ...</code> 두 줄을 지우면 점수가 어떻게 될까요?
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+
+cat = Actor("cat", (300, 200))
+star = Actor("star", (450, 100))
+score = 0
+
+def draw():
+    screen.fill("skyblue")
+    star.draw()
+    cat.draw()
+    screen.draw.text("Score: " + str(score), (20, 20), fontsize=48, color="white")
+
+def update():
+    global score
+    if keyboard.left:
+        cat.x -= 5
+    if keyboard.right:
+        cat.x += 5
+    if keyboard.up:
+        cat.y -= 5
+    if keyboard.down:
+        cat.y += 5
+    if cat.colliderect(star):
+        score += 1
+        sounds.coin.play()
+        star.x = random.randint(30, 570)
+        star.y = random.randint(30, 370)
+
+pgzrun.go()
+=== 폭탄 피하기
+> say: 폭탄에 닿으면 <code>game_over</code>를 True로 바꿔요. True가 되면 update가 <code>return</code>으로 바로 끝나서 모두 멈춰요.
+> keys: 마우스를 움직여요
+> try: 폭탄이 떨어지는 빠르기 <code>7</code>을 바꿔 보세요.
+> try: 폭탄이 다시 위로 갈 때 점수가 1 오르게 해 보세요.
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+
+cat = Actor("cat", (300, 350))
+bomb = Actor("bomb", (300, 0))
+game_over = False
+
+def draw():
+    screen.fill("lightgreen")
+    cat.draw()
+    bomb.draw()
+    if game_over:
+        screen.draw.text("GAME OVER", center=(300, 200), fontsize=80, color="red")
+
+def update():
+    global game_over
+    if game_over:
+        return
+    bomb.y += 7
+    if bomb.top > HEIGHT:
+        bomb.x = random.randint(30, 570)
+        bomb.y = 0
+    if bomb.colliderect(cat):
+        game_over = True
+        sounds.boom.play()
+
+def on_mouse_move(pos):
+    if not game_over:
+        cat.x = pos[0]
+
+pgzrun.go()
+=== 가까이 가면
+> say: <code>cat.distance_to(ghost)</code>는 둘 사이의 <b>거리</b>를 알려 줘요. 네모가 겹치지 않아도 가까운지 알 수 있어요.
+> keys: 마우스를 움직여요
+> try: <code>150</code>을 <code>250</code>으로 바꾸면 더 멀리에서도 알아채요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+cat = Actor("cat", (100, 200))
+ghost = Actor("ghost", (400, 200))
+
+def draw():
+    screen.fill("lavender")
+    ghost.draw()
+    cat.draw()
+    d = cat.distance_to(ghost)
+    screen.draw.text(str(int(d)), (20, 20), fontsize=48, color="purple")
+    if d < 150:
+        screen.draw.text("BOO!", center=(400, 130), fontsize=60, color="red")
+
+def on_mouse_move(pos):
+    cat.pos = pos
+
+pgzrun.go()

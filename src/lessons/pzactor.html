@@ -1,0 +1,37 @@
+TITLE: 캐릭터 만들기 (Actor)
+DESC: Actor로 그림 캐릭터를 만들고 위치, 각도, 모습을 바꾸는 방법을 배워요.
+LEAD: Actor는 <b>게임에 나오는 배우</b>예요. 그림 이름만 알려 주면 무대에 세울 수 있어요.
+<img class="shot" src="../pgzero/shots/pzactor.png" width="600" height="400" alt="캐릭터 만들기 (Actor) 예제 화면">
+<!--body-->
+<section><h2>배우를 무대에 세우기</h2><p>두 가지 일을 해야 해요. 먼저 배우를 <b>만들고</b>, 그다음 draw 안에서 <b>그려요.</b></p><pre><code>cat = Actor("cat", (300, 200))   # 만들기
+
+def draw():
+    screen.fill("skyblue")
+    cat.draw()                   # 그리기</code></pre>
+<p style="margin-top:12px"><code>"cat"</code>은 <b>images 폴더의 cat.png</b>를 뜻해요. <code>.png</code>는 쓰지 않아요. 위치는 그림의 <b>한가운데</b>예요.</p></section>
+<section><h2>배우의 정보</h2><!--t
+cat.x, cat.y :: 가운데의 위치예요. 바꾸면 움직여요.
+cat.pos = (100, 50) :: x와 y를 한 번에 바꿔요.
+cat.left, cat.right :: 왼쪽 끝과 오른쪽 끝의 x예요.
+cat.top, cat.bottom :: 위쪽 끝과 아래쪽 끝의 y예요.
+cat.midbottom = (300, 400) :: 아래쪽 가운데를 맞춰요. 땅에 세울 때 좋아요.
+cat.width, cat.height :: 그림의 너비와 높이예요.
+cat.angle = 90 :: 시계 반대 방향으로 90도 돌려요.
+cat.image = "cat_happy" :: 다른 그림으로 바꿔요.
+-->
+<svg viewBox="0 0 460 210" style="display:block;width:100%;max-width:460px;margin-top:14px" role="img" aria-label="고양이 그림의 위, 아래, 왼쪽, 오른쪽, 가운데 이름"><rect x="160" y="40" width="130" height="130" fill="#dcebff" stroke="#1668c7" stroke-width="3"/><image href="../pgzero/images/cat.png" x="160" y="40" width="130" height="130"/><circle cx="225" cy="105" r="6" fill="#c93b1c"/><g font-size="19" font-weight="700" fill="#1c2b3a" font-family="Consolas,monospace"><text x="208" y="28">top</text><text x="192" y="196">bottom</text><text x="104" y="111">left</text><text x="302" y="111">right</text></g><path d="M231 105h60" stroke="none"/><text x="302" y="70" font-size="18" font-weight="700" fill="#c93b1c">빨간 점이 (x, y)</text></svg></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>쓸 수 있는 그림</h2><p>모두 게임 꾸러미에 들어 있어요. 작은 숫자는 너비와 높이예요.</p><div class="gal" id="gal"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>만들기만 하고 그리지 않는 것</h3><p>안 보이면 draw 안에 <code>cat.draw()</code>가 있는지 봐요.</p>
+<h3>draw 안에서 Actor를 만드는 것</h3><p>1초에 60번 새로 만들어져서 늘 처음 자리에 있어요. Actor는 <b>함수 밖에서</b> 한 번만 만들어요.</p>
+<h3>그림 이름을 대문자로 쓰는 것</h3><p>그림 파일의 이름은 모두 소문자예요. <code>"Cat"</code>이 아니라 <code>"cat"</code>이에요.</p>
+<h3>actor라고 쓰는 것</h3><p><code>Actor</code>는 첫 글자가 대문자예요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+$('gal').innerHTML=Object.entries(PZ.IMGS).map(([n,[w,h]])=>`<div><img src="${PZ.BASE}images/${n}.png?v=${PZ.VER}" alt="" loading="lazy">${n}<small>${w} × ${h}</small></div>`).join('');
+quiz([
+['물고기 캐릭터를 만드는 코드는?','images 폴더에 fish.png가 있어요.',['fish = Actor("fish")','fish = actor(fish)','fish = Actor("fish.jpg.png")'],0,'Actor는 대문자로 시작하고, 그림 이름은 따옴표로 감싸요.'],
+['고양이를 땅(y = 300) 위에 세우려면?','cat = Actor("cat")',['cat.top = 300','cat.bottom = 300','cat.y = 0'],1,'발끝인 bottom을 땅에 맞춰요.'],
+['cat이 화면에 안 보여요. 무엇이 빠졌을까요?','cat = Actor("cat", (300, 200))\n\ndef draw():\n    screen.fill("skyblue")',['cat.draw()','cat.show()','import cat'],0,'draw 함수 안에서 cat.draw()로 그려야 해요.'],
+['우는 얼굴 그림으로 바꾸려면?','images 폴더에 sad.png가 있어요.',['cat.draw("sad")','cat.image = "sad"','cat.angle = "sad"'],1,'image에 다른 그림 이름을 넣으면 모습이 바뀌어요.']],'배우의 정보 표를 다시 보세요.');

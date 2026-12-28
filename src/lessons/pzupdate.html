@@ -1,0 +1,30 @@
+TITLE: 움직이기 (update)
+DESC: update 함수로 캐릭터를 움직이고 벽에 튕기게 하는 방법을 배워요.
+LEAD: update는 <b>1초에 60번쯤 저절로 불리는</b> 함수예요. 불릴 때마다 조금씩 옮기면 움직이는 것처럼 보여요.
+<img class="shot" src="../pgzero/shots/pzupdate.png" width="600" height="400" alt="움직이기 (update) 예제 화면">
+<!--body-->
+<section><h2>움직임의 비밀</h2><p>별의 x가 0, 2, 4, 6, …으로 바뀌고 그때마다 다시 그려요. 너무 빨라서 우리 눈에는 스르륵 미끄러지는 것처럼 보여요.</p><div class="scroll"><table><tr><th class="l">차례</th><th>update</th><th>star.x</th><th class="l">draw</th></tr><tr><td class="l">처음</td><td></td><td>0</td><td class="l">x가 0인 곳에 그려요</td></tr><tr><td class="l">1번째</td><td>+ 2</td><td>2</td><td class="l">x가 2인 곳에 그려요</td></tr><tr><td class="l">2번째</td><td>+ 2</td><td>4</td><td class="l">x가 4인 곳에 그려요</td></tr><tr><td class="l">60번째 (약 1초)</td><td>+ 2</td><td>120</td><td class="l">x가 120인 곳에 그려요</td></tr></table></div></section>
+<section><h2>코드 모양 읽기</h2><pre><code>def update():
+    star.x += 2</code></pre><!--t
+star.x += 2 :: <code>star.x = star.x + 2</code>와 같아요. <b>오른쪽</b>으로 가요.
+star.x -= 2 :: <b>왼쪽</b>으로 가요.
+star.y += 2 :: <b>아래쪽</b>으로 가요.
+star.y -= 2 :: <b>위쪽</b>으로 가요.
+star.angle += 5 :: 빙글빙글 돌아요.
+global vx :: 함수 밖에서 만든 변수 vx를 함수 안에서 <b>바꾸겠다</b>고 알려요.
+vx = -vx :: 부호를 뒤집어요. 4는 -4가 되고, -4는 4가 돼요.
+--></section>
+<section><h2>global은 언제 써요?</h2><p>함수 밖에서 만든 <b>숫자나 글자 변수를 함수 안에서 바꿀 때</b> 써요. 값을 보기만 할 때는 쓰지 않아도 돼요. <code>star.x</code>처럼 <b>배우의 정보를 바꿀 때도 쓰지 않아요.</b></p></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>while로 움직이려는 것</h3><p><code>while True:</code>를 쓰면 게임이 그 안에 갇혀서 멈춰요. update가 저절로 반복해 주니까 반복문은 필요 없어요.</p>
+<h3>global을 빼먹는 것</h3><p><code>UnboundLocalError</code>가 나오면 global을 잊은 거예요.</p>
+<h3>draw 안에서 움직이는 것</h3><p>draw는 그리기만, update는 바꾸기만 하게 나누면 헷갈리지 않아요.</p>
+<h3>위로 갈 때 +를 쓰는 것</h3><p>y는 아래로 갈수록 커져요. 위로 가려면 <b>빼요.</b></p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['ball은 어느 쪽으로 갈까요?','def update():\n    ball.y -= 3',['위쪽','아래쪽','왼쪽'],0,'y가 작아지면 위로 가요.'],
+['update가 10번 불리면 star.x는 얼마일까요? 처음에는 100이었어요.','def update():\n    star.x += 5',['105','150','500'],1,'5씩 10번이면 50이에요. 100 + 50 = 150이에요.'],
+['빈칸에 알맞은 것은?','score = 0\n\ndef update():\n    ____ score\n    score += 1',['import','def','global'],2,'함수 밖의 score를 바꾸니까 global이 필요해요.'],
+['vx가 5일 때 이 줄을 두 번 실행하면?','vx = -vx',['-5','0','5'],2,'한 번 하면 -5, 또 하면 다시 5예요. 그래서 벽 사이를 왔다 갔다 해요.']],'x와 y가 커지는지 작아지는지 생각해 보세요.');

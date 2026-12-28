@@ -1,0 +1,24 @@
+TITLE: 시간 다루기 (clock)
+DESC: clock으로 몇 초마다, 몇 초 뒤에 함수를 부르고 남은 시간을 세는 방법을 배워요.
+LEAD: clock은 <b>알람 시계</b>예요. "1초마다 불러 줘", "3초 뒤에 불러 줘"라고 부탁할 수 있어요.
+<img class="shot" src="../pgzero/shots/pzclock.png" width="600" height="400" alt="시간 다루기 (clock) 예제 화면">
+<!--body-->
+<section><h2>알람 맞추기</h2><!--t
+clock.schedule_interval(tick, 1.0) :: tick 함수를 1초<b>마다 계속</b> 불러요.
+clock.schedule(bye, 3.0) :: bye 함수를 3초 <b>뒤에 한 번</b> 불러요.
+clock.unschedule(tick) :: tick을 부르는 부탁을 <b>취소</b>해요.
+-->
+<div class="note"><b>함수 이름 뒤에 괄호를 쓰지 않아요.</b><br><code>tick</code>은 함수의 <b>이름</b>이에요. "이 함수를 나중에 불러 줘"라고 이름을 알려 주는 거예요. <code>tick()</code>이라고 쓰면 <b>지금 바로</b> 불러 버려요.</div></section>
+<section><h2>언제 쓰면 좋아요?</h2><ul><li>남은 시간을 1초씩 줄일 때</li><li>적이 2초마다 한 마리씩 나오게 할 때</li><li>터지는 그림을 잠깐만 보여 줄 때</li><li>그림 두 장을 번갈아 보여 줄 때</li></ul></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>update 안에 schedule_interval을 쓰는 것</h3><p>1초에 60번 부탁하게 돼요! 부탁은 <b>함수 밖의 맨 아래</b>에서 한 번만 해요.</p>
+<h3>time.sleep을 쓰는 것</h3><p><code>time.sleep(1)</code>을 하면 게임 전체가 1초 동안 얼어요. 기다릴 때는 clock을 써요.</p>
+<h3>함수보다 먼저 부탁하는 것</h3><p><code>def tick():</code>이 부탁보다 <b>위에</b> 있어야 해요. 아직 없는 함수는 부탁할 수 없어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['적을 2초마다 나오게 하는 코드는?','def new_enemy():\n    ...',['clock.schedule(new_enemy, 2.0)','clock.schedule_interval(new_enemy, 2.0)','new_enemy(2.0)'],1,'interval은 "사이 시간"이라는 뜻이에요. 계속 불러 줘요.'],
+['틀린 곳은 어디일까요?','clock.schedule_interval(tick(), 1.0)',['tick 뒤의 괄호','1.0','clock'],0,'함수 이름만 써요. 괄호를 붙이면 지금 바로 불려요.'],
+['5초 뒤에 time_left는 얼마일까요?','time_left = 20\n\ndef tick():\n    global time_left\n    time_left -= 1\n\nclock.schedule_interval(tick, 1.0)',['5','15','19'],1,'1초에 1씩 다섯 번 줄어서 15예요.'],
+['세는 일을 멈추려면?','if time_left == 0:\n    ____',['clock.unschedule(tick)','clock.stop()','tick = 0'],0,'unschedule로 부탁을 취소해요.']],'"마다"인지 "뒤에 한 번"인지 생각해 보세요.');

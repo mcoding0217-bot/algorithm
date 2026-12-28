@@ -1,0 +1,105 @@
+=== 1초마다 부르기
+> say: <code>clock.schedule_interval(tick, 1.0)</code>은 "tick 함수를 <b>1초마다</b> 불러 줘!"라는 부탁이에요. 함수 이름 뒤에 괄호를 쓰지 않아요.
+> try: <code>1.0</code>을 <code>0.1</code>로 바꾸면 열 배 빨라져요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+seconds = 0
+
+def draw():
+    screen.fill("lightyellow")
+    screen.draw.text(str(seconds), center=(300, 200), fontsize=150, color="orange")
+
+def tick():
+    global seconds
+    seconds += 1
+
+clock.schedule_interval(tick, 1.0)
+
+pgzrun.go()
+=== 남은 시간
+> say: 10부터 거꾸로 세요. 0이 되면 <code>clock.unschedule(tick)</code>으로 <b>부탁을 취소</b>해요.
+> try: 10초를 30초로 바꿔 보세요.
+> try: <code>clock.unschedule(tick)</code> 앞에 <code>#</code>을 붙이면 0 다음에 무엇이 나올까요?
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+time_left = 10
+
+def draw():
+    screen.fill("skyblue")
+    screen.draw.text(str(time_left), center=(300, 170), fontsize=150, color="white")
+    if time_left == 0:
+        screen.draw.text("TIME OVER", center=(300, 310), fontsize=70, color="red")
+
+def tick():
+    global time_left
+    time_left -= 1
+    if time_left == 0:
+        clock.unschedule(tick)
+        sounds.over.play()
+
+clock.schedule_interval(tick, 1.0)
+
+pgzrun.go()
+=== 조금 뒤에 한 번
+> say: 고양이를 누르면 웃어요. <code>clock.schedule(normal, 1.0)</code>은 <b>1초 뒤에 딱 한 번</b> normal을 불러서 원래 모습으로 돌려놓아요.
+> keys: 고양이를 마우스로 눌러요
+> try: <code>1.0</code>을 <code>3.0</code>으로 바꾸면 더 오래 웃어요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+cat = Actor("cat", (300, 200))
+
+def draw():
+    screen.fill("mistyrose")
+    cat.draw()
+
+def normal():
+    cat.image = "cat"
+
+def on_mouse_down(pos):
+    if cat.collidepoint(pos):
+        cat.image = "cat_happy"
+        sounds.pop.play()
+        clock.schedule(normal, 1.0)
+
+pgzrun.go()
+=== 도망 다니는 별
+> say: 별이 1초마다 다른 곳으로 도망가요. 도망가기 전에 눌러 보세요!
+> keys: 별을 마우스로 눌러요
+> try: <code>1.0</code>을 <code>0.7</code>로 바꾸면 더 어려워져요.
+> try: 별을 누르자마자 <code>move_star()</code>를 부르게 해 보세요.
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+
+star = Actor("star", (300, 200))
+score = 0
+
+def draw():
+    screen.fill("lightcyan")
+    star.draw()
+    screen.draw.text("Score: " + str(score), (20, 20), fontsize=48, color="navy")
+
+def move_star():
+    star.x = random.randint(30, 570)
+    star.y = random.randint(80, 370)
+
+def on_mouse_down(pos):
+    global score
+    if star.collidepoint(pos):
+        score += 1
+        sounds.coin.play()
+
+clock.schedule_interval(move_star, 1.0)
+
+pgzrun.go()

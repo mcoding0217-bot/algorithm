@@ -1,0 +1,65 @@
+=== 네모와 동그라미
+> say: 네모로 땅을, 동그라미로 해를 그려요. <b>먼저 쓴 것이 뒤에, 나중에 쓴 것이 앞에</b> 보여요.
+> try: 해의 반지름 <code>50</code>을 <code>90</code>으로 키워 보세요.
+> try: 해를 그리는 줄을 <code>screen.fill</code> 바로 위로 옮기면 해가 사라져요. 왜 그럴까요?
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+def draw():
+    screen.fill("skyblue")
+    # 해: 중심 위치, 반지름, 색
+    screen.draw.filled_circle((500, 90), 50, "gold")
+    # 땅: 왼쪽 위 위치와 (너비, 높이)
+    screen.draw.filled_rect(Rect((0, 300), (600, 100)), "lightgreen")
+
+pgzrun.go()
+=== 선과 테두리
+> say: <code>line</code>은 두 점을 잇는 선이에요. <code>circle</code>과 <code>rect</code>는 속을 칠하지 않고 테두리만 그려요.
+> try: 선의 두 점을 바꿔서 X 모양을 만들어 보세요.
+> try: <code>circle</code>을 <code>filled_circle</code>로 바꿔 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+def draw():
+    screen.fill("white")
+    screen.draw.line((50, 50), (550, 50), "red")
+    screen.draw.circle((150, 220), 80, "blue")
+    screen.draw.rect(Rect((330, 140), (180, 160)), "green")
+
+pgzrun.go()
+=== 얼굴 그리기
+> say: 도형을 겹치면 그림이 돼요. 노란 얼굴 위에 눈과 입을 나중에 그렸어요.
+> try: 모자나 코를 그려 보세요.
+> try: 얼굴 색을 <code>(255, 180, 120)</code>처럼 숫자 세 개로 써 보세요. 차례대로 빨강, 초록, 파랑의 양이에요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+def draw():
+    screen.fill("lightcyan")
+    screen.draw.filled_circle((300, 200), 130, "yellow")
+    screen.draw.filled_circle((250, 160), 18, "black")
+    screen.draw.filled_circle((350, 160), 18, "black")
+    screen.draw.filled_rect(Rect((240, 240), (120, 25)), "red")
+
+pgzrun.go()
+=== for로 많이 그리기
+> say: <code>for</code>를 쓰면 똑같은 도형을 여러 개 그릴 수 있어요. x만 <code>i * 60</code>씩 커져요.
+> try: <code>range(10)</code>을 <code>range(5)</code>로 바꿔 보세요.
+> try: <code>200</code>을 <code>i * 40</code>으로 바꾸면 공이 비스듬히 놓여요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+def draw():
+    screen.fill("lavender")
+    for i in range(10):
+        screen.draw.filled_circle((30 + i * 60, 200), 25, "tomato")
+
+pgzrun.go()

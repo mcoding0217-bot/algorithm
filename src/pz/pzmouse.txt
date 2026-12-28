@@ -1,0 +1,88 @@
+=== 누른 곳으로 가기
+> say: 마우스를 누르면 <code>on_mouse_down</code>이 불리고, 누른 위치가 <code>pos</code>에 들어와요. 고양이의 위치를 pos로 바꿔요.
+> keys: 게임 화면을 마우스로 눌러요
+> try: <code>cat.pos = pos</code>를 <code>cat.x = pos[0]</code>으로 바꾸면 옆으로만 움직여요.
+> try: <code>print(pos)</code>를 넣어 어떤 값이 들어오는지 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+cat = Actor("cat", (300, 200))
+
+def draw():
+    screen.fill("skyblue")
+    cat.draw()
+
+def on_mouse_down(pos):
+    cat.pos = pos
+
+pgzrun.go()
+=== 마우스 따라다니기
+> say: <code>on_mouse_move</code>는 마우스가 <b>움직일 때마다</b> 불려요. 그래서 우주선이 마우스를 졸졸 따라와요.
+> keys: 게임 화면 위에서 마우스를 움직여요
+> try: 그림을 <code>"balloon"</code>으로 바꿔 보세요.
+> try: <code>ship.pos = pos</code>를 <code>ship.angle = ship.angle_to(pos) - 90</code>으로 바꾸면 우주선이 마우스를 바라봐요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+ship = Actor("ship", (300, 200))
+
+def draw():
+    screen.fill("lightcyan")
+    ship.draw()
+
+def on_mouse_move(pos):
+    ship.pos = pos
+
+pgzrun.go()
+=== 풍선을 눌렀을까?
+> say: <code>balloon.collidepoint(pos)</code>는 누른 곳이 풍선 <b>안이면 True</b>예요. 풍선을 눌렀을 때만 점수가 올라요.
+> keys: 풍선을 마우스로 눌러요
+> try: 풍선 밖을 눌렀을 때 점수가 1 줄어들게 해 보세요. <code>else:</code>를 쓰면 돼요.
+> try: 풍선이 맞을 때마다 오른쪽으로 30씩 가게 해 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+balloon = Actor("balloon", (300, 200))
+score = 0
+
+def draw():
+    screen.fill("lightyellow")
+    balloon.draw()
+    screen.draw.text("Score: " + str(score), (20, 20), fontsize=48, color="red")
+
+def on_mouse_down(pos):
+    global score
+    if balloon.collidepoint(pos):
+        score += 1
+        sounds.pop.play()
+
+pgzrun.go()
+=== 왼쪽 단추, 오른쪽 단추
+> say: 괄호에 <code>button</code>도 쓰면 <b>어느 단추</b>를 눌렀는지 알 수 있어요. 왼쪽 단추는 커지고 오른쪽 단추는 작아져요.
+> keys: 마우스 왼쪽 단추와 오른쪽 단추를 눌러요
+> try: 커지는 크기 <code>10</code>을 <code>30</code>으로 바꿔 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+size = 50
+
+def draw():
+    screen.fill("mistyrose")
+    screen.draw.filled_circle((300, 200), size, "tomato")
+
+def on_mouse_down(pos, button):
+    global size
+    if button == mouse.LEFT:
+        size += 10
+    if button == mouse.RIGHT and size > 10:
+        size -= 10
+
+pgzrun.go()

@@ -1,0 +1,88 @@
+=== 오른쪽으로 가기
+> say: <code>update</code>는 <b>1초에 60번쯤</b> 저절로 불려요. 한 번 불릴 때마다 x가 2씩 커지니까 별이 오른쪽으로 미끄러져요.
+> try: <code>+= 2</code>를 <code>+= 8</code>로 바꾸면 빨라져요.
+> try: <code>+=</code>를 <code>-=</code>로 바꾸면 어디로 갈까요?
+> try: <code>star.x</code>를 <code>star.y</code>로 바꿔 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+star = Actor("star", (0, 200))
+
+def draw():
+    screen.fill("skyblue")
+    star.draw()
+
+def update():
+    star.x += 2
+
+pgzrun.go()
+=== 끝에 가면 처음으로
+> say: 별이 화면 오른쪽 끝을 넘으면 다시 왼쪽에서 나오게 해요. <code>if</code>로 위치를 물어봐요.
+> try: <code>star.x = 0</code>을 <code>star.x = 300</code>으로 바꿔 보세요.
+> try: <code>star.angle += 5</code>를 update 안에 넣으면 빙글빙글 돌아요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+star = Actor("star", (0, 200))
+
+def draw():
+    screen.fill("skyblue")
+    star.draw()
+
+def update():
+    star.x += 4
+    if star.x > WIDTH:
+        star.x = 0
+
+pgzrun.go()
+=== 벽에 튕기기
+> say: 빠르기를 <code>vx</code>, <code>vy</code>에 담아요. 벽에 닿으면 <b>부호를 반대로</b> 바꿔서 거꾸로 가요. 함수 밖의 변수를 바꾸니까 <code>global</code>을 써요.
+> try: <code>vx = 4</code>를 <code>vx = 10</code>으로 바꿔 보세요.
+> try: <code>global vx, vy</code> 줄을 지우면 어떤 오류가 나는지 읽어 보세요. 읽은 다음 "처음 코드로"를 눌러요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+ball = Actor("ball", (300, 200))
+vx = 4
+vy = 3
+
+def draw():
+    screen.fill("lightyellow")
+    ball.draw()
+
+def update():
+    global vx, vy
+    ball.x += vx
+    ball.y += vy
+    if ball.left < 0 or ball.right > WIDTH:
+        vx = -vx
+    if ball.top < 0 or ball.bottom > HEIGHT:
+        vy = -vy
+
+pgzrun.go()
+=== update를 세어 보기
+> say: <code>update</code>가 몇 번 불렸는지 <code>count</code>로 세어요. 숫자가 60쯤 커질 때마다 1초가 지난 거예요.
+> try: 3초 동안 얼마나 커지는지 세어 보세요. 180쯤 되면 맞아요.
+> try: <code>str(count)</code>를 <code>str(count // 60)</code>으로 바꾸면 무엇이 될까요?
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+count = 0
+
+def draw():
+    screen.fill("lightgreen")
+    screen.draw.text(str(count), center=(300, 200), fontsize=120, color="darkgreen")
+
+def update():
+    global count
+    count += 1
+
+pgzrun.go()

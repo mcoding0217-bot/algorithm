@@ -1,0 +1,145 @@
+=== 빈 게임
+> say: 꼭 필요한 줄만 있어요. 아래의 그림과 명령어를 보면서 하나씩 넣어 봐요.
+> pad: LEFT UP DOWN RIGHT SPACE
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+
+hero = Actor("cat", (300, 200))
+
+def draw():
+    screen.fill("skyblue")
+    hero.draw()
+
+def update():
+    pass
+
+pgzrun.go()
+=== 모으기 틀
+> say: 키로 움직이며 동전을 모두 모으는 틀이에요. 피할 것과 시간을 더해 보세요.
+> keys: ← ↑ ↓ → 키
+> pad: LEFT UP DOWN RIGHT
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+
+hero = Actor("robot", (300, 200))
+coins = []
+for i in range(10):
+    coins.append(Actor("coin", (random.randint(20, 580), random.randint(60, 380))))
+score = 0
+
+def draw():
+    screen.fill("lightgreen")
+    for coin in coins:
+        coin.draw()
+    hero.draw()
+    screen.draw.text("Score: " + str(score), (10, 10), fontsize=40, color="darkgreen")
+
+def update():
+    global score
+    if keyboard.left:
+        hero.x -= 5
+    if keyboard.right:
+        hero.x += 5
+    if keyboard.up:
+        hero.y -= 5
+    if keyboard.down:
+        hero.y += 5
+    for coin in coins[:]:
+        if hero.colliderect(coin):
+            coins.remove(coin)
+            score += 1
+            sounds.coin.play()
+
+pgzrun.go()
+=== 피하기 틀
+> say: 위에서 내려오는 차를 피하는 틀이에요. 오래 버틸수록 점수가 올라요.
+> keys: 마우스를 움직여요
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+
+hero = Actor("cat", (300, 360))
+cars = []
+score = 0
+state = "play"
+
+def draw():
+    screen.fill("lightyellow")
+    for car in cars:
+        car.draw()
+    hero.draw()
+    screen.draw.text("Score: " + str(score), (10, 10), fontsize=40, color="orange")
+    if state == "end":
+        screen.draw.text("GAME OVER", center=(300, 200), fontsize=80, color="red")
+
+def update():
+    global state
+    if state == "end":
+        return
+    for car in cars[:]:
+        car.y += 5
+        if car.top > HEIGHT:
+            cars.remove(car)
+        if car.colliderect(hero):
+            state = "end"
+            sounds.boom.play()
+
+def new_car():
+    global score
+    if state == "play":
+        cars.append(Actor("car", (random.randint(40, 560), -20)))
+        score += 1
+
+def on_mouse_move(pos):
+    if state == "play":
+        hero.x = pos[0]
+
+clock.schedule_interval(new_car, 0.6)
+
+pgzrun.go()
+=== 누르기 틀
+> say: 올라가는 풍선을 눌러 터뜨리는 틀이에요. 놓친 풍선을 세거나 시간을 더해 보세요.
+> keys: 풍선을 마우스로 눌러요
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+
+balloons = []
+score = 0
+
+def draw():
+    screen.fill("skyblue")
+    for b in balloons:
+        b.draw()
+    screen.draw.text("Score: " + str(score), (10, 10), fontsize=40, color="white")
+
+def update():
+    for b in balloons[:]:
+        b.y -= 2
+        if b.bottom < 0:
+            balloons.remove(b)
+
+def new_balloon():
+    balloons.append(Actor("balloon", (random.randint(30, 570), 430)))
+
+def on_mouse_down(pos):
+    global score
+    for b in balloons[:]:
+        if b.collidepoint(pos):
+            balloons.remove(b)
+            score += 1
+            sounds.pop.play()
+
+clock.schedule_interval(new_balloon, 0.7)
+
+pgzrun.go()

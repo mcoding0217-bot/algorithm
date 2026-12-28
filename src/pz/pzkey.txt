@@ -1,0 +1,86 @@
+=== 누르는 동안 움직이기
+> say: <code>keyboard.left</code>는 ← 키를 <b>누르고 있는 동안</b> True예요. update 안에서 물어보니까 계속 움직여요.
+> keys: ← → 키
+> pad: LEFT RIGHT
+> try: <code>5</code>를 <code>12</code>로 바꾸면 더 빨라져요.
+> try: <code>keyboard.left</code>를 <code>keyboard.a</code>로, <code>keyboard.right</code>를 <code>keyboard.d</code>로 바꿔서 A와 D 키로 움직여 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+cat = Actor("cat", (300, 340))
+
+def draw():
+    screen.fill("skyblue")
+    cat.draw()
+
+def update():
+    if keyboard.left:
+        cat.x -= 5
+    if keyboard.right:
+        cat.x += 5
+
+pgzrun.go()
+=== 네 방향과 벽
+> say: 네 방향으로 움직여요. 화면 밖으로 나가려고 하면 <b>끝에 딱 붙여서</b> 못 나가게 막아요.
+> keys: ← ↑ ↓ → 키
+> pad: LEFT UP DOWN RIGHT
+> try: 마지막 네 개의 if를 지우면 물고기가 화면 밖으로 도망가요.
+> try: ←와 ↑를 함께 눌러 보세요. 비스듬히 가요!
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+fish = Actor("fish", (300, 200))
+
+def draw():
+    screen.fill("aquamarine")
+    fish.draw()
+
+def update():
+    if keyboard.left:
+        fish.x -= 4
+    if keyboard.right:
+        fish.x += 4
+    if keyboard.up:
+        fish.y -= 4
+    if keyboard.down:
+        fish.y += 4
+    if fish.left < 0:
+        fish.left = 0
+    if fish.right > WIDTH:
+        fish.right = WIDTH
+    if fish.top < 0:
+        fish.top = 0
+    if fish.bottom > HEIGHT:
+        fish.bottom = HEIGHT
+
+pgzrun.go()
+=== 누를 때 한 번만
+> say: <code>on_key_down</code>은 키를 <b>누르는 순간 딱 한 번</b> 불려요. 스페이스를 누르고 있어도 로봇은 한 칸만 가요. 점프나 총알처럼 한 번씩 하는 일에 써요.
+> keys: 스페이스 키와 R 키
+> pad: SPACE
+> try: <code>40</code>을 <code>100</code>으로 바꿔 보세요.
+> try: ↑ 키로 위로 가는 <code>if key == keys.UP:</code>도 넣어 보세요.
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+robot = Actor("robot", (40, 200))
+
+def draw():
+    screen.fill("lavender")
+    robot.draw()
+    screen.draw.text("SPACE: go   R: reset", (20, 20), fontsize=36, color="purple")
+
+def on_key_down(key):
+    if key == keys.SPACE:
+        robot.x += 40
+        sounds.jump.play()
+    if key == keys.R:
+        robot.x = 40
+
+pgzrun.go()

@@ -1,0 +1,110 @@
+=== 1 막대 움직이기
+> say: 그림 없이 <b>네모(Rect)</b>로 만드는 게임이에요. 막대의 가운데를 마우스의 x에 맞춰요.
+> try: 막대의 너비 <code>100</code>을 바꿔 보세요.
+=== 2 공 튕기기
+> say: 공도 사실은 작은 네모예요. 그릴 때만 동그랗게 그려요. 벽에 닿으면 벽에 딱 붙인 다음 빠르기의 부호를 바꿔요.
+> try: <code>vx</code>와 <code>vy</code>를 다르게 해 보세요.
+=== 3 막대로 받기
+> say: 공이 <b>내려오다가</b> 막대에 닿으면 위로 튕겨요. 놓치면 가운데에서 다시 시작해요.
+> try: <code>and vy > 0</code>을 지우면 공이 막대에 낄 때가 있어요. 왜 그럴까요?
+=== 4 벽돌 쌓기
+> say: <code>for</code> 안의 <code>for</code>로 벽돌 40개를 만들어 리스트에 담아요. 줄마다 색이 달라요.
+> try: 다섯 줄로 늘려 보세요. <code>colors</code>에 색도 하나 더 넣어야 해요.
+=== 5 벽돌 깨기
+> say: 공에 닿은 벽돌을 리스트에서 지우고, 공을 튕겨요. 하나 깨면 <code>break</code>로 멈춰서 한 번에 하나만 깨져요.
+> try: 벽돌 하나에 10점을 주세요.
+=== 6 이기고 지기
+> say: 벽돌을 모두 깨면 이기고, 공을 놓치면 져요. 막대의 끝으로 받으면 공이 비스듬히 튀어요. <b>완성!</b>
+> keys: 마우스를 움직여요. 끝나면 마우스를 눌러 다시 하기
+> try: 목숨을 3개로 만들어 보세요.
+> try: 벽돌이 10개 남으면 공이 빨라지게 해 보세요.
+=== code
+import pgzrun
+
+WIDTH = 600
+HEIGHT = 400
+
+paddle = Rect((250, 370), (100, 14))
+ball = Rect((292, 250), (16, 16)) #@2
+vx = 4 #@2
+vy = 4 #@2
+colors = ["tomato", "orange", "gold", "limegreen"] #@4
+bricks = [] #@4
+score = 0 #@5
+state = "play" #@6
+ #@4
+def make_bricks(): #@4
+    bricks.clear() #@4
+    for row in range(4): #@4
+        for column in range(10): #@4
+            bricks.append(Rect((column * 60 + 2, row * 24 + 50), (56, 20))) #@4
+
+def draw():
+    screen.fill("lightcyan")
+    screen.draw.filled_rect(paddle, "royalblue")
+    for brick in bricks: #@4
+        row = (brick.y - 50) // 24 #@4
+        screen.draw.filled_rect(brick, colors[row]) #@4
+    screen.draw.filled_circle(ball.center, 8, "red") #@2
+    screen.draw.text("Score: " + str(score), (10, 10), fontsize=36, color="navy") #@5
+    if state == "win": #@6
+        screen.draw.text("YOU WIN!", center=(300, 220), fontsize=90, color="orange") #@6
+    if state == "end": #@6
+        screen.draw.text("GAME OVER", center=(300, 220), fontsize=80, color="red") #@6
+    if state != "play": #@6
+        screen.draw.text("click: again", center=(300, 300), fontsize=45, color="navy") #@6
+
+def on_mouse_move(pos):
+    paddle.centerx = pos[0]
+
+def update(): #@2
+    global vx, vy #@2-4
+    global vx, vy, score #@5-5
+    global vx, vy, score, state #@6
+    if state != "play": #@6
+        return #@6
+    ball.x += vx #@2
+    ball.y += vy #@2
+    if ball.left < 0: #@2
+        ball.left = 0 #@2
+        vx = -vx #@2
+    if ball.right > WIDTH: #@2
+        ball.right = WIDTH #@2
+        vx = -vx #@2
+    if ball.top < 0 or ball.bottom > HEIGHT: #@2-2
+        vy = -vy #@2-2
+    if ball.top < 0: #@3
+        vy = -vy #@3
+    if ball.colliderect(paddle) and vy > 0: #@3
+        vy = -vy #@3
+        vx = (ball.centerx - paddle.centerx) // 8 #@6
+        sounds.pop.play() #@3
+    if ball.top > HEIGHT: #@3
+        ball.center = (300, 250) #@3-5
+        state = "end" #@6
+        sounds.over.play() #@6
+ #@5
+    for brick in bricks: #@5
+        if ball.colliderect(brick): #@5
+            bricks.remove(brick) #@5
+            vy = -vy #@5
+            score += 1 #@5
+            sounds.coin.play() #@5
+            break #@5
+    if len(bricks) == 0: #@6
+        state = "win" #@6
+        sounds.win.play() #@6
+ #@2
+def on_mouse_down(pos): #@6
+    global vx, vy, score, state #@6
+    if state != "play": #@6
+        ball.center = (300, 250) #@6
+        vx = 4 #@6
+        vy = 4 #@6
+        score = 0 #@6
+        state = "play" #@6
+        make_bricks() #@6
+ #@6
+make_bricks() #@4
+ #@4
+pgzrun.go()

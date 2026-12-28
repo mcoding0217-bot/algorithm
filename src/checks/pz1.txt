@@ -1,0 +1,250 @@
+f 파이게임 제로를 불러오는 첫 줄을 완성하세요.
+import ____
+
+WIDTH = 600
+HEIGHT = 400
+> ans: pgzrun
+> why: 첫 줄은 언제나 import pgzrun이에요.
+> test: WIDTH == 600
+---
+f 화면 전체를 분홍색으로 칠하세요.
+def draw():
+    screen.____("pink")
+> ans: fill
+> why: fill은 "채우다"라는 뜻이에요.
+> test: px(5, 5) == C("pink")
+---
+c 화면에서 (0, 0)은 어디일까요?
+WIDTH = 600
+HEIGHT = 400
+> opt: 왼쪽 위 ;; 왼쪽 아래 ;; 한가운데
+> ans: 1
+> why: 왼쪽 위가 (0, 0)이고 오른쪽과 아래로 갈수록 커져요.
+---
+o 이 창의 한가운데 x는 얼마일까요?
+WIDTH = 500
+HEIGHT = 300
+> ans: 250
+> why: 너비 500의 절반은 250이에요.
+> test: WIDTH // 2
+---
+f 게임을 시작하는 마지막 줄을 완성하세요.
+import pgzrun
+
+def draw():
+    screen.fill("skyblue")
+
+pgzrun.____()
+> ans: go
+> why: pgzrun.go()가 있어야 게임이 시작돼요.
+> test: True
+---
+f 그리는 함수의 이름을 쓰세요.
+def ____():
+    screen.fill("gold")
+> ans: draw
+> why: draw라는 이름으로 만들면 저절로 불려요.
+> test: px(5, 5) == C("gold")
+---
+e 창의 너비는 600이에요. 글자가 보이지 않아요. 틀린 줄을 찾으세요.
+def draw():
+    screen.fill("skyblue")
+    screen.draw.text("Hi", (700, 100))
+> ans: 3 ;; screen.draw.text("Hi", (100, 100))
+> why: x가 700이면 너비 600인 창의 밖이에요.
+> test: any(px(x, 108) != C("skyblue") for x in range(100, 125))
+---
+f 가운데가 (300, 200)이고 반지름이 60인 빨간 동그라미를 채워서 그리세요.
+def draw():
+    screen.fill("white")
+    screen.draw.____((300, 200), 60, "red")
+> ans: filled_circle
+> why: filled가 붙으면 속까지 칠해요.
+> test: px(300, 200) == C("red")
+---
+o 이 동그라미의 가장 오른쪽 x는 얼마일까요?
+screen.draw.filled_circle((200, 150), 40, "blue")
+> ans: 240
+> why: 가운데 200에서 반지름 40만큼 오른쪽이니까 240이에요.
+> test: 200 + 40
+---
+f 왼쪽 위가 (0, 300)이고 너비 600, 높이 100인 땅을 그리세요.
+def draw():
+    screen.fill("skyblue")
+    screen.draw.filled_rect(____((0, 300), (600, 100)), "green")
+> ans: Rect
+> why: 네모 정보는 Rect로 만들어요. R은 대문자예요.
+> test: px(300, 350) == C("green") and px(300, 290) == C("skyblue")
+---
+o 이 네모의 높이는 얼마일까요?
+r = Rect((50, 20), (200, 80))
+> ans: 80
+> why: 뒤쪽 괄호가 (너비, 높이)예요.
+> test: r.height
+---
+o 이 네모의 아래쪽 끝 y는 얼마일까요?
+r = Rect((50, 20), (200, 80))
+> ans: 100
+> why: 위쪽 끝 20에서 높이 80만큼 내려오면 100이에요.
+> test: r.bottom
+---
+c 무엇이 가장 앞에 보일까요?
+def draw():
+    screen.fill("skyblue")
+    tree.draw()
+    cat.draw()
+    star.draw()
+> opt: 나무 ;; 고양이 ;; 별
+> ans: 3
+> why: 가장 나중에 그린 것이 가장 앞에 보여요.
+---
+e 오류가 나는 줄을 찾으세요.
+def draw():
+    screen.fill("white")
+    screen.draw.circle(300, 200, 50, "red")
+> ans: 3 ;; screen.draw.circle((300, 200), 50, "red")
+> why: 위치 두 숫자를 괄호로 한 번 더 묶어야 해요.
+> test: px(300, 151) == C("red") or px(300, 150) == C("red")
+---
+f 고양이 배우를 만드세요.
+cat = ____("cat", (300, 200))
+
+def draw():
+    cat.draw()
+> ans: Actor
+> why: 배우는 Actor로 만들어요. A는 대문자예요.
+> test: cat.pos == (300, 200)
+---
+f 고양이가 보이게 하세요.
+cat = Actor("cat", (300, 200))
+
+def draw():
+    screen.fill("skyblue")
+    cat.____()
+> ans: draw
+> why: draw 함수 안에서 cat.draw()를 해야 보여요.
+> test: px(300, 200) != C("skyblue")
+---
+c Actor("robot")은 어떤 파일을 쓸까요?
+robot = Actor("robot")
+> opt: images 폴더의 robot.png ;; sounds 폴더의 robot.wav ;; robot.py
+> ans: 1
+> why: 그림은 images 폴더에서 찾아요. 이름만 쓰고 .png는 쓰지 않아요.
+---
+o cat.x는 얼마일까요?
+cat = Actor("cat", (120, 80))
+cat.x = cat.x + 30
+> ans: 150
+> why: 120에 30을 더하면 150이에요.
+> test: int(cat.x)
+---
+f 고양이의 발끝을 땅(y = 300)에 맞추세요.
+cat = Actor("cat")
+cat.____ = 300
+> ans: bottom
+> why: bottom은 아래쪽 끝이에요.
+> test: cat.bottom == 300
+---
+f 우주선을 시계 반대 방향으로 90도 돌리세요.
+ship = Actor("ship", (300, 200))
+ship.____ = 90
+> ans: angle
+> why: angle은 각도예요.
+> test: ship.angle == 90
+---
+f 고양이의 그림을 웃는 얼굴로 바꾸세요.
+cat = Actor("cat")
+cat.____ = "cat_happy"
+> ans: image
+> why: image에 다른 그림 이름을 넣으면 모습이 바뀌어요.
+> test: cat.image == "cat_happy"
+---
+e 오류가 나는 줄을 찾으세요.
+star = Actor("star", (100, 100))
+cat = actor("cat", (300, 200))
+
+def draw():
+    star.draw()
+    cat.draw()
+> ans: 2 ;; cat = Actor("cat", (300, 200))
+> why: Actor는 첫 글자가 대문자예요.
+> test: cat.x == 300
+---
+f 저절로 1초에 60번쯤 불리는 함수의 이름을 쓰세요.
+star = Actor("star", (0, 200))
+
+def ____():
+    star.x += 2
+> ans: update
+> why: update 안에서 위치를 바꾸면 움직여요.
+> test: up(1) ;; star.x == 2
+---
+o update가 10번 불린 다음 star.x는 얼마일까요?
+star = Actor("star", (100, 200))
+
+def update():
+    star.x += 3
+> ans: 130
+> why: 3씩 10번이면 30이에요. 100 + 30 = 130이에요.
+> test: up(10) ;; int(star.x)
+---
+f 풍선이 위로 올라가게 하세요. 기호를 쓰세요.
+balloon = Actor("balloon", (300, 400))
+
+def update():
+    balloon.y ____ 2
+> ans: -=
+> why: 위로 갈수록 y가 작아져요. 그래서 빼요.
+> test: up(5) ;; balloon.y == 390
+---
+f 함수 밖의 count를 바꿀 수 있게 하세요.
+count = 0
+
+def update():
+    ____ count
+    count += 1
+> ans: global
+> why: 함수 밖의 숫자를 바꾸려면 global이 필요해요.
+> test: up(3) ;; count == 3
+---
+o update가 4번 불린 다음 star.x는 얼마일까요?
+star = Actor("star", (580, 200))
+
+def update():
+    star.x += 10
+    if star.x > 600:
+        star.x = 0
+> ans: 10
+> why: 590, 600이 되고, 610은 600보다 커서 0이 돼요. 그다음은 10이에요.
+> test: up(4) ;; int(star.x)
+---
+f 공이 오른쪽 벽에 닿으면 거꾸로 가게 하세요.
+ball = Actor("ball", (570, 200))
+vx = 5
+
+def update():
+    global vx
+    ball.x += vx
+    if ball.right > 600:
+        vx = ____
+> ans: -vx ;; -5 ;; vx * -1 ;; -1 * vx ;; 0 - vx
+> why: 부호를 뒤집으면 반대로 가요.
+> test: up(10) ;; vx == -5
+---
+e 별이 움직이지 않고 게임이 멈춰 버려요. 잘못된 줄을 찾으세요.
+star = Actor("star", (0, 200))
+
+def update():
+    while True:
+        star.x += 2
+> ans: 4 ;; if True:
+> why: update는 저절로 반복돼요. while True를 쓰면 그 안에 갇혀요.
+> test: up(3) ;; star.x == 6
+---
+c 이 별은 어느 쪽으로 움직일까요?
+def update():
+    star.x -= 2
+    star.y += 2
+> opt: 오른쪽 위 ;; 왼쪽 아래 ;; 왼쪽 위
+> ans: 2
+> why: x가 작아지면 왼쪽, y가 커지면 아래쪽이에요.

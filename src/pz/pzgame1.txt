@@ -1,0 +1,106 @@
+=== 1 바구니 놓기
+> say: 빈 창에 바구니를 놓아요. 받는 것은 아래에 있어야 하니까 y를 <b>365</b>로 크게 했어요.
+> try: 배경색을 바꿔 보세요.
+=== 2 움직이기
+> say: ← → 키를 누르는 동안 바구니가 움직여요. 화면 밖으로 나가지 못하게 끝에 붙여요.
+> try: 빠르기 <code>7</code>을 바꿔 보세요. 얼마가 가장 편한가요?
+=== 3 사과 떨어뜨리기
+> say: 사과의 y를 계속 키우면 아래로 떨어져요. 바닥을 지나면 <code>go_up</code> 함수로 <b>위쪽의 아무 곳</b>으로 보내요.
+> try: 사과가 떨어지는 빠르기 <code>4</code>를 바꿔 보세요.
+=== 4 받으면 점수
+> say: 사과가 바구니에 닿으면 점수를 올리고, 소리를 내고, 사과를 위로 보내요. 이제 게임 같아요!
+> try: 사과 하나에 5점을 주세요.
+=== 5 폭탄과 하트
+> say: 폭탄도 떨어뜨려요. <code>go_up</code>을 <b>폭탄에도 그대로</b> 쓸 수 있어요. 폭탄을 받으면 하트가 줄어요.
+> try: 폭탄을 사과보다 천천히 떨어지게 해 보세요.
+=== 6 시간과 다시 하기
+> say: 30초가 지나거나 하트가 없어지면 게임이 끝나요. 스페이스를 누르면 다시 시작해요. <b>완성!</b>
+> try: 바나나 <code>"banana"</code>도 떨어뜨려 보세요. 받으면 3점!
+> try: 점수가 오를수록 사과가 빨라지게 해 보세요. <code>apple.y += 4 + score // 5</code>
+> keys: ← → 키, 끝나면 스페이스 키
+> pad: LEFT RIGHT SPACE
+=== code
+import pgzrun
+import random #@3
+
+WIDTH = 600
+HEIGHT = 400
+
+basket = Actor("basket", (300, 365))
+apple = Actor("apple", (300, 0)) #@3
+bomb = Actor("bomb", (100, -200)) #@5
+score = 0 #@4
+life = 3 #@5
+time_left = 30 #@6
+state = "play" #@6
+
+def draw():
+    screen.fill("skyblue")
+    basket.draw()
+    apple.draw() #@3
+    bomb.draw() #@5
+    screen.draw.text("Score: " + str(score), (10, 10), fontsize=40, color="navy") #@4
+    screen.draw.text("Life: " + str(life), (250, 10), fontsize=40, color="red") #@5
+    screen.draw.text("Time: " + str(time_left), (460, 10), fontsize=40, color="navy") #@6
+    if state == "end": #@6
+        screen.draw.text("GAME OVER", center=(300, 180), fontsize=80, color="red") #@6
+        screen.draw.text("SPACE: again", center=(300, 260), fontsize=45, color="navy") #@6
+
+def go_up(thing): #@3
+    thing.x = random.randint(30, 570) #@3
+    thing.y = -30 #@3
+ #@3
+def update(): #@2
+    global score #@4-4
+    global score, life #@5-5
+    global score, life, state #@6
+    if state == "end": #@6
+        return #@6
+    if keyboard.left: #@2
+        basket.x -= 7 #@2
+    if keyboard.right: #@2
+        basket.x += 7 #@2
+    if basket.left < 0: #@2
+        basket.left = 0 #@2
+    if basket.right > WIDTH: #@2
+        basket.right = WIDTH #@2
+ #@3
+    apple.y += 4 #@3
+    if apple.top > HEIGHT: #@3
+        go_up(apple) #@3
+    if apple.colliderect(basket): #@4
+        score += 1 #@4
+        sounds.coin.play() #@4
+        go_up(apple) #@4
+ #@5
+    bomb.y += 5 #@5
+    if bomb.top > HEIGHT: #@5
+        go_up(bomb) #@5
+    if bomb.colliderect(basket): #@5
+        life -= 1 #@5
+        sounds.boom.play() #@5
+        go_up(bomb) #@5
+        if life == 0: #@6
+            state = "end" #@6
+ #@2
+def tick(): #@6
+    global time_left, state #@6
+    if state == "play": #@6
+        time_left -= 1 #@6
+        if time_left == 0: #@6
+            state = "end" #@6
+            sounds.over.play() #@6
+ #@6
+def on_key_down(key): #@6
+    global score, life, time_left, state #@6
+    if key == keys.SPACE and state == "end": #@6
+        score = 0 #@6
+        life = 3 #@6
+        time_left = 30 #@6
+        state = "play" #@6
+        go_up(apple) #@6
+        go_up(bomb) #@6
+ #@6
+clock.schedule_interval(tick, 1.0) #@6
+ #@6
+pgzrun.go()

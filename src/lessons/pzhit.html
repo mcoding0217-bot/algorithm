@@ -1,0 +1,28 @@
+TITLE: 부딪히기와 점수
+DESC: colliderect로 부딪힘을 알아내고 점수를 올리거나 게임을 끝내는 방법을 배워요.
+LEAD: 별을 먹고, 폭탄을 피하고, 적을 맞히는 일은 모두 <b>"닿았나요?"</b>라는 질문 하나로 만들어요.
+<img class="shot" src="../pgzero/shots/pzhit.png" width="600" height="400" alt="부딪히기와 점수 예제 화면">
+<!--body-->
+<section><h2>네모가 겹치면 닿은 거예요</h2><p>컴퓨터는 그림 모양을 보지 않고 <b>그림을 감싼 네모</b>를 봐요. 두 네모가 조금이라도 겹치면 닿았다고 해요.</p>
+<svg viewBox="0 0 560 170" style="display:block;width:100%;max-width:560px" role="img" aria-label="왼쪽은 네모가 떨어져서 False, 오른쪽은 네모가 겹쳐서 True"><g fill="none" stroke-width="3"><rect x="20" y="30" width="90" height="90" stroke="#1668c7"/><rect x="160" y="50" width="56" height="56" stroke="#e0a100"/><rect x="330" y="30" width="90" height="90" stroke="#1668c7"/><rect x="400" y="80" width="56" height="56" stroke="#e0a100"/></g><image href="../pgzero/images/cat.png" x="20" y="30" width="90" height="90"/><image href="../pgzero/images/star.png" x="160" y="50" width="56" height="56"/><image href="../pgzero/images/cat.png" x="330" y="30" width="90" height="90"/><image href="../pgzero/images/star.png" x="400" y="80" width="56" height="56"/><rect x="400" y="80" width="20" height="40" fill="#ff5c5c" opacity=".6"/><g font-size="20" font-weight="700"><text x="60" y="160" fill="#c93b1c">안 닿음: False</text><text x="340" y="160" fill="#17703a">닿음: True</text></g></svg></section>
+<section><h2>코드 모양 읽기</h2><!--t
+cat.colliderect(star) :: 고양이와 별이 닿았으면 True예요.
+cat.distance_to(star) :: 고양이와 별 사이의 거리예요.
+random.randint(30, 570) :: 30부터 570까지에서 정수 하나를 아무거나 뽑아요. 맨 위에 <code>import random</code>이 필요해요.
+"Score: " + str(score) :: 글자와 숫자를 이어 붙이려면 숫자를 <code>str</code>로 바꿔요.
+game_over = True :: 게임이 끝났다고 표시해요. 이렇게 True와 False로 켜고 끄는 변수를 <b>깃발</b>이라고 해요.
+return :: 함수를 바로 끝내요. 아래의 줄은 실행하지 않아요.
+--></section>
+<section><h2>점수를 얻는 세 가지 일</h2><p>별을 먹었을 때는 늘 이 세 가지를 함께 해요.</p><ol><li><b>점수 올리기</b> <code>score += 1</code></li><li><b>별을 다른 곳으로 옮기기</b>. 안 옮기면 1초에 60점씩 올라요!</li><li><b>소리 내기</b> <code>sounds.coin.play()</code></li></ol></section>
+<section><h2>직접 해 보기</h2><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>점수가 확 올라가는 것</h3><p>닿아 있는 동안 update가 계속 불려서 그래요. 닿자마자 별을 옮겨요.</p>
+<h3>str을 빼먹는 것</h3><p><code>"Score: " + score</code>는 오류가 나요. <code>str(score)</code>라고 써요.</p>
+<h3>import random을 잊는 것</h3><p><code>random</code>을 쓰려면 맨 위에 <code>import random</code>을 써요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['우주선이 외계인에 닿았는지 묻는 코드는?','if ____:\n    life -= 1',['ship.colliderect(ufo)','ship.collidepoint(ufo)','ship + ufo'],0,'배우와 배우는 colliderect로 물어봐요.'],
+['점수가 순식간에 100점이 됐어요. 왜 그럴까요?','def update():\n    global score\n    if cat.colliderect(star):\n        score += 1',['별을 옮기지 않아서','score가 0이라서','star가 작아서'],0,'닿아 있는 동안 1초에 60번쯤 점수가 올라요. 별을 옮겨야 해요.'],
+['오류가 나지 않는 것은? score는 숫자예요.','screen.draw.text(____, (20, 20))',['"Score: " + score','"Score: " + str(score)','Score + score'],1,'숫자를 str로 바꿔서 이어 붙여요.'],
+['game_over가 True이면 bomb은 어떻게 될까요?','def update():\n    if game_over:\n        return\n    bomb.y += 5',['계속 떨어져요','멈춰요','위로 가요'],1,'return에서 함수가 끝나니까 아래 줄은 실행되지 않아요.']],'한 줄씩 천천히 따라가 보세요.');

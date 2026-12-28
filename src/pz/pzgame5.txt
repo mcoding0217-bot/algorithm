@@ -1,0 +1,110 @@
+=== 1 우주선 놓기
+> say: 우주선을 아래쪽 가운데에 놓아요.
+> try: 배경색을 바꿔 보세요.
+=== 2 움직이기
+> say: ← → 키로 움직이고, 화면 끝에서 멈추게 해요. 과일 받기에서 했던 것과 똑같아요!
+> try: 빠르기 <code>6</code>을 바꿔 보세요.
+=== 3 레이저 쏘기
+> say: 스페이스를 누를 때마다 레이저를 만들어 <b>리스트에 넣어요.</b> 우주선 머리(<code>midtop</code>)에서 나와서 위로 올라가요. 화면을 벗어나면 지워요.
+> try: <code>10</code>을 바꿔서 레이저를 빠르게, 느리게 해 보세요.
+=== 4 외계인 내려오기
+> say: 1초마다 외계인을 새로 만들어요. 레이저는 위로, 외계인은 아래로 가요.
+> try: <code>1.0</code>을 <code>0.3</code>으로 바꾸면 와글와글해져요.
+=== 5 맞히기
+> say: 레이저마다 외계인을 하나씩 견주어 봐요. 닿으면 <b>둘 다 지우고</b> 점수를 올려요. 터지는 그림은 0.3초 뒤에 지워요.
+> try: 터지는 그림이 1초 동안 보이게 해 보세요.
+=== 6 하트와 다시 하기
+> say: 외계인이 바닥을 지나가면 하트가 줄어요. 0이 되면 끝나고, 스페이스로 다시 시작해요. <b>완성!</b>
+> keys: ← → 키로 움직이고 스페이스 키로 쏘기
+> pad: LEFT RIGHT SPACE
+> try: 외계인이 우주선에 닿아도 하트가 줄게 해 보세요.
+> try: 레이저를 한 번에 두 개 쏘게 해 보세요. 우주선의 <code>topleft</code>와 <code>topright</code>를 써요.
+=== code
+import pgzrun
+import random #@4
+
+WIDTH = 600
+HEIGHT = 400
+
+ship = Actor("ship", (300, 360))
+lasers = [] #@3
+ufos = [] #@4
+booms = [] #@5
+score = 0 #@5
+life = 3 #@6
+
+def draw():
+    screen.fill("lightskyblue")
+    for laser in lasers: #@3
+        laser.draw() #@3
+    for ufo in ufos: #@4
+        ufo.draw() #@4
+    for boom in booms: #@5
+        boom.draw() #@5
+    ship.draw()
+    screen.draw.text("Score: " + str(score), (10, 10), fontsize=40, color="navy") #@5
+    screen.draw.text("Life: " + str(life), (480, 10), fontsize=40, color="red") #@6
+    if life == 0: #@6
+        screen.draw.text("GAME OVER", center=(300, 180), fontsize=80, color="red") #@6
+        screen.draw.text("SPACE: again", center=(300, 260), fontsize=45, color="navy") #@6
+
+def update(): #@2
+    global score #@5-5
+    global score, life #@6
+    if life == 0: #@6
+        return #@6
+    if keyboard.left and ship.left > 0: #@2
+        ship.x -= 6 #@2
+    if keyboard.right and ship.right < WIDTH: #@2
+        ship.x += 6 #@2
+ #@3
+    for laser in lasers[:]: #@3
+        laser.y -= 10 #@3
+        if laser.bottom < 0: #@3
+            lasers.remove(laser) #@3
+ #@4
+    for ufo in ufos[:]: #@4
+        ufo.y += 2 #@4
+        if ufo.top > HEIGHT: #@4
+            ufos.remove(ufo) #@4
+            life -= 1 #@6
+            if life == 0: #@6
+                sounds.over.play() #@6
+                return #@6
+ #@5
+    for laser in lasers[:]: #@5
+        for ufo in ufos[:]: #@5
+            if laser.colliderect(ufo): #@5
+                lasers.remove(laser) #@5
+                ufos.remove(ufo) #@5
+                booms.append(Actor("boom", ufo.pos)) #@5
+                clock.schedule(remove_boom, 0.3) #@5
+                sounds.boom.play() #@5
+                score += 1 #@5
+                break #@5
+ #@2
+def remove_boom(): #@5
+    booms.pop(0) #@5
+ #@5
+def new_ufo(): #@4
+    ufos.append(Actor("ufo", (random.randint(40, 560), -20))) #@4
+ #@4
+def on_key_down(key): #@3
+    global score, life #@6
+    if key == keys.SPACE: #@3-5
+        lasers.append(Actor("laser", ship.midtop)) #@3-5
+        sounds.laser.play() #@3-5
+    if key != keys.SPACE: #@6
+        return #@6
+    if life == 0: #@6
+        score = 0 #@6
+        life = 3 #@6
+        ufos.clear() #@6
+        lasers.clear() #@6
+    else: #@6
+        lasers.append(Actor("laser", ship.midtop)) #@6
+        sounds.laser.play() #@6
+ #@3
+clock.schedule_interval(new_ufo, 1.0) #@4
+ #@4
+pgzrun.go()

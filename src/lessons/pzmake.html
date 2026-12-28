@@ -1,0 +1,40 @@
+TITLE: 나만의 게임 만들기
+DESC: 배운 명령어를 모아 나만의 게임을 만드는 작업대예요.
+LEAD: 이제 여러분이 게임 만드는 사람이에요! 틀을 하나 골라서 <b>고치고, 더하고, 실행해요.</b>
+<img class="shot" src="../pgzero/shots/pzmake.png" width="600" height="400" alt="나만의 게임 만들기 예제 화면">
+<!--body-->
+<section><h2>게임 만드는 순서</h2><ol><li><b>한 문장으로 정해요.</b> "고양이가 물고기를 먹는 게임"</li><li><b>규칙을 세 가지 적어요.</b> 어떻게 움직이나요? 언제 점수를 얻나요? 언제 끝나나요?</li><li><b>움직이는 것부터 만들어요.</b> 한 가지를 만들 때마다 실행해요.</li><li><b>점수와 끝을 넣어요.</b></li><li><b>친구에게 시켜 봐요.</b> 너무 쉽거나 어려운 곳을 고쳐요.</li></ol></section>
+<section><h2>게임 작업대</h2><p>고친 코드는 이 창을 닫으면 사라져요. 마음에 들면 <b>게임 꾸러미 받기</b>로 꼭 저장해요.</p><div id="t1"></div></section>
+<section><h2>아이디어가 필요해요?</h2><p>단추를 누르면 게임 하나를 골라 줘요.</p><div class="btns"><button class="btn" id="idb">아이디어 뽑기</button></div><p class="big" id="idt" aria-live="polite"></p></section>
+<section><h2>명령어 한눈에 보기</h2><h3>그리기</h3><!--t
+screen.fill("skyblue") :: 화면 칠하기
+screen.draw.text("Hi", (20, 20), fontsize=40, color="red") :: 글자 쓰기
+screen.draw.filled_circle((x, y), 반지름, "red") :: 동그라미
+screen.draw.filled_rect(Rect((x, y), (너비, 높이)), "red") :: 네모
+--><h3>배우</h3><!--t
+cat = Actor("cat", (300, 200)) :: 만들기
+cat.draw() :: 그리기 (draw 안에서)
+cat.x += 5 :: 움직이기 (update 안에서)
+cat.image = "cat_happy" :: 모습 바꾸기
+cat.angle += 5 :: 돌리기
+animate(cat, pos=(100, 100), duration=1) :: 부드럽게 옮기기
+--><h3>입력</h3><!--t
+if keyboard.left: :: 누르는 동안 (update 안에서)
+def on_key_down(key): :: 키를 누르는 순간
+def on_mouse_down(pos): :: 마우스를 누르는 순간
+def on_mouse_move(pos): :: 마우스가 움직일 때
+--><h3>규칙</h3><!--t
+if cat.colliderect(star): :: 배우끼리 닿았나요?
+if cat.collidepoint(pos): :: 마우스로 눌렀나요?
+random.randint(1, 10) :: 아무 숫자 뽑기
+clock.schedule_interval(함수, 1.0) :: 1초마다 부르기
+clock.schedule(함수, 3.0) :: 3초 뒤에 한 번 부르기
+sounds.coin.play() :: 소리 내기
+--></section>
+<section><h2>쓸 수 있는 그림</h2><div class="gal" id="gal"></div><h3>쓸 수 있는 소리</h3><p>눌러서 들어 보세요.</p><div class="btns" id="snds"></div></section>
+<section><h2>안 될 때 살펴보기</h2><div class="scroll"><table><tr><th class="l">이런 일이 생겼어요</th><th class="l">여기를 봐요</th></tr><tr><td class="l">캐릭터가 안 보여요</td><td class="l">draw 안에 <code>이름.draw()</code>가 있나요? 위치가 화면 안인가요?</td></tr><tr><td class="l">키를 눌러도 안 움직여요</td><td class="l">게임 화면을 한 번 눌렀나요? 함수 이름이 <code>update</code>가 맞나요?</td></tr><tr><td class="l">마우스를 눌러도 아무 일이 없어요</td><td class="l">함수 이름이 <code>on_mouse_down</code>이 맞나요?</td></tr><tr><td class="l">점수가 확확 올라요</td><td class="l">닿은 다음 물건을 옮기거나 지웠나요?</td></tr><tr><td class="l">UnboundLocalError</td><td class="l">함수 첫 줄에 <code>global</code>을 썼나요?</td></tr><tr><td class="l">움직인 자국이 남아요</td><td class="l">draw의 첫 줄에 <code>screen.fill</code>이 있나요?</td></tr></table></div></section>
+<!--js-->
+$('gal').innerHTML=Object.entries(PZ.IMGS).map(([n,[w,h]])=>`<div><img src="${PZ.BASE}images/${n}.png?v=${PZ.VER}" alt="" loading="lazy">${n}<small>${w} × ${h}</small></div>`).join('');
+$('snds').innerHTML=PZ.SNDS.map(n=>`<button class="btn b" data-n="${n}">${n}</button>`).join('');$('snds').querySelectorAll('button').forEach(b=>b.onclick=()=>PZ.sound(b.dataset.n));
+const IDEA=['고양이가 바다에서 물고기를 모으고 폭탄을 피하는 게임','풍선이 날아가기 전에 모두 터뜨리는 게임','길을 건너는 로봇이 자동차를 피하는 게임','유령이 가까이 오기 전에 동전 10개를 모으는 게임','우주선이 하늘의 별을 먹으며 점점 빨라지는 게임','떨어지는 하트만 받고 폭탄은 피하는 게임','1초마다 자리를 바꾸는 보석을 찾아 누르는 게임','공룡이 구름 위로 점프해서 올라가는 게임','공 두 개를 막대 하나로 떨어뜨리지 않는 게임','두 사람이 키보드 하나로 동전을 더 많이 모으는 게임'];let ii=-1;
+$('idb').onclick=()=>{let j;do j=Math.floor(Math.random()*IDEA.length);while(j===ii);ii=j;$('idt').textContent=IDEA[j]};

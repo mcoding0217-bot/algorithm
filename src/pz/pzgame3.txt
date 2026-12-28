@@ -1,0 +1,106 @@
+=== 1 땅과 공룡
+> say: 땅의 높이를 <code>GROUND</code>에 적어 두고, 공룡의 발(<code>midbottom</code>)을 땅에 맞춰요.
+> try: <code>GROUND</code>를 <code>250</code>으로 바꾸면 땅과 공룡이 함께 올라가요.
+=== 2 점프하기
+> say: 점프는 <b>위로 가는 빠르기</b> <code>vy</code>로 만들어요. 처음에 -17로 휙 올라가고, 매번 1씩 더하면 느려지다가 다시 떨어져요. 이것이 <b>중력</b>이에요.
+> try: <code>-17</code>을 <code>-22</code>로 바꾸면 더 높이 뛰어요.
+> try: <code>vy += 1</code>을 <code>vy += 0.5</code>로 바꾸면 달에 간 것처럼 뛰어요.
+=== 3 선인장 다가오기
+> say: 공룡은 제자리에 있고 <b>선인장이 왼쪽으로</b> 와요. 그러면 공룡이 달리는 것처럼 보여요!
+> try: 선인장의 빠르기 <code>6</code>을 바꿔 보세요.
+=== 4 부딪히면 끝
+> say: 선인장에 닿으면 <code>state</code>를 <code>"end"</code>로 바꾸고 공룡 그림도 바꿔요. 끝나면 update가 바로 돌아가서 모두 멈춰요.
+> try: 부딪혔을 때 나오는 글자를 바꿔 보세요.
+=== 5 점수와 빠르기
+> say: 선인장 하나를 넘을 때마다 1점이에요. <code>speed</code>도 조금씩 커져서 점점 어려워져요.
+> try: <code>0.3</code>을 <code>1</code>로 바꿔 보세요. 몇 점까지 할 수 있나요?
+=== 6 뛰는 모습과 다시 하기
+> say: 그림 두 장을 번갈아 보여 줘서 달리는 모습을 만들고, 구름도 천천히 흘러가게 해요. <b>완성!</b>
+> keys: 스페이스 키로 점프, 끝나면 스페이스 키로 다시 하기
+> pad: SPACE
+> try: 나무 <code>"tree"</code>를 선인장보다 천천히 지나가게 해 보세요. 멀리 있는 것처럼 보여요.
+> try: ↓ 키를 누르면 빨리 떨어지게 해 보세요. <code>if keyboard.down: vy += 2</code>
+=== code
+import pgzrun
+import random #@3
+
+WIDTH = 600
+HEIGHT = 400
+GROUND = 320
+
+dino = Actor("dino1", midbottom=(100, GROUND))
+cactus = Actor("cactus", midbottom=(700, GROUND)) #@3
+cloud = Actor("cloud", (400, 80)) #@6
+vy = 0 #@2
+speed = 6 #@5
+score = 0 #@5
+state = "play" #@4
+
+def draw():
+    screen.fill("skyblue")
+    cloud.draw() #@6
+    screen.draw.filled_rect(Rect((0, GROUND), (WIDTH, 80)), "sandybrown")
+    cactus.draw() #@3
+    dino.draw()
+    screen.draw.text("Score: " + str(score), (20, 20), fontsize=44, color="navy") #@5
+    if state == "end": #@4
+        screen.draw.text("OUCH!", center=(300, 150), fontsize=90, color="red") #@4
+        screen.draw.text("SPACE: again", center=(300, 230), fontsize=45, color="navy") #@6
+
+def update(): #@2
+    global vy #@2-3
+    global vy, state #@4-4
+    global vy, state, speed, score #@5
+    if state == "end": #@4
+        return #@4
+    dino.y += vy #@2
+    vy += 1 #@2
+    if dino.bottom >= GROUND: #@2
+        dino.bottom = GROUND #@2
+        vy = 0 #@2
+ #@3
+    cactus.x -= 6 #@3-4
+    cactus.x -= speed #@5
+    if cactus.right < 0: #@3
+        cactus.x = WIDTH + random.randint(50, 300) #@3
+        score += 1 #@5
+        speed += 0.3 #@5
+ #@4
+    if dino.colliderect(cactus): #@4
+        state = "end" #@4
+        dino.image = "dino_hit" #@4
+        sounds.boom.play() #@4
+ #@6
+    cloud.x -= 1 #@6
+    if cloud.right < 0: #@6
+        cloud.left = WIDTH #@6
+ #@2
+def walk(): #@6
+    if state == "play": #@6
+        if dino.image == "dino1": #@6
+            dino.image = "dino2" #@6
+        else: #@6
+            dino.image = "dino1" #@6
+ #@6
+def on_key_down(key): #@2
+    global vy #@2-5
+    global vy, state, speed, score #@6
+    if key == keys.SPACE and dino.bottom >= GROUND: #@2-5
+        vy = -17 #@2-5
+        sounds.jump.play() #@2-5
+    if key != keys.SPACE: #@6
+        return #@6
+    if state == "end": #@6
+        state = "play" #@6
+        score = 0 #@6
+        speed = 6 #@6
+        vy = 0 #@6
+        dino.image = "dino1" #@6
+        cactus.x = 700 #@6
+    elif dino.bottom >= GROUND: #@6
+        vy = -17 #@6
+        sounds.jump.play() #@6
+ #@2
+clock.schedule_interval(walk, 0.1) #@6
+ #@6
+pgzrun.go()
