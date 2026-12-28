@@ -3,20 +3,26 @@ import hashlib, html, json, pathlib, re
 R = pathlib.Path(__file__).resolve().parent; S = R / "src"
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
-# 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-MENU = (("algo", "알고리즘"), ("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
+# 모든 페이지 위쪽의 메뉴 3개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
+TOP = (("cpp", "C++언어"), ("python", "파이썬"), ("algo", "알고리즘"))
+# C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
+MENU = (("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
         ("string", "string"), ("check5", "확인문제 5"), ("function", "함수"), ("check6", "확인문제 6"), ("recursion", "재귀함수"), ("check7", "확인문제 7"),
         ("struct", "구조체"), ("check8", "확인문제 8"), ("pointer", "포인터"), ("check9", "확인문제 9"))
+def links(items, up, on):
+    return "".join(f'<a href="{up}{k}/"{" class=ck" if k[:5] == "check" else ""}{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in items)
 def menu(up, on):
-    return '<nav class="menu" aria-label="메뉴">' + "".join(f'<a href="{up}{"" if k == "algo" else k + "/"}"{" class=ck" if k[:5] == "check" else ""}{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in MENU) + "</nav>"
+    sub = on in dict(MENU)
+    return f'<nav class="menu" aria-label="메뉴">{links(TOP, up, "cpp" if sub else on)}</nav>' + (f'<nav class="menu sub" aria-label="C++언어 메뉴">{links(MENU, up, on)}</nav>' if sub else "")
 def make(src, out, code="", nav=menu("../", "algo")):
     t = rd(src)
     c = re.sub(r"(//.*)", r'<span class="c">\1</span>', html.escape(code, quote=False)).rstrip()
-    for k, v in {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip(), "WHEEL": rd("wheel.js"), "CODE": c, "MENU": nav}.items():
+    for k, v in {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip(), "WHEEL": rd("wheel.js"), "CODE": c, "MENU": nav, "COUNT": str(rd("algo.html").count("<li><a href="))}.items():
         t = t.replace("{{" + k + "}}", v)
     out.parent.mkdir(exist_ok=True); out.write_text(t, encoding="utf-8", newline="\n")
-make("index.html", R / "index.html", nav=menu("./", "algo"))
+make("algo.html", R / "algo" / "index.html")
+make("index.html", R / "index.html")
 make("array.html", R / "array" / "index.html", nav=menu("../", "array"))
 make("array2.html", R / "array2" / "index.html", nav=menu("../", "array2"))
 make("2725.html", R / "2725" / "index.html", rd("2725.cpp"))
@@ -43,8 +49,8 @@ for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 151
 # 문법 학습 페이지: src/lessons/<이름>.html. 첫 3줄 TITLE/DESC/LEAD, 그림, <!--body-->, 본문(section마다 h2), <!--js-->
 NAMES = dict(MENU)
 def nextlink(name):
-    at = [k for k, _ in MENU].index(name); k, n = (MENU[at + 1:] or MENU)[0]
-    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{"" if k == "algo" else k + "/"}">{n}{" 문제 풀러 가기" if k == "algo" else " 풀기" if k[:5] == "check" else " 배우기"}</a>'
+    at = [k for k, _ in MENU].index(name); k, n = (MENU[at + 1:] or TOP[-1:])[0]
+    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 문제 풀러 가기" if k == "algo" else " 풀기" if k[:5] == "check" else " 배우기"}</a>'
 def lesson(name):
     head = rd(f"lessons/{name}.html").split("\n", 3)
     hero, rest = head[3].split("<!--body-->"); body, js = rest.split("<!--js-->")
@@ -81,6 +87,19 @@ def check(no, *topics):
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("check.html")), encoding="utf-8", newline="\n")
 for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (4, "array2"), (5, "string"), (6, "function"), (7, "recursion"), (8, "struct"), (9, "pointer")): check(*a)
+
+# C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
+INTRO = {"cout": "화면에 출력하기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
+         "for2": "반복 안에서 또 반복하기", "array": "한 줄로 놓인 상자에 저장하기", "array2": "표 모양 상자에 저장하기", "string": "단어와 문장 다루기", "function": "일을 맡아 하는 기계 만들기",
+         "recursion": "자기를 다시 부르는 함수", "struct": "여러 값을 카드 한 장에 묶기", "pointer": "주소를 적어 두고 찾아가기"}
+cards, since = "", []
+for k, n in MENU:
+    if k[:5] == "check": d = ", ".join(since) + " 30문제"; since = []
+    else: d = INTRO[k]; since.append(n)
+    cards += f'<li><a href="../{k}/"{" class=ck" if k[:5] == "check" else ""}><h2>{n}</h2><p>{d}</p></a></li>'
+for name in ("cpp", "python"):
+    make(f"{name}.html", R / name / "index.html", nav=menu("../", name))
+f = R / "cpp" / "index.html"; f.write_text(f.read_text(encoding="utf-8").replace("{{CARDS}}", cards), encoding="utf-8", newline="\n")
 
 # 브라우저가 예전 페이지를 10분쯤 기억해서 메뉴가 옛날 모습으로 보이는 일을 막는다.
 # 사이트 안의 링크마다 판 번호를 붙이면, 내용을 고칠 때마다 번호가 바뀌어 새 페이지를 받아 온다.

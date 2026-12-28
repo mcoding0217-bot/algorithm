@@ -18,8 +18,9 @@ a{color:#0b5cad}
 .brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
 .menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
 .menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
-@media(max-width:520px){.menu{gap:6px}.menu a{font-size:15px;padding:11px 10px}}
-.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current]{background:var(--cw);color:#fff}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{padding:11px 18px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
 .toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
 .toc a:hover{background:var(--goal)}
@@ -98,8 +99,8 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 [hidden]{display:none!important}
 .yes{color:#17703a}.nope{color:#a32c10}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=1b47e65a">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../?v=1b47e65a">알고리즘</a><a href="../cout/?v=1b47e65a">cout</a><a href="../cin/?v=1b47e65a" aria-current="true">cin</a><a href="../if/?v=1b47e65a">if</a><a href="../for/?v=1b47e65a">for</a><a href="../while/?v=1b47e65a">while</a><a href="../check1/?v=1b47e65a" class=ck>확인문제 1</a><a href="../for2/?v=1b47e65a">다중 for</a><a href="../check2/?v=1b47e65a" class=ck>확인문제 2</a><a href="../array/?v=1b47e65a">1차원 배열</a><a href="../check3/?v=1b47e65a" class=ck>확인문제 3</a><a href="../array2/?v=1b47e65a">2차원 배열</a><a href="../check4/?v=1b47e65a" class=ck>확인문제 4</a><a href="../string/?v=1b47e65a">string</a><a href="../check5/?v=1b47e65a" class=ck>확인문제 5</a><a href="../function/?v=1b47e65a">함수</a><a href="../check6/?v=1b47e65a" class=ck>확인문제 6</a><a href="../recursion/?v=1b47e65a">재귀함수</a><a href="../check7/?v=1b47e65a" class=ck>확인문제 7</a><a href="../struct/?v=1b47e65a">구조체</a><a href="../check8/?v=1b47e65a" class=ck>확인문제 8</a><a href="../pointer/?v=1b47e65a">포인터</a><a href="../check9/?v=1b47e65a" class=ck>확인문제 9</a></nav>
+<a class="brand" href="../?v=fe1c0aa4">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=fe1c0aa4" aria-current="true">C++언어</a><a href="../python/?v=fe1c0aa4">파이썬</a><a href="../algo/?v=fe1c0aa4">알고리즘</a></nav><nav class="menu sub" aria-label="C++언어 메뉴"><a href="../cout/?v=fe1c0aa4">cout</a><a href="../cin/?v=fe1c0aa4" aria-current="true">cin</a><a href="../if/?v=fe1c0aa4">if</a><a href="../for/?v=fe1c0aa4">for</a><a href="../while/?v=fe1c0aa4">while</a><a href="../check1/?v=fe1c0aa4" class=ck>확인문제 1</a><a href="../for2/?v=fe1c0aa4">다중 for</a><a href="../check2/?v=fe1c0aa4" class=ck>확인문제 2</a><a href="../array/?v=fe1c0aa4">1차원 배열</a><a href="../check3/?v=fe1c0aa4" class=ck>확인문제 3</a><a href="../array2/?v=fe1c0aa4">2차원 배열</a><a href="../check4/?v=fe1c0aa4" class=ck>확인문제 4</a><a href="../string/?v=fe1c0aa4">string</a><a href="../check5/?v=fe1c0aa4" class=ck>확인문제 5</a><a href="../function/?v=fe1c0aa4">함수</a><a href="../check6/?v=fe1c0aa4" class=ck>확인문제 6</a><a href="../recursion/?v=fe1c0aa4">재귀함수</a><a href="../check7/?v=fe1c0aa4" class=ck>확인문제 7</a><a href="../struct/?v=fe1c0aa4">구조체</a><a href="../check8/?v=fe1c0aa4" class=ck>확인문제 8</a><a href="../pointer/?v=fe1c0aa4">포인터</a><a href="../check9/?v=fe1c0aa4" class=ck>확인문제 9</a></nav>
 <header class="hero"><div><h1>cin</h1><p style="margin-top:12px">cin은 <b>입력을 받아 변수에 넣는 명령</b>이에요. "씨인"이라고 읽어요. 컴퓨터가 우리 말을 듣는 귀예요.</p></div>
 <div class="hv"><pre><code>int a;
 cin >> a;</code></pre><p class="lb">7을 입력하면</p><div class="vb"><div class="now"><b>7</b><small>a</small></div></div></div></header>
@@ -124,7 +125,7 @@ cin &gt;&gt; a &gt;&gt; b;</code></pre>
 <h3>쉼표로 이어 쓰는 것</h3><p><code>cin &gt;&gt; a, b;</code>라고 쓰면 b에는 들어가지 않아요. <code>cin &gt;&gt; a &gt;&gt; b;</code>가 맞아요.</p>
 <div class="note"><b>정올 문제에서는 안내 글을 출력하지 않아요.</b><br>"숫자를 입력하세요" 같은 글도 출력에 들어가서 틀린 답이 돼요.</div></section>
 <section id="s6"><h2>6. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
-<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../if/?v=1b47e65a">if 배우기</a></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../if/?v=fe1c0aa4">if 배우기</a></div></section>
 </div>
 <script>
 const $=i=>document.getElementById(i);

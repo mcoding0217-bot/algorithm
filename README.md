@@ -2,10 +2,12 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-- `cout/` `cin/` `if/` `for/` `while/` `for2/` `string/` `function/` `recursion/` `struct/` `pointer/`: C++ 문법 배우기 (메뉴)
+위쪽 메뉴는 C++언어(`cpp/`), 파이썬(`python/`, 준비 중), 알고리즘(`algo/`, 문제 목록) 3개예요.
+
+- `cout/` `cin/` `if/` `for/` `while/` `for2/` `string/` `function/` `recursion/` `struct/` `pointer/`: C++ 문법 배우기 (C++언어 메뉴)
 - `check1/`~`check9/`: 확인문제 30개씩 (내용은 `src/checks/`)
-- `array/`: 1차원 배열 배우기 (메뉴)
-- `array2/`: 2차원 배열 배우기 (메뉴)
+- `array/`: 1차원 배열 배우기 (C++언어 메뉴)
+- `array2/`: 2차원 배열 배우기 (C++언어 메뉴)
 - `2725/`: 정올 2725 복불복
 - `1664/`: 확률게임 (정올 1664 복불복)
 - `1116/`: 정올 1116 최댓값
