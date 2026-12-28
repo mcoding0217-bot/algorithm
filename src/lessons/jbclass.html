@@ -1,0 +1,45 @@
+TITLE: 자바스크립트 클래스
+DESC: 자바스크립트 클래스로 여러 값과 할 일을 하나로 묶는 과정을 보여 줘요.
+LEAD: 클래스는 <b>여러 값과 할 일을 하나로 묶는 틀</b>이에요. 붕어빵 틀 하나로 붕어빵을 여러 개 만드는 것과 같아요.
+<svg viewBox="0 0 300 180" style="display:block;width:100%" aria-hidden="true"><rect x="80" y="8" width="140" height="56" rx="14" fill="#1668c7"/><path d="M130 66L80 100M170 66l50 34" stroke="#1c2b3a" stroke-width="4"/><rect x="14" y="102" width="124" height="70" rx="14" fill="#ffd84d"/><rect x="162" y="102" width="124" height="70" rx="14" fill="#bfe6cb"/><g font-size="18" font-weight="700" text-anchor="middle" fill="#1c2b3a"><text x="150" y="43" fill="#fff" font-size="22">Pet 틀</text><text x="76" y="132">코코</text><text x="76" y="158">3살</text><text x="224" y="132">나비</text><text x="224" y="158">5살</text></g></svg>
+<!--body-->
+<section><h2>클래스가 뭐예요?</h2><p>앞에서 배운 객체를 강아지 100마리만큼 만든다고 생각해 봐요. 매번 이름표를 똑같이 쓰면 힘들고 틀리기도 쉬워요. 클래스로 <b>틀을 한 번</b> 만들어 두면 똑같은 모양의 객체를 쉽게 찍어 낼 수 있어요.</p>
+<div class="note"><b>틀과 만든 것은 달라요.</b><br><b>클래스</b>는 틀이고, 틀로 찍어 낸 하나하나가 <b>객체</b>예요. 틀 하나로 객체를 몇 개든 만들 수 있어요.</div></section>
+<section><h2>명령어 하나씩 알아보기</h2><pre><code>class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+  birthday() {
+    this.age++;
+  }
+}
+
+const p = new Pet("코코", 3);
+p.birthday();
+console.log(p.name, p.age);</code></pre>
+<!--k
+class 이름 { } :: <b>틀을 만들어요.</b> 이름은 대문자로 시작해요. :: 괄호가 없어요. 중괄호 안에 할 일들을 써요 :: class Pet { } :: Pet이라는 틀이 생겨요 :: js
+constructor(재료) { } :: 객체를 만들 때 <b>저절로 실행되는</b> 함수예요. 처음 값을 넣는 일을 해요. :: 재료: 만들 때 넣어 줄 값 :: class Pet { constructor(name) { this.name = name; } } :: 만들 때 이름을 넣을 수 있어요 :: js
+this :: <b>"나 자신"</b>이라는 뜻이에요. 지금 일하는 객체를 가리켜요. :: 괄호가 없어요. 뒤에 점을 찍고 이름표를 써요 :: this.name = name; :: 받은 이름을 내 name 칸에 넣어요 :: js
+new 이름(재료) :: 틀로 <b>새 객체를 찍어 내요.</b> new를 꼭 써요. :: 재료: constructor가 받을 값 :: class Pet { constructor(name) { this.name = name; } } const p = new Pet("코코"); console.log(p.name); :: 코코 :: js
+메서드() { } :: 클래스 안에 넣는 <b>할 일</b>이에요. function이라고 쓰지 않아요. 부를 때는 점을 찍어요. :: 재료가 없으면 비워 둬요 :: class Pet { hi() { console.log("멍멍"); } } const p = new Pet(); p.hi(); :: 멍멍 :: js
+--></section>
+<section><h2>직접 만들어 보기</h2><p>이름과 나이를 바꾸어 객체를 만들어 보세요.</p>
+<div class="ctl"><label style="width:160px">이름<input id="ya" value="코코" maxlength="8"></label><label>나이<input id="yb" type="number" value="3"></label></div><pre><code id="yc"></code></pre><div class="fr top" style="margin-top:12px;max-width:340px"><p>p 객체</p><div class="vb" id="yv"></div></div><p class="err" id="yd" role="alert"></p></section>
+<section><h2>객체를 만들고 쓰는 과정</h2><p>파란 테두리가 지금 일하는 곳이에요. 객체는 카드 모양으로 보여 줘요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>new를 빼먹는 것</h3><p><code>Pet("코코", 3)</code>은 오류예요. <code>new Pet("코코", 3)</code>이라고 써요.</p>
+<h3>this를 빼먹는 것</h3><p>클래스 안에서 <code>age++</code>라고 쓰면 내 나이를 찾지 못해요. <code>this.age++</code>라고 써요.</p>
+<h3>constructor의 철자</h3><p>철자가 하나라도 다르면 만들 때 실행되지 않아서 값이 <code>undefined</code>가 돼요.</p>
+<h3>b = a로 복사했다고 생각하는 것</h3><p><code>const b = a;</code>는 새로 만드는 것이 아니에요. <b>같은 객체에 이름이 두 개</b> 생기는 것이라서 b를 바꾸면 a도 바뀌어 보여요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const yw=()=>{const a=$('ya').value.trim(),b=$('yb').value;if(!/^[A-Za-z가-힣]{1,8}$/.test(a)||!/^\d{1,2}$/.test(b)){$('yd').textContent='이름은 한글이나 영어로 8글자까지, 나이는 0부터 99까지 써 주세요.';return}$('yd').textContent='';$('yc').textContent=`const p = new Pet("${a}", ${+b});\nconsole.log(p.name);\nconsole.log(p.age);`;$('yv').innerHTML=`<div><b>"${a}"</b><small>.name</small></div><div><b>${+b}</b><small>.age</small></div>`};['ya','yb'].forEach(i=>$(i).oninput=yw);yw();
+quiz([
+['무엇이 출력될까요?','class Pet {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n}\nconst p = new Pet("모모", 7);\nconsole.log(p.age);',['모모','7','age'],1,'p의 age 칸에는 7이 들어 있어요.',''],
+['객체를 만들 때 저절로 실행되는 함수는?','class Pet {\n  ____(name) {\n    this.name = name;\n  }\n}',['constructor','this','start'],0,'constructor는 "만드는 사람"이라는 뜻이에요.',null],
+['무엇이 출력될까요?','class Pet {\n  constructor(age) {\n    this.age = age;\n  }\n}\nconst a = new Pet(1);\nconst b = new Pet(2);\na.age = 9;\nconsole.log(b.age);',['9','2','1'],1,'a와 b는 따로 만든 객체예요. a를 바꿔도 b는 그대로예요.',''],
+['this는 무슨 뜻일까요?','birthday() {\n  this.age++;\n}',['틀의 이름','나 자신(지금 일하는 객체)','돌려줄 값'],1,'p.birthday()라고 부르면 this는 p예요.',null],
+['무엇이 출력될까요?','class Pet {\n  constructor(age) {\n    this.age = age;\n  }\n}\nconst a = new Pet(1);\nconst b = a;\nb.age = 5;\nconsole.log(a.age);',['1','5','undefined'],1,'const b = a는 같은 객체에 이름을 하나 더 붙인 거예요.','']],'어느 객체의 칸인지 살펴보세요.');

@@ -1,0 +1,69 @@
+=== 1부터 n까지
+> inp: 4
+> ask: 0부터 8까지의 정수 1개
+> check: ints(1,0,8)
+const n = Number(prompt());
+//> 숫자 <b>${eul(n)}</b> 받아서 n에 넣어요.
+let i = 1;
+//> i를 1로 시작해요.
+while (i <= n) {
+  //> ${iga(i)} ${n} 이하인가요? ${yn(true)}이에요. 안으로 들어가요.
+  console.log(i);
+  //> ${eul(i)} 보여 줘요.
+  i++;
+  //> i를 1 키워서 <b>${iga(i)}</b> 됐어요. 다시 while로 올라가요.
+}
+//@while| ${iga(i)} ${n} 이하인가요? ${yn(false)}이에요. 반복이 끝나요.
+console.log("끝");
+//> 반복 밖의 줄을 실행해요.
+=== 0이 나올 때까지 더하기
+> inp: 5\n8\n2\n0
+> ask: -99부터 99까지의 정수를 한 줄에 하나씩 8개까지, 마지막은 0
+> rows: t=>t.map(()=>1).join()
+> check: t=>t.length>=1&&t.length<=8&&t.every(v=>/^-?\d{1,2}$/.test(v))&&t.findIndex(v=>+v===0)===t.length-1?'':'-99부터 99까지의 정수를 8개까지 쓰고, 마지막 줄에만 0을 써 주세요.'
+let sum = 0;
+//> 더한 값을 모을 sum을 0으로 시작해요.
+while (true) {
+  //> 언제나 참이라서 또 들어가요.
+  const n = Number(prompt());
+  //> 다음 줄의 수 <b>${eul(n)}</b> 받아요.
+  //< n이 0인가요? ${yn(n === 0)}이에요.${n ? ' break를 건너뛰어요.' : ''}
+  if (n === 0) {
+    //@break| break를 만나서 반복 <b>밖으로 바로 나가요.</b>
+    break;
+  }
+  sum += n;
+  //> ${sum - n} + ${pn(n)} = <b>${sum}</b>. sum에 모아 둬요.
+}
+console.log(sum);
+//> 모두 더한 값 <b>${eul(sum)}</b> 보여 줘요.
+=== 반으로 나누기
+> inp: 20
+> ask: 1부터 999까지의 정수 1개
+> check: ints(1,1,999)
+let n = Number(prompt());
+//> 숫자 <b>${eul(n)}</b> 받아서 n에 넣어요. 바뀔 거라서 let이에요.
+let count = 0;
+//> 몇 번 나누었는지 셀 count를 0으로 시작해요.
+while (n > 1) {
+  //> ${eun(n)} 1보다 커요. ${yn(true)}이에요.
+  n = Math.floor(n / 2);
+  //> 반으로 나누고 소수점 아래를 버려요. <b>${iga(n)}</b> 됐어요.
+  count++;
+  //> 센 수가 <b>${iga(count)}</b> 됐어요.
+}
+//@while| n이 1이에요. 1보다 크지 않아서 ${yn(false)}이에요. 끝나요.
+console.log(count);
+//> 모두 <b>${count}번</b> 나누었어요.
+=== run
+> try: 처음 돈을 바꿔 보세요.
+> try: 하루에 두 배가 아니라 세 배씩 늘어나게 해 보세요.
+> try: <code>day++;</code>를 지우면 결과가 어떻게 될까요?
+let money = 100;
+let day = 1;
+while (money < 10000) {
+  money = money * 2;
+  day++;
+  console.log(day + "일째: " + money + "원");
+}
+console.log("만 원을 넘었어요!");

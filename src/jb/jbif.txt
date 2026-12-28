@@ -1,0 +1,62 @@
+=== 짝수와 홀수
+> inp: 7
+> ask: 0부터 999까지의 정수 1개
+> check: ints(1,0,999)
+const n = Number(prompt());
+//> 숫자 <b>${eul(n)}</b> 받아서 n에 넣어요.
+//< ${eul(n)} 2로 나눈 나머지는 ${n % 2}. 0과 같은지 물어보면 ${yn(n % 2 === 0)}이에요. ${n % 2 ? 'else로 가요.' : '안으로 들어가요.'}
+if (n % 2 === 0) {
+  console.log("짝수");
+  //> 짝수라서 <b>짝수</b>를 보여 줘요. else는 건너뛰어요.
+} else {
+  console.log("홀수");
+  //> 나머지가 0이 아니라서 <b>홀수</b>를 보여 줘요.
+}
+console.log("끝");
+//> 중괄호 밖의 줄이라서 <b>언제나</b> 실행해요.
+=== 점수에 따라 나누기
+> inp: 85
+> ask: 0부터 100까지의 정수 1개
+> check: ints(1,0,100)
+const n = Number(prompt());
+//> 숫자 <b>${eul(n)}</b> 받아서 n에 넣어요.
+//< ${iga(n)} 90 이상인가요? ${yn(n >= 90)}이에요.${n >= 90 ? '' : ' else if로 가요.'}
+if (n >= 90) {
+  console.log("A");
+  //> A를 보여 주고 나머지는 모두 건너뛰어요.
+} else if (n >= 80) {
+  //> ${iga(n)} 80 이상인가요? ${yn(true)}이에요.
+  console.log("B");
+  //> B를 보여 주고 else는 건너뛰어요.
+} else {
+  //@else if| ${iga(n)} 80 이상인가요? ${yn(false)}이에요. else로 가요.
+  console.log("C");
+  //> 모두 거짓이라서 C를 보여 줘요.
+}
+=== 두 조건을 함께
+> inp: 13
+> ask: 0부터 99까지의 정수 1개
+> check: ints(1,0,99)
+const n = Number(prompt());
+//> 숫자 <b>${eul(n)}</b> 받아서 n에 넣어요.
+//< 10 이상인가요? ${n >= 10 ? '네.' : '아니요.'} 19 이하인가요? ${n <= 19 ? '네.' : '아니요.'} &&는 <b>둘 다</b> 맞아야 해요. 그래서 ${yn(n >= 10 && n <= 19)}이에요.
+if (n >= 10 && n <= 19) {
+  console.log("십몇이에요");
+  //> 안으로 들어와서 보여 줘요.
+} else {
+  console.log("아니에요");
+  //> else의 일을 해요.
+}
+=== run
+> try: 입력 데이터를 7, 13, 20으로 바꿔 가며 실행해 보세요.
+> try: 65살 이상도 무료가 되게 <code>||</code>를 써 보세요.
+> try: <code>else if</code>를 하나 더 넣어 보세요.
+> in: 10
+const age = Number(prompt());
+if (age < 8) {
+  console.log("무료예요");
+} else if (age < 20) {
+  console.log("1000원이에요");
+} else {
+  console.log("2000원이에요");
+}

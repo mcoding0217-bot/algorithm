@@ -1,0 +1,277 @@
+f 함수를 만드는 말을 쓰세요.
+____ hi() {
+  console.log("안녕");
+}
+hi();
+> out: 안녕
+> ans: function
+> why: function은 "기능, 함수"라는 뜻이에요.
+---
+o
+function hi() {
+  console.log("hi");
+}
+hi();
+hi();
+> ans: hi\nhi
+> why: 두 번 불러서 두 번 나와요.
+---
+c 이 코드를 실행하면 무엇이 나올까요?
+function hi() {
+  console.log("hi");
+}
+> opt: hi ;; 아무것도 안 나와요 ;; 오류
+> ans: 2
+> why: 만들기만 하고 부르지 않았어요.
+---
+o
+function f(n) {
+  return n + 10;
+}
+console.log(f(5));
+> ans: 15
+> why: n에 5가 들어가서 15를 돌려줘요.
+---
+f 값을 돌려주는 말을 쓰세요.
+function add(a, b) {
+  ____ a + b;
+}
+console.log(add(2, 6));
+> out: 8
+> ans: return
+> why: return은 "돌려주다"라는 뜻이에요.
+---
+o
+function f(a, b) {
+  return a * b;
+}
+console.log(f(3, 7));
+> ans: 21
+> why: a에 3, b에 7이 들어가요.
+---
+o
+function f(a, b) {
+  return a - b;
+}
+console.log(f(4, 10));
+> ans: -6
+> why: 넣은 차례대로 들어가요. 4 - 10 = -6이에요.
+---
+e 틀린 줄을 찾으세요. 9가 나와야 해요.
+function plus(a, b) {
+  a + b;
+}
+console.log(plus(4, 5));
+> out: 9
+> ans: 2 ;; return a + b;
+> why: return이 없으면 아무것도 돌려주지 않아서 undefined가 나와요.
+---
+f 함수를 불러서 안녕이 나오게 하세요.
+function hi() {
+  console.log("안녕");
+}
+____;
+> out: 안녕
+> ans: hi()
+> why: 이름 뒤에 괄호를 붙여야 불러요.
+---
+o
+function f(n) {
+  if (n >= 60) {
+    return "합격";
+  }
+  return "다시";
+}
+console.log(f(75));
+> ans: 합격
+> why: return을 만나면 함수가 바로 끝나요.
+---
+o
+function f(n) {
+  if (n >= 60) {
+    return "합격";
+  }
+  return "다시";
+}
+console.log(f(59));
+> ans: 다시
+> why: 조건이 거짓이라 아래의 return으로 가요.
+---
+o
+function f() {
+  console.log("A");
+  return;
+  console.log("B");
+}
+f();
+> ans: A
+> why: return 아래의 줄은 실행되지 않아요.
+---
+o
+function two(n) {
+  return n * 2;
+}
+console.log(two(two(3)));
+> ans: 12
+> why: 안쪽이 6을 돌려주고, 바깥쪽이 6을 두 배로 만들어요.
+---
+c 재료를 받는 상자를 무엇이라고 할까요?
+function hi(name) {
+  console.log(name);
+}
+> opt: 매개변수 ;; 배열 ;; 반복
+> ans: 1
+> why: 괄호 안의 name이 매개변수예요. 부를 때 넣은 값이 들어가요.
+---
+o
+function stars(n) {
+  console.log("*".repeat(n));
+}
+stars(2);
+stars(4);
+> ans: **\n****
+> why: 부를 때마다 다른 수가 n에 들어가요.
+---
+f 두 수를 받게 빈칸을 채우세요.
+function area(w, ____) {
+  return w * h;
+}
+console.log(area(5, 4));
+> out: 20
+> ans: h
+> why: 안에서 h를 쓰니까 받는 상자의 이름도 h예요.
+---
+e 틀린 줄을 찾으세요. 12가 나와야 해요.
+function area(w, h) {
+  return w * h;
+}
+console.log(area(3));
+> out: 12
+> ans: 4 ;; console.log(area(3, 4));
+> why: 재료가 두 개 있어야 해요. 하나만 넣으면 NaN이 나와요.
+---
+o
+function big(a, b) {
+  if (a > b) {
+    return a;
+  }
+  return b;
+}
+console.log(big(7, 12));
+> ans: 12
+> why: 7은 12보다 크지 않아서 b를 돌려줘요.
+---
+o
+function big(a, b) {
+  if (a > b) {
+    return a;
+  }
+  return b;
+}
+console.log(big(big(3, 9), 5));
+> ans: 9
+> why: 3과 9 중 큰 수 9, 9와 5 중 큰 수 9예요.
+---
+o
+let x = 1;
+function f() {
+  let x = 5;
+  x++;
+}
+f();
+console.log(x);
+> ans: 1
+> why: 함수 안의 x는 다른 상자예요. 밖의 x는 그대로예요.
+---
+o
+let score = 0;
+function up() {
+  score += 10;
+}
+up();
+up();
+console.log(score);
+> ans: 20
+> why: 함수 안에서 새로 만들지 않아서 밖의 score가 바뀌어요.
+---
+f 짝수인지 알려 주는 함수를 완성하세요.
+function even(n) {
+  return n % 2 ____ 0;
+}
+console.log(even(8));
+> out: true
+> ans: === ;; ==
+> why: 나머지가 0과 같은지 물어본 답을 그대로 돌려줘요.
+---
+o
+const three = (n) => n * 3;
+console.log(three(5));
+> ans: 15
+> why: 화살표 함수는 화살표 뒤의 값을 돌려줘요.
+---
+f 화살표 함수의 화살표를 쓰세요.
+const add = (a, b) ____ a + b;
+console.log(add(1, 2));
+> out: 3
+> ans: =>
+> why: 등호와 크다 기호를 붙여 쓰면 화살표가 돼요.
+---
+o
+function sum(a) {
+  let s = 0;
+  for (const x of a) {
+    s += x;
+  }
+  return s;
+}
+console.log(sum([4, 5, 6]));
+> ans: 15
+> why: 배열도 재료로 넣을 수 있어요.
+---
+e 틀린 줄을 찾으세요. 10이 나와야 해요.
+function sum(n) {
+  let s = 0;
+  for (let i = 1; i < n; i++) {
+    s += i;
+  }
+  return s;
+}
+console.log(sum(4));
+> out: 10
+> ans: 3 ;; for (let i = 1; i <= n; i++) {
+> why: 1부터 n까지 모두 더하려면 n도 들어가야 하니 <=라고 써요.
+---
+o
+function f(s) {
+  return s[0] + s[s.length - 1];
+}
+console.log(f("banana"));
+> ans: ba
+> why: 첫 글자 b와 마지막 글자 a를 이어 붙여요.
+---
+c 돌려주는 값이 없는 함수의 결과를 보여 주면 무엇이 나올까요?
+function f() {
+}
+console.log(f());
+> opt: 0 ;; undefined ;; 빈칸
+> ans: 2
+> why: 돌려준 것이 없어서 "정해지지 않았어요"라는 undefined예요.
+---
+o
+function f(n) {
+  n = n + 1;
+  return n;
+}
+let a = 5;
+f(a);
+console.log(a);
+> ans: 5
+> why: 값을 복사해 넣은 것이라서 a는 그대로예요. 돌려받은 값도 넣지 않았어요.
+---
+o
+function hi(name) {
+  return `안녕, ${name}!`;
+}
+console.log(hi("보라"));
+> ans: 안녕, 보라!
+> why: 만든 글자를 돌려받아서 보여 줘요.

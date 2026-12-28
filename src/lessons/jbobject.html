@@ -1,0 +1,38 @@
+TITLE: 자바스크립트 객체
+DESC: 자바스크립트 객체에 이름표를 붙여 값을 저장하고 찾는 과정을 보여 줘요.
+LEAD: 객체는 <b>번호 대신 이름표로 값을 찾는 상자</b>예요. 한 사람의 이름, 나이, 키를 한 덩어리로 묶을 수 있어요.
+<pre><code>const p = { name: "민지", age: 12 };
+p.age = 13;
+console.log(p.name, p.age);</code></pre><p class="lb">화면에는</p><div class="out">민지 13</div>
+<!--body-->
+<section><h2>객체가 뭐예요?</h2><p>배열은 0번, 1번처럼 번호로 찾아요. 그런데 "몇 번 칸이 나이였지?" 하고 헷갈려요. 객체는 칸마다 <b>이름표</b>를 붙여서 바로 찾아요. 이름표를 <b>키(key)</b>, 들어 있는 것을 <b>값(value)</b>이라고 해요.</p>
+<div class="note"><b>같은 이름표는 하나뿐이에요.</b><br>이미 있는 이름표에 새 값을 넣으면 예전 값이 바뀌어요.</div></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+const p = { 키: 값, 키: 값 }; :: 중괄호 안에 <b>키: 값</b>을 쉼표로 나누어 써요. :: 키: 이름표. 따옴표를 안 써도 돼요 | 값: 넣을 것 :: const p = { name: "민지", age: 12 }; :: 칸이 2개인 객체가 생겨요 :: js
+p.키 :: 점을 찍어 <b>값을 꺼내요.</b> 점은 "~의"라고 읽어요. :: 괄호가 없어요 :: const p = { name: "민지", age: 12 }; console.log(p.age); :: 12 :: js
+p.키 = 값; :: 없는 키면 <b>새로 넣고</b>, 있는 키면 <b>값을 바꿔요.</b> :: 값: 넣을 것 :: const p = { age: 12 }; p.age = 13; p.height = 150; console.log(p); :: {age: 13, height: 150} :: js
+p[상자] :: 이름표가 <b>상자에 들어 있을 때</b> 대괄호를 써요. 따옴표로 직접 써도 돼요. :: 상자: 키가 들어 있는 변수나 "키" :: const p = { cat: 4, dog: 7 }; const k = "dog"; console.log(p[k]); :: 7 :: js
+"키" in p :: 그 키가 <b>있는지</b> 물어봐요. :: 앞에 따옴표로 감싼 키를 써요 :: const p = { cat: 4 }; console.log("dog" in p); :: false :: js
+delete p.키; :: 이름표와 값을 <b>함께 없애요.</b> :: 괄호가 없어요 :: const p = { a: 1, b: 2 }; delete p.a; console.log(p); :: {b: 2} :: js
+for (const k in p) { } :: 키를 <b>하나씩 꺼내</b> k에 넣어요. 값은 <code>p[k]</code>예요. :: k: 키를 담을 이름 | p: 객체 :: const p = { a: 1, b: 2 }; for (const k in p) { console.log(k, p[k]); } :: a 1이 나오고 다음 줄에 b 2가 나와요 :: js
+Object.keys(p) :: 모든 키를 <b>배열로</b> 모아 줘요. 뒤에 .length를 붙이면 키의 수예요. :: p: 객체 :: console.log(Object.keys({ a: 1, b: 2 })); :: ["a", "b"] :: js
+--></section>
+<section><h2>직접 찾아보기</h2><p>찾을 이름표를 골라 보세요.</p>
+<div class="ctl"><label style="width:200px">찾을 키<select id="yo"></select></label></div><pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>넣고 찾는 과정</h2><p>노란 칸은 방금 들어가거나 바뀐 칸이에요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>등호를 쓰는 것</h3><p>중괄호 안에서는 <code>age = 12</code>가 아니라 <code>age: 12</code>예요. 쌍점(:)을 써요.</p>
+<h3>없는 키를 찾는 것</h3><p>오류 대신 <code>undefined</code>가 나와요. 먼저 <code>in</code>으로 있는지 물어봐요.</p>
+<h3>p.k와 p[k]를 헷갈리는 것</h3><p><code>p.k</code>는 이름표가 <b>k</b>인 칸이에요. <code>p[k]</code>는 <b>k 상자에 든 이름표</b>로 찾아요.</p>
+<h3>처음 세는 것에 바로 1을 더하는 것</h3><p>키가 없는데 <code>p[c]++</code>를 하면 <code>NaN</code>이 돼요. 처음에는 <code>p[c] = 1</code>로 넣어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const D={apple:3,pear:5,melon:1};$('yo').innerHTML=opts(['apple','pear','melon','kiwi'],'pear');
+const yw=()=>{const k=$('yo').value;$('yc').textContent=`const p = { apple: 3, pear: 5, melon: 1 };\nif ("${k}" in p) {\n  console.log(p.${k});\n} else {\n  console.log("없어요");\n}`;$('yd').innerHTML=k in D?`<p>${k} 이름표가 <b class="yes">있어요.</b> 화면에 나오는 것: <b>${D[k]}</b></p>`:`<p>${k} 이름표가 <b class="nope">없어요.</b> 화면에 나오는 것: <b>없어요</b></p>`};$('yo').oninput=yw;yw();
+quiz([
+['무엇이 출력될까요?','const p = { cat: 4, bird: 2 };\nconsole.log(p.bird);',['4','2','bird'],1,'bird 이름표가 붙은 값은 2예요.',''],
+['무엇이 출력될까요?','const p = { a: 1 };\np.a = 5;\nconsole.log(Object.keys(p).length, p.a);',['1 5','2 5','1 1'],0,'있는 키라서 값만 바뀌어요. 키는 여전히 1개예요.',''],
+['중괄호 안에서 키와 값 사이에 쓰는 기호는?','const p = { age ____ 12 };',['=',':',','],1,'키: 값이라고 써요. 쉼표는 다음 것과 나눌 때 써요.',null],
+['무엇이 출력될까요?','const p = { x: 10, y: 20 };\nconsole.log("z" in p);',['true','false','undefined'],1,'z라는 키는 없으니 거짓(false)이에요.',''],
+['무엇이 출력될까요?','const p = { x: 10, y: 20 };\nconst k = "y";\nconsole.log(p[k]);',['y','20','undefined'],1,'k에 든 y가 이름표예요. y의 값은 20이에요.','']],'이름표(키)와 값을 구별해 보세요.');

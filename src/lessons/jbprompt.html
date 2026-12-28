@@ -1,0 +1,39 @@
+TITLE: 자바스크립트 prompt
+DESC: 자바스크립트 prompt로 글자와 숫자를 입력받아 변수에 저장하는 과정을 보여 줘요.
+LEAD: prompt는 <b>키보드로 친 것을 받아 오는 명령</b>이에요. 받은 것은 상자에 넣어 둬요.
+<pre><code>const name = prompt();
+console.log("안녕", name);</code></pre><p class="lb">민지라고 치면</p><div class="out">안녕 민지</div>
+<!--body-->
+<section><h2>prompt가 뭐예요?</h2><p>프로그램이 사람에게 <b>물어보는</b> 거예요. 브라우저에서 쓰면 작은 창이 뜨고, 글자를 치고 확인을 누르면 그 글자가 상자로 들어가요. 이 사이트에서는 창 대신 <b>입력 데이터 칸</b>에서 한 줄씩 받아요.</p>
+<svg viewBox="0 0 520 150" style="display:block;width:100%;max-width:520px" role="img" aria-label="입력 창에 12를 치면 글자 12가 age 상자로 들어가요"><rect x="10" y="14" width="250" height="120" rx="14" fill="#fff" stroke="#1668c7" stroke-width="3"/><rect x="30" y="58" width="210" height="32" rx="6" fill="#eef4f8" stroke="#9fbccd" stroke-width="2"/><rect x="170" y="98" width="70" height="28" rx="8" fill="#1668c7"/><path d="M275 74h80m-12-9l12 9-12 9" fill="none" stroke="#1c2b3a" stroke-width="4"/><path d="M380 44v76h120V44" fill="#fff0b3" stroke="#1c2b3a" stroke-width="3"/><g font-weight="700" fill="#1c2b3a" font-size="19"><text x="30" y="46">몇 살이에요?</text><text x="42" y="81">12</text><text x="205" y="118" fill="#fff" font-size="16" text-anchor="middle">확인</text><text x="440" y="90" font-size="26" text-anchor="middle">"12"</text><text x="440" y="142" font-size="17" text-anchor="middle">age</text></g></svg></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+prompt() :: 한 줄을 받아 와요. 받은 것은 언제나 <b>글자</b>예요. :: 비워 두거나 물어볼 말을 써요 :: const name = prompt("이름이 뭐예요?"); :: 친 글자가 name에 들어가요 :: js
+Number(글자) :: 글자를 <b>숫자로 바꿔요.</b> N은 대문자예요. :: 글자: 숫자로 바꿀 글자 :: console.log(Number("5") + 1); :: 6 :: js
+Number(prompt()) :: 받자마자 숫자로 바꿔요. 안쪽 괄호부터 해요. :: 안쪽에 prompt()를 넣어요 :: const n = Number(prompt()); :: 5를 치면 n에 숫자 5가 들어가요 :: js
+글자.split(" ") :: 글자를 <b>빈칸에서 나누어</b> 여러 개로 만들어요. :: " ": 나누는 곳. 여기서는 빈칸 하나 :: console.log("3 5".split(" ")); :: ["3", "5"] :: js
+.map(Number) :: 여러 개를 <b>하나하나 숫자로</b> 바꿔요. :: Number: 바꾸는 방법. 괄호를 붙이지 않아요 :: console.log("3 5".split(" ").map(Number)); :: [3, 5] :: js
+const [a, b] = 여러 개; :: 나눈 것을 <b>차례대로</b> a와 b에 넣어요. :: 괄호가 없어요. 대괄호 안에 상자 이름을 써요 :: const [a, b] = prompt().split(" ").map(Number); :: 3 5를 치면 a는 3, b는 5예요 :: js
+-->
+<div class="note"><b>prompt는 언제나 글자로 받아요.</b><br>5라고 쳐도 숫자 5가 아니라 글자 "5"예요. 계산하려면 <code>Number( )</code>로 감싸요.</div></section>
+<section><h2>글자와 숫자의 차이</h2><p>같은 5라도 어떻게 받는지에 따라 달라져요.</p>
+<div class="ctl"><label style="width:220px">받는 방법<select id="yo"></select></label><label>친 것<input id="ya" type="number" value="5"></label></div>
+<pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>입력이 저장되는 과정</h2><p>글자는 <b>"5"</b>처럼 따옴표를 붙여서, 숫자는 <b>5</b>로 보여 줘요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>Number를 빼먹는 것</h3><p><code>const a = prompt();</code>로 받은 3과 5를 더하면 8이 아니라 35가 나와요.</p>
+<h3>괄호를 하나만 닫는 것</h3><p><code>Number(prompt())</code>는 괄호를 두 번 열었으니 두 번 닫아요.</p>
+<h3>한 줄에 두 수가 있는데 Number(prompt())로 받는 것</h3><p>"3 5"는 통째로 숫자가 될 수 없어서 <code>NaN</code>이 돼요. "숫자가 아니에요"라는 뜻이에요. <code>split</code>으로 나누어요.</p>
+<h3>받은 값을 상자에 넣지 않는 것</h3><p><code>prompt();</code>만 쓰면 받은 값이 사라져요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+$('yo').innerHTML=opts(['prompt()','Number(prompt())']);
+const yw=()=>{const v=$('ya').value,o=$('yo').value;if(!/^\d{1,3}$/.test(v)){$('yd').innerHTML='<p>0부터 999까지의 정수를 써 주세요.</p>';return}$('yc').textContent=`const a = ${o};\nconsole.log(a + a);`;
+ $('yd').innerHTML=o==='prompt()'?`<p>a에는 글자 <b>"${v}"</b>, a + a는 글자를 이어 붙여서 <b>${v}${v}</b>. 계산이 아니에요!</p>`:`<p>a에는 숫자 <b>${+v}</b>, a + a는 계산해서 <b>${+v*2}</b>.</p>`};
+['ya','yo'].forEach(i=>$(i).oninput=yw);yw();
+quiz([
+['4를 치면 무엇이 출력될까요?','const a = prompt();\nconsole.log(a + a);',['8','44','오류'],1,'prompt는 글자로 받아요. 글자를 더하면 이어 붙어요.','4'],
+['4를 치면 무엇이 출력될까요?','const a = Number(prompt());\nconsole.log(a + a);',['8','44','a + a'],0,'Number로 바꾸었으니 숫자예요. 4 + 4 = 8이에요.','4'],
+['2 9를 치면 무엇이 출력될까요?','const [a, b] = prompt().split(" ").map(Number);\nconsole.log(b);',['2','9','2 9'],1,'차례대로 a에 2, b에 9가 들어가요.','2 9'],
+['무엇이 출력될까요?','console.log(Number("10") + 5);',['105','15','10 + 5'],1,'글자 "10"을 숫자로 바꾼 다음 더해요.',''],
+['정수를 하나 입력받는 바른 코드는?','____',['const n = Number(prompt());','Number(n) = prompt();','const n = prompt(Number);'],0,'prompt()로 받은 것을 Number( )로 감싸서 n에 넣어요.',null]],'글자인지 숫자인지 살펴보세요.');

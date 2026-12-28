@@ -1,0 +1,44 @@
+TITLE: 자바스크립트 문자열
+DESC: 자바스크립트 문자열의 글자를 하나씩 꺼내고 자르고 바꾸는 과정을 보여 줘요.
+LEAD: 문자열은 <b>글자가 한 줄로 이어진 것</b>이에요. 배열처럼 글자마다 번호가 있어요.
+<pre><code>const s = "banana";
+console.log(s[0], s.length);
+console.log(s.toUpperCase());</code></pre><p class="lb">화면에는</p><div class="out">b 6
+BANANA</div>
+<!--body-->
+<section><h2>문자열이 뭐예요?</h2><p>구슬을 실에 꿴 것처럼 <b>글자를 차례대로 꿴 것</b>이에요. 첫 글자의 번호는 0번이에요. 빈칸도 글자 하나로 세요.</p>
+<div class="bx"><div class="has"><b>h</b><small>s[0]</small></div><div class="has"><b>e</b><small>s[1]</small></div><div class="has"><b>l</b><small>s[2]</small></div><div class="has"><b>l</b><small>s[3]</small></div><div class="has"><b>o</b><small>s[4]</small></div></div>
+<div class="note"><b>따옴표는 세 가지예요.</b><br><code>"큰따옴표"</code>와 <code>'작은따옴표'</code>는 똑같아요. 숫자 1 왼쪽에 있는 <b>백틱(`)</b>으로 감싸면 글자 속에 상자를 바로 넣을 수 있어요.</div></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+s[번호] :: 그 번호의 <b>글자 하나</b>를 꺼내요. 바꿀 수는 없어요. :: 번호: 0부터 시작해요 :: const s = "cat"; console.log(s[0]); :: c :: js
+s.length :: 글자가 <b>모두 몇 개</b>인지 알려 줘요. 빈칸도 세요. :: 괄호를 붙이지 않아요 :: console.log("I am".length); :: 4 :: js
+`글자 ${상자} 글자` :: 백틱 안의 <code>${ }</code> 자리에 <b>상자의 값이 들어가요.</b> :: 상자: 변수나 계산식 :: const n = 3; console.log(`사탕 ${n}개`); :: 사탕 3개 :: js
+s.toUpperCase() :: 모두 <b>대문자로</b> 바꾼 새 글자를 줘요. 소문자로는 toLowerCase()예요. :: 비워 둬요 :: console.log("Cat".toUpperCase()); :: CAT :: js
+s.slice(시작, 끝) :: 시작부터 <b>끝 바로 앞까지</b> 잘라 내요. :: 시작: 첫 글자의 번호 | 끝: 여기 글자는 들어가지 않아요. 안 쓰면 끝까지예요 :: console.log("banana".slice(1, 4)); :: 1, 2, 3번 글자라서 ana :: js
+s.includes(글자) :: 그 글자가 <b>들어 있는지</b> 물어봐요. :: 글자: 찾을 것 :: console.log("apple".includes("pp")); :: true :: js
+s.indexOf(글자) :: 그 글자가 <b>처음 나오는 번호</b>를 알려 줘요. 없으면 -1이에요. :: 글자: 찾을 것 :: console.log("apple".indexOf("p")); :: 1 :: js
+s.replaceAll(찾을 것, 바꿀 것) :: 찾은 것을 <b>모두 바꾼</b> 새 글자를 줘요. :: 찾을 것: 원래 글자 | 바꿀 것: 새 글자 :: console.log("banana".replaceAll("a", "o")); :: bonono :: js
+s.split("") :: 글자를 하나씩 나누어 <b>배열로</b> 만들어요. :: "": 빈 글자를 쓰면 한 글자씩 나눠요 :: console.log("cat".split("")); :: ["c", "a", "t"] :: js
+--></section>
+<section><h2>직접 잘라 보기</h2><p>글자와 번호를 바꾸어 보세요. 노란 칸이 잘라 낸 글자예요.</p>
+<div class="ctl"><label style="width:200px">글자<input id="ya" value="keyboard" maxlength="10"></label><label>시작<select id="yb"></select></label><label>끝<select id="ye"></select></label></div>
+<div class="bx" id="yv"></div><pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>글자를 하나씩 보는 과정</h2><p>글자를 앞에서부터 차례대로 살펴봐요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>글자 하나를 바꾸려는 것</h3><p><code>s[0] = "B"</code>라고 써도 <b>바뀌지 않아요.</b> 오류도 나지 않아서 헷갈려요. 새 글자를 만들어 다시 넣어요.</p>
+<h3>명령만 쓰고 넣지 않는 것</h3><p><code>s.toUpperCase();</code>만 쓰면 s는 그대로예요. <code>s = s.toUpperCase();</code>처럼 받아서 넣어요.</p>
+<h3>length에 괄호를 붙이는 것</h3><p><code>s.length()</code>는 오류예요. 괄호 없이 <code>s.length</code>라고 써요.</p>
+<h3>백틱 대신 따옴표를 쓰는 것</h3><p><code>"${n}개"</code>는 상자의 값이 들어가지 않고 그대로 나와요. 백틱(`)으로 감싸요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const yw=()=>{const s=$('ya').value;if(!/^[A-Za-z0-9가-힣]{1,10}$/.test(s)){$('yd').innerHTML='<p>한글이나 영어로 10글자까지 빈칸 없이 써 주세요.</p>';return}const N=[...Array(s.length+1).keys()],keep=(e,d)=>{const v=e.value===''?d:Math.min(+e.value,s.length);e.innerHTML=opts(N,v);return v},b=keep($('yb'),0),e=keep($('ye'),3),r=s.slice(b,e);
+ $('yv').innerHTML=[...s].map((c,i)=>`<div class="${i>=b&&i<e?'now':''}"><b>${c}</b><small>[${i}]</small></div>`).join('');$('yc').textContent=`const s = "${s}";\nconsole.log(s.slice(${b}, ${e}));`;
+ $('yd').innerHTML=r?`<p>${b}번부터 ${e-1}번까지, 모두 <b>${e-b}글자</b>예요. 결과: <b>${r}</b></p>`:'<p>시작이 끝보다 앞에 있지 않아서 <b>빈 글자</b>가 나와요.</p>'};
+['ya','yb','ye'].forEach(i=>$(i).oninput=yw);yw();
+quiz([
+['무엇이 출력될까요?','const s = "robot";\nconsole.log(s[2]);',['o','b','r'],1,'r은 0번, o는 1번, b는 2번이에요.',''],
+['무엇이 출력될까요?','const s = "computer";\nconsole.log(s.slice(0, 3));',['com','comp','omp'],0,'0, 1, 2번 글자예요. 3번은 들어가지 않아요.',''],
+['무엇이 출력될까요?','let s = "cat";\ns.toUpperCase();\nconsole.log(s);',['CAT','cat','Cat'],1,'바꾼 것을 다시 넣지 않아서 s는 그대로예요.',''],
+['무엇이 출력될까요?','const n = 5;\nconsole.log(`공 ${n + 1}개`);',['공 n + 1개','공 5개','공 6개'],2,'${ } 안에서 계산해요. 5 + 1 = 6이에요.',''],
+['글자의 수를 바르게 구한 것은?','const s = "hello";\nconsole.log(____);',['s.length()','s.length','length(s)'],1,'괄호를 붙이지 않아요.',null]],'글자 밑에 0부터 번호를 적어 보세요.');

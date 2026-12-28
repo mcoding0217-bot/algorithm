@@ -1,0 +1,9 @@
+const P=['','javascript','jsgame','c','python','jblog','jbvar','jbprompt','jbif','jbfor','jbwhile','jbfor2','jbarray','jbarray2','jbstring','jbfunction','jbrecursion','jbobject','jbclass',...[1,2,3,4,5,6,7,8,9].map(i=>'jbcheck'+i),'pylist','pyclass','struct','cstruct'];
+const bad=[];let n=0;const one=async(p,w)=>{const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:800px;position:absolute;left:0;top:0`;f.src='/'+(p?p+'/':'')+'index.html';const l=new Promise(r=>f.onload=r);document.body.append(f);await l;const d=f.contentDocument,W=f.contentWindow;W.onerror=e=>bad.push(p+' '+e);await new Promise(r=>setTimeout(r,150));n++;
+ const chk=t=>{const s=d.documentElement.scrollWidth;if(s>w)bad.push(`${p||'첫화면'} ${w} ${t} 넘침 ${s} ${[...d.body.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>w+1&&!e.closest('pre,.out,.scroll,svg')).slice(0,3).map(e=>e.tagName+'.'+e.className+':'+e.textContent.slice(0,30)).join(' / ')}`)};chk('처음');
+ d.querySelectorAll('.pk button').forEach((b,i)=>{b.click();const nx=d.querySelector('.nx');let m=0;while(nx&&!nx.disabled&&m++<400)nx.click();chk('예제'+i)});
+ if(/^jb/.test(p)&&!/check/.test(p)&&d.querySelector('.menu.sub [aria-current]')==null)bad.push(p+' 메뉴');
+ if(/jbcheck/.test(p)){const ns=[...d.querySelectorAll('#ns button')];const Q=W.eval('Q');for(const [i,q] of Q.entries()){ns[i].click();chk('문제'+(i+1));if(q.t==='c')d.querySelectorAll('#op button')[q.ans-1].click();else if(q.t==='e')d.querySelectorAll('#code button')[q.ans-1].click();else{const e=d.getElementById(q.t==='f'?'i1':'i2');e.value=q.ans[0];e.oninput&&e.oninput();d.getElementById('fm').requestSubmit()}if(d.getElementById('fb').className!=='ok')bad.push(p+' '+(i+1)+' 안 풀림');chk('답'+(i+1))}if(!/모두 맞혔/.test(d.getElementById('sc').textContent))bad.push(p+' 점수')}
+ f.remove()};
+sessionStorage.clear();for(const w of [360,1200])for(const p of P){await one(p,w)}
+return {n,bad:bad.slice(0,40)}

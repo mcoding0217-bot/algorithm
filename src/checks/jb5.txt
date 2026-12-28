@@ -1,0 +1,213 @@
+o
+const s = "apple";
+console.log(s[0]);
+> ans: a
+> why: 첫 글자의 번호는 0이에요.
+---
+o
+const s = "apple";
+console.log(s.length);
+> ans: 5
+> why: 글자가 모두 5개예요.
+---
+o
+const s = "I am";
+console.log(s.length);
+> ans: 4
+> why: 빈칸도 글자 하나로 세요.
+---
+f 글자의 수를 알려 주는 말을 쓰세요.
+const s = "robot";
+console.log(s.____);
+> out: 5
+> ans: length
+> why: 배열처럼 length를 써요. 괄호는 없어요.
+---
+f 모두 대문자로 바꾸는 명령을 쓰세요.
+const s = "cat";
+console.log(s.____());
+> out: CAT
+> ans: toUpperCase
+> why: Upper는 "위쪽", Case는 "글자 모양"이에요. U와 C는 대문자예요.
+---
+o
+const s = "Hello";
+console.log(s.toLowerCase());
+> ans: hello
+> why: 모두 소문자로 바꿔요.
+---
+o
+let s = "dog";
+s.toUpperCase();
+console.log(s);
+> ans: dog
+> why: 바꾼 것을 다시 넣지 않아서 그대로예요.
+---
+e 틀린 줄을 찾으세요. DOG가 나와야 해요.
+let s = "dog";
+s.toUpperCase();
+console.log(s);
+> out: DOG
+> ans: 2 ;; s = s.toUpperCase();
+> why: 바꾼 글자를 s에 다시 넣어야 해요.
+---
+o
+const s = "computer";
+console.log(s.slice(0, 3));
+> ans: com
+> why: 0번부터 3번 바로 앞까지예요.
+---
+o
+const s = "computer";
+console.log(s.slice(3, 6));
+> ans: put
+> why: 3, 4, 5번 글자예요.
+---
+o
+const s = "computer";
+console.log(s.slice(5));
+> ans: ter
+> why: 끝을 안 쓰면 5번부터 끝까지예요.
+---
+f 앞의 네 글자만 잘라 내게 하세요.
+const s = "football";
+console.log(s.slice(0, ____));
+> out: foot
+> ans: 4
+> why: 끝 번호의 글자는 들어가지 않아서 4라고 써요.
+---
+o
+const n = 7;
+console.log(`별 ${n}개`);
+> ans: 별 7개
+> why: 백틱 안의 상자 자리에 값이 들어가요.
+---
+o
+const a = 3;
+const b = 4;
+console.log(`${a} x ${b} = ${a * b}`);
+> ans: 3 x 4 = 12
+> why: 상자 자리에 계산식을 넣으면 계산한 값이 들어가요.
+---
+c 상자의 값을 글자 속에 바로 넣을 때 감싸는 기호는?
+const n = 3;
+> opt: 큰따옴표 " ;; 작은따옴표 ' ;; 백틱 `
+> ans: 3
+> why: 숫자 1 왼쪽에 있는 백틱이에요. 따옴표로 감싸면 값이 들어가지 않아요.
+---
+o
+const s = "banana";
+console.log(s.includes("nan"));
+> ans: true
+> why: ba-nan-a, 안에 들어 있어요.
+---
+o
+const s = "banana";
+console.log(s.indexOf("n"));
+> ans: 2
+> why: n이 처음 나오는 번호예요.
+---
+o
+const s = "banana";
+console.log(s.replaceAll("a", "e"));
+> ans: benene
+> why: a를 모두 e로 바꿔요.
+---
+f 빈칸을 모두 줄표로 바꾸는 명령을 쓰세요.
+const s = "a b c";
+console.log(s.____(" ", "-"));
+> out: a-b-c
+> ans: replaceAll
+> why: 찾은 것을 모두 바꿔요. A는 대문자예요.
+---
+o
+const s = "cat";
+for (const c of s) {
+  console.log(c);
+}
+> ans: c\na\nt
+> why: 글자를 앞에서부터 하나씩 꺼내요.
+---
+o
+const s = "banana";
+let count = 0;
+for (const c of s) {
+  if (c === "a") {
+    count++;
+  }
+}
+console.log(count);
+> ans: 3
+> why: a가 모두 3번 나와요.
+---
+f 거꾸로 뒤집게 빈칸을 채우세요.
+const s = "star";
+let r = "";
+for (let i = s.length - 1; i >= 0; ____) {
+  r += s[i];
+}
+console.log(r);
+> out: rats
+> ans: i-- ;; i -= 1 ;; i = i - 1 ;; --i
+> why: 뒤에서부터 봐야 하니 i를 줄여요.
+---
+e 틀린 줄을 찾으세요. 마지막 글자 t가 나와야 해요.
+const s = "robot";
+const c = s[s.length];
+console.log(c);
+> out: t
+> ans: 2 ;; const c = s[s.length - 1];
+> why: 마지막 번호는 글자 수보다 1 작아요.
+---
+o
+const s = "a,b,c";
+const a = s.split(",");
+console.log(a.length);
+> ans: 3
+> why: 쉼표에서 나누면 a, b, c 세 칸이 돼요.
+---
+f 글자를 하나씩 나누어 배열로 만드는 명령을 쓰세요.
+const a = "cat".____("");
+console.log(a.join("-"));
+> out: c-a-t
+> ans: split
+> why: 빈 글자로 나누면 한 글자씩 떨어져요.
+---
+o
+const s = "level";
+let r = "";
+for (let i = s.length - 1; i >= 0; i--) {
+  r += s[i];
+}
+console.log(s === r);
+> ans: true
+> why: 거꾸로 해도 level이라서 똑같아요.
+---
+c s[0] = "B"를 실행하면 s는 어떻게 될까요?
+let s = "cat";
+s[0] = "B";
+> opt: Bat이 돼요 ;; cat 그대로예요 ;; B가 돼요
+> ans: 2
+> why: 문자열의 글자 하나는 바꿀 수 없어요. 새 글자를 만들어 다시 넣어야 해요.
+---
+o
+const s = prompt();
+console.log(s + s.length);
+> in: game
+> ans: game4
+> why: 글자와 숫자를 더하면 이어 붙어요.
+---
+e 틀린 줄을 찾으세요. 사탕 5개라고 나와야 해요.
+const n = 5;
+console.log("사탕 ${n}개");
+> out: 사탕 5개
+> ans: 2 ;; console.log(`사탕 ${n}개`);
+> why: 상자의 값을 넣으려면 따옴표가 아니라 백틱으로 감싸요.
+---
+o
+let s = "ab";
+s += "c";
+s = s + s;
+console.log(s);
+> ans: abcabc
+> why: abc가 된 다음 자기를 한 번 더 이어 붙여요.

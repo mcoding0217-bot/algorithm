@@ -1,0 +1,58 @@
+=== 만들고 바꾸기
+const a = [10, 20, 30];
+//> 칸이 3개인 배열을 만들어요. 번호는 0, 1, 2예요.
+a[1] = 99;
+//>[a:1] 1번 칸의 값을 <b>99</b>로 바꿔요.
+a.push(40);
+//>[a:3] 맨 뒤에 새 칸을 붙여서 <b>40</b>을 넣어요. 번호는 3번이에요.
+a.pop();
+//> 맨 뒤의 칸을 없애요. 40이 사라졌어요.
+console.log(a);
+//> 배열 이름만 쓰면 <b>통째로</b> 보여 줘요.
+console.log(a[0], a.length);
+//>[a:0] 0번 칸의 값과 칸의 수를 보여 줘요.
+=== 입력받아 모두 더하기
+> inp: 5\n3 8 1 9 4
+> ask: 첫 줄에 개수(1부터 8까지), 둘째 줄에 -99부터 99까지의 정수
+> rows: t=>'1,'+t[0]
+> check: t=>/^[1-8]$/.test(t[0])&&t.length===+t[0]+1&&t.every(v=>/^-?\d{1,2}$/.test(v))?'':'첫 줄에 개수(1부터 8까지)를 쓰고, 둘째 줄에 그 개수만큼 -99부터 99까지의 정수를 써 주세요.'
+const n = Number(prompt());
+//> 수의 개수 n은 ${n}.
+const a = prompt().split(" ").map(Number);
+//> 한 줄을 받아 빈칸에서 나누고 숫자로 바꿔요. 나눈 것이 <b>그대로 배열</b>이 돼요.
+let sum = 0;
+//> 더한 값을 모을 sum을 0으로 시작해요.
+for (let i = 0; i < n; i++) {
+  sum += a[i];
+  //>[a:i] a[${i}]의 값은 ${a[i]}. ${sum - a[i]} + ${pn(a[i])} = <b>${sum}</b>.
+}
+console.log(sum);
+//> 모두 더한 값 <b>${eul(sum)}</b> 보여 줘요.
+=== 가장 큰 수 찾기
+> inp: 3 8 1 9 4
+> ask: -99부터 99까지의 정수 5개, 한 줄에
+> check: ints(5,-99,99)
+const a = prompt().split(" ").map(Number);
+//> 수 5개를 배열에 담아요.
+let max = a[0];
+//>[a:0] 우선 0번 칸의 값 <b>${eul(max)}</b> 가장 큰 수라고 해 둬요.
+for (let i = 1; i < a.length; i++) {
+  //<[a:i] a[${i}]의 값 ${iga(a[i])} 지금까지 가장 큰 수 ${max}보다 큰가요? ${yn(a[i] > max)}이에요.
+  if (a[i] > max) {
+    max = a[i];
+    //>[a:i] 더 큰 수를 찾았어요. max를 <b>${ro(max)}</b> 바꿔요.
+  }
+}
+console.log(max);
+//> 끝까지 본 다음 가장 큰 수 <b>${eul(max)}</b> 보여 줘요.
+=== run
+> try: 좋아하는 과일을 하나 더 넣어 보세요.
+> try: <code>a[0]</code>을 다른 과일로 바꿔 보세요.
+> try: <code>a[10]</code>을 보여 주면 무엇이 나오나요?
+const a = ["사과", "포도", "귤"];
+a.push("딸기");
+console.log(a);
+console.log("모두 " + a.length + "개");
+for (let i = 0; i < a.length; i++) {
+  console.log(i + "번: " + a[i]);
+}

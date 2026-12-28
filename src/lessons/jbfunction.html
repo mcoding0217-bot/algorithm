@@ -1,0 +1,42 @@
+TITLE: 자바스크립트 함수
+DESC: 자바스크립트 함수를 만들고 부르고 값을 돌려받는 과정을 한 단계씩 보여 줘요.
+LEAD: 함수는 <b>일을 맡아 하는 기계</b>예요. 한 번 만들어 두고 이름을 불러서 몇 번이든 써요.
+<pre><code>function add(a, b) {
+  return a + b;
+}
+console.log(add(3, 5));</code></pre><p class="lb">화면에는</p><div class="out">8</div>
+<!--body-->
+<section><h2>함수가 뭐예요?</h2><p>주스 기계를 생각해 봐요. 과일을 <b>넣으면</b> 기계가 일을 하고 주스가 <b>나와요.</b> 함수도 재료를 넣으면 일을 하고 결과를 돌려줘요.</p>
+<svg viewBox="0 0 540 130" style="display:block;width:100%;max-width:540px" role="img" aria-label="재료 3과 5가 add 기계에 들어가서 결과 8이 나와요"><rect x="180" y="20" width="180" height="90" rx="16" fill="#cfe6ff" stroke="#1668c7" stroke-width="3"/><circle cx="50" cy="42" r="22" fill="#fff0b3" stroke="#1c2b3a" stroke-width="3"/><circle cx="50" cy="92" r="22" fill="#fff0b3" stroke="#1c2b3a" stroke-width="3"/><circle cx="488" cy="65" r="26" fill="#c9ecd4" stroke="#1c2b3a" stroke-width="3"/><path d="M84 65h78m-12-9l12 9-12 9M374 65h72m-12-9l12 9-12 9" fill="none" stroke="#1c2b3a" stroke-width="4"/><g font-weight="700" font-size="24" text-anchor="middle" fill="#1c2b3a"><text x="50" y="50">3</text><text x="50" y="100">5</text><text x="488" y="74">8</text><text x="270" y="62">add</text><text x="270" y="92" font-size="17">두 수를 더하는 기계</text></g></svg>
+<p>console.log, prompt, Number도 모두 누가 미리 만들어 둔 함수예요. 이번에는 <b>내 함수</b>를 만들어요.</p></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+function 이름() { } :: 함수를 <b>만들어요.</b> 만들기만 하면 아직 일하지 않아요. :: 재료가 없으면 비워 둬요 :: function hi() { console.log("안녕"); } :: 아직 아무것도 나오지 않아요 :: js
+이름(); :: 만든 함수를 <b>불러서 일을 시켜요.</b> :: 재료가 없어도 괄호는 꼭 써요 :: function hi() { console.log("안녕"); } hi(); hi(); :: 안녕이 두 번 나와요 :: js
+function 이름(재료) { } :: 부를 때 넣어 준 값을 <b>재료 상자</b>로 받아요. 재료를 매개변수라고 해요. :: 재료: 받을 상자의 이름. 여러 개면 쉼표로 나눠요 :: function hi(name) { console.log("안녕", name); } hi("민지"); :: 안녕 민지 :: js
+return 값; :: 결과를 <b>돌려주고</b> 함수를 바로 끝내요. :: 값: 부른 곳으로 돌려줄 것 :: function two(n) { return n * 2; } console.log(two(7)); :: 14 :: js
+const 이름 = (재료) => 값; :: 함수를 <b>짧게</b> 만드는 방법이에요. 화살표 함수라고 해요. 화살표 뒤의 값을 돌려줘요. :: 재료: 받을 상자의 이름 :: const two = (n) => n * 2; console.log(two(7)); :: 14 :: js
+-->
+<div class="note"><b>함수 안에서 만든 상자는 안에서만 써요.</b><br>함수가 끝나면 그 안의 상자는 사라져요. 밖에서 쓰고 싶으면 <code>return</code>으로 돌려줘요.</div></section>
+<section><h2>기계에 넣어 보기</h2><p>함수를 고르고 재료를 바꾸어 보세요.</p>
+<div class="ctl"><label style="width:220px">함수<select id="yo"></select></label><label>a<input id="ya" type="number" value="4"></label><label>b<input id="yb" type="number" value="9"></label></div>
+<pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>부르고 돌아오는 과정</h2><p>함수를 부르면 새 상자들이 생기고, 끝나면 사라져요. 파란 테두리가 지금 일하는 곳이에요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>만들기만 하고 부르지 않는 것</h3><p>함수는 불러야 일해요. <code>hi();</code>라고 꼭 불러 줘요.</p>
+<h3>부를 때 괄호를 빼먹는 것</h3><p><code>hi;</code>라고만 쓰면 아무 일도 하지 않아요. 오류도 나지 않으니 조심해요.</p>
+<h3>return을 빼먹는 것</h3><p>돌려주는 것이 없으면 결과가 <code>undefined</code>가 돼요.</p>
+<h3>return 아래에 일을 쓰는 것</h3><p>return을 만나면 함수가 바로 끝나요. 그 아래 줄은 <b>실행되지 않아요.</b></p>
+<h3>재료를 덜 넣는 것</h3><p><code>add(3)</code>처럼 하나만 넣으면 b가 비어 있어서 <code>NaN</code>이 나와요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const F={'add: 더하기':['add','  return a + b;',(a,b)=>a+b],'big: 큰 수 고르기':['big','  if (a > b) {\n    return a;\n  }\n  return b;',(a,b)=>a>b?a:b],'gap: 두 수의 차이':['gap','  if (a > b) {\n    return a - b;\n  }\n  return b - a;',(a,b)=>Math.abs(a-b)]};
+$('yo').innerHTML=opts(Object.keys(F));
+const yw=()=>{const a=$('ya').value,b=$('yb').value,[n,c,f]=F[$('yo').value];if(![a,b].every(x=>/^-?\d{1,3}$/.test(x))){$('yd').innerHTML='<p>-999부터 999까지의 정수를 써 주세요.</p>';return}$('yc').textContent=`function ${n}(a, b) {\n${c}\n}\nconsole.log(${n}(${+a}, ${+b}));`;$('yd').innerHTML=`<p>a에 <b>${+a}</b>, b에 <b>${+b}</b> 넣기. 돌려받은 값은 <b>${f(+a,+b)}</b>.</p>`};
+['ya','yb','yo'].forEach(i=>$(i).oninput=yw);yw();
+quiz([
+['무엇이 출력될까요?','function f(n) {\n  return n * 3;\n}\nconsole.log(f(4));',['7','12','43'],1,'n에 4가 들어가서 4 × 3 = 12를 돌려줘요.',''],
+['무엇이 출력될까요?','function hi() {\n  console.log("hi");\n}\nconsole.log("bye");',['hi','bye','hi와 bye'],1,'hi 함수를 만들기만 하고 부르지 않았어요.',''],
+['무엇이 출력될까요?','function f(a, b) {\n  return a - b;\n}\nconsole.log(f(2, 9));',['7','-7','11'],1,'차례대로 a에 2, b에 9가 들어가요. 2 - 9 = -7이에요.',''],
+['값을 돌려주는 명령은?','function add(a, b) {\n  ____ a + b;\n}',['print','return','give'],1,'return은 부른 곳으로 값을 돌려줘요.',null],
+['무엇이 출력될까요?','function f(n) {\n  if (n > 5) {\n    return "A";\n  }\n  return "B";\n}\nconsole.log(f(8));',['A','B','A와 B'],0,'8은 5보다 커서 A를 돌려주고 바로 끝나요.','']],'재료가 어느 상자에 들어가는지 적어 보세요.');

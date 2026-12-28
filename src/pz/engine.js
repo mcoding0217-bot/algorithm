@@ -37,8 +37,7 @@ function zip(fs){const E=new TextEncoder(),out=[],cd=[];let at=0,cl=0;for(const 
 {{PACK}}
 const TAB=JS?'  ':'    ';
 // 자바스크립트만: 문법이 틀린 줄 찾기, if 안에 등호를 하나만 쓴 곳 찾기
-const where=(code,er)=>new Promise(r=>{const w=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'}))),end=l=>{clearTimeout(t);w.terminate();r({...er,line:l})},t=setTimeout(()=>end(0),1500);w.onerror=e=>{e.preventDefault();end(e.lineno||0)}});
-const lint=code=>{const L=code.replace(/\/\*[^]*?\*\//g,s=>s.replace(/[^\n]/g,' ')).split('\n');for(let i=0;i<L.length;i++){const s=L[i].replace(/"[^"]*"|'[^']*'/g,'""').replace(/\/\/.*/,'');const m=s.match(/\b(?:if|while)\s*\((.*)/);if(m&&/[^=!<>]=(?![=>])/.test(m[1].split('{')[0]))return{type:'OneEqual',msg:'',line:i+1}}return null};
+{{FIND}}
 const PAD={LEFT:'◀',UP:'▲',DOWN:'▼',RIGHT:'▶',SPACE:'스페이스'};
 window.runner=function(at,progs){const el=document.getElementById(at),NS=location.pathname+at;let p=progs[0],on=false,busy=false,last=0,evs=[],down=new Set(),btn=new Set(),mx=0,my=0,mark=0;
  el.className='pz';

@@ -1,0 +1,59 @@
+=== 넣고 바꾸기
+const p = { name: "민지", age: 12 };
+//> 이름표가 name과 age인 객체를 만들어요.
+p.age = 13;
+//> age는 이미 있는 키예요. <b>값만</b> 13으로 바뀌어요.
+p.height = 150;
+//> height는 없던 키예요. <b>새 칸</b>이 생기고 150이 들어가요.
+console.log(p.name, p.age);
+//> p의 name과 p의 age를 보여 줘요.
+console.log(Object.keys(p).length);
+//> 키는 name, age, height. 모두 <b>3개</b>예요.
+=== 이름으로 점수 찾기
+> inp: 준호
+> ask: 이름 1개 (민지, 준호, 보라 또는 다른 이름)
+> check: t=>t.length===1&&/^[A-Za-z가-힣]{1,8}$/.test(t[0])&&!(t[0] in {})?'':'이름을 8글자까지 하나만 써 주세요.'
+const p = { 민지: 90, 준호: 75, 보라: 80 };
+//> 세 사람의 점수를 이름표를 붙여 넣어요.
+const name = prompt();
+//> 찾을 이름은 <b>${name}</b>. name에 넣어요.
+//< ${name} 이름표가 있나요? ${yn(name in p)}이에요.
+if (name in p) {
+  console.log(p[name]);
+  //> 이름표가 상자에 들어 있어서 <b>대괄호</b>로 찾아요. ${eul(p[name])} 보여 줘요.
+} else {
+  console.log("없어요");
+  //> 없는 이름이라서 없어요라고 보여 줘요.
+}
+=== 글자마다 몇 번 나왔는지
+> inp: banana
+> ask: 영어 소문자로 1글자부터 8글자까지
+> check: t=>t.length===1&&/^[a-z]{1,8}$/.test(t[0])?'':'영어 소문자로 8글자까지 빈칸 없이 써 주세요.'
+const s = prompt();
+//> 단어를 받아서 s에 넣어요.
+const p = {};
+//> 비어 있는 객체를 만들어요.
+for (const c of s) {
+  //< 글자 <b>${c}</b>. 이 이름표가 이미 있나요? ${yn(c in p)}이에요.
+  if (c in p) {
+    p[c]++;
+    //> 값을 1 키워서 <b>${iga(p[c])}</b> 됐어요.
+  } else {
+    p[c] = 1;
+    //> 처음 나온 글자예요. 새로 넣고 <b>1</b>로 시작해요.
+  }
+}
+for (const k in p) {
+  console.log(k, p[k]);
+  //> 이름표 <b>${k}</b>의 값은 <b>${p[k]}</b>. 나란히 보여 줘요.
+}
+=== run
+> try: 나를 소개하는 객체로 바꿔 보세요.
+> try: <code>me.hobby = "축구";</code>를 넣어 보세요.
+> try: 없는 키 <code>me.phone</code>을 보여 주면 무엇이 나오나요?
+const me = { name: "하늘", age: 11, food: "떡볶이" };
+console.log(`나는 ${me.name}, ${me.age}살이에요.`);
+me.age++;
+for (const k in me) {
+  console.log(k + ": " + me[k]);
+}

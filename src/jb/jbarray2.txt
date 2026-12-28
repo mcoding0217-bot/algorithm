@@ -1,0 +1,69 @@
+=== 표를 저장하고 합치기
+> inp: 2 3\n1 2 3\n4 5 6
+> tab
+const [n, m] = prompt().split(" ").map(Number);
+//> 행의 수 n은 ${n}, 열의 수 m은 ${m}.
+const a = [];
+//> 비어 있는 배열을 만들어요.
+for (let i = 0; i < n; i++) {
+  a.push(prompt().split(" ").map(Number));
+  //> 한 줄을 읽어서 <b>${i}번 행</b>으로 넣어요.
+}
+let sum = 0;
+//> 더한 값을 모을 sum을 0으로 시작해요.
+for (let i = 0; i < n; i++) {
+  for (let j = 0; j < m; j++) {
+    sum += a[i][j];
+    //>[a:i+','+j] a[${i}][${j}]의 값은 ${a[i][j]}. ${sum - a[i][j]} + ${pn(a[i][j])} = <b>${sum}</b>.
+  }
+}
+console.log(sum);
+//> 모든 칸의 합 <b>${eul(sum)}</b> 보여 줘요.
+=== 행마다 합 구하기
+> inp: 2 3\n1 2 3\n4 5 6
+> tab
+const [n, m] = prompt().split(" ").map(Number);
+//> 행의 수 n은 ${n}, 열의 수 m은 ${m}.
+const a = [];
+for (let i = 0; i < n; i++) {
+  a.push(prompt().split(" ").map(Number));
+  //> 한 줄을 읽어서 <b>${i}번 행</b>으로 넣어요.
+}
+for (let i = 0; i < n; i++) {
+  let sum = 0;
+  //> <b>${i}번 행</b>을 시작해요. sum을 새로 0으로 만들어요.
+  for (let j = 0; j < m; j++) {
+    sum += a[i][j];
+    //>[a:i+','+j] a[${i}][${j}]의 값은 ${a[i][j]}. ${sum - a[i][j]} + ${pn(a[i][j])} = <b>${sum}</b>.
+  }
+  console.log(sum);
+  //> ${i}번 행의 합 <b>${eul(sum)}</b> 보여 줘요.
+}
+=== 표 모양으로 출력하기
+> inp: 2 3\n7 8 9\n4 5 6
+> tab
+const [n, m] = prompt().split(" ").map(Number);
+//> 행의 수 n은 ${n}, 열의 수 m은 ${m}.
+const a = [];
+for (let i = 0; i < n; i++) {
+  a.push(prompt().split(" ").map(Number));
+  //> 한 줄을 읽어서 <b>${i}번 행</b>으로 넣어요.
+}
+for (const row of a) {
+  //> 행을 하나 꺼내 row에 넣어요. row도 배열이에요.
+  console.log(row.join(" "));
+  //> 칸 사이에 빈칸을 넣어 이어 붙이고 한 줄로 보여 줘요.
+}
+=== run
+> try: 가운데 칸 <code>a[1][1]</code>을 "O"로 바꿔 보세요.
+> try: 행을 하나 더 넣어 보세요.
+> try: <code>join(" ")</code>을 <code>join("")</code>으로 바꾸면 어떻게 되나요?
+const a = [
+  ["X", "O", "X"],
+  ["O", "X", "O"],
+  ["X", "O", "X"]
+];
+a[0][0] = "★";
+for (const row of a) {
+  console.log(row.join(" "));
+}

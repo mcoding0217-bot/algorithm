@@ -1,0 +1,42 @@
+TITLE: 자바스크립트 배열
+DESC: 자바스크립트 배열에 여러 값을 저장하고 꺼내고 더하는 과정을 칸으로 보여 줘요.
+LEAD: 배열은 <b>여러 값을 한 줄로 담는 상자</b>예요. 사물함처럼 칸마다 번호가 있어요.
+<pre><code>const a = [10, 20, 30];
+a.push(40);
+console.log(a[0], a.length);</code></pre><p class="lb">화면에는</p><div class="out">10 4</div>
+<!--body-->
+<section><h2>배열이 뭐예요?</h2><p>친구 30명의 점수를 상자 30개에 따로 담으면 힘들어요. 배열은 이름 하나로 <b>여러 칸</b>을 만들어요. 칸의 번호는 <b>0번부터</b> 시작해요.</p>
+<div class="bx"><div class="has"><b>10</b><small>a[0]</small></div><div class="has"><b>20</b><small>a[1]</small></div><div class="has"><b>30</b><small>a[2]</small></div></div>
+<div class="note"><b>칸이 3개면 마지막 번호는 2예요.</b><br>0번부터 세니까 마지막 번호는 언제나 칸의 수보다 1 작아요.</div></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+const a = [값, 값]; :: 대괄호 안에 쉼표로 나누어 넣어 <b>배열을 만들어요.</b> :: 값: 숫자나 글자. 비워 두면 빈 배열이에요 :: const a = [10, 20, 30]; :: 칸이 3개인 배열이 생겨요 :: js
+a[번호] :: 그 번호 칸의 값을 <b>꺼내거나 바꿔요.</b> :: 번호: 0부터 시작하는 칸 번호 :: const a = [10, 20, 30]; a[1] = 99; console.log(a[1]); :: 99 :: js
+a.length :: 칸이 <b>모두 몇 개</b>인지 알려 줘요. :: 괄호를 붙이지 않아요 :: console.log([10, 20, 30].length); :: 3 :: js
+a.push(값) :: <b>맨 뒤에</b> 새 칸을 붙여요. :: 값: 새로 넣을 것 :: const a = [1, 2]; a.push(3); console.log(a); :: [1, 2, 3] :: js
+a.pop() :: <b>맨 뒤의 칸</b>을 꺼내고 없애요. :: 비워 둬요 :: const a = [1, 2, 3]; console.log(a.pop()); console.log(a); :: 3이 나오고 배열은 [1, 2]가 돼요 :: js
+for (const x of a) { } :: 앞에서부터 <b>하나씩 꺼내</b> x에 넣어요. 번호가 필요 없을 때 편해요. :: x: 꺼낸 것을 담을 이름 | a: 배열 :: for (const x of [5, 7]) { console.log(x); } :: 5, 7이 한 줄에 하나씩 :: js
+a.includes(값) :: 그 값이 <b>들어 있는지</b> 물어봐요. :: 값: 찾을 것 :: console.log([1, 2, 3].includes(2)); :: true :: js
+a.indexOf(값) :: 그 값이 <b>몇 번 칸</b>에 있는지 알려 줘요. 없으면 -1이에요. :: 값: 찾을 것 :: console.log([5, 7, 9].indexOf(9)); :: 2 :: js
+a.sort((x, y) => x - y) :: 숫자를 <b>작은 것부터</b> 차례대로 놓아요. 큰 것부터는 <code>y - x</code>라고 써요. :: (x, y) => x - y: 숫자의 크기로 견주라는 뜻. 지금은 통째로 외워요 :: const a = [3, 10, 2]; a.sort((x, y) => x - y); console.log(a); :: [2, 3, 10] :: js
+a.join(" ") :: 모든 칸을 <b>한 줄의 글자</b>로 이어 붙여요. :: " ": 사이에 넣을 것 :: console.log([1, 2, 3].join(" ")); :: 1 2 3 :: js
+--></section>
+<section><h2>칸을 눌러 보기</h2><p>칸을 누르면 그 값을 꺼내는 코드를 보여 줘요.</p><div class="bx" id="yb"></div><pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>저장하고 꺼내는 과정</h2><p>노란 칸은 방금 바뀐 칸이고, 파란 테두리는 지금 보고 있는 칸이에요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>1번부터 세는 것</h3><p>첫 번째 칸은 <code>a[0]</code>이에요. <code>a[1]</code>은 두 번째 칸이에요.</p>
+<h3>없는 칸을 꺼내는 것</h3><p>칸이 3개인데 <code>a[3]</code>을 꺼내면 오류 대신 <code>undefined</code>가 나와요. "정해지지 않았어요"라는 뜻이에요.</p>
+<h3>i <= a.length라고 쓰는 것</h3><p>마지막에 없는 칸까지 가요. <code>i < a.length</code>라고 써요.</p>
+<h3>sort()만 쓰는 것</h3><p>괄호를 비우면 숫자를 <b>글자처럼</b> 견주어 <code>[10, 2, 3]</code>이 돼요. 숫자는 꼭 <code>(x, y) => x - y</code>를 넣어요.</p>
+<h3>const인데 왜 바뀌어요?</h3><p>const는 상자를 <b>다른 배열로</b> 바꾸지 못하게 해요. 배열 <b>안의 칸</b>은 바꿀 수 있어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const A=[7,3,9,5,8];$('yb').innerHTML=A.map((v,i)=>`<button type="button" data-i="${i}"><b>${v}</b><small>[${i}]</small></button>`).join('');
+const pickA=i=>{$('yb').querySelectorAll('button').forEach(b=>b.className=+b.dataset.i===i?'now':'has');$('yc').textContent=`const a = [${A.join(', ')}];\nconsole.log(a[${i}]);`;$('yd').innerHTML=`<p>앞에서 <b>${i+1}번째</b> 칸이지만 번호는 <b>${i}번</b>이에요. 값은 <b>${A[i]}</b>.</p>`};
+$('yb').onclick=e=>{const b=e.target.closest('button');if(b)pickA(+b.dataset.i)};pickA(2);
+quiz([
+['무엇이 출력될까요?','const a = [5, 6, 7];\nconsole.log(a[1]);',['5','6','7'],1,'번호는 0부터라서 1번 칸은 두 번째 칸이에요.',''],
+['무엇이 출력될까요?','const a = [5, 6, 7];\na.push(8);\nconsole.log(a.length);',['3','4','8'],1,'칸이 3개에서 4개로 늘었어요.',''],
+['무엇이 출력될까요?','const a = [1, 2, 3];\nlet sum = 0;\nfor (const x of a) {\n  sum += x;\n}\nconsole.log(sum);',['3','6','123'],1,'1 + 2 + 3 = 6이에요.',''],
+['마지막 칸을 꺼내는 코드는?','const a = [4, 8, 2, 6];\nconsole.log(____);',['a[4]','a[a.length - 1]','a[a.length]'],1,'칸이 4개라서 마지막 번호는 3이에요.',null],
+['무엇이 출력될까요?','const a = [9, 4, 7];\nconsole.log(a.indexOf(7));',['2','3','true'],0,'7은 2번 칸에 있어요.','']],'칸 번호는 0부터 세요.');

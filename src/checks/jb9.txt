@@ -1,0 +1,395 @@
+f 틀을 만드는 말을 쓰세요.
+____ Pet {
+  hi() {
+    console.log("멍멍");
+  }
+}
+const p = new Pet();
+p.hi();
+> out: 멍멍
+> ans: class
+> why: class로 틀을 만들어요.
+---
+o
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const p = new Pet("코코", 3);
+console.log(p.name);
+> ans: 코코
+> why: 만들 때 넣은 이름이 name 칸에 있어요.
+---
+o
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const p = new Pet("코코", 3);
+console.log(p.age + 1);
+> ans: 4
+> why: 3에 1을 더해서 보여 줘요.
+---
+f 새 객체를 만드는 말을 쓰세요.
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const p = ____ Pet("나비", 5);
+console.log(p.age);
+> out: 5
+> ans: new
+> why: new는 "새로운"이라는 뜻이에요.
+---
+f 만들 때 저절로 실행되는 함수의 이름을 쓰세요.
+class Pet {
+  ____(name) {
+    this.name = name;
+  }
+}
+const p = new Pet("모모");
+console.log(p.name);
+> out: 모모
+> ans: constructor
+> why: constructor는 "만드는 사람"이라는 뜻이에요.
+---
+f 나 자신을 가리키는 말을 쓰세요.
+class Pet {
+  constructor(name) {
+    ____.name = name;
+  }
+}
+const p = new Pet("별이");
+console.log(p.name);
+> out: 별이
+> ans: this
+> why: this는 지금 일하는 객체예요.
+---
+c 틀로 찍어 낸 하나하나를 무엇이라고 할까요?
+const p = new Pet("코코", 3);
+> opt: 클래스 ;; 객체 ;; 반복
+> ans: 2
+> why: 클래스는 틀이고, p에 든 것은 객체예요.
+---
+o
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const a = new Pet("가", 1);
+const b = new Pet("나", 2);
+console.log(a.age + b.age);
+> ans: 3
+> why: 따로 만든 두 객체의 나이를 더해요.
+---
+o
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const a = new Pet("가", 1);
+const b = new Pet("나", 2);
+a.age = 10;
+console.log(b.age);
+> ans: 2
+> why: a를 바꿔도 따로 만든 b는 그대로예요.
+---
+o
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const a = new Pet("가", 1);
+const b = a;
+b.age = 10;
+console.log(a.age);
+> ans: 10
+> why: b = a는 같은 객체에 이름을 하나 더 붙인 거예요.
+---
+e 틀린 줄을 찾으세요. 3이 나와야 해요.
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const p = Pet("코코", 3);
+console.log(p.age);
+> out: 3
+> ans: 7 ;; const p = new Pet("코코", 3);
+> why: 객체를 만들 때는 new를 꼭 써요.
+---
+e 틀린 줄을 찾으세요. 7이 나와야 해요.
+class Pet {
+  constructor(age) {
+    age = age;
+  }
+}
+const p = new Pet(7);
+console.log(p.age);
+> out: 7
+> ans: 3 ;; this.age = age;
+> why: this가 없으면 내 칸에 들어가지 않아요.
+---
+o
+class Dog {
+  bark() {
+    console.log("멍멍");
+  }
+}
+const d = new Dog();
+d.bark();
+d.bark();
+> ans: 멍멍\n멍멍
+> why: 할 일을 두 번 시켰어요.
+---
+f bark를 시키게 빈칸을 채우세요.
+class Dog {
+  bark() {
+    console.log("왈");
+  }
+}
+const d = new Dog();
+d.____;
+> out: 왈
+> ans: bark()
+> why: 메서드를 부를 때는 괄호를 붙여요.
+---
+o
+class Count {
+  constructor() {
+    this.n = 0;
+  }
+  up() {
+    this.n++;
+  }
+}
+const c = new Count();
+c.up();
+c.up();
+c.up();
+console.log(c.n);
+> ans: 3
+> why: 0에서 시작해서 세 번 커졌어요.
+---
+o
+class Count {
+  constructor(n) {
+    this.n = n;
+  }
+  add(x) {
+    this.n += x;
+  }
+}
+const c = new Count(5);
+c.add(10);
+console.log(c.n);
+> ans: 15
+> why: 5로 시작해서 10을 더해요.
+---
+o
+class Hero {
+  constructor(hp) {
+    this.hp = hp;
+  }
+  hit(n) {
+    this.hp -= n;
+  }
+}
+const h = new Hero(100);
+h.hit(30);
+h.hit(20);
+console.log(h.hp);
+> ans: 50
+> why: 100에서 30과 20을 빼요.
+---
+e 틀린 줄을 찾으세요. 1이 나와야 해요.
+class Count {
+  constructor() {
+    this.n = 0;
+  }
+  up() {
+    n++;
+  }
+}
+const c = new Count();
+c.up();
+console.log(c.n);
+> out: 1
+> ans: 6 ;; this.n++;
+> why: 클래스 안에서 내 칸을 쓸 때는 this를 붙여요.
+---
+o
+class Box {
+  constructor(w, h) {
+    this.w = w;
+    this.h = h;
+  }
+  area() {
+    return this.w * this.h;
+  }
+}
+const b = new Box(3, 6);
+console.log(b.area());
+> ans: 18
+> why: 메서드도 return으로 값을 돌려줘요.
+---
+f 넓이를 돌려주게 빈칸을 채우세요.
+class Box {
+  constructor(w, h) {
+    this.w = w;
+    this.h = h;
+  }
+  area() {
+    ____ this.w * this.h;
+  }
+}
+const b = new Box(4, 5);
+console.log(b.area());
+> out: 20
+> ans: return
+> why: 계산한 값을 부른 곳으로 돌려줘요.
+---
+c 클래스 이름은 보통 어떻게 시작할까요?
+class Hero {
+}
+> opt: 대문자 ;; 숫자 ;; 밑줄
+> ans: 1
+> why: Hero, Pet처럼 첫 글자를 대문자로 써요.
+---
+o
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const a = [new Pet("가", 2), new Pet("나", 6)];
+console.log(a[1].age);
+> ans: 6
+> why: 객체도 배열에 담을 수 있어요. 1번 칸은 나예요.
+---
+o
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const a = [new Pet("가", 2), new Pet("나", 6)];
+for (const p of a) {
+  console.log(p.name);
+}
+> ans: 가\n나
+> why: 배열에서 객체를 하나씩 꺼내 이름을 보여 줘요.
+---
+o
+class Pet {
+  constructor(name) {
+    this.name = name;
+  }
+  hi() {
+    console.log(`나는 ${this.name}`);
+  }
+}
+const a = new Pet("코코");
+const b = new Pet("나비");
+b.hi();
+> ans: 나는 나비
+> why: b에게 시켰으니 this는 b예요.
+---
+e 틀린 줄을 찾으세요. 코코가 나와야 해요.
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+const p = new Pet("코코", 3);
+console.log(Pet.name);
+console.log(p.age);
+> out: 코코\n3
+> ans: 8 ;; console.log(p.name);
+> why: 틀이 아니라 만든 객체 p에서 꺼내야 해요.
+---
+c 클래스 안에 넣은 할 일을 무엇이라고 할까요?
+class Dog {
+  bark() {
+    console.log("멍멍");
+  }
+}
+> opt: 메서드 ;; 배열 ;; 문자열
+> ans: 1
+> why: bark가 메서드예요. 만들 때 function이라고 쓰지 않아요.
+---
+o
+class Coin {
+  constructor() {
+    this.count = 0;
+  }
+  get() {
+    this.count += 100;
+    return this.count;
+  }
+}
+const c = new Coin();
+c.get();
+console.log(c.get());
+> ans: 200
+> why: 두 번째로 부를 때 200이 돼서 그 값을 돌려줘요.
+---
+o
+class Hero {
+  constructor(name) {
+    this.name = name;
+    this.hp = 100;
+  }
+}
+const h = new Hero("용사");
+console.log(h.name, h.hp);
+> ans: 용사 100
+> why: hp는 재료로 받지 않고 언제나 100으로 시작해요.
+---
+o
+class Hero {
+  constructor(hp) {
+    this.hp = hp;
+  }
+  alive() {
+    return this.hp > 0;
+  }
+}
+const h = new Hero(10);
+h.hp -= 10;
+console.log(h.alive());
+> ans: false
+> why: hp가 0이에요. 0은 0보다 크지 않아서 거짓이에요.
+---
+o
+class Hero {
+  constructor(name, hp) {
+    this.name = name;
+    this.hp = hp;
+  }
+  hit(who) {
+    who.hp -= 10;
+  }
+}
+const a = new Hero("A", 50);
+const b = new Hero("B", 50);
+a.hit(b);
+console.log(a.hp, b.hp);
+> ans: 50 40
+> why: a가 b를 때려서 b의 hp만 줄어요. 객체도 재료로 넣을 수 있어요.

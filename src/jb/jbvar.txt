@@ -1,0 +1,41 @@
+=== 넣고 바꾸기
+let score = 0;
+//> score라는 상자를 만들고 <b>0</b>을 넣어요.
+score = 10;
+//> 값을 <b>10</b>으로 바꿔요. 예전의 0은 사라져요.
+score = score + 5;
+//> 오른쪽을 먼저 계산해요. 10 + 5 = <b>15</b>. 그 값을 다시 score에 넣어요.
+score++;
+//> 1만큼 키워서 <b>16</b>이 됐어요.
+console.log(score);
+//> 따옴표가 없으니 상자 <b>안의 값</b>이 나와요.
+=== 글자와 함께 쓰기
+const name = "민지";
+//> name 상자에 글자를 넣어요. 바꾸지 않을 거라서 <b>const</b>로 만들어요.
+let candy = 3;
+//> 사탕의 수는 바뀔 거라서 <b>let</b>으로 만들어요.
+candy += 2;
+//> 3에 2를 더해서 <b>5</b>가 됐어요.
+console.log(name + "의 사탕은 " + candy + "개");
+//> 글자와 상자를 + 로 이어 붙여요. 상자 이름 자리에 <b>안의 값</b>이 들어가요.
+=== 두 상자 바꾸기
+let a = 1;
+//> a에 1을 넣어요.
+let b = 2;
+//> b에 2를 넣어요. 이제 두 값을 서로 바꿔 볼게요.
+let temp = a;
+//> 바로 바꾸면 a의 값이 사라져요. 그래서 <b>빈 상자 temp</b>에 잠깐 옮겨 둬요.
+a = b;
+//> b의 값 2를 a에 넣어요.
+b = temp;
+//> temp에 맡겨 둔 1을 b에 넣어요. <b>두 값이 바뀌었어요!</b>
+console.log(a, b);
+//> a와 b를 보여 줘요.
+=== run
+> try: 이름과 사탕의 수를 바꿔 보세요.
+> try: 사탕을 2개 먹는 줄 <code>candy -= 2;</code>를 넣어 보세요.
+> try: <code>let</code>을 <code>const</code>로 바꾸면 어떤 말이 나오나요?
+const name = "준호";
+let candy = 10;
+candy = candy - 3;
+console.log(name + "에게 남은 사탕: " + candy);

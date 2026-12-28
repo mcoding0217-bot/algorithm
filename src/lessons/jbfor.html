@@ -1,0 +1,42 @@
+TITLE: 자바스크립트 for
+DESC: 자바스크립트 for로 정해진 만큼 반복하는 과정을 한 단계씩 보여 줘요.
+LEAD: for는 <b>같은 일을 정해진 만큼 반복하는 명령</b>이에요. 100번 할 일도 세 줄이면 돼요.
+<pre><code>for (let i = 1; i &lt;= 3; i++) {
+  console.log(i);
+}</code></pre><p class="lb">화면에는</p><div class="out">1
+2
+3</div>
+<!--body-->
+<section><h2>for를 읽는 방법</h2><p>소괄호 안에 세 가지가 들어 있어요. 사이는 <b>쌍반점(;)</b>으로 나눠요.</p>
+<svg viewBox="0 0 600 170" style="display:block;width:100%;max-width:600px" role="img" aria-label="for 괄호 안은 시작, 조건, 바꾸기 세 부분이에요"><g font-family="Consolas,monospace" font-size="24" font-weight="700" fill="#1c2b3a"><rect x="66" y="30" width="146" height="42" rx="8" fill="#fff0b3"/><rect x="236" y="30" width="112" height="42" rx="8" fill="#c9ecd4"/><rect x="372" y="30" width="66" height="42" rx="8" fill="#ffd9c9"/><text x="0" y="59">for (</text><text x="74" y="59">let i = 1</text><text x="214" y="59">;</text><text x="244" y="59">i &lt;= 3</text><text x="350" y="59">;</text><text x="384" y="59">i++</text><text x="442" y="59">) {</text></g><g font-size="18" font-weight="700" fill="#1c2b3a" text-anchor="middle"><text x="139" y="102">① 시작</text><text x="139" y="128" font-weight="400" font-size="16">한 번만 해요</text><text x="292" y="102">② 조건</text><text x="292" y="128" font-weight="400" font-size="16">참이면 계속해요</text><text x="420" y="102">③ 바꾸기</text><text x="432" y="128" font-weight="400" font-size="16">한 번 할 때마다</text></g></svg>
+<p>순서는 <b>① → ② → 안쪽 일 → ③ → ② → 안쪽 일 → ③ …</b>이에요. ②가 거짓이 되면 끝나요.</p></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+for (시작; 조건; 바꾸기) { } :: 조건이 참인 동안 중괄호 안의 일을 <b>되풀이해요.</b> :: 시작: 세는 상자를 만들어요 | 조건: 계속할지 물어봐요 | 바꾸기: 세는 상자의 값을 바꿔요 :: for (let i = 0; i < 5; i++) { console.log(i); } :: 0, 1, 2, 3, 4가 한 줄에 하나씩 나와요 :: js
+let i = 1 :: 몇 번째인지 <b>세는 상자</b>를 만들어요. 이름은 보통 i로 지어요. :: 괄호가 없어요. for의 첫 번째 자리에 써요 :: for (let i = 1; i <= 3; i++) { console.log(i); } :: 1부터 세요 :: js
+i++ :: i를 <b>1씩</b> 키워요. :: 괄호가 없어요. for의 세 번째 자리에 써요 :: for (let i = 0; i < 2; i++) { console.log("안녕"); } :: 안녕이 두 번 나와요 :: js
+i += 2 :: i를 <b>2씩</b> 키워요. :: 괄호가 없어요 :: for (let i = 0; i < 6; i += 2) { console.log(i); } :: 0, 2, 4 :: js
+i-- :: i를 <b>1씩 줄여요.</b> 거꾸로 셀 때 써요. 조건은 >= 로 바꿔요. :: 괄호가 없어요 :: for (let i = 3; i >= 1; i--) { console.log(i); } :: 3, 2, 1 :: js
+break; :: 반복을 <b>바로 끝내고</b> 밖으로 나가요. :: 괄호가 없어요 :: for (let i = 1; i < 9; i++) { if (i === 3) break; console.log(i); } :: 1, 2가 나오고 멈춰요 :: js
+continue; :: 이번 것만 <b>건너뛰고</b> 다음으로 가요. :: 괄호가 없어요 :: for (let i = 1; i < 5; i++) { if (i === 3) continue; console.log(i); } :: 3만 빼고 1, 2, 4 :: js
+--></section>
+<section><h2>직접 해 보기</h2><p>시작, 끝, 커지는 수를 바꾸어 보세요.</p>
+<div class="ctl"><label>시작<input id="ya" type="number" value="1"></label><label>끝<input id="yb" type="number" value="10"></label><label>커지는 수<input id="ye" type="number" value="3"></label></div>
+<pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>반복하는 과정</h2><p>i가 어떻게 바뀌는지 보세요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>한 번 더 하거나 덜 하는 것</h3><p><code>i = 0; i < 5</code>는 5번, <code>i = 0; i <= 5</code>는 6번이에요. 끝의 수가 들어가는지 확인해요.</p>
+<h3>쉼표로 나누는 것</h3><p>괄호 안은 쉼표가 아니라 <b>쌍반점(;)</b>으로 나눠요.</p>
+<h3>거꾸로 셀 때 조건을 안 바꾸는 것</h3><p><code>for (let i = 5; i <= 1; i--)</code>는 처음부터 거짓이라 한 번도 안 해요. <code>i >= 1</code>이라고 써요.</p>
+<h3>for 밖에서 i를 쓰는 것</h3><p><code>let i</code>로 만든 상자는 for <b>안에서만</b> 쓸 수 있어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const yw=()=>{const [a,b,c]=['ya','yb','ye'].map(i=>$(i).value);if(![a,b,c].every(x=>/^\d{1,2}$/.test(x))){$('yd').innerHTML='<p>0부터 99까지의 정수를 써 주세요.</p>';return}$('yc').textContent=`for (let i = ${+a}; i <= ${+b}; ${+c===1?'i++':'i += '+ +c}) {\n  console.log(i);\n}`;
+ if(+c===0&&+a<=+b){$('yd').innerHTML='<p>i가 커지지 않아서 <b class="nope">영원히 끝나지 않아요!</b></p>';return}const L=[];for(let i=+a;i<=+b;i+=+c)L.push(i);$('yd').innerHTML=L.length?`<p><b>${L.length}번</b> 반복해요. i의 값: <b>${L.length>20?L.slice(0,20).join(', ')+' …':L.join(', ')}</b></p>`:'<p>처음부터 거짓이라서 <b>한 번도 반복하지 않아요.</b></p>'};
+['ya','yb','ye'].forEach(i=>$(i).oninput=yw);yw();
+quiz([
+['몇 번 반복할까요?','for (let i = 0; i < 4; i++) {\n  console.log("안녕");\n}',['3번','4번','5번'],1,'i가 0, 1, 2, 3일 때 해서 4번이에요.',null],
+['마지막에 나오는 수는?','for (let i = 1; i <= 9; i += 3) {\n  console.log(i);\n}',['7','9','10'],0,'1, 4, 7 다음은 10인데 9보다 커서 끝나요.',null],
+['무엇이 출력될까요?','let sum = 0;\nfor (let i = 1; i <= 3; i++) {\n  sum += i;\n}\nconsole.log(sum);',['3','6','123'],1,'1 + 2 + 3 = 6이에요.',''],
+['3, 2, 1이 나오게 하려면 빈칸에 무엇을 쓸까요?','for (let i = 3; ____; i--) {\n  console.log(i);\n}',['i <= 1','i >= 1','i === 1'],1,'i가 1 이상인 동안 계속해요.',null],
+['무엇이 출력될까요?','let line = "";\nfor (let i = 0; i < 3; i++) {\n  line += "*";\n}\nconsole.log(line);',['*','***','* * *'],1,'빈 글자에 별을 세 번 이어 붙여서 한 줄에 보여 줘요.','']],'i의 값을 하나씩 적어 보세요.');

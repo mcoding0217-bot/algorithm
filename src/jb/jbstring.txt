@@ -1,0 +1,58 @@
+=== a가 몇 개인지 세기
+> inp: banana
+> ask: 영어 소문자로 1글자부터 10글자까지
+> check: t=>t.length===1&&/^[a-z]{1,10}$/.test(t[0])?'':'영어 소문자로 10글자까지 빈칸 없이 써 주세요.'
+const s = prompt();
+//> 단어를 받아서 s에 넣어요. 글자는 모두 ${s.length}개예요.
+let count = 0;
+//> 센 수를 0으로 시작해요.
+for (const c of s) {
+  //< 글자 <b>${c}</b>. a와 같은가요? ${yn(c === "a")}이에요.
+  if (c === "a") {
+    count++;
+    //> 센 수가 <b>${iga(count)}</b> 됐어요.
+  }
+}
+console.log(count);
+//> a는 모두 <b>${count}개</b>예요.
+=== 거꾸로 뒤집기
+> inp: robot
+> ask: 영어나 한글로 1글자부터 8글자까지
+> check: t=>t.length===1&&/^[A-Za-z가-힣]{1,8}$/.test(t[0])?'':'영어나 한글로 8글자까지 빈칸 없이 써 주세요.'
+const s = prompt();
+//> 단어를 받아서 s에 넣어요.
+let r = "";
+//> 뒤집은 글자를 모을 빈 글자를 만들어요.
+for (let i = s.length - 1; i >= 0; i--) {
+  r += s[i];
+  //> 뒤에서부터 봐요. ${i}번 글자 <b>${s[i]}</b> 붙이기. 지금까지 모은 글자는 <b>${r}</b>.
+}
+console.log(r);
+//> 뒤집은 글자를 보여 줘요.
+//< 원래 글자와 똑같은가요? ${yn(s === r)}이에요.
+if (s === r) {
+  console.log("앞뒤가 똑같아요!");
+  //> 거꾸로 읽어도 똑같은 글자였어요.
+}
+=== 자르고 바꾸기
+let s = "Hello";
+//> s에 글자를 넣어요.
+s = s.toUpperCase();
+//> 모두 대문자로 바꾼 것을 <b>다시 s에</b> 넣어요.
+s = s.replaceAll("L", "*");
+//> L을 모두 별로 바꿔요.
+const t = s.slice(1, 4);
+//> 1번부터 3번까지 잘라서 t에 넣어요. s는 그대로예요.
+console.log(`${s} -> ${t}`);
+//> 백틱 안의 <b>상자 자리</b>에 s와 t의 값이 들어가요.
+=== run
+> try: 내 이름으로 바꿔 보세요.
+> try: 마지막 글자만 보여 주려면 어떻게 할까요? <code>s[s.length - 1]</code>
+> try: <code>replaceAll</code>로 글자를 바꿔 보세요.
+const s = "명문코딩";
+console.log(`${s}: ${s.length}글자`);
+console.log(s[0]);
+console.log(s.slice(2));
+for (const c of s) {
+  console.log(c);
+}

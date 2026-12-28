@@ -1,0 +1,48 @@
+TITLE: 자바스크립트 변수
+DESC: 자바스크립트 let과 const로 상자를 만들고 값을 넣고 바꾸는 과정을 보여 줘요.
+LEAD: 변수는 <b>이름표를 붙인 상자</b>예요. 값을 넣어 두었다가 필요할 때 꺼내 써요.
+<pre><code>let age = 12;
+age = age + 1;
+console.log(age);</code></pre><p class="lb">화면에는</p><div class="out">13</div>
+<!--body-->
+<section><h2>변수가 뭐예요?</h2><p>상자에 이름표를 붙이고 값을 넣어 두는 거예요. <code>=</code>는 "같다"가 아니라 <b>"오른쪽 값을 왼쪽 상자에 넣어라"</b>는 뜻이에요.</p>
+<svg viewBox="0 0 560 170" style="display:block;width:100%;max-width:560px" role="img" aria-label="let 상자는 값을 바꿀 수 있고 const 상자는 뚜껑이 붙어 바꿀 수 없어요"><g stroke="#1c2b3a" stroke-width="3"><path d="M30 60v80h130V60" fill="#fff0b3"/><rect x="350" y="60" width="150" height="80" fill="#cfe6ff"/><rect x="342" y="46" width="166" height="16" rx="4" fill="#7fb4ea"/></g><g font-weight="700" text-anchor="middle" fill="#1c2b3a"><text x="95" y="112" font-size="30">12</text><text x="95" y="164" font-size="18">let age</text><text x="425" y="112" font-size="30">7</text><text x="425" y="164" font-size="18">const WEEK</text></g><g font-size="18" font-weight="700"><text x="20" y="40" fill="#17703a">뚜껑이 없어서 바꿀 수 있어요</text><text x="342" y="34" fill="#c93b1c">뚜껑이 붙어서 못 바꿔요</text></g></svg></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+let 이름 = 값; :: <b>바꿀 수 있는</b> 상자를 만들고 값을 넣어요. let은 만들 때 한 번만 써요. :: 이름: 상자의 이름. 영어로 지어요 | 값: 숫자, "글자", true, false :: let score = 0; :: score 상자에 0이 들어가요 :: js
+const 이름 = 값; :: <b>바꿀 수 없는</b> 상자를 만들어요. 일주일의 날수처럼 바뀌지 않는 값에 써요. :: 이름: 상자의 이름 | 값: 만들 때 꼭 넣어야 해요 :: const week = 7; :: week는 끝까지 7이에요 :: js
+이름 = 값; :: 이미 만든 상자의 값을 <b>새 값으로 바꿔요.</b> 예전 값은 사라져요. :: 값: 새로 넣을 것 :: score = 10; :: score가 10이 돼요 :: js
+이름 = 이름 + 값; :: 지금 값에 더해서 <b>다시 넣어요.</b> 오른쪽을 먼저 계산해요. :: 값: 더할 만큼 :: score = score + 5; :: score가 10이었다면 15가 돼요 :: js
+이름 += 값; :: 위의 것을 <b>짧게 쓴</b> 거예요. <code>-=</code>, <code>*=</code>도 있어요. :: 값: 더할 만큼 :: score += 5; :: score가 5 커져요 :: js
+이름++; :: 딱 <b>1만큼</b> 키워요. <code>--</code>는 1만큼 줄여요. :: 괄호가 없어요 :: score++; :: score가 1 커져요 :: js
+"글자" + 상자 :: 글자와 상자의 값을 <b>이어 붙여요.</b> 숫자도 저절로 글자가 돼요. :: 기호의 양쪽에 이어 붙일 것을 써요 :: console.log("점수: " + 15); :: 점수: 15 :: js
+typeof 값 :: 값이 <b>어떤 종류</b>인지 알려 줘요. number는 숫자, string은 글자, boolean은 참과 거짓이에요. :: 뒤에 값이나 상자 이름을 써요 :: console.log(typeof "5"); :: string :: js
+--></section>
+<section><h2>이름 짓는 방법</h2><!--t
+score, age, total :: 무엇이 들었는지 알 수 있게 지어요.
+myScore :: 두 낱말이면 붙여 쓰고 두 번째 낱말을 대문자로 시작해요.
+my score :: 안 돼요. 이름에 <b>빈칸</b>을 넣을 수 없어요.
+1st :: 안 돼요. <b>숫자로 시작</b>할 수 없어요.
+Score와 score :: 서로 <b>다른 상자</b>예요. 대문자와 소문자를 구별해요.
+--></section>
+<section><h2>상자의 값을 바꿔 보기</h2><p>처음 값과 할 일을 골라 보세요.</p>
+<div class="ctl"><label>처음 값<input id="ya" type="number" value="10"></label><label style="width:210px">할 일<select id="yo"></select></label></div>
+<pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>상자가 바뀌는 과정</h2><p>노란 칸은 방금 들어가거나 바뀐 상자예요. 글자는 따옴표를 붙여서 보여 줘요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>let을 두 번 쓰는 것</h3><p>이미 만든 상자를 <code>let</code>으로 또 만들면 오류가 나요. 바꿀 때는 <code>score = 10;</code>이라고만 써요.</p>
+<h3>const를 바꾸려는 것</h3><p><code>const</code>로 만든 상자에 새 값을 넣으면 오류가 나요. 바뀌는 값이면 <code>let</code>으로 만들어요.</p>
+<h3>이름에 따옴표를 붙이는 것</h3><p><code>console.log("age");</code>는 상자 안의 값이 아니라 age라는 글자를 보여 줘요.</p>
+<h3>글자와 숫자를 더하는 것</h3><p><code>"5" + 3</code>은 8이 아니라 <code>53</code>이에요. 글자가 하나라도 있으면 이어 붙여요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const O={'x = x + 5':x=>x+5,'x = x - 3':x=>x-3,'x = x * 2':x=>x*2,'x += 100':x=>x+100,'x++':x=>x+1,'x--':x=>x-1,'x = 0':()=>0};
+$('yo').innerHTML=opts(Object.keys(O));
+const yw=()=>{const a=$('ya').value,o=$('yo').value;if(!/^-?\d{1,3}$/.test(a)){$('yd').innerHTML='<p>-999부터 999까지의 정수를 써 주세요.</p>';return}$('yc').textContent=`let x = ${+a};\n${o};\nconsole.log(x);`;$('yd').innerHTML=`<p>x 상자의 값이 <b>${+a}</b>에서 <b>${ro(O[o](+a))}</b> 바뀌어요.</p>`};
+['ya','yo'].forEach(i=>$(i).oninput=yw);yw();
+quiz([
+['무엇이 출력될까요?','let n = 5;\nn = n + 1;\nconsole.log(n);',['5','6','n + 1'],1,'5에 1을 더해서 다시 n에 넣었어요.',''],
+['무엇이 출력될까요?','let a = 3;\nlet b = a;\na = 10;\nconsole.log(b);',['3','10','a'],0,'b에는 a의 값 3을 복사해 넣었어요. a를 바꿔도 b는 그대로예요.',''],
+['무엇이 출력될까요?','console.log("2" + 2);',['4','22','오류'],1,'따옴표가 있는 2는 글자예요. 이어 붙여서 22가 돼요.',''],
+['오류가 나는 코드는?','____',['let a = 1; a = 2;','const a = 1; a = 2;','let a = 1; a++;'],1,'const로 만든 상자는 바꿀 수 없어요.',null],
+['무엇이 출력될까요?','let score = 7;\nconsole.log("score");',['7','score','오류'],1,'따옴표가 있어서 글자 그대로 나와요.','']],'오른쪽을 먼저 계산해서 왼쪽에 넣어요.');

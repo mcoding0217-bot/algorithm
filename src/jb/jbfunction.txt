@@ -1,0 +1,66 @@
+=== 인사하는 함수
+//< hi라는 기계를 만들어 둬요. 아직 일하지 않아요.
+function hi(name) {
+  console.log("안녕 " + name);
+  //> 재료 상자 name에 든 <b>${name}</b>에게 인사해요.
+}
+
+hi("민지");
+//> 할 일이 끝나서 부른 곳으로 돌아왔어요. name 상자는 사라졌어요.
+hi("준호");
+//> 같은 기계를 <b>다른 재료로</b> 한 번 더 썼어요.
+=== 더해서 돌려주기
+> inp: 3 5
+> ask: -99부터 99까지의 정수 2개, 한 줄에
+> check: ints(2,-99,99)
+function add(a, b) {
+  const sum = a + b;
+  //> 함수 안이에요. a는 ${a}, b는 ${b}. 더한 값 <b>${eul(sum)}</b> sum에 넣어요.
+  //< sum의 값 <b>${eul(sum)}</b> 부른 곳으로 <b>돌려줘요.</b>
+  return sum;
+}
+
+const [x, y] = prompt().split(" ").map(Number);
+//> x는 ${x}, y는 ${y}.
+//< 오른쪽부터 해요. add 함수에 x와 y의 값을 넣어 불러요.
+const r = add(x, y);
+//> 돌려받은 <b>${eul(r)}</b> r에 넣어요. 함수 안의 상자들은 사라졌어요.
+console.log(r);
+//> r의 값을 보여 줘요.
+=== 가장 큰 수
+> inp: 4 9 6
+> ask: -99부터 99까지의 정수 3개, 한 줄에
+> check: ints(3,-99,99)
+function big(a, b) {
+  //< a는 ${a}, b는 ${b}. a가 더 큰가요? ${yn(a > b)}이에요.
+  if (a > b) {
+    //< a의 값 <b>${eul(a)}</b> 돌려주고 바로 끝나요.
+    return a;
+  }
+  //< b의 값 <b>${eul(b)}</b> 돌려줘요.
+  return b;
+}
+
+const [x, y, z] = prompt().split(" ").map(Number);
+//> 세 수를 받아요. ${x}, ${y}, ${z}.
+let max = big(x, y);
+//> x와 y 중에서 큰 수는 <b>${max}</b>.
+max = big(max, z);
+//> 그 수와 z를 다시 견주어요. 가장 큰 수는 <b>${max}</b>. 같은 함수를 <b>두 번</b> 썼어요.
+console.log(max);
+//> 가장 큰 수를 보여 줘요.
+=== run
+> try: 별의 수를 바꿔서 불러 보세요.
+> try: <code>stars(5);</code>를 한 줄 더 써 보세요.
+> try: 넓이 대신 둘레를 돌려주는 함수를 만들어 보세요. 둘레는 (가로 + 세로) × 2예요.
+function stars(n) {
+  console.log("*".repeat(n));
+}
+
+function area(w, h) {
+  return w * h;
+}
+
+stars(3);
+stars(7);
+console.log("넓이는 " + area(4, 6));

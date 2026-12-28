@@ -1,0 +1,60 @@
+=== 1부터 n까지
+> inp: 4
+> ask: 0부터 8까지의 정수 1개
+> check: ints(1,0,8)
+const n = Number(prompt());
+//> 숫자 <b>${eul(n)}</b> 받아서 n에 넣어요.
+for (let i = 1; i <= n; i++) {
+  //> i는 <b>${i}</b>. ${n} 이하라서 ${yn(true)}이에요. 안으로 들어가요.
+  console.log(i);
+  //> ${eul(i)} 보여 줘요. 이제 i를 1 키우고 다시 물어봐요.
+}
+//@for (let i| i가 ${n + 1}, ${n}보다 커요. ${yn(false)}이라서 반복이 끝나요.
+console.log("끝");
+//> 반복 밖의 줄을 실행해요.
+=== 모두 더하기
+> inp: 4
+> ask: 1부터 8까지의 정수 1개
+> check: ints(1,1,8)
+const n = Number(prompt());
+//> 숫자 <b>${eul(n)}</b> 받아서 n에 넣어요.
+let sum = 0;
+//> 더한 값을 모을 sum을 <b>0</b>으로 시작해요.
+for (let i = 1; i <= n; i++) {
+  //> i는 <b>${i}</b>. 안으로 들어가요.
+  sum += i;
+  //> ${sum - i} + ${i} = <b>${sum}</b>. sum에 모아 둬요.
+}
+//@for (let i| i가 ${iga(n + 1)} 돼서 끝나요.
+console.log(sum);
+//> 1부터 ${n}까지 더한 값 <b>${eul(sum)}</b> 보여 줘요.
+=== 별을 한 줄에
+> inp: 5
+> ask: 1부터 8까지의 정수 1개
+> check: ints(1,1,8)
+const n = Number(prompt());
+//> 별의 수 n은 ${n}.
+let line = "";
+//> console.log는 끝날 때마다 줄이 바뀌어요. 그래서 <b>빈 글자</b> 상자를 만들어 별을 모을 거예요.
+for (let i = 0; i < n; i++) {
+  line += "*";
+  //> 별을 하나 이어 붙여요. 이제 별이 <b>${line.length}개</b>예요.
+}
+console.log(line);
+//> 다 모은 다음 <b>한 번만</b> 보여 줘요. 그래서 한 줄에 나와요.
+=== 거꾸로 세기
+for (let i = 3; i >= 1; i--) {
+  //> i는 <b>${i}</b>. 1 이상이라서 안으로 들어가요.
+  console.log(i);
+  //> ${eul(i)} 보여 줘요. i를 1 줄이고 다시 물어봐요.
+}
+//@for (let i| i가 0이 돼서 끝나요.
+console.log("발사!");
+//> 반복이 끝나고 발사!를 보여 줘요.
+=== run
+> try: 구구단 3단으로 바꿔 보세요.
+> try: 짝수 번째만 나오게 <code>i += 2</code>로 바꾸고 시작을 2로 고쳐 보세요.
+> try: 9단까지 거꾸로 나오게 해 보세요.
+for (let i = 1; i <= 9; i++) {
+  console.log("2 x " + i + " = " + 2 * i);
+}

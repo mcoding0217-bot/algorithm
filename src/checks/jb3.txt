@@ -1,0 +1,237 @@
+o
+const a = [4, 7, 9];
+console.log(a[0]);
+> ans: 4
+> why: 칸 번호는 0부터 시작해요.
+---
+o
+const a = [4, 7, 9];
+console.log(a[2]);
+> ans: 9
+> why: 2번 칸은 세 번째 칸이에요.
+---
+f 칸의 수를 알려 주는 말을 쓰세요.
+const a = [5, 5, 5, 5];
+console.log(a.____);
+> out: 4
+> ans: length
+> why: length는 "길이"라는 뜻이에요. 괄호를 붙이지 않아요.
+---
+f 맨 뒤에 새 칸을 붙이는 명령을 쓰세요.
+const a = [1, 2];
+a.____(3);
+console.log(a.length);
+> out: 3
+> ans: push
+> why: push는 "밀어 넣다"라는 뜻이에요.
+---
+o
+const a = [10, 20, 30];
+a[1] = 5;
+console.log(a[0] + a[1]);
+> ans: 15
+> why: 1번 칸이 5로 바뀌어서 10 + 5예요.
+---
+o
+const a = [1, 2, 3];
+a.pop();
+console.log(a.length);
+> ans: 2
+> why: 맨 뒤의 칸을 없애서 2칸이 남아요.
+---
+o
+const a = [8, 6, 4];
+console.log(a.pop());
+> ans: 4
+> why: pop은 맨 뒤의 값을 꺼내 줘요.
+---
+e 틀린 줄을 찾으세요. 첫 번째 과일인 사과가 나와야 해요.
+const a = ["사과", "포도", "귤"];
+console.log(a[1]);
+> out: 사과
+> ans: 2 ;; console.log(a[0]);
+> why: 첫 번째 칸의 번호는 0이에요.
+---
+o
+const a = [3, 1, 2];
+for (const x of a) {
+  console.log(x);
+}
+> ans: 3\n1\n2
+> why: 앞에서부터 하나씩 꺼내요. 크기 순서가 아니에요.
+---
+f 값을 하나씩 꺼내는 for를 완성하세요.
+const a = [2, 4, 6];
+let sum = 0;
+for (const x ____ a) {
+  sum += x;
+}
+console.log(sum);
+> out: 12
+> ans: of
+> why: for (const x of a)는 a에서 하나씩 꺼내 x에 넣어요.
+---
+o
+const a = [5, 1, 4];
+let sum = 0;
+for (let i = 0; i < a.length; i++) {
+  sum += a[i];
+}
+console.log(sum);
+> ans: 10
+> why: 5 + 1 + 4 = 10이에요.
+---
+e 틀린 줄을 찾으세요. 1, 2, 3만 나와야 해요.
+const a = [1, 2, 3];
+for (let i = 0; i <= a.length; i++) {
+  console.log(a[i]);
+}
+> out: 1\n2\n3
+> ans: 2 ;; for (let i = 0; i < a.length; i++) {
+> why: <=라고 쓰면 없는 3번 칸까지 가서 undefined가 나와요.
+---
+c 칸이 3개인 배열에서 a[3]을 꺼내면 무엇이 나올까요?
+const a = [1, 2, 3];
+console.log(a[3]);
+> opt: 3 ;; undefined ;; 0
+> ans: 2
+> why: 없는 칸이라서 "정해지지 않았어요"라는 뜻의 undefined가 나와요.
+---
+o
+const a = [2, 9, 5];
+console.log(a.includes(9));
+> ans: true
+> why: 9가 들어 있으니 참이에요.
+---
+o
+const a = [2, 9, 5];
+console.log(a.indexOf(5));
+> ans: 2
+> why: 5는 2번 칸에 있어요.
+---
+o
+const a = [2, 9, 5];
+console.log(a.indexOf(7));
+> ans: -1
+> why: 없는 값을 찾으면 -1이 나와요.
+---
+o
+const a = [30, 4, 100];
+a.sort((x, y) => x - y);
+console.log(a[0]);
+> ans: 4
+> why: 작은 것부터 놓으면 0번 칸이 가장 작은 수예요.
+---
+c 큰 수부터 놓으려면 빈칸에 무엇을 쓸까요?
+const a = [3, 8, 5];
+a.sort((x, y) => ____);
+> opt: x - y ;; y - x ;; x + y
+> ans: 2
+> why: x - y는 작은 것부터, y - x는 큰 것부터예요.
+---
+f 칸 사이에 빈칸을 넣어 한 줄로 이어 붙이는 명령을 쓰세요.
+const a = [1, 2, 3];
+console.log(a.____(" "));
+> out: 1 2 3
+> ans: join
+> why: join은 "잇다"라는 뜻이에요.
+---
+o
+const a = ["가", "나", "다"];
+console.log(a.join("-"));
+> ans: 가-나-다
+> why: 칸 사이마다 줄표를 넣어 이어 붙여요.
+---
+o
+const a = [7, 2, 9, 4];
+let max = a[0];
+for (const x of a) {
+  if (x > max) {
+    max = x;
+  }
+}
+console.log(max);
+> ans: 9
+> why: 더 큰 수를 만날 때마다 max를 바꿔요.
+---
+f 가장 작은 수를 찾게 기호를 쓰세요.
+const a = [7, 2, 9, 4];
+let min = a[0];
+for (const x of a) {
+  if (x ____ min) {
+    min = x;
+  }
+}
+console.log(min);
+> out: 2
+> ans: < ;; <=
+> why: x가 지금까지의 min보다 작으면 바꿔요.
+---
+o
+const a = prompt().split(" ").map(Number);
+console.log(a.length, a[1]);
+> in: 6 8 3
+> ans: 3 8
+> why: 빈칸에서 나누면 칸이 3개인 배열이 돼요. 1번 칸은 8이에요.
+---
+o
+const a = [];
+for (let i = 1; i <= 3; i++) {
+  a.push(i * 10);
+}
+console.log(a.join(" "));
+> ans: 10 20 30
+> why: 빈 배열에 10, 20, 30을 차례대로 붙여요.
+---
+e 틀린 줄을 찾으세요. 마지막 칸의 값 6이 나와야 해요.
+const a = [4, 8, 6];
+const last = a[a.length];
+console.log(last);
+> out: 6
+> ans: 2 ;; const last = a[a.length - 1];
+> why: 마지막 번호는 칸의 수보다 1 작아요.
+---
+o
+const a = [1, 2, 3, 4, 5];
+let count = 0;
+for (const x of a) {
+  if (x % 2 === 0) {
+    count++;
+  }
+}
+console.log(count);
+> ans: 2
+> why: 짝수는 2와 4, 모두 2개예요.
+---
+f 배열을 거꾸로 보여 주게 빈칸을 채우세요.
+const a = [1, 2, 3];
+for (let i = a.length - 1; i >= ____; i--) {
+  console.log(a[i]);
+}
+> out: 3\n2\n1
+> ans: 0
+> why: 첫 칸의 번호가 0이라서 0까지 가요.
+---
+o
+const a = [1, 2, 3];
+const b = a[0];
+a[0] = a[2];
+a[2] = b;
+console.log(a.join(""));
+> ans: 321
+> why: 0번 칸과 2번 칸을 서로 바꿨어요.
+---
+c 배열을 바르게 만든 것은?
+____
+> opt: const a = (1, 2, 3); ;; const a = [1, 2, 3]; ;; const a = [1 2 3];
+> ans: 2
+> why: 대괄호 안에 쉼표로 나누어 써요.
+---
+o
+const a = [5, 5, 5];
+for (let i = 0; i < a.length; i++) {
+  a[i] = a[i] + i;
+}
+console.log(a.join(" "));
+> ans: 5 6 7
+> why: 칸마다 자기 번호를 더해요. 5+0, 5+1, 5+2예요.

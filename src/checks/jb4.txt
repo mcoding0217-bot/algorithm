@@ -1,0 +1,262 @@
+o
+const a = [[1, 2], [3, 4]];
+console.log(a[0][1]);
+> ans: 2
+> why: 0번 행의 1번 열이에요.
+---
+o
+const a = [[1, 2], [3, 4]];
+console.log(a[1][0]);
+> ans: 3
+> why: 1번 행의 0번 열이에요.
+---
+f 9를 꺼내게 행 번호를 쓰세요.
+const a = [
+  [5, 6],
+  [7, 8],
+  [9, 1]
+];
+console.log(a[____][0]);
+> out: 9
+> ans: 2
+> why: 9는 셋째 줄에 있어요. 행 번호는 2예요.
+---
+f 8을 꺼내게 열 번호를 쓰세요.
+const a = [
+  [5, 6, 7],
+  [2, 3, 8]
+];
+console.log(a[1][____]);
+> out: 8
+> ans: 2
+> why: 1번 행의 세 번째 칸이에요. 열 번호는 2예요.
+---
+o
+const a = [[1, 2, 3], [4, 5, 6]];
+console.log(a.length);
+> ans: 2
+> why: a.length는 행의 수예요.
+---
+o
+const a = [[1, 2, 3], [4, 5, 6]];
+console.log(a[0].length);
+> ans: 3
+> why: 0번 행의 칸의 수, 곧 열의 수예요.
+---
+o
+const a = [[1, 2], [3, 4]];
+a[0][0] = 9;
+console.log(a[0][0] + a[0][1]);
+> ans: 11
+> why: 9 + 2 = 11이에요.
+---
+c a[행][열]에서 먼저 쓰는 것은 무엇일까요?
+a[1][2]
+> opt: 가로줄 번호(행) ;; 세로줄 번호(열) ;; 칸의 값
+> ans: 1
+> why: 몇째 가로줄인지 먼저 써요.
+---
+e 틀린 줄을 찾으세요. 6이 나와야 해요.
+const a = [[1, 2, 3], [4, 5, 6]];
+console.log(a[2][1]);
+> out: 6
+> ans: 2 ;; console.log(a[1][2]);
+> why: 행을 먼저 써요. 6은 1번 행의 2번 열이에요.
+---
+o
+const a = [[1, 2], [3, 4]];
+let sum = 0;
+for (let i = 0; i < 2; i++) {
+  for (let j = 0; j < 2; j++) {
+    sum += a[i][j];
+  }
+}
+console.log(sum);
+> ans: 10
+> why: 1 + 2 + 3 + 4 = 10이에요.
+---
+o
+const a = [[1, 2, 3], [4, 5, 6]];
+for (const row of a) {
+  console.log(row.join(" "));
+}
+> ans: 1 2 3\n4 5 6
+> why: 행을 하나씩 꺼내 한 줄로 보여 줘요.
+---
+f 행을 하나씩 꺼내는 for를 완성하세요.
+const a = [[1, 2], [3, 4]];
+for (const row ____ a) {
+  console.log(row.length);
+}
+> out: 2\n2
+> ans: of
+> why: of를 쓰면 a에서 행을 하나씩 꺼내요.
+---
+o
+const a = [[1, 2], [3, 4]];
+console.log(a[1].join(","));
+> ans: 3,4
+> why: a[1]은 1번 행을 통째로 가리켜요.
+---
+f 새 행을 붙이는 명령을 쓰세요.
+const a = [[1, 2]];
+a.____([3, 4]);
+console.log(a.length);
+> out: 2
+> ans: push
+> why: 배열을 통째로 push하면 새 행이 돼요.
+---
+e 틀린 줄을 찾으세요. 표에는 행이 2개 있어요. 2가 나와야 해요.
+const a = [
+  [1, 2]
+  [3, 4]
+];
+console.log(a.length);
+> out: 2
+> ans: 2 ;; [1, 2],
+> why: 행과 행 사이에는 쉼표가 있어야 해요.
+---
+o
+const a = [[1, 2, 3], [4, 5, 6]];
+for (let i = 0; i < 2; i++) {
+  console.log(a[i][0]);
+}
+> ans: 1\n4
+> why: 행마다 0번 열, 곧 첫째 세로줄을 보여 줘요.
+---
+o
+const a = [[1, 2, 3], [4, 5, 6]];
+for (let j = 0; j < 3; j++) {
+  console.log(a[1][j]);
+}
+> ans: 4\n5\n6
+> why: 1번 행을 그대로 두고 열만 바꿔요.
+---
+o
+const a = [[3, 1], [2, 5]];
+for (const row of a) {
+  let sum = 0;
+  for (const x of row) {
+    sum += x;
+  }
+  console.log(sum);
+}
+> ans: 4\n7
+> why: 행마다 sum을 새로 0으로 만들어요. 3 + 1과 2 + 5예요.
+---
+e 틀린 줄을 찾으세요. 행마다 합 3과 7이 나와야 해요.
+const a = [[1, 2], [3, 4]];
+let sum = 0;
+for (let i = 0; i < 2; i++) {
+  sum += 0;
+  for (let j = 0; j < 2; j++) {
+    sum += a[i][j];
+  }
+  console.log(sum);
+}
+> out: 3\n7
+> ans: 4 ;; sum = 0;
+> why: 새 행을 시작할 때 sum을 0으로 바꿔야 해요. += 0은 아무것도 바꾸지 않아요.
+---
+o
+const a = [];
+for (let i = 0; i < 2; i++) {
+  a.push(prompt().split(" ").map(Number));
+}
+console.log(a[1][1]);
+> in: 5 6\n7 8
+> ans: 8
+> why: 둘째 줄이 1번 행이 돼요. 1번 행의 1번 열은 8이에요.
+---
+f 배열을 모두 0으로 채우는 명령을 쓰세요.
+const row = Array(4).____(0);
+console.log(row.join(" "));
+> out: 0 0 0 0
+> ans: fill
+> why: fill은 "채우다"라는 뜻이에요.
+---
+o
+const a = [];
+for (let i = 0; i < 2; i++) {
+  a.push(Array(3).fill(i));
+}
+console.log(a[0].join(""), a[1].join(""));
+> ans: 000 111
+> why: 0번 행은 0으로, 1번 행은 1로 채워요.
+---
+o
+const a = [[1, 8], [6, 3]];
+let max = a[0][0];
+for (const row of a) {
+  for (const x of row) {
+    if (x > max) {
+      max = x;
+    }
+  }
+}
+console.log(max);
+> ans: 8
+> why: 모든 칸을 보며 더 큰 수를 찾아요.
+---
+c 3행 4열인 표에는 칸이 모두 몇 개일까요?
+const n = 3;
+const m = 4;
+> opt: 7개 ;; 12개 ;; 34개
+> ans: 2
+> why: 3 × 4 = 12개예요.
+---
+f 비스듬한 칸(0행 0열, 1행 1열)을 더하게 하세요.
+const a = [[5, 1], [2, 7]];
+let sum = 0;
+for (let i = 0; i < 2; i++) {
+  sum += a[i][____];
+}
+console.log(sum);
+> out: 12
+> ans: i
+> why: 행 번호와 열 번호가 같은 칸이라서 둘 다 i예요.
+---
+o
+const a = [["X", "O"], ["O", "X"]];
+a[1][0] = "X";
+console.log(a[1].join(""));
+> ans: XX
+> why: 1번 행의 0번 열이 X로 바뀌었어요.
+---
+e 틀린 줄을 찾으세요. 1 2 3과 4 5 6이 두 줄로 나와야 해요.
+const a = [[1, 2, 3], [4, 5, 6]];
+for (let i = 0; i < a[0].length; i++) {
+  console.log(a[i].join(" "));
+}
+> out: 1 2 3\n4 5 6
+> ans: 2 ;; for (let i = 0; i < a.length; i++) {
+> why: a[0].length는 열의 수 3이에요. 행의 수는 a.length예요.
+---
+o
+const a = [[1, 2], [3, 4], [5, 6]];
+let count = 0;
+for (const row of a) {
+  for (const x of row) {
+    if (x > 2) {
+      count++;
+    }
+  }
+}
+console.log(count);
+> ans: 4
+> why: 2보다 큰 수는 3, 4, 5, 6이에요.
+---
+c 행이 2개일 때 a[2][0]을 꺼내면 어떻게 될까요?
+const a = [[1, 2], [3, 4]];
+console.log(a[2][0]);
+> opt: 3이 나와요 ;; 0이 나와요 ;; 오류가 나요
+> ans: 3
+> why: 2번 행이 없어요. 없는 행 안에서는 칸을 찾을 수 없어서 오류가 나요.
+---
+o
+const a = [[1, 2], [3, 4]];
+for (let j = 0; j < 2; j++) {
+  console.log(a[0][j] + a[1][j]);
+}
+> ans: 4\n6
+> why: 세로줄끼리 더해요. 1 + 3과 2 + 4예요.

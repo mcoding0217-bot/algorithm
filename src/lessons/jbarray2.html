@@ -1,0 +1,37 @@
+TITLE: 자바스크립트 2차원 배열
+DESC: 자바스크립트 2차원 배열에 표 모양으로 값을 저장하고 꺼내는 과정을 보여 줘요.
+LEAD: 2차원 배열은 <b>배열 안에 배열을 넣은 것</b>이에요. 표처럼 가로줄과 세로줄이 생겨요.
+<pre><code>const a = [
+  [1, 2, 3],
+  [4, 5, 6]
+];
+console.log(a[1][2]);</code></pre><p class="lb">화면에는</p><div class="out">6</div>
+<!--body-->
+<section><h2>2차원 배열이 뭐예요?</h2><p>영화관 자리를 생각해 봐요. "몇째 줄의 몇 번째 자리"라고 <b>두 번</b> 말해야 자리를 찾을 수 있어요. 가로줄을 <b>행</b>, 세로줄을 <b>열</b>이라고 해요.</p></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+const a = [[값, 값], [값, 값]]; :: 안쪽 대괄호 하나가 <b>한 행</b>이에요. 행 사이에는 쉼표를 써요. :: 값: 한 칸에 넣을 것 :: const a = [[1, 2], [3, 4]]; :: 2행 2열의 표가 생겨요 :: js
+a[행][열] :: <b>행을 먼저</b>, 열을 나중에 써서 한 칸을 찾아요. :: 행: 몇째 가로줄인지(0부터) | 열: 그 줄의 몇 번째인지(0부터) :: const a = [[1, 2], [3, 4]]; console.log(a[1][0]); :: 3 :: js
+a[행] :: 한 행을 <b>통째로</b> 가리켜요. :: 행: 몇째 가로줄인지 :: const a = [[1, 2], [3, 4]]; console.log(a[1]); :: [3, 4] :: js
+a.length와 a[0].length :: a.length는 <b>행의 수</b>, a[0].length는 <b>열의 수</b>예요. :: 괄호를 붙이지 않아요 :: const a = [[1, 2, 3], [4, 5, 6]]; console.log(a.length, a[0].length); :: 2 3 :: js
+a.push(새 행) :: 배열 하나를 <b>새 행으로</b> 붙여요. :: 새 행: 대괄호로 묶은 배열 :: const a = [[1, 2]]; a.push([3, 4]); console.log(a); :: [[1, 2], [3, 4]] :: js
+Array(수).fill(0) :: 칸이 여러 개인 배열을 만들고 <b>모두 0으로</b> 채워요. :: 수: 칸의 수 | 0: 채울 값 :: console.log(Array(3).fill(0)); :: [0, 0, 0] :: js
+--></section>
+<section><h2>칸을 눌러 보기</h2><p>칸을 누르면 그 값을 꺼내는 코드를 보여 줘요.</p><div id="yb"></div><pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>저장하고 꺼내는 과정</h2><p>한 줄을 읽을 때마다 행이 하나씩 생겨요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>행과 열을 바꿔 쓰는 것</h3><p><code>a[행][열]</code>이에요. "몇째 줄"을 먼저 써요.</p>
+<h3>a[1, 2]라고 쓰는 것</h3><p>오류는 나지 않지만 엉뚱한 답이 나와요. 대괄호를 두 번 써서 <code>a[1][2]</code>라고 해요.</p>
+<h3>행 사이의 쉼표를 빼먹는 것</h3><p><code>[1, 2]</code>와 <code>[3, 4]</code> 사이에도 쉼표가 있어야 해요.</p>
+<h3>없는 행에서 꺼내는 것</h3><p>행이 2개인데 <code>a[2][0]</code>을 쓰면 오류가 나요. 없는 행 안에서는 칸을 찾을 수 없어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const A=[[3,8,1],[5,9,4],[7,2,6]];$('yb').innerHTML=A.map((r,i)=>`<div class="bx">${r.map((v,j)=>`<button type="button" data-i="${i}" data-j="${j}"><b>${v}</b><small>[${i}][${j}]</small></button>`).join('')}</div>`).join('');
+const pickA=(i,j)=>{$('yb').querySelectorAll('button').forEach(b=>b.className=+b.dataset.i===i&&+b.dataset.j===j?'now':+b.dataset.i===i?'has':'');$('yc').textContent=`const a = [\n${A.map(r=>`  [${r.join(', ')}]`).join(',\n')}\n];\nconsole.log(a[${i}][${j}]);`;$('yd').innerHTML=`<p><b>${i}번 행</b>(초록색 줄)을 먼저 찾고, 그 안에서 <b>${j}번 열</b>을 찾아요. 값은 <b>${A[i][j]}</b>.</p>`};
+$('yb').onclick=e=>{const b=e.target.closest('button');if(b)pickA(+b.dataset.i,+b.dataset.j)};pickA(1,2);
+quiz([
+['무엇이 출력될까요?','const a = [\n  [1, 2, 3],\n  [4, 5, 6]\n];\nconsole.log(a[0][1]);',['2','4','1'],0,'0번 행의 1번 열은 2예요.',''],
+['무엇이 출력될까요?','const a = [\n  [1, 2, 3],\n  [4, 5, 6]\n];\nconsole.log(a.length);',['2','3','6'],0,'행이 2개라서 2가 나와요. 열의 수는 a[0].length예요.',''],
+['7은 어디에 있을까요?','const a = [\n  [5, 6],\n  [7, 8]\n];',['a[0][1]','a[1][0]','a[2][1]'],1,'7은 1번 행의 0번 열이에요.',null],
+['무엇이 출력될까요?','const a = [\n  [1, 2],\n  [3, 4]\n];\na[1][1] = 9;\nconsole.log(a[1]);',['[3, 9]','[9, 4]','9'],0,'1번 행의 1번 열이 9로 바뀌었어요. a[1]은 행 하나를 통째로 보여 줘요.',''],
+['무엇이 출력될까요?','const a = [\n  [1, 2],\n  [3, 4]\n];\nconsole.log(a[0][0] + a[1][1]);',['3','5','7'],1,'1 + 4 = 5예요.','']],'행을 먼저, 열을 나중에 찾아보세요.');

@@ -1,0 +1,239 @@
+o
+const p = { cat: 4, dog: 7 };
+console.log(p.dog);
+> ans: 7
+> why: dog 이름표가 붙은 값이에요.
+---
+o
+const p = { name: "민지", age: 12 };
+console.log(p.name, p.age);
+> ans: 민지 12
+> why: 점을 찍어 이름표로 꺼내요.
+---
+f 키와 값 사이의 기호를 쓰세요.
+const p = { age ____ 12 };
+console.log(p.age);
+> out: 12
+> ans: :
+> why: 중괄호 안에서는 쌍점(:)을 써요.
+---
+f 나이를 꺼내게 빈칸을 채우세요.
+const p = { name: "준호", age: 11 };
+console.log(p.____);
+> out: 11
+> ans: age
+> why: 꺼낼 값의 이름표를 써요.
+---
+o
+const p = { a: 1 };
+p.a = 8;
+console.log(p.a);
+> ans: 8
+> why: 있는 키에 넣으면 값이 바뀌어요.
+---
+o
+const p = { a: 1 };
+p.b = 2;
+console.log(Object.keys(p).length);
+> ans: 2
+> why: 없던 키 b가 새로 생겨서 키가 2개예요.
+---
+e 틀린 줄을 찾으세요. 5가 나와야 해요.
+const p = { apple = 5 };
+console.log(p.apple);
+> out: 5
+> ans: 1 ;; const p = { apple: 5 };
+> why: 중괄호 안에서는 등호가 아니라 쌍점을 써요.
+---
+c 없는 키를 꺼내면 무엇이 나올까요?
+const p = { a: 1 };
+console.log(p.z);
+> opt: 0 ;; undefined ;; 1
+> ans: 2
+> why: 정해진 값이 없어서 undefined가 나와요.
+---
+o
+const p = { x: 10, y: 20 };
+console.log(p.x + p.y);
+> ans: 30
+> why: 10 + 20이에요.
+---
+f 키가 있는지 물어보는 말을 쓰세요.
+const p = { cat: 4 };
+console.log("cat" ____ p);
+> out: true
+> ans: in
+> why: in은 "안에"라는 뜻이에요.
+---
+o
+const p = { cat: 4 };
+console.log("dog" in p);
+> ans: false
+> why: dog라는 이름표는 없어요.
+---
+o
+const p = { red: 1, blue: 2 };
+const k = "blue";
+console.log(p[k]);
+> ans: 2
+> why: k에 든 blue가 이름표예요.
+---
+c p[k]와 p.k 가운데 상자 k에 든 이름표로 찾는 것은?
+const p = { a: 5 };
+const k = "a";
+> opt: p[k] ;; p.k ;; 둘 다
+> ans: 1
+> why: p.k는 이름표가 k인 칸을 찾아서 undefined가 나와요.
+---
+e 틀린 줄을 찾으세요. 5가 나와야 해요.
+const p = { apple: 5 };
+const k = "apple";
+console.log(p.k);
+> out: 5
+> ans: 3 ;; console.log(p[k]);
+> why: 상자에 든 이름표로 찾을 때는 대괄호를 써요.
+---
+o
+const p = { a: 1, b: 2 };
+for (const k in p) {
+  console.log(k);
+}
+> ans: a\nb
+> why: for와 in을 쓰면 키가 하나씩 나와요.
+---
+o
+const p = { a: 1, b: 2 };
+for (const k in p) {
+  console.log(p[k]);
+}
+> ans: 1\n2
+> why: p[k]라고 쓰면 그 키의 값이 나와요.
+---
+f 키를 하나씩 꺼내는 for를 완성하세요.
+const p = { x: 3, y: 4 };
+let sum = 0;
+for (const k ____ p) {
+  sum += p[k];
+}
+console.log(sum);
+> out: 7
+> ans: in
+> why: 배열은 of, 객체의 키는 in을 써요.
+---
+f 이름표와 값을 없애는 명령을 쓰세요.
+const p = { a: 1, b: 2 };
+____ p.a;
+console.log("a" in p);
+> out: false
+> ans: delete
+> why: delete는 "지우다"라는 뜻이에요.
+---
+o
+const p = { hp: 100 };
+p.hp -= 30;
+console.log(p.hp);
+> ans: 70
+> why: 객체의 칸도 상자처럼 계산해서 바꿀 수 있어요.
+---
+o
+const p = { name: "코코", age: 3 };
+p.age++;
+console.log(`${p.name}는 ${p.age}살`);
+> ans: 코코는 4살
+> why: 나이가 1 커진 다음 보여 줘요.
+---
+o
+const s = "aab";
+const p = {};
+for (const c of s) {
+  if (c in p) {
+    p[c]++;
+  } else {
+    p[c] = 1;
+  }
+}
+console.log(p.a, p.b);
+> ans: 2 1
+> why: a는 2번, b는 1번 나와요.
+---
+e 틀린 줄을 찾으세요. 글자 수를 세서 2가 나와야 해요.
+const p = {};
+for (const c of "zz") {
+  if (c in p) {
+    p[c]++;
+  } else {
+    p[c] = 0;
+  }
+}
+console.log(p.z);
+> out: 2
+> ans: 6 ;; p[c] = 1;
+> why: 처음 나온 글자도 한 번 센 것이라서 1로 시작해요.
+---
+o
+const a = [{ name: "가", n: 5 }, { name: "나", n: 9 }];
+console.log(a[1].name);
+> ans: 나
+> why: 배열의 1번 칸에 든 객체의 name이에요.
+---
+o
+const a = [{ n: 5 }, { n: 9 }, { n: 1 }];
+let sum = 0;
+for (const p of a) {
+  sum += p.n;
+}
+console.log(sum);
+> ans: 15
+> why: 객체를 하나씩 꺼내 n을 더해요.
+---
+f 모든 키를 배열로 모으는 명령을 쓰세요.
+const p = { a: 1, b: 2, c: 3 };
+console.log(Object.____(p).join(""));
+> out: abc
+> ans: keys
+> why: keys는 "키들"이라는 뜻이에요.
+---
+o
+const p = { name: "하늘", likes: ["축구", "게임"] };
+console.log(p.likes[1]);
+> ans: 게임
+> why: 값 자리에 배열도 넣을 수 있어요. 1번 칸은 게임이에요.
+---
+o
+const p = { 사과: 1000, 귤: 500 };
+let sum = 0;
+sum += p.사과;
+sum += p.귤 * 2;
+console.log(sum);
+> ans: 2000
+> why: 1000 + 500 × 2 = 2000이에요.
+---
+c 객체를 바르게 만든 것은?
+____
+> opt: const p = [name: "민지"]; ;; const p = { name: "민지" }; ;; const p = ( name: "민지" );
+> ans: 2
+> why: 객체는 중괄호로 감싸요. 대괄호는 배열이에요.
+---
+o
+const p = { 민지: 90, 준호: 75 };
+const name = prompt();
+if (name in p) {
+  console.log(p[name]);
+} else {
+  console.log("없어요");
+}
+> in: 보라
+> ans: 없어요
+> why: 보라라는 이름표가 없어서 else로 가요.
+---
+o
+const p = { a: 3, b: 8, c: 5 };
+let best = "a";
+for (const k in p) {
+  if (p[k] > p[best]) {
+    best = k;
+  }
+}
+console.log(best);
+> ans: b
+> why: 값이 가장 큰 키를 찾아요. 8이 가장 커요.

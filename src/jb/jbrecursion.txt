@@ -1,0 +1,117 @@
+=== 거꾸로 세기
+> inp: 3
+> ask: 1부터 5까지의 정수 1개
+> check: ints(1,1,5)
+function down(n) {
+  //< n이 <b>${n}</b>인 down이 시작했어요. 새 상자가 생겼어요. n이 0인가요? ${yn(n === 0)}이에요.
+  if (n === 0) {
+    //< <b>멈추는 조건</b>을 만났어요! 더 부르지 않고 돌아가요.
+    return;
+  }
+  console.log(n);
+  //> <b>${eul(n)}</b> 보여 줘요. 이제 1 작은 수 ${n - 1}, 이것을 넣어 down을 다시 부를 거예요.
+  down(n - 1);
+  //> down(${n - 1})에서 n이 ${n}인 함수로 <b>돌아왔어요.</b> 할 일이 없으니 여기도 끝나요.
+}
+
+const k = Number(prompt());
+//> 숫자 <b>${eul(k)}</b> 받아서 k에 넣어요.
+down(k);
+//> 모두 돌아왔어요. 프로그램이 끝났어요.
+=== 돌아오면서 세기
+> inp: 3
+> ask: 1부터 5까지의 정수 1개
+> check: ints(1,1,5)
+function up(n) {
+  //< n이 <b>${n}</b>인 up이 시작했어요. n이 0인가요? ${yn(n === 0)}이에요.${n ? ' 보여 주기 전에 up(' + (n - 1) + ')부터 불러요.' : ''}
+  if (n === 0) {
+    //< <b>멈추는 조건</b>이에요. 이제부터 돌아가요!
+    return;
+  }
+  up(n - 1);
+  console.log(n);
+  //> up(${n - 1})에서 돌아왔어요. 이제 <b>${eul(n)}</b> 보여 줘요.
+}
+
+const k = Number(prompt());
+//> 숫자 <b>${eul(k)}</b> 받아요. 앞의 예제와 달리 <b>다시 부르는 줄이 보여 주는 줄보다 위</b>에 있어요.
+up(k);
+//> 가장 작은 수부터 나왔어요. 줄의 순서만 바꿔도 결과가 달라져요.
+=== 1부터 n까지 더하기
+> inp: 3
+> ask: 1부터 6까지의 정수 1개
+> check: ints(1,1,6)
+function total(n) {
+  //< n이 <b>${n}</b>인 total이 시작했어요. n이 0인가요? ${yn(n === 0)}이에요.${n ? ' total(' + (n - 1) + ')의 답을 <b>기다려야</b> 해요.' : ''}
+  if (n === 0) {
+    //< <b>멈추는 조건</b>이라서 <b>0을</b> 돌려줘요.
+    return 0;
+  }
+  const rest = total(n - 1);
+  //> total(${n - 1})의 답 <b>${eul(rest)}</b> 받아서 rest에 넣어요.
+  //< ${n} + ${rest} = <b>${eul(n + rest)}</b> 돌려줘요.
+  return n + rest;
+}
+
+const k = Number(prompt());
+//> 숫자 <b>${eul(k)}</b> 받아요.
+const r = total(k);
+//> 맨 처음 부른 곳으로 답 <b>${iga(r)}</b> 돌아왔어요.
+console.log(r);
+//> 1부터 ${k}까지의 합을 보여 줘요.
+=== 1부터 n까지 곱하기
+> inp: 4
+> ask: 1부터 7까지의 정수 1개
+> check: ints(1,1,7)
+function fact(n) {
+  //< n이 <b>${n}</b>인 fact가 시작했어요. n이 1인가요? ${yn(n === 1)}이에요.${n > 1 ? ' fact(' + (n - 1) + ')의 답을 <b>기다려야</b> 해요.' : ''}
+  if (n === 1) {
+    //< <b>멈추는 조건</b>이라서 <b>1을</b> 돌려줘요.
+    return 1;
+  }
+  const rest = fact(n - 1);
+  //> fact(${n - 1})의 답 <b>${eul(rest)}</b> 받아서 rest에 넣어요.
+  //< ${n} × ${rest} = <b>${eul(n * rest)}</b> 돌려줘요.
+  return n * rest;
+}
+
+const k = Number(prompt());
+//> 숫자 <b>${eul(k)}</b> 받아요. 1부터 n까지 곱한 값을 <b>팩토리얼</b>이라고 해요.
+console.log(fact(k));
+//> 돌려받은 답을 보여 줘요.
+=== 두 번 부르기 (피보나치)
+> inp: 4
+> ask: 1부터 5까지의 정수 1개
+> check: ints(1,1,5)
+function fib(n) {
+  //< n이 <b>${n}</b>인 fib가 시작했어요. n이 2 이하인가요? ${yn(n <= 2)}이에요.
+  if (n <= 2) {
+    //< 첫 번째와 두 번째 수는 <b>1</b>이에요. 1을 돌려줘요.
+    return 1;
+  }
+  const a = fib(n - 1);
+  //> 바로 앞의 수 fib(${n - 1})의 답은 <b>${a}</b>. 이번에는 fib(${n - 2})의 차례예요.
+  const b = fib(n - 2);
+  //> 그 앞의 수 fib(${n - 2})의 답은 <b>${b}</b>.
+  //< ${a} + ${b} = <b>${eul(a + b)}</b> 돌려줘요.
+  return a + b;
+}
+
+const k = Number(prompt());
+//> ${k}번째 수를 구해요. 피보나치 수는 1, 1, 2, 3, 5처럼 <b>앞의 두 수를 더한 수</b>예요.
+console.log(fib(k));
+//> ${k}번째 피보나치 수를 보여 줘요.
+=== run
+> try: 숫자를 10으로 바꿔 보세요.
+> try: <code>console.log(n);</code>을 <code>count(n - 1);</code> 아래로 옮기면 순서가 어떻게 바뀌나요?
+> try: 멈추는 조건을 지우면 어떤 말이 나오나요?
+function count(n) {
+  if (n === 0) {
+    console.log("발사!");
+    return;
+  }
+  console.log(n);
+  count(n - 1);
+}
+
+count(5);

@@ -1,0 +1,45 @@
+TITLE: 자바스크립트 console.log
+DESC: 자바스크립트 console.log로 글자와 계산 결과를 화면에 출력하는 방법을 쉽게 배워요.
+LEAD: console.log는 <b>화면에 보여 주는 명령</b>이에요. 괄호 안에 넣은 것이 나와요.
+<pre><code>console.log("Hello");</code></pre><p class="lb">화면에는</p><div class="out">Hello</div>
+<!--body-->
+<section><h2>자바스크립트가 뭐예요?</h2><p>자바스크립트는 <b>인터넷 브라우저가 알아듣는 말</b>이에요. 홈페이지의 단추를 움직이게 하고, 게임도 만들어요. 설치하지 않고 바로 배울 수 있어요.</p>
+<p>컴퓨터는 계산을 해도 우리에게 말해 주지 않아요. <b>console.log를 써야</b> 보여 줘요. console은 "글자가 나오는 화면", log는 "적어 두다"라는 뜻이에요.</p></section>
+<section><h2>명령어 하나씩 알아보기</h2><!--k
+console.log("글자"); :: 따옴표 안의 <b>글자를 그대로</b> 보여 줘요. 따옴표는 화면에 나오지 않아요. 끝나면 줄을 바꿔요. :: "글자": 보여 줄 글자. 따옴표로 감싸요 :: console.log("안녕"); :: 안녕 :: js
+console.log(계산식); :: 따옴표가 없으면 <b>계산해서</b> 보여 줘요. :: 계산식: 숫자와 기호 :: console.log(3 + 5); :: 8 :: js
+console.log(값, 값); :: 쉼표로 여러 개를 쓰면 사이에 <b>빈칸</b>이 하나씩 들어가요. :: 값: 글자나 숫자. 몇 개든 돼요 :: console.log("나이", 12); :: 나이 12 :: js
+\n :: 글자 안에 쓰면 그 자리에서 <b>줄이 바뀌어요.</b> 역슬래시는 키보드의 ₩ 키예요. :: 괄호가 없어요. 따옴표 안에 써요 :: console.log("A\nB"); :: A가 나오고 다음 줄에 B가 나와요 :: js
++ - * / :: 더하기, 빼기, <b>곱하기(*)</b>, <b>나누기(/)</b>예요. 나누어떨어지지 않으면 소수가 나와요. :: 기호의 양쪽에 숫자를 써요 :: console.log(7 / 2); :: 3.5 :: js
+% :: 나누고 남은 <b>나머지</b>를 구해요. :: 기호의 양쪽에 숫자를 써요 :: console.log(7 % 2); :: 7을 2로 나누면 1이 남아서 1 :: js
+Math.floor(수) :: 소수점 아래를 <b>버려요.</b> 나눈 <b>몫</b>을 구할 때 써요. Math의 M은 대문자예요. :: 수: 숫자나 나눗셈 :: console.log(Math.floor(7 / 2)); :: 3.5에서 소수점 아래를 버려서 3 :: js
+// 설명 :: 사람만 읽는 <b>설명(주석)</b>이에요. 컴퓨터는 읽지 않고 넘어가요. :: 괄호가 없어요 :: console.log(1); // 1을 보여 줘요 :: 1 :: js
+-->
+<div class="note"><b>줄 끝의 쌍반점(;)</b><br>문장이 끝났다는 뜻이에요. 우리말의 마침표와 같아요. 줄마다 붙이는 버릇을 들이면 좋아요.</div></section>
+<section><h2>직접 계산해 보기</h2><p>숫자와 기호를 바꾸어 보세요.</p>
+<div class="ctl"><label>앞의 수<input id="ya" type="number" value="7"></label><label style="width:190px">기호<select id="yo"></select></label><label>뒤의 수<input id="yb" type="number" value="2"></label></div>
+<pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>화면에 나오는 과정</h2><p>컴퓨터는 위에서부터 한 줄씩 실행해요. "다음"을 눌러 보세요.</p><div id="t1"></div></section>
+<section><h2>직접 실행해 보기</h2><p>코드를 마음대로 고치고 "실행하기"를 눌러요. 틀려도 "처음 코드로"를 누르면 돌아와요.</p><div id="r1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>따옴표를 빼먹는 것</h3><p><code>console.log(Hello);</code>라고 쓰면 Hello라는 상자를 찾다가 오류가 나요. 글자는 꼭 따옴표로 감싸요.</p>
+<h3>대문자로 쓰는 것</h3><p><code>Console.log</code>는 오류예요. console은 모두 소문자로 써요.</p>
+<h3>점을 빼먹는 것</h3><p><code>consolelog</code>가 아니라 <code>console.log</code>예요. 가운데에 점이 있어요.</p>
+<h3>계산식을 따옴표에 넣는 것</h3><p><code>console.log("3 + 5");</code>는 계산하지 않고 3 + 5를 그대로 보여 줘요.</p></section>
+<section><h2>내 컴퓨터에서 해 보기</h2><ol><li>메모장을 열고 아래처럼 써요.<pre><code>&lt;meta charset="utf-8"&gt;
+&lt;script&gt;
+console.log("안녕");
+&lt;/script&gt;</code></pre></li><li>파일 이름을 <code>hello.html</code>로 저장하고 두 번 눌러요.</li><li>하얀 화면이 나오면 <b>F12</b> 키를 누르고 위쪽의 <b>Console</b>(콘솔)을 골라요. 거기에 안녕이 나와요.</li></ol></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const O={'+ 더하기':['+',(a,b)=>a+b,'더하기예요.'],'- 빼기':['-',(a,b)=>a-b,'빼기예요.'],'* 곱하기':['*',(a,b)=>a*b,'곱하기는 ×가 아니라 *로 써요.'],'/ 나누기':['/',(a,b)=>a/b,'나누어떨어지지 않으면 소수가 나와요.'],'% 나머지':['%',(a,b)=>a%b,'나누고 남은 나머지를 구해요.']};
+$('yo').innerHTML=opts(Object.keys(O),'/ 나누기');
+const yw=()=>{const a=$('ya').value,b=$('yb').value,[o,f,h]=O[$('yo').value];if(![a,b].every(x=>/^\d{1,3}$/.test(x))){$('yd').innerHTML='<p>0부터 999까지의 정수를 써 주세요.</p>';return}$('yc').textContent=`console.log(${+a} ${o} ${+b});`;
+ $('yd').innerHTML='/%'.includes(o)&&+b===0?`<p>화면에 나오는 것: <b>${f(+a,+b)}</b><br>0으로는 나눌 수 없어요. 자바스크립트는 오류 대신 이상한 답을 보여 줘요.</p>`:`<p>화면에 나오는 것: <b>${f(+a,+b)}</b><br>${h}</p>`};
+['ya','yb','yo'].forEach(i=>$(i).oninput=yw);yw();
+quiz([
+['무엇이 출력될까요?','console.log("2 + 3");',['5','2 + 3','"2 + 3"'],1,'따옴표 안은 계산하지 않고 그대로 나와요.',''],
+['무엇이 출력될까요?','console.log(9 / 2);',['4','4.5','1'],1,'나누어떨어지지 않아서 소수가 나와요.',''],
+['무엇이 출력될까요?','console.log(17 % 5);',['3','2','3.4'],1,'17 = 5 × 3 + 2라서 나머지는 2예요.',''],
+['무엇이 출력될까요?','console.log("합", 3 + 4);',['합 3 + 4','합7','합 7'],2,'쉼표 자리에 빈칸이 하나 들어가고, 3 + 4는 계산돼요.',''],
+['Hello를 바르게 출력하는 것은?','____',['console.log(Hello);','Console.log("Hello");','console.log("Hello");'],2,'console은 소문자로 쓰고 글자는 따옴표로 감싸요.',null]],'따옴표가 있는지 살펴보세요.');

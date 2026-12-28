@@ -1,0 +1,82 @@
+=== 객체 만들기
+> inp: 코코\n3
+> ask: 이름과 나이(0부터 99까지), 한 줄에 하나씩
+> check: t=>t.length===2&&/^[A-Za-z가-힣]{1,8}$/.test(t[0])&&/^\d{1,2}$/.test(t[1])?'':'첫 줄에 이름(8글자까지), 둘째 줄에 나이(0부터 99까지)를 써 주세요.'
+class Pet {
+  constructor(name, age) {
+    //@constructor| 저절로 constructor가 실행됐어요. <b>this</b>는 지금 만드는 객체예요. 아직 비어 있어요.
+    this.name = name;
+    //> 내 name 칸에 <b>${name}</b>. 이렇게 넣어요.
+    this.age = age;
+    //> 내 age 칸에 <b>${eul(age)}</b> 넣어요.
+  }
+}
+
+const n = prompt();
+//> 이름 <b>${n}</b>. n에 넣어요.
+const a = Number(prompt());
+//> 나이 <b>${eul(a)}</b> 받아서 a에 넣어요.
+//< Pet 틀로 <b>새 객체</b>를 만들 거예요.
+const p = new Pet(n, a);
+//> 다 만든 객체를 <b>p</b>에 넣어요.
+console.log(p.name);
+//> p의 name을 보여 줘요.
+console.log(p.age + 1);
+//> p의 age에 1을 더한 <b>${eul(p.age + 1)}</b> 보여 줘요. p의 나이는 그대로예요.
+=== 할 일 시키기
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+    //> 새 객체에 이름 <b>${name}</b>, 나이 <b>${eul(age)}</b> 넣어요.
+  }
+  birthday() {
+    this.age++;
+    //> 지금 일하는 객체는 <b>${this.name}</b>. 내 나이를 1 키워서 <b>${iga(this.age)}</b> 됐어요.
+  }
+}
+
+const p = new Pet("코코", 3);
+//> 다 만든 객체를 p에 넣어요.
+const q = new Pet("나비", 5);
+//> 같은 틀로 하나 더 만들어 q에 넣어요.
+p.birthday();
+//> <b>p에게</b> 생일을 시켰어요. p의 나이만 바뀌고 q는 그대로예요.
+console.log(p.age, q.age);
+//> p의 나이와 q의 나이를 보여 줘요.
+=== 이름이 두 개인 객체
+class Pet {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+
+const a = new Pet("코코", 3);
+//> Pet 틀로 만든 객체를 a에 넣어요.
+const b = a;
+//> 새로 만드는 것이 아니에요. b도 <b>같은 객체</b>를 가리켜요. 카드가 두 장으로 보이지만 사실은 하나예요.
+b.age = 10;
+//> b의 나이를 10으로 바꿨어요. 같은 객체라서 <b>a의 나이도</b> 10이에요!
+console.log(a.age);
+//> 그래서 <b>10</b>이 나와요.
+=== run
+> try: 내 캐릭터의 이름과 힘을 바꿔 보세요.
+> try: 물약을 마시는 <code>heal()</code>을 만들어 보세요. <code>this.hp += 20;</code>
+> try: 캐릭터를 하나 더 만들어 보세요.
+class Hero {
+  constructor(name, hp) {
+    this.name = name;
+    this.hp = hp;
+  }
+  hit(n) {
+    this.hp -= n;
+    console.log(`${this.name}: 아야! 남은 힘 ${this.hp}`);
+  }
+}
+
+const a = new Hero("용사", 100);
+const b = new Hero("마법사", 70);
+a.hit(30);
+b.hit(10);
+a.hit(5);
