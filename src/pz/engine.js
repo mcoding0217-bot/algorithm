@@ -17,7 +17,7 @@ function boot(){if(JS){wk&&wk.terminate();for(const k in waits)delete waits[k];o
  if(!JS)w.postMessage({init:PYS,prelude:PRELUDE})}
 // 5초 안에 대답이 없으면 끝나지 않는 반복이에요. 파이썬을 끄고 새로 켜요
 function ask(m,f,ms=5000){const i=++id;const t=setTimeout(()=>{if(!waits[i])return;delete waits[i];wk&&wk.terminate();wk=null;boot();f({err:{type:'Timeout',msg:''}})},ms);waits[i]=r=>{clearTimeout(t);f(r)};wk.postMessage({...m,id:i})}
-const whenReady=()=>new Promise(r=>{if(ok)return r(true);boot();const f=()=>{if(ok||failed){subs.delete(f);r(ok)}};subs.add(f)});
+const whenReady=()=>new Promise(r=>{if(ok)return r(true);boot();if(ok)return r(true);const f=()=>{if(ok||failed){subs.delete(f);r(ok)}};subs.add(f)});
 // 그림과 소리
 const pic={};let pics=null;const loadPics=()=>pics||(pics=Promise.all(Object.keys(IMGS).map(n=>new Promise(r=>{const i=pic[n]=new Image();i.onload=i.onerror=r;i.src=`${BASE}images/${n}.png?v=${VER}`}))));
 let AC=null,vol={},live={};const buf={};let mute=false;
