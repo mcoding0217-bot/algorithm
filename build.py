@@ -14,7 +14,7 @@ MENU = (("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while"
         ("string", "string"), ("check5", "확인문제 5"), ("function", "함수"), ("check6", "확인문제 6"), ("recursion", "재귀함수"), ("check7", "확인문제 7"),
         ("struct", "구조체"), ("check8", "확인문제 8"), ("pointer", "포인터"), ("check9", "확인문제 9"))
 # 파이썬 안의 메뉴. 주소는 C++와 겹치지 않게 py로 시작한다
-PYMENU = (("pyprint", "print"), ("pyinput", "input"), ("pyif", "if"), ("pyfor", "for"), ("pywhile", "while"), ("pycheck1", "확인문제 1"),
+PYMENU = (("pyprint", "print"), ("pynotepad", "메모장으로 실행"), ("pyinput", "input"), ("pyif", "if"), ("pyfor", "for"), ("pywhile", "while"), ("pycheck1", "확인문제 1"),
           ("pyfor2", "다중 for"), ("pycheck2", "확인문제 2"), ("pylist", "리스트"), ("pycheck3", "확인문제 3"), ("pylist2", "2차원 리스트"), ("pycheck4", "확인문제 4"),
           ("pystring", "문자열"), ("pycheck5", "확인문제 5"), ("pyfunction", "함수"), ("pycheck6", "확인문제 6"), ("pyrecursion", "재귀함수"), ("pycheck7", "확인문제 7"),
           ("pydict", "딕셔너리"), ("pycheck8", "확인문제 8"), ("pyclass", "클래스"), ("pycheck9", "확인문제 9"))
@@ -169,7 +169,7 @@ def lesson(name):
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("lesson.html")), encoding="utf-8", newline="\n")
 for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function", "recursion", "struct", "pointer",
-             "pyprint", "pyinput", "pyif", "pyfor", "pywhile", "pyfor2", "pylist", "pylist2", "pystring", "pyfunction", "pyrecursion", "pydict", "pyclass",
+             "pyprint", "pynotepad", "pyinput", "pyif", "pyfor", "pywhile", "pyfor2", "pylist", "pylist2", "pystring", "pyfunction", "pyrecursion", "pydict", "pyclass",
              "cprintf", "cscanf", "cif", "cfor", "cwhile", "cfor2", "cstring", "cfunction", "crecursion", "cstruct", "cpointer", *(k for k, _ in PZMENU + JSMENU + JBMENU if "check" not in k and k != "jsdict")): lesson(name)
 
 # 명령어 사전: 자바스크립트 게임의 명령어 카드를 모두 모아 찾아볼 수 있게 한다
@@ -224,12 +224,12 @@ INTRO.update({k: INTRO["pz" + k[2:]] for k, _ in JSMENU if "pz" + k[2:] in INTRO
 INTRO.update(jsstart="창을 띄우고 기호 읽기", jsvar="상자에 넣고 바꾸고 계산하기", jsif="조건에 따라 다르게 하기", jsfor="여러 번 되풀이하기", jsfunc="일을 맡아 하는 기계 만들기", jsarray="여러 값을 한 줄로 담기", jsdraw="네모, 동그라미, 선 그리기",
              jsmove="저절로 움직이고 튕기기", jsmany="배열로 한꺼번에 다루기", jsdict="모든 명령어를 찾아보기")
 INTRO.update({"jb" + k: INTRO[k] for k in ("if", "for", "while", "for2", "string", "function", "recursion")})
-INTRO.update(jbnotepad="내 컴퓨터에서 html 파일로 열기", jblog="화면에 출력하고 계산하기", jbvar="상자에 넣고 바꾸기", jbprompt="글자와 숫자 입력받기", jbarray="여러 값을 한 줄로 저장하기", jbarray2="표 모양으로 저장하기", jbobject="이름표를 붙여 저장하기", jbclass="값과 할 일을 하나로 묶기")
+INTRO.update(pynotepad="내 컴퓨터에서 py 파일 실행하기", jbnotepad="내 컴퓨터에서 html 파일로 열기", jblog="화면에 출력하고 계산하기", jbvar="상자에 넣고 바꾸기", jbprompt="글자와 숫자 입력받기", jbarray="여러 값을 한 줄로 저장하기", jbarray2="표 모양으로 저장하기", jbobject="이름표를 붙여 저장하기", jbclass="값과 할 일을 하나로 묶기")
 for name, items, rng in (("javascript", JBMENU, "자바스크립트를 console.log부터 클래스까지"), ("c", CMENU, "C언어를 printf부터 포인터까지"), ("cpp", MENU, "C++언어를 cout부터 포인터까지"), ("python", PYMENU, "파이썬을 print부터 클래스까지"), ("pgzero", PZMENU, "파이게임 제로로 게임 만들기를 게임 창부터 완성 게임 6개까지"), ("jsgame", JSMENU, "자바스크립트로 게임 만들기를 변수부터 완성 게임 6개까지")):
     cards, since = "", []
     for k, n in items:
         if "check" in k: d = ", ".join(since) + " 30문제"; since = []
-        else: d = INTRO[k]; since += [n] if k != "jbnotepad" else []
+        else: d = INTRO[k]; since += [n] if "notepad" not in k else []
         cards += f'<li><a href="../{k}/"{" class=ck" if "check" in k else ""}><h2>{n}</h2><p>{d}</p></a></li>'
     f = R / name / "index.html"; make("course.html", f, nav=menu("../", name)); t = f.read_text(encoding="utf-8")
     for a, b in (("TITLE", dict(TOP)[name]), ("RANGE", rng), ("CARDS", cards)): t = t.replace("{{" + a + "}}", b)
