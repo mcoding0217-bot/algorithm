@@ -16,6 +16,9 @@ h3{font-size:21px;margin:24px 0 6px}
 p{margin:0 0 12px}
 a{color:#0b5cad}
 .brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu a:hover{background:var(--goal)}.menu a[aria-current]{background:var(--cw);color:#fff}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
 .toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
 .toc a:hover{background:var(--goal)}
@@ -66,6 +69,7 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
 <a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../" aria-current="true">알고리즘</a><a href="../array/">1차원 배열</a></nav>
 <header class="hero"><div><h1>장애물</h1>
 <p style="margin-top:12px">정올 8604번 문제예요. 2025 KOI 2차 초등 1번이에요. 걷기와 점프로 장애물을 모두 뛰어넘어요.</p>
 <p><a href="https://jungol.co.kr/problem/8604" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>

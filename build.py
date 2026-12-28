@@ -3,13 +3,17 @@ import html, pathlib, re
 R = pathlib.Path(__file__).resolve().parent; S = R / "src"
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
-def make(src, out, code=""):
+# 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
+def menu(up, on):
+    return '<nav class="menu" aria-label="메뉴">' + "".join(f'<a href="{up}{h}"{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, h, n in (("algo", "", "알고리즘"), ("array", "array/", "1차원 배열"))) + "</nav>"
+def make(src, out, code="", nav=menu("../", "algo")):
     t = rd(src)
     c = re.sub(r"(//.*)", r'<span class="c">\1</span>', html.escape(code, quote=False)).rstrip()
-    for k, v in {"FONT": FONT, "CSS": rd("style.css"), "WHEEL": rd("wheel.js"), "CODE": c}.items():
+    for k, v in {"FONT": FONT, "CSS": rd("style.css"), "WHEEL": rd("wheel.js"), "CODE": c, "MENU": nav}.items():
         t = t.replace("{{" + k + "}}", v)
     out.parent.mkdir(exist_ok=True); out.write_text(t, encoding="utf-8", newline="\n")
-make("index.html", R / "index.html")
+make("index.html", R / "index.html", nav=menu("./", "algo"))
+make("array.html", R / "array" / "index.html", nav=menu("../", "array"))
 make("2725.html", R / "2725" / "index.html", rd("2725.cpp"))
 make("1664.html", R / "1664" / "index.html", rd("1664.cpp"))
 
@@ -23,7 +27,7 @@ def page(no):
     if "<!--play " in body: js = rd("play.js") + js.lstrip("\n")   # 새 형식 페이지만 도우미를 쓴다
     body = re.sub(r"<!--play (.*?)-->", lambda m: PLAY % m[1], body)
     code = re.sub(r"(//.*)", r'<span class="c">\1</span>', html.escape(rd(f"{no}.cpp"), quote=False)).rstrip()
-    v = {"NO": str(no), "FONT": FONT, "CSS": rd("style.css"), "BODY": body, "NOTES": notes, "JS": js, "CODE": code}
+    v = {"NO": str(no), "FONT": FONT, "CSS": rd("style.css"), "BODY": body, "NOTES": notes, "JS": js, "CODE": code, "MENU": menu("../", "algo")}
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     t = re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("page.html"))
     (R / str(no)).mkdir(exist_ok=True); (R / str(no) / "index.html").write_text(t, encoding="utf-8", newline="\n")
