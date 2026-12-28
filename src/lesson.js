@@ -24,9 +24,11 @@ function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],tex
   q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
   el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
   let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  // p.addr가 있으면 상자의 주소를 적고, 포인터가 가리키는 상자에 테두리를 그려요
+  const A=p.addr||{},ptr=x=>Object.keys(A).find(k=>A[k]===x),aim=s.frames.flatMap(f=>Object.values(f.v)).map(ptr);
   q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
    // 값이 {멤버: 값}이면 구조체 카드로 그려요
-   const cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''?'no':p[a]!==x?'now':''}"><b>${x==null?'?':x===''?'빈칸':esc(x)}</b><small>${dot+a}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   const p2=x=>ptr(x)?' → '+ptr(x):'',cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''?'no':p[a]!==x?'now':''}${!dot&&A[a]&&aim.includes(a)?' tg':''}"><b>${x==null?'?':x===''?'빈칸':esc(x)}</b><small>${dot+a}${p2(x)}${!dot&&A[a]?'<br>'+A[a]:''}</small></div>`).join('')||'아직 없어요.'}</div>`;
    const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>`<div class="fr top" style="margin-top:8px"><p>${a}</p>${cells(v,old[a]||{},'.')}</div>`).join('');
    return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${f.name} 함수</p>${box}</div>`:box}).join('');
   q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}

@@ -2,7 +2,7 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-- `cout/` `cin/` `if/` `for/` `while/` `for2/` `string/` `function/` `struct/`: C++ 문법 배우기 (메뉴)
+- `cout/` `cin/` `if/` `for/` `while/` `for2/` `string/` `function/` `struct/` `pointer/`: C++ 문법 배우기 (메뉴)
 - `array/`: 1차원 배열 배우기 (메뉴)
 - `array2/`: 2차원 배열 배우기 (메뉴)
 - `2725/`: 정올 2725 복불복

@@ -92,13 +92,14 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 .fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
 .vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
 .vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.vb .tg b{box-shadow:0 0 0 4px var(--cw)}
 .hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
 .nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
 [hidden]{display:none!important}
 .yes{color:#17703a}.nope{color:#a32c10}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=028c80e8">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../?v=028c80e8">알고리즘</a><a href="../cout/?v=028c80e8">cout</a><a href="../cin/?v=028c80e8">cin</a><a href="../if/?v=028c80e8" aria-current="true">if</a><a href="../for/?v=028c80e8">for</a><a href="../while/?v=028c80e8">while</a><a href="../for2/?v=028c80e8">다중 for</a><a href="../array/?v=028c80e8">1차원 배열</a><a href="../array2/?v=028c80e8">2차원 배열</a><a href="../string/?v=028c80e8">string</a><a href="../function/?v=028c80e8">함수</a><a href="../struct/?v=028c80e8">구조체</a></nav>
+<a class="brand" href="../?v=e5ea9f75">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../?v=e5ea9f75">알고리즘</a><a href="../cout/?v=e5ea9f75">cout</a><a href="../cin/?v=e5ea9f75">cin</a><a href="../if/?v=e5ea9f75" aria-current="true">if</a><a href="../for/?v=e5ea9f75">for</a><a href="../while/?v=e5ea9f75">while</a><a href="../for2/?v=e5ea9f75">다중 for</a><a href="../array/?v=e5ea9f75">1차원 배열</a><a href="../array2/?v=e5ea9f75">2차원 배열</a><a href="../string/?v=e5ea9f75">string</a><a href="../function/?v=e5ea9f75">함수</a><a href="../struct/?v=e5ea9f75">구조체</a><a href="../pointer/?v=e5ea9f75">포인터</a></nav>
 <header class="hero"><div><h1>if</h1><p style="margin-top:12px">if는 <b>"만약 ~라면"</b>이라는 뜻이에요. 조건이 맞을 때만 명령을 실행해요. 컴퓨터가 스스로 고르게 하는 방법이에요.</p></div>
 <div class="hv"><svg viewBox="0 0 300 190" style="display:block;width:100%" aria-hidden="true"><path d="M150 12L250 58L150 104L50 58z" fill="#ffd84d"/><path d="M50 58H36V128M250 58H264V128" stroke="#1c2b3a" stroke-width="3" fill="none"/><path d="M29 122h14l-7 11zM257 122h14l-7 11z" fill="#1c2b3a"/><rect x="2" y="136" width="126" height="46" rx="10" fill="#bfe6cb"/><rect x="172" y="136" width="126" height="46" rx="10" fill="#ffe5dc"/><g font-size="19" font-weight="700" text-anchor="middle" fill="#1c2b3a"><text x="150" y="65">비가 오나요?</text><text x="65" y="166">우산 챙기기</text><text x="235" y="166">그냥 가기</text><text x="62" y="118" font-size="16">예</text><text x="230" y="118" font-size="16">아니요</text></g></svg></div></header>
 <nav class="toc" aria-label="차례"><a href="#s1">1 if가 뭐예요?</a><a href="#s2">2 코드 모양 읽기</a><a href="#s3">3 직접 만들어 보기</a><a href="#s4">4 실행되는 과정</a><a href="#s5">5 조건을 두 개 쓰기</a><a href="#s6">6 틀리기 쉬운 곳</a><a href="#s7">7 퀴즈로 확인해요</a></nav>
@@ -122,7 +123,7 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 <h3>10 &lt;= n &lt;= 20이라고 쓰는 것</h3><p>수학에서는 맞지만 C++에서는 다르게 계산돼요. <code>n &gt;= 10 &amp;&amp; n &lt;= 20</code>이라고 나누어 써요.</p>
 <h3>이상과 초과를 헷갈리는 것</h3><p>"5 이상"은 5도 들어가요(<code>&gt;=</code>). "5 초과"는 5가 들어가지 않아요(<code>&gt;</code>).</p></section>
 <section id="s7"><h2>7. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
-<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" href="../for/?v=028c80e8">for 배우기</a></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" href="../for/?v=e5ea9f75">for 배우기</a></div></section>
 </div>
 <script>
 const $=i=>document.getElementById(i);
@@ -151,9 +152,11 @@ function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],tex
   q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
   el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
   let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  // p.addr가 있으면 상자의 주소를 적고, 포인터가 가리키는 상자에 테두리를 그려요
+  const A=p.addr||{},ptr=x=>Object.keys(A).find(k=>A[k]===x),aim=s.frames.flatMap(f=>Object.values(f.v)).map(ptr);
   q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
    // 값이 {멤버: 값}이면 구조체 카드로 그려요
-   const cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''?'no':p[a]!==x?'now':''}"><b>${x==null?'?':x===''?'빈칸':esc(x)}</b><small>${dot+a}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   const p2=x=>ptr(x)?' → '+ptr(x):'',cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''?'no':p[a]!==x?'now':''}${!dot&&A[a]&&aim.includes(a)?' tg':''}"><b>${x==null?'?':x===''?'빈칸':esc(x)}</b><small>${dot+a}${p2(x)}${!dot&&A[a]?'<br>'+A[a]:''}</small></div>`).join('')||'아직 없어요.'}</div>`;
    const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>`<div class="fr top" style="margin-top:8px"><p>${a}</p>${cells(v,old[a]||{},'.')}</div>`).join('');
    return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${f.name} 함수</p>${box}</div>`:box}).join('');
   q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}

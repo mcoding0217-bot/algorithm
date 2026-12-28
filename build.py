@@ -5,7 +5,7 @@ rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
 MENU = (("algo", "알고리즘"), ("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("for2", "다중 for"),
-        ("array", "1차원 배열"), ("array2", "2차원 배열"), ("string", "string"), ("function", "함수"), ("struct", "구조체"))
+        ("array", "1차원 배열"), ("array2", "2차원 배열"), ("string", "string"), ("function", "함수"), ("struct", "구조체"), ("pointer", "포인터"))
 def menu(up, on):
     return '<nav class="menu" aria-label="메뉴">' + "".join(f'<a href="{up}{"" if k == "algo" else k + "/"}"{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in MENU) + "</nav>"
 def make(src, out, code="", nav=menu("../", "algo")):
@@ -50,7 +50,7 @@ def lesson(name):
          "HERO": hero.strip(), "BODY": out.strip(), "TOC": toc, "NEXT": "".join(f'<a class="btn" href="../{"" if k == "algo" else k + "/"}">{n}{" 문제 풀러 가기" if k == "algo" else " 배우기"}</a>' for k, n in nx)}
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("lesson.html")), encoding="utf-8", newline="\n")
-for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function", "struct"): lesson(name)
+for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function", "struct", "pointer"): lesson(name)
 
 # 브라우저가 예전 페이지를 10분쯤 기억해서 메뉴가 옛날 모습으로 보이는 일을 막는다.
 # 사이트 안의 링크마다 판 번호를 붙이면, 내용을 고칠 때마다 번호가 바뀌어 새 페이지를 받아 온다.
