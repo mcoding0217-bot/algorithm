@@ -2,12 +2,14 @@
 import hashlib, html, json, pathlib, re, struct, sys
 sys.dont_write_bytecode = True; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "src" / "pz"))
 from load import programs
+import importlib.util
+_s = importlib.util.spec_from_file_location("sortload", pathlib.Path(__file__).resolve().parent / "src" / "sort" / "load.py"); SL = importlib.util.module_from_spec(_s); _s.loader.exec_module(SL)
 R = pathlib.Path(__file__).resolve().parent; S = R / "src"
 esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
-# 모든 페이지 위쪽의 메뉴 7개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("algo", "대회문제(KOI)"))
+# 모든 페이지 위쪽의 메뉴 8개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("algo", "대회문제(KOI)"))
 # C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
 MENU = (("cout", "cout"), ("notepad", "메모장으로 실행"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
@@ -38,11 +40,19 @@ JBMENU = (("jblog", "console.log"), ("jbnotepad", "메모장으로 실행"), ("j
           ("jbfor2", "다중 for"), ("jbcheck2", "확인문제 2"), ("jbarray", "배열"), ("jbcheck3", "확인문제 3"), ("jbarray2", "2차원 배열"), ("jbcheck4", "확인문제 4"),
           ("jbstring", "문자열"), ("jbcheck5", "확인문제 5"), ("jbfunction", "함수"), ("jbcheck6", "확인문제 6"), ("jbrecursion", "재귀함수"), ("jbcheck7", "확인문제 7"),
           ("jbobject", "객체"), ("jbcheck8", "확인문제 8"), ("jbclass", "클래스"), ("jbcheck9", "확인문제 9"))
-COURSE = {"javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
+# 자료구조 안에 정렬이 있고, 정렬 안에 정렬 방법들이 있다. 내용은 src/sort/<이름>.txt, 그림 도구는 src/sort/viz.js
+SORTS = {k: SL.load(k) for k in SL.ORDER}
+DATAMENU = (("sort", "정렬"),)
+SORTMENU = (*(("sort" + k, s["NAME"]) for k, s in SORTS.items()), ("sortuse", "sort 명령어"), ("sortcheck1", "확인문제"))
+COURSE = {"data": (DATAMENU + SORTMENU, "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
 def links(items, up, on):
     return "".join(f'<a href="{up}{k}/"{" class=ck" if "check" in k else ""}{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in items)
 def menu(up, on):
+    if course(on) == "data":      # 메뉴가 세 줄: 전체, 자료구조, 정렬
+        short = [(k, n.replace(" 정렬", "")) for k, n in SORTMENU]
+        return (f'<nav class="menu" aria-label="메뉴">{links(TOP, up, "data")}</nav><nav class="menu sub" aria-label="자료구조 메뉴">{links(DATAMENU, up, "sort")}</nav>'
+                f'<nav class="menu sub s3" aria-label="정렬 메뉴">{links(short, up, on)}</nav>')
     top = course(on) or on; sub, label = (COURSE[top][0], COURSE[top][1] + " 메뉴") if top != on else (None, "")
     return f'<nav class="menu" aria-label="메뉴">{links(TOP, up, top)}</nav>' + (f'<nav class="menu sub" aria-label="{label}">{links(sub, up, on)}</nav>' if sub else "")
 # 대회문제의 소스코드 칸: <번호>.cpp와 <번호>.py를 나란히 넣고 단추로 고른다
@@ -94,7 +104,7 @@ for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 151
            8565, 8566, 8567, 8568, 8569, 8570, 8571, 8604, 8605, 8606, 8607, 8608, 8609, 8595, 8596, 8597, 8598): page(no)
 
 # 문법 학습 페이지: src/lessons/<이름>.html. 첫 3줄 TITLE/DESC/LEAD, 그림, <!--body-->, 본문(section마다 h2), <!--js-->
-NAMES = dict(MENU + PYMENU + CMENU + PZMENU + JSMENU + JBMENU)
+NAMES = dict(DATAMENU + SORTMENU + MENU + PYMENU + CMENU + PZMENU + JSMENU + JBMENU)
 def nextlink(name):
     M = COURSE[course(name)][0]
     at = [k for k, _ in M].index(name); k, n = (M[at + 1:] or ([("jsgame", "자바스크립트 게임")] if name[:2] == "jb" else TOP[-1:]))[0]
@@ -146,8 +156,27 @@ def jbprogs(name):
         else: progs.append("{" + ",".join(["name:" + dump(title), *(["fn:true"] if re.search(r"^(function|class) ", src, re.M) else []), *o, "src:" + dump(src)]) + "}")
     if not progs: return run
     return "tracer('t1',[\n" + ",\n".join(progs) + "].map(auto));\n" + run
-def lesson(name):
-    head = rd(f"lessons/{name}.html").split("\n", 3)
+def sortlesson(k):
+    """정렬 한 가지의 글을 lesson 틀에 맞는 모양으로 만든다"""
+    s = SORTS[k]; row = lambda l: "".join('<span style="flex:0 0 10px"></span>' if c == "|" else f'<div{" class=now" if c[0] == "*" else " class=has" if c[0] == "+" else ""}><b>{c.lstrip("*+")}</b></div>' for c in l.split())
+    hero = "".join(f'<div class="hr"><p>{a}</p><div class="bx">{row(b)}</div></div>' for a, b in (l.split(" :: ") for l in s["hero"].split("\n")))
+    two = lambda a, b: f'<span class="onlycpp"><code>{esc(a)}</code></span><span class="onlypy"><code>{esc(b)}</code></span>'
+    read = "".join(f"<tr><td class=l>{two(a, b)}</td><td class=l>{c}</td></tr>" for a, b, c in (l.split(" :: ") for l in s["read"].split("\n")))
+    fact = "".join(f"<tr><th>{a}</th><td class=l>{b}</td></tr>" for a, b in (l.split(" :: ") for l in s["facts"].split("\n")))
+    code = {l: {"html": "".join(f'<span class="ln">{x}</span>' for x in paint(s[l], "//" if l == "cpp" else "#").split("\n")), "at": s[l + "at"]} for l in ("cpp", "py")}
+    quiz = []
+    for l in s["quiz"].split("\n"):
+        q, c, o, r, w = l.split(" :: "); o = o.split(" | "); assert len(o) == 3 and int(r) < 3, l; quiz.append([q, c, o, int(r), w, None])
+    dump = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+    return (f'TITLE: {s["NAME"]}\nDESC: {s["NAME"]}을 움직이는 그림과 C++, 파이썬 소스코드로 쉽게 배워요. {s["CARD"]}.\nLEAD: {s["LEAD"]}\n{hero}<!--body-->'
+        f'<section><h2>어떤 방법이에요?</h2>{s["story"]}<h3>차례대로 해 봐요</h3><ol class="step">' + "".join(f"<li>{l}</li>" for l in s["how"].split("\n")) + "</ol></section>"
+        '<section><h2>움직이는 그림과 소스코드</h2><p>"다음"을 누르면 한 단계씩 움직여요. 지금 하는 일이 <b>코드의 노란 줄</b>에 보여요.</p><div id="t1"></div></section>'
+        f'<section><h2>코드 읽기</h2><div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp">C++</button><button class="btn b" type="button" data-l="py">파이썬</button></div><div class="scroll"><table><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr>{read}</table></div></section>'
+        f'<section><h2>이런 점이 달라요</h2><div class="scroll"><table class="fact">{fact}</table></div><p style="margin-top:12px"><a href="../sort/">O(n²)의 뜻과 다른 정렬 보기</a></p></section>'
+        '<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section><!--js-->\n'
+        f'const CODE={dump(code)};\n{rd("sort/viz.js")}sorter("t1",(s,n,v)=>{{\n{s["js"]}\n}},{{{s["opt"]}}});\nquiz({dump(quiz)},"그림을 다시 보고 골라 보세요.");')
+def lesson(name, text=None):
+    head = (text or rd(f"lessons/{name}.html")).split("\n", 3)
     hero, rest = head[3].split("<!--body-->"); body, js = rest.split("<!--js-->")
     # <!--t 다음 줄부터 "코드 :: 뜻"을 쓰면 표가 된다
     tr = lambda l: "<tr><td class=l><code>%s</code></td><td class=l>%s</td></tr>" % tuple(l.split(" :: "))
@@ -162,6 +191,7 @@ def lesson(name):
         v["LESSON"] += "\n" + rd("js/js.css").rstrip() + "\n" + rd("jb/jb.css").rstrip()
         v["ENGINE"] += "\n" + rd("js/find.js").rstrip() + "\n" + rd("js/easy.js").rstrip() + rd("jb/auto.js").rstrip() + rd("jb/coder.js").rstrip()
         v["JS"] = jbprogs(name) + v["JS"]
+    if course(name) == "data": v["LESSON"] += "\n" + rd("sort/sort.css").rstrip()
     if course(name) in ("pgzero", "jsgame") and "notepad" not in name:      # 게임을 바로 실행하는 칸
         v["LESSON"] += "\n" + rd("pz/pz.css").rstrip() + ("\n" + rd("js/js.css").rstrip() if course(name) == "jsgame" else "")
         v["ENGINE"] += '\n</script><script src="../%s/engine.js?v={{VER}}"></script><script>' % course(name)
@@ -171,6 +201,16 @@ def lesson(name):
 for name in ("cout", "notepad", "cin", "if", "for", "while", "for2", "string", "function", "recursion", "struct", "pointer",
              "pyprint", "pynotepad", "pyinput", "pyif", "pyfor", "pywhile", "pyfor2", "pylist", "pylist2", "pystring", "pyfunction", "pyrecursion", "pydict", "pyclass",
              "cprintf", "cnotepad", "cscanf", "cif", "cfor", "cwhile", "cfor2", "cstring", "cfunction", "crecursion", "cstruct", "cpointer", *(k for k, _ in PZMENU + JSMENU + JBMENU if "check" not in k and k != "jsdict")): lesson(name)
+
+for k in SORTS: lesson("sort" + k, sortlesson(k))
+lesson("sortuse")
+GROUPS = (("처음 배우는 정렬", "쉽지만 숫자가 많으면 느려요.", "select bubble insert"), ("조금 바꾼 정렬", "버블 정렬과 삽입 정렬을 더 좋게, 또는 재미있게 바꿨어요.", "cocktail gnome oddeven comb shell"),
+          ("빠른 정렬", "숫자가 많아도 빨라요.", "merge quick heap tree"), ("비교하지 않고 나눠 담는 정렬", "세거나 상자에 나눠 담아요.", "count radix bucket"),
+          ("별난 정렬", "특별한 때에 쓰거나 재미로 만든 정렬이에요.", "cycle pancake bitonic bogo"), ("컴퓨터가 진짜로 쓰는 정렬", "여러 정렬의 좋은 점을 모았어요.", "tim intro"))
+assert sorted(" ".join(g[2] for g in GROUPS).split()) == sorted(SORTS)
+card = lambda k, n, d: f'<li><a href="../{k}/"><b>{n}</b><span>{d}</span></a></li>'
+more = card("sortuse", "sort 명령어", "한 줄로 정렬을 끝내요") + card("sortcheck1", "확인문제", "배운 것을 30문제로 확인해요")
+lesson("sort", rd("lessons/sort.html").replace("{{GROUPS}}", "".join(f'<h3>{a}</h3><p style="margin:0">{b}</p><ul class="sl">' + "".join(card("sort" + k, SORTS[k]["NAME"], SORTS[k]["CARD"]) for k in ks.split()) + (more if "tim" in ks else "") + "</ul>" for a, b, ks in GROUPS)))
 
 # 명령어 사전: 자바스크립트 게임의 명령어 카드를 모두 모아 찾아볼 수 있게 한다
 groups = "".join(f'<section data-g><h2>{n}</h2><p><a href="../{k}/">{n} 배우러 가기</a></p>' + "".join(cards(m) for m in re.findall(r"<!--k\n(.*?)\n-->", rd(f"lessons/{k}.html"), re.S)) + "</section>"
@@ -197,7 +237,7 @@ def check(no, *topics):
         data.append(d)
     assert len(data) == 30, (no, len(data))
     lang, num = re.fullmatch(r"([a-z]*)(\d)", str(no)).groups(); py = lang in ("py", "pz", "js", "jb"); name = f"{lang}check{num}"
-    v = {"PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "js": "자바스크립트 게임 ", "jb": "자바스크립트 ", "": ""}[lang] + NAMES[name], "TOPIC": ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css"), "MENU": menu("../", name), "NEXT": nextlink(name),
+    v = {"PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "js": "자바스크립트 게임 ", "jb": "자바스크립트 ", "sort": "정렬 ", "": ""}[lang] + NAMES[name], "TOPIC": ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css"), "MENU": menu("../", name), "NEXT": nextlink(name),
          "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("check.html")), encoding="utf-8", newline="\n")
@@ -208,7 +248,7 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("pz4", "pzgame1", "pzgame2", "pzgame3", "pzgame4", "pzgame5", "pzgame6"),
           ("js1", "jsstart", "jsvar", "jsif", "jsfor"), ("js2", "jsfunc", "jsarray", "jsdraw"), ("js3", "jsactor", "jsmove", "jskey", "jsmouse", "jshit"), ("js4", "jsclock", "jsmany", "jsanim", "jsstate"),
           ("jb1", "jblog", "jbvar", "jbprompt", "jbif", "jbfor", "jbwhile"), ("jb2", "jbfor2"), ("jb3", "jbarray"), ("jb4", "jbarray2"), ("jb5", "jbstring"), ("jb6", "jbfunction"), ("jb7", "jbrecursion"), ("jb8", "jbobject"), ("jb9", "jbclass"),
-          ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6")): check(*a)
+          ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6"), ("sort1", "sort")): check(*a)
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
@@ -234,6 +274,12 @@ for name, items, rng in (("javascript", JBMENU, "자바스크립트를 console.l
     f = R / name / "index.html"; make("course.html", f, nav=menu("../", name)); t = f.read_text(encoding="utf-8")
     for a, b in (("TITLE", dict(TOP)[name]), ("RANGE", rng), ("CARDS", cards)): t = t.replace("{{" + a + "}}", b)
     f.write_text(t, encoding="utf-8", newline="\n")
+
+f = R / "data" / "index.html"; make("course.html", f, nav=menu("../", "data")); t = f.read_text(encoding="utf-8")
+for a, b in (("TITLE", "자료구조"), ("RANGE", "자료구조와 정렬을"), ("왼쪽 위부터 차례대로 배워요. 노란색은 배운 것을 확인하는 문제예요.", "자료구조는 <b>자료를 담고 정리하는 방법</b>이에요. 정렬부터 배워 봐요."),
+             ("CARDS", f'<li><a href="../sort/"><h2>정렬</h2><p>차례대로 줄을 세우는 방법 {len(SORTS)}가지를 움직이는 그림과 C++, 파이썬 코드로 배워요.</p></a></li>')):
+    assert a in t, a; t = t.replace("{{" + a + "}}" if a.isupper() else a, b)
+f.write_text(t, encoding="utf-8", newline="\n")
 
 # 브라우저가 예전 페이지를 10분쯤 기억해서 메뉴가 옛날 모습으로 보이는 일을 막는다.
 # 사이트 안의 링크마다 판 번호를 붙이면, 내용을 고칠 때마다 번호가 바뀌어 새 페이지를 받아 온다.

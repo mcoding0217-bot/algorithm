@@ -1,0 +1,17 @@
+const K='select bubble insert cocktail gnome oddeven comb shell merge quick heap tree count radix bucket cycle pancake bitonic bogo tim intro use'.split(' ').map(k=>'sort'+k),P=['','data','sort',...K,'sortcheck1','algo','cout','sortselect'];
+const bad=[];let n=0,steps=0;const one=async(p,w)=>{const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:800px;position:absolute;left:0;top:0`;f.src='/'+(p?p+'/':'')+'index.html';const l=new Promise(r=>f.onload=r);document.body.append(f);await l;const d=f.contentDocument,W=f.contentWindow;W.onerror=e=>bad.push(p+' '+e);await new Promise(r=>setTimeout(r,120));n++;
+ const no=t=>bad.push(`${p||'첫화면'} ${w} ${t}`),chk=t=>{const s=d.documentElement.scrollWidth;if(s>w)no(`${t} 넘침 ${s} ${[...d.body.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>w+1&&!e.closest('pre,.out,.scroll,svg')).slice(0,3).map(e=>e.tagName+'.'+e.className+':'+e.textContent.slice(0,30)).join(' / ')}`)};chk('처음');
+ if(/^sort/.test(p)){const m=d.querySelectorAll('.menu');if(m.length!==3||[...m].some(x=>!x.querySelector('[aria-current]'))&&p!=='sort')no('메뉴')}
+ if(d.getElementById('t1')&&/^sort/.test(p)){const q=s=>d.querySelector(s),go=async t=>{let m=0;for(;;){steps++;if(!q('.ln.on'))no(t+' 코드 줄 없음');const z=q('.sv .tr').getBoundingClientRect();
+    for(const e of d.querySelectorAll('.bars b')){if(e.scrollWidth>e.clientWidth+1){no(t+' 막대 글 넘침 '+e.textContent);break}}
+    if(q('.nx').disabled||m++>900)break;q('.nx').click()}chk(t);if(!q('.st').textContent.includes('다 됐어요'))no(t+' 끝 아님');const v=[...d.querySelectorAll('.bars div')].sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left)).map(e=>+e.querySelector('b').textContent);if(v.some((x,i)=>i&&v[i-1]>x)||v.length!==q('.own input').value.split(' ').length)no(t+' 막대 순서 '+v)};
+  for(const l of ['py','cpp']){q(`.sv [data-l=${l}]`).click();if([...d.querySelectorAll('.only'+(l==='py'?'cpp':'py'))].some(e=>!e.hidden))no('언어')}
+  const bs=[...d.querySelectorAll('.sv .pk button')];for(const [i,b] of bs.entries()){b.click();await go('보기'+i)}
+  const put=t=>{q('.own input').value=t;q('.own').requestSubmit()};put('가 나');if(!q('.err').textContent)no('잘못된 입력');put(p==='sortcount'?'9 1 9 2':p==='sortbogo'?'9 1 5':'99 10 99 7');if(q('.err').textContent)no('입력 '+q('.err').textContent);await go('내 숫자')}
+ if(W.eval('typeof QUIZ!=="undefined"&&QUIZ.length')){const Q=W.eval('QUIZ');d.querySelectorAll('.q').forEach((q,i)=>q.querySelectorAll('button')[Q[i][3]].click());if(/^sort/.test(p)&&!/모두 맞혔/.test(d.getElementById('score').textContent))no('퀴즈');chk('퀴즈')}
+ if(/check/.test(p)){const ns=[...d.querySelectorAll('#ns button')],Q=W.eval('Q');for(const [i,q] of Q.entries()){ns[i].click();chk('문제'+(i+1));if(q.t==='c')d.querySelectorAll('#op button')[q.ans-1].click();else if(q.t==='e')d.querySelectorAll('#code button')[q.ans-1].click();else{const e=d.getElementById(q.t==='f'?'i1':'i2');e.value=q.ans[0];e.oninput&&e.oninput();d.getElementById('fm').requestSubmit()}if(d.getElementById('fb').className!=='ok')no((i+1)+' 안 풀림')}if(!/모두 맞혔/.test(d.getElementById('sc').textContent))no('점수')}
+ for(const a of d.querySelectorAll('a[href]')){const h=a.getAttribute('href');if(/^\.\.?\//.test(h))LINKS.add(new URL(a.href).pathname)}
+ f.remove()};const LINKS=new Set();
+sessionStorage.clear();for(const p of P)await one(p,WIDE);
+if(WIDE===360)for(const u of LINKS){const r=await fetch(u,{method:'HEAD'});if(!r.ok)bad.push('끊긴 링크 '+u)}
+return {n,steps,links:LINKS.size,bad:bad.slice(0,40)}

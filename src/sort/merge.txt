@@ -1,0 +1,76 @@
+NAME: 합병 정렬
+CARD: 반으로 나누고, 정리된 두 줄을 합쳐요
+LEAD: 줄을 <b>반으로 나누고</b> 또 나눠요. 그다음 정리된 두 줄을 <b>차례대로 합쳐요</b>. 아주 빠른 정렬이에요.
+=== hero
+나눠요 :: 5 2 | 4 1
+두 개씩 합쳐요 :: *2 *5 | *1 *4
+모두 합쳐요 :: +1 +2 +4 +5
+=== story
+<p>이미 키 순서로 선 줄이 <b>두 개</b> 있어요. 두 줄의 맨 앞 친구끼리만 비교해서 작은 친구를 먼저 새 줄에 세우면, 한 줄로 금방 합칠 수 있어요. 한 명짜리 줄은 언제나 차례가 맞으니, <b>한 명이 될 때까지 나눈 다음</b> 합치면 돼요.</p>
+=== how
+줄을 <b>절반</b>으로 나눠요. 숫자가 하나 남을 때까지 계속 나눠요.
+나눈 두 줄의 <b>맨 앞끼리</b> 비교해서 작은 수를 임시 상자 t에 넣어요.
+한쪽이 다 떨어지면 남은 쪽을 그대로 넣어요.
+임시 상자의 수를 원래 자리로 옮겨요.
+=== cpp
+int t[1000];
+void merge_sort(int l, int r) {
+    if (l >= r) return;
+    int m = (l + r) / 2; @d
+    merge_sort(l, m);
+    merge_sort(m + 1, r);
+
+    int i = l, j = m + 1, k = l; @g
+    while (i <= m || j <= r) {
+        if (j > r || (i <= m && a[i] <= a[j])) {
+            t[k++] = a[i++]; @x
+        } else {
+            t[k++] = a[j++]; @y
+        }
+    }
+    for (k = l; k <= r; k++) a[k] = t[k]; @p
+}
+---
+merge_sort(0, n - 1);
+=== py
+def merge_sort(l, r):
+    if l >= r:
+        return
+    m = (l + r) // 2 @d
+    merge_sort(l, m)
+    merge_sort(m + 1, r)
+
+    t = []
+    i = l
+    j = m + 1 @g
+    while i <= m or j <= r:
+        if j > r or (i <= m and a[i] <= a[j]):
+            t.append(a[i]) @x
+            i += 1
+        else:
+            t.append(a[j]) @y
+            j += 1
+    a[l:r + 1] = t @p
+---
+merge_sort(0, n - 1)
+=== read
+if (l >= r) return; :: if l >= r: return :: 숫자가 하나면 나눌 것이 없어요. 그대로 돌아가요.
+merge_sort(l, m) :: merge_sort(l, m) :: 자기를 다시 불러 왼쪽 절반을 정리해요. <a href="../recursion/">재귀함수</a>예요.
+j > r :: j > r :: 오른쪽 줄이 다 떨어졌는지 봐요.
+t[k++] = a[i++] :: t.append(a[i]) :: 왼쪽 줄의 맨 앞 수를 임시 상자에 넣어요.
+=== facts
+빠르기 :: 빨라요! 어떤 순서로 들어와도 늘 빨라요. O(n log n)
+같은 수의 순서 :: 지켜요. 같으면 왼쪽 수를 먼저 넣어요.
+아쉬운 점 :: 임시 상자가 숫자 개수만큼 더 필요해요.
+다른 이름 :: 병합 정렬이라고도 해요.
+=== opt
+def:[5,2,4,1,7,3,8,6]
+=== js
+const f=(l,r)=>{if(l>=r)return;const m=(l+r)>>1;s.vars={l,m,r};s.aux=[];s.at('d',`${l}번부터 ${r}번까지를 <b>반으로 나눠요.</b> 왼쪽은 ${m}번까지예요.`,{r:[l,r],c:s.range(l,m)});f(l,m);f(m+1,r);
+ let i=l,j=m+1;const t=[],show=()=>{s.aux=[{name:'임시 상자 t',cells:t.map(x=>({v:x.v}))}];s.vars={l,m,r,i,j}};show();s.at('g',`정리된 두 줄 <b>${s.range(l,m).map(v).join(' ')}</b> / <b>${s.range(m+1,r).map(v).join(' ')}</b>${J(v(r),'을','를').slice(String(v(r)).length)} 합쳐요.`,{r:[l,r]});
+ while(i<=m||j<=r){const left=j>r||(i<=m&&v(i)<=v(j)),k=left?i:j,h=i>m?`왼쪽 줄이 다 떨어졌어요. 남은 ${eul(v(j))} 넣어요.`:j>r?`오른쪽 줄이 다 떨어졌어요. 남은 ${eul(v(i))} 넣어요.`:`맨 앞의 ${J(v(i),'과','와')} ${eul(v(j))} 비교해요. ${v(i)===v(j)?'같으니 왼쪽의':'더 작은'} <b>${eul(v(k))}</b> 넣어요.`,c=[i<=m?i:null,j<=r?j:null].filter(x=>x!=null);t.push(s.a[k]);if(left)i++;else j++;show();s.at(left?'x':'y',h,{r:[l,r],c})}
+ s.a.splice(l,t.length,...t);s.aux=[];s.vars={l,r};s.at('p',`임시 상자의 수를 제자리에 옮겼어요. ${l}번부터 ${r}번까지는 차례가 맞아요.`,{r:[l,r],m:s.range(l,r)})};f(0,n-1);
+=== quiz
+합병 정렬은 먼저 무엇을 할까요? :: 5 2 4 1 :: 반으로 나눈다 | 가장 큰 수를 버린다 | 섞는다 :: 0 :: 하나씩 남을 때까지 반으로 나눠요.
+두 줄을 합칠 때 가장 먼저 넣는 수는? :: 왼쪽: 2 5    오른쪽: 1 4 :: 2 | 1 | 5 :: 1 :: 맨 앞의 2와 1을 비교해서 작은 1을 넣어요.
+왼쪽 줄이 다 떨어지면? :: 왼쪽: (없음)    오른쪽: 4 6 :: 처음부터 다시 한다 | 4와 6을 차례대로 넣는다 | 4와 6을 버린다 :: 1 :: 남은 줄은 이미 차례가 맞으니 그대로 넣어요.

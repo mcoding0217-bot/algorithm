@@ -1,0 +1,101 @@
+NAME: 인트로 정렬
+CARD: 퀵, 힙, 삽입을 때에 맞게 골라 써요. C++의 정렬
+LEAD: 처음에는 <b>퀵 정렬</b>, 너무 깊어지면 <b>힙 정렬</b>, 조금 남으면 <b>삽입 정렬</b>! C++의 sort가 보통 이 방법이에요.
+=== hero
+퀵 정렬로 크게 나눠요 :: 2 1 3 | +4 | 7 6 5 8
+조금 남으면 삽입 정렬 :: +1 +2 +3 +4 +5 +6 +7 +8
+=== story
+<p>퀵 정렬은 보통 아주 빠르지만 가끔 느려져요. 힙 정렬은 언제나 꽤 빨라요. 삽입 정렬은 수가 적을 때 빨라요. 인트로 정렬은 <b>상황을 살펴보고 알맞은 선수를 내보내는 감독</b>이에요.</p><div class="note"><b>여기 있는 코드는 쉽게 줄인 것이에요.</b><br>진짜 C++의 sort는 보통 16개쯤 남으면 삽입 정렬에 맡기고, 기준도 더 똑똑하게 골라요. 여기서는 4개예요.</div>
+=== how
+<b>퀵 정렬</b>로 나누기 시작해요. 몇 번까지 나눌지도 정해 둬요.
+나누기를 너무 많이 했으면 그 부분은 <b>힙 정렬</b>로 바꿔요.
+4개 이하로 남은 부분은 그냥 둬요.
+마지막에 전체를 <b>삽입 정렬</b>로 마무리해요. 거의 정리되어 있어서 금방 끝나요.
+=== cpp
++algorithm
+void intro(int l, int r, int depth) {
+    if (r - l + 1 <= 4) return; @e
+    if (depth == 0) {
+        make_heap(a + l, a + r + 1);
+        sort_heap(a + l, a + r + 1); @h
+        return;
+    }
+    int pivot = a[r], p = l; @b
+    for (int i = l; i < r; i++) {
+        if (a[i] < pivot) swap(a[i], a[p++]); @c
+    }
+    swap(a[p], a[r]); @p
+    intro(l, p - 1, depth - 1);
+    intro(p + 1, r, depth - 1);
+}
+---
+int depth = 0;
+for (int k = n; k > 1; k /= 2) depth += 2; @d
+intro(0, n - 1, depth);
+
+for (int i = 1; i < n; i++) {
+    int key = a[i], j = i - 1;
+    while (j >= 0 && a[j] > key) {
+        a[j + 1] = a[j];
+        j--;
+    }
+    a[j + 1] = key; @k
+}
+=== py
+import heapq
+
+def intro(l, r, depth):
+    if r - l + 1 <= 4: @e
+        return
+    if depth == 0:
+        h = a[l:r + 1]
+        heapq.heapify(h)
+        a[l:r + 1] = [heapq.heappop(h) for _ in range(r - l + 1)] @h
+        return
+    pivot = a[r]
+    p = l @b
+    for i in range(l, r):
+        if a[i] < pivot: @c
+            a[i], a[p] = a[p], a[i]
+            p += 1
+    a[p], a[r] = a[r], a[p] @p
+    intro(l, p - 1, depth - 1)
+    intro(p + 1, r, depth - 1)
+---
+depth = 0
+k = n
+while k > 1:
+    depth += 2 @d
+    k //= 2
+intro(0, n - 1, depth)
+
+for i in range(1, n):
+    key = a[i]
+    j = i - 1
+    while j >= 0 and a[j] > key:
+        a[j + 1] = a[j]
+        j -= 1
+    a[j + 1] = key @k
+=== read
+depth :: depth :: 앞으로 몇 번 더 나눌 수 있는지예요. 0이 되면 힙 정렬로 바꿔요.
+make_heap, sort_heap :: heapq :: 힙을 만들고 차례대로 꺼내 주는 명령이에요.
+r - l + 1 <= 4 :: r - l + 1 <= 4 :: 남은 개수가 4개 이하면 나누지 않고 삽입 정렬에 맡겨요.
+=== facts
+빠르기 :: 빨라요! 나쁜 순서를 만나도 느려지지 않아요. O(n log n)
+같은 수의 순서 :: 바뀔 수 있어요.
+어디에 써요? :: C++의 <code>sort</code>가 보통 이 방법을 써요.
+미리 알면 좋은 것 :: <a href="../sortquick/">퀵 정렬</a>, <a href="../sortheap/">힙 정렬</a>, <a href="../sortinsert/">삽입 정렬</a>을 먼저 배우고 와요.
+=== opt
+def:[7,2,5,1,8,3,6,4,9],max:12,pivot:'기준',pre:[['섞인 순서',[7,2,5,1,8,3,6,4,9]],['퀵 정렬이 싫어하는 순서',[1,2,3,4,5,6,7,8,9,10,11,12]]]
+=== js
+let D=0;for(let k=n;k>1;k>>=1)D+=2;s.vars={depth:D};s.at('d',`숫자가 ${n}개니까 <b>${D}번</b>까지만 깊이 나누기로 해요.`);
+const f=(l,r,d)=>{if(l>r)return;if(r-l+1<=4){s.vars={l,r,depth:d};s.at('e',`${r-l+1}개만 남았어요. 나누지 않고 나중에 삽입 정렬에 맡겨요.`,{r:[l,r]});return}
+ if(!d){const o=s.a.slice(l,r+1).sort((x,y)=>x.v-y.v);s.a.splice(l,o.length,...o);s.vars={l,r,depth:d};s.at('h',`너무 깊이 나눴어요! ${l}번부터 ${r}번까지는 <b>힙 정렬</b>로 한 번에 정리했어요.`,{r:[l,r],m:s.range(l,r)});return}
+ const x=v(r);let p=l;s.vars={l,r,depth:d,pivot:x};s.at('b',`퀵 정렬이에요. 맨 뒤의 ${eul(x)} 기준으로 정해요. 나눌 수 있는 횟수는 ${d}번 남았어요.`,{r:[l,r],p:[r]});
+ for(let i=l;i<r;i++){const y=v(i);if(y<x){s.swap(i,p);p++}s.vars={l,r,i,p,pivot:x};s.at('c',y<x?`${eun(y)} 기준보다 작아요. 앞쪽으로 모았어요.`:`${eun(y)} 기준보다 작지 않아요.`,{r:[l,r],p:[r],...(y<x?{m:[p-1]}:{c:[i]})})}
+ s.swap(p,r);s.fin(p);s.vars={l,r,p};s.at('p',`기준 ${eul(x)} ${p}번 칸에 놓았어요.`,{r:[l,r],m:[p]});f(l,p-1,d-1);f(p+1,r,d-1)};f(0,n-1,D);s.dn=[];
+for(let i=1;i<n;i++){const x=v(i);let j=i-1;while(j>=0&&v(j)>x){s.swap(j,j+1);j--}s.vars={i,key:x};s.at('k',j+1===i?`마무리 삽입 정렬이에요. ${eun(x)} 이미 알맞은 자리예요.`:`마무리 삽입 정렬이에요. ${eul(x)} ${j+1}번 칸에 끼워 넣었어요.`,{r:[0,i],m:[j+1]})}
+=== quiz
+인트로 정렬이 가장 먼저 쓰는 방법은? :: 퀵 → 힙 → 삽입 :: 퀵 정렬 | 버블 정렬 | 계수 정렬 :: 0 :: 퀵 정렬로 크게 나누기 시작해요.
+너무 깊이 나누면 무엇으로 바꿀까요? :: if (depth == 0) :: 보고 정렬 | 힙 정렬 | 선택 정렬 :: 1 :: 힙 정렬은 어떤 순서에서도 늘 빨라요.
+왜 세 가지를 함께 쓸까요? :: 저마다 잘하는 때가 달라요 :: 코드를 길게 하려고 | 좋은 점만 모으려고 | 이름이 멋져서 :: 1 :: 때에 맞게 골라 쓰면 언제나 빨라요.

@@ -1,0 +1,73 @@
+NAME: 바이토닉 정렬
+CARD: 산 모양을 만든 다음 한꺼번에 나눠요
+LEAD: 앞쪽은 점점 커지고 뒤쪽은 점점 작아지는 <b>산 모양</b>을 만들어요. 그다음 절반씩 비교하며 정리해요.
+=== hero
+산 모양을 만들어요 :: 1 3 5 7 | 8 6 4 2
+4칸 떨어진 짝을 비교해요 :: 1 3 4 2 | 8 6 5 7
+절반씩 또 해요 :: +1 +2 +3 +4 +5 +6 +7 +8
+=== story
+<p>운동장에 친구들이 <b>산 모양</b>으로 섰어요. 앞쪽 절반과 뒤쪽 절반이 같은 번호끼리 짝을 지어 작은 친구가 앞쪽으로 가요. 그러면 작은 친구들은 모두 앞쪽 절반에 모여요. 비교하는 짝이 <b>미리 정해져 있어서</b> 여러 컴퓨터가 동시에 하기 좋아요.</p><div class="note"><b>숫자의 개수가 정해져 있어요.</b><br>반으로 계속 나누기 때문에 2개, 4개, 8개, 16개처럼 <b>2를 계속 곱한 수</b>만큼 있어야 해요.</div>
+=== how
+앞쪽 절반은 <b>커지는 순서</b>, 뒤쪽 절반은 <b>작아지는 순서</b>로 만들어요. 산 모양이에요.
+앞쪽 절반과 뒤쪽 절반의 <b>같은 자리</b>끼리 비교해서 작은 수를 앞에 놓아요.
+나뉜 절반마다 똑같이 비교해요. 하나씩 남으면 끝이에요.
+=== cpp
+void merge_part(int l, int len, bool up) {
+    if (len == 1) return;
+    int h = len / 2;
+    for (int i = l; i < l + h; i++) {
+        if (up ? a[i] > a[i + h] : a[i] < a[i + h]) { @c
+            swap(a[i], a[i + h]); @s
+        }
+    }
+    merge_part(l, h, up);
+    merge_part(l + h, h, up);
+}
+
+void bitonic_sort(int l, int len, bool up) {
+    if (len == 1) return;
+    int h = len / 2;
+    bitonic_sort(l, h, true);
+    bitonic_sort(l + h, h, false);
+    merge_part(l, len, up); @m
+}
+---
+bitonic_sort(0, n, true);
+=== py
+def merge_part(l, size, up):
+    if size == 1:
+        return
+    h = size // 2
+    for i in range(l, l + h):
+        if (up and a[i] > a[i + h]) or (not up and a[i] < a[i + h]): @c
+            a[i], a[i + h] = a[i + h], a[i] @s
+    merge_part(l, h, up)
+    merge_part(l + h, h, up)
+
+def bitonic_sort(l, size, up):
+    if size == 1:
+        return
+    h = size // 2
+    bitonic_sort(l, h, True)
+    bitonic_sort(l + h, h, False)
+    merge_part(l, size, up) @m
+---
+bitonic_sort(0, n, True)
+=== read
+up :: up :: 참이면 커지는 순서, 거짓이면 작아지는 순서로 만들어요.
+h = len / 2 :: h = size // 2 :: 절반의 길이예요. 짝은 h칸 떨어져 있어요.
+bitonic_sort(l + h, h, false) :: bitonic_sort(l + h, h, False) :: 뒤쪽 절반은 작아지는 순서로 만들어 산 모양이 돼요.
+=== facts
+빠르기 :: 꽤 빨라요. O(n log² n) 여러 짝을 동시에 하면 훨씬 빨라져요.
+같은 수의 순서 :: 바뀔 수 있어요.
+어디에 써요? :: 한꺼번에 많은 계산을 하는 <b>그래픽 카드</b>에서 써요.
+조심할 점 :: 이 코드는 숫자의 개수가 2, 4, 8, 16처럼 2를 계속 곱한 수일 때만 맞아요.
+=== opt
+def:[5,2,8,1,7,3,6,4],ns:[2,4,8]
+=== js
+const M=(l,len,up)=>{if(len===1)return;const h=len/2;for(let i=l;i<l+h;i++){const x=v(i),y=v(i+h),w=up?x>y:x<y;s.vars={h,i,up:up?'커지게':'작아지게'};s.at('c',`${h}칸 떨어진 ${J(x,'과','와')} ${eul(y)} 비교해요. ${up?'작은':'큰'} 수가 앞에 와야 해요. ${w?'<b>바꿔요!</b>':'맞아요.'}`,{c:[i,i+h],r:[l,l+len-1]});if(w){s.swap(i,i+h);s.at('s',`${J(x,'과','와')} ${eul(y)} 바꿨어요.`,{m:[i,i+h],r:[l,l+len-1]})}}M(l,h,up);M(l+h,h,up)};
+const f=(l,len,up)=>{if(len===1)return;const h=len/2;f(l,h,true);f(l+h,h,false);s.vars={h,up:up?'커지게':'작아지게'};s.at('m',`${l}번부터 ${l+len-1}번까지를 <b>${up?'점점 커지게':'점점 작아지게'}</b> 만들어요.${len>2?' 지금은 산 모양이에요.':''}`,{r:[l,l+len-1]});M(l,len,up)};f(0,n,true);
+=== quiz
+산 모양인 것은? :: 커지다가 작아져요 :: 1 4 6 5 3 2 | 6 2 5 1 4 3 | 3 1 2 6 4 5 :: 0 :: 1 4 6까지 커지고 5 3 2로 작아져요.
+이 코드로 정렬할 수 있는 숫자의 개수는? :: 2, 4, 8, 16, ... :: 5개 | 8개 | 10개 :: 1 :: 2를 계속 곱한 수여야 반으로 계속 나눌 수 있어요.
+바이토닉 정렬이 그래픽 카드에 어울리는 까닭은? :: 짝이 미리 정해져 있어요 :: 그림이 예뻐서 | 여러 짝을 동시에 비교할 수 있어서 | 숫자를 안 봐서 :: 1 :: 서로 방해하지 않아서 한꺼번에 할 수 있어요.

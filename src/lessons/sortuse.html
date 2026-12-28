@@ -1,0 +1,100 @@
+TITLE: sort 명령어
+DESC: C++의 sort와 파이썬의 sort, sorted로 한 줄 만에 정렬하는 방법을 배워요. 큰 수부터, 규칙을 정해서 정렬하는 방법도 있어요.
+LEAD: 정렬하는 방법을 배웠으니 이제 <b>한 줄로 끝내는 명령</b>을 써 볼까요? 문제를 풀 때는 이것을 가장 많이 써요.
+<div class="hr"><p>C++</p><pre><code>sort(a, a + n);</code></pre></div><div class="hr" style="margin:0"><p>파이썬</p><pre style="margin:0"><code>a.sort()</code></pre></div>
+<!--body-->
+<section><h2>작은 수부터 정렬하기</h2>
+<div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp">C++</button><button class="btn b" type="button" data-l="py">파이썬</button></div>
+<div class="onlycpp"><pre><code>#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n, a[1000];
+    cin >> n;
+    for (int i = 0; i < n; i++) cin >> a[i];
+
+    sort(a, a + n);
+
+    for (int i = 0; i < n; i++) cout << a[i] << " ";
+    return 0;
+}</code></pre><!--t
+#include &lt;algorithm&gt; :: sort가 들어 있는 도구 상자예요. 꼭 써요.
+sort(a, a + n) :: 배열 a의 처음부터 n개를 작은 수부터 정렬해요.
+a :: 정렬을 시작할 곳이에요.
+a + n :: 정렬을 끝낼 곳의 <b>바로 다음</b>이에요. 5개면 a + 5예요.
+--></div>
+<div class="onlypy"><pre><code>n = int(input())
+a = list(map(int, input().split()))
+
+a.sort()
+
+print(*a)</code></pre><!--t
+a.sort() :: 리스트 a를 작은 수부터 정렬해요. a가 바뀌어요.
+sorted(a) :: 정렬한 <b>새 리스트</b>를 만들어 줘요. a는 그대로예요.
+b = sorted(a) :: 새 리스트를 b에 담아 써요.
+--></div>
+<div class="note"><b>입력과 출력</b><br>입력이 <code>5</code>와 <code>5 2 4 1 3</code>이면 <code>1 2 3 4 5</code>가 나와요.</div></section>
+<section><h2>큰 수부터 정렬하기</h2>
+<div class="onlycpp"><pre><code>#include <iostream>
+#include <algorithm>
+#include <functional>
+using namespace std;
+
+int main() {
+    int a[5] = {5, 2, 4, 1, 3};
+
+    sort(a, a + 5, greater<int>());
+
+    for (int i = 0; i < 5; i++) cout << a[i] << " ";
+    return 0;
+}</code></pre><p style="margin-top:12px"><code>greater&lt;int&gt;()</code>는 "더 큰 것을 앞에"라는 뜻이에요. <code>5 4 3 2 1</code>이 나와요.</p></div>
+<div class="onlypy"><pre><code>a = [5, 2, 4, 1, 3]
+
+a.sort(reverse=True)
+
+print(*a)</code></pre><p style="margin-top:12px"><code>reverse=True</code>는 "거꾸로"라는 뜻이에요. <code>5 4 3 2 1</code>이 나와요.</p></div></section>
+<section><h2>규칙을 정해서 정렬하기</h2><p>이름과 점수가 있는 친구들을 <b>점수가 높은 순서</b>로 세워요. 무엇을 보고 줄을 세울지 알려 주면 돼요.</p>
+<div class="onlycpp"><pre><code>#include <iostream>
+#include <algorithm>
+#include <string>
+using namespace std;
+
+struct Student {
+    string name;
+    int score;
+};
+
+bool rule(Student x, Student y) {
+    return x.score > y.score;
+}
+
+int main() {
+    Student a[3] = {{"Mina", 85}, {"Jun", 92}, {"Sora", 78}};
+
+    sort(a, a + 3, rule);
+
+    for (int i = 0; i < 3; i++) cout << a[i].name << " " << a[i].score << "\n";
+    return 0;
+}</code></pre><p style="margin-top:12px"><code>rule</code>은 "x가 y보다 <b>앞에 와야 하면 참</b>"을 알려 주는 함수예요. 카드가 궁금하면 <a href="../struct/">구조체</a>를 봐요.</p></div>
+<div class="onlypy"><pre><code>a = [("Mina", 85), ("Jun", 92), ("Sora", 78)]
+
+a.sort(key=lambda s: s[1], reverse=True)
+
+for name, score in a:
+    print(name, score)</code></pre><p style="margin-top:12px"><code>key</code>는 무엇을 보고 줄을 세울지 정해요. <code>lambda s: s[1]</code>은 "한 묶음 s에서 1번 칸(점수)을 봐요"라는 뜻이에요.</p></div>
+<h3>결과</h3><pre><code>Jun 92
+Mina 85
+Sora 78</code></pre></section>
+<section><h2>안에서는 무슨 일을 할까요?</h2><div class="scroll"><table><tr><th class="l">명령</th><th class="l">보통 쓰는 방법</th><th class="l">같은 수의 순서</th></tr><tr><td class="l">C++ <code>sort</code></td><td class="l"><a href="../sortintro/">인트로 정렬</a></td><td class="l">바뀔 수 있어요</td></tr><tr><td class="l">C++ <code>stable_sort</code></td><td class="l"><a href="../sortmerge/">합병 정렬</a></td><td class="l">지켜요</td></tr><tr><td class="l">파이썬 <code>sort</code>, <code>sorted</code></td><td class="l"><a href="../sorttim/">팀 정렬</a>에서 나온 방법</td><td class="l">지켜요</td></tr></table></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<div class="onlycpp"><h3>끝을 잘못 쓰는 것</h3><p>5개를 정렬할 때 <code>sort(a, a + 4)</code>라고 쓰면 마지막 하나가 빠져요. <code>a + 5</code>라고 써요.</p><h3>1번 칸부터 썼을 때</h3><p>1번 칸부터 n번 칸까지 저장했다면 <code>sort(a + 1, a + n + 1)</code>이에요.</p><h3>rule에 같다(=)를 넣는 것</h3><p><code>x.score >= y.score</code>라고 쓰면 프로그램이 멈출 수 있어요. <code>&gt;</code>만 써요.</p></div>
+<div class="onlypy"><h3>a = a.sort()라고 쓰는 것</h3><p><code>a.sort()</code>는 a를 직접 바꾸고 아무것도 돌려주지 않아요. 그래서 a가 <code>None</code>이 돼요! <code>a.sort()</code>만 쓰거나 <code>a = sorted(a)</code>라고 써요.</p><h3>숫자를 글자로 정렬하는 것</h3><p><code>input().split()</code>만 하면 글자예요. 글자로 정렬하면 "10"이 "9"보다 앞에 와요. <code>map(int, ...)</code>로 숫자로 바꿔요.</p></div></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const lang=l=>{document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.querySelectorAll('.onlycpp,.onlypy').forEach(e=>e.hidden=!e.classList.contains('only'+l))};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}});let l0='cpp';try{if(localStorage.getItem('lang')==='py')l0='py'}catch(e){}lang(l0);
+quiz([
+['C++에서 sort를 쓰려면 필요한 줄은?','sort(a, a + n);',['#include <algorithm>','#include <sort>','import sort'],0,'sort는 algorithm이라는 도구 상자에 들어 있어요.',null],
+['파이썬에서 리스트 a를 큰 수부터 정렬하는 것은?','a = [3, 1, 2]',['a.sort()','a.sort(reverse=True)','a.big()'],1,'reverse=True를 쓰면 거꾸로 정렬해요.',null],
+['C++에서 배열 a의 6개를 정렬하는 것은?','int a[6];',['sort(a, a + 5);','sort(a, a + 6);','sort(6, a);'],1,'끝낼 곳의 바로 다음인 a + 6을 써요.',null]],'위의 코드를 다시 살펴보세요.');

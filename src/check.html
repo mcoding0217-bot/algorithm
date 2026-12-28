@@ -53,7 +53,7 @@ function bad(h){tried=true;$('sh').hidden=false;say('x',`<p><b>아쉬워요.</b>
 function show(i,move){k=i;tried=false;const q=Q[i],L=q.c.split('\n');board();$('tg').textContent=`${i+1}번 · ${TYPE[q.t]}`;$('qt').textContent=q.q;
  $('io').innerHTML=(q.in?`<div><p>입력</p><pre>${esc(q.in)}</pre></div>`:'')+(q.out&&q.t!=='o'?`<div><p>나와야 하는 결과</p><pre>${esc(q.out)}</pre></div>`:'');
  $('code').className=q.t==='e'?'ls':'';$('code').innerHTML=q.t==='e'?L.map((x,j)=>`<button type="button" class="cl"><span>${j+1}</span>${esc(x)}</button>`).join(''):esc(q.c).replace('____','<span class="bk">?</span>');
- const typed=q.t==='f'||q.t==='o';$('fm').hidden=!typed;$('i1').hidden=q.t!=='f';$('i2').hidden=q.t!=='o';$('i1').value=$('i2').value='';$('lb').textContent=q.t==='f'?'빈칸에 들어갈 것':/^(pz|js)/.test(KEY)?'답':'화면에 나오는 것 (줄이 바뀌면 Enter)';
+ const typed=q.t==='f'||q.t==='o';$('fm').hidden=!typed;$('i1').hidden=q.t!=='f';$('i2').hidden=q.t!=='o';$('i1').value=$('i2').value='';$('lb').textContent=q.t==='f'?'빈칸에 들어갈 것':/^(pz|js|sort)/.test(KEY)?'답':'화면에 나오는 것 (줄이 바뀌면 Enter)';
  $('op').hidden=q.t!=='c';$('op').innerHTML=q.t==='c'?q.opt.map(x=>`<button type="button" class="btn b">${esc(x)}</button>`).join(''):'';
  [...$('op').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('x');bad('다른 것을 골라 보세요.')}});
  if(q.t==='e')[...$('code').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('pick');bad(`${j+1}번 줄은 괜찮아요. 다른 줄을 살펴보세요.`)}});

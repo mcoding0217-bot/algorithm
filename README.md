@@ -2,9 +2,13 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 대회문제(KOI)(`algo/`, 문제 목록) 7개예요.
+위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), 대회문제(KOI)(`algo/`, 문제 목록) 8개예요.
 
 - `notepad/` `cnotepad/`: 메모장으로 C++와 C언어를 실행하는 방법(두 쪽의 글이 거의 같으니 함께 고친다)
+- `data/`: 자료구조 메뉴. 지금은 그 안에 정렬(`sort/`)이 있다
+- `sortselect/`~`sortintro/`: 정렬 21가지, `sortuse/`: sort 명령어, `sortcheck1/`: 확인문제 30개
+  - 정렬마다 글, C++, 파이썬, 그림의 단계가 `src/sort/<이름>.txt` 한 파일에 있다(형식은 `src/sort/load.py`). 그림 도구는 `src/sort/viz.js`, 묶음과 순서는 `build.py`의 `GROUPS`와 `load.py`의 `ORDER`
+  - 고친 뒤에는 `py src/sort/test.py`로 점검한다: 두 코드가 바르게 정렬하는지, 그림의 단계가 코드가 실제로 지나간 모습과 같은지 본다. 화면 점검은 `src/sort/page.js`
 - `cout/` `cin/` `if/` `for/` `while/` `for2/` `string/` `function/` `recursion/` `struct/` `pointer/`: C++ 문법 배우기 (C++언어 메뉴)
 - `check1/`~`check9/`: 확인문제 30개씩 (내용은 `src/checks/`)
 - `cprintf/` `cscanf/` `cif/`…`cpointer/`, `ccheck1/`~`ccheck9/`: C언어 배우기 13개와 확인문제 9개 (내용은 `src/lessons/c*.html`, `src/carray*.html`, `src/checks/c*.txt`)
