@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C언어 scanf - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="C언어의 scanf로 입력 데이터를 변수에 저장하는 방법을 한 단계씩 보여 줘요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bx{display:flex;gap:4px;margin:8px 0 4px;max-width:560px}
+.bx>*{flex:1 1 0;max-width:84px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center}
+.bx b{white-space:nowrap;overflow-wrap:normal;display:flex;align-items:center;justify-content:center;height:58px;border-radius:10px;background:var(--cwbg);font-size:clamp(16px,4.6vw,23px);line-height:1}
+.bx small{display:block;font-size:15px;line-height:1.7;color:var(--sub);white-space:nowrap}
+.bx .has b{background:#c9ecd4}.bx .now b{background:var(--goal)}.bx .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.bx .now small{color:var(--ink);font-weight:700}
+.bx button{cursor:pointer}.bx button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.nm{font-weight:700}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.tr h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}
+.tr .bl{margin-bottom:14px}
+.ln{display:block;min-height:1.6em;margin:0 -8px;padding:0 8px;border-radius:6px}.ln.on{background:var(--goal)}
+.in{font:700 20px/1.7 Consolas,"D2Coding",monospace}.in div+div{margin-top:6px}.in div{display:flex;flex-wrap:wrap;gap:5px}
+.in span{padding:0 9px;border-radius:8px;background:#eef4f8}.in .rd{background:#c9ecd4}.in .now{background:var(--goal)}
+.vars{display:flex;flex-wrap:wrap;gap:8px}.vars span{background:#eef4f8;border-radius:10px;padding:4px 14px}.vars .now{background:var(--goal)}
+.out{min-height:58px;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 20px/1.6 Consolas,"D2Coding",monospace}
+.st{min-height:5.6em;background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.st p{margin:0}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pk button[aria-pressed=true]{background:var(--cw);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}.own label{margin:0;flex:1 1 240px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ctl label{margin:0;width:110px}
+select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:18px 0 8px}.q:first-child{border:0;padding-top:4px}
+.q .btn.ok{background:#bfe6cb;color:var(--ink)}.q .btn.x{background:var(--ccwbg);color:#a32c10}
+.q pre{margin:8px 0}.ex{min-height:1.75em}
+.big{font-size:22px}
+@media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}
+.out{white-space:pre;overflow-x:auto;line-height:1.45}
+.own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
+.vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
+.vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.vb .tg b{box-shadow:0 0 0 4px var(--cw)}
+.lst .bx{margin:4px 0 0}.lst .tgb b{box-shadow:0 0 0 3px var(--cw)}
+.hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.yes{color:#17703a}.nope{color:#a32c10}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=96b2ccea">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=96b2ccea" aria-current="true">C언어</a><a href="../cpp/?v=96b2ccea">C++언어</a><a href="../python/?v=96b2ccea">파이썬</a><a href="../algo/?v=96b2ccea">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="C언어 메뉴"><a href="../cprintf/?v=96b2ccea">printf</a><a href="../cscanf/?v=96b2ccea" aria-current="true">scanf</a><a href="../cif/?v=96b2ccea">if</a><a href="../cfor/?v=96b2ccea">for</a><a href="../cwhile/?v=96b2ccea">while</a><a href="../ccheck1/?v=96b2ccea" class=ck>확인문제 1</a><a href="../cfor2/?v=96b2ccea">다중 for</a><a href="../ccheck2/?v=96b2ccea" class=ck>확인문제 2</a><a href="../carray/?v=96b2ccea">1차원 배열</a><a href="../ccheck3/?v=96b2ccea" class=ck>확인문제 3</a><a href="../carray2/?v=96b2ccea">2차원 배열</a><a href="../ccheck4/?v=96b2ccea" class=ck>확인문제 4</a><a href="../cstring/?v=96b2ccea">문자열</a><a href="../ccheck5/?v=96b2ccea" class=ck>확인문제 5</a><a href="../cfunction/?v=96b2ccea">함수</a><a href="../ccheck6/?v=96b2ccea" class=ck>확인문제 6</a><a href="../crecursion/?v=96b2ccea">재귀함수</a><a href="../ccheck7/?v=96b2ccea" class=ck>확인문제 7</a><a href="../cstruct/?v=96b2ccea">구조체</a><a href="../ccheck8/?v=96b2ccea" class=ck>확인문제 8</a><a href="../cpointer/?v=96b2ccea">포인터</a><a href="../ccheck9/?v=96b2ccea" class=ck>확인문제 9</a></nav>
+<header class="hero"><div><h1>C언어 scanf</h1><p style="margin-top:12px">scanf는 <b>입력을 받아 변수에 넣는 명령</b>이에요. "스캔에프"라고 읽어요. 컴퓨터가 우리 말을 듣는 귀예요.</p></div>
+<div class="hv"><pre><code>int a;
+scanf("%d", &amp;a);</code></pre><p class="lb">7을 입력하면</p><div class="vb"><div class="now"><b>7</b><small>a</small></div></div></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 scanf가 뭐예요?</a><a href="#s2">2 코드 모양 읽기</a><a href="#s3">3 입력이 저장되는 과정</a><a href="#s4">4 빈칸과 줄 바꾸기</a><a href="#s5">5 틀리기 쉬운 곳</a><a href="#s6">6 퀴즈로 확인해요</a></nav>
+<section id="s1"><h2>1. scanf가 뭐예요?</h2><p>프로그램이 매번 같은 숫자만 계산하면 재미없어요. <b>사람이 준 숫자</b>로 계산하려면 입력을 받아야 해요. 그 명령이 <code>scanf</code>예요.</p>
+<div class="note"><b>택배를 떠올려 봐요.</b><br><code>int a;</code>는 정수를 담을 상자 a를 만들어요. <code>&amp;a</code>는 상자 a의 <b>주소</b>예요. scanf는 입력받은 숫자를 그 주소로 배달해요. 주소가 없으면 배달할 수 없어요.</div></section>
+<section id="s2"><h2>2. 코드 모양 읽기</h2><pre><code>int a, b;
+scanf("%d %d", &amp;a, &amp;b);</code></pre>
+<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class=l><code>int a, b;</code></td><td class=l>정수 상자 a와 b를 만들어요. 넣기 전에 꼭 먼저 만들어요.</td></tr><tr><td class=l><code>scanf( )</code></td><td class=l>입력을 받아요.</td></tr><tr><td class=l><code>"%d %d"</code></td><td class=l>정수 두 개를 읽겠다는 뜻이에요.</td></tr><tr><td class=l><code>&amp;a, &amp;b</code></td><td class=l>읽은 값을 넣을 상자의 주소예요. &amp;는 "앤드"라고 읽어요.</td></tr></table></div>
+<h3>상자의 종류와 자리 표시</h3><div class="scroll"><table><tr><th class="l">종류</th><th class="l">담는 것</th><th class="l">입력받기</th><th class="l">출력하기</th></tr><tr><td class="l"><code>int a;</code></td><td class="l">정수</td><td class="l"><code>scanf("%d", &amp;a);</code></td><td class="l"><code>printf("%d", a);</code></td></tr><tr><td class="l"><code>double d;</code></td><td class="l">소수점이 있는 수</td><td class="l"><code>scanf("%lf", &amp;d);</code></td><td class="l"><code>printf("%f", d);</code></td></tr><tr><td class="l"><code>char c;</code></td><td class="l">글자 하나</td><td class="l"><code>scanf(" %c", &amp;c);</code></td><td class="l"><code>printf("%c", c);</code></td></tr><tr><td class="l"><code>char s[20];</code></td><td class="l">글자 여러 개</td><td class="l"><code>scanf("%s", s);</code></td><td class="l"><code>printf("%s", s);</code></td></tr></table></div>
+<p style="margin-top:12px">글자 여러 개를 담는 <code>s</code>에는 &amp;를 쓰지 않아요. 까닭은 <a href="../cstring/?v=96b2ccea">문자열</a>에서 배워요.</p></section>
+<section id="s3"><h2>3. 입력이 저장되는 과정</h2><p>입력 데이터의 숫자가 어느 상자로 들어가는지 보세요. <b>먼저 온 숫자가 먼저 쓴 상자</b>에 들어가요.</p><div id="t1"></div></section>
+<section id="s4"><h2>4. 빈칸과 줄 바꾸기</h2><p><code>%d</code>로 읽을 때는 <b>빈칸이나 줄 바꾸기</b>를 만나면 "여기까지가 하나구나" 하고 끊어 읽어요. 그래서 아래 두 입력은 결과가 같아요.</p>
+<div class="two2"><div><p class="lb">한 줄로 쓴 입력</p><pre><code>3 5</code></pre></div><div><p class="lb">두 줄로 쓴 입력</p><pre><code>3
+5</code></pre></div></div><p style="margin-top:12px">위의 "두 수 입력"에서 숫자를 두 줄로 나누어 써 보고 확인해 봐요.</p></section>
+<section id="s5"><h2>5. 틀리기 쉬운 곳</h2>
+<h3>&amp;를 빼먹는 것</h3><p><code>scanf("%d", a);</code>는 주소가 없어서 엉뚱한 곳에 넣으려고 해요. 프로그램이 멈출 수 있어요. <code>&amp;a</code>라고 꼭 써요. 반대로 printf에는 &amp;를 쓰지 않아요.</p>
+<h3>scanf 안에 \n을 쓰는 것</h3><p><code>scanf("%d\n", &amp;a);</code>라고 쓰면 숫자를 넣어도 다음 글자가 올 때까지 계속 기다려요. <code>\n</code>은 printf에만 써요.</p>
+<h3>상자를 만들지 않는 것</h3><p><code>int a;</code>가 없으면 넣을 곳이 없어서 프로그램이 만들어지지 않아요.</p>
+<h3>입력받기 전에 계산하는 것</h3><p>코드는 위에서 아래로 실행돼요. <code>scanf</code>를 먼저 쓰고 계산은 그다음에 해요.</p>
+<div class="note"><b>정올 문제에서는 안내 글을 출력하지 않아요.</b><br>"숫자를 입력하세요" 같은 글도 출력에 들어가서 틀린 답이 돼요.</div></section>
+<section id="s6"><h2>6. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../cif/?v=96b2ccea">if 배우기</a></div></section>
+</div>
+<script>
+const PY=false,CL=true;
+const $=i=>document.getElementById(i);
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가'),ro=v=>v+(/[036]$/.test(v)?'으로':'로');
+const cp=v=>Array.isArray(v)?v.map(cp):v&&typeof v==='object'?{...v}:v;
+// 파이썬에서는 글자에 따옴표를 붙여 숫자와 구별해요
+const val=x=>PY&&typeof x==='string'?`'${x}'`:PY&&typeof x==='boolean'?(x?'True':'False'):x;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOP=CL?'#include <stdio.h>\n\n':'#include <iostream>\nusing namespace std;\n\n',inMain=c=>TOP+'int main() {\n'+c.trim().split('\n').map(x=>x&&'    '+x).join('\n')+'\n\n    return 0;\n}';
+// 입력 검사: 정수 n개, 저마다 lo부터 hi까지
+const ints=(n,lo,hi)=>t=>t.length===n&&t.every(v=>/^-?\d{1,4}$/.test(v)&&+v>=lo&&+v<=hi)?'':`${lo}부터 ${hi}까지의 정수를 ${n}개 써 주세요.`;
+const PROGS=[];
+// 프로그램을 실행하며 단계를 모아요. p.run(s, 입력)에서 s.at(코드 조각, 설명)을 부르면 한 단계가 돼요
+function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:text.trim()?text.trim().split('\n').map(l=>l.trim().split(/\s+/)):[],t=lines.flat();
+ const s={frames:[{name:'main',v:{}}],out:'',rd:0,li:0,str:null,m:{},
+  // 파이썬의 input(): 한 줄을 통째로 읽어요
+  ln(){const l=lines[this.li++];this.rd+=l.length;return l},get v(){return this.frames[this.frames.length-1].v},
+  read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
+  at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},m:{...this.m},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,cp(v)]))}))})}};
+ p.run(s,t);st.lines=lines;return st}
+function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
+ el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>${PY?'파이썬':CL?'C언어':'C++'} 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl bi"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl bv"><h4>변수 상자</h4><div class="vs"></div></div><div class="bl bs"><h4></h4><div class="bx"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label><span></span><textarea spellcheck="false" autocapitalize="off"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],o=st[k-1];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  // p.addr가 있으면 상자의 주소를 적고, 포인터가 가리키는 상자에 테두리를 그려요
+  const A=p.addr||{},ptr=x=>Object.keys(A).find(k=>A[k]===x),aim=s.frames.flatMap(f=>Object.values(f.v)).map(ptr);
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const p2=x=>ptr(x)?' → '+ptr(x):'',cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''&&!PY?'no':p[a]!==x?'now':''}${!dot&&A[a]&&aim.includes(a)?' tg':''}"><b>${x==null?'?':x===''&&!PY?'빈칸':esc(val(x))}</b><small>${dot==='['?`['${esc(a)}']`:dot+a}${p2(x)}${!dot&&A[a]?'<br>'+A[a]:''}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   // 리스트는 번호가 붙은 칸으로 그려요. m은 지금 보고 있는 칸이에요
+   const list=(a,v,p,m)=>{const row=(r,q,h)=>`<div class="bx">${r.map((x,i)=>`<div class="${q[i]!==x?'now':'has'}${String(m)===h+i?' tgb':''}"><b>${esc(val(x))}</b><small>${h?`[${h.slice(0,-1)}]`:''}[${i}]</small></div>`).join('')}</div>`;
+    return `<div class="fr lst" style="margin-top:8px"><p>${a} 리스트</p>${!v.length?'비어 있어요. []':Array.isArray(v[0])?v.map((r,i)=>row(r,p[i]||[],i+',')).join(''):row(v,p,'')}</div>`};
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>Array.isArray(v)?list(a,v,old[a]||[],s.m[a]):`<div class="fr top" style="margin-top:8px"><p>${a}${p.dict?' 딕셔너리':''}</p>${cells(v,old[a]||{},p.dict?'[':'.')}</div>`).join('');
+   return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${PY&&f.name==='main'?'함수 밖':f.name+' 함수'}</p>${box}</div>`:box}).join('');
+  q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
+  q('.out').textContent=s.out||' '};
+ // 파이썬은 input()마다 한 줄을 읽으니 줄을 나눈 모양도 맞아야 해요
+ const rows=t=>{if(!PY||p.line)return '';const n=x=>x.trim().split('\n').map(l=>l.trim().split(/\s+/).length).join(),w=p.rows?p.rows(t.trim().split(/\s+/)):n(p.inp);return n(t)===w?'':'줄을 나눈 모양을 확인해 주세요. '+p.ask};
+ const load=()=>{st=trace(p,text);k=0;q('pre code').innerHTML=p.code.split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  q('.bi').hidden=q('.own').hidden=!p.inp;q('.bv').hidden=!st.some(s=>s.frames.some(f=>Object.keys(f.v).length));el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',progs[b.dataset.k]===p));draw()};
+ const pick=x=>{p=x;text=p.inp||'';q('.err').textContent='';q('.own textarea').value=text;q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');load()};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>pick(progs[b.dataset.k]));
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.replace(/\s+$/,''),er=p.check(p.line?[t]:t.trim()?t.trim().split(/\s+/):[])||rows(t);q('.err').textContent=er;if(er)return;text=t;load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=p.code+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ pick(p)}
+// 퀴즈: [질문, 코드, 보기, 정답 번호, 설명, 점검용 입력(null이면 자동 점검 안 함)]
+let QUIZ=[];
+function quiz(Q,hint){QUIZ=Q;let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+ Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${esc(x)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. '+hint}});$('quiz').append(d)});score()}
+const opts=(a,d)=>a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
+tracer('t1',[
+{name:'한 수 입력',inp:'7',ask:'-999부터 999까지의 정수 1개',check:ints(1,-999,999),code:inMain('int a;\nscanf("%d", &a);\nprintf("%d", a * 2);'),run(s){
+ s.v.a=null;s.at('int a','정수 상자 a를 만들어요. 아직 값을 넣지 않아서 <b>?</b>예요.');const a=s.v.a=s.read();s.at('scanf','입력에서 <b>'+eul(a)+'</b> 읽어서 상자 a의 주소(&amp;a)로 배달해요.');s.out+=a*2;s.at('printf',`a의 값에 2를 곱해요. ${a} × 2 = <b>${eul(a*2)}</b> 출력해요.`)}},
+{name:'두 수 입력',inp:'3 5',ask:'-999부터 999까지의 정수 2개',check:ints(2,-999,999),code:inMain('int a, b;\nscanf("%d %d", &a, &b);\nprintf("%d\\n", a + b);\nprintf("%d\\n", a - b);'),run(s){
+ s.v.a=s.v.b=null;s.at('int a','정수 상자 a와 b를 만들어요.');const a=s.v.a=s.read();s.at('scanf',`첫 번째 숫자 <b>${eul(a)}</b> 읽어서 먼저 쓴 상자 <b>a</b>에 넣어요.`);const b=s.v.b=s.read();s.at('scanf',`두 번째 숫자 <b>${eul(b)}</b> 읽어서 다음 상자 <b>b</b>에 넣어요.`);
+ s.out+=a+b+'\n';s.at('a + b',`두 상자의 값을 더한 <b>${eul(a+b)}</b> 출력해요.`);s.out+=a-b+'\n';s.at('a - b',`a에서 b를 뺀 <b>${eul(a-b)}</b> 출력해요.`)}},
+{name:'이름과 나이 입력',inp:'Mina 11',ask:'영어 이름과 나이(1부터 100까지)를 빈칸으로 나누기',check:t=>t.length===2&&/^[A-Za-z]{1,10}$/.test(t[0])&&/^\d{1,3}$/.test(t[1])&&+t[1]>0&&+t[1]<=100?'':'Mina 11처럼 영어 이름과 나이를 써 주세요.',code:inMain('char name[20];\nint age;\nscanf("%s %d", name, &age);\nprintf("%s\\n", name);\nprintf("%d\\n", age + 1);'),run(s){
+ s.v.name=null;s.at('char name','글자를 여러 개 담을 상자 name을 만들어요.');s.v.age=null;s.at('int age','정수를 담을 상자 age를 만들어요.');const n=s.v.name=s.read();s.at('scanf',`글자 <b>${n}</b>: 빈칸 앞까지 읽어서 name에 넣어요. name에는 &amp;를 쓰지 않아요.`);const a=s.v.age=s.read();s.at('scanf',`숫자 <b>${eul(a)}</b> 읽어서 age에 넣어요.`);
+ s.out+=n+'\n';s.at('", name)','name 상자의 글자를 <code>%s</code> 자리에 넣어 출력해요.');s.out+=a+1+'\n';s.at('age + 1',`한 살 더한 <b>${eul(a+1)}</b> 출력해요.`)}}]);
+quiz([
+['입력이 4 9일 때 b에는 무엇이 들어갈까요?','int a, b;\nscanf("%d %d", &a, &b);',['4','9','13'],1,'첫 숫자 4는 a, 둘째 숫자 9는 b에 들어가요.',null],
+['입력이 4 9일 때 무엇이 출력될까요?','int a, b;\nscanf("%d %d", &b, &a);\nprintf("%d", a);',['4','9','49'],1,'이번에는 b를 먼저 썼어요. 4는 b, 9는 a에 들어가요.','4 9'],
+['빈칸에 알맞은 것은?','int a;\nscanf("%d", ____);',['a','&a','%a'],1,'scanf에는 상자의 주소를 알려 줘요. &a라고 써요.',null],
+['입력이 6일 때 무엇이 출력될까요?','int a;\nscanf("%d", &a);\nprintf("%d", a + 1);',['61','a + 1','7'],2,'a에 6이 들어가고 6 + 1 = 7이 출력돼요.','6'],
+['정수를 담는 상자를 만드는 코드는?','____ a;\nscanf("%d", &a);',['int','scanf','char'],0,'정수는 int예요. char는 글자를 담아요.',null]],'입력이 왼쪽 상자부터 차례대로 들어가는 것을 떠올려 보세요.');
+</script></body></html>

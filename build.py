@@ -3,8 +3,8 @@ import hashlib, html, json, pathlib, re
 R = pathlib.Path(__file__).resolve().parent; S = R / "src"
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
-# 모든 페이지 위쪽의 메뉴 3개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("cpp", "C++언어"), ("python", "파이썬"), ("algo", "대회문제(KOI)"))
+# 모든 페이지 위쪽의 메뉴 4개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("algo", "대회문제(KOI)"))
 # C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
 MENU = (("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
@@ -15,10 +15,14 @@ PYMENU = (("pyprint", "print"), ("pyinput", "input"), ("pyif", "if"), ("pyfor", 
           ("pyfor2", "다중 for"), ("pycheck2", "확인문제 2"), ("pylist", "리스트"), ("pycheck3", "확인문제 3"), ("pylist2", "2차원 리스트"), ("pycheck4", "확인문제 4"),
           ("pystring", "문자열"), ("pycheck5", "확인문제 5"), ("pyfunction", "함수"), ("pycheck6", "확인문제 6"), ("pyrecursion", "재귀함수"), ("pycheck7", "확인문제 7"),
           ("pydict", "딕셔너리"), ("pycheck8", "확인문제 8"), ("pyclass", "클래스"), ("pycheck9", "확인문제 9"))
+# C언어 안의 메뉴. C++와 순서가 같고, 주소는 c로 시작한다
+CMENU = tuple(("c" + {"cout": "printf", "cin": "scanf"}.get(k, k), {"cout": "printf", "cin": "scanf", "string": "문자열"}.get(k, n)) for k, n in MENU)
+COURSE = {"c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬")}
+def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
 def links(items, up, on):
     return "".join(f'<a href="{up}{k}/"{" class=ck" if "check" in k else ""}{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in items)
 def menu(up, on):
-    top, sub, label = ("cpp", MENU, "C++언어 메뉴") if on in dict(MENU) else ("python", PYMENU, "파이썬 메뉴") if on in dict(PYMENU) else (on, None, "")
+    top = course(on) or on; sub, label = (COURSE[top][0], COURSE[top][1] + " 메뉴") if top != on else (None, "")
     return f'<nav class="menu" aria-label="메뉴">{links(TOP, up, top)}</nav>' + (f'<nav class="menu sub" aria-label="{label}">{links(sub, up, on)}</nav>' if sub else "")
 # 대회문제의 소스코드 칸: <번호>.cpp와 <번호>.py를 나란히 넣고 단추로 고른다
 # .py 끝의 "#! 이름 :: 뜻" 줄은 코드 읽기, "::"가 없는 "#! " 줄은 안내 상자가 된다
@@ -46,6 +50,8 @@ make("algo.html", R / "algo" / "index.html")
 make("index.html", R / "index.html")
 make("array.html", R / "array" / "index.html", nav=menu("../", "array"))
 make("array2.html", R / "array2" / "index.html", nav=menu("../", "array2"))
+make("carray.html", R / "carray" / "index.html", nav=menu("../", "carray"))
+make("carray2.html", R / "carray2" / "index.html", nav=menu("../", "carray2"))
 make("2725.html", R / "2725" / "index.html", 2725)
 make("1664.html", R / "1664" / "index.html", 1664)
 
@@ -67,9 +73,9 @@ for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 151
            8565, 8566, 8567, 8568, 8569, 8570, 8571, 8604, 8605, 8606, 8607, 8608, 8609, 8595, 8596, 8597, 8598): page(no)
 
 # 문법 학습 페이지: src/lessons/<이름>.html. 첫 3줄 TITLE/DESC/LEAD, 그림, <!--body-->, 본문(section마다 h2), <!--js-->
-NAMES = dict(MENU + PYMENU)
+NAMES = dict(MENU + PYMENU + CMENU)
 def nextlink(name):
-    M = PYMENU if name in dict(PYMENU) else MENU
+    M = COURSE[course(name)][0]
     at = [k for k, _ in M].index(name); k, n = (M[at + 1:] or TOP[-1:])[0]
     return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 풀러 가기" if k == "algo" else " 풀기" if "check" in k else " 배우기"}</a>'
 def lesson(name):
@@ -82,11 +88,12 @@ def lesson(name):
     for i in range(1, len(parts), 2):
         n = i // 2 + 1; toc += f'<a href="#s{n}">{n} {parts[i]}</a>'; out += f'<section id="s{n}"><h2>{n}. {parts[i]}</h2>{parts[i + 1]}'
     v = {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip(), "MENU": menu("../", name), "ENGINE": rd("lesson.js").rstrip(), "JS": js.strip(),
-         "HERO": hero.strip(), "BODY": out.strip(), "TOC": toc, "NEXT": nextlink(name), "PY": "true" if name[:2] == "py" else "false"}
+         "HERO": hero.strip(), "BODY": out.strip(), "TOC": toc, "NEXT": nextlink(name), "PY": "true" if course(name) == "python" else "false", "CL": "true" if course(name) == "c" else "false"}
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("lesson.html")), encoding="utf-8", newline="\n")
 for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function", "recursion", "struct", "pointer",
-             "pyprint", "pyinput", "pyif", "pyfor", "pywhile", "pyfor2", "pylist", "pylist2", "pystring", "pyfunction", "pyrecursion", "pydict", "pyclass"): lesson(name)
+             "pyprint", "pyinput", "pyif", "pyfor", "pywhile", "pyfor2", "pylist", "pylist2", "pystring", "pyfunction", "pyrecursion", "pydict", "pyclass",
+             "cprintf", "cscanf", "cif", "cfor", "cwhile", "cfor2", "cstring", "cfunction", "crecursion", "cstruct", "cpointer"): lesson(name)
 
 # 확인문제: src/checks/<번호>.txt. 문제는 --- 로 나누고, 첫 줄은 종류(f 빈칸, o 결과, e 틀린 줄, c 고르기)와 질문, 그다음은 코드,
 # "> in/out/ans/opt/why: "는 입력, 결과, 정답(;;로 여러 개), 보기, 설명. e의 정답은 "줄 번호 ;; 고친 줄"
@@ -106,21 +113,23 @@ def check(no, *topics):
         else: d["ans"] = int(a[0]); d["opt"] = m["opt"].split(" ;; ")
         data.append(d)
     assert len(data) == 30, (no, len(data))
-    py = str(no)[:2] == "py"; name = f"pycheck{no[2:]}" if py else f"check{no}"
-    v = {"PY": "true" if py else "false", "TITLE": ("파이썬 " if py else "") + NAMES[name], "TOPIC": ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css"), "MENU": menu("../", name), "NEXT": nextlink(name),
+    lang, num = re.fullmatch(r"([a-z]*)(\d)", str(no)).groups(); py = lang == "py"; name = f"{lang}check{num}"
+    v = {"PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "": ""}[lang] + NAMES[name], "TOPIC": ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css"), "MENU": menu("../", name), "NEXT": nextlink(name),
          "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("check.html")), encoding="utf-8", newline="\n")
 for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (4, "array2"), (5, "string"), (6, "function"), (7, "recursion"), (8, "struct"), (9, "pointer"),
-          ("py1", "pyprint", "pyinput", "pyif", "pyfor", "pywhile"), ("py2", "pyfor2"), ("py3", "pylist"), ("py4", "pylist2"), ("py5", "pystring"), ("py6", "pyfunction"), ("py7", "pyrecursion"), ("py8", "pydict"), ("py9", "pyclass")): check(*a)
+          ("py1", "pyprint", "pyinput", "pyif", "pyfor", "pywhile"), ("py2", "pyfor2"), ("py3", "pylist"), ("py4", "pylist2"), ("py5", "pystring"), ("py6", "pyfunction"), ("py7", "pyrecursion"), ("py8", "pydict"), ("py9", "pyclass"),
+          ("c1", "cprintf", "cscanf", "cif", "cfor", "cwhile"), ("c2", "cfor2"), ("c3", "carray"), ("c4", "carray2"), ("c5", "cstring"), ("c6", "cfunction"), ("c7", "crecursion"), ("c8", "cstruct"), ("c9", "cpointer")): check(*a)
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
          "for2": "반복 안에서 또 반복하기", "array": "한 줄로 놓인 상자에 저장하기", "array2": "표 모양 상자에 저장하기", "string": "단어와 문장 다루기", "function": "일을 맡아 하는 기계 만들기",
          "recursion": "자기를 다시 부르는 함수", "struct": "여러 값을 카드 한 장에 묶기", "pointer": "주소를 적어 두고 찾아가기"}
-INTRO.update({"py" + k: v for k, v in INTRO.items()})
+INTRO.update({p + k: v for k, v in INTRO.items() for p in ("py", "c")})
+INTRO.update(cprintf="화면에 출력하기", cscanf="숫자와 글자 입력받기", cstring="글자를 이어 단어와 문장 만들기")
 INTRO.update(pyprint="화면에 출력하기", pyinput="글자와 숫자 입력받기", pylist="여러 값을 한 줄로 저장하기", pylist2="표 모양으로 저장하기", pystring="단어와 문장 다루기", pydict="이름표를 붙여 저장하기", pyclass="값과 할 일을 하나로 묶기")
-for name, items, rng in (("cpp", MENU, "C++언어를 cout부터 포인터까지"), ("python", PYMENU, "파이썬을 print부터 클래스까지")):
+for name, items, rng in (("c", CMENU, "C언어를 printf부터 포인터까지"), ("cpp", MENU, "C++언어를 cout부터 포인터까지"), ("python", PYMENU, "파이썬을 print부터 클래스까지")):
     cards, since = "", []
     for k, n in items:
         if "check" in k: d = ", ".join(since) + " 30문제"; since = []

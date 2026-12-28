@@ -1,0 +1,70 @@
+TITLE: C언어 문자열
+DESC: C언어의 char 배열에 글자가 한 칸씩 저장되는 모습과 문자열 다루는 방법을 보여 줘요.
+LEAD: 문자열은 <b>글자 여러 개를 이은 것</b>이에요. 단어나 문장을 저장할 때 써요. C언어에서는 글자를 <b>char 배열</b>에 한 칸씩 나란히 넣어요.
+<pre><code>char s[20] = "apple";</code></pre><p class="lb">s</p><div class="bx" id="hb"></div>
+<!--body-->
+<section><h2>문자열이 뭐예요?</h2><p><code>int</code> 상자에는 숫자를 담았어요. <code>char</code> 상자에는 글자를 <b>하나</b> 담아요. 단어를 담으려면 char 상자를 여러 개 이은 <a href="../carray/">배열</a>이 필요해요.</p>
+<div class="note"><b>기차를 떠올려 봐요.</b><br>칸마다 글자가 하나씩 타요. 칸 번호는 <b>0부터</b> 시작해요. 맨 뒤에는 "여기서 끝!"이라고 적힌 깃발 <code>\0</code>이 타요. 컴퓨터는 이 깃발을 보고 글자가 끝난 것을 알아요.</div></section>
+<section><h2>코드 모양 읽기</h2><pre><code>#include &lt;string.h&gt;
+
+char s[20] = "apple";</code></pre>
+<!--t
+char s[20] :: 글자 칸을 20개 만들어요. 끝 표시까지 들어가게 넉넉히 만들어요.
+"apple" :: 문자열은 <b>큰따옴표</b>로 감싸요.
+'a' :: 글자 <b>하나</b>는 작은따옴표로 감싸요.
+s[0] :: 0번 칸의 글자예요. apple은 a예요. 출력할 때는 %c를 써요.
+%s :: 문자열이 들어갈 자리예요. 끝 표시를 만날 때까지 출력해요.
+-->
+<h3>문자열을 다루는 명령</h3><p><code>#include &lt;string.h&gt;</code>를 쓰면 이런 명령을 쓸 수 있어요.</p>
+<!--t
+strlen(s) :: 글자가 몇 개인지 알려 줘요. 끝 표시는 세지 않아요. apple은 5예요.
+strcpy(a, b) :: b를 a에 복사해요. 원래 a에 있던 글자는 사라져요.
+strcat(a, b) :: a의 뒤에 b를 이어 붙여요.
+strcmp(a, b) :: 두 문자열을 비교해요. <b>같으면 0</b>을 돌려줘요.
+--></section>
+<section><h2>직접 만들어 보기</h2><p>영어 단어를 쓰고 칸을 눌러 보세요.</p>
+<div class="ctl"><label style="width:220px">영어나 숫자 10글자까지<input id="sw" value="banana" maxlength="10" autocapitalize="off" autocomplete="off" spellcheck="false"></label></div>
+<div class="bx" id="sb"></div><div class="st" id="ss" aria-live="polite"></div></section>
+<section><h2>저장되고 출력되는 과정</h2><p>글자가 칸에 들어가는 모습과, 칸을 하나씩 찾아가는 모습을 보세요. 맨 뒤에는 끝 표시 <code>\0</code>이 있어요.</p><div id="t1"></div></section>
+<section><h2>단어 읽기와 한 줄 읽기</h2><p><code>%s</code>는 빈칸을 만나면 멈춰요. 문장 <b>한 줄을 통째로</b> 읽으려면 <code>%[^\n]</code>을 써요. "줄 바꾸기가 나오기 전까지 모두"라는 뜻이에요.</p>
+<div class="scroll"><table><tr><th class="l">입력이 I am Mina일 때</th><th class="l">s에 들어가는 것</th></tr><tr><td class="l"><code>scanf("%s", s);</code></td><td class="l"><code>I</code></td></tr><tr><td class="l"><code>scanf("%[^\n]", s);</code></td><td class="l"><code>I am Mina</code></td></tr></table></div>
+<div class="note"><b>왜 s에는 &amp;를 쓰지 않을까요?</b><br>배열의 이름은 <b>첫 칸의 주소</b>를 뜻해요. 이미 주소니까 &amp;가 필요 없어요. 글자 하나를 넣는 <code>char c;</code>에는 <code>&amp;c</code>라고 써요.</div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>칸을 모자라게 만드는 것</h3><p>apple은 5글자지만 끝 표시까지 <b>6칸</b>이 필요해요. <code>char s[5];</code>는 모자라요. 넉넉하게 만들어요.</p>
+<h3>=로 단어를 넣는 것</h3><p>만들 때는 <code>char s[20] = "cat";</code>이라고 쓸 수 있어요. 하지만 나중에 <code>s = "dog";</code>라고 쓰면 오류예요. <code>strcpy(s, "dog");</code>를 써요.</p>
+<h3>==로 단어를 비교하는 것</h3><p><code>s == "yes"</code>는 글자가 아니라 <b>주소</b>를 비교해요. <code>strcmp(s, "yes") == 0</code>이라고 써요. 글자 하나는 <code>s[0] == 'a'</code>처럼 비교할 수 있어요.</p>
+<h3>마지막 칸 번호</h3><p>글자가 5개면 마지막 글자는 <code>s[4]</code>예요. 언제나 <b>길이 - 1</b>이에요.</p>
+<div class="note"><b>한글은 조금 달라요.</b><br>한글 한 글자는 여러 칸을 써요. 그래서 strlen이 글자 수와 다르게 나와요. 처음에는 영어로 연습해요.</div></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const Z='\\0',bx=(t,k,tag='div')=>[...t].map((c,i)=>`<${tag} class="${i===k?'now':'has'}"><b>${esc(c)}</b><small>s[${i}]</small></${tag}>`).join('')+`<div class="no"><b>${Z}</b><small>s[${t.length}]</small></div>`;
+$('hb').innerHTML=bx('apple',0);
+const sw=k=>{const t=$('sw').value;if(!/^[A-Za-z0-9]{1,10}$/.test(t)){$('sb').innerHTML='';$('ss').innerHTML='<p>영어나 숫자를 빈칸 없이 1글자부터 10글자까지 써 주세요.</p>';return}
+ const foc=document.activeElement&&document.activeElement.parentNode===$('sb');$('sb').innerHTML=bx(t,k,'button');[...$('sb').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>sw(i));if(foc)$('sb').children[k].focus();
+ $('ss').innerHTML=`<p class="big"><code>s[${k}]</code>의 글자는 <b>${t[k]}</b></p><p>strlen(s)는 <b>${t.length}</b>, 마지막 글자는 <b>s[${t.length-1}]</b>, 끝 표시는 <b>s[${t.length}]</b>에 있어요.</p>`};$('sw').oninput=()=>sw(0);sw(0);
+const SI=c=>TOP.replace('\n\n','\n#include <string.h>\n\n')+inMain(c).slice(TOP.length);
+const word=n=>t=>t.length===n&&t.every(x=>/^[A-Za-z0-9]{1,8}$/.test(x))?'':`영어나 숫자로 된 단어를 ${n}개 써 주세요. 한 단어는 8글자까지예요.`;
+const show=(s,n,w)=>s.str={n,t:[...w,Z],i:-1},get=s=>{const w=String(s.read());s.v.s=w;show(s,'s',w);return w};
+tracer('t1',[
+{name:'단어 저장하기',inp:'apple',ask:'영어 단어 1개 (8글자까지)',check:word(1),code:SI('char s[20];\nscanf("%s", s);\nint n = strlen(s);\nprintf("%s\\n", s);\nprintf("%d\\n", n);\nprintf("%c\\n", s[0]);'),run(s){
+ s.v.s=null;s.at('char s','글자 칸이 20개인 배열 s를 만들어요. 아직 아무것도 넣지 않았어요.');const w=get(s);s.at('scanf',`입력에서 <b>${w}</b>, 이 단어를 읽어서 한 칸에 한 글자씩 넣어요. 맨 뒤에는 끝 표시 <b>\\0</b>이 저절로 붙어요.`);
+ s.v.n=w.length;s.at('strlen',`글자가 몇 개인지 세어 <b>${eul(w.length)}</b> n에 넣어요. 끝 표시는 세지 않아요.`);s.out+=w+'\n';s.at('", s)','0번 칸부터 끝 표시 앞까지 모두 출력해요.',1);s.out+=w.length+'\n';s.at('", n)',`글자 수 <b>${eul(w.length)}</b> 출력해요.`);s.str.i=0;s.out+=w[0]+'\n';s.at('s[0]',`0번 칸의 글자 <b>${w[0]}</b>, 하나만 출력해요. 글자 하나라서 <code>%c</code>를 써요.`)}},
+{name:'거꾸로 출력',inp:'apple',ask:'영어 단어 1개 (8글자까지)',check:word(1),code:SI('char s[20];\nscanf("%s", s);\nint n = strlen(s);\nfor (int i = n - 1; i >= 0; i--) {\n    printf("%c", s[i]);\n}'),run(s){
+ const w=get(s);s.at('scanf','단어를 읽어서 한 칸에 한 글자씩 넣어요.');s.v.n=w.length;s.at('strlen',`글자 수 <b>${eul(w.length)}</b> n에 넣어요. 마지막 글자는 ${w.length-1}번 칸에 있어요.`);
+ for(let i=w.length-1;i>=0;i--){s.v.i=i;s.str.i=i;s.out+=w[i];s.at('printf',`i = <b>${i}</b>. s[${i}]의 글자 <b>${w[i]}</b> 출력!`)}}},
+{name:'a가 몇 개인지 세기',inp:'banana',ask:'영어 단어 1개 (8글자까지)',check:word(1),code:SI('char s[20];\nscanf("%s", s);\nint n = strlen(s);\nint cnt = 0;\nfor (int i = 0; i < n; i++) {\n    if (s[i] == \'a\') cnt++;\n}\nprintf("%d", cnt);'),run(s){
+ const w=get(s);s.at('scanf','단어를 읽어서 한 칸에 한 글자씩 넣어요.');s.v.n=w.length;s.at('strlen',`글자 수는 <b>${w.length}</b>개예요.`);let c=0;s.v.cnt=0;s.at('int cnt','개수를 셀 상자 cnt를 0으로 만들어요.');
+ [...w].forEach((x,i)=>{s.v.i=i;s.str.i=i;if(x==='a')s.v.cnt=++c;s.at('if (',`s[${i}]의 글자는 <b>${x}</b>. `+(x==='a'?`a와 같아요! cnt가 <b>${iga(c)}</b> 됐어요.`:'a가 아니니까 세지 않아요.'))});delete s.v.i;s.str.i=-1;s.out+=c;s.at('printf',`a의 개수 <b>${eul(c)}</b> 출력해요.`)}},
+{name:'이어 붙이기',inp:'sun flower',ask:'영어 단어 2개 (8글자까지)',check:word(2),code:SI('char a[20], b[20], s[40];\nscanf("%s %s", a, b);\nstrcpy(s, a);\nstrcat(s, b);\nprintf("%s", s);'),run(s){
+ const a=s.v.a=String(s.read());s.v.b=null;s.v.s=null;s.at('scanf',`첫 번째 단어 <b>${a}</b>: a에 넣어요.`);const b=s.v.b=String(s.read());s.at('scanf',`빈칸 다음의 단어 <b>${b}</b>: b에 넣어요.`);s.v.s=a;show(s,'s',a);s.at('strcpy','a의 글자를 s에 <b>복사</b>해요. a는 그대로 있어요.');
+ s.v.s=a+b;show(s,'s',a+b);s.at('strcat','s의 끝 표시 자리부터 b를 <b>이어 붙여요.</b> 끝 표시는 맨 뒤로 옮겨져요. 사이에 빈칸은 생기지 않아요.');s.out+=a+b;s.at('printf','이어 붙인 글자를 출력해요.')}},
+{name:'같은 단어인지 비교',inp:'cat cat',ask:'영어 단어 2개 (8글자까지)',check:word(2),code:SI('char a[20], b[20];\nscanf("%s %s", a, b);\nif (strcmp(a, b) == 0) {\n    printf("same");\n} else {\n    printf("different");\n}'),run(s){
+ const a=s.v.a=String(s.read()),b=s.v.b=String(s.read()),r=a===b;s.at('scanf','두 단어를 읽어서 a와 b에 넣어요.');s.at('strcmp',`두 단어를 한 글자씩 비교해요. ${r?'모두 같아서 strcmp가 <b>0</b>을 돌려줘요. 조건은 참이에요.':'서로 달라서 strcmp가 <b>0이 아닌 수</b>를 돌려줘요. 조건은 거짓이에요.'}`);s.out+=r?'same':'different';s.at(r?'"same"':'"different"',r?'같은 단어예요. same을 출력해요.':'다른 단어예요. different를 출력해요.')}},
+{name:'한 줄 읽기',line:true,inp:'I am Mina',ask:'영어 문장 한 줄 (12글자까지)',check:t=>/^[A-Za-z0-9,.!?][A-Za-z0-9 ,.!?]{0,11}$/.test(t[0])?'':'영어 문장을 한 줄로 12글자까지 써 주세요. 빈칸으로 시작하지 않아요.',code:SI('char s[20];\nscanf("%[^\\n]", s);\nint n = strlen(s);\nprintf("%s\\n", s);\nprintf("%d", n);'),run(s){
+ s.v.s=null;s.at('char s','글자를 담을 배열 s를 만들어요.');const w=get(s);s.at('scanf','줄 바꾸기가 나오기 전까지 <b>한 줄을 통째로</b> 읽어요. 빈칸도 한 글자로 저장돼요.');s.v.n=w.length;s.at('strlen',`빈칸까지 세면 모두 <b>${w.length}</b>글자예요.`);s.out+=w+'\n';s.at('", s)','문장을 그대로 출력해요.',1);s.out+=w.length;s.at('", n)',`글자 수 <b>${eul(w.length)}</b> 출력해요.`)}}]);
+quiz([
+['무엇이 출력될까요?','char s[20] = "tiger";\nint n = strlen(s);\nprintf("%d", n);',['4','5','20'],1,'t, i, g, e, r 모두 5글자예요. 칸은 20개지만 글자만 세요.',''],
+['무엇이 출력될까요?','char s[20] = "tiger";\nprintf("%c", s[1]);',['t','i','g'],1,'0번이 t, 1번이 i예요.',''],
+['무엇이 출력될까요?','char a[20] = "3";\nchar b[20] = "4";\nstrcat(a, b);\nprintf("%s", a);',['7','34','3 4'],1,'숫자처럼 보여도 글자예요. strcat은 뒤에 이어 붙여요.',''],
+['입력이 good morning일 때 무엇이 출력될까요?','char s[20];\nscanf("%s", s);\nprintf("%s", s);',['good','good morning','morning'],0,'%s는 빈칸을 만나면 멈춰요. good만 저장돼요.','good morning'],
+['"cat"을 저장하려면 칸이 적어도 몇 개 필요할까요?','char s[____] = "cat";',['3개','4개','2개'],1,'글자 3개와 끝 표시 \\0까지 4칸이 필요해요.',null]],'글자 칸의 번호를 0부터 세어 보세요.');

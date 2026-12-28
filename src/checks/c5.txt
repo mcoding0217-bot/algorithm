@@ -1,0 +1,234 @@
+f 글자를 담는 배열을 만드세요.
+____ s[20] = "apple";
+printf("%s", s);
+> out: apple
+> ans: char
+> why: 단어나 문장은 char 배열에 담아요.
+---
+o
+char s[20] = "tiger";
+printf("%c", s[0]);
+> ans: t
+> why: 0번 칸은 첫 글자 t예요.
+---
+o
+char s[20] = "tiger";
+printf("%c", s[4]);
+> ans: r
+> why: t0, i1, g2, e3, r4예요.
+---
+f 글자의 수를 세세요.
+char s[20] = "banana";
+int n = ____(s);
+printf("%d", n);
+> out: 6
+> ans: strlen
+> why: strlen은 글자가 몇 개인지 알려 줘요.
+---
+o
+char a[20] = "sun";
+char b[20] = "day";
+strcat(a, b);
+printf("%s", a);
+> ans: sunday
+> why: strcat은 a의 뒤에 b를 빈칸 없이 이어 붙여요.
+---
+o
+char a[20] = "5";
+char b[20] = "7";
+printf("%s%s", a, b);
+> ans: 57
+> why: 숫자처럼 보여도 글자예요. 5와 7이 붙어 나와요.
+---
+c 입력이 red apple일 때 s에는 무엇이 들어갈까요?
+char s[20];
+scanf("%s", s);
+> opt: red apple ;; red ;; apple
+> ans: 2
+> why: %s는 빈칸을 만나면 멈춰요.
+---
+f 문자열이 들어갈 자리를 표시하세요.
+char s[20] = "Mina";
+printf("____", s);
+> out: Mina
+> ans: %s
+> why: 정수는 %d, 글자 하나는 %c, 문자열은 %s예요.
+---
+e 틀린 줄을 찾으세요. 마지막 글자 t를 출력해야 해요.
+char s[20] = "cat";
+printf("%c", s[3]);
+printf("!");
+> out: t!
+> ans: 2 ;; printf("%c", s[2]);
+> why: 세 글자면 번호는 0, 1, 2예요. s[3]에는 끝 표시가 있어요.
+---
+f 첫 글자가 a인지 물어보세요. 글자 하나를 따옴표와 함께 쓰세요.
+char s[20] = "apple";
+if (s[0] == ____) printf("yes");
+else printf("no");
+> out: yes
+> ans: 'a'
+> why: 글자 하나는 작은따옴표로 감싸요.
+---
+o
+char s[20] = "abc";
+for (int i = 0; i < 3; i++) {
+    printf("%c-", s[i]);
+}
+> ans: a-b-c-
+> why: 글자를 하나 출력할 때마다 -를 붙여요.
+---
+o
+char s[20] = "stop";
+for (int i = 3; i >= 0; i--) {
+    printf("%c", s[i]);
+}
+> ans: pots
+> why: 마지막 글자부터 거꾸로 출력해요.
+---
+f 첫 글자를 b로 바꾸세요.
+char s[20] = "cat";
+s[____] = 'b';
+printf("%s", s);
+> out: bat
+> ans: 0
+> why: 첫 글자는 0번 칸이에요.
+---
+o
+char s[20] = "book";
+int cnt = 0;
+for (int i = 0; i < 4; i++) {
+    if (s[i] == 'o') cnt++;
+}
+printf("%d", cnt);
+> ans: 2
+> why: b, o, o, k에서 o는 2개예요.
+---
+c "hello"의 l은 몇 번 칸에 있을까요?
+char s[20] = "hello";
+> opt: 2번과 3번 ;; 3번과 4번 ;; 2번에만
+> ans: 1
+> why: h0, e1, l2, l3, o4예요.
+---
+f s에 dog를 복사해 넣으세요.
+char s[20] = "cat";
+____(s, "dog");
+printf("%s", s);
+> out: dog
+> ans: strcpy
+> why: 이미 만든 배열에는 =로 단어를 넣을 수 없어요. strcpy로 복사해요.
+---
+e 틀린 줄을 찾으세요. 단어를 입력받아 그대로 출력해요.
+int s;
+scanf("%s", s);
+printf("%s", s);
+> in: apple
+> out: apple
+> ans: 1 ;; char s[20];
+> why: 단어는 int 상자에 담을 수 없어요. char 배열을 써요.
+---
+f 두 단어가 같은지 물어보세요. 같을 때 돌려주는 수를 쓰세요.
+char s[20];
+scanf("%s", s);
+if (strcmp(s, "yes") == ____) printf("OK");
+else printf("NO");
+> in: yes
+> out: OK
+> ans: 0
+> why: strcmp는 두 문자열이 같으면 0을 돌려줘요.
+---
+o
+char s[20] = "";
+for (int i = 0; i < 3; i++) {
+    strcat(s, "ha");
+}
+printf("%s", s);
+> ans: hahaha
+> why: 빈 문자열 뒤에 ha를 3번 이어 붙였어요.
+---
+o
+char s[20] = "I am";
+int n = strlen(s);
+printf("%d", n);
+> ans: 4
+> why: 빈칸도 한 글자로 세요. I, 빈칸, a, m으로 4예요.
+---
+f 글자를 처음부터 끝까지 모두 살펴보세요.
+char s[20] = "cat";
+int n = strlen(s);
+for (int i = 0; i < ____; i++) printf("%c ", s[i]);
+> out: c a t
+> ans: n ;; strlen(s) ;; 3
+> why: 번호는 0부터 n - 1까지예요. i < n이면 돼요.
+---
+o
+char s[20] = "Apple";
+if (s[0] == 'a') printf("1");
+else printf("2");
+> ans: 2
+> why: 대문자 A와 소문자 a는 서로 다른 글자예요.
+---
+o
+char s[20] = "level";
+if (s[0] == s[4] && s[1] == s[3]) printf("same");
+else printf("different");
+> ans: same
+> why: l과 l, e와 e가 같아요. 거꾸로 읽어도 같은 단어예요.
+---
+c "cat"을 저장할 때 맨 뒤에 저절로 붙는 것은?
+char s[20] = "cat";
+> opt: 빈칸 ;; 끝 표시 \0 ;; 마침표
+> ans: 2
+> why: 컴퓨터는 \0을 보고 문자열이 끝난 것을 알아요.
+---
+f 글자 하나를 입력받으세요. 자리 표시를 쓰세요.
+char c;
+scanf("____", &c);
+printf("%c%c", c, c);
+> in: K
+> out: KK
+> ans: %c
+> why: 글자 하나의 자리는 %c예요. c는 배열이 아니라서 &를 써요.
+---
+e 틀린 줄을 찾으세요. a의 개수를 세어야 해요.
+char s[20] = "banana";
+int cnt = 0;
+for (int i = 0; i < 6; i++) if (s[i] == a) cnt++;
+printf("%d", cnt);
+> out: 3
+> ans: 3 ;; for (int i = 0; i < 6; i++) if (s[i] == 'a') cnt++;
+> why: 따옴표가 없으면 a라는 변수를 찾아요. 'a'라고 써요.
+---
+o
+char s[20] = "abcdef";
+for (int i = 1; i <= 3; i++) {
+    printf("%c", s[i]);
+}
+> ans: bcd
+> why: 1번 칸부터 3번 칸까지 출력해요. 0번 칸의 a는 나오지 않아요.
+---
+f 한 칸씩 건너뛰며 출력하세요.
+char s[20] = "abcdef";
+for (int i = 0; i < 6; i = i + ____) {
+    printf("%c", s[i]);
+}
+> out: ace
+> ans: 2
+> why: i가 0, 2, 4로 2씩 커지면 a, c, e가 나와요.
+---
+e 틀린 줄을 찾으세요. 거꾸로 출력해야 해요.
+char s[20] = "dog";
+for (int i = 2; i > 0; i--) printf("%c", s[i]);
+printf("!");
+> out: god!
+> ans: 2 ;; for (int i = 2; i >= 0; i--) printf("%c", s[i]);
+> why: i > 0이면 0번 칸을 빼먹어요. i >= 0이 맞아요.
+---
+o
+char s[20];
+int n;
+scanf("%s %d", s, &n);
+for (int i = 0; i < n; i++) printf("%s", s);
+> in: go 3
+> ans: gogogo
+> why: s에는 go, n에는 3이 들어가요. go를 3번 출력해요.

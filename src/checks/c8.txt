@@ -1,0 +1,417 @@
+f 구조체를 만드는 명령을 쓰세요.
+____ Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet p;
+    p.age = 3;
+    printf("%d", p.age);
+}
+> out: 3
+> ans: struct
+> why: struct로 카드의 모양을 정해요.
+---
+f p의 age에 4를 넣으세요. 빈칸에 알맞은 기호를 쓰세요.
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet p;
+    p____age = 4;
+    printf("%d", p.age);
+}
+> out: 4
+> ans: .
+> why: 점(.)은 "~의"라는 뜻이에요. p의 age예요.
+---
+o
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet p;
+    strcpy(p.name, "Coco");
+    p.age = 5;
+    printf("%s%d", p.name, p.age);
+}
+> ans: Coco5
+> why: 이름과 나이를 빈칸 없이 이어서 출력해요.
+---
+c 구조체 안에 있는 name, age 같은 칸을 무엇이라고 할까요?
+struct Pet {
+    char name[20];
+    int age;
+};
+
+> opt: 멤버 ;; 인덱스 ;; 함수
+> ans: 1
+> why: 구조체 안의 칸을 멤버라고 불러요.
+---
+e 틀린 줄을 찾으세요. 구조체의 모양을 정하고 있어요.
+struct Pet {
+    char name[20];
+    int age;
+}
+int main() {
+    struct Pet p;
+    p.age = 2;
+    printf("%d", p.age);
+}
+> out: 2
+> ans: 4 ;; };
+> why: struct는 닫는 중괄호 뒤에 세미콜론을 꼭 써요.
+---
+f Pet 모양으로 카드 p를 만드세요.
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    ____ p;
+    p.age = 7;
+    printf("%d", p.age);
+}
+> out: 7
+> ans: struct Pet
+> why: C언어에서는 struct와 구조체 이름을 함께 써서 카드를 만들어요.
+---
+o
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet p;
+    p.age = 5;
+    p.age = p.age + 1;
+    printf("%d", p.age);
+}
+> ans: 6
+> why: 5에 1을 더해서 다시 넣었어요.
+---
+o
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet a, b;
+    a.age = 3;
+    b.age = 8;
+    printf("%d", a.age + b.age);
+}
+> ans: 11
+> why: a와 b는 서로 다른 카드예요. 3 + 8 = 11이에요.
+---
+o
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet a, b;
+    a.age = 3;
+    b = a;
+    b.age = 10;
+    printf("%d %d", a.age, b.age);
+}
+> ans: 3 10
+> why: b는 a를 복사한 다른 카드예요. b를 바꿔도 a는 그대로예요.
+---
+e 틀린 줄을 찾으세요. 카드 p의 나이에 3을 넣어야 해요.
+struct Pet {
+    int age;
+};
+int main() {
+    struct Pet p;
+    Pet.age = 3;
+    printf("%d", p.age);
+}
+> out: 3
+> ans: 6 ;; p.age = 3;
+> why: Pet은 모양의 이름이에요. 값은 카드 p에 넣어요.
+---
+f 이름과 나이를 차례대로 입력받으세요.
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet p;
+    scanf("%s %d", p.name, &____);
+    printf("%s %d", p.name, p.age);
+}
+> in: Coco 4
+> out: Coco 4
+> ans: p.age
+> why: 카드 이름과 점을 꼭 써서 p.age라고 해요.
+---
+f 카드 3장짜리 배열을 만드세요.
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet a[____];
+    a[0].age = 1;
+    a[1].age = 2;
+    a[2].age = 3;
+    printf("%d", a[2].age);
+}
+> out: 3
+> ans: 3
+> why: 대괄호 안에 카드의 수를 써요.
+---
+o
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet a[2];
+    a[0].age = 4;
+    a[1].age = 9;
+    printf("%d", a[1].age);
+}
+> ans: 9
+> why: 1번 카드의 나이는 9예요.
+---
+c 2번 카드의 이름을 뜻하는 것은?
+struct Pet a[5];
+> opt: a.name[2] ;; a[2].name ;; name.a[2]
+> ans: 2
+> why: 카드를 먼저 고르고(a[2]), 점을 찍고 칸을 골라요.
+---
+f i번 카드의 나이를 더하세요.
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet a[3];
+    int sum = 0;
+    for (int i = 0; i < 3; i++) scanf("%d", &a[i].age);
+    for (int i = 0; i < 3; i++) sum = sum + ____;
+    printf("%d", sum);
+}
+> in: 2 3 4
+> out: 9
+> ans: a[i].age
+> why: i번 카드 a[i]의 age를 더해요.
+---
+e 틀린 줄을 찾으세요. 이름과 나이를 출력해야 해요.
+struct Pet { char name[20]; int age; };
+int main() {
+    struct Pet p;
+    scanf("%s %d", p.name, &p.age);
+    printf("%s", p);
+}
+> in: Momo 6
+> out: Momo6
+> ans: 5 ;; printf("%s%d", p.name, p.age);
+> why: 카드를 통째로 출력할 수 없어요. 칸을 하나씩 출력해요.
+---
+o
+struct Point {
+    int x;
+    int y;
+};
+
+int main() {
+    struct Point p;
+    scanf("%d %d", &p.x, &p.y);
+    printf("%d %d", p.y, p.x);
+}
+> in: 3 8
+> ans: 8 3
+> why: x에 3, y에 8이 들어가요. y를 먼저 출력해요.
+---
+f 두 점의 가로 위치를 비교하세요. 같으면 same이 나와요.
+struct Point { int x, y; };
+
+int main() {
+    struct Point a, b;
+    a.x = 5; b.x = 5;
+    if (a.x ____ b.x) printf("same");
+}
+> out: same
+> ans: ==
+> why: 같은지 물어볼 때는 ==를 써요.
+---
+o
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet p = {"Nabi", 3};
+    printf("%s", p.name);
+}
+> ans: Nabi
+> why: 중괄호 안의 값이 순서대로 name, age에 들어가요.
+---
+c 배열과 구조체의 다른 점으로 맞는 것은?
+int a[3];
+struct Pet p;
+> opt: 배열은 다른 종류를 함께 담아요 ;; 구조체는 다른 종류를 함께 담을 수 있어요 ;; 둘은 똑같아요
+> ans: 2
+> why: 구조체에는 글자와 숫자를 함께 담을 수 있어요. 배열은 같은 종류만 담아요.
+---
+o
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet a[3] = {{"A", 5}, {"B", 9}, {"C", 7}};
+    int best = 0;
+    for (int i = 1; i < 3; i++)
+        if (a[i].age > a[best].age) best = i;
+    printf("%s", a[best].name);
+}
+> ans: B
+> why: 나이가 가장 많은 카드는 1번이고, 이름은 B예요.
+---
+f 나이가 가장 많은 카드의 번호를 적어 두세요.
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet a[3] = {{"A", 2}, {"B", 4}, {"C", 8}};
+    int best = 0;
+    for (int i = 1; i < 3; i++)
+        if (a[i].age > a[best].age) best = ____;
+    printf("%s", a[best].name);
+}
+> out: C
+> ans: i
+> why: best에는 나이가 아니라 카드 번호 i를 적어요.
+---
+o
+struct Box { int w, h; };
+
+int main() {
+    struct Box b;
+    b.w = 4;
+    b.h = 6;
+    printf("%d", b.w * b.h);
+}
+> ans: 24
+> why: 가로 4와 세로 6을 곱해요.
+---
+f 구조체를 재료로 받는 함수예요. 넓이를 돌려주세요.
+struct Box { int w, h; };
+int area(struct Box b) {
+    return b.w * ____;
+}
+int main() {
+    struct Box k = {3, 5};
+    printf("%d", area(k));
+}
+> out: 15
+> ans: b.h
+> why: 함수가 받은 카드의 이름은 b예요. b의 h를 곱해요.
+---
+o
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet a = {"A", 1}, b = {"B", 2};
+    struct Pet t = a;
+    a = b;
+    b = t;
+    printf("%s%s", a.name, b.name);
+}
+> ans: BA
+> why: t에 잠깐 옮겨 두고 카드를 통째로 바꿨어요.
+---
+e 틀린 줄을 찾으세요. 1번 카드의 나이를 출력해야 해요.
+struct Pet { int age; };
+int main() {
+    struct Pet a[2];
+    a[0].age = 3;
+    a[1].age = 6;
+    printf("%d", a.age[1]);
+}
+> out: 6
+> ans: 6 ;; printf("%d", a[1].age);
+> why: a[1]로 카드를 먼저 고른 다음 .age를 써요.
+---
+f 나이가 많은 카드가 앞에 오게 줄을 세워요. 기호를 쓰세요.
+struct Pet { char name[20]; int age; };
+int main() {
+    struct Pet a[3] = {{"A", 2}, {"B", 9}, {"C", 5}};
+    for (int i = 0; i < 3; i++)
+        for (int j = i + 1; j < 3; j++)
+            if (a[j].age ____ a[i].age) {
+                struct Pet t = a[i];
+                a[i] = a[j];
+                a[j] = t;
+            }
+    printf("%s%s%s", a[0].name, a[1].name, a[2].name);
+}
+> out: BCA
+> ans: > ;; >=
+> why: 뒤에 있는 카드의 나이가 더 크면 앞으로 옮겨요.
+---
+o
+struct Pet {
+    char name[20];
+    int age;
+};
+
+int main() {
+    struct Pet a[3] = {{"A", 5}, {"B", 1}, {"C", 8}};
+    int cnt = 0;
+    for (int i = 0; i < 3; i++)
+        if (a[i].age >= 5) cnt++;
+    printf("%d", cnt);
+}
+> ans: 2
+> why: 나이가 5 이상인 카드는 A와 C예요.
+---
+f 문장을 담는 멤버의 종류를 쓰세요.
+struct Book {
+    ____ title[20];
+    int page;
+};
+
+int main() {
+    struct Book b;
+    strcpy(b.title, "Star");
+    printf("%s", b.title);
+}
+> out: Star
+> ans: char
+> why: 제목은 글자니까 char 배열에 담아요.
+---
+o
+struct Time { int h, m; };
+
+int main() {
+    struct Time t = {2, 30};
+    printf("%d", t.h * 60 + t.m);
+}
+> ans: 150
+> why: 2시간은 120분이에요. 30분을 더하면 150분이에요.

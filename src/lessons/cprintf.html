@@ -1,0 +1,55 @@
+TITLE: C언어 printf
+DESC: C언어의 printf로 글자와 숫자를 화면에 출력하는 방법을 한 단계씩 보여 줘요.
+LEAD: printf는 <b>화면에 보여 주는 명령</b>이에요. "프린트에프"라고 읽어요. 컴퓨터가 우리에게 말할 때 쓰는 입이에요.
+<pre><code>printf("Hello");</code></pre><p class="lb">화면에는</p><div class="out">Hello</div>
+<!--body-->
+<section><h2>printf가 뭐예요?</h2><p>컴퓨터는 계산을 해도 혼자만 알고 있어요. <b>화면에 보여 달라고</b> 시켜야 우리가 볼 수 있어요. 그 명령이 <code>printf</code>예요.</p>
+<div class="note"><b>빈칸이 있는 문장을 떠올려 봐요.</b><br>"나는 ___살이에요."의 빈칸에 11을 넣으면 "나는 11살이에요."가 돼요. printf에서는 이 빈칸을 <code>%d</code>라고 써요. 숫자가 들어갈 <b>자리</b>라는 뜻이에요.</div></section>
+<section><h2>코드 모양 읽기</h2><pre><code>printf("age: %d\n", 11);</code></pre><p class="lb" style="margin-top:12px">화면에는</p><div class="out">age: 11</div>
+<!--t
+printf( ) :: 괄호 안의 것을 화면에 출력해요.
+"age: " :: 큰따옴표 안의 글자는 <b>그대로</b> 보여 줘요.
+%d :: 정수가 들어갈 자리예요. 쉼표 뒤의 11이 이 자리에 들어가요.
+\n :: 줄을 바꿔요. 글자로 보이지 않아요.
+; :: 명령이 끝났다는 표시예요. 문장 끝의 마침표와 같아요.
+-->
+<h3>자리 표시의 종류</h3><p>무엇을 넣을지에 따라 자리 표시가 달라요.</p>
+<div class="scroll"><table><tr><th class="l">자리 표시</th><th class="l">넣는 것</th><th class="l">코드</th><th class="l">화면</th></tr><tr><td class="l"><code>%d</code></td><td class="l">정수</td><td class="l"><code>printf("%d", 7);</code></td><td class="l">7</td></tr><tr><td class="l"><code>%c</code></td><td class="l">글자 하나</td><td class="l"><code>printf("%c", 'A');</code></td><td class="l">A</td></tr><tr><td class="l"><code>%s</code></td><td class="l">글자 여러 개</td><td class="l"><code>printf("%s", "cat");</code></td><td class="l">cat</td></tr><tr><td class="l"><code>%.1f</code></td><td class="l">소수점 아래 한 자리까지</td><td class="l"><code>printf("%.1f", 3.5);</code></td><td class="l">3.5</td></tr></table></div></section>
+<section><h2>직접 만들어 보기</h2><p>숫자 사이에 무엇을 넣을지 골라 보세요. 화면이 어떻게 달라지나요?</p>
+<div class="ctl"><label>첫 번째 사이<select id="g1"></select></label><label>두 번째 사이<select id="g2"></select></label></div>
+<pre><code id="gc"></code></pre><p class="lb" style="margin-top:12px">출력 화면</p><div class="out" id="go" aria-live="polite"></div>
+<p style="margin-top:12px"><code>%d</code>가 세 개니까 쉼표 뒤의 1, 2, 3이 <b>차례대로</b> 들어가요. 빈칸도 줄 바꾸기도 우리가 써 주어야 나와요.</p></section>
+<section><h2>출력되는 과정</h2><p>"다음"을 누르면 노란 줄의 코드가 실행돼요. 화면에 무엇이 더해지는지 보세요.</p><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>숫자를 바로 넣는 것</h3><p><code>printf(15);</code>는 안 돼요. printf의 맨 앞에는 언제나 <b>큰따옴표로 감싼 글</b>이 와요. <code>printf("%d", 15);</code>라고 써요.</p>
+<h3>자리와 값의 개수가 다른 것</h3><p><code>printf("%d %d", 3);</code>은 자리가 2개인데 값이 1개예요. 두 번째 자리에 엉뚱한 값이 나와요. <code>%d</code>의 수와 값의 수를 똑같이 맞춰요.</p>
+<h3>계산할 식을 따옴표에 넣는 것</h3><p><code>printf("10 + 5");</code>는 글자 그대로 10 + 5가 나와요. 계산하려면 <code>printf("%d", 10 + 5);</code>라고 써요.</p>
+<h3>세미콜론을 빼먹는 것</h3><p>명령 끝마다 <code>;</code>을 써요. 없으면 프로그램이 만들어지지 않아요.</p>
+<div class="note"><b>맨 위의 한 줄을 잊지 마세요.</b><br><code>#include &lt;stdio.h&gt;</code>는 printf와 scanf를 쓰겠다고 알리는 줄이에요. C언어 프로그램은 거의 모두 이 줄로 시작해요.</div></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const G={'없음':['',''],'빈칸':[' ',' '],'줄 바꾸기':['\\n','\n'],'쉼표':[',',',']};
+$('g1').innerHTML=opts(Object.keys(G),'빈칸');$('g2').innerHTML=opts(Object.keys(G),'줄 바꾸기');
+const gd=()=>{const a=G[$('g1').value],b=G[$('g2').value];$('gc').textContent=`printf("%d${a[0]}%d${b[0]}%d", 1, 2, 3);`;$('go').textContent='1'+a[1]+'2'+b[1]+'3'};$('g1').onchange=$('g2').onchange=gd;gd();
+tracer('t1',[
+{name:'글자와 계산',code:inMain('printf("Hello\\n");\nprintf("%d\\n", 10 + 5);\nprintf("10 + 5\\n");'),run(s){
+ s.at('int main','프로그램은 main부터 시작해요. 화면은 아직 비어 있어요.');
+ s.out+='Hello\n';s.at('Hello','따옴표 안의 글자 <b>Hello</b>를 그대로 출력하고 줄을 바꿔요.');
+ s.out+='15\n';s.at(', 10 + 5','쉼표 뒤의 식을 <b>계산해요.</b> 10 + 5 = 15를 <code>%d</code> 자리에 넣어서 <b>15</b>를 출력해요.');
+ s.out+='10 + 5\n';s.at('"10 + 5','이번에는 식이 따옴표 안에 있어요. 계산하지 않고 <b>10 + 5</b>를 글자 그대로 출력해요.')}},
+{name:'나누어 출력하기',code:inMain('printf("A");\nprintf("B");\nprintf("\\n");\nprintf("%c %c", \'C\', \'D\');'),run(s){
+ s.at('int main','화면은 아직 비어 있어요.');s.out+='A';s.at('"A"','<b>A</b>를 출력해요. 줄은 바꾸지 않았어요.');
+ s.out+='B';s.at('"B"','코드는 다음 줄이지만 화면에서는 <b>A 바로 옆</b>에 B가 나와요.');s.out+='\n';s.at('"\\n"','이제 <b>줄을 바꿔요.</b> 다음 글자는 새 줄에 나와요.');
+ s.out+='C D';s.at('%c','첫 번째 <code>%c</code> 자리에 C, 두 번째 자리에 D가 들어가요. 사이의 빈칸도 그대로 나와요.')}},
+{name:'변수의 값 출력',code:inMain('int age = 11;\nprintf("age\\n");\nprintf("%d\\n", age);\nprintf("next: %d\\n", age + 1);'),run(s){
+ s.v.age=11;s.at('int age','age라는 상자를 만들고 <b>11</b>을 넣어요.');s.out+='age\n';s.at('"age','따옴표 안에 있어요. 상자가 아니라 <b>글자 age</b>를 출력해요.');
+ s.out+='11\n';s.at(', age)','age 상자 안의 값 <b>11</b>을 <code>%d</code> 자리에 넣어서 출력해요.');s.out+='next: 12\n';s.at('next','글자 next: 다음의 자리에 11 + 1 = <b>12</b>가 들어가요. 상자 안의 값은 그대로 11이에요.')}},
+{name:'자리 여러 개 채우기',code:inMain('int a = 3, b = 4;\nprintf("%d + %d = %d\\n", a, b, a + b);\nprintf("%d - %d\\n", b, a);'),run(s){
+ s.v.a=3;s.v.b=4;s.at('int a','상자 a에 3, 상자 b에 4를 넣어요.');s.out+='3 + 4 = 7\n';s.at('a, b, a + b','자리가 세 개예요. <b>a, b, a + b</b>의 값 3, 4, 7이 왼쪽부터 차례대로 들어가요.');
+ s.out+='4 - 3\n';s.at('b, a)','이번에는 b를 먼저 썼어요. 그래서 <b>4가 앞</b>에 나와요. 빼기를 계산한 것이 아니라 글자 -를 그대로 보여 준 거예요.')}}]);
+quiz([
+['무엇이 출력될까요?','printf("%d", 3 + 4);',['3 + 4','7','%d'],1,'3 + 4를 계산한 7이 %d 자리에 들어가요.',''],
+['무엇이 출력될까요?','printf("3 + 4");',['3 + 4','7','34'],0,'따옴표 안의 글자는 그대로 나와요.',''],
+['무엇이 출력될까요?','printf("3");\nprintf("4");',['3과 4가 두 줄로','34','7'],1,'줄 바꾸기를 쓰지 않아서 한 줄에 붙어 나와요.',''],
+['정수가 들어갈 자리를 표시하는 것은 무엇일까요?','printf("____", 25);',['%d','\\n','%s'],0,'정수는 %d예요. \\n은 줄 바꾸기, %s는 글자 여러 개의 자리예요.',null],
+['무엇이 출력될까요?','int a = 5, b = 8;\nprintf("%d-%d", b, a);',['5-8','8-5','3'],1,'쉼표 뒤에 b를 먼저 썼으니 8이 앞자리에 들어가요. -는 글자라서 계산하지 않아요.','']],'큰따옴표 안의 글과 쉼표 뒤의 값을 나누어 살펴보세요.');

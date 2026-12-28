@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C언어 2차원 배열 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="2차원 배열에 입력 데이터가 어떻게 저장되고 출력되는지 한 칸씩 그림으로 보여 줘요.">
+{{FONT}}<style>{{CSS}}
+{{LESSON}}
+.gd{display:grid;gap:4px;margin:6px 0 4px;align-items:start;text-align:center}
+.gd>*{padding:0;border:0;background:none;font:inherit;color:var(--ink)}
+.gd b{display:flex;align-items:center;justify-content:center;height:46px;border-radius:10px;font-size:clamp(16px,4.6vw,21px);line-height:1;white-space:nowrap}
+.gd small{display:block;font-size:13px;line-height:1.6;color:var(--sub);white-space:nowrap}
+.gd .hd{font-size:15px;font-weight:700;color:var(--sub);white-space:nowrap}.gd .rw{line-height:46px}
+.gd .hd.on{background:var(--cw);color:#fff;border-radius:8px}
+.gd .has b{background:#c9ecd4}.gd .now b{background:var(--goal)}.gd .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}.gd .sam b{background:#fff0b3}
+.gd .now small{color:var(--ink);font-weight:700}
+.gd button{cursor:pointer}.gd button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.out{white-space:pre;overflow-x:auto}
+.own textarea{display:block;width:100%;min-height:5.6em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.strip{display:flex;gap:3px;min-width:770px;padding-bottom:8px;text-align:center}.strip div{flex:1}.strip b{display:flex;align-items:center;justify-content:center;height:50px;border-radius:8px;font-size:20px}
+.strip small{display:block;font-size:14px;line-height:1.5;color:var(--sub);white-space:nowrap}
+.r0 b{background:#cfe3fa}.r1 b{background:#ffe98f}.r2 b{background:#c9ecd4}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+{{MENU}}
+<header class="hero"><div><h1>C언어 2차원 배열</h1>
+<p style="margin-top:12px">2차원 배열은 <b>값을 표처럼 가로줄과 세로줄로 담는 상자</b>예요. 숫자가 어디에 저장되고 어떻게 화면에 나오는지 한 칸씩 눌러 보며 배워요.</p></div>
+<div><p class="nm" style="margin:0">a</p><div id="hero"></div></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 2차원 배열이 뭐예요?</a><a href="#s2">2 배열 만들기</a><a href="#s3">3 넣기와 꺼내기</a><a href="#s4">4 입력이 저장되는 과정</a><a href="#s5">5 출력되는 과정</a><a href="#s6">6 배열로 계산하기</a><a href="#s7">7 컴퓨터 안의 모습</a><a href="#s8">8 틀리기 쉬운 곳</a><a href="#s9">9 퀴즈</a></nav>
+
+<section id="s1"><h2>1. 2차원 배열이 뭐예요?</h2>
+<p><a href="../carray/">1차원 배열</a>은 상자가 <b>한 줄</b>이었어요. 그 줄을 <b>여러 줄 쌓으면</b> 2차원 배열이 돼요.</p>
+<div class="two2"><div><h3>1차원 배열</h3><pre><code>int a[4];</code></pre><p style="margin-top:8px">상자 4개가 한 줄이에요. 번호가 <b>하나</b> 필요해요.</p></div>
+<div><h3>2차원 배열</h3><pre><code>int a[3][4];</code></pre><p style="margin-top:8px">상자 4개짜리 줄이 3개예요. 번호가 <b>두 개</b> 필요해요.</p></div></div>
+<div class="note"><b>영화관 자리를 떠올려 봐요.</b><br>"1번 줄의 2번 자리"라고 하면 어디인지 바로 알 수 있어요. 줄 번호만 알거나 자리 번호만 알면 찾을 수 없어요. 2차원 배열도 똑같아요.</div>
+<p>가로줄을 <b>행</b>, 세로줄을 <b>열</b>이라고 불러요. 바둑판, 게임 지도, 사진처럼 가로와 세로가 있는 것을 저장할 때 써요.</p></section>
+
+<section id="s2"><h2>2. 배열 만들기</h2>
+<pre><code>int a[3][4];</code></pre>
+<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr>
+<tr><td class="l"><code>int</code></td><td class="l">칸마다 정수를 담아요.</td></tr>
+<tr><td class="l"><code>a</code></td><td class="l">배열의 이름이에요.</td></tr>
+<tr><td class="l"><code>[3]</code></td><td class="l">행(가로줄)을 3개 만들어요.</td></tr>
+<tr><td class="l"><code>[4]</code></td><td class="l">행마다 칸을 4개 만들어요. 그래서 열(세로줄)이 4개예요.</td></tr></table></div>
+<p style="margin-top:12px">칸은 모두 3 × 4 = <b>12개</b>예요.</p>
+<h3>행을 먼저, 열을 나중에 써요</h3>
+<p><code>a[행][열]</code> 순서예요. 두 번호 모두 <b>0부터</b> 시작해요. 칸을 눌러 보세요.</p>
+<p class="nm" style="margin:0">a</p><div id="tap"></div>
+<div class="st" id="tapsay" aria-live="polite"></div></section>
+
+<section id="s3"><h2>3. 칸에 넣기와 꺼내기</h2>
+<p>1차원 배열처럼 <code>=</code>를 써요. 행 번호와 열 번호, 숫자를 골라 넣어 보세요.</p>
+<div class="ctl"><label>행 번호<select id="pi"><option>0<option selected>1<option>2</select></label><label>열 번호<select id="pj"><option>0<option>1<option selected>2<option>3</select></label><label>넣을 숫자<input id="pv" inputmode="numeric" value="7"></label><button class="btn" id="put">칸에 넣기</button><button class="btn b" id="get">값 출력하기</button></div>
+<pre><code id="pc"></code></pre>
+<p class="nm" style="margin:12px 0 0">a</p><div id="pb"></div>
+<div class="st" id="ps" aria-live="polite"></div>
+<ul><li>한 칸에는 값이 <b>하나만</b> 들어가요. 새 값을 넣으면 옛날 값은 사라져요.</li><li><code>a[1][2]</code>와 <code>a[2][1]</code>은 <b>서로 다른 칸</b>이에요. 두 칸에 넣어 보고 확인해 봐요.</li></ul></section>
+
+<section id="s4"><h2>4. 입력 데이터가 저장되는 과정</h2>
+<p>문제에서는 숫자를 이렇게 줘요. 첫 줄은 <b>행의 수와 열의 수</b>, 그다음 줄부터는 <b>저장할 숫자들</b>이에요.</p>
+<p>반복문이 두 개 겹쳐 있어요. 바깥쪽 <code>i</code>는 <b>행 번호</b>, 안쪽 <code>j</code>는 <b>열 번호</b>예요. "다음"을 누르며 i와 j가 어떻게 바뀌는지 보세요.</p>
+<div id="t1"></div>
+<h3>표로 정리해요</h3><p>위에 있는 입력 데이터는 이렇게 저장돼요.</p>
+<div class="scroll"><table id="sum"></table></div></section>
+
+<section id="s5"><h2>5. 저장한 값이 출력되는 과정</h2>
+<p>저장할 때처럼 반복문 두 개로 칸을 찾아가요. 한 줄을 다 출력하면 <code>printf("\n");</code>으로 <b>줄을 바꿔요.</b></p>
+<div id="t2"></div></section>
+
+<section id="s6"><h2>6. 배열로 계산하기</h2>
+<p>값을 모두 저장해 두면 여러 가지를 알아낼 수 있어요. 답을 기억할 <b>변수</b>를 만들고, 모든 칸을 살펴봐요.</p>
+<div id="t3"></div></section>
+
+<section id="s7"><h2>7. 컴퓨터 안에서는 어떤 모습일까요?</h2>
+<p>우리는 표로 생각하지만, 컴퓨터의 메모리는 <b>한 줄</b>로 되어 있어요. 그래서 0행을 먼저 놓고, 그 뒤에 1행, 2행을 <b>이어 붙여서</b> 저장해요.</p>
+<p><code>int a[3][4];</code>의 첫 칸이 100번지라면 이런 모습이에요. 같은 색은 같은 행이에요. 화면이 좁으면 옆으로 밀어 보세요.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="메모리 그림"><div class="strip" id="mem"></div></div>
+<div class="note"><b>칸의 주소는 어떻게 찾을까요?</b><br>a[1][2] 앞에는 <b>4칸짜리 행이 1개</b> 있고, 같은 행에서 <b>2칸</b>을 더 가야 해요.<br>1 × 4 + 2 = 6칸 떨어져 있고, 한 칸은 4바이트예요.<br>주소 = 100 + 6 × 4 = <b>124번지</b></div></section>
+
+<section id="s8"><h2>8. 틀리기 쉬운 곳</h2>
+<h3>행과 열을 바꿔 쓰는 것</h3><p><code>a[행][열]</code> 순서예요. "위에서 몇 번째 줄인지"를 먼저, "그 줄에서 몇 번째 칸인지"를 나중에 써요.</p>
+<h3>없는 칸을 쓰는 것</h3><p><code>int a[3][4];</code>의 마지막 칸은 <code>a[2][3]</code>이에요. <code>a[3][4]</code>는 없어요.</p>
+<h3>번호를 쉼표로 쓰는 것</h3><p><code>a[1, 2]</code>가 아니라 <code>a[1][2]</code>예요. 번호마다 대괄호를 따로 써요.</p>
+<h3>i와 j를 헷갈리는 것</h3><p>안쪽 반복문에서 <code>j++</code>를 <code>i++</code>로 쓰는 실수가 많아요. 안쪽은 모두 <b>j</b>인지 확인해요.</p>
+<h3>줄 바꾸기를 잘못 넣는 것</h3><p><code>printf("\n");</code>은 안쪽 반복문이 <b>끝난 다음</b>에 써요. 안쪽 반복문 안에 쓰면 숫자마다 줄이 바뀌어요.</p>
+<div class="note"><b>1번 행, 1번 열부터 쓰는 코드도 있어요.</b><br>이때는 0번 행과 0번 열을 비워 두고, 행과 열을 하나씩 더 만들어요. 3행 4열이면 <code>int a[4][5];</code>예요.</div></section>
+
+<section id="s9"><h2>9. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+
+<section><h2>배운 것을 확인해요</h2><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../ccheck4/">확인문제 4 풀기</a></section>
+
+<section id="s10"><h2>2차원 배열을 쓰는 문제에 도전해요</h2>
+<ul><li><a href="../1671/">색종이(중)</a>: 색종이가 덮은 칸을 2차원 배열에 표시해요.</li><li><a href="../1124/">색종이(고)</a>: 덮인 칸에서 가장 큰 직사각형을 찾아요.</li><li><a href="../1512/">격자판</a>: 격자판의 숫자를 2차원 배열에 저장해요.</li></ul></section>
+</div>
+<script>
+const $=i=>document.getElementById(i),EX=[[10,20,30,40],[50,60,70,80],[90,11,22,33]];
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// 표 그리기: f(값, 행, 열)은 칸 모양을 돌려줘요. on은 색칠할 [행, 열] 번호
+const grid=(m,f,on=[-1,-1],tag='div')=>`<div class="gd" style="grid-template-columns:34px repeat(${m[0].length},minmax(0,1fr));max-width:${34+m[0].length*88}px"><span></span>${m[0].map((_,j)=>`<span class="hd ${j===on[1]?'on':''}">${j}열</span>`).join('')}${m.map((r,i)=>`<span class="hd rw ${i===on[0]?'on':''}">${i}행</span>`+r.map((v,j)=>`<${tag} class="${f(v,i,j)}"${tag==='button'?` aria-label="${i}행 ${j}열, 값 ${v}"`:''}><b>${v??'?'}</b><small>a[${i}][${j}]</small></${tag}>`).join('')).join('')}</div>`;
+const cross=(r,c)=>(v,i,j)=>i===r&&j===c?'now':i===r||j===c?'sam':'has';
+$('hero').innerHTML=grid(EX,cross(1,2),[1,2]);
+$('mem').innerHTML=EX.flatMap((r,i)=>r.map((v,j)=>`<div class="r${i}"><b>${v}</b><small>a[${i}][${j}]<br>${100+(i*4+j)*4}번지</small></div>`)).join('');
+
+// 2. 눌러 보기
+const tap=(r,c,focus)=>{$('tap').innerHTML=grid(EX,cross(r,c),[r,c],'button');const b=[...$('tap').querySelectorAll('button')];b.forEach((x,k)=>x.onclick=()=>tap(k/4|0,k%4,true));if(focus)b[r*4+c].focus();
+ $('tapsay').innerHTML=`<p class="big"><code>a[${r}][${c}]</code>의 값은 <b>${EX[r][c]}</b></p><p><b>${r}번 행</b>과 <b>${c}번 열</b>이 만나는 칸이에요.</p>`};
+tap(1,2);
+
+// 3. 넣기와 꺼내기
+const P=EX.map(r=>[...r]);
+const pdraw=(r,c)=>$('pb').innerHTML=grid(P,(v,i,j)=>i===r&&j===c?'now':'has',[r,c]);
+const okNum=t=>/^(-?\d{1,2}|\d{3})$/.test(t);
+$('put').onclick=()=>{const r=+$('pi').value,c=+$('pj').value,t=$('pv').value.trim();if(!okNum(t)){$('ps').innerHTML='<p>-99부터 999까지의 정수를 써 주세요.</p>';return}
+ const v=+t,o=P[r][c];P[r][c]=v;$('pc').textContent=`a[${r}][${c}] = ${v};`;pdraw(r,c);$('ps').innerHTML=`<p>${r}번 행, ${c}번 열 칸에 <b>${eul(v)}</b> 넣었어요.</p><p>${o===v?'원래 있던 값과 같은 값이에요.':`원래 있던 ${eun(o)} 사라졌어요.`}</p>`};
+$('get').onclick=()=>{const r=+$('pi').value,c=+$('pj').value;$('pc').textContent=`printf("%d", a[${r}][${c}]);`;pdraw(r,c);$('ps').innerHTML=`<p>화면에 <b>${iga(P[r][c])}</b> 나와요.</p><p>칸 안의 값은 그대로 있어요.</p>`};
+$('pc').textContent='a[1][2] = 7;';pdraw(-1,-1);$('ps').innerHTML='<p>"칸에 넣기"를 누르면 1번 행, 2번 열의 70이 7로 바뀌어요.</p>';
+
+// 4~6. 코드가 한 줄씩 실행되는 모습. body는 저장한 다음에 오는 코드, run은 그 코드의 단계예요
+const HEAD=['#include <stdio.h>','','int main() {','    int n, m, a[4][5];','    scanf("%d %d", &n, &m);','    for (int i = 0; i < n; i++) {','        for (int j = 0; j < m; j++) {','            scanf("%d", &a[i][j]);','        }','    }'],B=HEAD.length+1;
+const at=(i,j)=>`a[${i}][${j}]`;
+const KIND={
+save:{name:'저장하기',body:[],run(){}},
+print:{name:'표 모양 그대로 출력',body:['for (int i = 0; i < n; i++) {','    for (int j = 0; j < m; j++) {','        printf("%d ", a[i][j]);','    }','    printf("\\n");','}'],run(a,s){
+ a.forEach((r,i)=>{s.i=i;r.forEach((v,j)=>{s.j=j;s.out+=v+' ';s.step(2,`i = <b>${i}</b>, j = <b>${j}</b>. ${at(i,j)}에 있는 <b>${eul(v)}</b> 출력해요.`,[i,j])});s.j=null;s.out+='\n';s.step(4,`${i}번 행을 모두 출력했어요. 이제 <b>줄을 바꿔요.</b>`)});
+ s.i=null;s.step(5,'모든 행을 출력했어요. 저장된 표와 똑같은 모양이에요!')}},
+turn:{name:'행과 열을 바꿔 출력',body:['for (int j = 0; j < m; j++) {','    for (int i = 0; i < n; i++) {','        printf("%d ", a[i][j]);','    }','    printf("\\n");','}'],run(a,s){
+ a[0].forEach((_,j)=>{s.j=j;a.forEach((r,i)=>{s.i=i;s.out+=r[j]+' ';s.step(2,`j = <b>${j}</b>, i = <b>${i}</b>. ${at(i,j)}에 있는 <b>${eul(r[j])}</b> 출력해요. 이번에는 <b>아래쪽</b>으로 내려가요.`,[i,j])});s.i=null;s.out+='\n';s.step(4,`${j}번 열을 모두 출력했어요. 이제 <b>줄을 바꿔요.</b>`)});
+ s.j=null;s.step(5,'세로줄이 가로줄이 되어 나왔어요. 저장된 값은 그대로예요!')}},
+sum:{name:'모두 더하기',body:['int sum = 0;','for (int i = 0; i < n; i++) {','    for (int j = 0; j < m; j++) {','        sum = sum + a[i][j];','    }','}','printf("%d", sum);'],run(a,s){
+ let t=0;s.v=[['sum',0]];s.step(0,'더한 값을 기억할 변수 <b>sum</b>을 0으로 만들어요.');
+ a.forEach((r,i)=>r.forEach((v,j)=>{const o=t;t+=v;s.v=[['sum',t]];s.i=i;s.j=j;s.step(3,`sum ${o}에 ${at(i,j)}의 <b>${eul(v)}</b> 더해요. ${o} + ${v<0?`(${v})`:v} = <b>${t}</b>`,[i,j])}));
+ s.i=s.j=null;s.out=String(t);s.step(6,`모두 더한 값 <b>${eul(t)}</b> 출력해요.`)}},
+row:{name:'행마다 더하기',body:['for (int i = 0; i < n; i++) {','    int sum = 0;','    for (int j = 0; j < m; j++) {','        sum = sum + a[i][j];','    }','    printf("%d\\n", sum);','}'],run(a,s){
+ a.forEach((r,i)=>{let t=0;s.i=i;s.v=[['sum',0]];s.step(1,`${i}번 행을 더할 차례예요. sum을 <b>0</b>으로 시작해요.`);
+  r.forEach((v,j)=>{const o=t;t+=v;s.v=[['sum',t]];s.j=j;s.step(3,`sum ${o}에 ${at(i,j)}의 <b>${eul(v)}</b> 더해요. ${o} + ${v<0?`(${v})`:v} = <b>${t}</b>`,[i,j])});
+  s.j=null;s.out+=t+'\n';s.step(5,`${i}번 행의 합 <b>${eul(t)}</b> 출력하고 줄을 바꿔요.`)});
+ s.i=s.v=null;s.step(6,'행마다 더한 값을 모두 출력했어요!')}},
+max:{name:'가장 큰 수와 위치',body:['int big = a[0][0], r = 0, c = 0;','for (int i = 0; i < n; i++) {','    for (int j = 0; j < m; j++) {','        if (a[i][j] > big) {','            big = a[i][j];','            r = i;','            c = j;','        }','    }','}','printf("%d\\n%d %d", big, r, c);'],run(a,s){
+ let b=a[0][0],r=0,c=0;const set=()=>s.v=[['big',b],['r',r],['c',c]];set();s.step(0,`${at(0,0)}의 <b>${eul(b)}</b> 지금까지 가장 큰 수로 정해요. 위치는 r과 c에 적어요.`,[0,0]);
+ a.forEach((q,i)=>q.forEach((v,j)=>{const o=b;s.i=i;s.j=j;if(v>b){b=v;r=i;c=j;set();s.step(4,`${at(i,j)}의 <b>${eun(v)}</b> big ${o}보다 커요. big을 <b>${v}</b>${/[036]$/.test(v)?'으로':'로'} 바꾸고, 위치 <b>${i}행 ${j}열</b>도 적어요.`,[i,j])}else s.step(3,`${at(i,j)}의 <b>${eun(v)}</b> big ${o}보다 크지 않아요. 그대로 둬요.`,[i,j])}));
+ s.i=s.j=null;s.out=`${b}\n${r} ${c}`;s.step(10,`가장 큰 수 <b>${b}</b>, 그리고 행 번호 <b>${r}</b>, 열 번호 <b>${eul(c)}</b> 출력해요.`)}}};
+const code=k=>{const b=KIND[k].body.map(x=>'    '+x);return [...HEAD,...(b.length?['',...b]:[]),'','    return 0;','}']};
+// 실행 단계를 모두 만들어요. rd는 읽은 입력의 수, inp는 지금 읽는 입력, cur는 지금 쓰는 칸
+function trace(kind,a){const st=[],n=a.length,m=a[0].length,M=Array.from({length:4},()=>Array(5).fill(null)),
+ s={n:null,m:null,i:null,j:null,v:null,out:'',rd:0,add(line,h,cur,inp=-1){st.push({line,h,cur:cur||[-1,-1],inp,vars:[['n',s.n],['m',s.m],['i',s.i],['j',s.j],...(s.v||[])],out:s.out,rd:s.rd,M:M.map(r=>[...r])})},step(l,h,c){s.add(B+l,h,c)}};
+ if(kind==='save'){
+  s.add(3,'변수 n, m과 4행 5열 배열 a를 만들어요. 아직 값을 넣지 않아서 <b>?</b>예요.');
+  s.n=n;s.m=m;s.rd=2;s.add(4,`첫 줄의 <b>${J(n,'과','와')} ${eul(m)}</b> 읽어요. n = ${n}은 행의 수, m = ${m}은 열의 수예요.`.replace(/= (\d)은/g,(_,d)=>'= '+eun(d)),null,0);
+  a.forEach((r,i)=>r.forEach((v,j)=>{M[i][j]=v;s.i=i;s.j=j;s.rd=3+i*m+j;s.add(7,(i&&!j?`${i-1}번 행이 끝났어요. i는 1 커지고 j는 다시 0이 돼요. `:'')+`i = <b>${i}</b>, j = <b>${j}</b>. <b>${eul(v)}</b> 읽어서 <b>${at(i,j)}</b>에 넣어요.`,[i,j],s.rd-1)}));
+  s.j=null;s.i=n;s.add(5,`i가 ${iga(n)} 됐어요. i &lt; n이 아니니까 반복을 끝내요. <b>저장 끝!</b> 아직 출력한 것은 없어요.`+(n<4||m<5?' 남은 칸은 쓰지 않아요.':''));
+ }else{a.forEach((r,i)=>r.forEach((v,j)=>M[i][j]=v));s.n=n;s.m=m;s.rd=2+n*m;s.add(9,'4번에서 본 것처럼 입력을 모두 저장했어요. 이제 다음 코드를 실행해요.');KIND[kind].run(a,s)}
+ return st}
+const answer=(k,a)=>trace(k,a).pop().out;
+function tracer(el,kinds,ex,onData){let kind=kinds[0],data=ex,k=0,st;const txt=ex.map(r=>r.join(' ')).join('\n');
+ el.innerHTML=(kinds.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${kinds.map(x=>`<button class="btn b" data-k="${x}">${KIND[x].name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>C언어 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl"><h4>변수</h4><div class="vars"></div></div><div class="bl"><h4>배열 a</h4><div class="ar"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label>내 숫자로 해 보기 (4행 5열까지, 줄마다 숫자 개수가 같아야 해요)<textarea spellcheck="false">${txt}</textarea></label><button class="btn">이 숫자로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],p=st[k-1],C=data[0].length;q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  const t=(v,i)=>`<span class="${s.inp>=0&&i>=s.inp&&i<s.rd?'now':i<s.rd?'rd':''}">${v}</span>`;
+  q('.in').innerHTML=`<div>${t(data.length,0)}${t(C,1)}</div>`+data.map((r,i)=>`<div>${r.map((v,j)=>t(v,2+i*C+j)).join('')}</div>`).join('');
+  const old=n=>{const x=p&&p.vars.find(v=>v[0]===n);return x?x[1]:null};
+  q('.vars').innerHTML=s.vars.filter(v=>'nm'.includes(v[0])||v[1]!=null).map(([a,v])=>`<span class="${k&&v!=null&&v!==old(a)?'now':''}">${a} = <b>${v??'?'}</b></span>`).join('');
+  q('.ar').innerHTML=grid(s.M,(v,i,j)=>i===s.cur[0]&&j===s.cur[1]?'now':v==null?'no':'has',s.cur);
+  q('.out').textContent=s.out||' '};
+ const load=()=>{st=trace(kind,data);k=0;q('pre code').innerHTML=code(kind).map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));draw();if(onData)onData(data)};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;load()});
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.trim().split('\n').map(l=>l.trim().split(/[\s,]+/)),er=
+  !t.every(r=>r.every(okNum))?'-99부터 999까지의 정수를 빈칸으로 나누어 써 주세요. 빈 줄은 지워 주세요.':t.some(r=>r.length!==t[0].length)?'줄마다 숫자 개수를 똑같이 맞춰 주세요.':t.length>4||t[0].length>5?'4행 5열까지만 해 볼 수 있어요.':'';
+  q('.err').textContent=er;if(er)return;data=t.map(r=>r.map(Number));load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=code(kind).join('\n')+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ load()}
+tracer($('t1'),['save'],[[10,20,30],[40,50,60]],a=>{$('sum').innerHTML=`<tr><th>입력 데이터</th><th>저장되는 칸</th></tr>`+a.map((r,i)=>`<tr><td><b>${r.join(' ')}</b></td><td>${i}번 행: ${r.map((_,j)=>`<code>${at(i,j)}</code>`).join(' ')}</td></tr>`).join('')});
+tracer($('t2'),['print','turn'],[[10,20,30],[40,50,60]]);tracer($('t3'),['sum','row','max'],[[12,7,30],[5,41,18]]);
+
+// 9. 퀴즈: [질문, 코드, 보기, 정답 번호, 설명]
+const T2='int a[2][3] = {{3, 8, 5},\n               {1, 9, 4}};\n';
+const Q=[
+['칸은 모두 몇 개일까요?','int a[2][5];',['7개','10개','25개'],1,'5칸짜리 행이 2개 있어요. 2 × 5 = 10개예요.'],
+['무엇이 출력될까요?',T2+'printf("%d", a[1][0]);',['1','8','3'],0,'1번 행은 아래쪽 줄이에요. 그 줄의 0번 칸은 1이에요.'],
+['마지막 칸은 어디일까요?','int a[3][4];',['a[3][4]','a[4][3]','a[2][3]'],2,'행은 0, 1, 2번이고 열은 0, 1, 2, 3번이에요.'],
+['입력 데이터가 6 2 7 5일 때 a[1][0]에는 무엇이 저장될까요?','int a[2][2];\nfor (int i = 0; i < 2; i++) {\n    for (int j = 0; j < 2; j++) {\n        scanf("%d", &a[i][j]);\n    }\n}',['2','7','5'],1,'0번 행에 6과 2가 먼저 들어가고, 1번 행에 7과 5가 들어가요.'],
+['무엇이 출력될까요?',T2+'for (int i = 0; i < 2; i++) {\n    printf("%d ", a[i][1]);\n}',['3 8','1 9','8 9'],2,'열 번호는 1로 그대로이고 행 번호만 바뀌어요. 1번 열을 아래로 내려가며 8, 9를 출력해요.'],
+['무엇이 출력될까요?',T2+'printf("%d", a[0][2] + a[1][2]);',['9','4','13'],0,'a[0][2]는 5, a[1][2]는 4예요. 더하면 9예요.']];
+let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 2차원 배열을 잘 이해했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${x}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. 행 번호를 먼저, 열 번호를 나중에 보며 다시 골라 보세요.'}});$('quiz').append(d)});score();
+</script></body></html>

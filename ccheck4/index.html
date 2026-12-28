@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C언어 확인문제 4: 2차원 배열 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="2차원 배열에서 배운 것을 빈칸 채우기, 결과 알아내기, 틀린 줄 찾기 30문제로 확인해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:12px 0}
+.nums button{height:44px;border:0;border-radius:10px;background:#eef4f8;color:var(--ink);font:700 17px/1 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer}
+.nums .ok{background:#bfe6cb}.nums .see{background:#ffd9c9}.nums [aria-current]{box-shadow:inset 0 0 0 3px var(--cw)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;color:var(--sub)}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px}
+.tag{display:inline-block;background:var(--cwbg);color:#0d4d98;border-radius:99px;padding:2px 14px;font-size:16px;font-weight:700}
+.qt{font-size:21px;font-weight:700;margin:10px 0 12px}
+.io{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.io div{flex:1 1 180px;max-width:340px}.io p{margin:0 0 2px;font-size:16px;font-weight:700;color:var(--sub)}.io pre{padding:8px 14px;background:#fff}
+.bk{display:inline-block;min-width:3.2em;padding:0 8px;border-radius:7px;background:var(--goal);font-weight:700;text-align:center}
+.cl{display:block;width:100%;min-height:2em;padding:2px 10px;border:0;border-radius:7px;background:none;color:var(--ink);font:inherit;text-align:left;white-space:pre;cursor:pointer}.cl:hover{background:var(--cwbg)}.cl.pick{background:#ffe5dc}.cl.good{background:#bfe6cb}.cl span{display:inline-block;width:2em;color:#5d6f7d}
+#code.ls{display:inline-block;min-width:100%}
+.an{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0 0}.an label{flex:1 1 220px;max-width:420px;margin:0}
+.an input,.an textarea{font:700 20px/1.5 Consolas,"D2Coding",monospace}.an textarea{display:block;width:100%;height:4.4em;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+#op{display:grid;gap:8px;margin-top:14px;max-width:520px}#op .btn{text-align:left;padding:10px 18px;white-space:normal}#op .ok{background:#bfe6cb;color:var(--ink)}#op .x{background:var(--ccwbg);color:#a32c10}
+#fb{min-height:5.4em;margin:14px 0 0;padding:12px 18px;border-radius:14px;background:#f4f8fb}#fb p{margin:0}#fb.ok{background:#e3f5e8}#fb.x{background:#fff0ea}
+#fb code{white-space:pre-wrap}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=96b2ccea">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=96b2ccea" aria-current="true">C언어</a><a href="../cpp/?v=96b2ccea">C++언어</a><a href="../python/?v=96b2ccea">파이썬</a><a href="../algo/?v=96b2ccea">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="C언어 메뉴"><a href="../cprintf/?v=96b2ccea">printf</a><a href="../cscanf/?v=96b2ccea">scanf</a><a href="../cif/?v=96b2ccea">if</a><a href="../cfor/?v=96b2ccea">for</a><a href="../cwhile/?v=96b2ccea">while</a><a href="../ccheck1/?v=96b2ccea" class=ck>확인문제 1</a><a href="../cfor2/?v=96b2ccea">다중 for</a><a href="../ccheck2/?v=96b2ccea" class=ck>확인문제 2</a><a href="../carray/?v=96b2ccea">1차원 배열</a><a href="../ccheck3/?v=96b2ccea" class=ck>확인문제 3</a><a href="../carray2/?v=96b2ccea">2차원 배열</a><a href="../ccheck4/?v=96b2ccea" class=ck aria-current="true">확인문제 4</a><a href="../cstring/?v=96b2ccea">문자열</a><a href="../ccheck5/?v=96b2ccea" class=ck>확인문제 5</a><a href="../cfunction/?v=96b2ccea">함수</a><a href="../ccheck6/?v=96b2ccea" class=ck>확인문제 6</a><a href="../crecursion/?v=96b2ccea">재귀함수</a><a href="../ccheck7/?v=96b2ccea" class=ck>확인문제 7</a><a href="../cstruct/?v=96b2ccea">구조체</a><a href="../ccheck8/?v=96b2ccea" class=ck>확인문제 8</a><a href="../cpointer/?v=96b2ccea">포인터</a><a href="../ccheck9/?v=96b2ccea" class=ck>확인문제 9</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">C언어 확인문제 4</h1>
+<p style="margin:12px 0 18px"><b>2차원 배열</b>에서 배운 것을 30문제로 확인해요. 빈칸을 채우고, 결과를 알아맞히고, 틀린 줄을 찾아봐요.</p>
+<section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
+<div class="key"><span><i style="background:#bfe6cb"></i>맞힌 문제</span><span><i style="background:#ffd9c9"></i>정답을 본 문제</span><span><i style="background:#eef4f8"></i>아직 안 푼 문제</span></div>
+<div class="btns" style="margin-bottom:0"><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
+<section id="card"><span class="tag" id="tg"></span><p class="qt" id="qt" tabindex="-1"></p><div class="io" id="io"></div><pre tabindex="0"><code id="code"></code></pre>
+<form class="an" id="fm"><label><span id="lb"></span><input id="i1" autocomplete="off" autocapitalize="off" spellcheck="false"><textarea id="i2" autocapitalize="off" spellcheck="false"></textarea></label><button class="btn">확인하기</button></form>
+<div id="op"></div><div id="fb" aria-live="polite"></div>
+<div class="btns"><button class="btn b" id="pv">이전 문제</button><button class="btn" id="nx">다음 문제</button><button class="btn b" id="sh">정답 보기</button></div></section>
+<section><h2>다시 배우기</h2><p>헷갈리는 것이 있으면 다시 보고 와도 돼요.</p><div class="btns"><a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../carray2/?v=96b2ccea">2차원 배열</a></div><h3>다음에 배울 것</h3><div class="btns"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../cstring/?v=96b2ccea">문자열 배우기</a></div></section>
+</div>
+<script>
+const $=i=>document.getElementById(i),Q=[{"t": "f", "q": "3행 4열 배열을 만드세요. 행의 수를 쓰세요.", "c": "int a[____][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};\nprintf(\"%d\", a[2][3]);", "why": "앞의 대괄호가 행의 수예요.", "out": "12", "ans": ["3"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[2][3] = {{1, 2, 3},\n               {4, 5, 6}};\nprintf(\"%d\", a[0][2]);", "why": "0번 행의 2번 열은 3이에요.", "ans": ["3"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[2][3] = {{1, 2, 3},\n               {4, 5, 6}};\nprintf(\"%d\", a[1][0]);", "why": "1번 행은 아래쪽 줄이에요. 0번 열은 맨 왼쪽이에요.", "ans": ["4"]}, {"t": "c", "q": "칸은 모두 몇 개일까요?", "c": "int a[4][6];", "why": "6칸짜리 행이 4개 있어요. 4 × 6 = 24개예요.", "ans": 2, "opt": ["10개", "24개", "46개"]}, {"t": "f", "q": "5를 출력하게 열 번호를 쓰세요.", "c": "int a[2][3] = {{1, 2, 3},\n               {4, 5, 6}};\nprintf(\"%d\", a[1][____]);", "why": "5는 1번 행의 1번 열에 있어요.", "out": "5", "ans": ["1"]}, {"t": "f", "q": "8을 출력하게 행 번호를 쓰세요.", "c": "int a[3][2] = {{3, 4},\n               {5, 6},\n               {7, 8}};\nprintf(\"%d\", a[____][1]);", "why": "8은 셋째 줄, 곧 2번 행에 있어요.", "out": "8", "ans": ["2"]}, {"t": "c", "q": "int a[3][5];의 마지막 칸은 어디일까요?", "c": "int a[3][5];", "why": "행과 열 모두 0부터 시작하니까 하나씩 작아요.", "ans": 2, "opt": ["a[3][5]", "a[2][4]", "a[4][2]"]}, {"t": "f", "q": "숫자를 i번 행, j번 열에 넣으세요.", "c": "int a[2][2];\nfor (int i = 0; i < 2; i++) {\n    for (int j = 0; j < 2; j++) {\n        scanf(\"%d\", &____);\n    }\n}\nprintf(\"%d%d\", a[0][1], a[1][0]);", "why": "행 번호 i를 먼저, 열 번호 j를 나중에 써요.", "in": "1 2 3 4", "out": "23", "ans": ["a[i][j]"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[2][2];\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 2; j++)\n        scanf(\"%d\", &a[i][j]);\nprintf(\"%d\", a[1][1]);", "why": "마지막에 들어온 8이 a[1][1]에 저장돼요.", "in": "5 6\n7 8", "ans": ["8"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[2][2] = {{1, 2}, {3, 4}};\na[0][1] = 9;\nprintf(\"%d\", a[0][0] + a[0][1]);", "why": "a[0][1]이 9로 바뀌었어요. 1 + 9 = 10이에요.", "ans": ["10"]}, {"t": "e", "q": "틀린 줄을 찾으세요. 표 모양 그대로 출력해야 해요.", "c": "int a[2][3] = {{1, 2, 3}, {4, 5, 6}};\nfor (int i = 0; i < 2; i++) {\n    for (int j = 0; j < 2; j++) {\n        printf(\"%d\", a[i][j]);\n    }\n    printf(\"\\n\");\n}", "why": "열은 3개예요. j < 3이라고 써야 모두 나와요.", "out": "123\n456", "ans": 3, "fix": "for (int j = 0; j < 3; j++) {"}, {"t": "f", "q": "모든 칸의 값을 더하세요.", "c": "int a[2][2] = {{1, 2}, {3, 4}}, sum = 0;\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 2; j++)\n        sum = sum ____ a[i][j];\nprintf(\"%d\", sum);", "why": "칸의 값을 하나씩 sum에 더해요.", "out": "10", "ans": ["+"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[2][3] = {{1, 2, 3},\n               {4, 5, 6}};\nfor (int j = 0; j < 3; j++) printf(\"%d\", a[1][j]);", "why": "행은 1로 그대로이고 열만 바뀌어요. 1번 행을 모두 출력해요.", "ans": ["456"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[3][2] = {{1, 2},\n               {3, 4},\n               {5, 6}};\nfor (int i = 0; i < 3; i++) printf(\"%d\", a[i][0]);", "why": "열은 0으로 그대로이고 행만 바뀌어요. 0번 열을 내려가며 출력해요.", "ans": ["135"]}, {"t": "f", "q": "대각선(왼쪽 위에서 오른쪽 아래)의 값을 출력하세요.", "c": "int a[3][3] = {{1, 2, 3},\n               {4, 5, 6},\n               {7, 8, 9}};\nfor (int i = 0; i < 3; i++) printf(\"%d\", a[i][____]);", "why": "대각선은 행 번호와 열 번호가 같아요.", "out": "159", "ans": ["i"]}, {"t": "e", "q": "틀린 줄을 찾으세요. 1번 행, 2번 열의 값 6을 출력해야 해요.", "c": "int a[2][3] = {{1, 2, 3},\n               {4, 5, 6}};\nprintf(\"%d\", a[2][1]);", "why": "행을 먼저, 열을 나중에 써요. a[1][2]가 맞아요.", "out": "6", "ans": 3, "fix": "printf(\"%d\", a[1][2]);"}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[2][3] = {{1, 2, 3},\n               {4, 5, 6}};\nfor (int j = 0; j < 3; j++) {\n    for (int i = 0; i < 2; i++) {\n        printf(\"%d \", a[i][j]);\n    }\n}", "why": "바깥쪽이 열이에요. 세로로 내려가며 출력해요.", "ans": ["1 4 2 5 3 6"]}, {"t": "f", "q": "0번 행의 합을 구하세요.", "c": "int a[2][3] = {{1, 2, 3},\n               {4, 5, 6}};\nint sum = 0;\nfor (int j = 0; j < 3; j++) sum = sum + a[____][j];\nprintf(\"%d\", sum);", "why": "0번 행만 더하니까 행 번호는 0으로 그대로예요.", "out": "6", "ans": ["0"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[2][2] = {{3, 9}, {7, 5}};\nint big = a[0][0];\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 2; j++)\n        if (a[i][j] > big) big = a[i][j];\nprintf(\"%d\", big);", "why": "모든 칸을 살펴보면 가장 큰 수는 9예요.", "ans": ["9"]}, {"t": "f", "q": "0이 아닌 칸의 개수를 세세요.", "c": "int a[2][3] = {{0, 1, 0},\n               {1, 1, 0}}, cnt = 0;\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 3; j++)\n        if (a[i][j] ____ 0) cnt++;\nprintf(\"%d\", cnt);", "why": "!=는 \"같지 않다\"는 뜻이에요.", "out": "3", "ans": ["!=", ">"]}, {"t": "c", "q": "a[i][j]에서 i는 무엇일까요?", "c": "scanf(\"%d\", &a[i][j]);", "why": "앞이 행 번호, 뒤가 열 번호예요.", "ans": 1, "opt": ["행(가로줄) 번호", "열(세로줄) 번호", "칸의 값"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[3][3] = {0};\na[1][1] = 5;\na[2][0] = a[1][1] - 2;\nprintf(\"%d%d\", a[2][0], a[0][0]);", "why": "a[2][0]은 5 - 2 = 3, a[0][0]은 0이에요.", "ans": ["30"]}, {"t": "f", "q": "행이 끝날 때마다 줄을 바꾸게 하세요.", "c": "int a[2][2] = {{1, 2}, {3, 4}};\nfor (int i = 0; i < 2; i++) {\n    for (int j = 0; j < 2; j++) printf(\"%d\", a[i][j]);\n    printf(\"____\");\n}", "why": "안쪽 for가 끝난 다음 \\n으로 줄을 바꿔요.", "out": "12\n34", "ans": ["\\n"]}, {"t": "e", "q": "틀린 줄을 찾으세요. 행마다 합을 출력해야 해요.", "c": "int a[2][2] = {{1, 2}, {3, 4}};\nfor (int i = 0; i < 2; i++) {\n    int sum = 1;\n    for (int j = 0; j < 2; j++) sum = sum + a[i][j];\n    printf(\"%d \", sum);\n}", "why": "더하기를 시작할 때 sum은 0이어야 해요.", "out": "3 7", "ans": 3, "fix": "int sum = 0;"}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[2][3];\nint k = 1;\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 3; j++)\n        a[i][j] = k++;\nprintf(\"%d\", a[1][1]);", "why": "0번 행은 1, 2, 3이고 1번 행은 4, 5, 6이에요.", "ans": ["5"]}, {"t": "f", "q": "n행 m열을 입력받게 하세요. 열을 세는 조건을 채우세요.", "c": "int n, m, a[10][10];\nscanf(\"%d %d\", &n, &m);\nfor (int i = 0; i < n; i++)\n    for (int j = 0; j < ____; j++)\n        scanf(\"%d\", &a[i][j]);\nprintf(\"%d\", a[n - 1][m - 1]);", "why": "열의 수는 m이에요.", "in": "2 3\n1 2 3\n4 5 6", "out": "6", "ans": ["m"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[3][3] = {{1, 2, 3},\n               {4, 5, 6},\n               {7, 8, 9}};\nprintf(\"%d%d%d\", a[0][2], a[1][1], a[2][0]);", "why": "오른쪽 위에서 왼쪽 아래로 가는 대각선이에요.", "ans": ["357"]}, {"t": "f", "q": "바로 위 칸의 값을 출력하세요.", "c": "int a[3][2] = {{1, 2},\n               {3, 4},\n               {5, 6}};\nint i = 2, j = 1;\nprintf(\"%d\", a[____][j]);", "why": "위로 한 칸 가면 행 번호가 1 작아져요.", "out": "4", "ans": ["i-1", "1"]}, {"t": "c", "q": "오른쪽 옆 칸을 쓰려면 어떻게 할까요? 지금 칸은 a[i][j]예요.", "c": "a[i][j]", "why": "오른쪽으로 가면 열 번호 j가 1 커져요.", "ans": 2, "opt": ["a[i + 1][j]", "a[i][j + 1]", "a[i][j - 1]"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "int a[2][2] = {{1, 2}, {3, 4}};\nint b[2][2];\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 2; j++)\n        b[j][i] = a[i][j];\nprintf(\"%d%d\", b[0][1], b[1][0]);", "why": "행과 열을 바꿔 넣었어요. b[0][1]은 a[1][0], b[1][0]은 a[0][1]이에요.", "ans": ["32"]}],KEY='ccheck4';
+const TYPE={f:'빈칸 채우기',o:'결과 알아내기',e:'틀린 줄 찾기',c:'고르기'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// 푼 기록: 1은 맞힘, 2는 정답을 봄. 새로고침해도 남고, 창을 닫으면 지워져요
+let S=[],k=0,tried=false;try{S=JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 비교하기 좋게 다듬어요
+const PY=false,plain=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/"/g,PY?"'":'"').replace(/[₩￦]/g,'\\'),line=s=>plain(s).split('\n').map(x=>x.trim().replace(/\s+/g,' ')).join('\n').trim(),bare=s=>plain(s).replace(/("[^"]*"|'[^']*')|\s+/g,(m,x)=>x||''),word=s=>bare(s).replace(/;+$/,'');
+const same=(q,t)=>q.t==='o'?line(t)===line(q.ans[0]):q.ans.some(a=>word(a)===word(t)||a==='\\n'&&/^["']\\n["']$/.test(word(t)));
+function board(){const n=S.filter(x=>x===1).length;$('sc').textContent=n===Q.length?`${Q.length}문제를 모두 맞혔어요! 정말 대단해요!`:`${Q.length}문제 중 ${n}문제를 맞혔어요.`;$('left').hidden=n===Q.length;
+ [...$('ns').children].forEach((b,i)=>{b.className=S[i]===1?'ok':S[i]===2?'see':'';b.setAttribute('aria-label',`${i+1}번 ${S[i]===1?'맞힘':S[i]===2?'정답을 봄':'안 풂'}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+const right=q=>q.t==='c'?q.opt[q.ans-1]:q.t==='e'?`${q.ans}번 줄 → ${q.fix}`:q.ans[0];
+const say=(c,h)=>{$('fb').className=c;$('fb').innerHTML=h};
+function mark(q){if(q.t==='f')document.querySelector('.bk').textContent=q.ans[0];if(q.t==='e')$('code').children[q.ans-1].classList.add('good');if(q.t==='c')$('op').children[q.ans-1].classList.add('ok')}
+function good(){const q=Q[k];S[k]=1;save();board();mark(q);say('ok',`<p><b>맞았어요!</b></p><p>${esc(q.why)}</p>${q.t==='e'?`<p>고친 줄: <code>${esc(q.fix)}</code></p>`:''}`);$('sh').hidden=true;if(k<Q.length-1)$('nx').focus({preventScroll:true})}
+function bad(h){tried=true;$('sh').hidden=false;say('x',`<p><b>아쉬워요.</b></p><p>${h}</p>`)}
+function show(i,move){k=i;tried=false;const q=Q[i],L=q.c.split('\n');board();$('tg').textContent=`${i+1}번 · ${TYPE[q.t]}`;$('qt').textContent=q.q;
+ $('io').innerHTML=(q.in?`<div><p>입력</p><pre>${esc(q.in)}</pre></div>`:'')+(q.out&&q.t!=='o'?`<div><p>나와야 하는 결과</p><pre>${esc(q.out)}</pre></div>`:'');
+ $('code').className=q.t==='e'?'ls':'';$('code').innerHTML=q.t==='e'?L.map((x,j)=>`<button type="button" class="cl"><span>${j+1}</span>${esc(x)}</button>`).join(''):esc(q.c).replace('____','<span class="bk">?</span>');
+ const typed=q.t==='f'||q.t==='o';$('fm').hidden=!typed;$('i1').hidden=q.t!=='f';$('i2').hidden=q.t!=='o';$('i1').value=$('i2').value='';$('lb').textContent=q.t==='f'?'빈칸에 들어갈 것':'화면에 나오는 것 (줄이 바뀌면 Enter)';
+ $('op').hidden=q.t!=='c';$('op').innerHTML=q.t==='c'?q.opt.map(x=>`<button type="button" class="btn b">${esc(x)}</button>`).join(''):'';
+ [...$('op').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('x');bad('다른 것을 골라 보세요.')}});
+ if(q.t==='e')[...$('code').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('pick');bad(`${j+1}번 줄은 괜찮아요. 다른 줄을 살펴보세요.`)}});
+ $('pv').disabled=!i;$('nx').disabled=i===Q.length-1;$('sh').hidden=true;
+ if(S[i]){mark(q);say(S[i]===1?'ok':'',`<p><b>${S[i]===1?'맞힌 문제예요.':'정답을 본 문제예요. 다시 풀어 봐요.'}</b> 정답: <code>${esc(right(q))}</code></p><p>${esc(q.why)}</p>`)}
+ else say('',q.t==='e'?'<p>틀린 줄을 눌러 보세요.</p>':q.t==='c'?'<p>알맞은 것을 눌러 보세요.</p>':'<p>답을 쓰고 "확인하기"를 눌러요.</p>');
+ if(move){$('card').scrollIntoView({block:'start'});$('qt').focus({preventScroll:true})}}
+$('i1').oninput=()=>{document.querySelector('.bk').textContent=$('i1').value||'?'};
+$('fm').onsubmit=e=>{e.preventDefault();const q=Q[k],t=$(q.t==='f'?'i1':'i2').value;if(!t.trim()){say('','<p>답을 먼저 써 주세요.</p>');return}
+ if(same(q,t))return good();const a=[].concat(q.ans);
+ bad(a.some(x=>bare(x)===bare(t))?'글자는 맞아요! 빈칸이나 줄 바꾸기를 확인해 보세요.':a.some(x=>word(x).toLowerCase()===word(t).toLowerCase())?'거의 맞았어요! 대문자와 소문자를 확인해 보세요.':q.t==='f'?'코드를 천천히 읽고 다시 써 보세요.':'컴퓨터가 된 것처럼 한 줄씩 따라가 보세요.')};
+$('sh').onclick=()=>{const q=Q[k];S[k]=2;save();board();mark(q);say('',`<p><b>정답:</b> <code>${esc(right(q))}</code></p><p>${esc(q.why)}</p>`);$('sh').hidden=true};
+$('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);
+$('left').onclick=()=>{for(let d=1;d<=Q.length;d++){const j=(k+d)%Q.length;if(S[j]!==1)return show(j,true)}};
+$('again').onclick=()=>{if(!S.some(Boolean)||confirm('푼 기록을 지우고 처음부터 다시 풀까요?')){S=[];save();show(0,true)}};
+Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>show(i,true);$('ns').append(b)});
+show(Math.max(0,Q.findIndex((q,i)=>S[i]!==1)));
+</script></body></html>
