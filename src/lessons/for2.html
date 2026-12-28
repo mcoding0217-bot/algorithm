@@ -1,0 +1,51 @@
+TITLE: 다중 for
+DESC: for 안에 for가 있는 다중 반복문이 실행되는 순서를 한 단계씩 보여 줘요.
+LEAD: 다중 for는 <b>for 안에 또 for가 있는 것</b>이에요. 별 그림이나 구구단처럼 <b>여러 줄, 여러 칸</b>을 만들 때 써요.
+<pre><code>for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= 4; j++) {
+        cout << "*";
+    }
+    cout << "\n";
+}</code></pre><p class="lb">화면에는</p><div class="out">****
+****
+****</div>
+<!--body-->
+<section><h2>다중 for가 뭐예요?</h2><p><a href="../for/">for</a>는 같은 일을 반복해요. 그 "같은 일"이 또 반복이라면 for 안에 for를 써요.</p>
+<div class="note"><b>시계를 떠올려 봐요.</b><br>긴바늘(분)이 <b>한 바퀴를 다 돌아야</b> 짧은바늘(시)이 한 칸 가요. 안쪽 for가 긴바늘, 바깥쪽 for가 짧은바늘이에요.</div>
+<p>안쪽 for가 <b>처음부터 끝까지 다 돌면</b> 바깥쪽 for가 한 번 끝난 거예요.</p></section>
+<section><h2>코드 모양 읽기</h2><pre><code>for (int i = 1; i &lt;= 3; i++) {
+    for (int j = 1; j &lt;= 4; j++) {
+        cout &lt;&lt; "*";
+    }
+    cout &lt;&lt; "\n";
+}</code></pre>
+<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class="l">바깥쪽 <code>i</code></td><td class="l">몇 번째 <b>줄</b>인지 세요. 3줄이에요.</td></tr><tr><td class="l">안쪽 <code>j</code></td><td class="l">그 줄의 몇 번째 <b>칸</b>인지 세요. 4칸이에요.</td></tr><tr><td class="l"><code>cout &lt;&lt; "\n";</code></td><td class="l">한 줄을 다 찍은 <b>다음</b> 줄을 바꿔요.</td></tr></table></div>
+<p style="margin-top:12px">별은 모두 3 × 4 = <b>12번</b> 찍혀요.</p></section>
+<section><h2>직접 만들어 보기</h2><p>안쪽 for의 조건을 바꾸면 모양이 달라져요. 먼저 모양을 상상해 보고 골라 보세요.</p>
+<div class="ctl"><label>줄 수 n<select id="wn"></select></label><label style="width:190px">안쪽 for의 조건<select id="wc"></select></label></div>
+<pre><code id="wd"></code></pre><p class="lb" style="margin-top:12px">출력 화면</p><div class="out" id="wo"></div><p id="wt" style="margin-top:12px" aria-live="polite"></p></section>
+<section><h2>반복되는 과정</h2><p>i가 한 번 바뀌는 동안 j가 어떻게 바뀌는지 보세요.</p><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>안쪽과 바깥쪽에 같은 이름을 쓰는 것</h3><p>바깥쪽이 i면 안쪽은 j로 써요. 안쪽에서 <code>j++</code>를 <code>i++</code>로 쓰는 실수도 많아요.</p>
+<h3>줄 바꾸기 자리가 틀린 것</h3><p><code>cout &lt;&lt; "\n";</code>을 안쪽 for 안에 쓰면 별마다 줄이 바뀌어요. 안쪽 for의 <code>}</code> 다음에 써요.</p>
+<h3>삼각형인데 조건이 n인 것</h3><p>줄마다 별의 수가 달라지려면 안쪽 조건에 <b>i</b>가 들어가야 해요. <code>j &lt;= i</code>처럼요.</p>
+<h3>너무 많이 반복하는 것</h3><p>1000번 안에 1000번이면 100만 번이에요. 다중 for는 반복 횟수를 <b>곱해서</b> 생각해요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const W={'j <= n':[(i,n)=>n,'줄마다 n개씩이라 <b>사각형</b>이에요.'],'j <= i':[i=>i,'i번째 줄에 i개라서 아래로 갈수록 <b>길어져요.</b>'],'j <= n - i + 1':[(i,n)=>n-i+1,'i가 커질수록 줄어들어서 아래로 갈수록 <b>짧아져요.</b>'],'j <= 2 * i - 1':[i=>2*i-1,'1, 3, 5개처럼 <b>2개씩</b> 늘어나요.']};
+$('wn').innerHTML=opts([2,3,4,5],4);$('wc').innerHTML=opts(Object.keys(W),'j <= i');
+const ww=()=>{const n=+$('wn').value,c=$('wc').value,l=[];for(let i=1;i<=n;i++)l.push(W[c][0](i,n));$('wd').textContent=`int n = ${n};\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; ${c}; j++) {\n        cout << "*";\n    }\n    cout << "\\n";\n}`;$('wo').textContent=l.map(x=>'*'.repeat(x)).join('\n');$('wt').innerHTML=W[c][1]+` 별은 모두 <b>${l.reduce((a,b)=>a+b)}개</b>예요.`};$('wn').onchange=$('wc').onchange=ww;ww();
+const rd=(s,x)=>{s.v[x]=s.read();s.at('cin',`입력에서 <b>${eul(s.v[x])}</b> 읽어서 ${x}에 넣어요.`);return s.v[x]};
+// 줄마다 lim(i)칸을 찍어요
+const loop=(s,n,lim,cell,key,say)=>{for(let i=1;i<=n;i++){s.v.i=i;for(let j=1;j<=lim(i);j++){s.v.j=j;s.out+=cell(i,j);s.at(key,(j===1&&i>1?`i가 ${iga(i)} 됐어요. j는 <b>다시 1부터</b>예요. `:'')+say(i,j))}delete s.v.j;s.out+='\n';s.at('"\\n"',`안쪽 for가 끝났어요. ${i}번째 줄 끝! <b>줄을 바꿔요.</b>`)}};
+tracer('t1',[
+{name:'i와 j의 순서',inp:'2 3',ask:'1부터 4까지의 정수 2개',check:ints(2,1,4),code:inMain('int n, m;\ncin >> n >> m;\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= m; j++) {\n        cout << i << "-" << j << " ";\n    }\n    cout << "\\n";\n}'),run(s){const n=rd(s,'n'),m=rd(s,'m');loop(s,n,()=>m,(i,j)=>`${i}-${j} `,'"-"',(i,j)=>`i = <b>${i}</b>, j = <b>${j}</b>. ${i}-${eul(j)} 출력해요.`)}},
+{name:'별 사각형',inp:'3 4',ask:'1부터 5까지의 정수 2개',check:ints(2,1,5),code:inMain('int n, m;\ncin >> n >> m;\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= m; j++) {\n        cout << "*";\n    }\n    cout << "\\n";\n}'),run(s){const n=rd(s,'n'),m=rd(s,'m');loop(s,n,()=>m,()=>'*','"*"',(i,j)=>`${i}번째 줄에 <b>${j}번째 별</b>을 찍어요. ${m}개까지 찍을 거예요.`)}},
+{name:'별 삼각형',inp:'4',ask:'1부터 6까지의 정수 1개',check:ints(1,1,6),code:inMain('int n;\ncin >> n;\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= i; j++) {\n        cout << "*";\n    }\n    cout << "\\n";\n}'),run(s){const n=rd(s,'n');loop(s,n,i=>i,()=>'*','"*"',(i,j)=>`i가 ${i}니까 이 줄에는 별을 <b>${i}개</b> 찍어요. 지금 ${j}번째예요.`)}},
+{name:'곱셈표',inp:'3 4',ask:'1부터 5까지의 정수 2개',check:ints(2,1,5),code:inMain('int n, m;\ncin >> n >> m;\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= m; j++) {\n        cout << i * j << " ";\n    }\n    cout << "\\n";\n}'),run(s){const n=rd(s,'n'),m=rd(s,'m');loop(s,n,()=>m,(i,j)=>i*j+' ','i * j',(i,j)=>`${i} × ${j} = <b>${eul(i*j)}</b> 출력해요.`)}}]);
+quiz([
+['별은 모두 몇 개일까요?','for (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 5; j++) {\n        cout << "*";\n    }\n}',['8개','15개','5개'],1,'5개씩 3번 찍어요. 3 × 5 = 15개예요.',null],
+['무엇이 출력될까요?','for (int i = 1; i <= 2; i++) {\n    for (int j = 1; j <= 3; j++) {\n        cout << j << " ";\n    }\n}',['1 2 3 1 2 3','1 1 1 2 2 2','1 2 3'],0,'i가 바뀔 때마다 j는 1부터 다시 시작해요.',''],
+['무엇이 출력될까요?','for (int i = 1; i <= 2; i++) {\n    for (int j = 1; j <= 3; j++) {\n        cout << i << " ";\n    }\n}',['1 2 3 1 2 3','1 1 1 2 2 2','1 2'],1,'이번에는 i를 출력해요. j가 다 돌 동안 i는 그대로예요.',''],
+['셋째 줄에는 별이 몇 개일까요?','for (int i = 1; i <= 5; i++) {\n    for (int j = 1; j <= i; j++) {\n        cout << "*";\n    }\n    cout << "\\n";\n}',['1개','3개','5개'],1,'셋째 줄에서는 i가 3이에요. j는 3까지만 가요.',null],
+['무엇이 출력될까요?','int cnt = 0;\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= i; j++) {\n        cnt++;\n    }\n}\ncout << cnt;',['3','6','9'],1,'1번, 2번, 3번을 더해서 1 + 2 + 3 = 6번이에요.','']],'i를 하나로 정해 두고 j가 끝까지 도는 것을 따라가 보세요.');

@@ -1,0 +1,53 @@
+TITLE: string
+DESC: C++의 string에 글자가 한 칸씩 저장되는 모습과 문자열 다루는 방법을 보여 줘요.
+LEAD: string은 <b>글자 여러 개를 담는 상자</b>예요. 단어나 문장을 저장할 때 써요. 글자들은 한 칸에 하나씩 나란히 들어가요.
+<pre><code>string s = "apple";</code></pre><p class="lb">s</p><div class="bx" id="hb"></div>
+<!--body-->
+<section><h2>string이 뭐예요?</h2><p><code>int</code> 상자에는 숫자를 담았어요. 이름이나 단어를 담으려면 <code>string</code> 상자가 필요해요. 이런 글자들의 묶음을 <b>문자열</b>이라고 해요.</p>
+<div class="note"><b>구슬 목걸이를 떠올려 봐요.</b><br>실에 글자 구슬을 하나씩 꿰면 단어가 돼요. 구슬마다 번호가 있고, 번호는 <a href="../array/">배열</a>처럼 <b>0부터</b> 시작해요.</div></section>
+<section><h2>코드 모양 읽기</h2><pre><code>#include &lt;string&gt;
+
+string s = "apple";</code></pre>
+<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class="l"><code>#include &lt;string&gt;</code></td><td class="l">string을 쓰겠다고 알려요.</td></tr><tr><td class="l"><code>"apple"</code></td><td class="l">문자열은 <b>큰따옴표</b>로 감싸요.</td></tr><tr><td class="l"><code>'a'</code></td><td class="l">글자 <b>하나</b>는 작은따옴표로 감싸요.</td></tr><tr><td class="l"><code>s.length()</code></td><td class="l">글자가 몇 개인지 알려 줘요. apple은 5예요.</td></tr><tr><td class="l"><code>s[0]</code></td><td class="l">0번 칸의 글자예요. apple은 a예요.</td></tr><tr><td class="l"><code>a + b</code></td><td class="l">두 문자열을 이어 붙여요.</td></tr></table></div></section>
+<section><h2>직접 만들어 보기</h2><p>영어 단어를 쓰고 칸을 눌러 보세요.</p>
+<div class="ctl"><label style="width:220px">영어나 숫자 10글자까지<input id="sw" value="banana" maxlength="10" autocapitalize="off" autocomplete="off" spellcheck="false"></label></div>
+<div class="bx" id="sb"></div><div class="st" id="ss" aria-live="polite"></div></section>
+<section><h2>저장되고 출력되는 과정</h2><p>글자가 칸에 들어가는 모습과, 칸을 하나씩 찾아가는 모습을 보세요.</p><div id="t1"></div></section>
+<section><h2>cin과 getline</h2><p><code>cin &gt;&gt; s</code>는 빈칸을 만나면 멈춰요. 문장 <b>한 줄을 통째로</b> 읽으려면 <code>getline(cin, s)</code>를 써요.</p>
+<div class="scroll"><table><tr><th class="l">입력이 I am Mina일 때</th><th class="l">s에 들어가는 것</th></tr><tr><td class="l"><code>cin &gt;&gt; s;</code></td><td class="l"><code>I</code></td></tr><tr><td class="l"><code>getline(cin, s);</code></td><td class="l"><code>I am Mina</code></td></tr></table></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>마지막 칸 번호</h3><p>글자가 5개면 마지막 칸은 <code>s[4]</code>예요. 언제나 <b>길이 - 1</b>이에요.</p>
+<h3>따옴표를 섞어 쓰는 것</h3><p>글자 하나와 비교할 때는 <code>s[0] == 'a'</code>처럼 작은따옴표를 써요. <code>"a"</code>라고 쓰면 오류가 나요.</p>
+<h3>숫자 글자와 숫자</h3><p><code>"3" + "4"</code>처럼 글자 상자끼리 더하면 7이 아니라 <code>34</code>가 돼요. string의 +는 <b>이어 붙이기</b>예요.</p>
+<h3>대문자와 소문자</h3><p>컴퓨터에게 <code>'A'</code>와 <code>'a'</code>는 다른 글자예요.</p>
+<div class="note"><b>한글은 조금 달라요.</b><br>한글 한 글자는 여러 칸을 써요. 그래서 length()가 글자 수와 다르게 나와요. 처음에는 영어로 연습해요.</div></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const bx=(t,k,tag='div')=>[...t].map((c,i)=>`<${tag} class="${i===k?'now':'has'}"><b>${esc(c)}</b><small>s[${i}]</small></${tag}>`).join('');
+$('hb').innerHTML=bx('apple',0);
+const sw=k=>{const t=$('sw').value;if(!/^[A-Za-z0-9]{1,10}$/.test(t)){$('sb').innerHTML='';$('ss').innerHTML='<p>영어나 숫자를 빈칸 없이 1글자부터 10글자까지 써 주세요.</p>';return}
+ const foc=document.activeElement&&document.activeElement.parentNode===$('sb');$('sb').innerHTML=bx(t,k,'button');[...$('sb').children].forEach((b,i)=>b.onclick=()=>sw(i));if(foc)$('sb').children[k].focus();
+ $('ss').innerHTML=`<p class="big"><code>s[${k}]</code>의 글자는 <b>${t[k]}</b></p><p>s.length()는 <b>${t.length}</b>, 마지막 칸은 <b>s[${t.length-1}]</b>이에요.</p>`};$('sw').oninput=()=>sw(0);sw(0);
+const SI=c=>TOP.replace('using','#include <string>\nusing')+inMain(c).slice(TOP.length);
+const word=n=>t=>t.length===n&&t.every(x=>/^[A-Za-z0-9]{1,8}$/.test(x))?'':`영어나 숫자로 된 단어를 ${n}개 써 주세요. 한 단어는 8글자까지예요.`;
+const get=s=>{const w=String(s.read());s.v.s=w;s.str={n:'s',t:w,i:-1};return w};
+tracer('t1',[
+{name:'단어 저장하기',inp:'apple',ask:'영어 단어 1개 (8글자까지)',check:word(1),code:SI('string s;\ncin >> s;\ncout << s << "\\n";\ncout << s.length() << "\\n";\ncout << s[0] << "\\n";'),run(s){
+ s.v.s='';s.at('string s;','글자를 담을 상자 s를 만들어요. string은 처음에 <b>비어</b> 있어요.');const w=get(s);s.at('cin',`입력에서 <b>${w}</b>, 이 단어를 읽어서 한 칸에 한 글자씩 넣어요.`);
+ s.out+=w+'\n';s.at('<< s <<','s의 글자를 모두 출력해요.');s.out+=w.length+'\n';s.at('length',`글자가 몇 개인지 세어 <b>${eul(w.length)}</b> 출력해요.`);s.str.i=0;s.out+=w[0]+'\n';s.at('s[0]',`0번 칸의 글자 <b>${w[0]}</b>, 하나만 출력해요.`)}},
+{name:'거꾸로 출력',inp:'apple',ask:'영어 단어 1개 (8글자까지)',check:word(1),code:SI('string s;\ncin >> s;\nint n = s.length();\nfor (int i = n - 1; i >= 0; i--) {\n    cout << s[i];\n}'),run(s){
+ const w=get(s);s.at('cin','단어를 읽어서 한 칸에 한 글자씩 넣어요.');s.v.n=w.length;s.at('length',`글자 수 <b>${eul(w.length)}</b> n에 넣어요. 마지막 칸은 ${w.length-1}번이에요.`);
+ for(let i=w.length-1;i>=0;i--){s.v.i=i;s.str.i=i;s.out+=w[i];s.at('cout',`i = <b>${i}</b>. s[${i}]의 글자 <b>${w[i]}</b> 출력!`)}}},
+{name:'a가 몇 개인지 세기',inp:'banana',ask:'영어 단어 1개 (8글자까지)',check:word(1),code:SI("string s;\ncin >> s;\nint n = s.length();\nint cnt = 0;\nfor (int i = 0; i < n; i++) {\n    if (s[i] == 'a') cnt++;\n}\ncout << cnt;"),run(s){
+ const w=get(s);s.at('cin','단어를 읽어서 한 칸에 한 글자씩 넣어요.');s.v.n=w.length;s.at('length',`글자 수는 <b>${w.length}</b>개예요.`);let c=0;s.v.cnt=0;s.at('int cnt','개수를 셀 상자 cnt를 0으로 만들어요.');
+ [...w].forEach((x,i)=>{s.v.i=i;s.str.i=i;if(x==='a')s.v.cnt=++c;s.at('if (',`s[${i}]의 글자는 <b>${x}</b>. `+(x==='a'?`a와 같아요! cnt가 <b>${iga(c)}</b> 됐어요.`:'a가 아니니까 세지 않아요.'))});delete s.v.i;s.str.i=-1;s.out+=c;s.at('cout',`a의 개수 <b>${eul(c)}</b> 출력해요.`)}},
+{name:'이어 붙이기',inp:'sun flower',ask:'영어 단어 2개 (8글자까지)',check:word(2),code:SI('string a, b;\ncin >> a >> b;\nstring s = a + b;\ncout << s;'),run(s){
+ const a=s.v.a=String(s.read());s.v.b='';s.at('cin',`첫 번째 단어 <b>${a}</b>: 상자 a에 넣어요.`);const b=s.v.b=String(s.read());s.at('cin',`빈칸 다음의 단어 <b>${b}</b>: 상자 b에 넣어요.`);s.v.s=a+b;s.str={n:'s',t:a+b,i:-1};s.at('a + b','a 뒤에 b를 바로 이어 붙여서 s에 넣어요. 사이에 빈칸은 생기지 않아요.');s.out+=a+b;s.at('cout','이어 붙인 글자를 출력해요.')}},
+{name:'한 줄 읽기',line:true,inp:'I am Mina',ask:'영어 문장 한 줄 (12글자까지)',check:t=>/^[A-Za-z0-9 ,.!?]{1,12}$/.test(t[0])?'':'영어 문장을 한 줄로 12글자까지 써 주세요.',code:SI('string s;\ngetline(cin, s);\ncout << s << "\\n";\ncout << s.length();'),run(s){
+ s.v.s='';s.at('string s;','글자를 담을 상자 s를 만들어요.');const w=get(s);s.at('getline','<b>한 줄을 통째로</b> 읽어요. 빈칸도 한 글자로 저장돼요.');s.out+=w+'\n';s.at('<< s <<','문장을 그대로 출력해요.');s.out+=w.length;s.at('length',`빈칸까지 세어서 <b>${eul(w.length)}</b> 출력해요.`)}}]);
+quiz([
+['무엇이 출력될까요?','string s = "tiger";\ncout << s.length();',['4','5','6'],1,'t, i, g, e, r 모두 5글자예요.',''],
+['무엇이 출력될까요?','string s = "tiger";\ncout << s[1];',['t','i','g'],1,'0번이 t, 1번이 i예요.',''],
+['무엇이 출력될까요?','string a = "3";\nstring b = "4";\ncout << a + b;',['7','34','3 4'],1,'글자끼리 더하면 이어 붙여요.',''],
+['입력이 good morning일 때 무엇이 출력될까요?','string s;\ncin >> s;\ncout << s;',['good','good morning','morning'],0,'cin은 빈칸을 만나면 멈춰요. good만 저장돼요.','good morning'],
+['"cat"의 마지막 글자는 어디에 있을까요?','string s = "cat";',['s[1]','s[2]','s[3]'],1,'길이가 3이니까 마지막 칸은 3 - 1 = 2번이에요.',null]],'글자 칸의 번호를 0부터 세어 보세요.');

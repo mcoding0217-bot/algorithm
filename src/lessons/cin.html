@@ -1,0 +1,42 @@
+TITLE: cin
+DESC: C++의 cin으로 입력 데이터를 변수에 저장하는 방법을 한 단계씩 보여 줘요.
+LEAD: cin은 <b>입력을 받아 변수에 넣는 명령</b>이에요. "씨인"이라고 읽어요. 컴퓨터가 우리 말을 듣는 귀예요.
+<pre><code>int a;
+cin >> a;</code></pre><p class="lb">7을 입력하면</p><div class="vb"><div class="now"><b>7</b><small>a</small></div></div>
+<!--body-->
+<section><h2>cin이 뭐예요?</h2><p>프로그램이 매번 같은 숫자만 계산하면 재미없어요. <b>사람이 준 숫자</b>로 계산하려면 입력을 받아야 해요. 그 명령이 <code>cin</code>이에요.</p>
+<div class="note"><b>변수는 이름표가 붙은 상자예요.</b><br><code>int a;</code>는 정수를 담을 상자 a를 만들어요. <code>cin &gt;&gt; a;</code>는 입력받은 숫자를 상자 a에 넣어요.</div></section>
+<section><h2>코드 모양 읽기</h2><pre><code>int a, b;
+cin &gt;&gt; a &gt;&gt; b;</code></pre>
+<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr>
+<tr><td class="l"><code>int a, b;</code></td><td class="l">정수 상자 a와 b를 만들어요. 넣기 전에 꼭 먼저 만들어요.</td></tr>
+<tr><td class="l"><code>cin</code></td><td class="l">입력을 받아요.</td></tr>
+<tr><td class="l"><code>&gt;&gt;</code></td><td class="l">입력받은 값을 오른쪽 상자로 보내요.</td></tr></table></div>
+<h3>상자의 종류</h3><div class="scroll"><table><tr><th class="l">종류</th><th class="l">담는 것</th><th class="l">예</th></tr><tr><td class="l"><code>int</code></td><td class="l">정수</td><td class="l">11, -3</td></tr><tr><td class="l"><code>double</code></td><td class="l">소수점이 있는 수</td><td class="l">3.5</td></tr><tr><td class="l"><code>char</code></td><td class="l">글자 하나</td><td class="l">A</td></tr><tr><td class="l"><code>string</code></td><td class="l">글자 여러 개</td><td class="l">apple</td></tr></table></div></section>
+<section><h2>입력이 저장되는 과정</h2><p>입력 데이터의 숫자가 어느 상자로 들어가는지 보세요. <b>먼저 온 숫자가 먼저 쓴 상자</b>에 들어가요.</p><div id="t1"></div></section>
+<section><h2>빈칸과 줄 바꾸기</h2><p>cin은 <b>빈칸이나 줄 바꾸기</b>를 만나면 "여기까지가 하나구나" 하고 끊어 읽어요. 그래서 아래 두 입력은 결과가 같아요.</p>
+<div class="two2"><div><p class="lb">한 줄로 쓴 입력</p><pre><code>3 5</code></pre></div><div><p class="lb">두 줄로 쓴 입력</p><pre><code>3
+5</code></pre></div></div><p style="margin-top:12px">위의 "두 수 입력"에서 숫자를 두 줄로 나누어 써 보고 확인해 봐요.</p></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>화살표 방향을 바꾸는 것</h3><p><code>cin &gt;&gt; a</code>는 상자 쪽으로, <code>cout &lt;&lt; a</code>는 화면 쪽으로 보내요.</p>
+<h3>상자를 만들지 않는 것</h3><p><code>int a;</code>가 없으면 넣을 곳이 없어서 프로그램이 만들어지지 않아요.</p>
+<h3>입력받기 전에 계산하는 것</h3><p>코드는 위에서 아래로 실행돼요. <code>cin</code>을 먼저 쓰고 계산은 그다음에 해요.</p>
+<h3>쉼표로 이어 쓰는 것</h3><p><code>cin &gt;&gt; a, b;</code>라고 쓰면 b에는 들어가지 않아요. <code>cin &gt;&gt; a &gt;&gt; b;</code>가 맞아요.</p>
+<div class="note"><b>정올 문제에서는 안내 글을 출력하지 않아요.</b><br>"숫자를 입력하세요" 같은 글도 출력에 들어가서 틀린 답이 돼요.</div></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+tracer('t1',[
+{name:'한 수 입력',inp:'7',ask:'-999부터 999까지의 정수 1개',check:ints(1,-999,999),code:inMain('int a;\ncin >> a;\ncout << a * 2;'),run(s){
+ s.v.a=null;s.at('int a','정수 상자 a를 만들어요. 아직 값을 넣지 않아서 <b>?</b>예요.');const a=s.v.a=s.read();s.at('cin','입력에서 <b>'+eul(a)+'</b> 읽어서 상자 a에 넣어요.');s.out+=a*2;s.at('cout',`a의 값에 2를 곱해요. ${a} × 2 = <b>${eul(a*2)}</b> 출력해요.`)}},
+{name:'두 수 입력',inp:'3 5',ask:'-999부터 999까지의 정수 2개',check:ints(2,-999,999),code:inMain('int a, b;\ncin >> a >> b;\ncout << a + b << "\\n";\ncout << a - b << "\\n";'),run(s){
+ s.v.a=s.v.b=null;s.at('int a','정수 상자 a와 b를 만들어요.');const a=s.v.a=s.read();s.at('cin',`첫 번째 숫자 <b>${eul(a)}</b> 읽어서 먼저 쓴 상자 <b>a</b>에 넣어요.`);const b=s.v.b=s.read();s.at('cin',`두 번째 숫자 <b>${eul(b)}</b> 읽어서 다음 상자 <b>b</b>에 넣어요.`);
+ s.out+=a+b+'\n';s.at('a + b',`두 상자의 값을 더한 <b>${eul(a+b)}</b> 출력해요.`);s.out+=a-b+'\n';s.at('a - b',`a에서 b를 뺀 <b>${eul(a-b)}</b> 출력해요.`)}},
+{name:'이름과 나이 입력',inp:'Mina 11',ask:'영어 이름과 나이(1부터 100까지)를 빈칸으로 나누기',check:t=>t.length===2&&/^[A-Za-z]{1,10}$/.test(t[0])&&/^\d{1,3}$/.test(t[1])&&+t[1]>0&&+t[1]<=100?'':'Mina 11처럼 영어 이름과 나이를 써 주세요.',code:TOP.replace('using','#include <string>\nusing')+inMain('string name;\nint age;\ncin >> name >> age;\ncout << name << "\\n";\ncout << age + 1 << "\\n";').slice(TOP.length),run(s){
+ s.v.name=null;s.at('string name','글자를 담을 상자 name을 만들어요.');s.v.age=null;s.at('int age','정수를 담을 상자 age를 만들어요.');const n=s.v.name=s.read();s.at('cin',`글자 <b>${n}</b>: 빈칸 앞까지 읽어서 name에 넣어요.`);const a=s.v.age=s.read();s.at('cin',`숫자 <b>${eul(a)}</b> 읽어서 age에 넣어요.`);
+ s.out+=n+'\n';s.at('<< name','name 상자의 글자를 출력해요.');s.out+=a+1+'\n';s.at('age + 1',`한 살 더한 <b>${eul(a+1)}</b> 출력해요.`)}}]);
+quiz([
+['입력이 4 9일 때 b에는 무엇이 들어갈까요?','int a, b;\ncin >> a >> b;',['4','9','13'],1,'첫 숫자 4는 a, 둘째 숫자 9는 b에 들어가요.',null],
+['입력이 4 9일 때 무엇이 출력될까요?','int a, b;\ncin >> b >> a;\ncout << a;',['4','9','49'],1,'이번에는 b를 먼저 썼어요. 4는 b, 9는 a에 들어가요.','4 9'],
+['빈칸에 알맞은 것은?','int a;\ncin ____ a;',['<<','>>','='],1,'입력은 상자 쪽으로 보내니까 >>예요.',null],
+['입력이 6일 때 무엇이 출력될까요?','int a;\ncin >> a;\ncout << a + 1;',['61','a + 1','7'],2,'a에 6이 들어가고 6 + 1 = 7이 출력돼요.','6'],
+['정수를 담는 상자를 만드는 코드는?','____ a;\ncin >> a;',['int','cin','string'],0,'정수는 int예요. string은 글자를 담아요.',null]],'입력이 왼쪽 상자부터 차례대로 들어가는 것을 떠올려 보세요.');

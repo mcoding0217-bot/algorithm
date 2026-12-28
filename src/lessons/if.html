@@ -1,0 +1,49 @@
+TITLE: if
+DESC: C++의 if와 else로 조건에 따라 다르게 실행하는 방법을 한 단계씩 보여 줘요.
+LEAD: if는 <b>"만약 ~라면"</b>이라는 뜻이에요. 조건이 맞을 때만 명령을 실행해요. 컴퓨터가 스스로 고르게 하는 방법이에요.
+<svg viewBox="0 0 300 190" style="display:block;width:100%" aria-hidden="true"><path d="M150 12L250 58L150 104L50 58z" fill="#ffd84d"/><path d="M50 58H36V128M250 58H264V128" stroke="#1c2b3a" stroke-width="3" fill="none"/><path d="M29 122h14l-7 11zM257 122h14l-7 11z" fill="#1c2b3a"/><rect x="2" y="136" width="126" height="46" rx="10" fill="#bfe6cb"/><rect x="172" y="136" width="126" height="46" rx="10" fill="#ffe5dc"/><g font-size="19" font-weight="700" text-anchor="middle" fill="#1c2b3a"><text x="150" y="65">비가 오나요?</text><text x="65" y="166">우산 챙기기</text><text x="235" y="166">그냥 가기</text><text x="62" y="118" font-size="16">예</text><text x="230" y="118" font-size="16">아니요</text></g></svg>
+<!--body-->
+<section><h2>if가 뭐예요?</h2><p>"만약 비가 오면 우산을 챙겨요. 아니면 그냥 가요." 우리는 날마다 이렇게 골라요. 컴퓨터에게는 <code>if</code>와 <code>else</code>로 알려 줘요.</p>
+<div class="note"><b>조건은 참 아니면 거짓이에요.</b><br>"7은 5보다 크다"는 <b>참</b>이에요. "3은 5보다 크다"는 <b>거짓</b>이에요. 컴퓨터는 이것만 보고 갈 길을 정해요.</div></section>
+<section><h2>코드 모양 읽기</h2><pre><code>if (n &gt; 5) {
+    cout &lt;&lt; "big";
+} else {
+    cout &lt;&lt; "small";
+}</code></pre>
+<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class="l"><code>if (n &gt; 5)</code></td><td class="l">만약 n이 5보다 크면</td></tr><tr><td class="l"><code>{ }</code></td><td class="l">함께 실행할 명령을 묶어요.</td></tr><tr><td class="l"><code>else</code></td><td class="l">그렇지 않으면. 필요 없으면 안 써도 돼요.</td></tr></table></div>
+<h3>비교하는 기호</h3><div class="scroll"><table><tr><th>기호</th><th class="l">뜻</th></tr><tr><td><code>&gt;</code> <code>&lt;</code></td><td class="l">크다, 작다</td></tr><tr><td><code>&gt;=</code> <code>&lt;=</code></td><td class="l">크거나 같다(이상), 작거나 같다(이하)</td></tr><tr><td><code>==</code></td><td class="l">같다. 등호를 <b>두 개</b> 써요.</td></tr><tr><td><code>!=</code></td><td class="l">같지 않다</td></tr></table></div></section>
+<section><h2>직접 만들어 보기</h2><p>숫자와 기호를 바꾸며 참인지 거짓인지 먼저 맞혀 보세요.</p>
+<div class="ctl"><label>n의 값<input id="ia" type="number" min="0" max="99" value="7"></label><label>기호<select id="io"></select></label><label>비교할 수<input id="ib" type="number" min="0" max="99" value="5"></label></div>
+<pre><code id="ic"></code></pre><div class="st" id="is" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>실행되는 과정</h2><p>조건에 따라 <b>실행하는 줄</b>이 달라져요. 입력을 바꾸며 어느 줄이 노랗게 되는지 보세요.</p><div id="t1"></div></section>
+<section><h2>조건을 두 개 쓰기</h2><div class="scroll"><table><tr><th>기호</th><th class="l">뜻</th><th class="l">예</th></tr><tr><td><code>&amp;&amp;</code></td><td class="l"><b>그리고.</b> 둘 다 참이어야 참이에요.</td><td class="l"><code>n &gt;= 10 &amp;&amp; n &lt;= 20</code></td></tr><tr><td><code>||</code></td><td class="l"><b>또는.</b> 하나만 참이어도 참이에요.</td><td class="l"><code>n == 1 || n == 2</code></td></tr></table></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>같다를 = 하나로 쓰는 것</h3><p><code>=</code>는 상자에 <b>넣는</b> 기호예요. 같은지 물어볼 때는 <code>==</code>를 써요.</p>
+<h3>if 뒤에 세미콜론을 쓰는 것</h3><p><code>if (n &gt; 5);</code>라고 쓰면 if가 거기서 끝나요. 다음 명령은 조건과 상관없이 실행돼요.</p>
+<h3>10 &lt;= n &lt;= 20이라고 쓰는 것</h3><p>수학에서는 맞지만 C++에서는 다르게 계산돼요. <code>n &gt;= 10 &amp;&amp; n &lt;= 20</code>이라고 나누어 써요.</p>
+<h3>이상과 초과를 헷갈리는 것</h3><p>"5 이상"은 5도 들어가요(<code>&gt;=</code>). "5 초과"는 5가 들어가지 않아요(<code>&gt;</code>).</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const OP={'>':['보다 큰가요?',(a,b)=>a>b],'<':['보다 작은가요?',(a,b)=>a<b],'>=':['보다 크거나 같은가요?',(a,b)=>a>=b],'<=':['보다 작거나 같은가요?',(a,b)=>a<=b],'==':[' 하고 같은가요?',(a,b)=>a===b],'!=':[' 하고 다른가요?',(a,b)=>a!==b]};
+$('io').innerHTML=opts(Object.keys(OP),'>');
+const iw=()=>{const a=$('ia').value,b=$('ib').value,o=$('io').value;if(!/^\d{1,2}$/.test(a)||!/^\d{1,2}$/.test(b)){$('is').innerHTML='<p>0부터 99까지의 숫자를 써 주세요.</p>';return}const r=OP[o][1](+a,+b);$('ic').textContent=`int n = ${+a};\nif (n ${o} ${+b}) {\n    cout << "yes";\n} else {\n    cout << "no";\n}`;$('is').innerHTML=`<p>${eun(+a)} ${+b}${OP[o][0]} <b class="${r?'yes':'nope'}">${r?'참':'거짓'}</b>이에요.</p><p>화면에 <b>${r?'yes':'no'}</b> 출력</p>`};
+['ia','ib','io'].forEach(i=>$(i).oninput=iw);iw();
+const rd=(s,x)=>{s.v[x]=s.read();s.at('cin',`입력에서 <b>${eul(s.v[x])}</b> 읽어서 ${x}에 넣어요.`);return s.v[x]};
+const yn=r=>r?'<b class="yes">참</b>':'<b class="nope">거짓</b>';
+tracer('t1',[
+{name:'짝수와 홀수',inp:'7',ask:'0부터 999까지의 정수 1개',check:ints(1,0,999),code:inMain('int n;\ncin >> n;\nif (n % 2 == 0) {\n    cout << "even";\n} else {\n    cout << "odd";\n}'),run(s){
+ const n=rd(s,'n'),r=n%2===0;s.at('if (',`n % 2는 n을 2로 나눈 <b>나머지</b>예요. ${n} % 2 = ${n%2}. 0과 같은가요? ${yn(r)}이에요.`);
+ if(r){s.out='even';s.at('"even"','참이라서 이 줄을 실행해요. 짝수(even)를 출력해요.');s.at('}','else 부분은 <b>건너뛰고</b> 끝나요.',1)}else{s.at('else','거짓이라서 위쪽은 <b>건너뛰고</b> else로 가요.');s.out='odd';s.at('"odd"','홀수(odd)를 출력해요.')}}},
+{name:'점수로 등급 정하기',inp:'85',ask:'0부터 100까지의 점수 1개',check:ints(1,0,100),code:inMain('int score;\ncin >> score;\nif (score >= 90) {\n    cout << "A";\n} else if (score >= 80) {\n    cout << "B";\n} else {\n    cout << "C";\n}'),run(s){
+ const n=rd(s,'score');s.at('score >= 90',`${eun(n)} 90 이상인가요? ${yn(n>=90)}이에요.`);
+ if(n>=90){s.out='A';s.at('"A"','참이라서 A를 출력해요. 아래 조건은 <b>보지 않아요.</b>');return}
+ s.at('score >= 80',`다음 조건을 봐요. ${eun(n)} 80 이상인가요? ${yn(n>=80)}이에요.`);
+ if(n>=80){s.out='B';s.at('"B"','참이라서 B를 출력하고 끝나요.')}else{s.out='C';s.at('"C"','앞의 조건이 모두 거짓이라서 else의 C를 출력해요.')}}},
+{name:'10부터 20 사이',inp:'15',ask:'0부터 99까지의 정수 1개',check:ints(1,0,99),code:inMain('int n;\ncin >> n;\nif (n >= 10 && n <= 20) {\n    cout << "yes";\n} else {\n    cout << "no";\n}'),run(s){
+ const n=rd(s,'n'),a=n>=10,b=n<=20;s.at('if (',`n &gt;= 10은 ${yn(a)}, n &lt;= 20은 ${yn(b)}이에요. &amp;&amp;는 둘 다 참이어야 하니까 전체는 ${yn(a&&b)}이에요.`);s.out=a&&b?'yes':'no';s.at(a&&b?'"yes"':'"no"',a&&b?'참이라서 yes를 출력해요.':'거짓이라서 else의 no를 출력해요.')}}]);
+quiz([
+['무엇이 출력될까요?','int n = 5;\nif (n > 5) {\n    cout << "A";\n} else {\n    cout << "B";\n}',['A','B','AB'],1,'5는 5보다 크지 않아요. 같을 뿐이에요. 거짓이라서 B예요.',''],
+['같은지 물어보는 기호는?','if (n ____ 3)',['=','==','!='],1,'=는 넣기, ==는 같은지 물어보기예요.',null],
+['무엇이 출력될까요?','int n = 95;\nif (n >= 90) {\n    cout << "A";\n} else if (n >= 80) {\n    cout << "B";\n}',['A','B','AB'],0,'첫 조건이 참이면 else if는 보지 않아요.',''],
+['무엇이 출력될까요?','int n = 8;\nif (n % 2 == 0) {\n    cout << "X";\n}\ncout << "Y";',['X','Y','XY'],2,'조건이 참이라 X가 나와요. Y는 if 밖에 있어서 언제나 나와요.',''],
+['무엇이 출력될까요?','int n = 25;\nif (n >= 10 && n <= 20) {\n    cout << "yes";\n} else {\n    cout << "no";\n}',['yes','no','아무것도 안 나와요'],1,'25는 20 이하가 아니에요. 하나라도 거짓이면 &&는 거짓이에요.','']],'조건이 참인지 거짓인지 먼저 따져 보세요.');

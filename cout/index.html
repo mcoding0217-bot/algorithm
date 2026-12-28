@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cout - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="C++의 cout으로 글자와 숫자를 화면에 출력하는 방법을 한 단계씩 보여 줘요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+@media(max-width:520px){.menu{gap:8px}.menu a{font-size:16px;padding:12px}}
+.menu a:hover{background:var(--goal)}.menu a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bx{display:flex;gap:4px;margin:8px 0 4px;max-width:560px}
+.bx>*{flex:1 1 0;max-width:84px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center}
+.bx b{white-space:nowrap;overflow-wrap:normal;display:flex;align-items:center;justify-content:center;height:58px;border-radius:10px;background:var(--cwbg);font-size:clamp(16px,4.6vw,23px);line-height:1}
+.bx small{display:block;font-size:15px;line-height:1.7;color:var(--sub);white-space:nowrap}
+.bx .has b{background:#c9ecd4}.bx .now b{background:var(--goal)}.bx .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.bx .now small{color:var(--ink);font-weight:700}
+.bx button{cursor:pointer}.bx button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.nm{font-weight:700}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.tr h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}
+.tr .bl{margin-bottom:14px}
+.ln{display:block;min-height:1.6em;margin:0 -8px;padding:0 8px;border-radius:6px}.ln.on{background:var(--goal)}
+.in{font:700 20px/1.7 Consolas,"D2Coding",monospace}.in div+div{margin-top:6px}.in div{display:flex;flex-wrap:wrap;gap:5px}
+.in span{padding:0 9px;border-radius:8px;background:#eef4f8}.in .rd{background:#c9ecd4}.in .now{background:var(--goal)}
+.vars{display:flex;flex-wrap:wrap;gap:8px}.vars span{background:#eef4f8;border-radius:10px;padding:4px 14px}.vars .now{background:var(--goal)}
+.out{min-height:58px;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 20px/1.6 Consolas,"D2Coding",monospace}
+.st{min-height:5.6em;background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.st p{margin:0}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pk button[aria-pressed=true]{background:var(--cw);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}.own label{margin:0;flex:1 1 240px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ctl label{margin:0;width:110px}
+select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:18px 0 8px}.q:first-child{border:0;padding-top:4px}
+.q .btn.ok{background:#bfe6cb;color:var(--ink)}.q .btn.x{background:var(--ccwbg);color:#a32c10}
+.q pre{margin:8px 0}.ex{min-height:1.75em}
+.big{font-size:22px}
+@media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.out{white-space:pre;overflow-x:auto;line-height:1.45}
+.own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
+.vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
+.vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.yes{color:#17703a}.nope{color:#a32c10}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../">알고리즘</a><a href="../cout/" aria-current="true">cout</a><a href="../cin/">cin</a><a href="../if/">if</a><a href="../for/">for</a><a href="../for2/">다중 for</a><a href="../array/">1차원 배열</a><a href="../array2/">2차원 배열</a><a href="../string/">string</a><a href="../function/">함수</a></nav>
+<header class="hero"><div><h1>cout</h1><p style="margin-top:12px">cout은 <b>화면에 보여 주는 명령</b>이에요. "씨아웃"이라고 읽어요. 컴퓨터가 우리에게 말할 때 쓰는 입이에요.</p></div>
+<div class="hv"><pre><code>cout << "Hello";</code></pre><p class="lb">화면에는</p><div class="out">Hello</div></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 cout이 뭐예요?</a><a href="#s2">2 코드 모양 읽기</a><a href="#s3">3 직접 만들어 보기</a><a href="#s4">4 출력되는 과정</a><a href="#s5">5 틀리기 쉬운 곳</a><a href="#s6">6 퀴즈로 확인해요</a></nav>
+<section id="s1"><h2>1. cout이 뭐예요?</h2><p>컴퓨터는 계산을 해도 혼자만 알고 있어요. <b>화면에 보여 달라고</b> 시켜야 우리가 볼 수 있어요. 그 명령이 <code>cout</code>이에요.</p>
+<div class="note"><b>화살표를 떠올려 봐요.</b><br><code>&lt;&lt;</code>는 화살표처럼 생겼어요. 오른쪽에 있는 것을 왼쪽 <code>cout</code>, 곧 <b>화면으로 보낸다</b>고 생각해요.</div></section>
+<section id="s2"><h2>2. 코드 모양 읽기</h2><pre><code>cout &lt;&lt; "Hello" &lt;&lt; "\n";</code></pre>
+<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr>
+<tr><td class="l"><code>cout</code></td><td class="l">화면에 출력해요.</td></tr>
+<tr><td class="l"><code>&lt;&lt;</code></td><td class="l">다음에 오는 것을 화면으로 보내요. 여러 번 이어 쓸 수 있어요.</td></tr>
+<tr><td class="l"><code>"Hello"</code></td><td class="l">큰따옴표 안의 글자를 <b>그대로</b> 보여 줘요.</td></tr>
+<tr><td class="l"><code>"\n"</code></td><td class="l">줄을 바꿔요. 글자로 보이지 않아요.</td></tr>
+<tr><td class="l"><code>;</code></td><td class="l">명령이 끝났다는 표시예요. 문장 끝의 마침표와 같아요.</td></tr></table></div></section>
+<section id="s3"><h2>3. 직접 만들어 보기</h2><p>숫자 사이에 무엇을 넣을지 골라 보세요. 화면이 어떻게 달라지나요?</p>
+<div class="ctl"><label>첫 번째 사이<select id="g1"></select></label><label>두 번째 사이<select id="g2"></select></label></div>
+<pre><code id="gc"></code></pre><p class="lb" style="margin-top:12px">출력 화면</p><div class="out" id="go" aria-live="polite"></div>
+<p style="margin-top:12px">컴퓨터는 <b>시킨 것만</b> 해요. 빈칸도 줄 바꾸기도 우리가 써 주어야 나와요.</p></section>
+<section id="s4"><h2>4. 출력되는 과정</h2><p>"다음"을 누르면 노란 줄의 코드가 실행돼요. 화면에 무엇이 더해지는지 보세요.</p><div id="t1"></div></section>
+<section id="s5"><h2>5. 틀리기 쉬운 곳</h2>
+<h3>큰따옴표를 빼먹는 것</h3><p><code>cout &lt;&lt; Hello;</code>라고 쓰면 컴퓨터는 Hello라는 변수를 찾아요. 글자는 꼭 <code>"Hello"</code>처럼 감싸요.</p>
+<h3>계산할 식을 따옴표에 넣는 것</h3><p><code>10 + 5</code>는 계산해서 15가 나와요. <code>"10 + 5"</code>는 글자 그대로 10 + 5가 나와요.</p>
+<h3>화살표 방향을 바꾸는 것</h3><p><code>cout</code>은 <code>&lt;&lt;</code>예요. <code>&gt;&gt;</code>는 입력받는 <code>cin</code>에 써요.</p>
+<h3>세미콜론을 빼먹는 것</h3><p>명령 끝마다 <code>;</code>을 써요. 없으면 프로그램이 만들어지지 않아요.</p>
+<div class="note"><b>endl도 줄을 바꿔요.</b><br><code>cout &lt;&lt; endl;</code>도 쓸 수 있어요. 출력할 것이 아주 많을 때는 <code>"\n"</code>이 더 빨라요.</div></section>
+<section id="s6"><h2>6. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" href="../cin/">cin 배우기</a></div></section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOP='#include <iostream>\nusing namespace std;\n\n',inMain=c=>TOP+'int main() {\n'+c.trim().split('\n').map(x=>x&&'    '+x).join('\n')+'\n\n    return 0;\n}';
+// 입력 검사: 정수 n개, 저마다 lo부터 hi까지
+const ints=(n,lo,hi)=>t=>t.length===n&&t.every(v=>/^-?\d{1,4}$/.test(v)&&+v>=lo&&+v<=hi)?'':`${lo}부터 ${hi}까지의 정수를 ${n}개 써 주세요.`;
+const PROGS=[];
+// 프로그램을 실행하며 단계를 모아요. p.run(s, 입력)에서 s.at(코드 조각, 설명)을 부르면 한 단계가 돼요
+function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:text.trim()?text.trim().split('\n').map(l=>l.trim().split(/\s+/)):[],t=lines.flat();
+ const s={frames:[{name:'main',v:{}}],out:'',rd:0,str:null,get v(){return this.frames[this.frames.length-1].v},
+  read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
+  at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},frames:this.frames.map(f=>({name:f.name,v:{...f.v}}))})}};
+ p.run(s,t);st.lines=lines;return st}
+function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
+ el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>C++ 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl bi"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl bv"><h4>변수 상자</h4><div class="vs"></div></div><div class="bl bs"><h4></h4><div class="bx"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label><span></span><textarea spellcheck="false" autocapitalize="off"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],o=st[k-1];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const e=Object.entries(f.v),pf=o&&o.frames[i],box=`<div class="vb">${e.map(([a,v])=>`<div class="${v==null?'no':!pf||pf.name!==f.name||pf.v[a]!==v?'now':''}"><b>${v==null?'?':esc(v)}</b><small>${a}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${f.name} 함수</p>${box}</div>`:box}).join('');
+  q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
+  q('.out').textContent=s.out||' '};
+ const load=()=>{st=trace(p,text);k=0;q('pre code').innerHTML=p.code.split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  q('.bi').hidden=q('.own').hidden=!p.inp;q('.bv').hidden=!st.some(s=>s.frames.some(f=>Object.keys(f.v).length));el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',progs[b.dataset.k]===p));draw()};
+ const pick=x=>{p=x;text=p.inp||'';q('.err').textContent='';q('.own textarea').value=text;q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');load()};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>pick(progs[b.dataset.k]));
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.replace(/\s+$/,''),er=p.check(p.line?[t]:t.trim()?t.trim().split(/\s+/):[]);q('.err').textContent=er;if(er)return;text=t;load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=p.code+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ pick(p)}
+// 퀴즈: [질문, 코드, 보기, 정답 번호, 설명, 점검용 입력(null이면 자동 점검 안 함)]
+let QUIZ=[];
+function quiz(Q,hint){QUIZ=Q;let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+ Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${esc(x)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. '+hint}});$('quiz').append(d)});score()}
+const opts=(a,d)=>a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
+const G={'없음':['',''],'빈칸':[' << " "',' '],'줄 바꾸기':[' << "\\n"','\n'],'쉼표':[' << ","',',']};
+$('g1').innerHTML=opts(Object.keys(G),'빈칸');$('g2').innerHTML=opts(Object.keys(G),'줄 바꾸기');
+const gd=()=>{const a=G[$('g1').value],b=G[$('g2').value];$('gc').textContent=`cout << 1${a[0]} << 2${b[0]} << 3;`;$('go').textContent='1'+a[1]+'2'+b[1]+'3'};$('g1').onchange=$('g2').onchange=gd;gd();
+tracer('t1',[
+{name:'글자와 계산',code:inMain('cout << "Hello" << "\\n";\ncout << 10 + 5 << "\\n";\ncout << "10 + 5" << "\\n";'),run(s){
+ s.at('int main','프로그램은 main부터 시작해요. 화면은 아직 비어 있어요.');
+ s.out+='Hello\n';s.at('"Hello"','따옴표 안의 글자 <b>Hello</b>를 그대로 출력하고 줄을 바꿔요.');
+ s.out+='15\n';s.at('10 + 5 <<','따옴표가 없으니 <b>계산해요.</b> 10 + 5 = 15라서 <b>15</b>를 출력해요.');
+ s.out+='10 + 5\n';s.at('"10 + 5"','따옴표가 있으니 계산하지 않아요. <b>10 + 5</b>를 글자 그대로 출력해요.')}},
+{name:'나누어 출력하기',code:inMain('cout << "A";\ncout << "B";\ncout << "\\n";\ncout << "C" << " " << "D";'),run(s){
+ s.at('int main','화면은 아직 비어 있어요.');s.out+='A';s.at('"A"','<b>A</b>를 출력해요. 줄은 바꾸지 않았어요.');
+ s.out+='B';s.at('"B"','코드는 다음 줄이지만 화면에서는 <b>A 바로 옆</b>에 B가 나와요.');s.out+='\n';s.at('"\\n"','이제 <b>줄을 바꿔요.</b> 다음 글자는 새 줄에 나와요.');
+ s.out+='C D';s.at('"C"','C, 빈칸, D를 차례대로 이어서 출력해요.')}},
+{name:'변수의 값 출력',code:inMain('int age = 11;\ncout << "age" << "\\n";\ncout << age << "\\n";\ncout << "next: " << age + 1 << "\\n";'),run(s){
+ s.v.age=11;s.at('int age','age라는 상자를 만들고 <b>11</b>을 넣어요.');s.out+='age\n';s.at('"age"','따옴표가 있어요. 상자가 아니라 <b>글자 age</b>를 출력해요.');
+ s.out+='11\n';s.at('<< age <<','따옴표가 없어요. age 상자 안의 값 <b>11</b>을 출력해요.');s.out+='next: 12\n';s.at('"next','글자 next: 다음에 11 + 1 = <b>12</b>를 출력해요. 상자 안의 값은 그대로 11이에요.')}}]);
+quiz([
+['무엇이 출력될까요?','cout << 3 + 4;',['3 + 4','7','34'],1,'따옴표가 없으니 계산해서 7이 나와요.',''],
+['무엇이 출력될까요?','cout << "3 + 4";',['3 + 4','7','34'],0,'따옴표 안의 글자는 그대로 나와요.',''],
+['무엇이 출력될까요?','cout << "3";\ncout << "4";',['3과 4가 두 줄로','34','7'],1,'줄 바꾸기를 쓰지 않아서 한 줄에 붙어 나와요.',''],
+['줄을 바꾸는 것은 무엇일까요?','cout << "A" << ____ << "B";',['" "','"n"','"\\n"'],2,'\\n이 줄 바꾸기예요. 거꾸로 된 빗금을 꼭 써요.',null],
+['무엇이 출력될까요?','int a = 5;\ncout << "a" << a;',['a5','55','aa'],0,'"a"는 글자 a, 따옴표 없는 a는 상자 안의 값 5예요.','']],'따옴표가 있는지 다시 살펴보세요.');
+</script></body></html>
