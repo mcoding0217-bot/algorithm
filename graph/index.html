@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그래프 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="점과 선으로 이어진 그래프를 직접 그려 보고, 저장하는 방법과 깊이 우선 탐색(DFS), 너비 우선 탐색(BFS)을 C++와 파이썬 소스코드로 배워요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bx{display:flex;gap:4px;margin:8px 0 4px;max-width:560px}
+.bx>*{flex:1 1 0;max-width:84px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center}
+.bx b{white-space:nowrap;overflow-wrap:normal;display:flex;align-items:center;justify-content:center;height:58px;border-radius:10px;background:var(--cwbg);font-size:clamp(16px,4.6vw,23px);line-height:1}
+.bx small{display:block;font-size:15px;line-height:1.7;color:var(--sub);white-space:nowrap}
+.bx .has b{background:#c9ecd4}.bx .now b{background:var(--goal)}.bx .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.bx .now small{color:var(--ink);font-weight:700}
+.bx button{cursor:pointer}.bx button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.nm{font-weight:700}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.tr h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}
+.tr .bl{margin-bottom:14px}
+.ln{display:block;min-height:1.6em;margin:0 -8px;padding:0 8px;border-radius:6px}.ln.on{background:var(--goal)}
+.in{font:700 20px/1.7 Consolas,"D2Coding",monospace}.in div+div{margin-top:6px}.in div{display:flex;flex-wrap:wrap;gap:5px}
+.in span{padding:0 9px;border-radius:8px;background:#eef4f8}.in .rd{background:#c9ecd4}.in .now{background:var(--goal)}
+.vars{display:flex;flex-wrap:wrap;gap:8px}.vars span{background:#eef4f8;border-radius:10px;padding:4px 14px}.vars .now{background:var(--goal)}
+.out{min-height:58px;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 20px/1.6 Consolas,"D2Coding",monospace}
+.st{min-height:5.6em;background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.st p{margin:0}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pk button[aria-pressed=true]{background:var(--cw);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}.own label{margin:0;flex:1 1 240px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ctl label{margin:0;width:110px}
+select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:18px 0 8px}.q:first-child{border:0;padding-top:4px}
+.q .btn.ok{background:#bfe6cb;color:var(--ink)}.q .btn.x{background:var(--ccwbg);color:#a32c10}
+.q pre{margin:8px 0}.ex{min-height:1.75em}
+.big{font-size:22px}
+@media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}
+.bars{position:relative;height:236px;margin:12px 0 4px;border-bottom:3px solid #9fbccd}
+.bars div{position:absolute;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 2px;text-align:center;transition:left .4s ease,opacity .2s}
+.bars i{display:block;border-radius:8px 8px 0 0;background:#9ecbff;transition:background .2s}
+.bars b{font-size:clamp(15px,3.6vw,21px);line-height:1.3;white-space:nowrap}
+.bars .c i{background:#ffd84d}.bars .m i{background:#ff9d7a}.bars .p i{background:#c9a7ff}.bars .d i{background:#7fd19a}.bars .off{opacity:.35}
+.ix{position:relative;height:28px}.ix span{position:absolute;text-align:center;font-size:15px;color:var(--sub)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:16px}.key span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px;background:var(--k)}
+.ax{margin:10px 0 0}.ax p{margin:0 0 2px;font-size:16px;font-weight:700}.ax .rw{display:flex;flex-wrap:wrap;gap:4px;min-height:44px}
+.ax .rw>span{min-width:40px;padding:4px 8px;border-radius:9px;background:#c9ecd4;text-align:center;font-weight:700;font-size:18px;line-height:1.35}.ax .rw .now{background:var(--goal)}.ax .rw .no{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.ax .rw small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.boxes div{border:2px solid #9fbccd;border-top:0;border-radius:0 0 10px 10px;min-height:66px;padding:4px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.boxes div.now{border-color:#e0a100;background:#fff7d6}.boxes b{background:#c9ecd4;border-radius:7px;padding:0 9px;line-height:1.5}.boxes small{font-size:14px;color:var(--sub);white-space:nowrap}
+.tree{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 0}
+.sv pre{max-height:640px;overflow:auto}.sv .st{min-height:7.4em}
+.step{counter-reset:n;list-style:none;padding:0}.step li{counter-increment:n;position:relative;padding:6px 0 6px 46px;min-height:44px}.step li::before{content:counter(n);position:absolute;left:0;top:4px;width:34px;height:34px;border-radius:50%;background:var(--goal);text-align:center;font:400 20px/34px Jua,sans-serif}
+.hr{margin:0 0 10px}.hr p{margin:0;font-size:16px;font-weight:700}.hr .bx{margin:2px 0 0}.hr .bx b{height:42px;font-size:20px}
+.fact th{width:1%;white-space:nowrap;text-align:left;font-size:17px;color:var(--ink)}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;list-style:none;padding:0;margin:8px 0 18px}.sl li{margin:0}.sl a{display:block;height:100%;background:#eef6ff;border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none}.sl a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.sl b{font:400 21px/1.3 Jua,sans-serif}.sl span{display:block;font-size:16px;line-height:1.5;color:var(--sub)}
+.dv{min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
+.pile{align-self:center;width:170px;min-height:190px;border:4px solid #9fbccd;border-top:0;border-radius:0 0 16px 16px;padding:8px;display:flex;flex-direction:column-reverse;gap:5px}
+.pile div,.lane div{display:flex;align-items:center;justify-content:center;border-radius:9px;background:#c9ecd4;font-weight:700;font-size:20px;min-height:34px;position:relative}
+.pile .now,.lane .now{background:var(--goal)}.pile .new,.lane .new{animation:ds .35s ease}@keyframes ds{from{transform:translateY(-26px);opacity:.2}}.lane .new{animation-name:dl}@keyframes dl{from{transform:translateX(34px);opacity:.2}}
+.pile .tp::after{content:"← 맨 위";position:absolute;left:calc(100% + 18px);white-space:nowrap;font-size:16px;color:var(--cw)}.pw{display:flex;justify-content:center;padding-right:70px}
+.lane{border:solid #9fbccd;border-width:4px 0;padding:9px 0;display:flex;gap:4px;min-height:74px}.lane div{flex:1 1 0;max-width:64px;min-height:48px}
+.lw{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin:0 0 4px;color:var(--cw)}
+.gone{min-height:32px;margin:8px 0 0;font-size:17px}.gone b{background:var(--ccwbg);border-radius:8px;padding:2px 12px}
+.dv .bx{margin-top:62px;max-width:none}.dv .bx>div{position:relative;max-width:none}.dv .mk{position:absolute;left:0;right:0;bottom:calc(100% + 2px);font-size:15px;font-weight:700;color:var(--cw);line-height:1.2}
+.ring{display:block;width:100%;max-width:330px;margin:0 auto}
+.wd{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}.wd span{min-width:28px;text-align:center;border-radius:7px;background:#eef4f8;font:700 20px/1.6 Consolas,monospace}.wd .now{background:var(--goal)}
+.pg .dv{margin:12px 0}
+.net{display:block;width:100%;max-width:440px;margin:0 auto}.net.g{max-width:360px}.net [data-i]{cursor:pointer;outline-offset:4px}.net [data-i]:hover circle{stroke:#1668c7;stroke-width:5}
+.mat{width:auto}.mat th,.mat td{width:38px;padding:4px 6px;font-size:17px;border:1px solid var(--line)}.mat .has{background:#c9ecd4;font-weight:700}.mat .now{background:var(--goal);font-weight:700}
+.adj .rw{align-items:center;margin-bottom:4px}.adj em{font-style:normal;color:var(--sub)}
+.out{white-space:pre;overflow-x:auto;line-height:1.45}
+.own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
+.vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
+.vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.vb .tg b{box-shadow:0 0 0 4px var(--cw)}
+.lst .bx{margin:4px 0 0}.lst .tgb b{box-shadow:0 0 0 3px var(--cw)}
+.hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.yes{color:#17703a}.nope{color:#a32c10}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=365ee5d2">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=365ee5d2">C언어</a><a href="../cpp/?v=365ee5d2">C++언어</a><a href="../python/?v=365ee5d2">파이썬</a><a href="../pgzero/?v=365ee5d2">파이게임 제로</a><a href="../javascript/?v=365ee5d2">자바스크립트</a><a href="../jsgame/?v=365ee5d2">자바스크립트 게임</a><a href="../data/?v=365ee5d2" aria-current="true">자료구조</a><a href="../algo/?v=365ee5d2">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="자료구조 메뉴"><a href="../stack/?v=365ee5d2">스택</a><a href="../queue/?v=365ee5d2">큐</a><a href="../datacheck1/?v=365ee5d2" class=ck>확인문제 1</a><a href="../tree/?v=365ee5d2">트리</a><a href="../graph/?v=365ee5d2" aria-current="true">그래프</a><a href="../datacheck2/?v=365ee5d2" class=ck>확인문제 2</a><a href="../sort/?v=365ee5d2">정렬</a></nav>
+<header class="hero"><div><h1>그래프</h1><p style="margin-top:12px">그래프는 <b>점과 선</b>으로 그린 지도예요. 지하철 노선도처럼 어디와 어디가 이어져 있는지 보여 줘요.</p></div>
+<div class="hv"><svg viewBox="0 0 300 190" style="display:block;width:100%" role="img" aria-label="점 5개가 선으로 이어진 그래프"><path d="M60 50L150 30M60 50l20 90M150 30l90 50M80 140l160-60M80 140l120 20M240 80l-40 80" stroke="#9fbccd" stroke-width="5"/><g stroke="#1c2b3a" stroke-width="3"><circle cx="60" cy="50" r="22" fill="#ffd84d"/><circle cx="150" cy="30" r="22" fill="#9fdfb4"/><circle cx="240" cy="80" r="22" fill="#9ecbff"/><circle cx="80" cy="140" r="22" fill="#ffb59d"/><circle cx="200" cy="160" r="22" fill="#dccbff"/></g><g font-size="20" font-weight="700" fill="#1c2b3a" text-anchor="middle"><text x="60" y="57">1</text><text x="150" y="37">2</text><text x="240" y="87">3</text><text x="80" y="147">4</text><text x="200" y="167">5</text></g></svg></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 그래프가 뭐예요?</a><a href="#s2">2 직접 이어 보기</a><a href="#s3">3 저장하는 두 가지 방법</a><a href="#s4">4 모든 점을 찾아가는 두 가지 방법</a><a href="#s5">5 움직이는 그림과 소스코드</a><a href="#s6">6 코드 읽기</a><a href="#s7">7 틀리기 쉬운 곳</a><a href="#s8">8 퀴즈로 확인해요</a></nav>
+<section id="s1"><h2>1. 그래프가 뭐예요?</h2><p>수학 시간에 그리는 막대그래프가 아니에요! 자료구조의 그래프는 <b>무엇과 무엇이 이어져 있는지</b> 나타내요. 점은 사람이나 역, 선은 친구 사이나 길이에요.</p><div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class=l><code>정점</code></td><td class=l>점이에요. 역이나 사람을 나타내요. <b>노드</b>라고도 해요.</td></tr><tr><td class=l><code>간선</code></td><td class=l>두 점을 잇는 선이에요.</td></tr><tr><td class=l><code>이웃</code></td><td class=l>선 하나로 바로 이어진 점이에요.</td></tr><tr><td class=l><code>차수</code></td><td class=l>이웃이 몇 개인지예요.</td></tr></table></div>
+<h3>트리와 무엇이 달라요?</h3><p><a href="../tree/?v=365ee5d2">트리</a>는 길이 하나뿐이지만, 그래프는 <b>여러 길</b>이 있거나 빙 돌아올 수도 있어요. 떨어져 있는 점이 있어도 돼요. 트리도 그래프의 한 가지예요.</p>
+<div class="note"><b>한쪽으로만 가는 길도 있어요.</b><br>화살표가 있는 그래프를 <b>방향 그래프</b>라고 해요. 여기서는 양쪽으로 갈 수 있는 그래프를 배워요.</div></section>
+<section id="s2"><h2>2. 직접 이어 보기</h2><p>점 두 개를 차례대로 눌러 선을 이어요. 컴퓨터가 저장하는 모습도 함께 바뀌어요.</p><div id="p1"></div></section>
+<section id="s3"><h2>3. 저장하는 두 가지 방법</h2><div class="scroll"><table><tr><th class="l"></th><th class="l">표 (인접 행렬)</th><th class="l">이웃 목록 (인접 리스트)</th></tr><tr><td class="l"><b>모양</b></td><td class="l"><a href="../array2/?v=365ee5d2">2차원 배열</a>에 0과 1을 써요</td><td class="l">점마다 이웃의 번호만 적어요</td></tr><tr><td class="l"><b>좋은 점</b></td><td class="l">두 점이 이어졌는지 바로 알아요</td><td class="l">자리를 적게 쓰고 이웃을 빨리 봐요</td></tr><tr><td class="l"><b>언제 써요?</b></td><td class="l">점이 적을 때</td><td class="l">점이 많을 때</td></tr></table></div></section>
+<section id="s4"><h2>4. 모든 점을 찾아가는 두 가지 방법</h2><p>1번에서 출발해 선을 따라 갈 수 있는 점을 모두 찾아가요.</p><div class="two2"><div class="note" style="margin:0"><b>깊이 우선 탐색 (DFS)</b><br>한 길로 <b>끝까지</b> 가 보고, 막히면 돌아와서 다른 길로 가요. 미로를 혼자 걷는 것과 같아요. 재귀함수나 <a href="../stack/?v=365ee5d2">스택</a>을 써요.</div><div class="note" style="margin:0"><b>너비 우선 탐색 (BFS)</b><br><b>가까운 곳부터</b> 차례대로 가요. 물에 돌을 던지면 물결이 퍼지는 것과 같아요. <a href="../queue/?v=365ee5d2">큐</a>를 써요.</div></div>
+<p style="margin-top:14px">선마다 길이가 같다면, BFS로 <b>가장 짧은 거리</b>를 구할 수 있어요. 가까운 곳부터 가니까요!</p></section>
+<section id="s5"><h2>5. 움직이는 그림과 소스코드</h2><p>프로그램을 고르고 "다음"을 눌러요. 입력을 바꾸면 내가 만든 그래프로 볼 수 있어요.</p><div id="t1"></div></section>
+<section id="s6"><h2>6. 코드 읽기</h2><div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp">C++</button><button class="btn b" type="button" data-l="py">파이썬</button></div>
+<div class="onlycpp"><div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class=l><code>g[a][b] = 1</code></td><td class=l>표에서 a번 줄 b번 칸에 1을 써요. a에서 b로 갈 수 있어요.</td></tr><tr><td class=l><code>vector&lt;int&gt; g[101]</code></td><td class=l>점마다 이웃 목록을 하나씩 만들어요. vector는 늘어나는 배열이에요.</td></tr><tr><td class=l><code>g[a].push_back(b)</code></td><td class=l>a번의 이웃 목록 맨 뒤에 b를 적어요.</td></tr><tr><td class=l><code>visited[y]</code></td><td class=l>y번에 간 적이 있는지 적어 두는 표시예요. <b>이것이 없으면 빙빙 돌아요.</b></td></tr><tr><td class=l><code>dist[y] = dist[x] + 1</code></td><td class=l>y번은 x번보다 한 칸 더 멀어요.</td></tr></table></div></div>
+<div class="onlypy"><div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class=l><code>g[a][b] = 1</code></td><td class=l>표에서 a번 줄 b번 칸에 1을 써요. a에서 b로 갈 수 있어요.</td></tr><tr><td class=l><code>[[] for _ in range(n + 1)]</code></td><td class=l>점마다 빈 이웃 목록을 하나씩 만들어요. 1번부터 쓰려고 하나 더 만들어요.</td></tr><tr><td class=l><code>g[a].append(b)</code></td><td class=l>a번의 이웃 목록 맨 뒤에 b를 적어요.</td></tr><tr><td class=l><code>visited[y]</code></td><td class=l>y번에 간 적이 있는지 적어 두는 표시예요. <b>이것이 없으면 빙빙 돌아요.</b></td></tr><tr><td class=l><code>dist[y] = dist[x] + 1</code></td><td class=l>y번은 x번보다 한 칸 더 멀어요.</td></tr></table></div></div></section>
+<section id="s7"><h2>7. 틀리기 쉬운 곳</h2>
+<h3>한쪽만 적는 것</h3><p>양쪽으로 갈 수 있는 길이면 <code>g[a]</code>에도, <code>g[b]</code>에도 적어야 해요. 두 줄을 써요.</p>
+<h3>간 곳을 표시하지 않는 것</h3><p>1번에서 2번으로, 2번에서 다시 1번으로 끝없이 왔다 갔다 해요. 꼭 표시해요.</p>
+<h3>BFS에서 늦게 표시하는 것</h3><p>큐에서 꺼낼 때가 아니라 <b>넣을 때</b> 표시해요. 늦게 표시하면 같은 점이 큐에 여러 번 들어가요.</p>
+<h3>이어지지 않은 점을 잊는 것</h3><p>1번에서 갈 수 없는 점은 찾아가지 않아요. 모든 점을 보려면 아직 안 간 점마다 다시 출발해요.</p></section>
+<section id="s8"><h2>8. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../datacheck2/?v=365ee5d2">확인문제 2 풀기</a></div></section>
+</div>
+<script>
+const PY=false,CL=false;
+const $=i=>document.getElementById(i);
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가'),ro=v=>v+(/[036]$/.test(v)?'으로':'로');
+const cp=v=>Array.isArray(v)?v.map(cp):v&&typeof v==='object'?{...v}:v;
+// 파이썬에서는 글자에 따옴표를 붙여 숫자와 구별해요
+const val=x=>PY==='js'?(typeof x==='string'||x&&typeof x==='object'?show(x,1):x):PY&&typeof x==='string'?`'${x}'`:PY&&typeof x==='boolean'?(x?'True':'False'):x;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOP=CL?'#include <stdio.h>\n\n':'#include <iostream>\nusing namespace std;\n\n',inMain=c=>TOP+'int main() {\n'+c.trim().split('\n').map(x=>x&&'    '+x).join('\n')+'\n\n    return 0;\n}';
+// 입력 검사: 정수 n개, 저마다 lo부터 hi까지
+const ints=(n,lo,hi)=>t=>t.length===n&&t.every(v=>/^-?\d{1,4}$/.test(v)&&+v>=lo&&+v<=hi)?'':`${lo}부터 ${hi}까지의 정수를 ${n}개 써 주세요.`;
+const PROGS=[];
+// 프로그램을 실행하며 단계를 모아요. p.run(s, 입력)에서 s.at(코드 조각, 설명)을 부르면 한 단계가 돼요
+function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:text.trim()?text.trim().split('\n').map(l=>l.trim().split(/\s+/)):[],t=lines.flat();
+ const s={frames:[{name:'main',v:{}}],out:'',rd:0,li:0,str:null,m:{},
+  // 파이썬의 input(): 한 줄을 통째로 읽어요
+  ln(){const l=lines[this.li++];this.rd+=l.length;return l},get v(){return this.frames[this.frames.length-1].v},
+  read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
+  at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},m:{...this.m},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,cp(v)]))}))})}};
+ p.run(s,t);st.lines=lines;return st}
+function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
+ el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>${PY==='js'?'자바스크립트':PY?'파이썬':CL?'C언어':'C++'} 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl bi"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl bv"><h4>변수 상자</h4><div class="vs"></div></div><div class="bl bs"><h4></h4><div class="bx"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label><span></span><textarea spellcheck="false" autocapitalize="off"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],o=st[k-1];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  // p.addr가 있으면 상자의 주소를 적고, 포인터가 가리키는 상자에 테두리를 그려요
+  const A=p.addr||{},ptr=x=>Object.keys(A).find(k=>A[k]===x),aim=s.frames.flatMap(f=>Object.values(f.v)).map(ptr);
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const p2=x=>ptr(x)?' → '+ptr(x):'',cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''&&!PY?'no':val(p[a])!==val(x)?'now':''}${!dot&&A[a]&&aim.includes(a)?' tg':''}"><b>${x==null?'?':x===''&&!PY?'빈칸':esc(val(x))}</b><small>${dot==='['?`['${esc(a)}']`:dot+a}${p2(x)}${!dot&&A[a]?'<br>'+A[a]:''}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   // 리스트는 번호가 붙은 칸으로 그려요. m은 지금 보고 있는 칸이에요
+   const list=(a,v,p,m)=>{const row=(r,q,h)=>`<div class="bx">${r.map((x,i)=>`<div class="${val(q[i])!==val(x)?'now':'has'}${String(m)===h+i?' tgb':''}"><b>${esc(val(x))}</b><small>${h?`[${h.slice(0,-1)}]`:''}[${i}]</small></div>`).join('')}</div>`;
+    return `<div class="fr lst" style="margin-top:8px"><p>${a} ${PY==='js'?'배열':'리스트'}</p>${!v.length?'비어 있어요. []':Array.isArray(v[0])?v.map((r,i)=>row(r,p[i]||[],i+',')).join(''):row(v,p,'')}</div>`};
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>Array.isArray(v)?list(a,v,old[a]||[],s.m[a]):`<div class="fr top" style="margin-top:8px"><p>${a}${p.dict?' 딕셔너리':PY==='js'&&a!=='this'?' 객체':''}</p>${cells(v,old[a]||{},p.dict?'[':'.')}</div>`).join('');
+   return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${PY&&f.name==='main'?'함수 밖':f.name+' 함수'}</p>${box}</div>`:box}).join('');
+  q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
+  q('.out').textContent=s.out||' '};
+ // 파이썬은 input()마다 한 줄을 읽으니 줄을 나눈 모양도 맞아야 해요
+ const rows=t=>{if(!PY||p.line)return '';const n=x=>x.trim().split('\n').map(l=>l.trim().split(/\s+/).length).join(),w=p.rows?p.rows(t.trim().split(/\s+/)):n(p.inp);return n(t)===w?'':'줄을 나눈 모양을 확인해 주세요. '+p.ask};
+ const load=()=>{st=trace(p,text);k=0;q('pre code').innerHTML=p.code.split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  q('.bi').hidden=q('.own').hidden=!p.inp;q('.bv').hidden=!st.some(s=>s.frames.some(f=>Object.keys(f.v).length));el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',progs[b.dataset.k]===p));draw()};
+ const pick=x=>{p=x;text=p.inp||'';q('.err').textContent='';q('.own textarea').value=text;q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');load()};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>pick(progs[b.dataset.k]));
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.replace(/\s+$/,''),er=p.check(p.line?[t]:t.trim()?t.trim().split(/\s+/):[])||rows(t);q('.err').textContent=er;if(er)return;text=t;load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=p.code+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ pick(p)}
+// 퀴즈: [질문, 코드, 보기, 정답 번호, 설명, 점검용 입력(null이면 자동 점검 안 함)]
+let QUIZ=[];
+function quiz(Q,hint){QUIZ=Q;let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+ Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${esc(x)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. '+hint}});$('quiz').append(d)});score()}
+const opts=(a,d)=>a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
+// 스택과 큐의 단계를 모아요. s.at(표시, 설명, 노란 칸 번호들)이 한 단계예요
+function dsrun(p,inp){const st=[];let id=0;const s={L:[],A:null,on:[],marks:{},vars:{},out:'',gone:null,word:null,wi:-1,x:null,range(n){return Array.from({length:n},(_,i)=>i+1)},
+ push(v){this.L.push({v,id:id++});this.gone=null},pop(){return this.gone=this.L.pop().v},shift(){return this.gone=this.L.shift().v},top(){return this.L[this.L.length-1].v},print(t){this.out+=t},
+ at(t,h,now=[]){const {L,A,on,marks,vars,out,gone,word,wi,x}=this;st.push(JSON.parse(JSON.stringify({t,h,now,L,A,on,marks,vars,out,gone,word,wi,x})))}};p.run(s,inp);return st}
+// 그림 그리기: 스택은 접시처럼 위로, 큐는 왼쪽이 맨 앞인 줄로 그려요
+function dsdraw(view,s,old){const seen=new Set((old?old.L:[]).map(x=>x.id)),cls=(x,i)=>`${s.now.includes(i)?'now ':''}${old&&!seen.has(x.id)?'new ':''}`,gone=`<p class="gone">${s.gone==null?'':`꺼낸 것: <b>${s.gone}</b>`}</p>`;
+ if(s.x)return netdraw(view,s.x);
+ if(view==='stack')return `<div class="pw"><div class="pile" role="img" aria-label="스택, 아래부터: ${s.L.map(x=>x.v).join(', ')||'비어 있음'}">${s.L.map((x,i)=>`<div class="${cls(x,i)}${i===s.L.length-1?'tp':''}">${x.v}</div>`).join('')}</div></div>${gone}`;
+ if(view==='queue')return `<div class="lw"><span>← 맨 앞 (나가는 곳)</span><span>맨 뒤 ←</span></div><div class="lane" role="img" aria-label="큐, 앞부터: ${s.L.map(x=>x.v).join(', ')||'비어 있음'}">${s.L.map((x,i)=>`<div class="${cls(x,i)}">${x.v}</div>`).join('')}</div>${gone}`;
+ const mark=i=>Object.keys(s.marks).filter(k=>s.marks[k]===i),c=i=>s.now.includes(i)?'now':s.on[i]?'has':'no';
+ if(view==='array')return `<div class="bx">${s.A.map((v,i)=>`<div class="${c(i)}">${mark(i).length?`<span class="mk">${mark(i).join('<br>')}<br>↓</span>`:''}<b>${v}</b><small>${i}번</small></div>`).join('')}</div>`;
+ const F={now:'#ffd84d',has:'#c9ecd4',no:'#e6edf2'},n=s.A.length;return `<svg class="ring" viewBox="0 0 330 300" role="img" aria-label="동그랗게 이은 칸: ${s.A.map((v,i)=>s.on[i]?v:'빈칸').join(', ')}"><circle cx="165" cy="150" r="78" fill="none" stroke="#9fbccd" stroke-width="5" stroke-dasharray="9 8"/>${s.A.map((v,i)=>{const a=(i/n-3/8)*2*Math.PI,x=165+78*Math.cos(a),y=150+78*Math.sin(a),top=y<150;return `<rect x="${x-34}" y="${y-28}" width="68" height="56" rx="12" fill="${F[c(i)]}" stroke="#1c2b3a" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="24" font-weight="700" fill="#1c2b3a">${s.on[i]||s.now.includes(i)?v:''}</text><text x="${x+(x<165?-56:56)}" y="${y+6}" text-anchor="middle" font-size="15" fill="#4a6072">${i}번</text><text x="${x}" y="${top?y-38:y+48}" text-anchor="middle" font-size="16" font-weight="700" fill="#1668c7">${mark(i).join(', ')}</text>`}).join('')}</svg>`}
+const dslang=(()=>{let l='cpp';const fs=[];try{if(localStorage.getItem('lang')==='py')l='py'}catch(e){}const show=()=>{document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.querySelectorAll('.onlycpp,.onlypy').forEach(e=>e.hidden=!e.classList.contains('only'+l));fs.forEach(f=>f(l))};
+ return {on(f){fs.push(f)},start(){document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=b.dataset.l;try{localStorage.setItem('lang',l)}catch(e){}show()});show()}}})();
+const dslangs='<div class="btns lang" role="group" aria-label="언어 고르기" style="margin-top:0"><button class="btn b" type="button" data-l="cpp">C++</button><button class="btn b" type="button" data-l="py">파이썬</button></div>';
+function dssteps(id,P){const el=$(id),q=x=>el.querySelector(x);let p,st,k,tm=null,L='cpp',inp;el.classList.add('sv');
+ el.innerHTML=`<div class="pk" role="group" aria-label="프로그램 고르기">${P.map(p=>`<button class="btn b" type="button">${p.name}</button>`).join('')}</div><div class="st" aria-live="polite"></div><div class="btns"><button class="btn pl">저절로 보기</button><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code">${dslangs}<pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div><div><div class="wd"></div><div class="dv"></div><div class="ax vr"></div><h4 style="margin-top:12px">출력 화면</h4><div class="out"></div></div></div>
+ <form class="own"><label><span></span><input autocomplete="off" autocapitalize="off" spellcheck="false"><textarea spellcheck="false"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const box=()=>q(p.inp.includes('\n')?'.own textarea':'.own input');
+ const line=()=>{const i=p.code[L].at[st[k].t],B=q('pre');el.querySelectorAll('.ln').forEach((x,j)=>x.classList.toggle('on',i===j));const e=el.querySelectorAll('.ln')[i];if(e)B.scrollTop=e.offsetTop-B.offsetTop-B.clientHeight/2};
+ const code=()=>{q('pre code').innerHTML=p.code[L].html;line()};
+ const draw=fwd=>{const s=st[k];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;q('.dv').innerHTML=dsdraw(p.view,s,fwd?st[k-1]:null);q('.wd').innerHTML=s.word?s.word.map((c,i)=>`<span class="${i===s.wi?'now':''}">${c}</span>`).join(''):'';
+  const V=Object.entries(s.vars);q('.vr').innerHTML=V.length?`<p>변수</p><div class="vars">${V.map(([a,v])=>`<span>${a} = <b>${v}</b></span>`).join('')}</div>`:'';q('.out').textContent=s.out||' ';q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;line()};
+ const stop=()=>{clearInterval(tm);tm=null;q('.pl').textContent='저절로 보기'},load=t=>{stop();inp=t;st=dsrun(p,t);k=0;code();draw()},pick=x=>{p=x;el.querySelectorAll('.pk button').forEach((b,i)=>b.setAttribute('aria-pressed',P[i]===p));q('.own').hidden=!p.inp;q('.err').textContent='';q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');q('.own input').hidden=p.inp.includes('\n');q('.own textarea').hidden=!p.inp.includes('\n');box().value=p.inp;load(p.inp||'')};
+ el.querySelectorAll('.pk button').forEach((b,i)=>b.onclick=()=>pick(P[i]));q('.pv').onclick=()=>{stop();k--;draw()};q('.nx').onclick=()=>{stop();k++;draw(1)};q('.fs').onclick=()=>{stop();k=0;draw()};
+ q('.pl').onclick=()=>{if(tm)return stop();if(k===st.length-1){k=0;draw()}q('.pl').textContent='멈추기';tm=setInterval(()=>{if(k<st.length-1){k++;draw(1)}if(k===st.length-1)stop()},1300)};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=box().value.trim(),er=p.check?netcheck(t):'',ok=!er&&(p.check||RegExp(p.ok).test(t));if(er){q('.err').textContent=er;return}q('.err').textContent='';if(!ok){q('.err').textContent=p.ask+' 모양으로 써 주세요.';return}load(t)};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=[...el.querySelectorAll('.ln')].map(x=>x.textContent).join('\n')+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'복사했어요!':'직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ dslang.on(l=>{L=l;code()});pick(P[0])}
+// 마음대로 넣고 빼 보는 칸. 누른 단추가 어떤 명령인지 함께 보여 줘요
+function dsplay(id,kind){const el=$(id),S=kind==='stack',c=S?'s':'q',q=x=>el.querySelector(x);let L=[10,20].map((v,i)=>({v,id:i})),id2=2,L0,cmd=null,lang='cpp';el.classList.add('pg');
+ const C={push:v=>[`${c}.push(${v});`,`${c}.append(${v})`],pop:()=>[`${c}.pop();`,S?'s.pop()':'q.popleft()'],see:()=>[S?'cout << s.top();':'cout << q.front();',S?'print(s[-1])':'print(q[0])'],size:()=>[`cout << ${c}.size();`,`print(len(${c}))`],empty:()=>[`if (${c}.empty()) ...`,`if not ${c}: ...`]};
+ el.innerHTML=`<div class="ctl"><label>넣을 숫자<input inputmode="numeric" value="30" maxlength="3"></label><button class="btn" data-c="push">넣기</button><button class="btn" data-c="pop">빼기</button><button class="btn b" data-c="see">${S?'맨 위 보기':'맨 앞 보기'}</button><button class="btn b" data-c="size">몇 개예요?</button><button class="btn b" data-c="empty">비었나요?</button></div>${dslangs}<pre><code></code></pre><div class="dv"></div><div class="st" aria-live="polite" style="min-height:5em"></div>`;
+ const code=()=>q('pre code').textContent=cmd?cmd[lang==='py'?1:0]:(lang==='py'?'# ':'// ')+'단추를 누르면 명령이 여기에 나와요',draw=(h,now=[],gone=null)=>{q('.dv').innerHTML=dsdraw(kind,{L,now,gone},L0);L0={L:[...L]};q('.st').innerHTML=`<p>${h}</p>`;code()};
+ const go={push(){const t=q('input').value.trim();if(!/^\d{1,3}$/.test(t))return draw('0부터 999까지의 숫자를 써 주세요.');if(L.length>=6){cmd=null;return draw('그림에는 6개까지만 그려요. 먼저 빼 보세요. 진짜 프로그램에서는 더 많이 넣을 수 있어요.')}cmd=C.push(+t);L.push({v:+t,id:id2++});draw(`${eul(+t)} ${S?'맨 위에 쌓았어요.':'맨 뒤에 세웠어요.'}`,[L.length-1]);q('input').value=(+t+10)%1000},
+  pop(){cmd=C.pop();if(!L.length)return draw('<b>비어 있어서 뺄 수 없어요!</b> 진짜 프로그램에서는 오류가 나요. 빼기 전에 비었는지 꼭 확인해요.');const x=(S?L.pop():L.shift()).v;draw(`${S?'맨 위':'맨 앞'}의 ${eul(x)} 뺐어요.`,[],x)},
+  see(){cmd=C.see();if(!L.length)return draw('<b>비어 있어서 볼 것이 없어요!</b> 진짜 프로그램에서는 오류가 나요.');const i=S?L.length-1:0;draw(`${S?'맨 위':'맨 앞'}의 값은 <b>${L[i].v}</b>. 보기만 해서 그대로 남아 있어요.`,[i])},
+  size(){cmd=C.size();draw(`지금 <b>${L.length}개</b>가 들어 있어요.`)},empty(){cmd=C.empty();draw(L.length?'비어 있지 않아요. <b>거짓</b>이에요.':'비어 있어요. <b>참</b>이에요.')}};
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go[b.dataset.c]());dslang.on(l=>{lang=l;code()});draw(S?'10을 먼저, 20을 나중에 넣어 두었어요. 단추를 눌러 보세요.':'10이 먼저, 20이 나중에 줄을 섰어요. 단추를 눌러 보세요.')}
+// 트리: x번의 아래는 2x번과 2x+1번이에요. 그래프: 점을 동그랗게 놓고 선으로 이어요
+const NODE=(x,y,v,c,t,ex='')=>`<g${ex}><circle cx="${x}" cy="${y}" r="23" fill="${c}" stroke="#1c2b3a" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#1c2b3a">${v}</text></g>${t==null?'':`<text x="${x}" y="${y+42}" text-anchor="middle" font-size="16" font-weight="700" fill="#1668c7">${t}</text>`}`;
+const COL=(X,i)=>i===X.cur?'#ffd84d':(X.done||[]).includes(i)?'#9fdfb4':(X.stack||[]).includes(i)?'#dccbff':'#fff';
+function treesvg(X,ex=()=>''){const D=Math.floor(Math.log2(X.n)),W=D<3?340:408,P=i=>{const d=Math.floor(Math.log2(i));return [W*(i-2**d+.5)/2**d,32+82*d]};let h='';
+ for(let i=2;i<=X.n;i++){const [a,b]=P(i),[c,d]=P(i>>1);h+=`<path d="M${a} ${b}L${c} ${d}" stroke="#9fbccd" stroke-width="4"/>`}
+ for(let i=1;i<=X.n;i++){const [a,b]=P(i);h+=NODE(a,b,X.val?X.val[i]:i,COL(X,i),X.tag&&X.tag[i],ex(i))}return `<svg class="net" viewBox="0 0 ${W} ${82*D+(X.tag?82:64)}" role="img" aria-label="칸이 ${X.n}개인 트리">${h}</svg>`}
+function graphsvg(X,ex=()=>''){const P=i=>{const a=((i-1)/X.n-.25)*2*Math.PI;return [180+118*Math.cos(a),148+108*Math.sin(a)]};let h='';
+ for(const [a,b] of X.e){const [p,q]=P(a),[r,s]=P(b),on=X.to&&(X.to[0]===a&&X.to[1]===b||X.to[0]===b&&X.to[1]===a);h+=`<path d="M${p} ${q}L${r} ${s}" stroke="${on?'#ff8a5c':'#9fbccd'}" stroke-width="${on?8:4}"/>`}
+ for(let i=1;i<=X.n;i++){const [a,b]=P(i);h+=NODE(a,b,i,COL(X,i),null,ex(i));if(X.tag&&X.tag[i]!=null)h+=`<g><rect x="${a+12}" y="${b-40}" width="32" height="25" rx="8" fill="#1668c7"/><text x="${a+28}" y="${b-21}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${X.tag[i]}</text></g>`}
+ return `<svg class="net g" viewBox="0 0 360 300" role="img" aria-label="점 ${X.n}개, 선 ${X.e.length}개인 그래프">${h}</svg>`}
+function netdraw(view,X){const chip=(a,e)=>`<div class="rw">${a.map(x=>`<span>${x}</span>`).join('')||`<span class="no">${e}</span>`}</div>`;let h=view==='tree'?treesvg(X):graphsvg(X);
+ if(view==='tree'||X.stack||X.q)h+=`<p class="key"><span style="--k:#ffd84d">지금 있는 곳</span>${X.stack?`<span style="--k:#dccbff">${X.val?'지나온 곳':'돌아올 곳'}</span>`:''}<span style="--k:#9fdfb4">${X.val?'찾은 곳':X.tag&&view==='graph'?'거리를 아는 곳':X.tag?'높이를 아는 곳':view==='tree'?'출력한 곳':'표시한 곳'}</span></p>`;
+ if(X.q)h+=`<div class="ax"><p>큐 (왼쪽이 맨 앞)</p>${chip(X.q,'비어 있어요')}</div>`;
+ if(X.stack&&view==='graph')h+=`<div class="ax"><p>들어온 길</p>${chip(X.stack,'없어요')}</div>`;
+ return h+netside(X)}
+const netside=X=>(X.mat?`<div class="ax"><p>표 g</p><table class="mat"><tr><th></th>${X.mat.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr>${X.mat.map((r,i)=>`<tr><th>${i+1}</th>${r.map((v,j)=>`<td class="${X.cell&&X.cell[0]===i+1&&X.cell[1]===j+1||X.row===i+1?'now':v?'has':''}">${v}</td>`).join('')}</tr>`).join('')}</table></div>`:'')
+ +(X.adj?`<div class="ax adj"><p>이웃 목록 g</p>${X.adj.map((r,i)=>`<div class="rw"><span class="${X.row===i+1?'now':'no'}">${i+1}번</span>→${r.map(v=>`<span>${v}</span>`).join('')||'<em>없어요</em>'}</div>`).join('')}</div>`:'');
+// 그래프 입력 검사
+function netcheck(t){const L=t.split('\n').map(l=>l.trim().split(/\s+/));if(L.some(l=>l.length!==2||l.some(v=>!/^\d{1,2}$/.test(v))))return '한 줄에 숫자를 두 개씩 써 주세요.';const [[n,m],...E]=L.map(l=>l.map(Number));if(n<2||n>6)return '점의 수는 2부터 6까지예요.';if(m<1||m!==E.length)return `첫 줄에 선이 ${m}개라고 썼는데 아래에는 ${E.length}개가 있어요.${m<1?' 선은 1개보다 많아야 해요.':''}`;
+ const S=new Set();for(const [a,b] of E){if(a<1||b<1||a>n||b>n)return `점의 번호는 1부터 ${n}까지예요.`;if(a===b)return '같은 점끼리는 잇지 않아요.';const k=Math.min(a,b)+' '+Math.max(a,b);if(S.has(k))return `${k} 선을 두 번 썼어요.`;S.add(k)}return ''}
+// 눌러 보기
+const pick=(el,f)=>el.querySelectorAll('[data-i]').forEach(g=>{g.onclick=()=>f(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(+g.dataset.i)}}});
+const btn=i=>` data-i="${i}" role="button" tabindex="0" aria-label="${i}번"`;
+function treeplay(id){const el=$(id),n=9,go=(x,foc)=>{const up=x>1?x>>1:0,ch=[x*2,x*2+1].filter(i=>i<=n),d=Math.floor(Math.log2(x));el.innerHTML=treesvg({n,cur:x,done:ch,stack:up?[up]:[]},btn)+`<p class="key"><span style="--k:#ffd84d">누른 칸</span><span style="--k:#dccbff">부모</span><span style="--k:#9fdfb4">자식</span></p><div class="st" aria-live="polite"><p><b>${x}번</b> ${x===1?'<b>뿌리</b>예요. 부모가 없어요.':`부모는 ${up}번이에요.`}</p><p>${ch.length?`자식은 ${ch.join('번과 ')}번이에요.`:'자식이 없어서 <b>잎</b>이에요.'} 깊이는 ${d}예요.</p></div>`;pick(el,i=>go(i,1));if(foc)el.querySelector(`[data-i="${x}"]`).focus({preventScroll:true})};go(2)}
+function graphplay(id){const el=$(id),X={n:5,e:[[1,2],[1,3],[2,4]],cur:0,done:[]};const draw=(h,foc)=>{X.mat=Array.from({length:5},()=>Array(5).fill(0));X.adj=Array.from({length:5},()=>[]);X.e.forEach(([a,b])=>{X.mat[a-1][b-1]=X.mat[b-1][a-1]=1;X.adj[a-1].push(b);X.adj[b-1].push(a)});X.row=X.cur;
+ el.innerHTML=`<div class="two2"><div>${graphsvg(X,btn)}<div class="btns"><button class="btn b" type="button">선 모두 지우기</button></div></div><div>${netside(X)}</div></div><div class="st" aria-live="polite" style="min-height:5em"><p>${h}</p></div>`;pick(el,go);el.querySelector('button').onclick=()=>{X.e=[];X.cur=0;draw('선을 모두 지웠어요. 점 두 개를 차례대로 눌러 이어 보세요.')};if(foc)el.querySelector(`[data-i="${foc}"]`).focus({preventScroll:true})};
+ const go=i=>{const c=X.cur;if(!c){X.cur=i;const k=X.e.filter(e=>e.includes(i)).length;return draw(`${i}번을 골랐어요. 지금은 점 <b>${k}개</b>와 이어져 있어요. 이을 점을 하나 더 눌러요.`,i)}X.cur=0;if(c===i)return draw('고른 것을 취소했어요.',i);const at=X.e.findIndex(e=>e.includes(c)&&e.includes(i));if(at>=0){X.e.splice(at,1);draw(`${J(c,'과','와')} ${i} 사이의 선을 <b>지웠어요.</b> 표의 1이 0으로 바뀌었어요.`,i)}else{X.e.push([c,i]);draw(`${J(c,'과','와')} ${eul(i)} <b>이었어요.</b> 표의 두 칸이 1로 바뀌었어요.`,i)}};draw('점 두 개를 차례대로 누르면 선이 생겨요. 이미 이어진 두 점을 누르면 선이 지워져요.')}
+graphplay('p1');
+dssteps('t1',[{"name": "표로 저장하기", "view": "graph", "inp": "5 5\n1 2\n1 3\n2 4\n3 4\n4 5", "ask": "첫 줄에 점의 수(2부터 6까지)와 선의 수, 다음 줄부터 이어진 두 점", "check": "graph", "ok": "", "code": {"cpp": {"html": "<span class=\"ln\">#include &lt;iostream&gt;<\/span><span class=\"ln\">using namespace std;<\/span><span class=\"ln\"><\/span><span class=\"ln\">int g[101][101];<\/span><span class=\"ln\"><\/span><span class=\"ln\">int main() {<\/span><span class=\"ln\">    int n, m;<\/span><span class=\"ln\">    cin &gt;&gt; n &gt;&gt; m;<\/span><span class=\"ln\">    for (int i = 0; i &lt; m; i++) {<\/span><span class=\"ln\">        int a, b;<\/span><span class=\"ln\">        cin &gt;&gt; a &gt;&gt; b;<\/span><span class=\"ln\">        g[a][b] = 1;<\/span><span class=\"ln\">        g[b][a] = 1;<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    for (int i = 1; i &lt;= n; i++) {<\/span><span class=\"ln\">        for (int j = 1; j &lt;= n; j++) cout &lt;&lt; g[i][j] &lt;&lt; \" \";<\/span><span class=\"ln\">        cout &lt;&lt; \"\\n\";<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    return 0;<\/span><span class=\"ln\">}<\/span>", "at": {"i": 7, "a": 10, "b": 11, "c": 12, "o": 15}}, "py": {"html": "<span class=\"ln\">n, m = map(int, input().split())<\/span><span class=\"ln\">g = [[0] * (n + 1) for _ in range(n + 1)]<\/span><span class=\"ln\">for i in range(m):<\/span><span class=\"ln\">    a, b = map(int, input().split())<\/span><span class=\"ln\">    g[a][b] = 1<\/span><span class=\"ln\">    g[b][a] = 1<\/span><span class=\"ln\">for i in range(1, n + 1):<\/span><span class=\"ln\">    print(*g[i][1:])<\/span>", "at": {"i": 0, "a": 3, "b": 4, "c": 5, "o": 7}}},run:(s,inp)=>{
+const [[n],...E]=inp.split('\n').map(l=>l.trim().split(/\s+/).map(Number)),X=s.x={n,e:[],mat:Array.from({length:n},()=>Array(n).fill(0)),cur:0,done:[]};s.at('i',`점이 ${n}개, 선이 ${E.length}개예요. 표를 모두 0으로 준비해요. <b>0은 이어지지 않았다</b>는 뜻이에요.`);
+for(const [a,b] of E){s.vars={a,b};X.e.push([a,b]);X.to=[a,b];s.at('a',`${J(a,'과','와')} ${iga(b)} 이어져 있어요.`);X.mat[a-1][b-1]=1;X.cell=[a,b];s.at('b',`${a}번 줄 ${b}번 칸에 <b>1</b>을 써요.`);X.mat[b-1][a-1]=1;X.cell=[b,a];s.at('c',`거꾸로도 갈 수 있으니 ${b}번 줄 ${a}번 칸에도 <b>1</b>을 써요.`)}
+X.to=X.cell=null;s.vars={};for(let i=1;i<=n;i++){X.cur=i;X.row=i;s.print(X.mat[i-1].join(' ')+'\n');const k=X.mat[i-1].filter(Boolean).length;s.at('o',`${i}번 줄을 출력해요. 1이 ${k}개니까 ${i}번은 점 <b>${k}개</b>와 이어져 있어요.`)}
+}},
+{"name": "이웃 목록으로 저장하기", "view": "graph", "inp": "5 5\n1 2\n1 3\n2 4\n3 4\n4 5", "ask": "첫 줄에 점의 수(2부터 6까지)와 선의 수, 다음 줄부터 이어진 두 점", "check": "graph", "ok": "", "code": {"cpp": {"html": "<span class=\"ln\">#include &lt;iostream&gt;<\/span><span class=\"ln\">#include &lt;vector&gt;<\/span><span class=\"ln\">using namespace std;<\/span><span class=\"ln\"><\/span><span class=\"ln\">vector&lt;int&gt; g[101];<\/span><span class=\"ln\"><\/span><span class=\"ln\">int main() {<\/span><span class=\"ln\">    int n, m;<\/span><span class=\"ln\">    cin &gt;&gt; n &gt;&gt; m;<\/span><span class=\"ln\">    for (int i = 0; i &lt; m; i++) {<\/span><span class=\"ln\">        int a, b;<\/span><span class=\"ln\">        cin &gt;&gt; a &gt;&gt; b;<\/span><span class=\"ln\">        g[a].push_back(b);<\/span><span class=\"ln\">        g[b].push_back(a);<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    for (int i = 1; i &lt;= n; i++) {<\/span><span class=\"ln\">        cout &lt;&lt; i &lt;&lt; \" : \";<\/span><span class=\"ln\">        for (int k = 0; k &lt; (int)g[i].size(); k++) cout &lt;&lt; g[i][k] &lt;&lt; \" \";<\/span><span class=\"ln\">        cout &lt;&lt; \"\\n\";<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    return 0;<\/span><span class=\"ln\">}<\/span>", "at": {"i": 8, "a": 11, "b": 12, "c": 13, "o": 16}}, "py": {"html": "<span class=\"ln\">n, m = map(int, input().split())<\/span><span class=\"ln\">g = [[] for _ in range(n + 1)]<\/span><span class=\"ln\">for i in range(m):<\/span><span class=\"ln\">    a, b = map(int, input().split())<\/span><span class=\"ln\">    g[a].append(b)<\/span><span class=\"ln\">    g[b].append(a)<\/span><span class=\"ln\">for i in range(1, n + 1):<\/span><span class=\"ln\">    print(i, \":\", *g[i])<\/span>", "at": {"i": 0, "a": 3, "b": 4, "c": 5, "o": 7}}},run:(s,inp)=>{
+const [[n],...E]=inp.split('\n').map(l=>l.trim().split(/\s+/).map(Number)),X=s.x={n,e:[],adj:Array.from({length:n},()=>[]),cur:0,done:[]};s.at('i',`점이 ${n}개, 선이 ${E.length}개예요. 점마다 <b>이웃을 적을 목록</b>을 준비해요.`);
+for(const [a,b] of E){s.vars={a,b};X.e.push([a,b]);X.to=[a,b];X.row=0;s.at('a',`${J(a,'과','와')} ${iga(b)} 이어져 있어요.`);X.adj[a-1].push(b);X.row=a;s.at('b',`${a}번의 목록에 이웃 <b>${eul(b)}</b> 적어요.`);X.adj[b-1].push(a);X.row=b;s.at('c',`${b}번의 목록에 이웃 <b>${eul(a)}</b> 적어요.`)}
+X.to=null;s.vars={};for(let i=1;i<=n;i++){X.cur=X.row=i;s.print(i+' : '+X.adj[i-1].join(' ')+'\n');s.at('o',`${i}번의 이웃을 출력해요. ${X.adj[i-1].length?`이웃은 ${X.adj[i-1].join(', ')}번이에요.`:'이웃이 없어요.'}`)}
+}},
+{"name": "깊이 우선 탐색 (DFS)", "view": "graph", "inp": "5 5\n1 2\n1 3\n2 4\n3 4\n4 5", "ask": "첫 줄에 점의 수(2부터 6까지)와 선의 수, 다음 줄부터 이어진 두 점", "check": "graph", "ok": "", "code": {"cpp": {"html": "<span class=\"ln\">#include &lt;iostream&gt;<\/span><span class=\"ln\">#include &lt;vector&gt;<\/span><span class=\"ln\">using namespace std;<\/span><span class=\"ln\"><\/span><span class=\"ln\">int n, m;<\/span><span class=\"ln\">vector&lt;int&gt; g[101];<\/span><span class=\"ln\">bool visited[101];<\/span><span class=\"ln\"><\/span><span class=\"ln\">void dfs(int x) {<\/span><span class=\"ln\">    visited[x] = true;<\/span><span class=\"ln\">    cout &lt;&lt; x &lt;&lt; \" \";<\/span><span class=\"ln\">    for (int k = 0; k &lt; (int)g[x].size(); k++) {<\/span><span class=\"ln\">        int y = g[x][k];<\/span><span class=\"ln\">        if (!visited[y]) dfs(y);<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">}<\/span><span class=\"ln\"><\/span><span class=\"ln\">int main() {<\/span><span class=\"ln\">    cin &gt;&gt; n &gt;&gt; m;<\/span><span class=\"ln\">    for (int i = 0; i &lt; m; i++) {<\/span><span class=\"ln\">        int a, b;<\/span><span class=\"ln\">        cin &gt;&gt; a &gt;&gt; b;<\/span><span class=\"ln\">        g[a].push_back(b);<\/span><span class=\"ln\">        g[b].push_back(a);<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    dfs(1);<\/span><span class=\"ln\">    return 0;<\/span><span class=\"ln\">}<\/span>", "at": {"v": 9, "o": 10, "z": 11, "y": 12, "d": 13, "i": 18, "g": 22, "s": 25}}, "py": {"html": "<span class=\"ln\">def dfs(x):<\/span><span class=\"ln\">    visited[x] = True<\/span><span class=\"ln\">    print(x, end=\" \")<\/span><span class=\"ln\">    for y in g[x]:<\/span><span class=\"ln\">        if not visited[y]:<\/span><span class=\"ln\">            dfs(y)<\/span><span class=\"ln\"><\/span><span class=\"ln\">n, m = map(int, input().split())<\/span><span class=\"ln\">g = [[] for _ in range(n + 1)]<\/span><span class=\"ln\">for i in range(m):<\/span><span class=\"ln\">    a, b = map(int, input().split())<\/span><span class=\"ln\">    g[a].append(b)<\/span><span class=\"ln\">    g[b].append(a)<\/span><span class=\"ln\">visited = [False] * (n + 1)<\/span><span class=\"ln\">dfs(1)<\/span>", "at": {"v": 1, "o": 2, "z": 3, "y": 3, "d": 5, "i": 7, "g": 11, "s": 14}}},run:(s,inp)=>{
+const [[n],...E]=inp.split('\n').map(l=>l.trim().split(/\s+/).map(Number)),X=s.x={n,e:[],cur:0,stack:[],done:[]},g=Array.from({length:n+1},()=>[]);E.forEach(([a,b])=>{g[a].push(b);g[b].push(a)});s.at('i',`점이 ${n}개, 선이 ${E.length}개예요.`);X.e=E;s.at('g','이웃 목록에 선을 모두 적었어요. 이제 <b>1번</b>에서 출발해요.');s.at('s','dfs(1)을 불러요.');
+const f=x=>{X.stack.push(x);X.cur=x;X.to=null;s.vars={x};X.done.push(x);s.at('v',`${x}번에 왔어요. <b>왔다고 표시</b>해요.`);s.print(x+' ');s.at('o',`${x}번을 출력해요.`);for(const y of g[x]){const no=X.done.includes(y);X.cur=x;X.to=[x,y];s.vars={x,y};s.at('y',`${x}번의 이웃 ${y}번을 봐요. ${no?'이미 간 곳이에요. 지나가요.':'아직 안 갔어요!'}`);if(!no){s.at('d',`<b>${y}번으로 바로 들어가요.</b>`);f(y)}}X.cur=x;X.to=null;s.vars={x};X.stack.pop();s.at('z',`${x}번에서 더 갈 곳이 없어요. ${X.stack.length?`<b>${X.stack[X.stack.length-1]}번으로 돌아가요.</b>`:'모두 끝났어요!'}`)};f(1);
+}},
+{"name": "너비 우선 탐색 (BFS)", "view": "graph", "inp": "5 5\n1 2\n1 3\n2 4\n3 4\n4 5", "ask": "첫 줄에 점의 수(2부터 6까지)와 선의 수, 다음 줄부터 이어진 두 점", "check": "graph", "ok": "", "code": {"cpp": {"html": "<span class=\"ln\">#include &lt;iostream&gt;<\/span><span class=\"ln\">#include &lt;queue&gt;<\/span><span class=\"ln\">#include &lt;vector&gt;<\/span><span class=\"ln\">using namespace std;<\/span><span class=\"ln\"><\/span><span class=\"ln\">int n, m;<\/span><span class=\"ln\">vector&lt;int&gt; g[101];<\/span><span class=\"ln\">bool visited[101];<\/span><span class=\"ln\"><\/span><span class=\"ln\">int main() {<\/span><span class=\"ln\">    cin &gt;&gt; n &gt;&gt; m;<\/span><span class=\"ln\">    for (int i = 0; i &lt; m; i++) {<\/span><span class=\"ln\">        int a, b;<\/span><span class=\"ln\">        cin &gt;&gt; a &gt;&gt; b;<\/span><span class=\"ln\">        g[a].push_back(b);<\/span><span class=\"ln\">        g[b].push_back(a);<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    queue&lt;int&gt; q;<\/span><span class=\"ln\">    visited[1] = true;<\/span><span class=\"ln\">    q.push(1);<\/span><span class=\"ln\">    while (!q.empty()) {<\/span><span class=\"ln\">        int x = q.front();<\/span><span class=\"ln\">        q.pop();<\/span><span class=\"ln\">        cout &lt;&lt; x &lt;&lt; \" \";<\/span><span class=\"ln\">        for (int k = 0; k &lt; (int)g[x].size(); k++) {<\/span><span class=\"ln\">            int y = g[x][k];<\/span><span class=\"ln\">            if (!visited[y]) {<\/span><span class=\"ln\">                visited[y] = true;<\/span><span class=\"ln\">                q.push(y);<\/span><span class=\"ln\">            }<\/span><span class=\"ln\">        }<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    return 0;<\/span><span class=\"ln\">}<\/span>", "at": {"i": 10, "g": 14, "s": 19, "z": 20, "f": 21, "o": 23, "y": 25, "d": 28}}, "py": {"html": "<span class=\"ln\">from collections import deque<\/span><span class=\"ln\"><\/span><span class=\"ln\">n, m = map(int, input().split())<\/span><span class=\"ln\">g = [[] for _ in range(n + 1)]<\/span><span class=\"ln\">for i in range(m):<\/span><span class=\"ln\">    a, b = map(int, input().split())<\/span><span class=\"ln\">    g[a].append(b)<\/span><span class=\"ln\">    g[b].append(a)<\/span><span class=\"ln\">visited = [False] * (n + 1)<\/span><span class=\"ln\">q = deque()<\/span><span class=\"ln\">visited[1] = True<\/span><span class=\"ln\">q.append(1)<\/span><span class=\"ln\">while q:<\/span><span class=\"ln\">    x = q.popleft()<\/span><span class=\"ln\">    print(x, end=\" \")<\/span><span class=\"ln\">    for y in g[x]:<\/span><span class=\"ln\">        if not visited[y]:<\/span><span class=\"ln\">            visited[y] = True<\/span><span class=\"ln\">            q.append(y)<\/span>", "at": {"i": 2, "g": 6, "s": 11, "z": 12, "f": 13, "o": 14, "y": 15, "d": 18}}},run:(s,inp)=>{
+const [[n],...E]=inp.split('\n').map(l=>l.trim().split(/\s+/).map(Number)),X=s.x={n,e:[],cur:0,done:[],q:[]},g=Array.from({length:n+1},()=>[]);E.forEach(([a,b])=>{g[a].push(b);g[b].push(a)});s.at('i',`점이 ${n}개, 선이 ${E.length}개예요.`);X.e=E;s.at('g','이웃 목록에 선을 모두 적었어요. 이제 <b>1번</b>에서 출발해요.');X.done.push(1);X.q.push(1);s.at('s','1번을 갔다고 표시하고 큐에 넣어요.');
+while(X.q.length){X.cur=0;X.to=null;s.vars={};s.at('z',`큐에 ${X.q.length}개가 있어요. 계속해요.`);const x=X.q.shift();X.cur=x;s.vars={x};s.at('f',`큐의 맨 앞에서 <b>${x}번</b>을 꺼내요.`);s.print(x+' ');s.at('o',`${x}번을 출력해요.`);
+ for(const y of g[x]){const no=X.done.includes(y);X.to=[x,y];s.vars={x,y};s.at('y',`${x}번의 이웃 ${y}번을 봐요. ${no?'이미 표시한 곳이에요. 지나가요.':'아직 안 간 곳이에요!'}`);if(!no){X.done.push(y);X.q.push(y);s.at('d',`${y}번을 표시하고 큐의 <b>맨 뒤에</b> 넣어요.`)}}}
+X.cur=0;X.to=null;s.vars={};s.at('z','큐가 비었어요. 갈 수 있는 곳을 모두 갔어요!');
+}},
+{"name": "가장 짧은 거리", "view": "graph", "inp": "5 5\n1 2\n1 3\n2 4\n3 4\n4 5", "ask": "첫 줄에 점의 수(2부터 6까지)와 선의 수, 다음 줄부터 이어진 두 점", "check": "graph", "ok": "", "code": {"cpp": {"html": "<span class=\"ln\">#include &lt;iostream&gt;<\/span><span class=\"ln\">#include &lt;queue&gt;<\/span><span class=\"ln\">#include &lt;vector&gt;<\/span><span class=\"ln\">using namespace std;<\/span><span class=\"ln\"><\/span><span class=\"ln\">int n, m;<\/span><span class=\"ln\">vector&lt;int&gt; g[101];<\/span><span class=\"ln\">int dist[101];<\/span><span class=\"ln\"><\/span><span class=\"ln\">int main() {<\/span><span class=\"ln\">    cin &gt;&gt; n &gt;&gt; m;<\/span><span class=\"ln\">    for (int i = 0; i &lt; m; i++) {<\/span><span class=\"ln\">        int a, b;<\/span><span class=\"ln\">        cin &gt;&gt; a &gt;&gt; b;<\/span><span class=\"ln\">        g[a].push_back(b);<\/span><span class=\"ln\">        g[b].push_back(a);<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    for (int i = 1; i &lt;= n; i++) dist[i] = -1;<\/span><span class=\"ln\">    queue&lt;int&gt; q;<\/span><span class=\"ln\">    dist[1] = 0;<\/span><span class=\"ln\">    q.push(1);<\/span><span class=\"ln\">    while (!q.empty()) {<\/span><span class=\"ln\">        int x = q.front();<\/span><span class=\"ln\">        q.pop();<\/span><span class=\"ln\">        for (int k = 0; k &lt; (int)g[x].size(); k++) {<\/span><span class=\"ln\">            int y = g[x][k];<\/span><span class=\"ln\">            if (dist[y] == -1) {<\/span><span class=\"ln\">                dist[y] = dist[x] + 1;<\/span><span class=\"ln\">                q.push(y);<\/span><span class=\"ln\">            }<\/span><span class=\"ln\">        }<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    for (int i = 1; i &lt;= n; i++) cout &lt;&lt; dist[i] &lt;&lt; \" \";<\/span><span class=\"ln\">    return 0;<\/span><span class=\"ln\">}<\/span>", "at": {"i": 10, "g": 14, "t": 17, "s": 20, "z": 21, "f": 22, "y": 25, "w": 27, "d": 28, "o": 32}}, "py": {"html": "<span class=\"ln\">from collections import deque<\/span><span class=\"ln\"><\/span><span class=\"ln\">n, m = map(int, input().split())<\/span><span class=\"ln\">g = [[] for _ in range(n + 1)]<\/span><span class=\"ln\">for i in range(m):<\/span><span class=\"ln\">    a, b = map(int, input().split())<\/span><span class=\"ln\">    g[a].append(b)<\/span><span class=\"ln\">    g[b].append(a)<\/span><span class=\"ln\">dist = [-1] * (n + 1)<\/span><span class=\"ln\">q = deque()<\/span><span class=\"ln\">dist[1] = 0<\/span><span class=\"ln\">q.append(1)<\/span><span class=\"ln\">while q:<\/span><span class=\"ln\">    x = q.popleft()<\/span><span class=\"ln\">    for y in g[x]:<\/span><span class=\"ln\">        if dist[y] == -1:<\/span><span class=\"ln\">            dist[y] = dist[x] + 1<\/span><span class=\"ln\">            q.append(y)<\/span><span class=\"ln\">print(*dist[1:])<\/span>", "at": {"i": 2, "g": 6, "t": 8, "s": 11, "z": 12, "f": 13, "y": 14, "w": 16, "d": 17, "o": 18}}},run:(s,inp)=>{
+const [[n],...E]=inp.split('\n').map(l=>l.trim().split(/\s+/).map(Number)),X=s.x={n,e:[],cur:0,done:[],q:[],tag:{}},g=Array.from({length:n+1},()=>[]);E.forEach(([a,b])=>{g[a].push(b);g[b].push(a)});s.at('i',`점이 ${n}개, 선이 ${E.length}개예요.`);X.e=E;s.at('g','이웃 목록에 선을 모두 적었어요. 이제 <b>1번</b>에서 출발해요.');for(let i=1;i<=n;i++)X.tag[i]='-1';s.at('t','거리를 모두 <b>-1</b>로 적어 둬요. "아직 모른다"는 뜻이에요.');X.tag[1]=0;X.done.push(1);X.q.push(1);s.at('s','1번의 거리를 <b>0</b>으로 적고 큐에 넣어요.');
+while(X.q.length){X.cur=0;X.to=null;s.vars={};s.at('z',`큐에 ${X.q.length}개가 있어요. 계속해요.`);const x=X.q.shift();X.cur=x;s.vars={x};s.at('f',`큐의 맨 앞에서 <b>${x}번</b>을 꺼내요.`);
+ for(const y of g[x]){const no=X.done.includes(y);X.to=[x,y];s.vars={x,y};s.at('y',`${x}번의 이웃 ${y}번을 봐요. ${no?'이미 거리를 알아요. 지나가요.':'아직 거리를 몰라요!'}`);if(!no){X.done.push(y);X.tag[y]=X.tag[x]+1;s.at('w',`${x}번보다 한 칸 더 가요. ${y}번까지의 거리는 ${X.tag[x]} + 1 = <b>${X.tag[y]}</b>`);X.q.push(y);s.at('d',`${y}번을 큐의 <b>맨 뒤에</b> 넣어요.`)}}}
+X.cur=0;X.to=null;s.vars={};s.at('z','큐가 비었어요. 거리를 모두 구했어요!');s.print(s.range(n).map(i=>X.tag[i]).join(' '));s.at('o',`1번부터 ${n}번까지의 거리를 차례대로 출력해요.${s.range(n).some(i=>X.tag[i]==='-1')?' -1은 갈 수 없는 곳이에요.':''}`);
+}}]);
+dslang.start();
+
+quiz([
+['자료구조의 그래프와 가장 닮은 것은?','점과 선으로 이어져 있어요',['막대그래프','지하철 노선도','쌓아 둔 접시'],1,'역은 점, 역 사이의 길은 선이에요.',null],
+['2번의 이웃은 모두 몇 개일까요?','이어진 두 점\n1 2\n2 3\n2 4\n3 4',['2개','3개','4개'],1,'1번, 3번, 4번과 이어져 있어요.',null],
+['너비 우선 탐색(BFS)이 쓰는 자료구조는?','가까운 곳부터 차례대로',['큐','스택','정렬'],0,'먼저 찾은 점부터 가야 하니 큐를 써요.',null],
+['간 곳을 표시하지 않으면 어떻게 될까요?','visited[y]',['더 빨라진다','같은 곳을 끝없이 돈다','아무 일도 없다'],1,'이웃끼리 서로 왔다 갔다 하며 끝나지 않아요.',null],
+['1번에서 5번까지 가장 짧은 거리는?','이어진 두 점\n1 2\n2 3\n3 5\n1 4\n4 5',['2','3','5'],0,'1 → 4 → 5로 가면 선을 2번만 지나요.',null]],'종이에 점과 선을 그려 보세요.');
+</script></body></html>

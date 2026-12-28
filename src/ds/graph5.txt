@@ -1,0 +1,66 @@
+NAME: 가장 짧은 거리
+VIEW: graph
+INP: 5 5\n1 2\n1 3\n2 4\n3 4\n4 5
+ASK: 첫 줄에 점의 수(2부터 6까지)와 선의 수, 다음 줄부터 이어진 두 점
+CHECK: graph
+=== cpp
+#include <iostream>
+#include <queue>
+#include <vector>
+using namespace std;
+
+int n, m;
+vector<int> g[101];
+int dist[101];
+
+int main() {
+    cin >> n >> m; @i
+    for (int i = 0; i < m; i++) {
+        int a, b;
+        cin >> a >> b;
+        g[a].push_back(b); @g
+        g[b].push_back(a);
+    }
+    for (int i = 1; i <= n; i++) dist[i] = -1; @t
+    queue<int> q;
+    dist[1] = 0;
+    q.push(1); @s
+    while (!q.empty()) { @z
+        int x = q.front(); @f
+        q.pop();
+        for (int k = 0; k < (int)g[x].size(); k++) {
+            int y = g[x][k]; @y
+            if (dist[y] == -1) {
+                dist[y] = dist[x] + 1; @w
+                q.push(y); @d
+            }
+        }
+    }
+    for (int i = 1; i <= n; i++) cout << dist[i] << " "; @o
+    return 0;
+}
+=== py
+from collections import deque
+
+n, m = map(int, input().split()) @i
+g = [[] for _ in range(n + 1)]
+for i in range(m):
+    a, b = map(int, input().split())
+    g[a].append(b) @g
+    g[b].append(a)
+dist = [-1] * (n + 1) @t
+q = deque()
+dist[1] = 0
+q.append(1) @s
+while q: @z
+    x = q.popleft() @f
+    for y in g[x]: @y
+        if dist[y] == -1:
+            dist[y] = dist[x] + 1 @w
+            q.append(y) @d
+print(*dist[1:]) @o
+=== js
+const [[n],...E]=inp.split('\n').map(l=>l.trim().split(/\s+/).map(Number)),X=s.x={n,e:[],cur:0,done:[],q:[],tag:{}},g=Array.from({length:n+1},()=>[]);E.forEach(([a,b])=>{g[a].push(b);g[b].push(a)});s.at('i',`점이 ${n}개, 선이 ${E.length}개예요.`);X.e=E;s.at('g','이웃 목록에 선을 모두 적었어요. 이제 <b>1번</b>에서 출발해요.');for(let i=1;i<=n;i++)X.tag[i]='-1';s.at('t','거리를 모두 <b>-1</b>로 적어 둬요. "아직 모른다"는 뜻이에요.');X.tag[1]=0;X.done.push(1);X.q.push(1);s.at('s','1번의 거리를 <b>0</b>으로 적고 큐에 넣어요.');
+while(X.q.length){X.cur=0;X.to=null;s.vars={};s.at('z',`큐에 ${X.q.length}개가 있어요. 계속해요.`);const x=X.q.shift();X.cur=x;s.vars={x};s.at('f',`큐의 맨 앞에서 <b>${x}번</b>을 꺼내요.`);
+ for(const y of g[x]){const no=X.done.includes(y);X.to=[x,y];s.vars={x,y};s.at('y',`${x}번의 이웃 ${y}번을 봐요. ${no?'이미 거리를 알아요. 지나가요.':'아직 거리를 몰라요!'}`);if(!no){X.done.push(y);X.tag[y]=X.tag[x]+1;s.at('w',`${x}번보다 한 칸 더 가요. ${y}번까지의 거리는 ${X.tag[x]} + 1 = <b>${X.tag[y]}</b>`);X.q.push(y);s.at('d',`${y}번을 큐의 <b>맨 뒤에</b> 넣어요.`)}}}
+X.cur=0;X.to=null;s.vars={};s.at('z','큐가 비었어요. 거리를 모두 구했어요!');s.print(s.range(n).map(i=>X.tag[i]).join(' '));s.at('o',`1번부터 ${n}번까지의 거리를 차례대로 출력해요.${s.range(n).some(i=>X.tag[i]==='-1')?' -1은 갈 수 없는 곳이에요.':''}`);

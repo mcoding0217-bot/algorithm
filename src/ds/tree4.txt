@@ -1,0 +1,37 @@
+NAME: 높이 구하기
+VIEW: tree
+INP: 6
+ASK: 칸의 수 (1부터 10까지)
+OK: ^([1-9]|10)$
+=== cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int n;
+
+int height(int x) {
+    if (x > n) return 0; @e
+    int a = height(x * 2); @l
+    int b = height(x * 2 + 1); @r
+    return max(a, b) + 1; @m
+}
+
+int main() {
+    cin >> n; @i
+    cout << height(1); @s
+    return 0;
+}
+=== py
+def height(x):
+    if x > n: @e
+        return 0
+    a = height(x * 2) @l
+    b = height(x * 2 + 1) @r
+    return max(a, b) + 1 @m
+
+n = int(input()) @i
+print(height(1)) @s
+=== js
+const n=+inp,X=s.x={n,cur:0,stack:[],done:[],tag:{}};s.at('i',`칸이 ${n}개인 트리예요. 몇 층인지 알아볼까요?`);s.at('s','1번의 높이를 물어봐요.');
+const f=(x,p,w)=>{if(x>n){X.cur=p;s.at('e',`${p}번의 ${w}에는 칸이 없어요. 높이는 <b>0</b>이에요.`);return 0}X.stack.push(x);X.cur=x;s.vars={x};s.at('l',`${x}번의 왼쪽 높이를 물어봐요.`);const a=f(x*2,x,'왼쪽');X.cur=x;s.vars={x,a};s.at('r',`${x}번의 왼쪽 높이는 ${a}. 이제 오른쪽 높이를 물어봐요.`);const b=f(x*2+1,x,'오른쪽'),h=Math.max(a,b)+1;X.cur=x;s.vars={x,a,b};X.tag[x]='높이 '+h;X.done.push(x);X.stack.pop();if(x===1)s.print(''+h);s.at('m',`${J(a,'과','와')} ${b} 중에서 큰 수에 나를 더해요. ${x}번의 높이는 <b>${h}</b>!`);return h};f(1,0,'');

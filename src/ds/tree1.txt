@@ -1,0 +1,38 @@
+NAME: 나 먼저 (전위 순회)
+VIEW: tree
+INP: 7
+ASK: 칸의 수 (1부터 10까지)
+OK: ^([1-9]|10)$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int n;
+
+void visit(int x) {
+    if (x > n) return; @e
+    cout << x << " "; @o
+    visit(x * 2); @l
+    visit(x * 2 + 1); @r
+}
+
+int main() {
+    cin >> n; @i
+    visit(1); @s
+    return 0;
+}
+=== py
+def visit(x):
+    if x > n: @e
+        return
+    print(x, end=" ") @o
+    visit(x * 2) @l
+    visit(x * 2 + 1) @r
+
+n = int(input()) @i
+visit(1) @s
+=== js
+const n=+inp,X=s.x={n,cur:0,stack:[],done:[]};s.at('i',`칸이 ${n}개인 트리예요. 맨 위의 1번이 <b>뿌리</b>예요.`);s.at('s','1번부터 방문을 시작해요.');
+const f=(x,p,w)=>{X.cur=x>n?0:x;if(x>n){s.at('e',`${p}번의 ${w}에는 칸이 없어요. ${p}번으로 돌아가요.`);X.cur=p;return}X.stack.push(x);
+ const o={o(){s.print(x+' ');X.done.push(x);X.cur=x;s.at('o',`<b>${x}번을 출력해요!</b>`)},l(){X.cur=x;s.at('l',`${x}번의 <b>왼쪽</b>으로 내려가 볼까요?`);f(x*2,x,'왼쪽')},r(){X.cur=x;s.at('r',`${x}번의 <b>오른쪽</b>으로 내려가 볼까요?`);f(x*2+1,x,'오른쪽')}};
+ for(const c of 'olr')o[c]();X.stack.pop()};f(1,0,'');

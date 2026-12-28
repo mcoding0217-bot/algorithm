@@ -1,9 +1,10 @@
 // 스택과 큐의 단계를 모아요. s.at(표시, 설명, 노란 칸 번호들)이 한 단계예요
-function dsrun(p,inp){const st=[];let id=0;const s={L:[],A:null,on:[],marks:{},vars:{},out:'',gone:null,word:null,wi:-1,
+function dsrun(p,inp){const st=[];let id=0;const s={L:[],A:null,on:[],marks:{},vars:{},out:'',gone:null,word:null,wi:-1,x:null,range(n){return Array.from({length:n},(_,i)=>i+1)},
  push(v){this.L.push({v,id:id++});this.gone=null},pop(){return this.gone=this.L.pop().v},shift(){return this.gone=this.L.shift().v},top(){return this.L[this.L.length-1].v},print(t){this.out+=t},
- at(t,h,now=[]){const {L,A,on,marks,vars,out,gone,word,wi}=this;st.push(JSON.parse(JSON.stringify({t,h,now,L,A,on,marks,vars,out,gone,word,wi})))}};p.run(s,inp);return st}
+ at(t,h,now=[]){const {L,A,on,marks,vars,out,gone,word,wi,x}=this;st.push(JSON.parse(JSON.stringify({t,h,now,L,A,on,marks,vars,out,gone,word,wi,x})))}};p.run(s,inp);return st}
 // 그림 그리기: 스택은 접시처럼 위로, 큐는 왼쪽이 맨 앞인 줄로 그려요
 function dsdraw(view,s,old){const seen=new Set((old?old.L:[]).map(x=>x.id)),cls=(x,i)=>`${s.now.includes(i)?'now ':''}${old&&!seen.has(x.id)?'new ':''}`,gone=`<p class="gone">${s.gone==null?'':`꺼낸 것: <b>${s.gone}</b>`}</p>`;
+ if(s.x)return netdraw(view,s.x);
  if(view==='stack')return `<div class="pw"><div class="pile" role="img" aria-label="스택, 아래부터: ${s.L.map(x=>x.v).join(', ')||'비어 있음'}">${s.L.map((x,i)=>`<div class="${cls(x,i)}${i===s.L.length-1?'tp':''}">${x.v}</div>`).join('')}</div></div>${gone}`;
  if(view==='queue')return `<div class="lw"><span>← 맨 앞 (나가는 곳)</span><span>맨 뒤 ←</span></div><div class="lane" role="img" aria-label="큐, 앞부터: ${s.L.map(x=>x.v).join(', ')||'비어 있음'}">${s.L.map((x,i)=>`<div class="${cls(x,i)}">${x.v}</div>`).join('')}</div>${gone}`;
  const mark=i=>Object.keys(s.marks).filter(k=>s.marks[k]===i),c=i=>s.now.includes(i)?'now':s.on[i]?'has':'no';
@@ -15,15 +16,16 @@ const dslangs='<div class="btns lang" role="group" aria-label="언어 고르기"
 function dssteps(id,P){const el=$(id),q=x=>el.querySelector(x);let p,st,k,tm=null,L='cpp',inp;el.classList.add('sv');
  el.innerHTML=`<div class="pk" role="group" aria-label="프로그램 고르기">${P.map(p=>`<button class="btn b" type="button">${p.name}</button>`).join('')}</div><div class="st" aria-live="polite"></div><div class="btns"><button class="btn pl">저절로 보기</button><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
  <div class="tr"><div class="code">${dslangs}<pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div><div><div class="wd"></div><div class="dv"></div><div class="ax vr"></div><h4 style="margin-top:12px">출력 화면</h4><div class="out"></div></div></div>
- <form class="own"><label><span></span><input autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ <form class="own"><label><span></span><input autocomplete="off" autocapitalize="off" spellcheck="false"><textarea spellcheck="false"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const box=()=>q(p.inp.includes('\n')?'.own textarea':'.own input');
  const line=()=>{const i=p.code[L].at[st[k].t],B=q('pre');el.querySelectorAll('.ln').forEach((x,j)=>x.classList.toggle('on',i===j));const e=el.querySelectorAll('.ln')[i];if(e)B.scrollTop=e.offsetTop-B.offsetTop-B.clientHeight/2};
  const code=()=>{q('pre code').innerHTML=p.code[L].html;line()};
  const draw=fwd=>{const s=st[k];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;q('.dv').innerHTML=dsdraw(p.view,s,fwd?st[k-1]:null);q('.wd').innerHTML=s.word?s.word.map((c,i)=>`<span class="${i===s.wi?'now':''}">${c}</span>`).join(''):'';
   const V=Object.entries(s.vars);q('.vr').innerHTML=V.length?`<p>변수</p><div class="vars">${V.map(([a,v])=>`<span>${a} = <b>${v}</b></span>`).join('')}</div>`:'';q('.out').textContent=s.out||' ';q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;line()};
- const stop=()=>{clearInterval(tm);tm=null;q('.pl').textContent='저절로 보기'},load=t=>{stop();inp=t;st=dsrun(p,t);k=0;code();draw()},pick=x=>{p=x;el.querySelectorAll('.pk button').forEach((b,i)=>b.setAttribute('aria-pressed',P[i]===p));q('.own').hidden=!p.inp;q('.err').textContent='';q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');q('.own input').value=p.inp||'';load(p.inp||'')};
+ const stop=()=>{clearInterval(tm);tm=null;q('.pl').textContent='저절로 보기'},load=t=>{stop();inp=t;st=dsrun(p,t);k=0;code();draw()},pick=x=>{p=x;el.querySelectorAll('.pk button').forEach((b,i)=>b.setAttribute('aria-pressed',P[i]===p));q('.own').hidden=!p.inp;q('.err').textContent='';q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');q('.own input').hidden=p.inp.includes('\n');q('.own textarea').hidden=!p.inp.includes('\n');box().value=p.inp;load(p.inp||'')};
  el.querySelectorAll('.pk button').forEach((b,i)=>b.onclick=()=>pick(P[i]));q('.pv').onclick=()=>{stop();k--;draw()};q('.nx').onclick=()=>{stop();k++;draw(1)};q('.fs').onclick=()=>{stop();k=0;draw()};
  q('.pl').onclick=()=>{if(tm)return stop();if(k===st.length-1){k=0;draw()}q('.pl').textContent='멈추기';tm=setInterval(()=>{if(k<st.length-1){k++;draw(1)}if(k===st.length-1)stop()},1300)};
- q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own input').value.trim(),ok=RegExp(p.ok).test(t);q('.err').textContent='';if(!ok){q('.err').textContent=p.ask+' 모양으로 써 주세요.';return}load(t)};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=box().value.trim(),er=p.check?netcheck(t):'',ok=!er&&(p.check||RegExp(p.ok).test(t));if(er){q('.err').textContent=er;return}q('.err').textContent='';if(!ok){q('.err').textContent=p.ask+' 모양으로 써 주세요.';return}load(t)};
  q('.cp').onclick=async()=>{const b=q('.cp'),t=[...el.querySelectorAll('.ln')].map(x=>x.textContent).join('\n')+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'복사했어요!':'직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
  dslang.on(l=>{L=l;code()});pick(P[0])}
 // 마음대로 넣고 빼 보는 칸. 누른 단추가 어떤 명령인지 함께 보여 줘요

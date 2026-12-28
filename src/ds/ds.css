@@ -10,3 +10,6 @@
 .ring{display:block;width:100%;max-width:330px;margin:0 auto}
 .wd{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}.wd span{min-width:28px;text-align:center;border-radius:7px;background:#eef4f8;font:700 20px/1.6 Consolas,monospace}.wd .now{background:var(--goal)}
 .pg .dv{margin:12px 0}
+.net{display:block;width:100%;max-width:440px;margin:0 auto}.net.g{max-width:360px}.net [data-i]{cursor:pointer;outline-offset:4px}.net [data-i]:hover circle{stroke:#1668c7;stroke-width:5}
+.mat{width:auto}.mat th,.mat td{width:38px;padding:4px 6px;font-size:17px;border:1px solid var(--line)}.mat .has{background:#c9ecd4;font-weight:700}.mat .now{background:var(--goal);font-weight:700}
+.adj .rw{align-items:center;margin-bottom:4px}.adj em{font-style:normal;color:var(--sub)}

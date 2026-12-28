@@ -1,0 +1,65 @@
+NAME: 너비 우선 탐색 (BFS)
+VIEW: graph
+INP: 5 5\n1 2\n1 3\n2 4\n3 4\n4 5
+ASK: 첫 줄에 점의 수(2부터 6까지)와 선의 수, 다음 줄부터 이어진 두 점
+CHECK: graph
+=== cpp
+#include <iostream>
+#include <queue>
+#include <vector>
+using namespace std;
+
+int n, m;
+vector<int> g[101];
+bool visited[101];
+
+int main() {
+    cin >> n >> m; @i
+    for (int i = 0; i < m; i++) {
+        int a, b;
+        cin >> a >> b;
+        g[a].push_back(b); @g
+        g[b].push_back(a);
+    }
+    queue<int> q;
+    visited[1] = true;
+    q.push(1); @s
+    while (!q.empty()) { @z
+        int x = q.front(); @f
+        q.pop();
+        cout << x << " "; @o
+        for (int k = 0; k < (int)g[x].size(); k++) {
+            int y = g[x][k]; @y
+            if (!visited[y]) {
+                visited[y] = true;
+                q.push(y); @d
+            }
+        }
+    }
+    return 0;
+}
+=== py
+from collections import deque
+
+n, m = map(int, input().split()) @i
+g = [[] for _ in range(n + 1)]
+for i in range(m):
+    a, b = map(int, input().split())
+    g[a].append(b) @g
+    g[b].append(a)
+visited = [False] * (n + 1)
+q = deque()
+visited[1] = True
+q.append(1) @s
+while q: @z
+    x = q.popleft() @f
+    print(x, end=" ") @o
+    for y in g[x]: @y
+        if not visited[y]:
+            visited[y] = True
+            q.append(y) @d
+=== js
+const [[n],...E]=inp.split('\n').map(l=>l.trim().split(/\s+/).map(Number)),X=s.x={n,e:[],cur:0,done:[],q:[]},g=Array.from({length:n+1},()=>[]);E.forEach(([a,b])=>{g[a].push(b);g[b].push(a)});s.at('i',`점이 ${n}개, 선이 ${E.length}개예요.`);X.e=E;s.at('g','이웃 목록에 선을 모두 적었어요. 이제 <b>1번</b>에서 출발해요.');X.done.push(1);X.q.push(1);s.at('s','1번을 갔다고 표시하고 큐에 넣어요.');
+while(X.q.length){X.cur=0;X.to=null;s.vars={};s.at('z',`큐에 ${X.q.length}개가 있어요. 계속해요.`);const x=X.q.shift();X.cur=x;s.vars={x};s.at('f',`큐의 맨 앞에서 <b>${x}번</b>을 꺼내요.`);s.print(x+' ');s.at('o',`${x}번을 출력해요.`);
+ for(const y of g[x]){const no=X.done.includes(y);X.to=[x,y];s.vars={x,y};s.at('y',`${x}번의 이웃 ${y}번을 봐요. ${no?'이미 표시한 곳이에요. 지나가요.':'아직 안 간 곳이에요!'}`);if(!no){X.done.push(y);X.q.push(y);s.at('d',`${y}번을 표시하고 큐의 <b>맨 뒤에</b> 넣어요.`)}}}
+X.cur=0;X.to=null;s.vars={};s.at('z','큐가 비었어요. 갈 수 있는 곳을 모두 갔어요!');

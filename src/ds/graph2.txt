@@ -1,0 +1,41 @@
+NAME: 이웃 목록으로 저장하기
+VIEW: graph
+INP: 5 5\n1 2\n1 3\n2 4\n3 4\n4 5
+ASK: 첫 줄에 점의 수(2부터 6까지)와 선의 수, 다음 줄부터 이어진 두 점
+CHECK: graph
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+vector<int> g[101];
+
+int main() {
+    int n, m;
+    cin >> n >> m; @i
+    for (int i = 0; i < m; i++) {
+        int a, b;
+        cin >> a >> b; @a
+        g[a].push_back(b); @b
+        g[b].push_back(a); @c
+    }
+    for (int i = 1; i <= n; i++) {
+        cout << i << " : "; @o
+        for (int k = 0; k < (int)g[i].size(); k++) cout << g[i][k] << " ";
+        cout << "\n";
+    }
+    return 0;
+}
+=== py
+n, m = map(int, input().split()) @i
+g = [[] for _ in range(n + 1)]
+for i in range(m):
+    a, b = map(int, input().split()) @a
+    g[a].append(b) @b
+    g[b].append(a) @c
+for i in range(1, n + 1):
+    print(i, ":", *g[i]) @o
+=== js
+const [[n],...E]=inp.split('\n').map(l=>l.trim().split(/\s+/).map(Number)),X=s.x={n,e:[],adj:Array.from({length:n},()=>[]),cur:0,done:[]};s.at('i',`점이 ${n}개, 선이 ${E.length}개예요. 점마다 <b>이웃을 적을 목록</b>을 준비해요.`);
+for(const [a,b] of E){s.vars={a,b};X.e.push([a,b]);X.to=[a,b];X.row=0;s.at('a',`${J(a,'과','와')} ${iga(b)} 이어져 있어요.`);X.adj[a-1].push(b);X.row=a;s.at('b',`${a}번의 목록에 이웃 <b>${eul(b)}</b> 적어요.`);X.adj[b-1].push(a);X.row=b;s.at('c',`${b}번의 목록에 이웃 <b>${eul(a)}</b> 적어요.`)}
+X.to=null;s.vars={};for(let i=1;i<=n;i++){X.cur=X.row=i;s.print(i+' : '+X.adj[i-1].join(' ')+'\n');s.at('o',`${i}번의 이웃을 출력해요. ${X.adj[i-1].length?`이웃은 ${X.adj[i-1].join(', ')}번이에요.`:'이웃이 없어요.'}`)}

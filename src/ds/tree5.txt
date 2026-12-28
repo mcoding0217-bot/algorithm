@@ -1,0 +1,38 @@
+NAME: 수 찾기 (이진 탐색 트리)
+VIEW: tree
+INP: 60
+ASK: 찾을 수 (1부터 99까지)
+OK: ^[1-9]\d?$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int v[8] = {0, 50, 30, 70, 20, 40, 60, 80};
+    int k, x = 1;
+    cin >> k; @i
+    while (x <= 7 && v[x] != k) { @c
+        if (k < v[x]) x = x * 2; @l
+        else x = x * 2 + 1; @r
+    }
+    if (x <= 7) cout << "YES"; @y
+    else cout << "NO"; @o
+    return 0;
+}
+=== py
+v = [0, 50, 30, 70, 20, 40, 60, 80]
+k = int(input()) @i
+x = 1
+while x <= 7 and v[x] != k: @c
+    if k < v[x]:
+        x = x * 2 @l
+    else:
+        x = x * 2 + 1 @r
+if x <= 7:
+    print("YES") @y
+else:
+    print("NO") @o
+=== js
+const v=[0,50,30,70,20,40,60,80],k=+inp,X=s.x={n:7,val:v,cur:0,stack:[],done:[]};let x=1;s.at('i',`${eul(k)} 찾아요. 어느 칸이든 <b>왼쪽 아래는 더 작고, 오른쪽 아래는 더 커요.</b>`);
+for(;;){X.cur=x<=7?x:0;s.vars={k,x};if(x>7){s.at('c','더 내려갈 칸이 없어요.');break}if(v[x]===k){s.at('c',`${v[x]}! 찾는 수와 <b>같아요.</b>`);break}s.at('c',`${J(k,'과','와')} ${eul(v[x])} 비교해요. 같지 않아요.`);X.stack.push(x);const l=k<v[x],o=v[x];x=l?x*2:x*2+1;X.cur=x<=7?x:0;s.vars={k,x};s.at(l?'l':'r',`${eun(k)} ${o}보다 ${l?'작아요. <b>왼쪽</b>':'커요. <b>오른쪽</b>'}으로 내려가요.`)}
+if(x<=7){X.done=[x];s.print('YES');s.at('y',`찾았어요! 7개 중에서 <b>${X.stack.length+1}개</b>만 보고 찾았어요.`)}else{s.print('NO');s.at('o',`${eun(k)} 이 트리에 없어요. 3개만 보고 알아냈어요.`)}
