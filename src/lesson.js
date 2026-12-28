@@ -11,7 +11,7 @@ function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:te
  const s={frames:[{name:'main',v:{}}],out:'',rd:0,str:null,get v(){return this.frames[this.frames.length-1].v},
   read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
   at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
-   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},frames:this.frames.map(f=>({name:f.name,v:{...f.v}}))})}};
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,v&&typeof v==='object'?{...v}:v]))}))})}};
  p.run(s,t);st.lines=lines;return st}
 function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
  el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
@@ -24,7 +24,10 @@ function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],tex
   q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
   el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
   let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
-  q('.vs').innerHTML=s.frames.map((f,i)=>{const e=Object.entries(f.v),pf=o&&o.frames[i],box=`<div class="vb">${e.map(([a,v])=>`<div class="${v==null?'no':!pf||pf.name!==f.name||pf.v[a]!==v?'now':''}"><b>${v==null?'?':esc(v)}</b><small>${a}</small></div>`).join('')||'아직 없어요.'}</div>`;
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''?'no':p[a]!==x?'now':''}"><b>${x==null?'?':x===''?'빈칸':esc(x)}</b><small>${dot+a}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>`<div class="fr top" style="margin-top:8px"><p>${a}</p>${cells(v,old[a]||{},'.')}</div>`).join('');
    return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${f.name} 함수</p>${box}</div>`:box}).join('');
   q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
   q('.out').textContent=s.out||' '};

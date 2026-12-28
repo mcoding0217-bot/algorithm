@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구조체 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="C++의 구조체로 이름과 점수처럼 서로 다른 값을 한 묶음으로 저장하는 방법을 보여 줘요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+@media(max-width:520px){.menu{gap:8px}.menu a{font-size:16px;padding:12px}}
+.menu a:hover{background:var(--goal)}.menu a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bx{display:flex;gap:4px;margin:8px 0 4px;max-width:560px}
+.bx>*{flex:1 1 0;max-width:84px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center}
+.bx b{white-space:nowrap;overflow-wrap:normal;display:flex;align-items:center;justify-content:center;height:58px;border-radius:10px;background:var(--cwbg);font-size:clamp(16px,4.6vw,23px);line-height:1}
+.bx small{display:block;font-size:15px;line-height:1.7;color:var(--sub);white-space:nowrap}
+.bx .has b{background:#c9ecd4}.bx .now b{background:var(--goal)}.bx .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.bx .now small{color:var(--ink);font-weight:700}
+.bx button{cursor:pointer}.bx button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.nm{font-weight:700}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.tr h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}
+.tr .bl{margin-bottom:14px}
+.ln{display:block;min-height:1.6em;margin:0 -8px;padding:0 8px;border-radius:6px}.ln.on{background:var(--goal)}
+.in{font:700 20px/1.7 Consolas,"D2Coding",monospace}.in div+div{margin-top:6px}.in div{display:flex;flex-wrap:wrap;gap:5px}
+.in span{padding:0 9px;border-radius:8px;background:#eef4f8}.in .rd{background:#c9ecd4}.in .now{background:var(--goal)}
+.vars{display:flex;flex-wrap:wrap;gap:8px}.vars span{background:#eef4f8;border-radius:10px;padding:4px 14px}.vars .now{background:var(--goal)}
+.out{min-height:58px;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 20px/1.6 Consolas,"D2Coding",monospace}
+.st{min-height:5.6em;background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.st p{margin:0}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pk button[aria-pressed=true]{background:var(--cw);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}.own label{margin:0;flex:1 1 240px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ctl label{margin:0;width:110px}
+select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:18px 0 8px}.q:first-child{border:0;padding-top:4px}
+.q .btn.ok{background:#bfe6cb;color:var(--ink)}.q .btn.x{background:var(--ccwbg);color:#a32c10}
+.q pre{margin:8px 0}.ex{min-height:1.75em}
+.big{font-size:22px}
+@media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}
+.out{white-space:pre;overflow-x:auto;line-height:1.45}
+.own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
+.vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
+.vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.yes{color:#17703a}.nope{color:#a32c10}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=028c80e8">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../?v=028c80e8">알고리즘</a><a href="../cout/?v=028c80e8">cout</a><a href="../cin/?v=028c80e8">cin</a><a href="../if/?v=028c80e8">if</a><a href="../for/?v=028c80e8">for</a><a href="../while/?v=028c80e8">while</a><a href="../for2/?v=028c80e8">다중 for</a><a href="../array/?v=028c80e8">1차원 배열</a><a href="../array2/?v=028c80e8">2차원 배열</a><a href="../string/?v=028c80e8">string</a><a href="../function/?v=028c80e8">함수</a><a href="../struct/?v=028c80e8" aria-current="true">구조체</a></nav>
+<header class="hero"><div><h1>구조체</h1><p style="margin-top:12px">구조체는 <b>서로 다른 값을 한 묶음으로 만드는 방법</b>이에요. 이름, 나이, 점수를 학생 카드 한 장에 모아 적는 것과 같아요.</p></div>
+<div class="hv"><p class="nm" style="margin:0 0 6px">학생 카드 s</p><div class="fr top" style="margin:0"><div class="vb"><div><b>Mina</b><small>.name</small></div><div class="now"><b>85</b><small>.score</small></div></div></div><p class="lb" style="margin-top:12px"><code>s.score</code>는 85예요.</p></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 구조체가 뭐예요?</a><a href="#s2">2 코드 모양 읽기</a><a href="#s3">3 직접 만들어 보기</a><a href="#s4">4 저장되고 출력되는 과정</a><a href="#s5">5 구조체 배열</a><a href="#s6">6 틀리기 쉬운 곳</a><a href="#s7">7 퀴즈로 확인해요</a><a href="#s8">8 구조체를 쓰는 문제에 도전해요</a></nav>
+<section id="s1"><h2>1. 구조체가 뭐예요?</h2><p>학생의 이름과 점수를 저장하고 싶어요. 이름은 글자, 점수는 숫자라서 <a href="../array/?v=028c80e8">배열</a> 하나에 함께 담을 수 없어요. 구조체를 쓰면 <b>종류가 달라도</b> 한 묶음으로 담을 수 있어요.</p>
+<div class="note"><b>학생 카드를 떠올려 봐요.</b><br>먼저 "이름 칸과 점수 칸이 있는 카드"의 <b>모양</b>을 정해요. 그다음 그 모양대로 카드를 여러 장 만들어서 내용을 적어요.</div>
+<div class="scroll"><table><tr><th class="l"></th><th class="l">담는 것</th><th class="l">찾는 방법</th></tr><tr><td class="l"><b>배열</b></td><td class="l">같은 종류의 값 여러 개</td><td class="l">번호로 찾아요. <code>a[0]</code></td></tr><tr><td class="l"><b>구조체</b></td><td class="l">서로 다른 종류도 함께</td><td class="l">이름으로 찾아요. <code>s.score</code></td></tr></table></div></section>
+<section id="s2"><h2>2. 코드 모양 읽기</h2><pre><code>struct Student {
+    string name;
+    int score;
+};
+
+Student s;
+s.score = 85;</code></pre>
+<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class="l"><code>struct Student</code></td><td class="l">Student라는 카드의 모양을 정해요. 아직 카드는 없어요.</td></tr><tr><td class="l"><code>string name;</code> <code>int score;</code></td><td class="l">카드 안의 칸이에요. <b>멤버</b>라고 불러요.</td></tr><tr><td class="l"><code>};</code></td><td class="l">모양 정하기가 끝났어요. <b>세미콜론</b>을 꼭 써요.</td></tr><tr><td class="l"><code>Student s;</code></td><td class="l">그 모양으로 카드 s를 한 장 만들어요.</td></tr><tr><td class="l"><code>s.score</code></td><td class="l">s의 score 칸이에요. 점(.)은 <b>"~의"</b>라고 읽어요.</td></tr></table></div></section>
+<section id="s3"><h2>3. 직접 만들어 보기</h2><p>카드에 값을 적어 보세요. 칸을 고르면 그 칸을 부르는 이름이 나와요.</p>
+<div class="ctl"><label style="width:150px">이름 (영어)<input id="xa" value="Mina" maxlength="8" autocomplete="off" spellcheck="false"></label><label>점수<input id="xb" type="number" min="0" max="100" value="85"></label><label style="width:150px">꺼낼 칸<select id="xc"><option value="name">이름</option><option value="score" selected>점수</option></select></label></div>
+<pre><code id="xd"></code></pre><div id="xe" style="margin-top:12px;max-width:340px"></div><div class="st" id="xf" aria-live="polite" style="min-height:0"></div></section>
+<section id="s4"><h2>4. 저장되고 출력되는 과정</h2><p>파란 테두리 안이 카드 한 장이에요. 입력한 값이 어느 카드의 어느 칸에 들어가는지 보세요.</p><div id="t1"></div></section>
+<section id="s5"><h2>5. 구조체 배열</h2><p>카드가 여러 장이면 <b>구조체 배열</b>을 만들어요. 배열의 번호로 카드를 고르고, 점으로 칸을 골라요.</p>
+<div class="scroll"><table><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class="l"><code>Student a[5];</code></td><td class="l">학생 카드 5장을 만들어요.</td></tr><tr><td class="l"><code>a[1]</code></td><td class="l">1번 카드 한 장 전체예요.</td></tr><tr><td class="l"><code>a[1].name</code></td><td class="l">1번 카드의 이름이에요.</td></tr></table></div>
+<p style="margin-top:12px">카드로 묶어 두면 점수 순으로 줄을 세워도 <b>이름이 점수를 따라다녀요.</b> 위의 "점수 순으로 정렬"에서 확인해 봐요.</p></section>
+<section id="s6"><h2>6. 틀리기 쉬운 곳</h2>
+<h3>끝에 세미콜론을 빼먹는 것</h3><p>struct는 <code>}</code> 다음에 <code>;</code>을 꼭 써요. for나 함수와 달라요.</p>
+<h3>카드 모양에 값을 넣으려는 것</h3><p><code>Student.score = 85;</code>는 안 돼요. Student는 모양일 뿐이에요. 카드 이름을 써서 <code>s.score = 85;</code>라고 해요.</p>
+<h3>카드를 통째로 출력하는 것</h3><p><code>cout &lt;&lt; s;</code>는 안 돼요. <code>cout &lt;&lt; s.name &lt;&lt; s.score;</code>처럼 칸을 하나씩 출력해요.</p>
+<h3>번호를 엉뚱한 곳에 쓰는 것</h3><p><code>a.name[1]</code>이 아니라 <code>a[1].name</code>이에요. 카드를 먼저 고르고, 칸을 나중에 골라요.</p></section>
+<section id="s7"><h2>7. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<section id="s8"><h2>8. 구조체를 쓰는 문제에 도전해요</h2><ul><li><a href="../12491/?v=028c80e8">친구</a>: 학생의 정보를 카드 한 장에 묶어요.</li><li><a href="../1694/?v=028c80e8">정사각형 자르기</a>: 선분의 양 끝 점을 한 묶음으로 저장해요.</li><li><a href="../1813/?v=028c80e8">양팔저울</a>: 규칙 하나를 한 묶음으로 저장해요.</li></ul></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" href="../?v=028c80e8">알고리즘 문제 풀러 가기</a></div></section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOP='#include <iostream>\nusing namespace std;\n\n',inMain=c=>TOP+'int main() {\n'+c.trim().split('\n').map(x=>x&&'    '+x).join('\n')+'\n\n    return 0;\n}';
+// 입력 검사: 정수 n개, 저마다 lo부터 hi까지
+const ints=(n,lo,hi)=>t=>t.length===n&&t.every(v=>/^-?\d{1,4}$/.test(v)&&+v>=lo&&+v<=hi)?'':`${lo}부터 ${hi}까지의 정수를 ${n}개 써 주세요.`;
+const PROGS=[];
+// 프로그램을 실행하며 단계를 모아요. p.run(s, 입력)에서 s.at(코드 조각, 설명)을 부르면 한 단계가 돼요
+function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:text.trim()?text.trim().split('\n').map(l=>l.trim().split(/\s+/)):[],t=lines.flat();
+ const s={frames:[{name:'main',v:{}}],out:'',rd:0,str:null,get v(){return this.frames[this.frames.length-1].v},
+  read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
+  at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,v&&typeof v==='object'?{...v}:v]))}))})}};
+ p.run(s,t);st.lines=lines;return st}
+function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
+ el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>C++ 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl bi"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl bv"><h4>변수 상자</h4><div class="vs"></div></div><div class="bl bs"><h4></h4><div class="bx"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label><span></span><textarea spellcheck="false" autocapitalize="off"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],o=st[k-1];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''?'no':p[a]!==x?'now':''}"><b>${x==null?'?':x===''?'빈칸':esc(x)}</b><small>${dot+a}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>`<div class="fr top" style="margin-top:8px"><p>${a}</p>${cells(v,old[a]||{},'.')}</div>`).join('');
+   return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${f.name} 함수</p>${box}</div>`:box}).join('');
+  q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
+  q('.out').textContent=s.out||' '};
+ const load=()=>{st=trace(p,text);k=0;q('pre code').innerHTML=p.code.split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  q('.bi').hidden=q('.own').hidden=!p.inp;q('.bv').hidden=!st.some(s=>s.frames.some(f=>Object.keys(f.v).length));el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',progs[b.dataset.k]===p));draw()};
+ const pick=x=>{p=x;text=p.inp||'';q('.err').textContent='';q('.own textarea').value=text;q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');load()};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>pick(progs[b.dataset.k]));
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.replace(/\s+$/,''),er=p.check(p.line?[t]:t.trim()?t.trim().split(/\s+/):[]);q('.err').textContent=er;if(er)return;text=t;load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=p.code+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ pick(p)}
+// 퀴즈: [질문, 코드, 보기, 정답 번호, 설명, 점검용 입력(null이면 자동 점검 안 함)]
+let QUIZ=[];
+function quiz(Q,hint){QUIZ=Q;let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+ Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${esc(x)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. '+hint}});$('quiz').append(d)});score()}
+const opts=(a,d)=>a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
+const xw=()=>{const n=$('xa').value.trim(),v=$('xb').value,c=$('xc').value;if(!/^[A-Za-z]{1,8}$/.test(n)||!/^\d{1,3}$/.test(v)||+v>100){$('xf').innerHTML='<p>이름은 영어로 8글자까지, 점수는 0부터 100까지 써 주세요.</p>';return}
+ $('xd').textContent=`Student s;\ns.name = "${n}";\ns.score = ${+v};\ncout << s.${c};`;$('xe').innerHTML=`<div class="fr top"><p>s</p><div class="vb">${[['name',n],['score',+v]].map(([a,b])=>`<div class="${a===c?'now':''}"><b>${b}</b><small>.${a}</small></div>`).join('')}</div></div>`;
+ $('xf').innerHTML=`<p><code>s.${c}</code>${c==='name'?'은':'는'} "s의 ${c}"${c==='name'?'이에요':'예요'}. 화면에 <b>${c==='name'?n:+v}</b> 출력</p>`};
+['xa','xb','xc'].forEach(i=>$(i).oninput=xw);xw();
+const SD='struct Student {\n    string name;\n    int score;\n};\n\n',SC=(m,pre='',inc='')=>TOP.replace('using',inc+'#include <string>\nusing')+SD+pre+inMain(m).slice(TOP.length);
+const who=t=>/^[A-Za-z]{1,8}$/.test(t[0])&&/^\d{1,3}$/.test(t[1])&&+t[1]<=100;
+const many=diff=>t=>{const n=+t[0],m='첫 줄에 학생 수(1부터 4까지), 다음 줄부터 영어 이름과 점수(0부터 100까지)를 써 주세요.';if(!/^[1-4]$/.test(t[0])||t.length!==1+2*n)return m;const p=[];for(let i=1;i<t.length;i+=2){if(!who([t[i],t[i+1]]))return m;p.push(+t[i+1])}return diff&&new Set(p).size!==p.length?'이 예제에서는 점수를 서로 다르게 써 주세요.':''};
+const IN='3\nMina 85\nJun 92\nSora 78',ASK='학생 수, 그다음 줄마다 이름과 점수',LOOP='int n;\nStudent a[4];\ncin >> n;\nfor (int i = 0; i < n; i++) {\n    cin >> a[i].name >> a[i].score;\n}\n';
+// 여러 명을 입력받아요. all이면 한 번에 저장한 것으로 보여요
+const load4=(s,all)=>{const n=s.v.n=s.read(),a=[];if(!all)s.at('cin >> n',`학생 수 <b>${eul(n)}</b> 읽어요.`);
+ for(let i=0;i<n;i++){const p={name:s.read(),score:s.read()};a.push(p);s.v[`a[${i}]`]=p;if(!all){s.v.i=i;s.at('cin >> a[i]',`i = <b>${i}</b>. <b>${p.name}</b>, <b>${p.score}</b> 두 값을 읽어서 <b>${i}번 카드</b>의 name과 score에 넣어요.`)}}delete s.v.i;if(all)s.at('cin >> a[i]',`학생 ${n}명의 카드를 모두 저장했어요. 카드마다 번호가 있어요.`);return a};
+tracer('t1',[
+{name:'학생 한 명',inp:'Mina 85',ask:'영어 이름과 점수(0부터 100까지)',check:t=>t.length===2&&who(t)?'':'Mina 85처럼 영어 이름과 점수를 써 주세요.',code:SC('Student s;\ncin >> s.name >> s.score;\ncout << s.name << "\\n";\ncout << s.score + 5 << "\\n";'),run(s){
+ s.at('struct Student','카드의 <b>모양</b>만 정해요. 이름 칸과 점수 칸이 있어요. 아직 카드는 없어요.');s.v.s={name:'',score:null};s.at('Student s;','그 모양으로 카드 <b>s</b>를 한 장 만들어요. 아직 아무것도 적지 않았어요.');
+ const n=s.read();s.v.s={name:n,score:null};s.at('cin',`첫 번째 값 <b>${n}</b>: s의 name 칸에 넣어요.`);const c=s.read();s.v.s={name:n,score:c};s.at('cin',`두 번째 값 <b>${c}</b>: s의 score 칸에 넣어요.`);
+ s.out+=n+'\n';s.at('<< s.name','s의 name을 출력해요.');s.out+=c+5+'\n';s.at('s.score + 5',`s의 score에 5를 더한 <b>${eul(c+5)}</b> 출력해요. 카드의 점수는 그대로예요.`)}},
+{name:'카드 복사하기',code:SC('Student a, b;\na.name = "Mina";\na.score = 90;\nb = a;\nb.score = 70;\ncout << a.name << " " << a.score << "\\n";\ncout << b.name << " " << b.score << "\\n";'),run(s){
+ const set=(k,n,c)=>s.v[k]={name:n,score:c};set('a','',null);set('b','',null);s.at('Student a, b','카드 a와 b, 두 장을 만들어요.');set('a','Mina',null);s.at('a.name =','a의 name에 Mina를 적어요.');set('a','Mina',90);s.at('a.score =','a의 score에 90을 적어요.');
+ set('b','Mina',90);s.at('b = a','카드를 <b>통째로 복사</b>해요. 칸마다 따로 쓰지 않아도 돼요!');set('b','Mina',70);s.at('b.score = 70','b의 score만 70으로 바꿔요. a는 <b>그대로예요.</b> 서로 다른 카드예요.');s.out+='Mina 90\n';s.at('a.name <<','a의 이름과 점수를 출력해요.');s.out+='Mina 70\n';s.at('b.name <<','b의 이름과 점수를 출력해요.')}},
+{name:'여러 명 저장하기',inp:IN,ask:ASK,check:many(),code:SC(LOOP+'for (int i = 0; i < n; i++) {\n    cout << i << ": " << a[i].name << "\\n";\n}'),run(s){
+ s.v.n=null;s.at('Student a[4]','카드 4장짜리 배열을 만들어요. 쓰는 카드만 그림에 보여 줄게요.');const a=load4(s);a.forEach((p,i)=>{s.v.i=i;s.out+=`${i}: ${p.name}\n`;s.at('": "',`i = <b>${i}</b>. ${i}번 카드의 name을 출력해요. a[${i}].name은 <b>${p.name}</b>.`)})}},
+{name:'1등 찾기',inp:IN,ask:ASK,check:many(),code:SC(LOOP+'int best = 0;\nfor (int i = 1; i < n; i++) {\n    if (a[i].score > a[best].score) best = i;\n}\ncout << a[best].name << " " << a[best].score;'),run(s){
+ const a=load4(s,true);let b=0;s.v.best=0;s.at('int best','0번 학생을 지금까지 1등으로 정해요. best에는 점수가 아니라 <b>카드 번호</b>를 적어요.');
+ for(let i=1;i<a.length;i++){s.v.i=i;const o=b,w=a[i].score>a[b].score;if(w)s.v.best=b=i;s.at('if (',`${i}번 ${a[i].name}의 점수 <b>${eul(a[i].score)}</b> ${o}번 ${a[o].name}의 점수 <b>${J(a[o].score,'과','와')}</b> 비교해요. `+(w?`더 커요! best를 <b>${i}</b>${/[036]$/.test(i)?'으로':'로'} 바꿔요.`:'더 크지 않아요. 그대로 둬요.'))}
+ delete s.v.i;s.out+=`${a[b].name} ${a[b].score}`;s.at('a[best].name',`${b}번 카드에서 이름과 점수를 꺼내요. 번호만 알면 <b>이름도 점수도</b> 알 수 있어요.`)}},
+{name:'점수 순으로 정렬',inp:IN,ask:ASK+' (점수는 서로 다르게)',check:many(true),code:SC(LOOP+'sort(a, a + n, cmp);\nfor (int i = 0; i < n; i++) {\n    cout << a[i].name << " " << a[i].score << "\\n";\n}','bool cmp(Student x, Student y) {\n    return x.score > y.score;\n}\n\n','#include <algorithm>\n'),run(s){
+ const a=load4(s,true);s.at('bool cmp','줄을 세우는 규칙이에요. <b>점수가 더 큰 카드가 앞</b>에 와요.');a.sort((x,y)=>y.score-x.score).forEach((p,i)=>s.v[`a[${i}]`]=p);s.at('sort(','규칙대로 카드를 줄 세워요. 점수만 움직이지 않고 <b>카드가 통째로</b> 움직여서 이름도 따라가요.');
+ a.forEach((p,i)=>{s.v.i=i;s.out+=`${p.name} ${p.score}\n`;s.at('cout <<',`${i}번 카드를 출력해요. ${i+1}등은 <b>${p.name}</b>, ${p.score}점!`)})}}]);
+const S3='struct Pet {\n    string name;\n    int age;\n};\n\n';
+quiz([
+['Pet 카드 p의 나이에 3을 넣는 코드는?',S3+'Pet p;',['Pet.age = 3;','p.age = 3;','age.p = 3;'],1,'카드 이름을 먼저, 점을 찍고 칸 이름을 써요. "p의 age"예요.',null],
+['무엇이 출력될까요?',S3+'int main() {\n    Pet p;\n    p.name = "Coco";\n    p.age = 4;\n    cout << p.age + 1;\n}',['Coco','4','5'],2,'p의 age는 4예요. 1을 더해서 5가 나와요.',''],
+['무엇이 출력될까요?',S3+'int main() {\n    Pet a, b;\n    a.age = 2;\n    b = a;\n    b.age = 9;\n    cout << a.age;\n}',['2','9','11'],0,'b는 a를 복사한 다른 카드예요. b를 바꿔도 a는 2 그대로예요.',''],
+['무엇이 출력될까요?',S3+'int main() {\n    Pet a[2];\n    a[0].age = 5;\n    a[1].age = 8;\n    cout << a[1].age;\n}',['5','8','13'],1,'1번 카드의 age를 꺼내요. 8이에요.',''],
+['빈칸에 꼭 있어야 하는 것은?','struct Point {\n    int x;\n    int y;\n}____',[':',';','.'],1,'struct는 닫는 중괄호 다음에 세미콜론을 꼭 써요.',null]],'어느 카드의 어느 칸인지 차례대로 찾아보세요.');
+</script></body></html>

@@ -26,3 +26,4 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 .q pre{margin:8px 0}.ex{min-height:1.75em}
 .big{font-size:22px}
 @media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}

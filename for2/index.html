@@ -86,6 +86,7 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 .q pre{margin:8px 0}.ex{min-height:1.75em}
 .big{font-size:22px}
 @media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}
 .out{white-space:pre;overflow-x:auto;line-height:1.45}
 .own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
 .fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
@@ -96,8 +97,8 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 [hidden]{display:none!important}
 .yes{color:#17703a}.nope{color:#a32c10}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=71fbcc7a">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../?v=71fbcc7a">알고리즘</a><a href="../cout/?v=71fbcc7a">cout</a><a href="../cin/?v=71fbcc7a">cin</a><a href="../if/?v=71fbcc7a">if</a><a href="../for/?v=71fbcc7a">for</a><a href="../while/?v=71fbcc7a">while</a><a href="../for2/?v=71fbcc7a" aria-current="true">다중 for</a><a href="../array/?v=71fbcc7a">1차원 배열</a><a href="../array2/?v=71fbcc7a">2차원 배열</a><a href="../string/?v=71fbcc7a">string</a><a href="../function/?v=71fbcc7a">함수</a></nav>
+<a class="brand" href="../?v=028c80e8">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../?v=028c80e8">알고리즘</a><a href="../cout/?v=028c80e8">cout</a><a href="../cin/?v=028c80e8">cin</a><a href="../if/?v=028c80e8">if</a><a href="../for/?v=028c80e8">for</a><a href="../while/?v=028c80e8">while</a><a href="../for2/?v=028c80e8" aria-current="true">다중 for</a><a href="../array/?v=028c80e8">1차원 배열</a><a href="../array2/?v=028c80e8">2차원 배열</a><a href="../string/?v=028c80e8">string</a><a href="../function/?v=028c80e8">함수</a><a href="../struct/?v=028c80e8">구조체</a></nav>
 <header class="hero"><div><h1>다중 for</h1><p style="margin-top:12px">다중 for는 <b>for 안에 또 for가 있는 것</b>이에요. 별 그림이나 구구단처럼 <b>여러 줄, 여러 칸</b>을 만들 때 써요.</p></div>
 <div class="hv"><pre><code>for (int i = 1; i <= 3; i++) {
     for (int j = 1; j <= 4; j++) {
@@ -108,7 +109,7 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 ****
 ****</div></div></header>
 <nav class="toc" aria-label="차례"><a href="#s1">1 다중 for가 뭐예요?</a><a href="#s2">2 코드 모양 읽기</a><a href="#s3">3 직접 만들어 보기</a><a href="#s4">4 반복되는 과정</a><a href="#s5">5 틀리기 쉬운 곳</a><a href="#s6">6 퀴즈로 확인해요</a></nav>
-<section id="s1"><h2>1. 다중 for가 뭐예요?</h2><p><a href="../for/?v=71fbcc7a">for</a>는 같은 일을 반복해요. 그 "같은 일"이 또 반복이라면 for 안에 for를 써요.</p>
+<section id="s1"><h2>1. 다중 for가 뭐예요?</h2><p><a href="../for/?v=028c80e8">for</a>는 같은 일을 반복해요. 그 "같은 일"이 또 반복이라면 for 안에 for를 써요.</p>
 <div class="note"><b>시계를 떠올려 봐요.</b><br>긴바늘(분)이 <b>한 바퀴를 다 돌아야</b> 짧은바늘(시)이 한 칸 가요. 안쪽 for가 긴바늘, 바깥쪽 for가 짧은바늘이에요.</div>
 <p>안쪽 for가 <b>처음부터 끝까지 다 돌면</b> 바깥쪽 for가 한 번 끝난 거예요.</p></section>
 <section id="s2"><h2>2. 코드 모양 읽기</h2><pre><code>for (int i = 1; i &lt;= 3; i++) {
@@ -129,7 +130,7 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 <h3>삼각형인데 조건이 n인 것</h3><p>줄마다 별의 수가 달라지려면 안쪽 조건에 <b>i</b>가 들어가야 해요. <code>j &lt;= i</code>처럼요.</p>
 <h3>너무 많이 반복하는 것</h3><p>1000번 안에 1000번이면 100만 번이에요. 다중 for는 반복 횟수를 <b>곱해서</b> 생각해요.</p></section>
 <section id="s6"><h2>6. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
-<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" href="../array/?v=71fbcc7a">1차원 배열 배우기</a></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" href="../array/?v=028c80e8">1차원 배열 배우기</a></div></section>
 </div>
 <script>
 const $=i=>document.getElementById(i);
@@ -145,7 +146,7 @@ function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:te
  const s={frames:[{name:'main',v:{}}],out:'',rd:0,str:null,get v(){return this.frames[this.frames.length-1].v},
   read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
   at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
-   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},frames:this.frames.map(f=>({name:f.name,v:{...f.v}}))})}};
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,v&&typeof v==='object'?{...v}:v]))}))})}};
  p.run(s,t);st.lines=lines;return st}
 function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
  el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
@@ -158,7 +159,10 @@ function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],tex
   q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
   el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
   let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
-  q('.vs').innerHTML=s.frames.map((f,i)=>{const e=Object.entries(f.v),pf=o&&o.frames[i],box=`<div class="vb">${e.map(([a,v])=>`<div class="${v==null?'no':!pf||pf.name!==f.name||pf.v[a]!==v?'now':''}"><b>${v==null?'?':esc(v)}</b><small>${a}</small></div>`).join('')||'아직 없어요.'}</div>`;
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''?'no':p[a]!==x?'now':''}"><b>${x==null?'?':x===''?'빈칸':esc(x)}</b><small>${dot+a}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>`<div class="fr top" style="margin-top:8px"><p>${a}</p>${cells(v,old[a]||{},'.')}</div>`).join('');
    return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${f.name} 함수</p>${box}</div>`:box}).join('');
   q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
   q('.out').textContent=s.out||' '};
