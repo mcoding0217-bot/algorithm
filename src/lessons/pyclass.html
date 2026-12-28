@@ -1,0 +1,49 @@
+TITLE: 파이썬 클래스
+DESC: 파이썬 클래스로 여러 값과 할 일을 하나로 묶는 과정을 보여 줘요.
+LEAD: 클래스는 <b>여러 값과 할 일을 하나로 묶는 틀</b>이에요. 붕어빵 틀 하나로 붕어빵을 여러 개 만드는 것과 같아요.
+<svg viewBox="0 0 300 180" style="display:block;width:100%" aria-hidden="true"><rect x="80" y="8" width="140" height="56" rx="14" fill="#1668c7"/><path d="M130 66L80 100M170 66l50 34" stroke="#1c2b3a" stroke-width="4"/><rect x="14" y="102" width="124" height="70" rx="14" fill="#ffd84d"/><rect x="162" y="102" width="124" height="70" rx="14" fill="#bfe6cb"/><g font-size="18" font-weight="700" text-anchor="middle" fill="#1c2b3a"><text x="150" y="43" fill="#fff" font-size="22">Pet 틀</text><text x="76" y="132">Coco</text><text x="76" y="158">3살</text><text x="224" y="132">Nabi</text><text x="224" y="158">5살</text></g></svg>
+<!--body-->
+<section><h2>클래스가 뭐예요?</h2><p>강아지 한 마리에게는 이름도 있고 나이도 있어요. 따로따로 상자를 만들면 어느 것이 누구 것인지 헷갈려요. 클래스로 틀을 만들면 <b>이름과 나이를 한 덩어리</b>로 다룰 수 있어요.</p>
+<div class="note"><b>틀과 만든 것은 달라요.</b><br><b>클래스</b>는 틀이고, 틀로 찍어 낸 하나하나를 <b>객체</b>라고 해요. 틀 하나로 객체를 몇 개든 만들 수 있어요.</div></section>
+<section><h2>코드 모양 읽기</h2><pre><code>class Pet:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+p = Pet("Coco", 3)
+print(p.name)</code></pre><!--t
+class Pet: :: Pet이라는 틀을 만들어요. 이름은 보통 대문자로 시작해요.
+__init__ :: 객체를 만들 때 <b>저절로 실행되는</b> 함수예요. 앞뒤에 밑줄(_)을 두 개씩 써요.
+self :: <b>"나 자신"</b>이라는 뜻이에요. 지금 만드는 객체를 가리켜요.
+self.name = name :: 받은 이름을 내 name 칸에 넣어요.
+p = Pet("Coco", 3) :: 틀로 객체를 만들어 p에 넣어요. self는 쓰지 않아요.
+p.name :: p<b>의</b> name이에요. 점(.)은 "~의"라고 읽어요.
+-->
+<h3>할 일도 넣을 수 있어요</h3><p>클래스 안에 만든 함수를 <b>메서드</b>라고 해요. <code>p.birthday()</code>처럼 점을 찍어서 불러요.</p></section>
+<section><h2>직접 만들어 보기</h2><p>이름과 나이를 바꾸어 객체를 만들어 보세요.</p>
+<div class="ctl"><label style="width:160px">이름<input id="ya" value="Coco" maxlength="8"></label><label>나이<input id="yb" type="number" value="3"></label></div><pre><code id="yc"></code></pre><div class="fr top" style="margin-top:12px;max-width:340px"><p>p 객체</p><div class="vb" id="yv"></div></div><p class="err" id="yd" role="alert"></p></section>
+<section><h2>객체를 만들고 쓰는 과정</h2><p>파란 테두리가 지금 일하는 곳이에요. 객체는 카드 모양으로 보여 줘요.</p><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>self를 빼먹는 것</h3><p>클래스 안의 함수는 첫 번째 재료로 <b>self</b>를 써요. 부를 때는 쓰지 않아요.</p>
+<h3>밑줄을 하나만 쓰는 것</h3><p><code>_init_</code>이 아니라 <code>__init__</code>이에요. 앞뒤에 두 개씩 써요.</p>
+<h3>틀에서 값을 꺼내려는 것</h3><p><code>Pet.name</code>이 아니라 만든 객체로 <code>p.name</code>이라고 써요.</p>
+<h3>b = a로 복사했다고 생각하는 것</h3><p><code>b = a</code>는 새로 만드는 것이 아니에요. <b>같은 객체에 이름이 두 개</b> 생기는 것이라서 b를 바꾸면 a도 바뀌어 보여요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const yw=()=>{const a=$('ya').value.trim(),b=$('yb').value;if(!/^[A-Za-z가-힣]{1,8}$/.test(a)||!/^\d{1,2}$/.test(b)){$('yd').textContent='이름은 한글이나 영어로 8글자까지, 나이는 0부터 99까지 써 주세요.';return}$('yd').textContent='';$('yc').textContent=`p = Pet("${a}", ${+b})\nprint(p.name)\nprint(p.age)`;$('yv').innerHTML=`<div><b>'${a}'</b><small>.name</small></div><div><b>${+b}</b><small>.age</small></div>`};['ya','yb'].forEach(i=>$(i).oninput=yw);yw();
+const PET='class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n',na={ask:'영어 이름과 나이(0부터 99까지), 한 줄에 하나씩',check:t=>t.length===2&&/^[A-Za-z]{1,8}$/.test(t[0])&&/^\d{1,2}$/.test(t[1])?'':'첫 줄에 영어 이름(8글자까지), 둘째 줄에 나이(0부터 99까지)를 써 주세요.'};
+const mk=(s,v,n,a,line)=>{s.at(line,`Pet 틀로 새 객체를 만들어요. <b>__init__</b>이 저절로 실행돼요.`);const o={};s.call('__init__',{self:o,name:n,age:a});s.at('__init__','self는 지금 만드는 객체예요. 이름과 나이를 재료로 받아요.');o.name=n;s.at('self.name',`내 name 칸에 <b>${n}</b>. 이렇게 넣어요.`);o.age=a;s.at('self.age = age',`내 age 칸에 <b>${eul(a)}</b> 넣어요.`);s.ret();s.v[v]=o;s.at(line,`다 만든 객체를 <b>${v}</b>에 넣어요.`);return o};
+tracer('t1',[
+{name:'객체 만들기',fn:true,inp:'Coco\n3',...na,code:PET+'\nn = input()\na = int(input())\np = Pet(n, a)\nprint(p.name)\nprint(p.age + 1)',run(s){
+ s.at('class Pet','Pet 틀을 만들어 둬요. 아직 객체는 없어요.');s.v.n=s.ln()[0];s.at('n = input',`이름 <b>${s.v.n}</b>. n에 넣어요.`);s.v.a=+s.ln()[0];s.at('a = int',`나이 <b>${eul(s.v.a)}</b> 받아서 a에 넣어요.`);const o=mk(s,'p',s.v.n,s.v.a,'p = Pet');s.out+=o.name+'\n';s.at('print(p.name','p의 name을 보여 줘요.');s.out+=o.age+1+'\n';s.at('p.age + 1',`p의 age에 1을 더한 <b>${eul(o.age+1)}</b> 보여 줘요. p의 나이는 그대로예요.`)}},
+{name:'할 일 시키기',fn:true,code:PET+'\n    def birthday(self):\n        self.age = self.age + 1\n\np = Pet("Coco", 3)\nq = Pet("Nabi", 5)\np.birthday()\nprint(p.age, q.age)',run(s){
+ s.at('class Pet','Pet 틀을 만들어요. 이번에는 <b>birthday</b>라는 할 일도 있어요.');const p=mk(s,'p','Coco',3,'p = Pet');mk(s,'q','Nabi',5,'q = Pet');s.at('p.birthday()','<b>p에게</b> birthday를 시켜요.');s.call('birthday',{self:p});s.at('def birthday','p가 불렀으니 self는 <b>p</b>예요.');p.age=4;s.at('self.age + 1','내 나이를 1 키워요. 3에서 <b>4</b>가 됐어요.');s.ret();s.at('p.birthday()','돌아왔어요. p의 나이만 바뀌고 q는 그대로예요.');s.out+='4 5\n';s.at('print(p.age','p의 나이 <b>4</b>와 q의 나이 <b>5</b>를 보여 줘요.')}},
+{name:'이름이 두 개인 객체',fn:true,code:PET+'\na = Pet("Coco", 3)\nb = a\nb.age = 10\nprint(a.age)',run(s){
+ s.at('class Pet','Pet 틀을 만들어 둬요.');const a=mk(s,'a','Coco',3,'a = Pet');s.v.b=a;s.at('b = a','새로 만드는 것이 아니에요. b도 <b>같은 객체</b>를 가리켜요. 카드가 두 장으로 보이지만 사실은 하나예요.');a.age=10;s.at('b.age = 10','b의 나이를 10으로 바꿨어요. 같은 객체라서 <b>a의 나이도</b> 10이에요!');s.out+='10\n';s.at('print(a.age','그래서 <b>10</b>이 나와요.')}}]);
+const PP='class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n';
+quiz([
+['무엇이 출력될까요?',PP+'p = Pet("Momo", 7)\nprint(p.age)',['Momo','7','age'],1,'p의 age 칸에는 7이 들어 있어요.',''],
+['객체를 만들 때 저절로 실행되는 함수는?','class Pet:\n    def ____(self, name):\n        self.name = name',['__init__','self','start'],0,'앞뒤에 밑줄을 두 개씩 쓰는 __init__이에요.',null],
+['무엇이 출력될까요?',PP+'a = Pet("A", 1)\nb = Pet("B", 2)\na.age = 9\nprint(b.age)',['9','2','1'],1,'a와 b는 따로 만든 객체예요. a를 바꿔도 b는 그대로예요.',''],
+['self는 무슨 뜻일까요?','def birthday(self):\n    self.age = self.age + 1',['틀의 이름','나 자신(지금 일하는 객체)','돌려줄 값'],1,'p.birthday()라고 부르면 self는 p예요.',null],
+['무엇이 출력될까요?',PP+'a = Pet("A", 1)\nb = a\nb.age = 5\nprint(a.age)',['1','5','A'],1,'b = a는 같은 객체에 이름을 하나 더 붙인 거예요.','']],'어느 객체의 칸인지 살펴보세요.');

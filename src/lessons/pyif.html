@@ -1,0 +1,58 @@
+TITLE: 파이썬 if
+DESC: 파이썬 if, elif, else로 조건에 따라 다르게 실행되는 과정을 보여 줘요.
+LEAD: if는 <b>"만약 ~라면"</b>이라는 뜻이에요. 조건이 맞을 때만 일을 해요.
+<pre><code>if score >= 80:
+    print("Great")
+else:
+    print("Good")</code></pre><p class="lb">score가 90이면</p><div class="out">Great</div>
+<!--body-->
+<section><h2>if가 뭐예요?</h2><p>"비가 오면 우산을 가져간다"처럼 <b>상황에 따라 다르게</b> 하고 싶을 때 써요. 조건이 맞으면 <b>참(True)</b>, 틀리면 <b>거짓(False)</b>이에요.</p></section>
+<section><h2>코드 모양 읽기</h2><!--t
+if n > 10: :: 만약 n이 10보다 크면. 끝에 <b>콜론(:)</b>을 꼭 써요.
+elif n > 5: :: 위의 조건이 틀렸을 때, 이 조건은 맞는지 다시 물어봐요.
+else: :: 모두 틀렸을 때예요. 조건을 쓰지 않아요.
+-->
+<div class="note"><b>들여쓰기가 아주 중요해요.</b><br>파이썬은 <b>앞을 4칸 띄운 줄</b>을 if 안에 있는 줄로 봐요. 띄우지 않은 줄은 if와 상관없이 언제나 실행돼요.</div>
+<h3>비교하는 기호</h3><!--t
+a > b :: a가 b보다 커요.
+a >= b :: a가 b보다 크거나 같아요. (이상)
+a < b :: a가 b보다 작아요.
+a <= b :: a가 b보다 작거나 같아요. (이하)
+a == b :: a와 b가 같아요. 등호를 <b>두 개</b> 써요.
+a != b :: a와 b가 달라요.
+a > 3 and a < 9 :: 둘 다 맞아야 참이에요.
+a < 3 or a > 9 :: 하나만 맞아도 참이에요.
+--></section>
+<section><h2>참일까, 거짓일까?</h2><p>숫자와 조건을 바꾸어 보세요.</p>
+<div class="ctl"><label>n의 값<input id="ya" type="number" value="8"></label><label style="width:240px">조건<select id="yo"></select></label></div>
+<pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>갈림길을 고르는 과정</h2><p>노란 줄이 지금 실행하는 줄이에요. 건너뛰는 줄을 잘 보세요.</p><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>콜론을 빼먹는 것</h3><p><code>if n > 10</code> 뒤에 <code>:</code>이 없으면 오류가 나요. <code>else</code> 뒤에도 써요.</p>
+<h3>들여쓰기를 하지 않는 것</h3><p>if 다음 줄을 띄우지 않으면 오류가 나요. Tab을 한 번 누르거나 빈칸을 4개 써요.</p>
+<h3>=와 ==를 헷갈리는 것</h3><p><code>=</code>는 상자에 넣는 것, <code>==</code>는 같은지 물어보는 것이에요. <code>if n = 3:</code>은 오류예요.</p>
+<h3>input을 숫자로 바꾸지 않는 것</h3><p>글자 '15'와 숫자 10은 크기를 비교할 수 없어요. <code>int(input())</code>으로 받아요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const C={'n > 8':n=>n>8,'n >= 8':n=>n>=8,'n == 8':n=>n===8,'n != 8':n=>n!==8,'n % 2 == 0':n=>n%2===0,'n > 3 and n < 8':n=>n>3&&n<8,'n < 3 or n > 7':n=>n<3||n>7};
+$('yo').innerHTML=opts(Object.keys(C),'n >= 8');
+const yw=()=>{const v=$('ya').value,c=$('yo').value;if(!/^\d{1,3}$/.test(v)){$('yd').innerHTML='<p>0부터 999까지의 정수를 써 주세요.</p>';return}$('yc').textContent=`n = ${+v}\nif ${c}:\n    print("yes")\nelse:\n    print("no")`;const r=C[c](+v);
+ $('yd').innerHTML=`<p><code>${esc(c)}</code>는 <b class="${r?'yes':'nope'}">${r?'참(True)':'거짓(False)'}</b>. 그래서 <b>${r?'yes':'no'}</b>가 나와요.${c.includes('%')?' n을 2로 나눈 나머지가 0이면 짝수예요.':''}</p>`};
+['ya','yo'].forEach(i=>$(i).oninput=yw);yw();
+const one=(lo,hi)=>({ask:`${lo}부터 ${hi}까지의 정수 1개`,check:ints(1,lo,hi)}),rd=s=>{s.v.n=+s.ln()[0];s.at('n = int',`숫자 <b>${eul(s.v.n)}</b> 받아서 n에 넣어요.`);return s.v.n};
+tracer('t1',[
+{name:'짝수와 홀수',inp:'7',...one(0,999),code:'n = int(input())\nif n % 2 == 0:\n    print("even")\nelse:\n    print("odd")\nprint("end")',run(s){
+ const n=rd(s),r=n%2;s.at('if n',`${n}을 2로 나눈 나머지는 ${r}. 0과 ${r?'달라서 <b class="nope">거짓</b>이에요. else로 가요.':'같아서 <b class="yes">참</b>이에요. 안으로 들어가요.'}`.replace(/^(\d*[2459])을/,'$1를'));
+ if(r){s.out+='odd\n';s.at('"odd"','홀수라서 <b>odd</b>를 보여 줘요. (odd는 홀수라는 뜻)')}else{s.out+='even\n';s.at('"even"','짝수라서 <b>even</b>을 보여 줘요. else는 건너뛰어요. (even은 짝수라는 뜻)')}s.out+='end\n';s.at('"end"','들여쓰지 않은 줄이라서 <b>언제나</b> 실행해요.')}},
+{name:'점수에 따라 나누기',inp:'85',...one(0,100),code:'n = int(input())\nif n >= 90:\n    print("A")\nelif n >= 80:\n    print("B")\nelse:\n    print("C")',run(s){
+ const n=rd(s);if(n>=90){s.at('if n >= 90',`${eun(n)} 90 이상이라서 <b class="yes">참</b>이에요.`);s.out+='A\n';s.at('"A"','A를 보여 주고 나머지는 모두 건너뛰어요.');return}s.at('if n >= 90',`${eun(n)} 90 이상이 아니에요. <b class="nope">거짓</b>이라서 elif로 가요.`);
+ if(n>=80){s.at('elif',`${eun(n)} 80 이상이라서 <b class="yes">참</b>이에요.`);s.out+='B\n';s.at('"B"','B를 보여 주고 else는 건너뛰어요.')}else{s.at('elif',`${eun(n)} 80 이상도 아니에요. <b class="nope">거짓</b>이라서 else로 가요.`);s.out+='C\n';s.at('"C"','모두 거짓이라서 C를 보여 줘요.')}}},
+{name:'두 조건을 함께',inp:'13',...one(0,99),code:'n = int(input())\nif n >= 10 and n <= 19:\n    print("teen")\nelse:\n    print("no")',run(s){
+ const n=rd(s),a=n>=10,b=n<=19;s.at('if n',`10 이상인가요? ${a?'네.':'아니요.'} 19 이하인가요? ${b?'네.':'아니요.'} and는 <b>둘 다</b> 맞아야 해요. 그래서 ${a&&b?'<b class="yes">참</b>이에요.':'<b class="nope">거짓</b>이에요.'}`);
+ if(a&&b){s.out+='teen\n';s.at('"teen"','teen을 보여 줘요.')}else{s.out+='no\n';s.at('"no"','no를 보여 줘요.')}}}]);
+quiz([
+['무엇이 출력될까요?','n = 10\nif n > 10:\n    print("big")\nelse:\n    print("small")',['big','small','아무것도 안 나와요'],1,'10은 10보다 크지 않아요. 같을 뿐이에요. 그래서 else로 가요.',''],
+['무엇이 출력될까요?','n = 95\nif n >= 60:\n    print("C")\nelif n >= 90:\n    print("A")',['A','C','C와 A 모두'],1,'위에서부터 보다가 처음 맞은 것만 실행해요. 95는 60 이상이라 C가 나와요.',''],
+['n이 5와 같은지 바르게 물어본 것은?','____',['if n = 5:','if n == 5','if n == 5:'],2,'등호를 두 개 쓰고 끝에 콜론을 써요.',null],
+['무엇이 출력될까요?','n = 3\nif n > 5:\n    print("A")\nprint("B")',['A','B','A와 B 모두'],1,'print("B")는 들여쓰지 않아서 if와 상관없이 실행돼요.',''],
+['무엇이 출력될까요?','n = 9\nif n % 3 == 0:\n    print("yes")\nelse:\n    print("no")',['yes','no','0'],0,'9를 3으로 나눈 나머지는 0이에요. 참이에요.','']],'조건이 참인지 거짓인지 먼저 생각해 보세요.');

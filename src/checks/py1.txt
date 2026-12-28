@@ -1,0 +1,232 @@
+f 화면에 출력하는 명령을 쓰세요.
+____("Hello")
+> out: Hello
+> ans: print
+> why: 화면에 보여 줄 때는 print를 써요.
+---
+o
+print(7 + 2)
+> ans: 9
+> why: 따옴표가 없으니 계산해서 9가 나와요.
+---
+o
+print("7 + 2")
+> ans: 7 + 2
+> why: 따옴표 안의 글자는 계산하지 않고 그대로 나와요.
+---
+o
+print("A", 3 * 4)
+> ans: A 12
+> why: 쉼표로 나란히 쓰면 사이에 빈칸이 하나 들어가요.
+---
+o
+print("1", end="")
+print("2", end="")
+print(3)
+> ans: 123
+> why: end=""라서 줄을 바꾸지 않고 붙어 나와요.
+---
+e 틀린 줄을 찾으세요. 화면에 Good과 3이 나와야 해요.
+a = 3
+print(Good)
+print(a)
+> out: Good\n3
+> ans: 2 ;; print("Good")
+> why: 글자는 따옴표로 감싸야 해요.
+---
+f 나머지를 구하는 기호를 쓰세요.
+print(17 ____ 5)
+> out: 2
+> ans: %
+> why: 17을 5로 나누면 몫은 3, 나머지는 2예요. 나머지는 %로 구해요.
+---
+f 글자를 숫자로 바꾸는 명령을 쓰세요.
+n = ____(input())
+print(n + 1)
+> in: 5
+> out: 6
+> ans: int
+> why: input은 글자로 받아요. 계산하려면 int로 바꿔요.
+---
+o
+a = input()
+b = input()
+print(a + b)
+> in: 4\n9
+> ans: 49
+> why: int로 바꾸지 않아서 글자예요. 글자를 더하면 이어 붙어요.
+---
+o
+a = int(input())
+b = int(input())
+print(a * b)
+> in: 6\n3
+> ans: 18
+> why: a는 6, b는 3이에요. 6 × 3 = 18이에요.
+---
+e 틀린 줄을 찾으세요. 입력한 수에 10을 더해요.
+n = int(input()
+print(n + 10)
+> in: 5
+> out: 15
+> ans: 1 ;; n = int(input())
+> why: 괄호를 두 번 열었으니 두 번 닫아야 해요.
+---
+c 입력이 3 8일 때 x에는 무엇이 들어갈까요?
+y, x = map(int, input().split())
+> opt: 3 ;; 8 ;; 11
+> ans: 2
+> why: y를 먼저 썼으니 3은 y에, 8은 x에 들어가요.
+---
+f n이 10보다 크면 big을 출력하게 하세요.
+n = int(input())
+if n ____ 10:
+    print("big")
+> in: 11
+> out: big
+> ans: >
+> why: "보다 크다"는 >예요.
+---
+f n이 5와 같은지 물어보세요.
+n = 5
+if n ____ 5:
+    print("same")
+else:
+    print("no")
+> out: same
+> ans: ==
+> why: 같은지 물어볼 때는 등호를 두 개 써요.
+---
+o
+n = 8
+if n % 2 == 0:
+    print("even")
+else:
+    print("odd")
+> ans: even
+> why: 8을 2로 나눈 나머지는 0이에요. 참이라서 even이 나와요.
+---
+f "그게 아니라 만약"이라는 뜻의 말을 쓰세요.
+s = 80
+if s >= 90:
+    print("A")
+____ s >= 80:
+    print("B")
+else:
+    print("C")
+> out: B
+> ans: elif
+> why: elif는 else와 if를 합친 말이에요. 위의 조건이 거짓일 때 다시 물어봐요.
+---
+o
+n = 3
+if n > 5:
+    print("A")
+print("B")
+> ans: B
+> why: print("B")는 들여쓰지 않아서 if와 상관없이 실행돼요.
+---
+f 10 이상이고 20 이하일 때만 ok가 나오게 하세요.
+n = 25
+if n >= 10 ____ n <= 20:
+    print("ok")
+else:
+    print("no")
+> out: no
+> ans: and
+> why: 둘 다 맞아야 하니까 and(그리고)를 써요.
+---
+e 틀린 줄을 찾으세요. n이 3일 때만 yes가 나와야 해요.
+n = 7
+if n = 3:
+    print("yes")
+else:
+    print("no")
+> out: no
+> ans: 2 ;; if n == 3:
+> why: =는 상자에 넣는 기호예요. 같은지 물어볼 때는 ==를 써요.
+---
+f 1부터 5까지 출력하게 하세요.
+for i in range(1, ____):
+    print(i, end=" ")
+> out: 1 2 3 4 5
+> ans: 6
+> why: 끝 수는 들어가지 않아요. 5까지 나오려면 6이라고 써요.
+---
+o
+for i in range(4):
+    print(i, end="")
+> ans: 0123
+> why: 0부터 시작해서 4개예요. 4는 들어가지 않아요.
+---
+f 숫자를 차례대로 만들어 주는 명령을 쓰세요.
+for i in ____(3):
+    print("*", end="")
+> out: ***
+> ans: range
+> why: range(3)은 0, 1, 2를 만들어서 3번 반복해요.
+---
+o
+total = 0
+for i in range(1, 5):
+    total = total + i
+print(total)
+> ans: 10
+> why: 1 + 2 + 3 + 4 = 10이에요.
+---
+o
+for i in range(10, 5, -2):
+    print(i, end=" ")
+> ans: 10 8 6
+> why: 10부터 2씩 줄어들어요. 5보다 큰 동안 나와요.
+---
+c 이 코드는 별을 몇 개 찍을까요?
+for i in range(2, 8):
+    print("*", end="")
+> opt: 6개 ;; 7개 ;; 8개
+> ans: 1
+> why: i는 2, 3, 4, 5, 6, 7로 모두 6번이에요.
+---
+f "~하는 동안 계속" 반복하는 명령을 쓰세요.
+i = 1
+____ i <= 3:
+    print(i, end="")
+    i = i + 1
+> out: 123
+> ans: while
+> why: while은 조건이 참인 동안 반복해요.
+---
+o
+i = 3
+while i > 0:
+    print(i, end=" ")
+    i = i - 1
+> ans: 3 2 1
+> why: 3부터 1씩 줄어들고, 0이 되면 멈춰요.
+---
+c 이 코드는 왜 끝나지 않을까요?
+i = 1
+while i <= 3:
+    print(i)
+> opt: i를 바꾸는 줄이 없어서 ;; 조건이 처음부터 거짓이라서 ;; print를 써서
+> ans: 1
+> why: i가 계속 1이라 조건이 늘 참이에요. i = i + 1이 필요해요.
+---
+f 0을 입력하면 반복을 바로 끝내게 하세요.
+while True:
+    x = int(input())
+    if x == 0:
+        ____
+    print(x, end=" ")
+> in: 5\n7\n0
+> out: 5 7
+> ans: break
+> why: break를 만나면 반복 밖으로 바로 나가요.
+---
+o
+n = 1
+while n < 10:
+    n = n * 3
+print(n)
+> ans: 27
+> why: 1, 3, 9, 27로 커져요. 9는 10보다 작아서 한 번 더 곱해요.

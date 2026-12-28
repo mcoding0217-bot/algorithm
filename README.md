@@ -2,10 +2,11 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-위쪽 메뉴는 C++언어(`cpp/`), 파이썬(`python/`, 준비 중), 대회문제(KOI)(`algo/`, 문제 목록) 3개예요.
+위쪽 메뉴는 C++언어(`cpp/`), 파이썬(`python/`), 대회문제(KOI)(`algo/`, 문제 목록) 3개예요.
 
 - `cout/` `cin/` `if/` `for/` `while/` `for2/` `string/` `function/` `recursion/` `struct/` `pointer/`: C++ 문법 배우기 (C++언어 메뉴)
 - `check1/`~`check9/`: 확인문제 30개씩 (내용은 `src/checks/`)
+- `pyprint/`~`pyclass/`, `pycheck1/`~`pycheck9/`: 파이썬 배우기 13개와 확인문제 9개 (내용은 `src/lessons/py*.html`, `src/checks/py*.txt`)
 - `array/`: 1차원 배열 배우기 (C++언어 메뉴)
 - `array2/`: 2차원 배열 배우기 (C++언어 메뉴)
 - `2725/`: 정올 2725 복불복

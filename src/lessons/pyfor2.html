@@ -1,0 +1,45 @@
+TITLE: 파이썬 다중 for
+DESC: 파이썬 for 안에 for를 넣어 줄과 칸을 만드는 과정을 보여 줘요.
+LEAD: 다중 for는 <b>for 안에 또 for가 있는 것</b>이에요. 별 그림이나 구구단처럼 <b>여러 줄, 여러 칸</b>을 만들 때 써요.
+<pre><code>for i in range(3):
+    for j in range(4):
+        print("*", end="")
+    print()</code></pre><p class="lb">화면에는</p><div class="out">****
+****
+****</div>
+<!--body-->
+<section><h2>다중 for가 뭐예요?</h2><p>시계를 생각해 봐요. 분침이 <b>한 바퀴를 다 돌아야</b> 시침이 한 칸 가요. 다중 for도 안쪽 for가 끝까지 다 돌아야 바깥쪽 for가 한 번 넘어가요.</p></section>
+<section><h2>코드 모양 읽기</h2><!--t
+for i in range(3): :: <b>바깥쪽</b> 반복이에요. 줄의 수를 정해요.
+    for j in range(4): :: <b>안쪽</b> 반복이에요. 한 줄에 있는 칸의 수를 정해요. 4칸 들여써요.
+        print("*", end="") :: 안쪽 for 안이라서 <b>8칸</b> 들여써요. 줄을 바꾸지 않아요.
+    print() :: 안쪽 for가 끝난 뒤 <b>줄을 바꿔요.</b> 안쪽 for와 나란히 써요.
+-->
+<p style="margin-top:12px">안쪽 일을 하는 횟수는 <b>바깥쪽 × 안쪽</b>이에요. 위의 코드는 3 × 4 = 12번이에요.</p></section>
+<section><h2>직접 만들어 보기</h2><p>줄과 칸의 수, 출력할 것을 바꾸어 보세요.</p>
+<div class="ctl"><label>줄의 수<select id="ya"></select></label><label>칸의 수<select id="yb"></select></label><label style="width:150px">출력할 것<select id="yo"></select></label></div>
+<div class="two2"><pre><code id="yc"></code></pre><div class="out" id="yd" aria-live="polite"></div></div></section>
+<section><h2>반복하는 과정</h2><p>i가 그대로 있는 동안 j가 끝까지 도는 것을 보세요.</p><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>print()를 안쪽에 쓰는 것</h3><p><code>print()</code>를 8칸 들여쓰면 별 하나마다 줄이 바뀌어요. 안쪽 for와 <b>같은 자리</b>에 써요.</p>
+<h3>같은 이름을 두 번 쓰는 것</h3><p>바깥쪽도 i, 안쪽도 i로 쓰면 값이 섞여요. i와 j처럼 다른 이름을 써요.</p>
+<h3>삼각형에서 0개부터 나오는 것</h3><p><code>range(i)</code>는 i가 0일 때 한 번도 돌지 않아요. 1개부터 시작하려면 i를 1부터 세요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const O={'"*"':()=>'*','i':i=>i,'j':(i,j)=>j,'i + j':(i,j)=>i+j,'i * j':(i,j)=>i*j};
+$('ya').innerHTML=opts([1,2,3,4,5],3);$('yb').innerHTML=opts([1,2,3,4,5],4);$('yo').innerHTML=opts(Object.keys(O),'j');
+const yw=()=>{const a=+$('ya').value,b=+$('yb').value,o=$('yo').value;$('yc').textContent=`for i in range(${a}):\n    for j in range(${b}):\n        print(${o}, end=" ")\n    print()`;$('yd').textContent=[...Array(a).keys()].map(i=>[...Array(b).keys()].map(j=>O[o](i,j)).join(' ')).join('\n')};
+['ya','yb','yo'].forEach(i=>$(i).oninput=yw);yw();
+tracer('t1',[
+{name:'별 사각형',inp:'2 3',ask:'1부터 4까지의 정수 2개, 한 줄에',check:ints(2,1,4),code:'n, m = map(int, input().split())\nfor i in range(n):\n    for j in range(m):\n        print("*", end="")\n    print()',run(s){
+ [s.v.n,s.v.m]=s.ln().map(Number);const {n,m}=s.v;s.at('map',`줄의 수 n은 ${n}, 칸의 수 m은 ${m}.`);for(let i=0;i<n;i++){s.v.i=i;s.at('for i',`<b>${i+1}번째 줄</b>을 시작해요. i는 ${i}.`);for(let j=0;j<m;j++){s.v.j=j;s.out+='*';s.at('"*"',`j는 ${j}. 별을 하나 찍어요. 이 줄의 ${j+1}번째 별이에요.`)}s.out+='\n';s.at('print()','안쪽 for가 끝났어요. <b>줄을 바꿔요.</b>')}s.at('for i','바깥쪽 for도 모두 돌아서 끝나요.')}},
+{name:'별 삼각형',inp:'3',ask:'1부터 5까지의 정수 1개',check:ints(1,1,5),code:'n = int(input())\nfor i in range(1, n + 1):\n    for j in range(i):\n        print("*", end="")\n    print()',run(s){
+ s.v.n=+s.ln()[0];s.at('n = int',`줄의 수 n은 ${s.v.n}.`);for(let i=1;i<=s.v.n;i++){s.v.i=i;s.at('for i',`i는 ${i}. 이번 줄에는 별을 <b>${i}개</b> 찍을 거예요.`);for(let j=0;j<i;j++){s.v.j=j;s.out+='*';s.at('"*"',`j는 ${j}. 별을 하나 찍어요.`)}s.out+='\n';s.at('print()',`별 ${i}개를 다 찍어서 줄을 바꿔요.`)}s.at('for i','모두 끝났어요. i가 커질수록 별이 많아졌어요.')}},
+{name:'곱셈표',inp:'2 4',ask:'1부터 4까지의 정수 2개, 한 줄에',check:ints(2,1,4),code:'n, m = map(int, input().split())\nfor i in range(1, n + 1):\n    for j in range(1, m + 1):\n        print(i * j, end=" ")\n    print()',run(s){
+ [s.v.n,s.v.m]=s.ln().map(Number);const {n,m}=s.v;s.at('map',`n은 ${n}, m은 ${m}.`);for(let i=1;i<=n;i++){s.v.i=i;s.at('for i',`<b>${i}단</b>을 시작해요.`);for(let j=1;j<=m;j++){s.v.j=j;s.out+=i*j+' ';s.at('i * j',`${i} × ${j} = <b>${eul(i*j)}</b> 보여 줘요.`)}s.out+='\n';s.at('print()','한 단이 끝나서 줄을 바꿔요.')}s.at('for i','모두 끝났어요.')}}]);
+quiz([
+['별은 모두 몇 개일까요?','for i in range(3):\n    for j in range(5):\n        print("*", end="")',['8개','15개','35개'],1,'3 × 5 = 15개예요.',null],
+['무엇이 출력될까요?','for i in range(2):\n    for j in range(3):\n        print(j, end="")',['012012','001122','000111'],0,'i가 바뀔 때마다 j는 0부터 다시 시작해요.',''],
+['무엇이 출력될까요?','for i in range(2):\n    for j in range(3):\n        print(i, end="")',['012012','000111','001122'],1,'j가 도는 동안 i는 그대로예요.',''],
+['셋째 줄의 별은 몇 개일까요?','for i in range(1, 5):\n    for j in range(i):\n        print("*", end="")\n    print()',['2개','3개','4개'],1,'셋째 줄에서 i는 3이에요. 그래서 별이 3개예요.',null],
+['안쪽 for가 끝날 때마다 줄을 바꾸려면 print()를 어디에 쓸까요?','for i in range(2):\n    for j in range(2):\n        print("*", end="")\n    ____',['안쪽 for와 같은 자리','print("*")와 같은 자리','for i와 같은 자리'],0,'안쪽 for와 나란히 쓰면 안쪽이 끝난 뒤 한 번씩 실행돼요.',null]],'i와 j를 짝지어 적어 보세요.');

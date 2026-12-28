@@ -41,8 +41,8 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 let S=[],k=0,tried=false;try{S=JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){}
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // 비교하기 좋게 다듬어요
-const plain=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[₩￦]/g,'\\'),line=s=>plain(s).split('\n').map(x=>x.trim().replace(/\s+/g,' ')).join('\n').trim(),bare=s=>plain(s).replace(/("[^"]*"|'[^']*')|\s+/g,(m,x)=>x||''),word=s=>bare(s).replace(/;+$/,'');
-const same=(q,t)=>q.t==='o'?line(t)===line(q.ans[0]):q.ans.some(a=>word(a)===word(t)||a==='\\n'&&word(t)==='"\\n"');
+const PY={{PY}},plain=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/"/g,PY?"'":'"').replace(/[₩￦]/g,'\\'),line=s=>plain(s).split('\n').map(x=>x.trim().replace(/\s+/g,' ')).join('\n').trim(),bare=s=>plain(s).replace(/("[^"]*"|'[^']*')|\s+/g,(m,x)=>x||''),word=s=>bare(s).replace(/;+$/,'');
+const same=(q,t)=>q.t==='o'?line(t)===line(q.ans[0]):q.ans.some(a=>word(a)===word(t)||a==='\\n'&&/^["']\\n["']$/.test(word(t)));
 function board(){const n=S.filter(x=>x===1).length;$('sc').textContent=n===Q.length?`${Q.length}문제를 모두 맞혔어요! 정말 대단해요!`:`${Q.length}문제 중 ${n}문제를 맞혔어요.`;$('left').hidden=n===Q.length;
  [...$('ns').children].forEach((b,i)=>{b.className=S[i]===1?'ok':S[i]===2?'see':'';b.setAttribute('aria-label',`${i+1}번 ${S[i]===1?'맞힘':S[i]===2?'정답을 봄':'안 풂'}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 const right=q=>q.t==='c'?q.opt[q.ans-1]:q.t==='e'?`${q.ans}번 줄 → ${q.fix}`:q.ans[0];

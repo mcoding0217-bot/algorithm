@@ -1,0 +1,44 @@
+TITLE: 파이썬 input
+DESC: 파이썬 input으로 글자와 숫자를 입력받아 변수에 저장하는 과정을 보여 줘요.
+LEAD: input은 <b>키보드로 친 것을 받아 오는 명령</b>이에요. 받은 것은 변수라는 상자에 넣어 둬요.
+<pre><code>name = input()
+print("Hi", name)</code></pre><p class="lb">Mina라고 치면</p><div class="out">Hi Mina</div>
+<!--body-->
+<section><h2>변수가 뭐예요?</h2><p>변수는 <b>값을 넣어 두는 상자</b>예요. 상자에는 이름을 붙여요.</p><pre><code>age = 12</code></pre><p style="margin-top:12px">"age라는 상자에 12를 넣는다"는 뜻이에요. <code>=</code>는 같다는 뜻이 아니라 <b>오른쪽 값을 왼쪽 상자에 넣으라</b>는 뜻이에요.</p></section>
+<section><h2>코드 모양 읽기</h2><!--t
+name = input() :: 한 줄을 받아서 <b>글자</b>로 넣어요.
+n = int(input()) :: 받은 글자를 <b>정수로 바꾸어</b> 넣어요.
+a, b = map(int, input().split()) :: 한 줄에 있는 수 두 개를 나누어 a와 b에 넣어요.
+-->
+<div class="note"><b>input은 언제나 글자로 받아요.</b><br>5라고 쳐도 숫자 5가 아니라 글자 '5'예요. 계산하려면 <code>int( )</code>로 감싸서 숫자로 바꿔요.</div></section>
+<section><h2>글자와 숫자의 차이</h2><p>같은 5라도 어떻게 받는지에 따라 달라져요.</p>
+<div class="ctl"><label style="width:200px">받는 방법<select id="yo"></select></label><label>친 것<input id="ya" type="number" value="5"></label></div>
+<pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>입력이 저장되는 과정</h2><p>글자는 <b>'5'</b>처럼 따옴표를 붙여서, 숫자는 <b>5</b>로 보여 줘요.</p><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>int를 빼먹는 것</h3><p><code>a = input()</code>으로 받은 3과 5를 더하면 8이 아니라 35가 나와요.</p>
+<h3>괄호를 하나만 닫는 것</h3><p><code>int(input())</code>은 괄호를 두 번 열었으니 두 번 닫아요.</p>
+<h3>한 줄에 두 수가 있는데 int(input())으로 받는 것</h3><p>"3 5"는 통째로 숫자로 바꿀 수 없어서 오류가 나요. <code>map</code>과 <code>split</code>을 써요.</p>
+<h3>받은 값을 상자에 넣지 않는 것</h3><p><code>input()</code>만 쓰면 받은 값이 사라져요. <code>n = </code>처럼 상자를 써 줘요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+$('yo').innerHTML=opts(['input()','int(input())']);
+const yw=()=>{const v=$('ya').value,o=$('yo').value;if(!/^\d{1,3}$/.test(v)){$('yd').innerHTML='<p>0부터 999까지의 정수를 써 주세요.</p>';return}$('yc').textContent=`a = ${o}\nprint(a + a)`;
+ $('yd').innerHTML=o==='input()'?`<p>a에는 글자 <b>'${v}'</b>, a + a는 글자를 이어 붙여서 <b>${v}${v}</b>. 계산이 아니에요!</p>`:`<p>a에는 숫자 <b>${+v}</b>, a + a는 계산해서 <b>${+v*2}</b>.</p>`};
+['ya','yo'].forEach(i=>$(i).oninput=yw);yw();
+const word=t=>t.length===1&&/^[A-Za-z가-힣0-9]{1,8}$/.test(t[0])?'':'한글이나 영어로 8글자까지 빈칸 없이 써 주세요.';
+tracer('t1',[
+{name:'이름 읽기',inp:'Mina',ask:'이름 1개 (8글자까지)',check:word,code:'name = input()\nprint("Hi", name)',run(s){
+ s.at('input()','input은 사람이 치고 Enter를 누를 때까지 <b>기다려요.</b>');s.v.name=s.ln()[0];s.at('input()','받은 글자를 name 상자에 넣어요.');s.out+='Hi '+s.v.name+'\n';s.at('print','Hi와 name 상자의 글자를 나란히 보여 줘요. name에는 <b>따옴표가 없어서</b> 상자 안의 것이 나와요.')}},
+{name:'글자로 더하기',inp:'3\n5',ask:'0부터 999까지의 정수 2개, 한 줄에 하나씩',check:ints(2,0,999),code:'a = input()\nb = input()\nprint(a + b)',run(s){
+ s.v.a=s.ln()[0];s.at('a = input()',`첫 줄을 받아요. a에는 숫자가 아니라 <b>글자 '${s.v.a}'</b>, 이렇게 들어가요.`);s.v.b=s.ln()[0];s.at('b = input()',`둘째 줄을 받아요. b에도 <b>글자 '${s.v.b}'</b>, 이렇게 들어가요.`);s.out+=s.v.a+s.v.b+'\n';s.at('print',`글자끼리 더하면 <b>이어 붙어요.</b> 그래서 ${s.v.a+s.v.b}, 이렇게 나와요.`)}},
+{name:'숫자로 더하기',inp:'3\n5',ask:'-999부터 999까지의 정수 2개, 한 줄에 하나씩',check:ints(2,-999,999),code:'a = int(input())\nb = int(input())\nprint(a + b)',run(s){
+ s.v.a=+s.ln()[0];s.at('a = int',`첫 줄을 받아 int로 바꿔요. a에 <b>숫자 ${iga(s.v.a)}</b> 들어가요.`);s.v.b=+s.ln()[0];s.at('b = int',`둘째 줄도 숫자로 바꿔요. b에 <b>숫자 ${iga(s.v.b)}</b> 들어가요.`);const r=s.v.a+s.v.b;s.out+=r+'\n';s.at('print',`숫자끼리 더해서 <b>${eul(r)}</b> 보여 줘요.`)}},
+{name:'한 줄에 두 개',inp:'6 4',ask:'-99부터 99까지의 정수 2개, 한 줄에',check:ints(2,-99,99),code:'a, b = map(int, input().split())\nprint(a + b)\nprint(a * b)',run(s){
+ s.at('map','오른쪽부터 봐요. input()이 한 줄을 받고, split()이 <b>빈칸에서 나누고</b>, map이 하나하나 int로 바꿔요.');[s.v.a,s.v.b]=s.ln().map(Number);s.at('map',`나눈 수를 차례대로 a와 b에 넣어요. a는 ${s.v.a}, b는 ${s.v.b}.`);const r=s.v.a+s.v.b,m=s.v.a*s.v.b;s.out+=r+'\n';s.at('a + b',`더한 값 <b>${eul(r)}</b> 보여 줘요.`);s.out+=m+'\n';s.at('a * b',`곱한 값 <b>${eul(m)}</b> 보여 줘요.`)}}]);
+quiz([
+['4를 치면 무엇이 출력될까요?','a = input()\nprint(a + a)',['8','44','오류'],1,'input은 글자로 받아요. 글자를 더하면 이어 붙어요.','4'],
+['4를 치면 무엇이 출력될까요?','a = int(input())\nprint(a + a)',['8','44','a + a'],0,'int로 바꾸었으니 숫자예요. 4 + 4 = 8이에요.','4'],
+['2 9를 치면 b에는 무엇이 들어갈까요?','a, b = map(int, input().split())\nprint(b)',['2','9','2 9'],1,'차례대로 a에 2, b에 9가 들어가요.','2 9'],
+['무엇이 출력될까요?','n = 5\nn = n + 1\nprint(n)',['5','6','n + 1'],1,'5에 1을 더해서 다시 n에 넣었어요.',''],
+['정수를 하나 입력받는 바른 코드는?','____',['n = int(input())','int(n) = input()','n = input(int)'],0,'input()으로 받은 것을 int( )로 감싸서 n에 넣어요.',null]],'글자인지 숫자인지 살펴보세요.');

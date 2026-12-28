@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 확인문제 9: 클래스 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="클래스에서 배운 것을 빈칸 채우기, 결과 알아내기, 틀린 줄 찾기 30문제로 확인해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:12px 0}
+.nums button{height:44px;border:0;border-radius:10px;background:#eef4f8;color:var(--ink);font:700 17px/1 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer}
+.nums .ok{background:#bfe6cb}.nums .see{background:#ffd9c9}.nums [aria-current]{box-shadow:inset 0 0 0 3px var(--cw)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;color:var(--sub)}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px}
+.tag{display:inline-block;background:var(--cwbg);color:#0d4d98;border-radius:99px;padding:2px 14px;font-size:16px;font-weight:700}
+.qt{font-size:21px;font-weight:700;margin:10px 0 12px}
+.io{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.io div{flex:1 1 180px;max-width:340px}.io p{margin:0 0 2px;font-size:16px;font-weight:700;color:var(--sub)}.io pre{padding:8px 14px;background:#fff}
+.bk{display:inline-block;min-width:3.2em;padding:0 8px;border-radius:7px;background:var(--goal);font-weight:700;text-align:center}
+.cl{display:block;width:100%;min-height:2em;padding:2px 10px;border:0;border-radius:7px;background:none;color:var(--ink);font:inherit;text-align:left;white-space:pre;cursor:pointer}.cl:hover{background:var(--cwbg)}.cl.pick{background:#ffe5dc}.cl.good{background:#bfe6cb}.cl span{display:inline-block;width:2em;color:#5d6f7d}
+#code.ls{display:inline-block;min-width:100%}
+.an{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0 0}.an label{flex:1 1 220px;max-width:420px;margin:0}
+.an input,.an textarea{font:700 20px/1.5 Consolas,"D2Coding",monospace}.an textarea{display:block;width:100%;height:4.4em;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+#op{display:grid;gap:8px;margin-top:14px;max-width:520px}#op .btn{text-align:left;padding:10px 18px;white-space:normal}#op .ok{background:#bfe6cb;color:var(--ink)}#op .x{background:var(--ccwbg);color:#a32c10}
+#fb{min-height:5.4em;margin:14px 0 0;padding:12px 18px;border-radius:14px;background:#f4f8fb}#fb p{margin:0}#fb.ok{background:#e3f5e8}#fb.x{background:#fff0ea}
+#fb code{white-space:pre-wrap}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=3f92f38d">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=3f92f38d">C++언어</a><a href="../python/?v=3f92f38d" aria-current="true">파이썬</a><a href="../algo/?v=3f92f38d">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="파이썬 메뉴"><a href="../pyprint/?v=3f92f38d">print</a><a href="../pyinput/?v=3f92f38d">input</a><a href="../pyif/?v=3f92f38d">if</a><a href="../pyfor/?v=3f92f38d">for</a><a href="../pywhile/?v=3f92f38d">while</a><a href="../pycheck1/?v=3f92f38d" class=ck>확인문제 1</a><a href="../pyfor2/?v=3f92f38d">다중 for</a><a href="../pycheck2/?v=3f92f38d" class=ck>확인문제 2</a><a href="../pylist/?v=3f92f38d">리스트</a><a href="../pycheck3/?v=3f92f38d" class=ck>확인문제 3</a><a href="../pylist2/?v=3f92f38d">2차원 리스트</a><a href="../pycheck4/?v=3f92f38d" class=ck>확인문제 4</a><a href="../pystring/?v=3f92f38d">문자열</a><a href="../pycheck5/?v=3f92f38d" class=ck>확인문제 5</a><a href="../pyfunction/?v=3f92f38d">함수</a><a href="../pycheck6/?v=3f92f38d" class=ck>확인문제 6</a><a href="../pyrecursion/?v=3f92f38d">재귀함수</a><a href="../pycheck7/?v=3f92f38d" class=ck>확인문제 7</a><a href="../pydict/?v=3f92f38d">딕셔너리</a><a href="../pycheck8/?v=3f92f38d" class=ck>확인문제 8</a><a href="../pyclass/?v=3f92f38d">클래스</a><a href="../pycheck9/?v=3f92f38d" class=ck aria-current="true">확인문제 9</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">파이썬 확인문제 9</h1>
+<p style="margin:12px 0 18px"><b>클래스</b>에서 배운 것을 30문제로 확인해요. 빈칸을 채우고, 결과를 알아맞히고, 틀린 줄을 찾아봐요.</p>
+<section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
+<div class="key"><span><i style="background:#bfe6cb"></i>맞힌 문제</span><span><i style="background:#ffd9c9"></i>정답을 본 문제</span><span><i style="background:#eef4f8"></i>아직 안 푼 문제</span></div>
+<div class="btns" style="margin-bottom:0"><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
+<section id="card"><span class="tag" id="tg"></span><p class="qt" id="qt" tabindex="-1"></p><div class="io" id="io"></div><pre tabindex="0"><code id="code"></code></pre>
+<form class="an" id="fm"><label><span id="lb"></span><input id="i1" autocomplete="off" autocapitalize="off" spellcheck="false"><textarea id="i2" autocapitalize="off" spellcheck="false"></textarea></label><button class="btn">확인하기</button></form>
+<div id="op"></div><div id="fb" aria-live="polite"></div>
+<div class="btns"><button class="btn b" id="pv">이전 문제</button><button class="btn" id="nx">다음 문제</button><button class="btn b" id="sh">정답 보기</button></div></section>
+<section><h2>다시 배우기</h2><p>헷갈리는 것이 있으면 다시 보고 와도 돼요.</p><div class="btns"><a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../pyclass/?v=3f92f38d">클래스</a></div><h3>다음에 배울 것</h3><div class="btns"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../cpp/?v=3f92f38d">C++언어 배우기</a></div></section>
+</div>
+<script>
+const $=i=>document.getElementById(i),Q=[{"t": "f", "q": "클래스를 만드는 명령을 쓰세요.", "c": "____ Pet:\n    def __init__(self, name):\n        self.name = name\n\np = Pet(\"Coco\")\nprint(p.name)", "why": "class로 틀을 만들어요.", "out": "Coco", "ans": ["class"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\np = Pet(\"Coco\", 3)\nprint(p.age)", "why": "p의 age 칸에는 3이 들어 있어요.", "ans": ["3"]}, {"t": "f", "q": "p의 이름을 출력하세요. 빈칸에 알맞은 기호를 쓰세요.", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\np = Pet(\"Nabi\", 5)\nprint(p____name)", "why": "점(.)은 \"~의\"라는 뜻이에요. p의 name이에요.", "out": "Nabi", "ans": ["."]}, {"t": "c", "q": "self는 무슨 뜻일까요?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n", "why": "self.name은 \"내 이름 칸\"이라는 뜻이에요.", "ans": 2, "opt": ["클래스의 이름", "나 자신, 곧 지금 일하는 객체", "돌려줄 값"]}, {"t": "c", "q": "객체를 만들 때 저절로 실행되는 것은?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\np = Pet(\"Coco\", 3)", "why": "Pet(\"Coco\", 3)이라고 쓰면 __init__이 저절로 실행돼요.", "ans": 1, "opt": ["__init__", "print", "self"]}, {"t": "f", "q": "받은 나이를 내 age 칸에 넣으세요.", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = ____\n\np = Pet(\"Coco\", 8)\nprint(p.age)", "why": "재료로 받은 age를 self.age에 넣어요.", "out": "8", "ans": ["age"]}, {"t": "e", "q": "틀린 줄을 찾으세요. Coco가 나와야 해요.", "c": "class Pet:\n    def __init__(name):\n        self.name = name\np = Pet(\"Coco\")\nprint(p.name)", "why": "클래스 안의 함수는 첫 번째 재료로 self를 써요.", "out": "Coco", "ans": 2, "fix": "def __init__(self, name):"}, {"t": "f", "q": "Pet 틀로 객체를 만드세요.", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\np = ____(\"Momo\", 7)\nprint(p.age)", "why": "클래스 이름 뒤에 괄호를 쓰면 객체가 만들어져요.", "out": "7", "ans": ["Pet"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\na = Pet(\"A\", 3)\nb = Pet(\"B\", 8)\nprint(a.age + b.age)", "why": "a와 b는 서로 다른 객체예요. 3 + 8 = 11이에요.", "ans": ["11"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\np = Pet(\"Coco\", 5)\np.age = p.age + 1\nprint(p.age)", "why": "5에 1을 더해서 다시 넣었어요.", "ans": ["6"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\na = Pet(\"A\", 1)\nb = Pet(\"B\", 2)\na.age = 9\nprint(a.age, b.age)", "why": "따로 만든 객체라서 a를 바꿔도 b는 그대로예요.", "ans": ["9 2"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\na = Pet(\"A\", 1)\nb = a\nb.age = 5\nprint(a.age)", "why": "b = a는 같은 객체에 이름을 하나 더 붙인 거예요. b를 바꾸면 a도 바뀌어요.", "ans": ["5"]}, {"t": "e", "q": "틀린 줄을 찾으세요. 만든 객체의 이름이 나와야 해요.", "c": "class Pet:\n    def __init__(self, name):\n        self.name = name\np = Pet(\"Coco\")\nprint(Pet.name)", "why": "Pet은 틀이에요. 이름은 만든 객체 p에 들어 있어요.", "out": "Coco", "ans": 5, "fix": "print(p.name)"}, {"t": "c", "q": "클래스와 객체를 바르게 말한 것은?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\np = Pet(\"Coco\", 3)", "why": "Pet은 틀(클래스)이고 p는 만든 것(객체)이에요.", "ans": 1, "opt": ["클래스는 틀, 객체는 틀로 만든 것", "객체는 틀, 클래스는 틀로 만든 것", "둘은 같은 말"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Pet:\n    def __init__(self, name):\n        self.name = name\n\n    def hello(self):\n        print(\"I am\", self.name)\n\np = Pet(\"Coco\")\np.hello()", "why": "p가 불렀으니 self는 p예요. p의 이름 Coco가 나와요.", "ans": ["I am Coco"]}, {"t": "f", "q": "p에게 hello를 시키세요.", "c": "class Pet:\n    def __init__(self, name):\n        self.name = name\n\n    def hello(self):\n        print(\"Hi\", self.name)\n\np = Pet(\"Nabi\")\np.____", "why": "점을 찍고 메서드 이름과 괄호를 써요.", "out": "Hi Nabi", "ans": ["hello()"]}, {"t": "f", "q": "나이를 1 키우는 메서드를 완성하세요.", "c": "class Pet:\n    def __init__(self, age):\n        self.age = age\n\n    def birthday(self):\n        self.age = ____ + 1\n\np = Pet(3)\np.birthday()\nprint(p.age)", "why": "내 나이는 self.age예요. 거기에 1을 더해 다시 넣어요.", "out": "4", "ans": ["self.age"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Pet:\n    def __init__(self, age):\n        self.age = age\n\n    def birthday(self):\n        self.age = self.age + 1\n\np = Pet(3)\nq = Pet(5)\np.birthday()\np.birthday()\nprint(p.age, q.age)", "why": "p는 생일이 두 번 지나서 3에서 5가 됐어요. q는 그대로 5예요.", "ans": ["5 5"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Box:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\nb = Box(4, 6)\nprint(b.area())", "why": "가로 4와 세로 6을 곱한 값을 돌려줘요.", "ans": ["24"]}, {"t": "f", "q": "넓이를 돌려주세요.", "c": "class Box:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * ____\n\nb = Box(3, 5)\nprint(b.area())", "why": "클래스 안에서 내 칸을 쓸 때는 self.를 붙여요.", "out": "15", "ans": ["self.h"]}, {"t": "e", "q": "틀린 줄을 찾으세요. 10이 나와야 해요.", "c": "class Box:\n    def __init__(self, w):\n        self.w = w\n    def twice(self):\n        return w * 2\nb = Box(5)\nprint(b.twice())", "why": "w는 __init__ 안에서만 쓸 수 있어요. 내 칸은 self.w예요.", "out": "10", "ans": 5, "fix": "return self.w * 2"}, {"t": "f", "q": "객체를 만들 때 실행되는 함수의 이름을 쓰세요. 밑줄도 써야 해요.", "c": "class Pet:\n    def ____(self, name):\n        self.name = name\n\np = Pet(\"Bibi\")\nprint(p.name)", "why": "init 앞뒤에 밑줄(_)을 두 개씩 써요.", "out": "Bibi", "ans": ["__init__"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\na = [Pet(\"A\", 4), Pet(\"B\", 9)]\nprint(a[1].name)", "why": "객체도 리스트에 넣을 수 있어요. 1번 칸의 객체 이름은 B예요.", "ans": ["B"]}, {"t": "f", "q": "모든 나이를 더하세요. x를 써서 빈칸을 채우세요.", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\na = [Pet(\"A\", 2), Pet(\"B\", 3), Pet(\"C\", 4)]\ntotal = 0\nfor x in a:\n    total = total + ____\nprint(total)", "why": "x에는 객체가 하나씩 들어와요. 그 객체의 age를 더해요.", "out": "9", "ans": ["x.age"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\na = [Pet(\"A\", 5), Pet(\"B\", 9), Pet(\"C\", 7)]\nbest = a[0]\nfor x in a:\n    if x.age > best.age:\n        best = x\nprint(best.name)", "why": "나이가 가장 많은 객체를 기억해 둬요. 9살인 B예요.", "ans": ["B"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Score:\n    def __init__(self):\n        self.point = 0\n\n    def add(self, n):\n        self.point = self.point + n\n\ns = Score()\ns.add(10)\ns.add(5)\nprint(s.point)", "why": "0에서 시작해서 10과 5를 더했어요.", "ans": ["15"]}, {"t": "f", "q": "점수를 7점 올리세요. 메서드 이름을 쓰세요.", "c": "class Score:\n    def __init__(self):\n        self.point = 0\n\n    def add(self, n):\n        self.point = self.point + n\n\ns = Score()\ns.____(7)\nprint(s.point)", "why": "self는 저절로 들어가니까 7만 넣으면 돼요.", "out": "7", "ans": ["add"]}, {"t": "c", "q": "s.add(5)라고 부르면 self와 n에는 무엇이 들어갈까요?", "c": "class Score:\n    def __init__(self):\n        self.point = 0\n\n    def add(self, n):\n        self.point = self.point + n\n\ns = Score()\ns.add(5)", "why": "점 앞에 있는 s가 self에 저절로 들어가요.", "ans": 2, "opt": ["self에 5, n에 s", "self에 s, n에 5", "self에 5, n은 비어 있어요"]}, {"t": "e", "q": "틀린 줄을 찾으세요. Coco 3이 나와야 해요.", "c": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = name\np = Pet(\"Coco\", 3)\nprint(p.name, p.age)", "why": "age 칸에 이름을 넣고 있어요. 받은 나이 age를 넣어야 해요.", "out": "Coco 3", "ans": 4, "fix": "self.age = age"}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def move(self, d):\n        self.x = self.x + d\n\np = Point(3, 8)\np.move(2)\nprint(p.x, p.y)", "why": "move는 x만 2 키워요. y는 그대로 8이에요.", "ans": ["5 8"]}],KEY='pycheck9';
+const TYPE={f:'빈칸 채우기',o:'결과 알아내기',e:'틀린 줄 찾기',c:'고르기'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// 푼 기록: 1은 맞힘, 2는 정답을 봄. 새로고침해도 남고, 창을 닫으면 지워져요
+let S=[],k=0,tried=false;try{S=JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 비교하기 좋게 다듬어요
+const PY=true,plain=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/"/g,PY?"'":'"').replace(/[₩￦]/g,'\\'),line=s=>plain(s).split('\n').map(x=>x.trim().replace(/\s+/g,' ')).join('\n').trim(),bare=s=>plain(s).replace(/("[^"]*"|'[^']*')|\s+/g,(m,x)=>x||''),word=s=>bare(s).replace(/;+$/,'');
+const same=(q,t)=>q.t==='o'?line(t)===line(q.ans[0]):q.ans.some(a=>word(a)===word(t)||a==='\\n'&&/^["']\\n["']$/.test(word(t)));
+function board(){const n=S.filter(x=>x===1).length;$('sc').textContent=n===Q.length?`${Q.length}문제를 모두 맞혔어요! 정말 대단해요!`:`${Q.length}문제 중 ${n}문제를 맞혔어요.`;$('left').hidden=n===Q.length;
+ [...$('ns').children].forEach((b,i)=>{b.className=S[i]===1?'ok':S[i]===2?'see':'';b.setAttribute('aria-label',`${i+1}번 ${S[i]===1?'맞힘':S[i]===2?'정답을 봄':'안 풂'}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+const right=q=>q.t==='c'?q.opt[q.ans-1]:q.t==='e'?`${q.ans}번 줄 → ${q.fix}`:q.ans[0];
+const say=(c,h)=>{$('fb').className=c;$('fb').innerHTML=h};
+function mark(q){if(q.t==='f')document.querySelector('.bk').textContent=q.ans[0];if(q.t==='e')$('code').children[q.ans-1].classList.add('good');if(q.t==='c')$('op').children[q.ans-1].classList.add('ok')}
+function good(){const q=Q[k];S[k]=1;save();board();mark(q);say('ok',`<p><b>맞았어요!</b></p><p>${esc(q.why)}</p>${q.t==='e'?`<p>고친 줄: <code>${esc(q.fix)}</code></p>`:''}`);$('sh').hidden=true;if(k<Q.length-1)$('nx').focus({preventScroll:true})}
+function bad(h){tried=true;$('sh').hidden=false;say('x',`<p><b>아쉬워요.</b></p><p>${h}</p>`)}
+function show(i,move){k=i;tried=false;const q=Q[i],L=q.c.split('\n');board();$('tg').textContent=`${i+1}번 · ${TYPE[q.t]}`;$('qt').textContent=q.q;
+ $('io').innerHTML=(q.in?`<div><p>입력</p><pre>${esc(q.in)}</pre></div>`:'')+(q.out&&q.t!=='o'?`<div><p>나와야 하는 결과</p><pre>${esc(q.out)}</pre></div>`:'');
+ $('code').className=q.t==='e'?'ls':'';$('code').innerHTML=q.t==='e'?L.map((x,j)=>`<button type="button" class="cl"><span>${j+1}</span>${esc(x)}</button>`).join(''):esc(q.c).replace('____','<span class="bk">?</span>');
+ const typed=q.t==='f'||q.t==='o';$('fm').hidden=!typed;$('i1').hidden=q.t!=='f';$('i2').hidden=q.t!=='o';$('i1').value=$('i2').value='';$('lb').textContent=q.t==='f'?'빈칸에 들어갈 것':'화면에 나오는 것 (줄이 바뀌면 Enter)';
+ $('op').hidden=q.t!=='c';$('op').innerHTML=q.t==='c'?q.opt.map(x=>`<button type="button" class="btn b">${esc(x)}</button>`).join(''):'';
+ [...$('op').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('x');bad('다른 것을 골라 보세요.')}});
+ if(q.t==='e')[...$('code').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('pick');bad(`${j+1}번 줄은 괜찮아요. 다른 줄을 살펴보세요.`)}});
+ $('pv').disabled=!i;$('nx').disabled=i===Q.length-1;$('sh').hidden=true;
+ if(S[i]){mark(q);say(S[i]===1?'ok':'',`<p><b>${S[i]===1?'맞힌 문제예요.':'정답을 본 문제예요. 다시 풀어 봐요.'}</b> 정답: <code>${esc(right(q))}</code></p><p>${esc(q.why)}</p>`)}
+ else say('',q.t==='e'?'<p>틀린 줄을 눌러 보세요.</p>':q.t==='c'?'<p>알맞은 것을 눌러 보세요.</p>':'<p>답을 쓰고 "확인하기"를 눌러요.</p>');
+ if(move){$('card').scrollIntoView({block:'start'});$('qt').focus({preventScroll:true})}}
+$('i1').oninput=()=>{document.querySelector('.bk').textContent=$('i1').value||'?'};
+$('fm').onsubmit=e=>{e.preventDefault();const q=Q[k],t=$(q.t==='f'?'i1':'i2').value;if(!t.trim()){say('','<p>답을 먼저 써 주세요.</p>');return}
+ if(same(q,t))return good();const a=[].concat(q.ans);
+ bad(a.some(x=>bare(x)===bare(t))?'글자는 맞아요! 빈칸이나 줄 바꾸기를 확인해 보세요.':a.some(x=>word(x).toLowerCase()===word(t).toLowerCase())?'거의 맞았어요! 대문자와 소문자를 확인해 보세요.':q.t==='f'?'코드를 천천히 읽고 다시 써 보세요.':'컴퓨터가 된 것처럼 한 줄씩 따라가 보세요.')};
+$('sh').onclick=()=>{const q=Q[k];S[k]=2;save();board();mark(q);say('',`<p><b>정답:</b> <code>${esc(right(q))}</code></p><p>${esc(q.why)}</p>`);$('sh').hidden=true};
+$('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);
+$('left').onclick=()=>{for(let d=1;d<=Q.length;d++){const j=(k+d)%Q.length;if(S[j]!==1)return show(j,true)}};
+$('again').onclick=()=>{if(!S.some(Boolean)||confirm('푼 기록을 지우고 처음부터 다시 풀까요?')){S=[];save();show(0,true)}};
+Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>show(i,true);$('ns').append(b)});
+show(Math.max(0,Q.findIndex((q,i)=>S[i]!==1)));
+</script></body></html>

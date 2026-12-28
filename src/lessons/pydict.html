@@ -1,0 +1,42 @@
+TITLE: 파이썬 딕셔너리
+DESC: 파이썬 딕셔너리에 이름표를 붙여 값을 저장하고 찾는 과정을 보여 줘요.
+LEAD: 딕셔너리는 <b>번호 대신 이름표로 값을 찾는 상자</b>예요. 사전에서 낱말로 뜻을 찾는 것과 같아요.
+<pre><code>age = {"Mina": 12, "Jun": 10}
+print(age["Jun"])</code></pre><p class="lb">화면에는</p><div class="out">10</div>
+<!--body-->
+<section><h2>딕셔너리가 뭐예요?</h2><p>리스트는 0번, 1번처럼 번호로 찾아요. 그런데 "민아의 나이"를 찾을 때 민아가 몇 번인지 외우기는 어려워요. 딕셔너리는 <b>이름표</b>로 바로 찾아요. 이름표를 <b>키(key)</b>, 들어 있는 것을 <b>값(value)</b>이라고 해요.</p>
+<div class="note"><b>같은 이름표는 하나뿐이에요.</b><br>이미 있는 이름표에 새 값을 넣으면 예전 값이 바뀌어요.</div></section>
+<section><h2>코드 모양 읽기</h2><!--t
+d = {"apple": 3, "pear": 5} :: 중괄호 안에 <b>키: 값</b>을 쉼표로 나누어 써요.
+d["apple"] :: apple 이름표가 붙은 값 3이에요.
+d["kiwi"] = 7 :: 없는 키면 <b>새로 넣고</b>, 있는 키면 <b>값을 바꿔요.</b>
+"kiwi" in d :: kiwi라는 키가 있으면 참이에요.
+len(d) :: 키가 모두 몇 개인지 알려 줘요.
+d = {} :: 비어 있는 딕셔너리예요.
+for k in d: :: 키를 넣은 순서대로 하나씩 k에 넣어요. 값은 <code>d[k]</code>예요.
+--></section>
+<section><h2>직접 찾아보기</h2><p>찾을 이름표를 골라 보세요.</p>
+<div class="ctl"><label style="width:200px">찾을 키<select id="yo"></select></label></div><pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>넣고 찾는 과정</h2><p>노란 칸은 방금 들어가거나 바뀐 칸이에요.</p><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>없는 키를 찾는 것</h3><p>없는 키를 쓰면 <b>KeyError</b>라는 오류가 나요. 먼저 <code>if k in d:</code>로 있는지 물어봐요.</p>
+<h3>키의 따옴표를 빼먹는 것</h3><p><code>d[apple]</code>은 apple이라는 변수를 찾아요. 글자 키는 <code>d["apple"]</code>이라고 써요.</p>
+<h3>값으로 찾으려는 것</h3><p><code>3 in d</code>는 <b>키</b>에 3이 있는지 봐요. 값은 보지 않아요.</p>
+<h3>처음 세는 것에 바로 1을 더하는 것</h3><p>키가 없는데 <code>d[c] = d[c] + 1</code>이라고 하면 오류예요. 처음에는 <code>d[c] = 1</code>로 넣어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const D={apple:3,pear:5,melon:1};$('yo').innerHTML=opts(['apple','pear','melon','kiwi'],'pear');
+const yw=()=>{const k=$('yo').value;$('yc').textContent=`d = {"apple": 3, "pear": 5, "melon": 1}\nif "${k}" in d:\n    print(d["${k}"])\nelse:\n    print("no")`;$('yd').innerHTML=k in D?`<p>${k} 이름표가 <b class="yes">있어요.</b> 화면에 나오는 것: <b>${D[k]}</b></p>`:`<p>${k} 이름표가 <b class="nope">없어요.</b> 화면에 나오는 것: <b>no</b></p>`};$('yo').oninput=yw;yw();
+tracer('t1',[
+{name:'넣고 바꾸기',dict:true,code:'d = {"apple": 3}\nd["pear"] = 5\nd["apple"] = 10\nprint(d["apple"])\nprint(len(d))',run(s){
+ s.v.d={apple:3};s.at('d = {','apple 이름표를 붙여 <b>3</b>을 넣어요.');s.v.d.pear=5;s.at('d["pear"]','pear는 없던 키예요. <b>새 칸</b>이 생기고 5가 들어가요.');s.v.d.apple=10;s.at('d["apple"] = 10','apple은 이미 있는 키예요. 새로 생기지 않고 <b>값만</b> 10으로 바뀌어요.');s.out+='10\n';s.at('print(d','apple 이름표를 찾아서 값 <b>10</b>을 보여 줘요.');s.out+='2\n';s.at('len','키는 apple과 pear, 모두 <b>2개</b>예요.')}},
+{name:'이름으로 점수 찾기',dict:true,inp:'Jun',ask:'이름 1개 (Mina, Jun, Bora 또는 다른 영어 이름)',check:t=>t.length===1&&/^[A-Za-z]{1,8}$/.test(t[0])?'':'영어 이름을 8글자까지 하나만 써 주세요.',code:'d = {"Mina": 90, "Jun": 75, "Bora": 80}\nname = input()\nif name in d:\n    print(d[name])\nelse:\n    print("no")',run(s){
+ s.v.d={Mina:90,Jun:75,Bora:80};s.at('d = {','세 사람의 점수를 이름표를 붙여 넣어요.');const n=s.v.name=s.ln()[0];s.at('name = input',`찾을 이름 <b>${n}</b>. name에 넣어요.`);const ok=Object.hasOwn(s.v.d,n);s.at('if name',ok?`${n} 이름표가 있나요? <b class="yes">참</b>이에요.`:`${n} 이름표가 있나요? <b class="nope">거짓</b>이에요. 대문자와 소문자도 똑같아야 해요.`);if(ok){s.out+=s.v.d[n]+'\n';s.at('print(d',`번호를 몰라도 이름으로 바로 찾았어요. <b>${eul(s.v.d[n])}</b> 보여 줘요.`)}else{s.out+='no\n';s.at('"no"','없는 이름이라서 no를 보여 줘요.')}}},
+{name:'글자마다 몇 번 나왔는지',dict:true,inp:'banana',ask:'영어 소문자로 1글자부터 8글자까지',check:t=>t.length===1&&/^[a-z]{1,8}$/.test(t[0])?'':'영어 소문자로 8글자까지 빈칸 없이 써 주세요.',code:'s = input()\nd = {}\nfor c in s:\n    if c in d:\n        d[c] = d[c] + 1\n    else:\n        d[c] = 1\nfor k in d:\n    print(k, d[k])',run(s){
+ s.v.s=s.ln()[0];s.str={n:'s',t:s.v.s,i:-1};s.at('s = input','단어를 받아서 s에 넣어요.');const d=s.v.d={};s.at('d = {}','비어 있는 딕셔너리를 만들어요.');[...s.v.s].forEach((c,i)=>{s.v.c=c;s.str.i=i;s.at('for c',`${i}번 글자 <b>${c}</b>. 이 글자를 c에 넣어요.`);if(c in d){d[c]++;s.at('d[c] + 1',`${c} 이름표가 이미 있어요. 값을 1 키워서 <b>${iga(d[c])}</b> 됐어요.`)}else{d[c]=1;s.at('d[c] = 1',`${c}는 처음 나왔어요. 새로 넣고 <b>1</b>로 시작해요.`.replace(/^([lmnr])는/,'$1은'))}});s.str.i=-1;for(const k in d){s.v.k=k;s.out+=k+' '+d[k]+'\n';s.at('print(k',`이름표 <b>${k}</b>의 값은 <b>${d[k]}</b>. 나란히 보여 줘요.`)}}}]);
+quiz([
+['무엇이 출력될까요?','d = {"cat": 4, "bird": 2}\nprint(d["bird"])',['4','2','bird'],1,'bird 이름표가 붙은 값은 2예요.',''],
+['무엇이 출력될까요?','d = {"a": 1}\nd["a"] = 5\nprint(len(d), d["a"])',['1 5','2 5','1 1'],0,'있는 키라서 값만 바뀌어요. 키는 여전히 1개예요.',''],
+['중괄호 안에서 키와 값 사이에 쓰는 기호는?','d = {"apple" ____ 3}',['=',':',','],1,'키: 값이라고 써요. 쉼표는 다음 것과 나눌 때 써요.',null],
+['무엇이 출력될까요?','d = {"x": 10, "y": 20}\nprint("z" in d)',['True','False','오류'],1,'z라는 키는 없으니 거짓(False)이에요.',''],
+['무엇이 출력될까요?','d = {"x": 10, "y": 20}\nfor k in d:\n    print(k, end="")',['1020','xy','x10y20'],1,'for로 돌면 키가 하나씩 나와요.','']],'이름표(키)와 값을 구별해 보세요.');
