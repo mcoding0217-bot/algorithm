@@ -5,15 +5,16 @@ rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
 def menu(up, on):
-    return '<nav class="menu" aria-label="메뉴">' + "".join(f'<a href="{up}{h}"{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, h, n in (("algo", "", "알고리즘"), ("array", "array/", "1차원 배열"))) + "</nav>"
+    return '<nav class="menu" aria-label="메뉴">' + "".join(f'<a href="{up}{h}"{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, h, n in (("algo", "", "알고리즘"), ("array", "array/", "1차원 배열"), ("array2", "array2/", "2차원 배열"))) + "</nav>"
 def make(src, out, code="", nav=menu("../", "algo")):
     t = rd(src)
     c = re.sub(r"(//.*)", r'<span class="c">\1</span>', html.escape(code, quote=False)).rstrip()
-    for k, v in {"FONT": FONT, "CSS": rd("style.css"), "WHEEL": rd("wheel.js"), "CODE": c, "MENU": nav}.items():
+    for k, v in {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip(), "WHEEL": rd("wheel.js"), "CODE": c, "MENU": nav}.items():
         t = t.replace("{{" + k + "}}", v)
     out.parent.mkdir(exist_ok=True); out.write_text(t, encoding="utf-8", newline="\n")
 make("index.html", R / "index.html", nav=menu("./", "algo"))
 make("array.html", R / "array" / "index.html", nav=menu("../", "array"))
+make("array2.html", R / "array2" / "index.html", nav=menu("../", "array2"))
 make("2725.html", R / "2725" / "index.html", rd("2725.cpp"))
 make("1664.html", R / "1664" / "index.html", rd("1664.cpp"))
 
