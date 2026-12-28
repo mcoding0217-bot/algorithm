@@ -32,6 +32,7 @@ section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);m
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
 .btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
 .btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
 :focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
 .cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
@@ -70,14 +71,14 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=3f92f38d">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=3f92f38d">C++언어</a><a href="../python/?v=3f92f38d">파이썬</a><a href="../algo/?v=3f92f38d" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>건초 더미</h1>
 <p style="margin-top:12px">정올 8569번 문제예요. 2025 KOI 1차 중등 3번이에요. 화살을 막는 문제에 질문이 30만 개나 나와요!</p>
 <p><a href="https://jungol.co.kr/problem/8569" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
 <div class="pic" id="hero"></div></header>
-<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
-<section id="s1"><h2>1. 문제 요약</h2><ul><li><a href="../8566/?v=3f92f38d">허수아비(8566번)</a>와 비슷해요. 건초 더미의 <b>방어력 합이 화살의 힘 이상</b>이면 화살이 멈춰요.</li><li>이번에는 질문마다 <b>쓸 수 있는 자리 X</b>와 <b>화살의 힘 P</b>가 달라요.</li><li>1번부터 X번 자리까지만 건초 더미를 놓을 수 있어요.</li></ul></section>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 소스코드</a></nav>
+<section id="s1"><h2>1. 문제 요약</h2><ul><li><a href="../8566/?v=bdee7ed4">허수아비(8566번)</a>와 비슷해요. 건초 더미의 <b>방어력 합이 화살의 힘 이상</b>이면 화살이 멈춰요.</li><li>이번에는 질문마다 <b>쓸 수 있는 자리 X</b>와 <b>화살의 힘 P</b>가 달라요.</li><li>1번부터 X번 자리까지만 건초 더미를 놓을 수 있어요.</li></ul></section>
 <section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>질문마다 화살을 막는 데 필요한 <b>건초 더미의 가장 적은 수</b>를 출력해요. 막을 수 없으면 -1이에요.</p></section>
 <section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><ul><li><b>그리디</b>: 튼튼한 더미부터 써요.</li><li><b>오프라인 쿼리</b>: 질문을 풀기 쉬운 순서로 바꿔서 풀어요.</li><li><b>펜윅 트리</b>: 합을 아주 빨리 구하는 표예요.</li></ul></section>
 <section id="s4"><h2>4. 알고리즘 설명</h2><h3>질문 순서를 바꿔도 될까요?</h3><p>네! 시험지를 쉬운 문제부터 풀고 답은 제자리에 쓰는 것과 같아요. X가 작은 질문부터 풀면, 더미를 <b>하나씩 넣기만</b> 하면 돼요.</p><h3>등수 자리에 꽂아요</h3><p>모든 더미에 튼튼한 순서로 등수를 매겨요. 책꽂이의 1번 칸은 가장 튼튼한 더미 자리예요. 더미가 나올 때마다 자기 등수 칸에 꽂아요.</p><h3>펜윅 트리로 크게 건너뛰기</h3><p>앞 칸부터 하나씩 더하면 느려요. 펜윅 트리에는 <b>여러 칸의 합</b>이 미리 적혀 있어요. 계단을 8칸, 4칸, 2칸, 1칸씩 뛰듯이 크게 건너뛰며, 합이 P보다 작은 마지막 곳까지 가요. 거기서 <b>하나만 더</b> 놓으면 화살이 멈춰요.</p></section>
@@ -87,9 +88,9 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 <div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
 <h3>내 숫자로 해 보기</h3><p>예제와 같은 모양으로 써요. 자리는 10개까지, 질문은 40개까지예요. 과정은 앞의 8개를 보여 줘요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
 
-<section id="s8"><h2>8. C++ 소스코드</h2>
-<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
-<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+<section id="s8"><h2>8. 소스코드</h2>
+<div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp" aria-pressed="true">C++</button><button class="btn b" type="button" data-l="py" aria-pressed="false">파이썬</button></div>
+<div class="cpp"><pre tabindex="0"><code>#include &lt;cstdio&gt;
 #include &lt;vector&gt;
 #include &lt;algorithm&gt;
 using namespace std;
@@ -166,9 +167,62 @@ int main() {
     }
     for (int j = 0; j &lt; q; j++) printf("%d\n", answer[j]);
     return 0;
-}</code></pre>
+}</code></pre></div>
+<div class="py" hidden><pre tabindex="0"><code>import sys
+def main():
+    num = map(int, sys.stdin.buffer.read().split())
 
-<h3>코드 읽기</h3><ul><li><code>rank_[i]</code>: i번 더미가 몇 번째로 튼튼한지예요.</li><li><code>sumTree</code>, <code>cntTree</code>: 합과 개수를 적어 둔 펜윅 트리예요.</li><li><code>step &gt;&gt;= 1</code>: 건너뛰는 칸을 반으로 줄여요.</li><li><code>answer[a.first]</code>: 원래 질문 번호 자리에 답을 적어요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>질문마다 다시 정렬하는 것. 시간이 모자라요.</li><li>푼 순서대로 답을 출력하는 것. 질문이 들어온 순서로 출력해야 해요.</li></ul>
+    n = next(num)
+    q = next(num)
+    d = [next(num) for i in range(n)]
+
+    <span class="c"># 튼튼한 순서로 등수를 매겨요</span>
+    order = sorted(range(n), key=lambda i: -d[i])
+    rank = [0] * n
+    for i in range(n):
+        rank[order[i]] = i + 1
+
+    ask = [[] for i in range(n)]            <span class="c"># 위치마다 (질문 번호, 화살 힘)</span>
+    for j in range(q):
+        x = next(num)
+        ask[x - 1].append((j, next(num)))
+
+    steps = [1 &lt;&lt; k for k in range(n.bit_length() - 1, -1, -1)]     <span class="c"># ..., 4, 2, 1</span>
+    sum_tree = [0] * (n + 1)                <span class="c"># 방어력 합을 빨리 구하는 표 (펜윅 트리)</span>
+    cnt_tree = [0] * (n + 1)                <span class="c"># 개수를 빨리 구하는 표</span>
+    answer = [0] * q
+    total = 0
+    for x in range(n):
+        <span class="c"># x번 더미를 자기 등수 자리에 넣어요</span>
+        total += d[x]
+        i = rank[x]
+        while i &lt;= n:
+            sum_tree[i] += d[x]
+            cnt_tree[i] += 1
+            i += i &amp; -i
+
+        <span class="c"># 여기까지의 질문에 답해요</span>
+        for j, p in ask[x]:
+            if total &lt; p:
+                answer[j] = -1
+                continue
+            <span class="c"># 합이 화살 힘보다 작은 동안 앞 등수부터 크게 건너뛰어요</span>
+            pos = 0
+            count = 0
+            for step in steps:
+                if pos + step &lt;= n and sum_tree[pos + step] &lt; p:
+                    pos += step
+                    p -= sum_tree[pos]      <span class="c"># 남은 화살 힘</span>
+                    count += cnt_tree[pos]
+            answer[j] = count + 1           <span class="c"># 하나만 더 놓으면 막아요</span>
+
+    print("\n".join(map(str, answer)))
+
+main()</code></pre></div>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<div class="cpp"><h3>코드 읽기</h3><ul><li><code>rank_[i]</code>: i번 더미가 몇 번째로 튼튼한지예요.</li><li><code>sumTree</code>, <code>cntTree</code>: 합과 개수를 적어 둔 펜윅 트리예요.</li><li><code>step &gt;&gt;= 1</code>: 건너뛰는 칸을 반으로 줄여요.</li><li><code>answer[a.first]</code>: 원래 질문 번호 자리에 답을 적어요.</li></ul></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>rank[i]</code>: i번 더미가 몇 번째로 튼튼한지예요.</li><li><code>sum_tree, cnt_tree</code>: 방어력의 합과 더미의 개수를 빨리 구하는 표예요.</li><li><code>p</code>: 건너뛸 때마다 막은 만큼 줄어드는 화살의 힘이에요.</li><li><code>main()</code>: 모든 일을 함수 하나에 넣었어요. 파이썬은 함수 안에서 더 빨리 돌아요.</li></ul><div class="note">파이썬은 C++보다 느려요. 가장 큰 데이터에서는 몇 초가 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.</div></div>
+<h3>틀리기 쉬운 곳</h3><ul><li>질문마다 다시 정렬하는 것. 시간이 모자라요.</li><li>푼 순서대로 답을 출력하는 것. 질문이 들어온 순서로 출력해야 해요.</li></ul>
 </section>
 </div>
 <script>
@@ -203,6 +257,10 @@ play('5 6\n2 5 6 1 12\n1 1\n5 14\n2 8\n3 7\n4 14\n5 1',p=>{const [h,a,...Q]=p;if
  const st=[],o=Q.map(([x,P],k)=>{const s=a.slice(0,x).map((v,i)=>[v,i+1]).sort((u,v)=>v[0]-u[0]||u[1]-v[1]);let c=0,t=0;const sm=s.map(z=>c+=z[0]);const i=sm.findIndex(v=>v>=P),r=i<0?-1:i+1;if(k<8)st.push({h:`<p><b>질문 ${k+1}: ${x}번 자리까지, 힘 ${P}</b></p><p>${r<0?`모두 놓아도 합이 ${c}. ${P}보다 작아서 못 막아요.`:`튼튼한 것부터 ${r}개를 놓으면 합이 ${sm[i]}. ${P} 이상이에요!`}</p><p class="big">답: <b>${r}</b></p>`,v:tiles(s,(z,j)=>[r<0?C.r:j<r?C.g:C.n,'합 '+sm[j],z[0]+`<small>${z[1]}번 자리</small>`])});return r});
  st.push({h:`<p>질문에 모두 답했어요!</p><p class="big">출력: <b>${o.slice(0,8).join(', ')}${o.length>8?' ...':''}</b></p><p>한 줄에 하나씩 출력해요.</p>`,v:tiles(a,(v,i)=>[C.b,i+1+'번'])});return {st,out:o.join(' ')}},1);
 
-$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+// C++와 파이썬 중에서 고르기. 고른 언어는 다음 문제에서도 그대로예요
+const lang=l=>{document.querySelectorAll('#s8 .cpp,#s8 .py').forEach(e=>e.hidden=!e.classList.contains(l));document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}});
+try{if(localStorage.getItem('lang')==='py')lang('py')}catch(e){}
+$('copy').onclick=async()=>{const t=document.querySelector('#s8 div:not([hidden])>pre code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
  $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
 </script></body></html>

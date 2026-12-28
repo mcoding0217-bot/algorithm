@@ -32,6 +32,7 @@ section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);m
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
 .btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
 .btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
 :focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
 .cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
@@ -70,13 +71,13 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=3f92f38d">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=3f92f38d">C++언어</a><a href="../python/?v=3f92f38d">파이썬</a><a href="../algo/?v=3f92f38d" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>Palindrome</h1>
 <p style="margin-top:12px">정올 1635번 문제예요. 팰린드롬은 거꾸로 읽어도 똑같은 말이에요. 단어를 이어 붙여 팰린드롬을 만드는 방법은 몇 가지일까요?</p>
 <p><a href="https://jungol.co.kr/problem/1635" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
 <div class="pic" id="hero"></div></header>
-<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 소스코드</a></nav>
 <section id="s1"><h2>1. 문제 요약</h2>
 <ul><li>'토마토', '기러기', 'LEVEL'처럼 거꾸로 읽어도 똑같은 말을 <b>팰린드롬</b>이라고 해요.</li><li>영어 단어 N개를 이어 붙여서 길이가 <b>딱 L</b>인 팰린드롬을 만들어요.</li><li>같은 단어를 여러 번 써도 돼요.</li></ul>
 <form id="tf"><label>내가 쓴 말은 팰린드롬일까요?<input id="tin" value="토마토" maxlength="20"></label><p id="tout" aria-live="polite"></p></form></section>
@@ -99,16 +100,16 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 <p>세 가지가 모두 같으니 답도 같아요. 처음 한 번만 계산하고 다음에는 메모를 봐요.</p></section>
 <section id="s6"><h2>6. 입력 데이터 설명</h2>
 <div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>5</code></td><td class="l">N = 5: 단어가 5개예요.</td></tr><tr><td class="l"><code>4</code></td><td class="l">L = 4: 완성한 길이가 4여야 해요.</td></tr><tr><td class="l"><code>A</code><br><code>AA</code><br><code>BB</code><br><code>BC</code><br><code>CB</code></td><td class="l">쓸 수 있는 단어예요. 모두 대문자이고 서로 달라요.</td></tr></table></div>
-<p>단어는 50개까지, L은 30까지, 단어 길이는 15까지예요. 답은 21억을 넘지 않지만 넉넉하게 <code>long long</code>을 써요.</p></section>
+<p>단어는 50개까지, L은 30까지, 단어 길이는 15까지예요. 답은 21억을 넘지 않지만 C++에서는 넉넉하게 <code>long long</code>을 써요.</p></section>
 <section id="s7"><h2>7. 결과가 나오는 과정</h2><p>방법을 하나 고르면, 컴퓨터가 양쪽 끝에서부터 단어를 붙이는 순서를 보여 줘요. 노란 글자가 짝을 기다리는 글자예요.</p>
 <p id="cnt"></p><div class="btns" id="ways"></div>
 <div id="slots" class="steps" style="font-size:24px;min-height:60px"></div><div class="say" id="say" aria-live="polite" style="min-height:7em"></div>
 <div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div>
 <h3>내 단어로 해 보기</h3><form id="f"><label>길이 L (1~10)<input id="il" inputmode="numeric" value="4"></label><label>단어들 (띄어쓰기로 구분, 8개까지)<input id="iw" value="A AA BB BC CB"></label><p class="err" id="err" role="alert"></p><div class="btns"><button class="btn">이 단어로 시작</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
 
-<section id="s8"><h2>8. C++ 소스코드</h2>
-<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
-<pre tabindex="0"><code id="code">#include &lt;iostream&gt;
+<section id="s8"><h2>8. 소스코드</h2>
+<div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp" aria-pressed="true">C++</button><button class="btn b" type="button" data-l="py" aria-pressed="false">파이썬</button></div>
+<div class="cpp"><pre tabindex="0"><code>#include &lt;iostream&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 #include &lt;map&gt;
@@ -163,9 +164,59 @@ int main() {
     for (int i = 0; i &lt; n; i++) cin &gt;&gt; word[i];
     cout &lt;&lt; solve(L, "", 1) &lt;&lt; "\n";
     return 0;
-}</code></pre>
+}</code></pre></div>
+<div class="py" hidden><pre tabindex="0"><code>import sys
+data = sys.stdin.read().split()
 
-<h3>코드 읽기</h3><ul><li><code>solve(remain, rest, where)</code>: 이 상황에서 완성하는 방법이 몇 가지인지 알려 주는 재귀 함수예요.</li><li><code>memo</code>: 답을 적어 두는 메모장이에요. 왼쪽과 오른쪽을 따로 적어요.</li><li><code>rest[j] != w[len - 1 - j]</code>: 왼쪽 글자는 앞에서부터, 오른쪽 단어는 뒤에서부터 읽으며 짝을 맞춰요.</li><li><code>substr</code>: 짝을 찾은 글자를 떼어 내고 남은 글자만 가져가요.</li></ul>
+n = int(data[0])
+L = int(data[1])
+word = data[2:2 + n]
+memo = {}           <span class="c"># 한 번 구한 답을 적는 메모장</span>
+
+<span class="c"># remain: 더 채워야 할 글자 수</span>
+<span class="c"># rest: 아직 짝을 못 찾은 글자들</span>
+<span class="c"># where: rest가 있는 쪽 (0은 왼쪽, 1은 오른쪽)</span>
+def solve(remain, rest, where):
+    if remain == 0:             <span class="c"># 다 채웠으면 남은 글자가 팰린드롬인지 확인</span>
+        return 1 if rest == rest[::-1] else 0
+    if rest == "":              <span class="c"># 짝을 다 찾았으면 왼쪽에 새 단어 붙이기</span>
+        where = 1
+
+    key = (remain, rest, where)
+    if key in memo:
+        return memo[key]
+
+    total = 0
+    r = len(rest)
+    for w in word:
+        size = len(w)
+        if size &gt; remain:
+            continue
+        m = min(r, size)        <span class="c"># 짝을 맞춰 볼 글자 수</span>
+        back = w[::-1]          <span class="c"># 거꾸로 뒤집은 단어</span>
+        if where == 0:          <span class="c"># 왼쪽에 남았으니 오른쪽에 붙이기</span>
+            if rest[:m] != back[:m]:
+                continue
+            if r &gt; size:
+                total += solve(remain - size, rest[m:], 0)
+            else:
+                total += solve(remain - size, w[:size - m], 1)
+        else:                   <span class="c"># 오른쪽에 남았으니 왼쪽에 붙이기</span>
+            if rest[r - m:] != back[size - m:]:
+                continue
+            if r &gt; size:
+                total += solve(remain - size, rest[:r - m], 1)
+            else:
+                total += solve(remain - size, w[m:], 0)
+
+    memo[key] = total
+    return total
+
+print(solve(L, "", 1))</code></pre></div>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<div class="cpp"><h3>코드 읽기</h3><ul><li><code>solve(remain, rest, where)</code>: 이 상황에서 완성하는 방법이 몇 가지인지 알려 주는 재귀 함수예요.</li><li><code>memo</code>: 답을 적어 두는 메모장이에요. 왼쪽과 오른쪽을 따로 적어요.</li><li><code>rest[j] != w[len - 1 - j]</code>: 왼쪽 글자는 앞에서부터, 오른쪽 단어는 뒤에서부터 읽으며 짝을 맞춰요.</li><li><code>substr</code>: 짝을 찾은 글자를 떼어 내고 남은 글자만 가져가요.</li></ul></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>solve(…)</code>: 남은 자리를 채워서 팰린드롬을 만드는 방법 수예요.</li><li><code>memo</code>: 한 번 구한 답을 적어 두는 딕셔너리예요.</li><li><code>w[::-1]</code>: 단어를 거꾸로 뒤집어요. 그래서 짝을 한 번에 비교할 수 있어요.</li></ul></div>
+
 <h3>틀리기 쉬운 곳</h3><ul><li>다 채운 뒤 가운데 글자가 팰린드롬인지 확인하지 않는 것</li><li>단어를 모두 이어 붙여 본 뒤에 검사하는 것. 경우가 너무 많아서 시간이 모자라요.</li><li>왼쪽과 오른쪽을 구별하지 않고 메모하는 것. AB가 왼쪽에 있을 때와 오른쪽에 있을 때는 답이 달라요.</li></ul>
 </section>
 </div>
@@ -201,6 +252,10 @@ function load(ws,L){const n=count(ws,L),all=list(ws,L,30);$('cnt').innerHTML=`�
 $('ex').onclick=()=>{$('il').value=4;$('iw').value=EX.join(' ');$('err').textContent='';load(EX,4)};
 $('f').onsubmit=e=>{e.preventDefault();const L=$('il').value.trim(),w=$('iw').value.toUpperCase().trim().split(/[\s,]+/);let m='';if(!/^\d{1,2}$/.test(L)||+L<1||+L>10)m='L은 1부터 10까지의 정수로 써 주세요.';else if(w.length>8||!w.every(x=>/^[A-Z]{1,10}$/.test(x)))m='영어 단어를 8개까지, 띄어쓰기로 나눠 써 주세요.';else if(new Set(w).size<w.length)m='같은 단어는 한 번만 써 주세요.';$('err').textContent=m;if(!m)load(w,+L)};load(EX,4);
 
-$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+// C++와 파이썬 중에서 고르기. 고른 언어는 다음 문제에서도 그대로예요
+const lang=l=>{document.querySelectorAll('#s8 .cpp,#s8 .py').forEach(e=>e.hidden=!e.classList.contains(l));document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}});
+try{if(localStorage.getItem('lang')==='py')lang('py')}catch(e){}
+$('copy').onclick=async()=>{const t=document.querySelector('#s8 div:not([hidden])>pre code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
  $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
 </script></body></html>

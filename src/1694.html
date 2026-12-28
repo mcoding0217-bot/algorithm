@@ -23,7 +23,7 @@ LEAD: 네모난 종이에 선을 쭉쭉 그어요. 종이는 몇 조각으로 �
 <p>선분이 100개면 짝은 4950개뿐이라 금방 끝나요.</p></section>
 <section id="s6"><h2>6. 입력 데이터 설명</h2>
 <div class="scroll"><table><tr><th class="l">예제 1 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>3</code></td><td class="l">선분이 3개예요.</td></tr><tr><td class="l"><code>-15 5 15 5</code></td><td class="l">(-15, 5)와 (15, 5)를 잇는 선분이에요.</td></tr><tr><td class="l"><code>12 12 -14 -14</code></td><td class="l">(12, 12)와 (-14, -14)를 이어요.</td></tr><tr><td class="l"><code>-7 18 0 -15</code></td><td class="l">(-7, 18)과 (0, -15)를 이어요.</td></tr></table></div>
-<p>선분은 100개까지, 좌표는 -1000부터 1000까지의 정수예요. 곱하면 수가 커지니까 <code>long long</code>을 써요.</p></section>
+<p>선분은 100개까지, 좌표는 -1000부터 1000까지의 정수예요. 곱하면 수가 커지니까 C++에서는 <code>long long</code>을 써요.</p></section>
 <section id="s7"><h2>7. 결과가 나오는 과정</h2><p>선분을 하나씩 그어 봐요. 빨간 점이 새로 만난 점이에요.</p>
 <div class="two"><div><div class="say" id="say" aria-live="polite" style="min-height:12em"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div class="pic" id="map"></div></div>
 <h3>내 선분으로 해 보기</h3><form id="f"><label>선분 (한 줄에 x1 y1 x2 y2, -30~30, 8개까지)<textarea id="ls"></textarea></label><p class="err" id="err" role="alert"></p><div class="btns"><button class="btn">이 선분으로 시작</button><button class="btn b" type="button" id="e1">예제 1</button><button class="btn b" type="button" id="e2">예제 2</button></div></form></section>

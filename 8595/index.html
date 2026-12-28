@@ -32,6 +32,7 @@ section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);m
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
 .btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
 .btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
 :focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
 .cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
@@ -70,13 +71,13 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=3f92f38d">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=3f92f38d">C++언어</a><a href="../python/?v=3f92f38d">파이썬</a><a href="../algo/?v=3f92f38d" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>점프</h1>
 <p style="margin-top:12px">정올 8595번 문제예요. 2025 KOI 2차 고등 1번이에요. 지나간 횟수만 보고 어디를 어떤 순서로 갔는지 알아맞혀요.</p>
 <p><a href="https://jungol.co.kr/problem/8595" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
 <div class="pic" id="hero"></div></header>
-<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 소스코드</a></nav>
 <section id="s1"><h2>1. 문제 요약</h2><ul><li>1번부터 N번까지 정점이 한 줄로 있어요.</li><li>1번에서 시작해 N번에서 끝나요. <b>모든 정점을 한 번씩</b> 들러요.</li><li>멀리 점프하면 그 사이의 길을 모두 한 번씩 지나간 것으로 세요.</li><li>길마다 <b>몇 번 지나갔는지</b>만 알려 줘요.</li></ul></section>
 <section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>정점을 들른 <b>순서</b>를 출력해요. 답이 여러 개면 아무거나 하나만 출력해요.</p></section>
 <section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><p><b>스택</b>을 써서 조각난 길을 이어 붙여요. 스택은 접시 쌓기처럼 <b>맨 위에 놓고 맨 위에서 꺼내는</b> 상자예요.</p></section>
@@ -87,9 +88,9 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 <div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
 <h3>내 숫자로 해 보기</h3><p>첫 줄에 정점 수(2~12), 둘째 줄에 길마다 지나간 횟수를 써요. 처음과 끝은 1이고, 옆의 수와는 같거나 2만 달라요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
 
-<section id="s8"><h2>8. C++ 소스코드</h2>
-<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
-<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+<section id="s8"><h2>8. 소스코드</h2>
+<div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp" aria-pressed="true">C++</button><button class="btn b" type="button" data-l="py" aria-pressed="false">파이썬</button></div>
+<div class="cpp"><pre tabindex="0"><code>#include &lt;cstdio&gt;
 #include &lt;vector&gt;
 using namespace std;
 
@@ -128,9 +129,41 @@ int main() {
     for (int v = 1; v != 0; v = next_[v]) printf("%d ", v);
     printf("\n");
     return 0;
-}</code></pre>
+}</code></pre></div>
+<div class="py" hidden><pre tabindex="0"><code>import sys
+num = list(map(int, sys.stdin.buffer.read().split()))
 
-<h3>코드 읽기</h3><ul><li><code>next_[v]</code>: v 다음에 갈 정점이에요.</li><li><code>Train</code>: 조각 하나예요. 처음(head)과 끝(tail)만 기억해요.</li><li><code>st.back()</code>: 스택의 맨 위 조각이에요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>1번이 든 조각의 앞에 다른 정점을 붙이는 것. 1번은 꼭 처음이어야 해요.</li><li>조각을 통째로 옮겨 적는 것. 처음과 끝만 기억하면 훨씬 빨라요.</li></ul><div class="note"><b>예제와 출력이 달라도 정답이에요.</b><br>첫째 예제에서 이 코드는 <code>1 4 2 3 5</code>를 출력해요. 예제의 <code>1 3 4 2 5</code>와 순서는 다르지만 길을 지나간 횟수가 똑같아요.</div>
+n = num[0]
+count = num[1:n] + [1]          <span class="c"># 마지막 정점 다음은 줄이 하나예요</span>
+
+after = [0] * (n + 1)           <span class="c"># 다음에 갈 정점</span>
+st = [[1, 1]]                   <span class="c"># 이어진 길마다 [처음, 끝]. 맨 아래 줄은 1로 시작해요</span>
+before = count[0]
+
+for v in range(2, n + 1):
+    c = count[v - 1]
+    if c &gt; before:
+        st.append([v, v])               <span class="c"># 새 줄 만들기</span>
+    elif c == before:
+        after[st[-1][1]] = v            <span class="c"># 맨 위 줄 끝에 붙이기</span>
+        st[-1][1] = v
+    else:
+        head, tail = st.pop()           <span class="c"># 두 줄을 v로 잇기</span>
+        after[st[-1][1]] = v
+        after[v] = head
+        st[-1][1] = tail
+    before = c
+
+path = []
+v = 1
+while v != 0:
+    path.append(v)
+    v = after[v]
+print(*path)</code></pre></div>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<div class="cpp"><h3>코드 읽기</h3><ul><li><code>next_[v]</code>: v 다음에 갈 정점이에요.</li><li><code>Train</code>: 조각 하나예요. 처음(head)과 끝(tail)만 기억해요.</li><li><code>st.back()</code>: 스택의 맨 위 조각이에요.</li></ul></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>after[v]</code>: v번 다음에 갈 정점이에요.</li><li><code>st</code>: 이어진 길들을 쌓아 둔 스택이에요. <code>st[-1]</code>이 맨 위 줄이에요.</li></ul></div>
+<h3>틀리기 쉬운 곳</h3><ul><li>1번이 든 조각의 앞에 다른 정점을 붙이는 것. 1번은 꼭 처음이어야 해요.</li><li>조각을 통째로 옮겨 적는 것. 처음과 끝만 기억하면 훨씬 빨라요.</li></ul><div class="note"><b>예제와 출력이 달라도 정답이에요.</b><br>첫째 예제에서 이 코드는 <code>1 4 2 3 5</code>를 출력해요. 예제의 <code>1 3 4 2 5</code>와 순서는 다르지만 길을 지나간 횟수가 똑같아요.</div>
 </section>
 </div>
 <script>
@@ -166,6 +199,10 @@ play('5\n1 3 3 1',p=>{const [h,c]=p;if(p.length!==2||h.length!==1||c.length!==h[
  for(let v=2;v<=n;v++){const a=c[v-2],b=v<n?c[v-1]:1;let t;if(v===n){s[0].push(v);t='마지막 정점이에요. 남은 한 조각의 끝에 붙여요.'}else if(b>a){s.push([v]);t='횟수가 늘었어요. 새 조각을 만들어요.'}else if(b===a){s[s.length-1].push(v);t='횟수가 같아요. 맨 위 조각의 끝에 붙여요.'}else{const u=s.pop();s[s.length-1].push(v,...u);t='횟수가 줄었어요. 두 조각을 이어 줘요.'}st.push({h:`<p><b>${v}번 정점</b></p><p>왼쪽 길 ${a}번${v<n?`, 오른쪽 길 ${b}번`:''}</p><p>${t}</p><p>조각: <b>${s.length}개</b></p>`,v:pic(v)})}
  const r=s[0],W=360/(n-1),X=v=>20+(v-1)*W;st.push({h:`<p>한 줄로 이어졌어요!</p><p class="big">출력: <b>${r.join(' ')}</b></p>`,v:tiles(r,()=>[C.g])+svg(400,130+n*5,r.slice(1).map((v,i)=>{const y=16+i*(80+n*5)/n;return ln(X(r[i]),y,X(v),y,i%2?C.blue:C.green,4)+(i?ln(X(r[i]),y-(80+n*5)/n,X(r[i]),y,'#c5d3dd',2):'')}).join('')+Array.from({length:n},(_,i)=>ci(X(i+1),112+n*5,11,C.y)+tx(X(i+1),117+n*5,i+1,14)).join(''))});return {st,out:r.join(' ')}},-1);
 
-$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+// C++와 파이썬 중에서 고르기. 고른 언어는 다음 문제에서도 그대로예요
+const lang=l=>{document.querySelectorAll('#s8 .cpp,#s8 .py').forEach(e=>e.hidden=!e.classList.contains(l));document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}});
+try{if(localStorage.getItem('lang')==='py')lang('py')}catch(e){}
+$('copy').onclick=async()=>{const t=document.querySelector('#s8 div:not([hidden])>pre code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
  $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
 </script></body></html>

@@ -32,6 +32,7 @@ section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);m
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
 .btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
 .btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
 :focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
 .cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
@@ -70,13 +71,13 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=3f92f38d">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=3f92f38d">C++언어</a><a href="../python/?v=3f92f38d">파이썬</a><a href="../algo/?v=3f92f38d" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>색종이(중)</h1>
 <p style="margin-top:12px">정올 1671번 문제예요. 검은 색종이를 겹쳐 붙이면 울퉁불퉁한 모양이 돼요. 그 둘레의 길이를 구해 봐요.</p>
 <p><a href="https://jungol.co.kr/problem/1671" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
 <div class="pic" id="hero"></div></header>
-<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 소스코드</a></nav>
 <section id="s1"><h2>1. 문제 요약</h2>
 <ul><li>가로 100, 세로 100인 흰 도화지가 있어요.</li><li>가로 10, 세로 10인 검은 색종이를 여러 장 붙여요. 겹쳐도 돼요.</li><li>검은 부분의 가장자리를 따라 걸으면 몇 걸음인지 구해요. 이 길이를 <b>둘레</b>라고 해요.</li></ul></section>
 <section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>검은 부분의 <b>둘레의 길이</b>를 출력해요.</p>
@@ -92,14 +93,14 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 <ol><li>도화지를 100 × 100개의 작은 칸으로 나눈 표를 만들어요.</li><li>색종이마다 100칸을 검게 칠해요. 이미 검은 칸은 또 칠해도 그대로예요.</li><li>검은 칸마다 네 이웃을 봐요. 흰 칸이 있을 때마다 답에 1을 더해요.</li></ol>
 <div class="note"><b>도화지 끝은 어떻게 할까요?</b> 표 바깥을 보면 오류가 나요. 그래서 표를 상하좌우로 한 줄씩 크게 만들고 흰 칸으로 남겨요. 도화지 끝에 붙은 색종이도 둘레가 잘 세어져요.</div></section>
 <section id="s6"><h2>6. 입력 데이터 설명</h2>
-<div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4</code></td><td class="l">색종이가 4장이에요.</td></tr><tr><td class="l"><code>3 7</code></td><td class="l">왼쪽에서 3, 아래에서 7만큼 떨어진 곳에 붙여요.</td></tr><tr><td class="l"><code>5 2</code><br><code>15 7</code><br><code>13 14</code></td><td class="l">나머지 색종이 3장의 위치예요.</td></tr></table></div><p>색종이는 100장까지 나와요. 이 문제는 메모리를 3MiB만 쓸 수 있어서, 참과 거짓만 담는 작은 상자 <code>bool</code>로 표를 만들어요.</p></section>
+<div class="scroll"><table><tr><th class="l">예제 입력</th><th class="l">뜻</th></tr><tr><td class="l"><code>4</code></td><td class="l">색종이가 4장이에요.</td></tr><tr><td class="l"><code>3 7</code></td><td class="l">왼쪽에서 3, 아래에서 7만큼 떨어진 곳에 붙여요.</td></tr><tr><td class="l"><code>5 2</code><br><code>15 7</code><br><code>13 14</code></td><td class="l">나머지 색종이 3장의 위치예요.</td></tr></table></div><p>색종이는 100장까지 나와요. 이 문제는 메모리를 3MiB만 쓸 수 있어서, C++의 작은 상자 <code>bool</code>로 표를 만들어요.</p></section>
 <section id="s7"><h2>7. 결과가 나오는 과정</h2><p>색종이를 붙이고, 아랫줄부터 한 줄씩 둘레를 세요. 빨간 선이 센 둘레예요.</p>
 <div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div class="pic" id="map"></div></div>
 <h3>내 색종이로 해 보기</h3><form id="f"><label>색종이 위치 (한 줄에 하나씩, 0~90, 10장까지)<textarea id="ps"></textarea></label><p class="err" id="err" role="alert"></p><div class="btns"><button class="btn">이 숫자로 시작</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
 
-<section id="s8"><h2>8. C++ 소스코드</h2>
-<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
-<pre tabindex="0"><code id="code">#include &lt;iostream&gt;
+<section id="s8"><h2>8. 소스코드</h2>
+<div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp" aria-pressed="true">C++</button><button class="btn b" type="button" data-l="py" aria-pressed="false">파이썬</button></div>
+<div class="cpp"><pre tabindex="0"><code>#include &lt;iostream&gt;
 using namespace std;
 
 bool black[102][102];   <span class="c">// 바깥 테두리까지 한 줄씩 넉넉하게</span>
@@ -130,9 +131,41 @@ int main() {
 
     cout &lt;&lt; answer &lt;&lt; "\n";
     return 0;
-}</code></pre>
+}</code></pre></div>
+<div class="py" hidden><pre tabindex="0"><code>import sys
+num = map(int, sys.stdin.read().split())
 
-<h3>코드 읽기</h3><ul><li><code>black[102][102]</code>: 100칸에 바깥 흰 줄을 더한 표예요.</li><li><code>x + 1</code>: 번호를 한 칸 밀어서 0번 줄을 비워 둬요.</li><li><code>if</code> 네 개: 위, 아래, 왼쪽, 오른쪽을 따로 확인해요. 한 칸이 둘레를 4개까지 가질 수 있어서 <code>else</code>를 쓰면 안 돼요.</li></ul>
+<span class="c"># 바깥 테두리까지 한 줄씩 넉넉하게</span>
+black = [[False] * 102 for i in range(102)]
+n = next(num)
+for i in range(n):
+    x = next(num)
+    y = next(num)
+    <span class="c"># 번호를 1칸 밀어서, 0번과 101번 줄은 언제나 흰 칸으로 남겨요</span>
+    for b in range(y + 1, y + 11):
+        for a in range(x + 1, x + 11):
+            black[b][a] = True
+
+answer = 0
+for y in range(1, 101):
+    for x in range(1, 101):
+        if not black[y][x]:
+            continue
+        <span class="c"># 검은 칸의 네 이웃 중 흰 칸이 있는 쪽이 둘레예요</span>
+        if not black[y + 1][x]:     <span class="c"># 위</span>
+            answer += 1
+        if not black[y - 1][x]:     <span class="c"># 아래</span>
+            answer += 1
+        if not black[y][x - 1]:     <span class="c"># 왼쪽</span>
+            answer += 1
+        if not black[y][x + 1]:     <span class="c"># 오른쪽</span>
+            answer += 1
+
+print(answer)</code></pre></div>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<div class="cpp"><h3>코드 읽기</h3><ul><li><code>black[102][102]</code>: 100칸에 바깥 흰 줄을 더한 표예요.</li><li><code>x + 1</code>: 번호를 한 칸 밀어서 0번 줄을 비워 둬요.</li><li><code>if</code> 네 개: 위, 아래, 왼쪽, 오른쪽을 따로 확인해요. 한 칸이 둘레를 4개까지 가질 수 있어서 <code>else</code>를 쓰면 안 돼요.</li></ul></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>black</code>: 검은 칸이면 True예요.</li></ul><div class="note">정올은 이 문제에서 메모리를 3MiB만 쓰게 해요. 파이썬은 켜지기만 해도 그보다 많이 써서, <b>제출은 C++로</b> 하는 것이 좋아요.</div></div>
+
 <h3>틀리기 쉬운 곳</h3><ul><li>도화지 끝에 붙은 변을 빼먹는 것</li><li>색종이 둘레 40을 더하고 겹친 넓이를 빼는 것. 둘레와 넓이는 달라요.</li></ul>
 </section>
 </div>
@@ -163,6 +196,10 @@ function load(ps){$('ps').value=ps.map(p=>p.join(' ')).join('\n');const M=Math.m
  st.push({n:ps.length,y:100,h:`<p>모든 줄을 다 봤어요.</p><p style="font-size:26px">출력: <b>${t}</b></p>`});stepper(st,s=>{$('say').innerHTML=s.h;$('map').innerHTML=pic(ps.slice(0,s.n),E.filter(e=>e[0]<=s.y),M)})}
 $('ex').onclick=()=>{$('err').textContent='';load(EX)};ask(()=>{const p=nums($('ps').value);if(!p||p.length>10||!p.every(q=>q.length===2&&q.every(v=>v>=0&&v<=90)))return '한 줄에 숫자 두 개씩, 0부터 90까지 써 주세요. 색종이는 10장까지예요.';load(p)});load(EX);
 
-$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+// C++와 파이썬 중에서 고르기. 고른 언어는 다음 문제에서도 그대로예요
+const lang=l=>{document.querySelectorAll('#s8 .cpp,#s8 .py').forEach(e=>e.hidden=!e.classList.contains(l));document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}});
+try{if(localStorage.getItem('lang')==='py')lang('py')}catch(e){}
+$('copy').onclick=async()=>{const t=document.querySelector('#s8 div:not([hidden])>pre code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
  $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
 </script></body></html>

@@ -27,6 +27,7 @@ section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);m
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
 .btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
 .btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
 :focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
 .cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}

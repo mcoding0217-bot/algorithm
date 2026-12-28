@@ -32,6 +32,7 @@ section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);m
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
 .btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
 .btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
 :focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
 .cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
@@ -100,8 +101,8 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 [hidden]{display:none!important}
 .yes{color:#17703a}.nope{color:#a32c10}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=3f92f38d">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=3f92f38d">C++언어</a><a href="../python/?v=3f92f38d" aria-current="true">파이썬</a><a href="../algo/?v=3f92f38d">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="파이썬 메뉴"><a href="../pyprint/?v=3f92f38d">print</a><a href="../pyinput/?v=3f92f38d">input</a><a href="../pyif/?v=3f92f38d">if</a><a href="../pyfor/?v=3f92f38d">for</a><a href="../pywhile/?v=3f92f38d">while</a><a href="../pycheck1/?v=3f92f38d" class=ck>확인문제 1</a><a href="../pyfor2/?v=3f92f38d">다중 for</a><a href="../pycheck2/?v=3f92f38d" class=ck>확인문제 2</a><a href="../pylist/?v=3f92f38d">리스트</a><a href="../pycheck3/?v=3f92f38d" class=ck>확인문제 3</a><a href="../pylist2/?v=3f92f38d">2차원 리스트</a><a href="../pycheck4/?v=3f92f38d" class=ck>확인문제 4</a><a href="../pystring/?v=3f92f38d">문자열</a><a href="../pycheck5/?v=3f92f38d" class=ck>확인문제 5</a><a href="../pyfunction/?v=3f92f38d">함수</a><a href="../pycheck6/?v=3f92f38d" class=ck>확인문제 6</a><a href="../pyrecursion/?v=3f92f38d">재귀함수</a><a href="../pycheck7/?v=3f92f38d" class=ck>확인문제 7</a><a href="../pydict/?v=3f92f38d" aria-current="true">딕셔너리</a><a href="../pycheck8/?v=3f92f38d" class=ck>확인문제 8</a><a href="../pyclass/?v=3f92f38d">클래스</a><a href="../pycheck9/?v=3f92f38d" class=ck>확인문제 9</a></nav>
+<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4" aria-current="true">파이썬</a><a href="../algo/?v=bdee7ed4">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="파이썬 메뉴"><a href="../pyprint/?v=bdee7ed4">print</a><a href="../pyinput/?v=bdee7ed4">input</a><a href="../pyif/?v=bdee7ed4">if</a><a href="../pyfor/?v=bdee7ed4">for</a><a href="../pywhile/?v=bdee7ed4">while</a><a href="../pycheck1/?v=bdee7ed4" class=ck>확인문제 1</a><a href="../pyfor2/?v=bdee7ed4">다중 for</a><a href="../pycheck2/?v=bdee7ed4" class=ck>확인문제 2</a><a href="../pylist/?v=bdee7ed4">리스트</a><a href="../pycheck3/?v=bdee7ed4" class=ck>확인문제 3</a><a href="../pylist2/?v=bdee7ed4">2차원 리스트</a><a href="../pycheck4/?v=bdee7ed4" class=ck>확인문제 4</a><a href="../pystring/?v=bdee7ed4">문자열</a><a href="../pycheck5/?v=bdee7ed4" class=ck>확인문제 5</a><a href="../pyfunction/?v=bdee7ed4">함수</a><a href="../pycheck6/?v=bdee7ed4" class=ck>확인문제 6</a><a href="../pyrecursion/?v=bdee7ed4">재귀함수</a><a href="../pycheck7/?v=bdee7ed4" class=ck>확인문제 7</a><a href="../pydict/?v=bdee7ed4" aria-current="true">딕셔너리</a><a href="../pycheck8/?v=bdee7ed4" class=ck>확인문제 8</a><a href="../pyclass/?v=bdee7ed4">클래스</a><a href="../pycheck9/?v=bdee7ed4" class=ck>확인문제 9</a></nav>
 <header class="hero"><div><h1>파이썬 딕셔너리</h1><p style="margin-top:12px">딕셔너리는 <b>번호 대신 이름표로 값을 찾는 상자</b>예요. 사전에서 낱말로 뜻을 찾는 것과 같아요.</p></div>
 <div class="hv"><pre><code>age = {"Mina": 12, "Jun": 10}
 print(age["Jun"])</code></pre><p class="lb">화면에는</p><div class="out">10</div></div></header>
@@ -118,7 +119,7 @@ print(age["Jun"])</code></pre><p class="lb">화면에는</p><div class="out">10<
 <h3>값으로 찾으려는 것</h3><p><code>3 in d</code>는 <b>키</b>에 3이 있는지 봐요. 값은 보지 않아요.</p>
 <h3>처음 세는 것에 바로 1을 더하는 것</h3><p>키가 없는데 <code>d[c] = d[c] + 1</code>이라고 하면 오류예요. 처음에는 <code>d[c] = 1</code>로 넣어요.</p></section>
 <section id="s6"><h2>6. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
-<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../pycheck8/?v=3f92f38d">확인문제 8 풀기</a></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../pycheck8/?v=bdee7ed4">확인문제 8 풀기</a></div></section>
 </div>
 <script>
 const PY=true;

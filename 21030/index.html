@@ -32,6 +32,7 @@ section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);m
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
 .btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
 .btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
 :focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
 .cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
@@ -70,13 +71,13 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=3f92f38d">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=3f92f38d">C++언어</a><a href="../python/?v=3f92f38d">파이썬</a><a href="../algo/?v=3f92f38d" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>극솟값 제거</h1>
 <p style="margin-top:12px">정올 21030번 문제예요. 2026 KOI 2차 고등 2번이에요. 양옆보다 작은 수가 한꺼번에 사라질 때 몇 개가 남을까요?</p>
 <p><a href="https://jungol.co.kr/problem/21030" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
 <div class="pic" id="hero"></div></header>
-<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 소스코드</a></nav>
 <section id="s1"><h2>1. 문제 요약</h2><ul><li>서로 다른 숫자가 한 줄로 있어요.</li><li><b>변화 한 번</b>: 왼쪽 수와 오른쪽 수가 모두 자기보다 큰 수는 사라져요. 모두 동시에 사라져요.</li><li>남은 수끼리 다시 붙어요. 그러면 또 사라질 수가 생길 수 있어요.</li><li>맨 끝의 수는 한쪽 옆이 없어서 사라지지 않아요.</li></ul></section>
 <section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>질문마다 l, r, t가 주어져요. l번째부터 r번째까지만 잘라서 변화를 <b>t번</b> 했을 때 <b>남은 수의 개수</b>를 출력해요.</p></section>
 <section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><ul><li><b>스택</b>: 접시 쌓기처럼 맨 위의 것부터 꺼내요. 양쪽의 더 큰 수를 찾아요.</li><li><b>점프 표</b>: 1칸, 2칸, 4칸, 8칸씩 뛰어서 빨리 가요.</li><li><b>펜윅 트리</b>: 개수를 빨리 세는 표예요.</li></ul></section>
@@ -89,9 +90,9 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 <div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
 <h3>내 숫자로 해 보기</h3><p>예제와 같은 모양으로 써요. 숫자는 15개까지, 질문은 80개까지예요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
 
-<section id="s8"><h2>8. C++ 소스코드</h2>
-<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
-<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+<section id="s8"><h2>8. 소스코드</h2>
+<div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp" aria-pressed="true">C++</button><button class="btn b" type="button" data-l="py" aria-pressed="false">파이썬</button></div>
+<div class="cpp"><pre tabindex="0"><code>#include &lt;cstdio&gt;
 #include &lt;vector&gt;
 #include &lt;algorithm&gt;
 using namespace std;
@@ -195,9 +196,100 @@ int main() {
     }
     for (int i = 0; i &lt; q; i++) printf("%d\n", ans[i]);
     return 0;
-}</code></pre>
+}</code></pre></div>
+<div class="py" hidden><pre tabindex="0"><code>import sys
+def main():
+    num = map(int, sys.stdin.buffer.read().split())
 
-<h3>코드 읽기</h3><ul><li><code>f[i]</code>: i번째 수가 사라지는 때예요.</li><li><code>st</code>: 스택이에요. 더 큰 수가 오면 작은 수를 꺼내요.</li><li><code>R[k][i]</code>: i에서 오른쪽의 더 큰 수로 2를 k번 곱한 만큼 뛴 곳이에요. <code>L</code>은 왼쪽이에요.</li><li><code>1 &lt;&lt; k</code>: 1에 2를 k번 곱한 수예요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li>질문마다 정말로 지워 보는 것. 시간이 모자라요.</li><li>자른 줄의 끝에서 살아남는 수를 잊는 것</li><li>가장 큰 수를 두 번 세는 것</li></ul>
+    n = next(num)
+    q = next(num)
+    a = [0] + [next(num) for i in range(n)]
+
+    <span class="c"># 스택으로 양쪽의 더 큰 수와 사라지는 때를 구해요</span>
+    <span class="c"># 없으면 왼쪽은 0, 오른쪽은 n+1</span>
+    f = [0] * (n + 2)               <span class="c"># f[i] = i번 수가 사라지는 때 (몇 번째 변화)</span>
+    left = [0] * (n + 2)
+    right = [n + 1] * (n + 2)
+    st = []
+    for i in range(1, n + 2):
+        t = 0                       <span class="c"># i 왼쪽의 작은 수가 모두 사라지는 때</span>
+        while st and (i == n + 1 or a[st[-1]] &lt; a[i]):
+            k = st.pop()
+            f[k] = max(f[k], t + 1)         <span class="c"># 오른쪽 작은 수들 다음에 사라져요</span>
+            t = f[k]
+            right[k] = i
+        if i &lt;= n:
+            f[i] = t + 1                    <span class="c"># 왼쪽 작은 수들 다음에 사라져요</span>
+            left[i] = st[-1] if st else 0
+            st.append(i)
+
+    <span class="c"># 더 큰 수로 1, 2, 4, 8...번 점프한 곳</span>
+    R = [right]
+    L = [left]
+    for k in range(1, n.bit_length()):
+        R.append([R[-1][j] for j in R[-1]])
+        L.append([L[-1][j] for j in L[-1]])
+    steps = [(1 &lt;&lt; k, R[k], L[k]) for k in range(len(R) - 1, -1, -1)]
+
+    bucket = [[] for t in range(n + 1)]     <span class="c"># bucket[t] = t번째에 사라지는 수들</span>
+    for i in range(1, n + 1):
+        bucket[f[i]].append(i)
+    ask = [[] for t in range(n + 1)]        <span class="c"># ask[t] = t번째 변화 뒤를 묻는 질문들</span>
+    for i in range(q):
+        lo = next(num)
+        hi = next(num)
+        ask[next(num)].append((i, lo, hi))
+
+    tree = [0] * (n + 1)                    <span class="c"># 개수를 빨리 세는 표 (펜윅 트리)</span>
+    def count(i):
+        s = 0
+        while i &gt; 0:
+            s += tree[i]
+            i -= i &amp; -i
+        return s
+
+    f[0] = f[n + 1] = n + 5                 <span class="c"># 울타리는 사라지지 않아요</span>
+    ans = [0] * q
+    for t in range(1, n + 1):
+        for i in bucket[t]:                 <span class="c"># t번째에 사라지는 수를 표시</span>
+            while i &lt;= n:
+                tree[i] += 1
+                i += i &amp; -i
+        for id, lo, hi in ask[t]:
+            gone = count(hi) - count(lo - 1)
+
+            <span class="c"># 구간 안에서는 살아남는 수를 다시 빼요</span>
+            <span class="c"># (1) lo에서 오른쪽으로 점점 커지는 수들</span>
+            x = lo
+            if f[x] &lt;= t:
+                gone -= 1
+                for size, jump, other in steps:
+                    y = jump[x]
+                    if y &lt;= hi and f[y] &lt;= t:
+                        x = y
+                        gone -= size
+            <span class="c"># (2) hi에서 왼쪽으로 점점 커지는 수들</span>
+            z = hi
+            if f[z] &lt;= t:
+                gone -= 1
+                for size, other, jump in steps:
+                    y = jump[z]
+                    if y &gt;= lo and f[y] &lt;= t:
+                        z = y
+                        gone -= size
+            <span class="c"># 가장 큰 수를 두 번 뺐으면 한 번 돌려줘요</span>
+            if x == z and f[x] &lt;= t:
+                gone += 1
+
+            ans[id] = (hi - lo + 1) - gone
+
+    print("\n".join(map(str, ans)))
+
+main()</code></pre></div>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<div class="cpp"><h3>코드 읽기</h3><ul><li><code>f[i]</code>: i번째 수가 사라지는 때예요.</li><li><code>st</code>: 스택이에요. 더 큰 수가 오면 작은 수를 꺼내요.</li><li><code>R[k][i]</code>: i에서 오른쪽의 더 큰 수로 2를 k번 곱한 만큼 뛴 곳이에요. <code>L</code>은 왼쪽이에요.</li><li><code>1 &lt;&lt; k</code>: 1에 2를 k번 곱한 수예요.</li></ul></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>f[i]</code>: i번 수가 몇 번째 변화에서 사라지는지예요.</li><li><code>R, L</code>: 오른쪽, 왼쪽의 더 큰 수로 1번, 2번, 4번… 점프한 곳이에요.</li><li><code>count(i)</code>: 앞에서 i번째까지 사라진 수의 개수예요.</li><li><code>main()</code>: 모든 일을 함수 하나에 넣었어요. 파이썬은 함수 안에서 더 빨리 돌아요.</li></ul><div class="note">파이썬은 C++보다 느려요. 가장 큰 데이터에서는 몇 초가 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.</div></div>
+<h3>틀리기 쉬운 곳</h3><ul><li>질문마다 정말로 지워 보는 것. 시간이 모자라요.</li><li>자른 줄의 끝에서 살아남는 수를 잊는 것</li><li>가장 큰 수를 두 번 세는 것</li></ul>
 </section>
 </div>
 <script>
@@ -234,6 +326,10 @@ play('5 5\n5 1 3 2 4\n1 5 1\n1 5 2\n1 4 1\n2 5 1\n1 5 5',p=>{const [h,a,...Q]=p;
  const o=Q.map(([l,r,t],k)=>{const lo=l-1,hi=r-1,ix=a.map((_,i)=>i).slice(lo,r),rec=i=>Math.max(...a.slice(lo,i+1))===a[i]||Math.max(...a.slice(i,r))===a[i],G=ix.filter(i=>f[i]<=t),N=G.filter(rec),R=ix.length-G.length+N.length;if(k<8)st.push({h:`<p><b>질문 ${k+1}: ${l}부터 ${r}까지, ${t}번</b></p><p>전체: ${ix.length}개<br>(가) 때가 ${t} 이하: ${G.length}개<br>(나) 그중 기록을 깨서 살아남는 수: ${N.length}개</p><p class="big">${ix.length} - ${G.length} + ${N.length} = <b>${R}</b></p><p>빨강은 사라진 수, 초록은 기록을 깨는 수, 파랑은 아직 남은 수예요.</p>`,v:bars(i=>rec(i)?C.g:f[i]<=t?C.r:C.b,F,lo,hi)});return R});
  st.push({h:`<p>질문에 모두 답했어요!</p><p class="big">출력: <b>${o.slice(0,8).join(', ')}${o.length>8?' ...':''}</b></p><p>한 줄에 하나씩 출력해요.</p>`,v:bars(()=>C.b,F)});return {st,out:o.join(' ')}},1);
 
-$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+// C++와 파이썬 중에서 고르기. 고른 언어는 다음 문제에서도 그대로예요
+const lang=l=>{document.querySelectorAll('#s8 .cpp,#s8 .py').forEach(e=>e.hidden=!e.classList.contains(l));document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}});
+try{if(localStorage.getItem('lang')==='py')lang('py')}catch(e){}
+$('copy').onclick=async()=>{const t=document.querySelector('#s8 div:not([hidden])>pre code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
  $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
 </script></body></html>

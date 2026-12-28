@@ -20,18 +20,34 @@ def links(items, up, on):
 def menu(up, on):
     top, sub, label = ("cpp", MENU, "C++언어 메뉴") if on in dict(MENU) else ("python", PYMENU, "파이썬 메뉴") if on in dict(PYMENU) else (on, None, "")
     return f'<nav class="menu" aria-label="메뉴">{links(TOP, up, top)}</nav>' + (f'<nav class="menu sub" aria-label="{label}">{links(sub, up, on)}</nav>' if sub else "")
-def make(src, out, code="", nav=menu("../", "algo")):
+# 대회문제의 소스코드 칸: <번호>.cpp와 <번호>.py를 나란히 넣고 단추로 고른다
+# .py 끝의 "#! 이름 :: 뜻" 줄은 코드 읽기, "::"가 없는 "#! " 줄은 안내 상자가 된다
+SLOW = (12493, 8597, 8609, 12491, 8607, 21030, 8569, 1869, 8571)   # 가장 큰 데이터에서 파이썬이 2초 넘게 걸린 문제
+def paint(code, mark):
+    return re.sub(f"({mark}.*)", r'<span class="c">\1</span>', html.escape(code, quote=False)).rstrip()
+def code8(no, notes):
+    read, rest = re.fullmatch(r"\s*<h3>코드 읽기</h3>\s*(<ul>.*?</ul>)(.*)", notes, re.S).groups()
+    # 수가 넘치는 실수는 C++에서만 생긴다
+    rest = re.sub(r"<li>((?:(?!</li>).)*?(?:<code>int</code>|long long|<code>FAR</code>|음수의 나머지).*?)</li>", r'<li class="cpp">\1</li>', rest, flags=re.S)
+    code, memo = re.split(r"^(?=#! )", rd(f"{no}.py"), maxsplit=1, flags=re.M)
+    memo = [l[3:] for l in memo.strip().split("\n")]
+    items = [l.split(" :: ", 1) for l in memo if " :: " in l]; more = [l for l in memo if " :: " not in l]
+    if no in SLOW: more.append("파이썬은 C++보다 느려요. 가장 큰 데이터에서는 몇 초가 걸려서 시간 초과가 날 수 있어요. 그때는 C++로 제출해요.")
+    py = "<ul>" + "".join(f"<li><code>{html.escape(k, quote=False)}</code>: {v}</li>" for k, v in items) + "</ul>" + "".join(f'<div class="note">{l}</div>' for l in more)
+    v = {"CPP": paint(rd(f"{no}.cpp"), "//"), "PYCODE": paint(code, "#"), "CPPREAD": read, "PYREAD": py, "REST": rest}
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("code.html")).rstrip()
+def make(src, out, no=0, nav=menu("../", "algo")):
     t = rd(src)
-    c = re.sub(r"(//.*)", r'<span class="c">\1</span>', html.escape(code, quote=False)).rstrip()
-    for k, v in {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip(), "WHEEL": rd("wheel.js"), "CODE": c, "MENU": nav, "COUNT": str(rd("algo.html").count("<li><a href="))}.items():
+    if no: t = re.sub(r"\{\{S8:(.*?):S8\}\}", lambda m: code8(no, m[1]), t, flags=re.S).replace("{{CODEJS}}", rd("code.js").rstrip())
+    for k, v in {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip(), "WHEEL": rd("wheel.js"), "MENU": nav, "COUNT": str(rd("algo.html").count("<li><a href="))}.items():
         t = t.replace("{{" + k + "}}", v)
     out.parent.mkdir(exist_ok=True); out.write_text(t, encoding="utf-8", newline="\n")
 make("algo.html", R / "algo" / "index.html")
 make("index.html", R / "index.html")
 make("array.html", R / "array" / "index.html", nav=menu("../", "array"))
 make("array2.html", R / "array2" / "index.html", nav=menu("../", "array2"))
-make("2725.html", R / "2725" / "index.html", rd("2725.cpp"))
-make("1664.html", R / "1664" / "index.html", rd("1664.cpp"))
+make("2725.html", R / "2725" / "index.html", 2725)
+make("1664.html", R / "1664" / "index.html", 1664)
 
 # 1116부터는 공통 틀 page.html에 내용을 끼워 넣는다. 내용 파일: 첫 3줄 TITLE/DESC/LEAD, 본문, <!--notes-->, <!--js-->
 # 본문의 <!--play 안내--> 자리에는 단계 보기와 내 입력 칸이 들어간다
@@ -42,10 +58,9 @@ def page(no):
     body, rest = head[3].split("<!--notes-->"); notes, js = rest.split("<!--js-->")
     if "<!--play " in body: js = rd("play.js") + js.lstrip("\n")   # 새 형식 페이지만 도우미를 쓴다
     body = re.sub(r"<!--play (.*?)-->", lambda m: PLAY % m[1], body)
-    code = re.sub(r"(//.*)", r'<span class="c">\1</span>', html.escape(rd(f"{no}.cpp"), quote=False)).rstrip()
-    v = {"NO": str(no), "FONT": FONT, "CSS": rd("style.css"), "BODY": body, "NOTES": notes, "JS": js, "CODE": code, "MENU": menu("../", "algo")}
+    v = {"NO": str(no), "FONT": FONT, "CSS": rd("style.css"), "BODY": body, "S8": code8(no, notes), "CODEJS": rd("code.js").rstrip(), "JS": js, "MENU": menu("../", "algo")}
     v.update(dict(l.split(": ", 1) for l in head[:3]))
-    t = re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("page.html"))
+    t = re.sub(r"\{\{([A-Z0-9]+)\}\}", lambda m: v[m[1]], rd("page.html"))
     (R / str(no)).mkdir(exist_ok=True); (R / str(no) / "index.html").write_text(t, encoding="utf-8", newline="\n")
 for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 1512, 1977, 1219, 1729, 1813, 1662,
            12498, 12499, 12494, 12491, 12492, 12493, 21025, 21026, 21027, 21028, 21029, 21030, 21031, 21032,
@@ -54,9 +69,8 @@ for no in (1116, 1124, 1869, 1694, 1635, 1671, 1257, 1075, 1118, 1330, 1479, 151
 # 문법 학습 페이지: src/lessons/<이름>.html. 첫 3줄 TITLE/DESC/LEAD, 그림, <!--body-->, 본문(section마다 h2), <!--js-->
 NAMES = dict(MENU + PYMENU)
 def nextlink(name):
-    # 대회문제 풀이는 C++ 코드라서 파이썬을 마치면 C++언어로 이어 준다
-    M, end = (PYMENU, TOP[:1]) if name in dict(PYMENU) else (MENU, TOP[-1:])
-    at = [k for k, _ in M].index(name); k, n = (M[at + 1:] or end)[0]
+    M = PYMENU if name in dict(PYMENU) else MENU
+    at = [k for k, _ in M].index(name); k, n = (M[at + 1:] or TOP[-1:])[0]
     return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 풀러 가기" if k == "algo" else " 풀기" if "check" in k else " 배우기"}</a>'
 def lesson(name):
     head = rd(f"lessons/{name}.html").split("\n", 3)

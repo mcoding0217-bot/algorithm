@@ -32,6 +32,7 @@ section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);m
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
 .btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
 .btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
 :focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
 .cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
@@ -100,8 +101,8 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 [hidden]{display:none!important}
 .yes{color:#17703a}.nope{color:#a32c10}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=3f92f38d">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=3f92f38d" aria-current="true">C++언어</a><a href="../python/?v=3f92f38d">파이썬</a><a href="../algo/?v=3f92f38d">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="C++언어 메뉴"><a href="../cout/?v=3f92f38d">cout</a><a href="../cin/?v=3f92f38d">cin</a><a href="../if/?v=3f92f38d">if</a><a href="../for/?v=3f92f38d" aria-current="true">for</a><a href="../while/?v=3f92f38d">while</a><a href="../check1/?v=3f92f38d" class=ck>확인문제 1</a><a href="../for2/?v=3f92f38d">다중 for</a><a href="../check2/?v=3f92f38d" class=ck>확인문제 2</a><a href="../array/?v=3f92f38d">1차원 배열</a><a href="../check3/?v=3f92f38d" class=ck>확인문제 3</a><a href="../array2/?v=3f92f38d">2차원 배열</a><a href="../check4/?v=3f92f38d" class=ck>확인문제 4</a><a href="../string/?v=3f92f38d">string</a><a href="../check5/?v=3f92f38d" class=ck>확인문제 5</a><a href="../function/?v=3f92f38d">함수</a><a href="../check6/?v=3f92f38d" class=ck>확인문제 6</a><a href="../recursion/?v=3f92f38d">재귀함수</a><a href="../check7/?v=3f92f38d" class=ck>확인문제 7</a><a href="../struct/?v=3f92f38d">구조체</a><a href="../check8/?v=3f92f38d" class=ck>확인문제 8</a><a href="../pointer/?v=3f92f38d">포인터</a><a href="../check9/?v=3f92f38d" class=ck>확인문제 9</a></nav>
+<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4" aria-current="true">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="C++언어 메뉴"><a href="../cout/?v=bdee7ed4">cout</a><a href="../cin/?v=bdee7ed4">cin</a><a href="../if/?v=bdee7ed4">if</a><a href="../for/?v=bdee7ed4" aria-current="true">for</a><a href="../while/?v=bdee7ed4">while</a><a href="../check1/?v=bdee7ed4" class=ck>확인문제 1</a><a href="../for2/?v=bdee7ed4">다중 for</a><a href="../check2/?v=bdee7ed4" class=ck>확인문제 2</a><a href="../array/?v=bdee7ed4">1차원 배열</a><a href="../check3/?v=bdee7ed4" class=ck>확인문제 3</a><a href="../array2/?v=bdee7ed4">2차원 배열</a><a href="../check4/?v=bdee7ed4" class=ck>확인문제 4</a><a href="../string/?v=bdee7ed4">string</a><a href="../check5/?v=bdee7ed4" class=ck>확인문제 5</a><a href="../function/?v=bdee7ed4">함수</a><a href="../check6/?v=bdee7ed4" class=ck>확인문제 6</a><a href="../recursion/?v=bdee7ed4">재귀함수</a><a href="../check7/?v=bdee7ed4" class=ck>확인문제 7</a><a href="../struct/?v=bdee7ed4">구조체</a><a href="../check8/?v=bdee7ed4" class=ck>확인문제 8</a><a href="../pointer/?v=bdee7ed4">포인터</a><a href="../check9/?v=bdee7ed4" class=ck>확인문제 9</a></nav>
 <header class="hero"><div><h1>for</h1><p style="margin-top:12px">for는 <b>같은 일을 여러 번 반복</b>하는 명령이에요. 코드 몇 줄로 100번, 1000번도 할 수 있어요.</p></div>
 <div class="hv"><pre><code>for (int i = 1; i <= 5; i++) {
     cout << i << " ";
@@ -124,7 +125,7 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 <h3>for 뒤에 세미콜론을 쓰는 것</h3><p><code>for (...);</code>라고 쓰면 아무 일도 하지 않고 숫자만 세다가 끝나요.</p>
 <h3>합을 담을 상자를 0으로 만들지 않는 것</h3><p><code>int sum;</code>만 쓰면 무슨 값이 들어 있는지 몰라요. <code>int sum = 0;</code>으로 시작해요.</p></section>
 <section id="s6"><h2>6. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
-<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../while/?v=3f92f38d">while 배우기</a></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../while/?v=bdee7ed4">while 배우기</a></div></section>
 </div>
 <script>
 const PY=false;

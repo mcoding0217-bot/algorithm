@@ -32,6 +32,7 @@ section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);m
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
 .btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
 .btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
 :focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
 .cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
@@ -70,13 +71,13 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 .big{font-size:24px}
 @media(max-width:760px){.pic{max-width:400px}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=3f92f38d">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=3f92f38d">C++언어</a><a href="../python/?v=3f92f38d">파이썬</a><a href="../algo/?v=3f92f38d" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=bdee7ed4">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../cpp/?v=bdee7ed4">C++언어</a><a href="../python/?v=bdee7ed4">파이썬</a><a href="../algo/?v=bdee7ed4" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>산책로</h1>
 <p style="margin-top:12px">정올 12492번 문제예요. 2026 KOI 1차 중등 3번, 고등 2번이에요. 길고 한적한 산책길을 찾아봐요.</p>
 <p><a href="https://jungol.co.kr/problem/12492" target="_blank" rel="noopener">정올에서 원래 문제 보기</a></p></div>
 <div class="pic" id="hero"></div></header>
-<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 C++ 코드</a></nav>
+<nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 소스코드</a></nav>
 <section id="s1"><h2>1. 문제 요약</h2><ul><li>산에 쉼터가 있고, 쉼터를 잇는 산책로가 있어요. 어느 두 쉼터든 가는 길은 <b>딱 하나</b>예요.</li><li>쉼터마다 사람이 얼마나 많은지 나타내는 <b>밀집도</b>가 있어요.</li><li>서로 다른 두 쉼터를 골라 걸어가요.</li><li><b>만족도 = 걸은 길이 - 지나간 쉼터 중 가장 큰 밀집도</b>예요. 길수록, 사람이 적을수록 좋아요.</li></ul></section>
 <section id="s2"><h2>2. 문제에서 구해야 할 것</h2><p>만족도가 <b>가장 큰 길의 양쪽 끝 쉼터 번호</b> 두 개를 출력해요. 답이 여러 개면 아무거나 하나만 출력해요. 순서도 상관없어요.</p></section>
 <section id="s3"><h2>3. 어떤 알고리즘일까요?</h2><ul><li><b>유니온 파인드</b>: 끼리끼리 묶고, 묶음을 합치는 방법이에요.</li><li><b>트리의 지름</b>: 한 묶음에서 가장 먼 두 곳을 말해요.</li></ul></section>
@@ -89,9 +90,9 @@ textarea{display:block;width:100%;min-height:7em;font:inherit;padding:8px 12px;b
 <div class="two"><div><div class="say" id="say" aria-live="polite"></div><div class="btns"><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="first">처음부터</button></div></div><div id="map"></div></div>
 <h3>내 숫자로 해 보기</h3><p>예제와 같은 모양으로 네 줄을 써요. 쉼터는 9개까지예요. j번째로 잇는 쉼터 번호는 j보다 커야 해요.</p><form id="f"><textarea id="t" aria-label="내 입력" spellcheck="false"></textarea><p id="err" class="ccw" role="alert"></p><div class="btns"><button class="btn">이 입력으로 과정 보기</button><button class="btn b" type="button" id="ex">문제 예제로</button></div></form></section>
 
-<section id="s8"><h2>8. C++ 소스코드</h2>
-<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
-<pre tabindex="0"><code id="code">#include &lt;cstdio&gt;
+<section id="s8"><h2>8. 소스코드</h2>
+<div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp" aria-pressed="true">C++</button><button class="btn b" type="button" data-l="py" aria-pressed="false">파이썬</button></div>
+<div class="cpp"><pre tabindex="0"><code>#include &lt;cstdio&gt;
 #include &lt;algorithm&gt;
 using namespace std;
 
@@ -186,9 +187,82 @@ int main() {
     }
     printf("%d %d\n", ansA, ansB);
     return 0;
-}</code></pre>
+}</code></pre></div>
+<div class="py" hidden><pre tabindex="0"><code>import sys
+num = map(int, sys.stdin.buffer.read().split())
 
-<h3>코드 읽기</h3><ul><li><code>team[v]</code>: 묶음의 대표를 찾아가는 표예요.</li><li><code>endA</code>, <code>endB</code>: 묶음에서 가장 먼 두 쉼터예요.</li><li><code>up[k][v]</code>: v에서 위로 2를 k번 곱한 만큼 올라간 쉼터예요.</li><li><code>crowd(j)</code>: j번 산책로의 붐빔이에요.</li></ul><h3>틀리기 쉬운 곳</h3><ul><li><code>int</code>를 쓰는 것. 밀집도가 아주 커서 <code>long long</code>이 필요해요.</li><li>1등의 시작값을 0으로 두는 것. 만족도가 0보다 작을 수도 있어요.</li></ul><div class="note"><b>예제와 순서가 달라도 정답이에요.</b><br>둘째 예제에서 이 코드는 <code>3 1</code>을 출력해요. 예제의 <code>1 3</code>과 같은 길이라서 맞아요.</div>
+n = next(num)
+a = [0] + [next(num) for i in range(n)]
+up = [0] + [next(num) for i in range(n - 1)] + [n]      <span class="c"># 위쪽 쉼터</span>
+length = [0] + [next(num) for i in range(n - 1)] + [0]
+
+<span class="c"># up[j]는 언제나 j보다 커서, 작은 번호부터 보면 아래쪽이 먼저예요</span>
+size = [1] * (n + 1)            <span class="c"># 내 아래에 달린 쉼터 수 (나도 세요)</span>
+size[0] = 0
+heavy = [0] * (n + 1)           <span class="c"># 아래쪽 쉼터 중 가장 크게 자란 쪽</span>
+for j in range(1, n):
+    p = up[j]
+    size[p] += size[j]
+    if size[j] &gt; size[heavy[p]]:
+        heavy[p] = j
+
+<span class="c"># 큰 번호부터 보며 꼭대기에서의 거리와 큰길의 시작을 구해요</span>
+far = [0] * (n + 1)             <span class="c"># 꼭대기(n번)에서의 거리</span>
+top = [n] * (n + 1)             <span class="c"># 내가 있는 큰길의 맨 위 쉼터</span>
+for j in range(n - 1, 0, -1):
+    p = up[j]
+    far[j] = far[p] + length[j]
+    top[j] = top[p] if heavy[p] == j else j
+
+<span class="c"># 두 쉼터 사이의 거리</span>
+def dist(u, v):
+    total = far[u] + far[v]
+    while top[u] != top[v]:     <span class="c"># 같은 큰길에 올 때까지 위로 올라가요</span>
+        if top[u] &lt; top[v]:
+            u = up[top[u]]
+        else:
+            v = up[top[v]]
+    return total - 2 * far[max(u, v)]       <span class="c"># 큰 번호가 만나는 곳이에요</span>
+
+team = list(range(n + 1))       <span class="c"># 묶음의 대표</span>
+def find(x):
+    while team[x] != x:
+        team[x] = team[team[x]]
+        x = team[x]
+    return x
+
+<span class="c"># 묶음에서 가장 먼 두 쉼터와 그 거리</span>
+pair = [(0, i, i) for i in range(n + 1)]
+crowd = [max(a[j], a[up[j]]) for j in range(n)]     <span class="c"># 산책로 양끝의 큰 밀집도</span>
+order = sorted(range(1, n), key=crowd.__getitem__)  <span class="c"># 한적한 산책로부터</span>
+
+best = None
+answer = None
+for j in order:
+    p = find(j)
+    q = find(up[j])
+
+    <span class="c"># 합친 묶음에서 가장 먼 두 쉼터는 끝점 4개 중에 있어요</span>
+    one = pair[p]
+    two = pair[q]
+    win = one if one[0] &gt;= two[0] else two
+    for u in {one[1], one[2]}:
+        for v in {two[1], two[2]}:
+            d = dist(u, v)
+            if d &gt; win[0]:
+                win = (d, u, v)
+    team[q] = p
+    pair[p] = win
+
+    if best is None or win[0] - crowd[j] &gt; best:
+        best = win[0] - crowd[j]
+        answer = win
+
+print(answer[1], answer[2])</code></pre></div>
+<div class="btns"><button class="btn" id="copy">코드 복사하기</button></div>
+<div class="cpp"><h3>코드 읽기</h3><ul><li><code>team[v]</code>: 묶음의 대표를 찾아가는 표예요.</li><li><code>endA</code>, <code>endB</code>: 묶음에서 가장 먼 두 쉼터예요.</li><li><code>up[k][v]</code>: v에서 위로 2를 k번 곱한 만큼 올라간 쉼터예요.</li><li><code>crowd(j)</code>: j번 산책로의 붐빔이에요.</li></ul></div>
+<div class="py" hidden><h3>코드 읽기</h3><ul><li><code>find(x)</code>: x번 쉼터가 들어 있는 묶음의 대표를 찾아요.</li><li><code>pair[p]</code>: 묶음에서 가장 먼 거리와 그 두 쉼터예요.</li><li><code>top</code>: 쉼터마다 큰길의 맨 위예요. 거리를 구할 때 큰길을 한 번에 건너뛰어요.</li></ul><div class="note">C++는 1칸, 2칸, 4칸…씩 올라가는 표를 만들어요. 파이썬에서는 표가 너무 커서, 큰길을 따라 건너뛰는 방법으로 바꿨어요.</div><div class="note">답이 여러 가지일 때는 C++ 풀이와 다른 두 쉼터가 나올 수 있어요. 만족도는 같아요.</div></div>
+<h3>틀리기 쉬운 곳</h3><ul><li class="cpp"><code>int</code>를 쓰는 것. 밀집도가 아주 커서 <code>long long</code>이 필요해요.</li><li>1등의 시작값을 0으로 두는 것. 만족도가 0보다 작을 수도 있어요.</li></ul><div class="note"><b>예제와 순서가 달라도 정답이에요.</b><br>둘째 예제에서 이 코드는 <code>3 1</code>을 출력해요. 예제의 <code>1 3</code>과 같은 길이라서 맞아요.</div>
 </section>
 </div>
 <script>
@@ -227,6 +301,10 @@ play('4\n6 10 20 1\n2 4 4\n3 21 15',p=>{const [h,A,Cn,L]=p;if(p.length!==4||h.le
  od.forEach(j=>{const a=fd(j+1),b=fd(Cn[j]),c=[...E[a],...E[b]];let far=-1,e;for(let x=0;x<4;x++)for(let y=x+1;y<4;y++){const d=dist(c[x],c[y]);if(d>far){far=d;e=[c[x],c[y]]}}tm[b]=a;E[a]=e;open.push(j);const v=far-cr(j),w=v>best;if(w){best=v;an=e}st.push({h:`<p><b>${j+1}번-${Cn[j]}번 산책로 열기</b></p><p>가장 먼 두 쉼터: ${e[0]}번과 ${e[1]}번<br>길이 ${far}, 붐빔 ${cr(j)}</p><p class="big">${far} - ${cr(j)} = <b>${v}</b></p><p>${w?'<b class="cw">새 1등!</b>':`1등은 그대로 ${best}`}</p>`,v:pic([...open],j,e)})});
  st.push({h:`<p>가장 큰 만족도: ${best}</p><p class="big">출력: <b>${an.join(' ')}</b></p>`,v:pic(open,-1,an)});return {st,out:an.join(' ')}},2);
 
-$('copy').onclick=async()=>{const t=$('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+// C++와 파이썬 중에서 고르기. 고른 언어는 다음 문제에서도 그대로예요
+const lang=l=>{document.querySelectorAll('#s8 .cpp,#s8 .py').forEach(e=>e.hidden=!e.classList.contains(l));document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}});
+try{if(localStorage.getItem('lang')==='py')lang('py')}catch(e){}
+$('copy').onclick=async()=>{const t=document.querySelector('#s8 div:not([hidden])>pre code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
  $('copy').textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='코드 복사하기',2000)};
 </script></body></html>
