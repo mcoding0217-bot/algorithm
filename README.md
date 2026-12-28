@@ -4,6 +4,7 @@
 
 위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 대회문제(KOI)(`algo/`, 문제 목록) 7개예요.
 
+- `notepad/` `cnotepad/`: 메모장으로 C++와 C언어를 실행하는 방법(두 쪽의 글이 거의 같으니 함께 고친다)
 - `cout/` `cin/` `if/` `for/` `while/` `for2/` `string/` `function/` `recursion/` `struct/` `pointer/`: C++ 문법 배우기 (C++언어 메뉴)
 - `check1/`~`check9/`: 확인문제 30개씩 (내용은 `src/checks/`)
 - `cprintf/` `cscanf/` `cif/`…`cpointer/`, `ccheck1/`~`ccheck9/`: C언어 배우기 13개와 확인문제 9개 (내용은 `src/lessons/c*.html`, `src/carray*.html`, `src/checks/c*.txt`)

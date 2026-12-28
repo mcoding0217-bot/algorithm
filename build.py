@@ -9,7 +9,7 @@ FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="pr
 # 모든 페이지 위쪽의 메뉴 7개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
 TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("algo", "대회문제(KOI)"))
 # C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
-MENU = (("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
+MENU = (("cout", "cout"), ("notepad", "메모장으로 실행"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
         ("string", "string"), ("check5", "확인문제 5"), ("function", "함수"), ("check6", "확인문제 6"), ("recursion", "재귀함수"), ("check7", "확인문제 7"),
         ("struct", "구조체"), ("check8", "확인문제 8"), ("pointer", "포인터"), ("check9", "확인문제 9"))
@@ -168,9 +168,9 @@ def lesson(name):
         v["JS"] = "runner('t1'," + json.dumps(programs(name), ensure_ascii=False).replace("</", "<\\/") + ");\n" + v["JS"]
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("lesson.html")), encoding="utf-8", newline="\n")
-for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function", "recursion", "struct", "pointer",
+for name in ("cout", "notepad", "cin", "if", "for", "while", "for2", "string", "function", "recursion", "struct", "pointer",
              "pyprint", "pynotepad", "pyinput", "pyif", "pyfor", "pywhile", "pyfor2", "pylist", "pylist2", "pystring", "pyfunction", "pyrecursion", "pydict", "pyclass",
-             "cprintf", "cscanf", "cif", "cfor", "cwhile", "cfor2", "cstring", "cfunction", "crecursion", "cstruct", "cpointer", *(k for k, _ in PZMENU + JSMENU + JBMENU if "check" not in k and k != "jsdict")): lesson(name)
+             "cprintf", "cnotepad", "cscanf", "cif", "cfor", "cwhile", "cfor2", "cstring", "cfunction", "crecursion", "cstruct", "cpointer", *(k for k, _ in PZMENU + JSMENU + JBMENU if "check" not in k and k != "jsdict")): lesson(name)
 
 # 명령어 사전: 자바스크립트 게임의 명령어 카드를 모두 모아 찾아볼 수 있게 한다
 groups = "".join(f'<section data-g><h2>{n}</h2><p><a href="../{k}/">{n} 배우러 가기</a></p>' + "".join(cards(m) for m in re.findall(r"<!--k\n(.*?)\n-->", rd(f"lessons/{k}.html"), re.S)) + "</section>"
@@ -211,7 +211,7 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6")): check(*a)
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
-INTRO = {"cout": "화면에 출력하기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
+INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
          "for2": "반복 안에서 또 반복하기", "array": "한 줄로 놓인 상자에 저장하기", "array2": "표 모양 상자에 저장하기", "string": "단어와 문장 다루기", "function": "일을 맡아 하는 기계 만들기",
          "recursion": "자기를 다시 부르는 함수", "struct": "여러 값을 카드 한 장에 묶기", "pointer": "주소를 적어 두고 찾아가기"}
 INTRO.update({p + k: v for k, v in INTRO.items() for p in ("py", "c")})
