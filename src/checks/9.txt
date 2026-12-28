@@ -1,0 +1,273 @@
+f x의 주소를 p에 넣으세요.
+int x = 5;
+int *p = ____x;
+cout << *p;
+> out: 5
+> ans: &
+> why: &는 상자의 주소를 알려 줘요.
+---
+f p가 가리키는 상자의 값을 출력하세요.
+int x = 8;
+int *p = &x;
+cout << ____p;
+> out: 8
+> ans: *
+> why: *p는 p에 적힌 주소로 찾아간 상자예요.
+---
+c 포인터에는 무엇을 적을까요?
+int *p;
+> opt: 다른 상자의 주소 ;; 글자 여러 개 ;; 소수점이 있는 수
+> ans: 1
+> why: 포인터는 주소를 적어 두는 상자예요.
+---
+o
+int x = 3;
+int *p = &x;
+*p = 10;
+cout << x;
+> ans: 10
+> why: p를 따라가서 x에 10을 넣었어요.
+---
+o
+int x = 4;
+int *p = &x;
+x = 7;
+cout << *p;
+> ans: 7
+> why: *p는 x와 같은 상자예요. x가 바뀌면 *p도 7이에요.
+---
+f 정수 상자를 가리키는 포인터 p를 만드세요.
+int x = 6;
+int ____p = &x;
+cout << *p;
+> out: 6
+> ans: *
+> why: 포인터를 만들 때 이름 앞에 *를 붙여요.
+---
+o
+int a = 2, b = 5;
+int *p = &a;
+p = &b;
+cout << *p;
+> ans: 5
+> why: p가 이제 b를 가리켜요. b의 값 5가 나와요.
+---
+o
+int a = 2, b = 5;
+int *p = &a;
+*p = b;
+cout << a << b;
+> ans: 55
+> why: p는 a를 가리켜요. a에 b의 값 5를 넣었어요.
+---
+e 틀린 줄을 찾으세요. x의 값 9를 출력해야 해요.
+int x = 9;
+int *p = x;
+cout << *p;
+> out: 9
+> ans: 2 ;; int *p = &x;
+> why: 포인터에는 값이 아니라 주소를 넣어요. &x라고 써요.
+---
+c p와 *p의 다른 점으로 맞는 것은?
+int x = 5;
+int *p = &x;
+> opt: p는 주소, *p는 그 상자의 값 ;; p는 값, *p는 주소 ;; 둘 다 주소
+> ans: 1
+> why: p에는 주소가 적혀 있고, *p는 찾아가서 만난 상자예요.
+---
+o
+int x = 10;
+int *p = &x;
+*p = *p + 5;
+cout << x;
+> ans: 15
+> why: x의 값 10에 5를 더해서 다시 x에 넣어요.
+---
+f p가 b를 가리키게 바꾸세요.
+int a = 1, b = 2;
+int *p = &a;
+p = ____;
+cout << *p;
+> out: 2
+> ans: &b
+> why: p에 b의 주소를 넣으면 b를 가리켜요.
+---
+f 함수가 주소를 받게 하세요.
+void up(int ____a) {
+    *a = *a + 1;
+}
+
+int main() {
+    int x = 3;
+    up(&x);
+    cout << x;
+}
+> out: 4
+> ans: *
+> why: 주소를 받으려면 재료도 포인터여야 해요. int *a예요.
+---
+f up 함수에 x의 주소를 주세요.
+void up(int *a) {
+    *a = *a + 1;
+}
+
+int main() {
+    int x = 6;
+    up(____);
+    cout << x;
+}
+> out: 7
+> ans: &x
+> why: 주소를 받는 함수니까 &x를 줘요.
+---
+o
+void f(int *a) {
+    *a = 50;
+}
+
+int main() {
+    int x = 1;
+    f(&x);
+    cout << x;
+}
+> ans: 50
+> why: 주소를 따라가서 main의 x를 50으로 바꿨어요.
+---
+o
+void f(int a) {
+    a = 50;
+}
+
+int main() {
+    int x = 1;
+    f(x);
+    cout << x;
+}
+> ans: 1
+> why: 주소가 아니라 값을 복사해서 줬어요. x는 그대로예요.
+---
+e 틀린 줄을 찾으세요. x가 20이 되어야 해요.
+void f(int *a) {
+    *a = 20;
+}
+int main() {
+    int x = 1;
+    f(x);
+    cout << x;
+}
+> out: 20
+> ans: 6 ;; f(&x);
+> why: 주소를 받는 함수에는 &x를 줘야 해요.
+---
+f 두 값을 바꾸기 전에 a의 값을 t에 옮겨 두세요.
+void change(int *a, int *b) {
+    int t = ____;
+    *a = *b;
+    *b = t;
+}
+
+int main() {
+    int x = 1, y = 2;
+    change(&x, &y);
+    cout << x << y;
+}
+> out: 21
+> ans: *a
+> why: a는 주소예요. 값을 옮기려면 *a라고 써요.
+---
+o
+int a[3] = {7, 8, 9};
+int *p = a;
+cout << *p;
+> ans: 7
+> why: 배열 이름은 첫 칸의 주소예요. p는 a[0]을 가리켜요.
+---
+o
+int a[3] = {7, 8, 9};
+int *p = a;
+p++;
+cout << *p;
+> ans: 8
+> why: p++는 다음 칸으로 옮겨요. a[1]의 값 8이 나와요.
+---
+f p가 2번 칸을 가리키게 하세요.
+int a[3] = {2, 4, 6};
+int *p = &a[____];
+cout << *p;
+> out: 6
+> ans: 2
+> why: &a[2]는 2번 칸의 주소예요. 그 칸의 값은 6이에요.
+---
+c int 한 칸은 4바이트예요. a[0]이 100번지면 a[2]는 몇 번지일까요?
+int a[5];
+> opt: 102번지 ;; 104번지 ;; 108번지
+> ans: 3
+> why: 한 칸에 4씩 커져요. 100 + 2 × 4 = 108번지예요.
+---
+o
+int a = 3;
+int *p = &a;
+int *q = p;
+*q = 8;
+cout << a << *p;
+> ans: 88
+> why: p와 q가 같은 상자 a를 가리켜요. 둘 다 8이에요.
+---
+f 두 포인터가 같은 곳을 가리키는지 물어보세요.
+int x = 1;
+int *p = &x, *q = &x;
+if (p ____ q) cout << "same";
+else cout << "different";
+> out: same
+> ans: ==
+> why: 주소가 같은지도 ==로 물어봐요.
+---
+e 틀린 줄을 찾으세요. p는 b를 가리키고 a는 1 그대로여야 해요.
+int a = 1, b = 2;
+int *p = &a;
+*p = b;
+cout << a << *p;
+> out: 12
+> ans: 3 ;; p = &b;
+> why: *p에 넣으면 a의 값이 바뀌어요. 가리키는 곳을 바꿀 때는 p에 주소를 넣어요.
+---
+f 아직 가리킬 곳이 없다는 표시를 쓰세요.
+int *p = ____;
+if (p == NULL) cout << "empty";
+> out: empty
+> ans: NULL ;; 0
+> why: NULL은 아무 곳도 가리키지 않는다는 뜻이에요.
+---
+c 이 코드가 위험한 까닭은 무엇일까요?
+int *p;
+*p = 5;
+> opt: p에 주소를 넣지 않아서 ;; 5가 너무 커서 ;; cout이 없어서
+> ans: 1
+> why: p에 엉뚱한 주소가 들어 있어서 프로그램이 멈출 수 있어요.
+---
+o
+int a[4] = {1, 2, 3, 4};
+int *p = &a[1];
+cout << *p;
+p++;
+cout << *p;
+> ans: 23
+> why: p는 1번 칸을 가리켜요. p++를 하면 2번 칸으로 옮겨요.
+---
+o
+int x = 2, y = 3;
+int *p = &x, *q = &y;
+cout << *p * *q;
+> ans: 6
+> why: 가리키는 값끼리 곱해요. 2 × 3 = 6이에요.
+---
+f 포인터로 배열을 차례대로 출력해요. 다음 칸으로 옮기세요.
+int a[3] = {5, 6, 7};
+int *p = a;
+for (int i = 0; i < 3; i++) {
+    cout << *p;
+    ____;
+}
+> out: 567
+> ans: p++ ;; ++p ;; p+=1 ;; p=p+1
+> why: p++를 하면 p가 다음 칸을 가리켜요.

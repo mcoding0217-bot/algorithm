@@ -6,8 +6,8 @@ FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="pr
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
 MENU = (("algo", "알고리즘"), ("cout", "cout"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
-        ("string", "string"), ("check5", "확인문제 5"), ("function", "함수"), ("check6", "확인문제 6"), ("struct", "구조체"), ("check7", "확인문제 7"),
-        ("pointer", "포인터"), ("check8", "확인문제 8"))
+        ("string", "string"), ("check5", "확인문제 5"), ("function", "함수"), ("check6", "확인문제 6"), ("recursion", "재귀함수"), ("check7", "확인문제 7"),
+        ("struct", "구조체"), ("check8", "확인문제 8"), ("pointer", "포인터"), ("check9", "확인문제 9"))
 def menu(up, on):
     return '<nav class="menu" aria-label="메뉴">' + "".join(f'<a href="{up}{"" if k == "algo" else k + "/"}"{" class=ck" if k[:5] == "check" else ""}{" aria-current=" + chr(34) + "true" + chr(34) if k == on else ""}>{n}</a>' for k, n in MENU) + "</nav>"
 def make(src, out, code="", nav=menu("../", "algo")):
@@ -55,7 +55,7 @@ def lesson(name):
          "HERO": hero.strip(), "BODY": out.strip(), "TOC": toc, "NEXT": nextlink(name)}
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("lesson.html")), encoding="utf-8", newline="\n")
-for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function", "struct", "pointer"): lesson(name)
+for name in ("cout", "cin", "if", "for", "while", "for2", "string", "function", "recursion", "struct", "pointer"): lesson(name)
 
 # 확인문제: src/checks/<번호>.txt. 문제는 --- 로 나누고, 첫 줄은 종류(f 빈칸, o 결과, e 틀린 줄, c 고르기)와 질문, 그다음은 코드,
 # "> in/out/ans/opt/why: "는 입력, 결과, 정답(;;로 여러 개), 보기, 설명. e의 정답은 "줄 번호 ;; 고친 줄"
@@ -80,7 +80,7 @@ def check(no, *topics):
          "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("check.html")), encoding="utf-8", newline="\n")
-for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (4, "array2"), (5, "string"), (6, "function"), (7, "struct"), (8, "pointer")): check(*a)
+for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (4, "array2"), (5, "string"), (6, "function"), (7, "recursion"), (8, "struct"), (9, "pointer")): check(*a)
 
 # 브라우저가 예전 페이지를 10분쯤 기억해서 메뉴가 옛날 모습으로 보이는 일을 막는다.
 # 사이트 안의 링크마다 판 번호를 붙이면, 내용을 고칠 때마다 번호가 바뀌어 새 페이지를 받아 온다.

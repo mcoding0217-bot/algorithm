@@ -1,414 +1,372 @@
-f 구조체를 만드는 명령을 쓰세요.
-____ Pet {
-    string name;
-    int age;
-};
-
-int main() {
-    Pet p;
-    p.age = 3;
-    cout << p.age;
+c 재귀함수는 어떤 함수일까요?
+int total(int n) {
+    if (n == 0) return 0;
+    return n + total(n - 1);
 }
-> out: 3
-> ans: struct
-> why: struct로 카드의 모양을 정해요.
----
-f p의 age에 4를 넣으세요. 빈칸에 알맞은 기호를 쓰세요.
-struct Pet {
-    string name;
-    int age;
-};
-
-int main() {
-    Pet p;
-    p____age = 4;
-    cout << p.age;
-}
-> out: 4
-> ans: .
-> why: 점(.)은 "~의"라는 뜻이에요. p의 age예요.
+> opt: 한 번만 부를 수 있는 함수 ;; 자기 자신을 다시 부르는 함수 ;; for가 들어 있는 함수
+> ans: 2
+> why: total 안에서 total을 다시 불러요.
 ---
 o
-struct Pet {
-    string name;
-    int age;
-};
+void down(int n) {
+    if (n == 0) return;
+    cout << n << " ";
+    down(n - 1);
+}
 
 int main() {
-    Pet p;
-    p.name = "Coco";
-    p.age = 5;
-    cout << p.name << p.age;
+    down(3);
 }
-> ans: Coco5
-> why: 이름과 나이를 빈칸 없이 이어서 출력해요.
+> ans: 3 2 1
+> why: 출력하고 나서 1 작은 수로 다시 불러요. 0이 되면 멈춰요.
 ---
-c 구조체 안에 있는 name, age 같은 칸을 무엇이라고 할까요?
-struct Pet {
-    string name;
-    int age;
-};
-
-> opt: 멤버 ;; 인덱스 ;; 함수
-> ans: 1
-> why: 구조체 안의 칸을 멤버라고 불러요.
----
-e 틀린 줄을 찾으세요. 구조체의 모양을 정하고 있어요.
-struct Pet {
-    string name;
-    int age;
+f 5부터 1까지 출력하고 멈추게 하세요.
+void down(int n) {
+    if (n == ____) return;
+    cout << n << " ";
+    down(n - 1);
 }
-int main() {
-    Pet p;
-    p.age = 2;
-    cout << p.age;
-}
-> out: 2
-> ans: 4 ;; };
-> why: struct는 닫는 중괄호 뒤에 세미콜론을 꼭 써요.
----
-f Pet 모양으로 카드 p를 만드세요.
-struct Pet {
-    string name;
-    int age;
-};
 
 int main() {
-    ____ p;
-    p.age = 7;
-    cout << p.age;
+    down(5);
 }
-> out: 7
-> ans: Pet ;; struct Pet
-> why: 구조체 이름을 int처럼 앞에 써서 카드를 만들어요.
+> out: 5 4 3 2 1
+> ans: 0
+> why: n이 0이 되면 출력하지 않고 돌아가요. 이것이 멈추는 조건이에요.
+---
+f 1 작은 수로 자기를 다시 부르게 하세요.
+void down(int n) {
+    if (n == 0) return;
+    cout << n << " ";
+    down(____);
+}
+
+int main() {
+    down(4);
+}
+> out: 4 3 2 1
+> ans: n-1 ;; --n
+> why: n - 1을 넣어야 멈추는 조건에 가까워져요.
 ---
 o
-struct Pet {
-    string name;
-    int age;
-};
+void up(int n) {
+    if (n == 0) return;
+    up(n - 1);
+    cout << n << " ";
+}
 
 int main() {
-    Pet p;
-    p.age = 5;
-    p.age = p.age + 1;
-    cout << p.age;
+    up(3);
 }
-> ans: 6
-> why: 5에 1을 더해서 다시 넣었어요.
+> ans: 1 2 3
+> why: 끝까지 들어간 다음 돌아오면서 출력해요. 그래서 작은 수부터 나와요.
 ---
 o
-struct Pet {
-    string name;
-    int age;
-};
+int total(int n) {
+    if (n == 0) return 0;
+    return n + total(n - 1);
+}
 
 int main() {
-    Pet a, b;
-    a.age = 3;
-    b.age = 8;
-    cout << a.age + b.age;
+    cout << total(4);
 }
-> ans: 11
-> why: a와 b는 서로 다른 카드예요. 3 + 8 = 11이에요.
+> ans: 10
+> why: 4 + 3 + 2 + 1 + 0 = 10이에요.
 ---
-o
-struct Pet {
-    string name;
-    int age;
-};
-
-int main() {
-    Pet a, b;
-    a.age = 3;
-    b = a;
-    b.age = 10;
-    cout << a.age << " " << b.age;
+c 멈추는 조건이 없으면 어떻게 될까요?
+void f(int n) {
+    cout << n;
+    f(n - 1);
 }
-> ans: 3 10
-> why: b는 a를 복사한 다른 카드예요. b를 바꿔도 a는 그대로예요.
----
-e 틀린 줄을 찾으세요. 카드 p의 나이에 3을 넣어야 해요.
-struct Pet {
-    int age;
-};
-int main() {
-    Pet p;
-    Pet.age = 3;
-    cout << p.age;
-}
-> out: 3
-> ans: 6 ;; p.age = 3;
-> why: Pet은 모양의 이름이에요. 값은 카드 p에 넣어요.
----
-f 이름과 나이를 차례대로 입력받으세요.
-struct Pet {
-    string name;
-    int age;
-};
-
-int main() {
-    Pet p;
-    cin >> p.name >> ____;
-    cout << p.name << " " << p.age;
-}
-> in: Coco 4
-> out: Coco 4
-> ans: p.age
-> why: 카드 이름과 점을 꼭 써서 p.age라고 해요.
----
-f 카드 3장짜리 배열을 만드세요.
-struct Pet {
-    string name;
-    int age;
-};
-
-int main() {
-    Pet a[____];
-    a[0].age = 1;
-    a[1].age = 2;
-    a[2].age = 3;
-    cout << a[2].age;
-}
-> out: 3
+> opt: 한 번만 실행돼요 ;; 0에서 저절로 멈춰요 ;; 끝없이 부르다가 프로그램이 멈춰 버려요
 > ans: 3
-> why: 대괄호 안에 카드의 수를 써요.
+> why: 컴퓨터는 0에서 멈춰야 하는지 몰라요. 멈추는 조건을 꼭 써 줘야 해요.
+---
+f 1부터 n까지 곱하는 함수예요. 기호를 쓰세요.
+int fact(int n) {
+    if (n == 1) return 1;
+    return n ____ fact(n - 1);
+}
+
+int main() {
+    cout << fact(4);
+}
+> out: 24
+> ans: *
+> why: 4 × 3 × 2 × 1 = 24예요.
 ---
 o
-struct Pet {
-    string name;
-    int age;
-};
+int fact(int n) {
+    if (n == 1) return 1;
+    return n * fact(n - 1);
+}
 
 int main() {
-    Pet a[2];
-    a[0].age = 4;
-    a[1].age = 9;
-    cout << a[1].age;
+    cout << fact(5);
 }
-> ans: 9
-> why: 1번 카드의 나이는 9예요.
+> ans: 120
+> why: 5 × 4 × 3 × 2 × 1 = 120이에요.
 ---
-c 2번 카드의 이름을 뜻하는 것은?
-Pet a[5];
-> opt: a.name[2] ;; a[2].name ;; name.a[2]
-> ans: 2
-> why: 카드를 먼저 고르고(a[2]), 점을 찍고 칸을 골라요.
+e 틀린 줄을 찾으세요. 3 2 1을 출력하고 멈춰야 해요.
+void down(int n) {
+    if (n == 0) return;
+    cout << n << " ";
+    down(n);
+}
+int main() {
+    down(3);
+}
+> out: 3 2 1
+> ans: 4 ;; down(n - 1);
+> why: 같은 수로 다시 부르면 n이 줄어들지 않아서 끝나지 않아요.
 ---
-f i번 카드의 나이를 더하세요.
-struct Pet {
-    string name;
-    int age;
-};
+c down(4)를 부르면 down은 모두 몇 번 시작할까요?
+void down(int n) {
+    if (n == 0) return;
+    cout << n;
+    down(n - 1);
+}
+> opt: 3번 ;; 4번 ;; 5번
+> ans: 3
+> why: n이 4, 3, 2, 1, 0일 때 모두 시작해요. 0일 때는 바로 돌아가요.
+---
+f 별 5개를 출력하게 함수를 부르세요.
+void star(int n) {
+    if (n == 0) return;
+    cout << "*";
+    star(n - 1);
+}
 
 int main() {
-    Pet a[3];
-    int sum = 0;
-    for (int i = 0; i < 3; i++) cin >> a[i].age;
-    for (int i = 0; i < 3; i++) sum = sum + ____;
-    cout << sum;
+    ____(5);
 }
-> in: 2 3 4
-> out: 9
-> ans: a[i].age
-> why: i번 카드 a[i]의 age를 더해요.
+> out: *****
+> ans: star
+> why: 재귀함수도 처음에는 main에서 이름으로 불러요.
 ---
-e 틀린 줄을 찾으세요. 이름과 나이를 출력해야 해요.
-struct Pet { string name; int age; };
-int main() {
-    Pet p;
-    cin >> p.name >> p.age;
-    cout << p;
+e 틀린 줄을 찾으세요. 1부터 4까지 곱한 값이 나와야 해요.
+int fact(int n) {
+    if (n == 1) return 0;
+    return n * fact(n - 1);
 }
-> in: Momo 6
-> out: Momo6
-> ans: 5 ;; cout << p.name << p.age;
-> why: 카드를 통째로 출력할 수 없어요. 칸을 하나씩 출력해요.
+int main() {
+    cout << fact(4);
+}
+> out: 24
+> ans: 2 ;; if (n == 1) return 1;
+> why: 0을 돌려주면 무엇을 곱해도 0이 돼요. 곱하기는 1에서 끝나요.
 ---
 o
-struct Point {
-    int x;
-    int y;
-};
+void f(int n) {
+    if (n <= 0) return;
+    cout << n << " ";
+    f(n - 2);
+}
 
 int main() {
-    Point p;
-    cin >> p.x >> p.y;
-    cout << p.y << " " << p.x;
+    f(7);
 }
-> in: 3 8
-> ans: 8 3
-> why: x에 3, y에 8이 들어가요. y를 먼저 출력해요.
+> ans: 7 5 3 1
+> why: 2씩 줄어들어요. 1 다음은 -1이고, 0 이하라서 멈춰요.
 ---
-f 두 점의 가로 위치를 비교하세요. 같으면 same이 나와요.
-struct Point { int x, y; };
-
-int main() {
-    Point a, b;
-    a.x = 5; b.x = 5;
-    if (a.x ____ b.x) cout << "same";
+c 이 함수로 f(7)을 부르면 왜 0에서 멈추지 않을까요?
+void f(int n) {
+    if (n == 0) return;
+    cout << n;
+    f(n - 2);
 }
-> out: same
-> ans: ==
-> why: 같은지 물어볼 때는 ==를 써요.
+> opt: n이 0을 건너뛰어서 ;; cout을 써서 ;; n이 너무 커서
+> ans: 1
+> why: 7, 5, 3, 1, -1로 가서 0을 지나쳐요. n <= 0이라고 써야 해요.
 ---
 o
-struct Pet {
-    string name;
-    int age;
-};
+int f(int n) {
+    if (n == 1) return 1;
+    return f(n - 1) + 2;
+}
 
 int main() {
-    Pet p = {"Nabi", 3};
-    cout << p.name;
+    cout << f(4);
 }
-> ans: Nabi
-> why: 중괄호 안의 값이 순서대로 name, age에 들어가요.
+> ans: 7
+> why: f(1)은 1, f(2)는 3, f(3)은 5, f(4)는 7이에요.
 ---
-c 배열과 구조체의 다른 점으로 맞는 것은?
-int a[3];
-Pet p;
-> opt: 배열은 다른 종류를 함께 담아요 ;; 구조체는 다른 종류를 함께 담을 수 있어요 ;; 둘은 똑같아요
-> ans: 2
-> why: 구조체에는 글자와 숫자를 함께 담을 수 있어요. 배열은 같은 종류만 담아요.
----
-o
-struct Pet {
-    string name;
-    int age;
-};
+f 계산한 값을 돌려주는 명령을 쓰세요.
+int total(int n) {
+    if (n == 0) return 0;
+    ____ n + total(n - 1);
+}
 
 int main() {
-    Pet a[3] = {{"A", 5}, {"B", 9}, {"C", 7}};
-    int best = 0;
-    for (int i = 1; i < 3; i++)
-        if (a[i].age > a[best].age) best = i;
-    cout << a[best].name;
-}
-> ans: B
-> why: 나이가 가장 많은 카드는 1번이고, 이름은 B예요.
----
-f 나이가 가장 많은 카드의 번호를 적어 두세요.
-struct Pet {
-    string name;
-    int age;
-};
-
-int main() {
-    Pet a[3] = {{"A", 2}, {"B", 4}, {"C", 8}};
-    int best = 0;
-    for (int i = 1; i < 3; i++)
-        if (a[i].age > a[best].age) best = ____;
-    cout << a[best].name;
-}
-> out: C
-> ans: i
-> why: best에는 나이가 아니라 카드 번호 i를 적어요.
----
-o
-struct Box { int w, h; };
-
-int main() {
-    Box b;
-    b.w = 4;
-    b.h = 6;
-    cout << b.w * b.h;
-}
-> ans: 24
-> why: 가로 4와 세로 6을 곱해요.
----
-f 구조체를 재료로 받는 함수예요. 넓이를 돌려주세요.
-struct Box { int w, h; };
-int area(Box b) {
-    return b.w * ____;
-}
-int main() {
-    Box k = {3, 5};
-    cout << area(k);
-}
-> out: 15
-> ans: b.h
-> why: 함수가 받은 카드의 이름은 b예요. b의 h를 곱해요.
----
-o
-struct Pet {
-    string name;
-    int age;
-};
-
-int main() {
-    Pet a = {"A", 1}, b = {"B", 2};
-    Pet t = a;
-    a = b;
-    b = t;
-    cout << a.name << b.name;
-}
-> ans: BA
-> why: t에 잠깐 옮겨 두고 카드를 통째로 바꿨어요.
----
-e 틀린 줄을 찾으세요. 1번 카드의 나이를 출력해야 해요.
-struct Pet { int age; };
-int main() {
-    Pet a[2];
-    a[0].age = 3;
-    a[1].age = 6;
-    cout << a.age[1];
+    cout << total(3);
 }
 > out: 6
-> ans: 6 ;; cout << a[1].age;
-> why: a[1]로 카드를 먼저 고른 다음 .age를 써요.
----
-f 나이가 많은 카드가 앞에 오는 규칙이에요. 기호를 쓰세요.
-struct Pet { string name; int age; };
-bool cmp(Pet x, Pet y) {
-    return x.age ____ y.age;
-}
-int main() {
-    Pet a[3] = {{"A", 2}, {"B", 9}, {"C", 5}};
-    sort(a, a + 3, cmp);
-    cout << a[0].name << a[1].name << a[2].name;
-}
-> out: BCA
-> ans: >
-> why: x가 앞에 오려면 x의 나이가 더 커야 해요.
+> ans: return
+> why: return이 있어야 나를 부른 함수가 답을 받을 수 있어요.
 ---
 o
-struct Pet {
-    string name;
-    int age;
-};
+int f(int n) {
+    if (n == 0) return 1;
+    return 2 * f(n - 1);
+}
 
 int main() {
-    Pet a[3] = {{"A", 5}, {"B", 1}, {"C", 8}};
-    int cnt = 0;
-    for (int i = 0; i < 3; i++)
-        if (a[i].age >= 5) cnt++;
-    cout << cnt;
+    cout << f(4);
 }
-> ans: 2
-> why: 나이가 5 이상인 카드는 A와 C예요.
+> ans: 16
+> why: 1에 2를 4번 곱해요. 2 × 2 × 2 × 2 = 16이에요.
 ---
-f 문장을 담는 멤버의 종류를 쓰세요.
-struct Book {
-    ____ title;
-    int page;
-};
+f 3을 n번 곱하는 함수예요. 멈출 때 돌려줄 수를 쓰세요.
+int f(int n) {
+    if (n == 0) return ____;
+    return 3 * f(n - 1);
+}
 
 int main() {
-    Book b;
-    b.title = "Star";
-    cout << b.title;
+    cout << f(2);
 }
-> out: Star
-> ans: string
-> why: 제목은 글자니까 string이에요.
+> out: 9
+> ans: 1
+> why: 1을 돌려줘야 3 × 3 × 1 = 9가 돼요.
+---
+c total(3)을 불렀을 때 가장 먼저 끝나는 것은?
+int total(int n) {
+    if (n == 0) return 0;
+    return n + total(n - 1);
+}
+> opt: total(3) ;; total(1) ;; total(0)
+> ans: 3
+> why: 다른 함수는 안쪽의 답을 기다려요. 가장 안쪽의 total(0)이 먼저 끝나요.
 ---
 o
-struct Time { int h, m; };
+int fib(int n) {
+    if (n <= 2) return 1;
+    return fib(n - 1) + fib(n - 2);
+}
 
 int main() {
-    Time t = {2, 30};
-    cout << t.h * 60 + t.m;
+    cout << fib(5);
 }
-> ans: 150
-> why: 2시간은 120분이에요. 30분을 더하면 150분이에요.
+> ans: 5
+> why: 1, 1, 2, 3, 5예요. 앞의 두 수를 더해요.
+---
+f 앞의 두 수를 더하게 하세요.
+int fib(int n) {
+    if (n <= 2) return 1;
+    return fib(n - 1) + fib(____);
+}
+
+int main() {
+    cout << fib(6);
+}
+> out: 8
+> ans: n-2
+> why: 바로 앞은 n - 1번째, 그 앞은 n - 2번째예요.
+---
+o
+void f(int n) {
+    if (n == 0) return;
+    cout << n;
+    f(n - 1);
+    cout << n;
+}
+
+int main() {
+    f(3);
+}
+> ans: 321123
+> why: 들어가면서 3, 2, 1을, 돌아오면서 1, 2, 3을 출력해요.
+---
+e 틀린 줄을 찾으세요. 3 2 1이 나와야 해요.
+void down(int n) {
+    if (n > 0) return;
+    cout << n << " ";
+    down(n - 1);
+}
+int main() {
+    down(3);
+}
+> out: 3 2 1
+> ans: 2 ;; if (n == 0) return;
+> why: n > 0이면 시작하자마자 돌아가 버려요. 0이 됐을 때 멈춰야 해요.
+---
+f 입력한 수까지 더하게 하세요.
+int total(int n) {
+    if (n == 0) return 0;
+    return n + total(n - 1);
+}
+
+int main() {
+    int k;
+    cin >> k;
+    cout << total(____);
+}
+> in: 10
+> out: 55
+> ans: k
+> why: main에 있는 상자의 이름은 k예요. k의 값이 n에 복사돼요.
+---
+o
+int f(int n) {
+    if (n < 10) return n;
+    return n % 10 + f(n / 10);
+}
+
+int main() {
+    cout << f(253);
+}
+> ans: 10
+> why: n % 10은 마지막 숫자예요. 3 + 5 + 2 = 10이에요.
+---
+f 각 자리의 숫자를 더해요. 마지막 숫자를 떼어 내세요.
+int f(int n) {
+    if (n < 10) return n;
+    return n % 10 + f(n / ____);
+}
+
+int main() {
+    cout << f(472);
+}
+> out: 13
+> ans: 10
+> why: 472를 10으로 나누면 몫이 47이에요. 마지막 숫자 2가 없어져요.
+---
+f 단어를 거꾸로 출력하세요.
+void back(string s, int i) {
+    if (i < 0) return;
+    cout << s[i];
+    back(s, ____);
+}
+
+int main() {
+    back("cat", 2);
+}
+> out: tac
+> ans: i-1 ;; --i
+> why: 마지막 칸 2번부터 1번, 0번으로 1씩 줄여요.
+---
+o
+void f(string s, int i) {
+    if (i == 3) return;
+    f(s, i + 1);
+    cout << s[i];
+}
+
+int main() {
+    f("dog", 0);
+}
+> ans: god
+> why: 끝까지 들어갔다가 돌아오면서 g, o, d를 출력해요.
+---
+o
+void f(int n) {
+    if (n == 0) return;
+    f(n / 2);
+    cout << n % 2;
+}
+
+int main() {
+    f(6);
+}
+> ans: 110
+> why: n이 6, 3, 1로 줄어요. 돌아오면서 1, 3, 6을 2로 나눈 나머지 1, 1, 0을 출력해요.
