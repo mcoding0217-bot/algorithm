@@ -1,0 +1,66 @@
+NAME: 원형 큐
+VIEW: ring
+=== cpp
+#include <iostream>
+using namespace std;
+
+int q[4], head = 0, tail = 0, cnt = 0; @n
+
+void push(int x) {
+    if (cnt == 4) return; @F
+    q[tail] = x; @P
+    tail = (tail + 1) % 4; @Q
+    cnt++;
+}
+
+int pop() {
+    int x = q[head]; @R
+    head = (head + 1) % 4; @S
+    cnt--;
+    return x;
+}
+
+int main() {
+    for (int i = 1; i <= 4; i++) push(i); @a
+    push(5); @g
+    cout << pop() << "\n"; @b
+    cout << pop() << "\n"; @c
+    push(6); @d
+    push(7); @e
+    while (cnt > 0) cout << pop() << "\n"; @f
+    return 0;
+}
+=== py
+q = [0] * 4
+head = 0
+tail = 0
+cnt = 0 @n
+
+def push(x):
+    global tail, cnt
+    if cnt == 4: @F
+        return
+    q[tail] = x @P
+    tail = (tail + 1) % 4 @Q
+    cnt += 1
+
+def pop():
+    global head, cnt
+    x = q[head] @R
+    head = (head + 1) % 4 @S
+    cnt -= 1
+    return x
+
+for i in range(1, 5):
+    push(i) @a
+push(5) @g
+print(pop()) @b
+print(pop()) @c
+push(6) @d
+push(7) @e
+while cnt > 0:
+    print(pop()) @f
+=== js
+s.A=[0,0,0,0];let h=0,t=0,c=0;const show=()=>{s.on=s.A.map((_,i)=>(i-h+4)%4<c);s.marks={head:h,tail:t};s.vars={head:h,tail:t,cnt:c}};show();s.at('n','칸 4개를 <b>동그랗게</b> 이었다고 생각해요. 3번 칸의 다음은 0번 칸이에요.');
+const push=(x,g)=>{s.at(g,`push(${x})를 불러요.`);if(c===4){s.at('F',`벌써 4개라 <b>꽉 찼어요.</b> ${eun(x)} 넣지 못해요.`);return}s.A[t]=x;const o=t;t=(t+1)%4;c++;s.on=s.A.map((_,i)=>(i-h+4)%4<c);s.at('P',`${o}번 칸에 ${eul(x)} 넣어요.`,[o]);show();s.at('Q',t?`tail을 다음 칸인 ${t}번으로 옮겨요.`:'3번 다음은 (3 + 1) % 4 = 0. <b>tail이 0번으로 돌아왔어요!</b>')},pop=g=>{s.at(g,'pop()을 불러요.');const x=s.A[h];s.at('R',`head가 가리키는 ${h}번 칸의 ${eul(x)} 꺼내요.`,[h]);h=(h+1)%4;c--;show();s.print(x+'\n');s.at('S',(h?`head를 ${h}번으로 옮기고 `:'<b>head도 0번으로 돌아왔어요!</b> ')+`${eul(x)} 돌려줘요. 빈칸은 다시 쓸 수 있어요.`)};
+for(let i=1;i<=4;i++)push(i,'a');push(5,'g');pop('b');pop('c');push(6,'d');push(7,'e');while(c)pop('f');

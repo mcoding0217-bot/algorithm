@@ -1,0 +1,51 @@
+NAME: 배열로 직접 만들기
+VIEW: array
+=== cpp
+#include <iostream>
+using namespace std;
+
+int s[5], cnt = 0; @n
+
+void push(int x) {
+    s[cnt] = x; @P
+    cnt++; @Q
+}
+
+int pop() {
+    cnt--; @R
+    return s[cnt]; @S
+}
+
+int main() {
+    push(10); @a
+    push(20); @b
+    cout << pop() << "\n"; @c
+    push(30); @d
+    cout << pop() << "\n"; @e
+    cout << pop() << "\n"; @f
+    return 0;
+}
+=== py
+s = [0] * 5
+cnt = 0 @n
+
+def push(x):
+    global cnt
+    s[cnt] = x @P
+    cnt += 1 @Q
+
+def pop():
+    global cnt
+    cnt -= 1 @R
+    return s[cnt] @S
+
+push(10) @a
+push(20) @b
+print(pop()) @c
+push(30) @d
+print(pop()) @e
+print(pop()) @f
+=== js
+s.A=[0,0,0,0,0];let c=0;const show=()=>{s.on=s.A.map((_,i)=>i<c);s.marks={cnt:c};s.vars={cnt:c}};show();s.at('n','칸이 5개인 배열과 개수를 적는 변수 cnt를 만들었어요. <b>cnt는 다음에 넣을 칸 번호</b>이기도 해요.');
+const push=(x,t)=>{s.at(t,`push(${x})를 불러요.`);s.A[c]=x;s.at('P',`${c}번 칸에 ${eul(x)} 넣어요.`,[c]);c++;show();s.at('Q',`cnt를 1 늘려요. 이제 ${c}개예요.`)},pop=t=>{s.at(t,'pop()을 불러요.');c--;show();s.at('R',`cnt를 1 줄여요. ${c}번 칸이 맨 위였어요.`,[c]);s.print(s.A[c]+'\n');s.at('S',`${c}번 칸의 <b>${s.A[c]}</b>을 돌려주고 출력해요. 숫자는 칸에 남아 있지만 이제 없는 것으로 쳐요.`,[c])};
+push(10,'a');push(20,'b');pop('c');push(30,'d');pop('e');pop('f');

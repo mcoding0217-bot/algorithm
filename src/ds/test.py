@@ -1,0 +1,56 @@
+"""스택과 큐 점검: py src/ds/test.py  (g++와 Edge가 있어야 한다)
+C++, 파이썬, 그림의 출력이 같은지, 그림의 단계마다 상자 모습이 파이썬이 실제로 지나간 모습에 차례대로 나오는지 본다"""
+import concurrent.futures as C, http.server, itertools, json, os, pathlib, random, re, subprocess, sys, tempfile, threading
+sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
+from load import PAGES, load
+D = pathlib.Path(__file__).resolve().parent; T = pathlib.Path(tempfile.mkdtemp()); G = r"C:\Program Files (x86)\Dev-Cpp\MinGW64\bin"; ENV = {**os.environ, "PATH": G + ";" + os.environ["PATH"]}
+EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"; R = random.Random(3); bad = []
+S = {k: load(k) for v in PAGES.values() for k in v}
+IN = {k: [""] for k in S}; IN["queue4"] = [str(i) for i in range(1, 11)]; IN["stack3"] = ["CODE", "a", "LevelUpX"]
+IN["stack4"] = ["(())()", *("".join(x) for n in range(1, 5) for x in itertools.product("()", repeat=n)), "(((((())))))"[:12]]
+WANT = {"stack3": lambda t: t[::-1], "stack4": lambda t: "YES" if not re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", t)))))) else "NO"}
+def py(k, t):
+    out = []; tr = []; g = {"input": lambda: t, "print": lambda *a, end="\n": out.append(" ".join(map(str, a)) + end)}; name = "s" if k[0] == "s" else "q"
+    def f(fr, e, a):
+        if fr.f_code.co_filename != "<ds>": return None
+        v = g.get(name)
+        if v is not None and (not tr or tr[-1] != list(v)): tr.append(list(v))
+        return f
+    c = compile(S[k]["py"], "<ds>", "exec"); sys.settrace(f)
+    try: exec(c, g)
+    finally: sys.settrace(None)
+    return "".join(out), tr
+def cpp(k):
+    (T / f"{k}.cpp").write_text(S[k]["cpp"], encoding="utf-8"); e = str(T / f"{k}.exe")
+    r = subprocess.run([G + r"\g++", "-Wall", str(T / f"{k}.cpp"), "-o", e], capture_output=True, text=True, env=ENV, errors="replace")
+    if r.stderr: return k, r.stderr[:300]
+    return k, {t: subprocess.run([e], input=t + "\n", capture_output=True, text=True, timeout=10).stdout for t in IN[k]}
+def main():
+    with C.ThreadPoolExecutor(6) as x: CP = dict(x.map(cpp, S))
+    page = ('<!DOCTYPE html><meta charset="utf-8"><script>onerror=(m,u,l,c)=>fetch("/r",{method:"POST",body:JSON.stringify([{},[m+" "+l+":"+c]])})</script><script>const PY=false,CL=false;' + (D.parent / "lesson.js").read_text(encoding="utf-8") + "\n" + (D / "viz.js").read_text(encoding="utf-8")
+        + "\nconst RUN={" + ",".join(f"{k}:(s,inp)=>{{{s['js']}\n}}" for k, s in S.items()) + "},IN=" + json.dumps(IN) + ",O={};for(const k in RUN)O[k]=IN[k].map(t=>dsrun({run:RUN[k]},t));fetch('/r',{method:'POST',body:JSON.stringify([O,[]])})</script>")
+    done = threading.Event(); got = []
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(s, *a): pass
+        def do_GET(s): s.send_response(200); s.send_header("Content-Type", "text/html; charset=utf-8"); s.end_headers(); s.wfile.write(page.encode())
+        def do_POST(s): got.append(json.loads(s.rfile.read(int(s.headers["Content-Length"])))); s.send_response(200); s.end_headers(); done.set()
+    v = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=v.serve_forever, daemon=True).start()
+    p = subprocess.Popen([EDGE, "--headless=new", "--disable-gpu", f"--user-data-dir={T / 'e'}", f"http://127.0.0.1:{v.server_port}/"], stderr=subprocess.DEVNULL)
+    if not done.wait(25): bad.append("브라우저 시간 초과")
+    p.terminate(); O, E = got[0] if got else ({}, []); bad.extend(E); n = 0
+    for k in S:
+        if isinstance(CP[k], str): bad.append(f"{k} {CP[k]}"); continue
+        used = set()
+        for t, st in zip(IN[k], O.get(k, [])):
+            out, tr = py(k, t); n += len(st); used |= {s["t"] for s in st}; a = {out.strip(), CP[k][t].strip(), st[-1]["out"].strip()}
+            if len(a) > 1 or k in WANT and a != {WANT[k](t)}: bad.append(f"{k} {t} 출력 {a}")
+            i = 0
+            for s in st:
+                if s["t"] not in S[k]["cppat"] or s["t"] not in S[k]["pyat"] or re.search(r"undefined|NaN|null", s["h"]): bad.append(f"{k} {s['t']} {s['h']}"); break
+                w = s["A"] if s["A"] else [x["v"] for x in s["L"]]
+                if not s["A"] and s["t"] in "i" and not w: continue
+                while i < len(tr) and tr[i] != w: i += 1
+                if i == len(tr): bad.append(f"{k} {t} [{s['t']}] {w}가 코드에 없음"); break
+        if miss := (set(S[k]["cppat"]) | set(S[k]["pyat"])) - used: bad.append(f"{k} 안 쓰는 표시 {miss}")
+    print("단계", n, "문제", len(bad), *bad[:20], sep="\n")
+main()

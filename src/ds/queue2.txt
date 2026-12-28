@@ -1,0 +1,54 @@
+NAME: 배열로 직접 만들기
+VIEW: array
+=== cpp
+#include <iostream>
+using namespace std;
+
+int q[5], head = 0, tail = 0; @n
+
+void push(int x) {
+    q[tail] = x; @P
+    tail++; @Q
+}
+
+int pop() {
+    int x = q[head]; @R
+    head++; @S
+    return x;
+}
+
+int main() {
+    push(10); @a
+    push(20); @b
+    cout << pop() << "\n"; @c
+    push(30); @d
+    cout << pop() << "\n"; @e
+    cout << pop() << "\n"; @f
+    return 0;
+}
+=== py
+q = [0] * 5
+head = 0
+tail = 0 @n
+
+def push(x):
+    global tail
+    q[tail] = x @P
+    tail += 1 @Q
+
+def pop():
+    global head
+    x = q[head] @R
+    head += 1 @S
+    return x
+
+push(10) @a
+push(20) @b
+print(pop()) @c
+push(30) @d
+print(pop()) @e
+print(pop()) @f
+=== js
+s.A=[0,0,0,0,0];let h=0,t=0;const show=()=>{s.on=s.A.map((_,i)=>i>=h&&i<t);s.marks={head:h,tail:t};s.vars={head:h,tail:t}};show();s.at('n','칸이 5개인 배열을 만들었어요. <b>head는 뺄 칸, tail은 넣을 칸</b> 번호예요.');
+const push=(x,g)=>{s.at(g,`push(${x})를 불러요.`);s.A[t]=x;s.at('P',`tail이 가리키는 ${t}번 칸에 ${eul(x)} 넣어요.`,[t]);t++;show();s.at('Q',`tail을 한 칸 뒤로 옮겨요. 이제 ${t}번이에요.`)},pop=g=>{s.at(g,'pop()을 불러요.');const x=s.A[h];s.at('R',`head가 가리키는 ${h}번 칸의 ${eul(x)} 꺼내요.`,[h]);h++;show();s.at('S',`head를 한 칸 뒤로 옮겨요. <b>앞의 칸은 이제 쓰지 않아요.</b>`);s.print(x+'\n');s.at(g,`돌려받은 ${eul(x)} 출력해요.`)};
+push(10,'a');push(20,'b');pop('c');push(30,'d');pop('e');pop('f');

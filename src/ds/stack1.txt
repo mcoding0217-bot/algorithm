@@ -1,0 +1,31 @@
+NAME: 넣고 빼기
+VIEW: stack
+=== cpp
+#include <iostream>
+#include <stack>
+using namespace std;
+
+int main() {
+    stack<int> s; @n
+    s.push(10); @a
+    s.push(20); @b
+    s.push(30); @c
+    cout << s.top() << "\n"; @t
+    s.pop(); @p
+    cout << s.top() << "\n"; @u
+    cout << s.size() << "\n"; @z
+    return 0;
+}
+=== py
+s = [] @n
+s.append(10) @a
+s.append(20) @b
+s.append(30) @c
+print(s[-1]) @t
+s.pop() @p
+print(s[-1]) @u
+print(len(s)) @z
+=== js
+s.at('n','빈 스택 s를 만들었어요.');[[10,'a'],[20,'b'],[30,'c']].forEach(([x,t])=>{s.push(x);s.at(t,`${eul(x)} 맨 위에 <b>쌓았어요.</b>`,[s.L.length-1])});
+s.print(s.top()+'\n');s.at('t',`맨 위의 값 <b>${s.top()}</b>을 출력해요. 보기만 하고 빼지는 않아요.`,[2]);const x=s.pop();s.at('p',`맨 위의 ${eul(x)} <b>뺐어요.</b> 가장 나중에 넣은 것이 먼저 나와요!`);
+s.print(s.top()+'\n');s.at('u',`이제 맨 위는 <b>${s.top()}</b>이에요.`,[1]);s.print(s.L.length+'\n');s.at('z',`남은 개수를 출력해요. <b>${s.L.length}개</b>예요.`);

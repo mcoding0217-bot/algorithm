@@ -1,0 +1,33 @@
+NAME: 넣고 빼기
+VIEW: queue
+=== cpp
+#include <iostream>
+#include <queue>
+using namespace std;
+
+int main() {
+    queue<int> q; @n
+    q.push(10); @a
+    q.push(20); @b
+    q.push(30); @c
+    cout << q.front() << "\n"; @t
+    q.pop(); @p
+    cout << q.front() << "\n"; @u
+    cout << q.size() << "\n"; @z
+    return 0;
+}
+=== py
+from collections import deque
+
+q = deque() @n
+q.append(10) @a
+q.append(20) @b
+q.append(30) @c
+print(q[0]) @t
+q.popleft() @p
+print(q[0]) @u
+print(len(q)) @z
+=== js
+s.at('n','빈 큐 q를 만들었어요.');[[10,'a'],[20,'b'],[30,'c']].forEach(([x,t])=>{s.push(x);s.at(t,`${eul(x)} <b>맨 뒤에</b> 세웠어요.`,[s.L.length-1])});
+s.print(s.L[0].v+'\n');s.at('t',`맨 앞의 값 <b>${s.L[0].v}</b>을 출력해요. 보기만 하고 빼지는 않아요.`,[0]);const x=s.shift();s.at('p',`맨 앞의 ${eul(x)} <b>뺐어요.</b> 가장 먼저 넣은 것이 먼저 나와요!`);
+s.print(s.L[0].v+'\n');s.at('u',`이제 맨 앞은 <b>${s.L[0].v}</b>이에요.`,[0]);s.print(s.L.length+'\n');s.at('z',`남은 개수를 출력해요. <b>${s.L.length}개</b>예요.`);

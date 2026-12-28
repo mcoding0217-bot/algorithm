@@ -1,0 +1,49 @@
+NAME: 괄호 검사
+VIEW: stack
+INP: (())()
+ASK: 여는 괄호와 닫는 괄호만 (12개까지)
+OK: ^[()]{1,12}$
+=== cpp
+#include <iostream>
+#include <stack>
+#include <string>
+using namespace std;
+
+int main() {
+    string w;
+    cin >> w; @i
+    stack<char> s;
+    bool ok = true;
+    for (int i = 0; i < (int)w.size(); i++) {
+        if (w[i] == '(') {
+            s.push('('); @a
+        } else if (s.empty()) {
+            ok = false; @x
+            break;
+        } else {
+            s.pop(); @p
+        }
+    }
+    if (ok && s.empty()) cout << "YES"; @y
+    else cout << "NO"; @o
+    return 0;
+}
+=== py
+w = input() @i
+s = []
+ok = True
+for c in w:
+    if c == "(":
+        s.append("(") @a
+    elif not s:
+        ok = False @x
+        break
+    else:
+        s.pop() @p
+if ok and not s:
+    print("YES") @y
+else:
+    print("NO") @o
+=== js
+let ok=true;s.word=[...inp];s.at('i','괄호를 입력받았어요. 여는 괄호마다 <b>짝이 되는 닫는 괄호</b>가 있는지 봐요.');for(let i=0;i<inp.length;i++){s.wi=i;if(inp[i]==='('){s.push('(');s.at('a','여는 괄호예요. 짝을 기다리도록 쌓아 둬요.',[s.L.length-1])}else if(!s.L.length){ok=false;s.vars={ok:'거짓'};s.at('x','닫는 괄호인데 스택이 비어 있어요. <b>짝이 없어요!</b>');break}else{s.pop();s.at('p','닫는 괄호예요. 맨 위의 여는 괄호와 <b>짝을 지어</b> 빼요.')}}
+s.wi=-1;if(ok&&!s.L.length){s.print('YES');s.at('y','스택이 비었어요. 모두 짝이 맞아요! <b>YES</b>')}else{s.print('NO');s.at('o',ok?`여는 괄호가 ${s.L.length}개 남았어요. 짝이 모자라요. <b>NO</b>`:'짝이 없는 닫는 괄호가 있었어요. <b>NO</b>')}

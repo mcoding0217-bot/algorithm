@@ -1,0 +1,35 @@
+NAME: 글자 거꾸로
+VIEW: stack
+INP: CODE
+ASK: 영어 낱말 하나 (8글자까지)
+OK: ^[A-Za-z]{1,8}$
+=== cpp
+#include <iostream>
+#include <stack>
+#include <string>
+using namespace std;
+
+int main() {
+    string w;
+    cin >> w; @i
+    stack<char> s;
+    for (int i = 0; i < (int)w.size(); i++) {
+        s.push(w[i]); @a
+    }
+    while (!s.empty()) { @w
+        cout << s.top(); @t
+        s.pop(); @p
+    }
+    return 0;
+}
+=== py
+w = input() @i
+s = []
+for c in w:
+    s.append(c) @a
+while s: @w
+    print(s[-1], end="") @t
+    s.pop() @p
+=== js
+s.at('i',`입력받은 낱말은 <b>${inp}</b>! 한 글자씩 쌓아 볼까요?`);for(const c of inp){s.push(c);s.at('a',`${c} 글자를 쌓아요.`,[s.L.length-1])}
+while(s.L.length){s.at('w',`스택에 ${s.L.length}개가 있어요. 계속해요.`);s.print(s.top());s.at('t',`맨 위의 <b>${s.top()}</b> 글자를 출력해요.`,[s.L.length-1]);const c=s.pop();s.at('p',`${c} 글자를 빼요.`)}s.at('w','스택이 비었어요. 글자가 <b>거꾸로</b> 나왔어요!');
