@@ -3,7 +3,7 @@ import sys,pathlib
 for part in sys.stdin.buffer.read().decode('utf-8').replace('\r','').split('##### ')[1:]:
     n,b=part.split('\n',1); out=[]
     for l in b.strip().split('\n'):
-        x=l.split(' ~ '); assert len(x) in (5,6,7),l; t,q,c,a,w=x[:5]; e=x[5:]; r=f"{t} {q}\n"+c.replace('\\n','\n').replace('\\\n','\\n')+'\n'
+        x=l.split(' ~ '); assert len(x) in (5,6,7,8),l; t,q,c,a,w=x[:5]; e=x[5:]; r=f"{t} {q}\n"+c.replace('\\n','\n').replace('\\\n','\\n')+'\n'
         if t=='c': o=e.pop(0).split('|'); r+='> opt: '+' ;; '.join(s.strip() for s in o)+'\n'; a=str(int(a)+1); assert int(a)<=len(o)
         for z in e: r+='> '+z+'\n'
         out.append(r+f'> ans: {a}\n> why: {w}')

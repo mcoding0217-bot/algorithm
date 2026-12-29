@@ -1,0 +1,29 @@
+// 이산수학 도구. solve(id, [{name, q, a: 답, chk: 답을 모두 세어 확인하는 함수(점검용), s: [[설명, 그림], ...]}])는 풀이를 한 단계씩 보여 준다
+const SOLVE=[];
+function solve(id,P){SOLVE.push(...P);const el=$(id);let p=P[0],k=0;const q=s=>el.querySelector(s);
+ el.innerHTML=`<div class="pk" role="group" aria-label="문제 고르기">${P.map((x,i)=>`<button class="btn b" type="button" data-k="${i}">${x.name}</button>`).join('')}</div><div class="note sol"></div><div class="dv"></div><ol class="step" aria-live="polite"></ol><div class="btns"><button class="btn b pv" type="button">이전</button><button class="btn nx" type="button">다음 풀이 보기</button><button class="btn b fs" type="button">처음부터</button></div>`;
+ const draw=()=>{q('.sol').innerHTML=`<b>문제</b><br>${p.q}`;let pic='';for(let i=0;i<=k&&i<=p.s.length;i++)if(i&&p.s[i-1][1]!=null)pic=p.s[i-1][1];q('.dv').innerHTML=pic||p.pic||'';
+  q('.step').innerHTML=p.s.slice(0,k).map((x,i)=>`<li${i===k-1?' class="nw"':''}>${x[0]}</li>`).join('')+(k?'':'<li class="nw">먼저 스스로 생각해 봐요. 막히면 "다음 풀이 보기"를 눌러요.</li>')+(k===p.s.length?`<li class="as"><b>답: ${p.a}</b></li>`:'');
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===p.s.length;el.querySelectorAll('.pk button').forEach((b,i)=>b.setAttribute('aria-pressed',P[i]===p))};
+ el.querySelectorAll('.pk button').forEach((b,i)=>b.onclick=()=>{p=P[i];k=0;draw()});q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};draw()}
+// 칸 한 줄: 노란 칸 now, 회색 칸 no
+const row=(t,a,now=[],no=[])=>`<div class="ax"><p>${t}</p><div class="rw">${a.map((x,i)=>`<span class="${now.includes(i)?'now':no.includes(i)?'no':''}">${x}</span>`).join('')}</div></div>`;
+// 표: 첫 줄이 머리글. now는 '줄,칸'(1부터)
+const tab=(R,now=[])=>`<div class="scroll"><table class="mat gr mt0">${R.map((r,i)=>`<tr>${r.map((x,j)=>i&&j?`<td class="${now.includes(i+','+j)?'now':''}">${x}</td>`:`<th>${x}</th>`).join('')}</tr>`).join('')}</table></div>`;
+// 벤 다이어그램: 왼쪽만, 둘 다, 오른쪽만, 바깥
+const venn=(A,B,l,m,r,o,on=[])=>`<svg class="net" viewBox="0 0 360 210" role="img" aria-label="${A}만 ${l}, 둘 다 ${m}, ${B}만 ${r}, 바깥 ${o}"><rect x="3" y="3" width="354" height="204" rx="16" fill="${on.includes(3)?'#ffe9a0':'#f4f8fb'}" stroke="#9fbccd" stroke-width="3"/><circle cx="136" cy="112" r="76" fill="${on.includes(0)?'#ffd84d':'#9ecbff'}" fill-opacity=".75"/><circle cx="224" cy="112" r="76" fill="${on.includes(2)?'#ffd84d':'#9fdfb4'}" fill-opacity=".75"/><path d="M180 50A76 76 0 0 1 180 174A76 76 0 0 1 180 50" fill="${on.includes(1)?'#ffd84d':'#cfe9dc'}"/><g fill="none" stroke="#1c2b3a" stroke-width="3"><circle cx="136" cy="112" r="76"/><circle cx="224" cy="112" r="76"/></g><g font-weight="700" fill="#1c2b3a" text-anchor="middle"><text x="84" y="28" font-size="17">${A}</text><text x="276" y="28" font-size="17">${B}</text><g font-size="24"><text x="104" y="120">${l}</text><text x="180" y="120">${m}</text><text x="256" y="120">${r}</text><text x="334" y="196" font-size="20">${o}</text></g></g></svg>`;
+// 바둑판 길: 가로 w칸, 세로 h칸. V[줄][칸]은 교차점에 쓸 수, now는 '줄,칸', P는 지나온 교차점들
+const road=(w,h,V,now,P)=>{const U=62,x=i=>34+i*U,y=i=>30+i*U;let s='';for(let i=0;i<=w;i++)s+=`<path d="M${x(i)} ${y(0)}V${y(h)}" stroke="#9fbccd" stroke-width="4"/>`;for(let i=0;i<=h;i++)s+=`<path d="M${x(0)} ${y(i)}H${x(w)}" stroke="#9fbccd" stroke-width="4"/>`;
+ if(P)s+=`<polyline points="${P.map(([r,c])=>x(c)+','+y(r)).join(' ')}" fill="none" stroke="#ff8a5c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
+ for(let r=0;r<=h;r++)for(let c=0;c<=w;c++){const v=V&&V[r]&&V[r][c]!=null?V[r][c]:'',e=r+c===0?'출발':r===h&&c===w?'도착':'';if(v!==''||e)s+=`<circle cx="${x(c)}" cy="${y(r)}" r="${v!==''?18:22}" fill="${now===r+','+c?'#ffd84d':e&&v===''?'#c9ecd4':v==='×'?'#ffc9b8':'#fff'}" stroke="#1c2b3a" stroke-width="2.5"/><text x="${x(c)}" y="${y(r)+6}" text-anchor="middle" font-size="${v!==''?18:15}" font-weight="700" fill="#1c2b3a">${v!==''?v:e}</text>`}
+ return `<svg class="net" style="max-width:${(w*U+68)*1.15}px" viewBox="0 0 ${w*U+68} ${h*U+60}" role="img" aria-label="가로 ${w}칸, 세로 ${h}칸인 길">${s}</svg>`};
+// 막대그래프: 이름과 수
+const hist=(N,V)=>{const M=Math.max(...V,1),W=32;return `<svg class="net" viewBox="0 0 ${N.length*W+8} 170" role="img" aria-label="${N.map((n,i)=>n+': '+V[i]).join(', ')}">${N.map((n,i)=>{const h=V[i]/M*110;return `<rect x="${5+i*W}" y="${140-h}" width="26" height="${h}" rx="4" fill="#9ecbff" stroke="#1c2b3a" stroke-width="1.5"/><text x="${18+i*W}" y="${134-h}" text-anchor="middle" font-size="13" font-weight="700" fill="#1668c7">${V[i]}</text><text x="${18+i*W}" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2b3a">${n}</text>`}).join('')}</svg>`};
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p])),combs=(a,k)=>k?a.flatMap((x,i)=>combs(a.slice(i+1),k-1).map(c=>[x,...c])):[[]];
+const vtx=i=>` data-c="v:${i}" role="button" tabindex="0" aria-label="${i}번"`,on=(c,t,p)=>`<button type="button" class="btn b" data-c="${c}" aria-pressed="${!!p}">${t}</button>`;
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-c]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+// graphsvg와 treesvg가 그린 점에 색을 칠한다: col은 {점 번호: 색}
+const colored=(h,col)=>{let i=0;return h.replace(/r="23" fill="[^"]*"/g,z=>{i++;return col[i]?`r="23" fill="${col[i]}"`:z})};
+const bfs=(s,t,nx)=>{let q=[[s]],seen=new Set([s]);while(q.length){const p=q.shift(),x=p[p.length-1];if(x===t)return p;for(const y of nx(x))if(!seen.has(y)){seen.add(y);q.push([...p,y])}}return null};
+// '1-2:4 2-3'처럼 적은 선으로 그래프를 그린다. 콜론 뒤는 선에 적을 수
+const G=(n,s,x={})=>{const E=s.split(' ').map(t=>t.split(/[-:]/).map(Number));return graphsvg({n,cur:0,e:E.map(e=>e.slice(0,2)),w:s.includes(':')?E.map(e=>e[2]):null,...x})};

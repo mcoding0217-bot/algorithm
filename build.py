@@ -9,8 +9,8 @@ R = pathlib.Path(__file__).resolve().parent; S = R / "src"
 esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
-# 모든 페이지 위쪽의 메뉴 8개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("algo", "대회문제(KOI)"))
+# 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("algo", "대회문제(KOI)"))
 # C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
 MENU = (("cout", "cout"), ("notepad", "메모장으로 실행"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
@@ -58,7 +58,16 @@ CONTESTMENU = (("dq", "덱"), ("unionfind", "유니온 파인드"), ("contestche
                ("contestcheck8", "확인문제 8"), ("bitdp", "비트마스크 DP"), ("rangedp", "구간 DP"), ("treedp", "트리 DP"),
                ("contestcheck9", "확인문제 9"), ("kmp", "KMP"), ("ccw", "기하"),
                ("contestcheck10", "확인문제 10"))
-DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반")}
+# 이산수학: 코드 없이 놀이와 한 걸음씩 풀이로 배운다. 놀이와 풀이는 src/math/<이름>.js
+MATHMENU = (("mathpattern", "규칙과 수열"), ("mathlogic", "논리와 추리"), ("mathset", "집합"), ("mathcheck1", "확인문제 1"),
+            ("mathcount", "경우의 수"), ("mathperm", "순열과 조합"), ("mathpigeon", "비둘기집 원리"), ("mathcheck2", "확인문제 2"),
+            ("mathmod", "약수와 나머지"), ("mathbase", "이진수와 진법"), ("mathxor", "XOR"), ("mathcheck3", "확인문제 3"),
+            ("mathrec", "점화식"), ("mathprob", "확률"), ("mathcheck4", "확인문제 4"),
+            ("mathgraph", "점과 선"), ("mathtree", "트리와 순회"), ("mathpath", "길 찾기"), ("mathcheck5", "확인문제 5"),
+            ("mathgame", "게임에서 이기기"), ("mathpuzzle", "생각하는 전략"), ("mathcode", "암호와 약속"), ("mathflow", "명령 따라가기"), ("mathcheck6", "확인문제 6"),
+            ("mathcheck7", "영재원 모의고사"), ("mathcheck8", "정보올림피아드 1차 모의고사"))
+MATHS = [k for k, _ in MATHMENU if "check" not in k]
+DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
@@ -198,6 +207,7 @@ def lesson(name, text=None):
     tr = lambda l: "<tr><td class=l><code>%s</code></td><td class=l>%s</td></tr>" % tuple(l.split(" :: "))
     body = re.sub(r"<!--t\n(.*?)\n-->", lambda m: '<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr>' + "".join(map(tr, m[1].split("\n"))) + "</table></div>", body, flags=re.S)
     body = re.sub(r"<!--k\n(.*?)\n-->", lambda m: cards(m[1], course(name) == "javascript"), body, flags=re.S)
+    if name in MATHS: body = body.replace('<th class="l">쓴 것</th>', '<th class="l">이름</th>', 1).replace('<th class="l">쓴 것</th><th class="l">뜻</th>', '<th class="l">이럴 때</th><th class="l">이렇게</th>').replace("<td class=l><code>", "<td class=l><b>").replace("</code></td><td", "</b></td><td")
     parts = re.split(r"<section><h2>(.*?)</h2>", body); toc = ""; out = parts[0]
     for i in range(1, len(parts), 2):
         n = i // 2 + 1; toc += f'<a href="#s{n}">{n} {parts[i]}</a>'; out += f'<section id="s{n}"><h2>{n}. {parts[i]}</h2>{parts[i + 1]}'
@@ -207,7 +217,7 @@ def lesson(name, text=None):
         v["LESSON"] += "\n" + rd("js/js.css").rstrip() + "\n" + rd("jb/jb.css").rstrip()
         v["ENGINE"] += "\n" + rd("js/find.js").rstrip() + "\n" + rd("js/easy.js").rstrip() + rd("jb/auto.js").rstrip() + rd("jb/coder.js").rstrip()
         v["JS"] = jbprogs(name) + v["JS"]
-    if course(name) in ("data", *DSC): v["LESSON"] += "\n" + rd("sort/sort.css").rstrip() + ("\n" + rd("ds/ds.css").rstrip() if name in DL.PAGES else "")
+    if course(name) in ("data", *DSC): v["LESSON"] += "\n" + rd("sort/sort.css").rstrip() + ("\n" + rd("ds/ds.css").rstrip() if name in DL.PAGES or name in MATHS else "") + ("\n" + rd("math/math.css").rstrip() if name in MATHS else "")
     if course(name) in ("pgzero", "jsgame") and "notepad" not in name:      # 게임을 바로 실행하는 칸
         v["LESSON"] += "\n" + rd("pz/pz.css").rstrip() + ("\n" + rd("js/js.css").rstrip() if course(name) == "jsgame" else "")
         v["ENGINE"] += '\n</script><script src="../%s/engine.js?v={{VER}}"></script><script>' % course(name)
@@ -226,6 +236,7 @@ def dslesson(name):
         P.append("{" + json.dumps({"name": s["NAME"], "view": s["VIEW"], "inp": s.get("INP", ""), "ask": s.get("ASK", ""), "check": s.get("CHECK", ""), "ok": s.get("OK", ""), "code": code}, ensure_ascii=False).replace("</", "<\\/")[1:-1] + ",run:(s,inp)=>{\n" + s["js"] + "\n}}")
     return rd(f"lessons/{name}.html").replace("<!--js-->", "<!--js-->\nconst ONLY=" + ("true" if name in DL.ONLY else "false") + ";\n" + rd("ds/viz.js") + (rd("ds/net.js") + (rd("ds/more.js") if name in DL.MORE else "") + f"if(typeof {name}play==='function')" + f"{name}play('p1');" if name in ("tree", "graph", *DL.MORE) else f"dsplay('p1','{name}');") + f"\ndssteps('t1',[" + ",\n".join(P) + "]);\ndslang.start();\n")
 for k in DL.PAGES: lesson(k, dslesson(k))
+for k in MATHS: lesson(k, rd(f"lessons/{k}.html").replace("<!--js-->", "<!--js-->\nconst ONLY=false;\n" + "".join(rd(f) for f in ("ds/viz.js", "ds/net.js", "ds/more.js", "math/math.js", f"math/{k}.js")) + f"{k}play('p1');\n"))
 for k in SORTS: lesson("sort" + k, sortlesson(k))
 lesson("sortuse")
 GROUPS = (("처음 배우는 정렬", "쉽지만 숫자가 많으면 느려요.", "select bubble insert"), ("조금 바꾼 정렬", "버블 정렬과 삽입 정렬을 더 좋게, 또는 재미있게 바꿨어요.", "cocktail gnome oddeven comb shell"),
@@ -245,7 +256,7 @@ v = {"FONT": FONT, "CSS": rd("style.css"), "LESSON": rd("lesson.css").rstrip() +
 # 확인문제: src/checks/<번호>.txt. 문제는 --- 로 나누고, 첫 줄은 종류(f 빈칸, o 결과, e 틀린 줄, c 고르기)와 질문, 그다음은 코드,
 # "> in/out/ans/opt/why: "는 입력, 결과, 정답(;;로 여러 개), 보기, 설명. e의 정답은 "줄 번호 ;; 고친 줄"
 def check(no, *topics):
-    data = []
+    data, pics = [], []      # pics: 이산수학 문제의 그림. "> pic:" 줄에 src/math/math.js나 net.js의 그림 함수를 쓴다
     for block in rd(f"checks/{no}.txt").strip().split("\n---\n"):
         ls = block.split("\n"); t, _, q = ls[0].partition(" ")
         m = dict(l[2:].split(": ", 1) for l in ls[1:] if l.startswith("> "))
@@ -258,10 +269,12 @@ def check(no, *topics):
         elif t == "o": d["ans"] = [multi(m["ans"])]
         elif t == "e": d["ans"] = int(a[0]); d["fix"] = a[1]
         else: d["ans"] = int(a[0]); d["opt"] = m["opt"].split(" ;; ")
+        if "pic" in m: pics.append(f"{len(data)}:()=>{m['pic']}")
         data.append(d)
     assert len(data) == 30, (no, len(data))
     lang, num = re.fullmatch(r"([a-z]*)(\d+)", str(no)).groups(); py = lang in ("py", "pz", "js", "jb"); name = f"{lang}check{num}"
-    v = {"PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "js": "자바스크립트 게임 ", "jb": "자바스크립트 ", "sort": "정렬 ", "data": "자료구조 ", **{k: n + " " for k, (_, n) in DSC.items()}, "": ""}[lang] + NAMES[name], "TOPIC": ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css"), "MENU": menu("../", name), "NEXT": nextlink(name),
+    v = {"PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "js": "자바스크립트 게임 ", "jb": "자바스크립트 ", "sort": "정렬 ", "data": "자료구조 ", **{k: n + " " for k, (_, n) in DSC.items()}, "": ""}[lang] + NAMES[name], "TOPIC": "이산수학 전체" if len(topics) == len(MATHS) else ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css") + ("".join("\n" + rd(f).rstrip() for f in ("sort/sort.css", "ds/ds.css", "math/math.css")) if lang == "math" else ""), "MENU": menu("../", name), "NEXT": nextlink(name),
+         "PICS": (rd("ds/net.js").split("function netdraw")[0] + rd("math/math.js") if pics else "") + "const PICS={" + ",".join(pics) + "};", "INTRO": "30문제로 확인해요. 그림이나 표를 그리며 천천히 풀어요. 답에는 숫자만 써도 돼요." if lang == "math" else "30문제로 확인해요. 빈칸을 채우고, 결과를 알아맞히고, 틀린 줄을 찾아봐요.",
          "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("check.html")), encoding="utf-8", newline="\n")
@@ -274,7 +287,8 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("jb1", "jblog", "jbvar", "jbprompt", "jbif", "jbfor", "jbwhile"), ("jb2", "jbfor2"), ("jb3", "jbarray"), ("jb4", "jbarray2"), ("jb5", "jbstring"), ("jb6", "jbfunction"), ("jb7", "jbrecursion"), ("jb8", "jbobject"), ("jb9", "jbclass"),
           ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6"), ("sort1", "sort"), ("data1", "stack", "queue"), ("data2", "tree", "graph"), ("data3", "pq", "linked"), ("data4", "bsearch", "mapset"),
           ("stl1", "stlvector", "stlpair", "stliter"), ("stl2", "stlstack", "stldeque", "stlpq"), ("stl3", "stlset", "stlmap", "stlsort", "stlalgo"),
-          ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest9", "bitdp", "rangedp", "treedp"), ("contest10", "kmp", "ccw"), ("contest7", "number", "compress", "sweep"), ("contest8", "fenwick", "lazy", "lca"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono")): check(*a)
+          ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest9", "bitdp", "rangedp", "treedp"), ("contest10", "kmp", "ccw"), ("contest7", "number", "compress", "sweep"), ("contest8", "fenwick", "lazy", "lca"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono"),
+          ("math1", "mathpattern", "mathlogic", "mathset"), ("math2", "mathcount", "mathperm", "mathpigeon"), ("math3", "mathmod", "mathbase", "mathxor"), ("math4", "mathrec", "mathprob"), ("math5", "mathgraph", "mathtree", "mathpath"), ("math6", "mathgame", "mathpuzzle", "mathcode", "mathflow"), ("math7", *MATHS), ("math8", *MATHS)): check(*a)
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
@@ -301,7 +315,10 @@ for name, items, rng in (("javascript", JBMENU, "자바스크립트를 console.l
     for a, b in (("TITLE", dict(TOP)[name]), ("RANGE", rng), ("CARDS", cards)): t = t.replace("{{" + a + "}}", b)
     f.write_text(t, encoding="utf-8", newline="\n")
 
-ABOUT = {"stack": "위로 쌓고, 나중에 넣은 것부터 꺼내요.", "queue": "줄을 서고, 먼저 온 것부터 꺼내요.", "tree": "나무처럼 가지를 치고, 빠짐없이 방문해요.", "graph": "점과 선을 잇고, 길을 찾아가요.",
+ABOUT = {"mathpattern": "되풀이되는 것과 커지는 것을 찾아요.", "mathlogic": "참과 거짓을 따져 범인을 찾아요.", "mathset": "동그라미를 겹쳐 그려 둘 다인 것을 세요.", "mathcount": "빠짐없이, 겹치지 않게 세요.", "mathperm": "줄 세우기와 뽑기의 차이를 알아요.", "mathpigeon": "가장 운이 나쁜 때를 생각해요.",
+         "mathmod": "남은 수로 요일과 시각을 맞혀요.", "mathbase": "0과 1만으로 수를 써요.", "mathxor": "다르면 1, 같으면 0이에요.", "mathrec": "작은 답으로 큰 답을 만들어요.", "mathprob": "얼마나 잘 일어나는지 분수로 나타내요.", "mathgraph": "악수와 한붓그리기를 점과 선으로 풀어요.",
+         "mathtree": "가지를 따라 차례대로 방문해요.", "mathpath": "가장 빠른 길과 가장 싼 길을 찾아요.", "mathgame": "끝에서부터 생각해 꼭 이겨요.", "mathpuzzle": "저울, 다리, 물통 퍼즐을 풀어요.", "mathcode": "암호를 풀고 틀린 칸을 찾아요.", "mathflow": "컴퓨터가 되어 한 줄씩 따라가요.",
+         "mathcheck7": "영재원처럼 깊이 생각하는 30문제", "mathcheck8": "정보올림피아드 1차 대회처럼 섞인 30문제", "stack": "위로 쌓고, 나중에 넣은 것부터 꺼내요.", "queue": "줄을 서고, 먼저 온 것부터 꺼내요.", "tree": "나무처럼 가지를 치고, 빠짐없이 방문해요.", "graph": "점과 선을 잇고, 길을 찾아가요.",
          "pq": "급한 것부터, 가장 작은 것부터 꺼내요.", "linked": "화살표로 이어서 쉽게 끼우고 빼요.", "bsearch": "업다운 게임처럼 반씩 줄여 찾아요.", "mapset": "이름표로 찾고, 같은 것은 하나만 담아요.",
          "stlvector": "크기가 저절로 늘어나는 배열", "stlpair": "두 값을 한 묶음으로 만들기", "stliter": "칸을 하나씩 가리키는 화살표", "stlstack": "쌓고 꺼내기, 줄 서고 나가기", "stldeque": "앞과 뒤, 양쪽으로 넣고 빼기",
          "stlpq": "큰 수부터 저절로 꺼내기", "stlset": "같은 것 없이 차례대로 담기", "stlmap": "이름표를 붙여 담기", "stlsort": "한 줄로 정렬하고 규칙 정하기", "stlalgo": "가장 큰 것, 개수, 뒤집기를 한 줄로",
@@ -315,7 +332,7 @@ ABOUT = {"stack": "위로 쌓고, 나중에 넣은 것부터 꺼내요.", "queue
 def dscards(items):
     out, since = "", []
     for k, n in items:
-        ck = "check" in k; d = ", ".join(since) + " 30문제" if ck else ABOUT[k]
+        ck = "check" in k; d = ABOUT[k] if k in ABOUT else ", ".join(since) + " 30문제"
         since = [] if ck else since + [n] * (k != "sort"); out += f'<li><a href="../{k}/"{" class=ck" if ck else ""}><h2>{n}</h2><p>{d}</p></a></li>'
     return out
 f = R / "data" / "index.html"; make("course.html", f, nav=menu("../", "data")); t = f.read_text(encoding="utf-8")
@@ -325,6 +342,7 @@ for a, b in (("TITLE", "자료구조"), ("RANGE", "자료구조와 정렬을"), 
 f.write_text(t, encoding="utf-8", newline="\n")
 INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들어져 있는 도구 상자</b>예요. 직접 만들지 않아도 한 줄로 쓸 수 있어서 문제를 빨리 풀 수 있어요."),
           "method": ("완전 탐색, 그리디, 동적 계획법을", "알고리즘은 <b>문제를 푸는 방법</b>이에요. 어떤 문제에 어떤 방법을 쓰면 좋을지 하나씩 알아봐요."),
+          "math": ("규칙 찾기, 경우의 수, 이진수, 점과 선, 게임 전략을", "이산수학은 <b>셀 수 있는 것을 다루는 수학</b>이에요. 코딩을 몰라도 배울 수 있어요. 차례대로 배우고 모의고사까지 풀면 <b>영재원</b>과 <b>정보올림피아드 1차 대회</b>를 준비할 수 있어요."),
           "contest": ("덱, 다익스트라, 세그먼트 트리를", "대회에 나오는 <b>조금 어려운 도구</b>들이에요. 자료구조와 알고리즘을 먼저 배우고 오면 훨씬 쉬워요.")}
 for k, (m, n) in DSC.items():
     f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")

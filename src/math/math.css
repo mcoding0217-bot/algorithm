@@ -1,0 +1,6 @@
+.sol{font-size:19px}.step .nw{background:#fff7d6;border-radius:12px;padding-right:12px}.step .as{background:#e3f5e8;border-radius:12px;padding-right:12px}.step .as::before{content:"✓";background:#7fd19a}
+.mat.mt0{margin:8px 0}.mat.mt0 td,.mat.mt0 th{white-space:nowrap;padding:4px 10px;text-align:center}
+#t1 .dv{min-height:0;margin:14px 0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.dots i{width:30px;height:30px;border-radius:50%;border:2px solid #1c2b3a;font:700 14px/27px "Gowun Dodum",sans-serif;text-align:center;font-style:normal}
+.lst2{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.lst2 span{background:#eef4f8;border-radius:8px;padding:2px 9px;font-weight:700;font-size:17px}
+g[data-c]{cursor:pointer;outline-offset:4px}g[data-c]:hover circle{stroke:#1668c7;stroke-width:5}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이산수학 확인문제 3: 약수와 나머지, 이진수와 진법, XOR - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="약수와 나머지, 이진수와 진법, XOR에서 배운 것을 빈칸 채우기, 결과 알아내기, 틀린 줄 찾기 30문제로 확인해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bars{position:relative;height:236px;margin:12px 0 4px;border-bottom:3px solid #9fbccd}
+.bars div{position:absolute;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 2px;text-align:center;transition:left .4s ease,opacity .2s}
+.bars i{display:block;border-radius:8px 8px 0 0;background:#9ecbff;transition:background .2s}
+.bars b{font-size:clamp(15px,3.6vw,21px);line-height:1.3;white-space:nowrap}
+.bars .c i{background:#ffd84d}.bars .m i{background:#ff9d7a}.bars .p i{background:#c9a7ff}.bars .d i{background:#7fd19a}.bars .off{opacity:.35}
+.ix{position:relative;height:28px}.ix span{position:absolute;text-align:center;font-size:15px;color:var(--sub)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:16px}.key span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px;background:var(--k)}
+.ax{margin:10px 0 0}.ax p{margin:0 0 2px;font-size:16px;font-weight:700}.ax .rw{display:flex;flex-wrap:wrap;gap:4px;min-height:44px}
+.ax .rw>span{min-width:40px;padding:4px 8px;border-radius:9px;background:#c9ecd4;text-align:center;font-weight:700;font-size:18px;line-height:1.35}.ax .rw .now{background:var(--goal)}.ax .rw .no{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.ax .rw small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.boxes div{border:2px solid #9fbccd;border-top:0;border-radius:0 0 10px 10px;min-height:66px;padding:4px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.boxes div.now{border-color:#e0a100;background:#fff7d6}.boxes b{background:#c9ecd4;border-radius:7px;padding:0 9px;line-height:1.5}.boxes small{font-size:14px;color:var(--sub);white-space:nowrap}
+.tree{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 0}
+.sv pre{max-height:640px;overflow:auto}.sv .st{min-height:7.4em}
+.step{counter-reset:n;list-style:none;padding:0}.step li{counter-increment:n;position:relative;padding:6px 0 6px 46px;min-height:44px}.step li::before{content:counter(n);position:absolute;left:0;top:4px;width:34px;height:34px;border-radius:50%;background:var(--goal);text-align:center;font:400 20px/34px Jua,sans-serif}
+.hr{margin:0 0 10px}.hr p{margin:0;font-size:16px;font-weight:700}.hr .bx{margin:2px 0 0}.hr .bx b{height:42px;font-size:20px}
+.fact th{width:1%;white-space:nowrap;text-align:left;font-size:17px;color:var(--ink)}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;list-style:none;padding:0;margin:8px 0 18px}.sl li{margin:0}.sl a{display:block;height:100%;background:#eef6ff;border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none}.sl a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.sl b{font:400 21px/1.3 Jua,sans-serif}.sl span{display:block;font-size:16px;line-height:1.5;color:var(--sub)}
+.dv{min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
+.pile{align-self:center;width:170px;min-height:190px;border:4px solid #9fbccd;border-top:0;border-radius:0 0 16px 16px;padding:8px;display:flex;flex-direction:column-reverse;gap:5px}
+.pile div,.lane div{display:flex;align-items:center;justify-content:center;border-radius:9px;background:#c9ecd4;font-weight:700;font-size:20px;min-height:34px;position:relative}
+.pile .now,.lane .now{background:var(--goal)}.pile .new,.lane .new{animation:ds .35s ease}@keyframes ds{from{transform:translateY(-26px);opacity:.2}}.lane .new{animation-name:dl}@keyframes dl{from{transform:translateX(34px);opacity:.2}}
+.pile .tp::after{content:"← 맨 위";position:absolute;left:calc(100% + 18px);white-space:nowrap;font-size:16px;color:var(--cw)}.pw{display:flex;justify-content:center;padding-right:70px}
+.lane{border:solid #9fbccd;border-width:4px 0;padding:9px 0;display:flex;gap:4px;min-height:74px}.lane div{flex:1 1 0;max-width:64px;min-height:48px}
+.lw{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin:0 0 4px;color:var(--cw)}
+.gone{min-height:32px;margin:8px 0 0;font-size:17px}.gone b{background:var(--ccwbg);border-radius:8px;padding:2px 12px}
+.dv .bx{margin-top:62px;max-width:none}.dv .bx>div{position:relative;max-width:none}.dv .mk{position:absolute;left:0;right:0;bottom:calc(100% + 2px);font-size:15px;font-weight:700;color:var(--cw);line-height:1.2}
+.ring{display:block;width:100%;max-width:330px;margin:0 auto}
+.wd{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}.wd span{min-width:28px;text-align:center;border-radius:7px;background:#eef4f8;font:700 20px/1.6 Consolas,monospace}.wd .now{background:var(--goal)}
+.pg .dv{margin:12px 0}
+.net{display:block;width:100%;max-width:440px;margin:0 auto}.net.g{max-width:360px}.net [data-i]{cursor:pointer;outline-offset:4px}.net [data-i]:hover circle{stroke:#1668c7;stroke-width:5}
+.mat{width:auto}.mat th,.mat td{width:38px;padding:4px 6px;font-size:17px;border:1px solid var(--line)}.mat .has{background:#c9ecd4;font-weight:700}.mat .now{background:var(--goal);font-weight:700}
+.adj .rw{align-items:center;margin-bottom:4px}.adj em{font-style:normal;color:var(--sub)}
+.mt{text-align:center;color:var(--sub);margin:30px 0}
+.ln2 small{font-size:15px}
+.lk{display:flex;flex-wrap:wrap;gap:10px}.lk>div{min-width:92px;border:3px solid #9fbccd;border-radius:12px;overflow:hidden;text-align:center;background:#fff}.lk span{display:block;background:#dcebff;padding:2px 10px;font:700 17px/1.6 Consolas,monospace}.lk b{display:block;padding:6px;font-size:22px}.lk .now{border-color:#1c2b3a}.lk .now b{background:var(--goal)}
+.rg{position:relative;height:34px;border-radius:10px;background:#e6edf2;overflow:hidden;margin-top:12px}.rg i{position:absolute;top:0;bottom:0;background:#7fd19a}
+.dv .ax .bx{margin-top:4px}.dv .ax .bx>div{max-width:84px}
+.ax .rw.stl>span{min-width:46px}.ax .rw.stl small{min-height:1.4em;font-size:15px}.itm{color:var(--cw);font-weight:700}
+.ctl .ix,.ctl .v,.ctl .k{height:auto;font:inherit;padding:8px 12px}
+.mat.gr td{height:38px;text-align:center;min-width:34px}
+.sq{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:44px;border:2px solid #9fbccd;border-radius:10px;background:#fff;color:var(--ink);font:700 19px/1 "Gowun Dodum","Malgun Gothic",sans-serif;padding:0 4px}button.sq{cursor:pointer}button.sq:hover{border-color:var(--cw)}.sq.on{background:var(--goal)}.sq.can{background:#c9ecd4}.sq:disabled{cursor:default}.sq.coin{border-radius:50%;width:58px;height:58px;background:#fff0b3}.sq.big2{width:58px;height:62px;font-size:30px}
+.pg .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.qb{display:grid;grid-template-columns:repeat(var(--n),1fr);max-width:320px;margin:12px 0;border:3px solid #1c2b3a;border-radius:8px;overflow:hidden}.qb .sq{border:0;border-radius:0;aspect-ratio:1;min-width:0;font-size:30px;background:#fff}.qb .dk{background:#dcebff}.qb .on{background:var(--goal)}.qb .x{background:#ffc9b8;color:#a32c10}.qb .sq:focus-visible{outline-offset:-4px}
+.hn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:12px 0}.hn button{border:3px solid #cfe3fa;border-radius:14px;background:#fff;color:var(--ink);font:700 17px/1.8 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer;padding:8px 6px 2px}.hn .on{border-color:var(--cw)}.pole{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;height:128px;border-bottom:5px solid #9fbccd;background:linear-gradient(#cfdde6,#cfdde6) center bottom/6px 100% no-repeat}.pole i{font-style:normal;line-height:27px;border-radius:8px;border:2px solid #1c2b3a;max-width:100%;box-sizing:border-box}
+.ti{margin:12px 0}.ti>div{display:flex;justify-content:center;gap:8px;margin-bottom:8px}.ti .sq{width:52px;height:46px}
+.pf{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:500px;margin:6px 0}.pf .sq{min-width:0}
+.gm{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;max-width:480px;margin:12px 0}.gm .sq{min-width:0;width:auto;height:auto;margin:0;padding:0;aspect-ratio:auto}.gm .wl{background:#8fb3c9;border-color:#8fb3c9}
+.sq.no{background:#e6edf2;color:#93a5b2;border-color:#d5e0e7}
+.gm .bad{background:#ffb79e;border-color:#d9531e}
+.sol{font-size:19px}.step .nw{background:#fff7d6;border-radius:12px;padding-right:12px}.step .as{background:#e3f5e8;border-radius:12px;padding-right:12px}.step .as::before{content:"✓";background:#7fd19a}
+.mat.mt0{margin:8px 0}.mat.mt0 td,.mat.mt0 th{white-space:nowrap;padding:4px 10px;text-align:center}
+#t1 .dv{min-height:0;margin:14px 0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.dots i{width:30px;height:30px;border-radius:50%;border:2px solid #1c2b3a;font:700 14px/27px "Gowun Dodum",sans-serif;text-align:center;font-style:normal}
+.lst2{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.lst2 span{background:#eef4f8;border-radius:8px;padding:2px 9px;font-weight:700;font-size:17px}
+g[data-c]{cursor:pointer;outline-offset:4px}g[data-c]:hover circle{stroke:#1668c7;stroke-width:5}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:12px 0}
+.nums button{height:44px;border:0;border-radius:10px;background:#eef4f8;color:var(--ink);font:700 17px/1 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer}
+.nums .ok{background:#bfe6cb}.nums .see{background:#ffd9c9}.nums [aria-current]{box-shadow:inset 0 0 0 3px var(--cw)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;color:var(--sub)}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px}
+.tag{display:inline-block;background:var(--cwbg);color:#0d4d98;border-radius:99px;padding:2px 14px;font-size:16px;font-weight:700}
+.qt{font-size:21px;font-weight:700;margin:10px 0 12px}
+.io{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.io div{flex:1 1 180px;max-width:340px}.io p{margin:0 0 2px;font-size:16px;font-weight:700;color:var(--sub)}.io pre{padding:8px 14px;background:#fff}
+.bk{display:inline-block;min-width:3.2em;padding:0 8px;border-radius:7px;background:var(--goal);font-weight:700;text-align:center}
+.cl{display:block;width:100%;min-height:2em;padding:2px 10px;border:0;border-radius:7px;background:none;color:var(--ink);font:inherit;text-align:left;white-space:pre;cursor:pointer}.cl:hover{background:var(--cwbg)}.cl.pick{background:#ffe5dc}.cl.good{background:#bfe6cb}.cl span{display:inline-block;width:2em;color:#5d6f7d}
+#code.ls{display:inline-block;min-width:100%}
+.an{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0 0}.an label{flex:1 1 220px;max-width:420px;margin:0}
+.an input,.an textarea{font:700 20px/1.5 Consolas,"D2Coding",monospace}.an textarea{display:block;width:100%;height:4.4em;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+#op{display:grid;gap:8px;margin-top:14px;max-width:520px}#op .btn{text-align:left;padding:10px 18px;white-space:normal}#op .ok{background:#bfe6cb;color:var(--ink)}#op .x{background:var(--ccwbg);color:#a32c10}
+#fb{min-height:5.4em;margin:14px 0 0;padding:12px 18px;border-radius:14px;background:#f4f8fb}#fb p{margin:0}#fb.ok{background:#e3f5e8}#fb.x{background:#fff0ea}
+#fb code{white-space:pre-wrap}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=cae3cec5">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=cae3cec5">C언어</a><a href="../cpp/?v=cae3cec5">C++언어</a><a href="../python/?v=cae3cec5">파이썬</a><a href="../pgzero/?v=cae3cec5">파이게임 제로</a><a href="../javascript/?v=cae3cec5">자바스크립트</a><a href="../jsgame/?v=cae3cec5">자바스크립트 게임</a><a href="../data/?v=cae3cec5">자료구조</a><a href="../stl/?v=cae3cec5">STL</a><a href="../method/?v=cae3cec5">알고리즘</a><a href="../contest/?v=cae3cec5">대회준비반</a><a href="../math/?v=cae3cec5" aria-current="true">이산수학</a><a href="../algo/?v=cae3cec5">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="이산수학 메뉴"><a href="../mathpattern/?v=cae3cec5">규칙과 수열</a><a href="../mathlogic/?v=cae3cec5">논리와 추리</a><a href="../mathset/?v=cae3cec5">집합</a><a href="../mathcheck1/?v=cae3cec5" class=ck>확인문제 1</a><a href="../mathcount/?v=cae3cec5">경우의 수</a><a href="../mathperm/?v=cae3cec5">순열과 조합</a><a href="../mathpigeon/?v=cae3cec5">비둘기집 원리</a><a href="../mathcheck2/?v=cae3cec5" class=ck>확인문제 2</a><a href="../mathmod/?v=cae3cec5">약수와 나머지</a><a href="../mathbase/?v=cae3cec5">이진수와 진법</a><a href="../mathxor/?v=cae3cec5">XOR</a><a href="../mathcheck3/?v=cae3cec5" class=ck aria-current="true">확인문제 3</a><a href="../mathrec/?v=cae3cec5">점화식</a><a href="../mathprob/?v=cae3cec5">확률</a><a href="../mathcheck4/?v=cae3cec5" class=ck>확인문제 4</a><a href="../mathgraph/?v=cae3cec5">점과 선</a><a href="../mathtree/?v=cae3cec5">트리와 순회</a><a href="../mathpath/?v=cae3cec5">길 찾기</a><a href="../mathcheck5/?v=cae3cec5" class=ck>확인문제 5</a><a href="../mathgame/?v=cae3cec5">게임에서 이기기</a><a href="../mathpuzzle/?v=cae3cec5">생각하는 전략</a><a href="../mathcode/?v=cae3cec5">암호와 약속</a><a href="../mathflow/?v=cae3cec5">명령 따라가기</a><a href="../mathcheck6/?v=cae3cec5" class=ck>확인문제 6</a><a href="../mathcheck7/?v=cae3cec5" class=ck>영재원 모의고사</a><a href="../mathcheck8/?v=cae3cec5" class=ck>정보올림피아드 1차 모의고사</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">이산수학 확인문제 3</h1>
+<p style="margin:12px 0 18px"><b>약수와 나머지, 이진수와 진법, XOR</b>에서 배운 것을 30문제로 확인해요. 그림이나 표를 그리며 천천히 풀어요. 답에는 숫자만 써도 돼요.</p>
+<section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
+<div class="key"><span><i style="background:#bfe6cb"></i>맞힌 문제</span><span><i style="background:#ffd9c9"></i>정답을 본 문제</span><span><i style="background:#eef4f8"></i>아직 안 푼 문제</span></div>
+<div class="btns" style="margin-bottom:0"><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
+<section id="card"><span class="tag" id="tg"></span><p class="qt" id="qt" tabindex="-1"></p><div class="io" id="io"></div><div id="pic"></div><pre tabindex="0"><code id="code"></code></pre>
+<form class="an" id="fm"><label><span id="lb"></span><input id="i1" autocomplete="off" autocapitalize="off" spellcheck="false"><textarea id="i2" autocapitalize="off" spellcheck="false"></textarea></label><button class="btn">확인하기</button></form>
+<div id="op"></div><div id="fb" aria-live="polite"></div>
+<div class="btns"><button class="btn b" id="pv">이전 문제</button><button class="btn" id="nx">다음 문제</button><button class="btn b" id="sh">정답 보기</button></div></section>
+<section><h2>다시 배우기</h2><p>헷갈리는 것이 있으면 다시 보고 와도 돼요.</p><div class="btns"><a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../mathmod/?v=cae3cec5">약수와 나머지</a><a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../mathbase/?v=cae3cec5">이진수와 진법</a><a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../mathxor/?v=cae3cec5">XOR</a></div><h3>다음에 배울 것</h3><div class="btns"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../mathrec/?v=cae3cec5">점화식 배우기</a></div></section>
+</div>
+<script>
+const $=i=>document.getElementById(i),Q=[{"t": "o", "q": "38을 7로 나눈 나머지는 얼마일까요?", "c": "7 × 5 = 35", "why": "38 - 35 = 3이에요.", "ans": ["3"]}, {"t": "o", "q": "36의 약수는 모두 몇 개일까요?", "c": "1과 36, 2와 18, 3과 12, 4와 9, 6과 6", "why": "6은 짝이 자기 자신이라 한 번만 세요. 9개예요.", "ans": ["9"]}, {"t": "c", "q": "소수는 어느 것일까요?", "c": "약수가 1과 자기 자신뿐이에요", "why": "27은 3 × 9, 33은 3 × 11이에요. 29는 나누어떨어지지 않아요.", "ans": 1, "opt": ["29", "33", "27"]}, {"t": "o", "q": "1부터 30까지에 소수는 몇 개일까요?", "c": "2, 3, 5, 7, 11, …", "why": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29예요.", "ans": ["10"]}, {"t": "o", "q": "사과 24개와 귤 36개를 남김없이 똑같이 나누어 줘요. 가장 많으면 몇 명에게 줄 수 있을까요?", "c": "24와 36을 모두 나누는 가장 큰 수", "why": "최대공약수는 12예요. 한 명이 사과 2개, 귤 3개를 받아요.", "ans": ["12"]}, {"t": "o", "q": "빨간 불은 6초마다, 파란 불은 8초마다 켜져요. 지금 함께 켜졌어요. 몇 초 뒤에 다시 함께 켜질까요?", "c": "6과 8의 최소공배수", "why": "6, 12, 18, 24와 8, 16, 24. 처음 겹치는 것은 24예요.", "ans": ["24"]}, {"t": "o", "q": "지금은 오후 3시예요. 바늘 시계로 100시간 뒤에 짧은바늘은 몇을 가리킬까요?", "c": "12시간마다 제자리예요", "why": "100 ÷ 12 = 8 … 4예요. 3에서 4칸 더 가서 7이에요.", "ans": ["7"]}, {"t": "o", "q": "첫차는 오전 6시이고 9분마다 떠나요. 오전 8시와 그 뒤에 떠나는 차 가운데 가장 빠른 것은 8시 몇 분일까요?", "c": "6시부터 8시까지는 120분", "why": "9의 배수 가운데 120과 같거나 큰 첫 수는 126이에요. 8시 6분이에요.", "ans": ["6"]}, {"t": "o", "q": "4로 나누면 3이 남고, 5로 나누면 1이 남는 수 가운데 가장 작은 수는 얼마일까요?", "c": "5로 나누면 1: 1, 6, 11, 16, …", "why": "1, 6, 11 가운데 11을 4로 나누면 3이 남아요.", "ans": ["11"]}, {"t": "o", "q": "3으로 나누면 1이 남고, 4로 나누어도 1이 남고, 5로 나누어도 1이 남는 수가 있어요. 1보다 큰 가장 작은 수는 얼마일까요?", "c": "1을 빼면 모두로 나누어떨어져요", "why": "3, 4, 5의 최소공배수 60에 1을 더해요.", "ans": ["61"]}, {"t": "o", "q": "3을 30번 곱한 수의 일의 자리 숫자는 무엇일까요?", "c": "3, 9, 27, 81, 243, …", "why": "일의 자리는 3, 9, 7, 1로 4번마다 되풀이돼요. 30 ÷ 4의 나머지는 2라서 9예요.", "ans": ["9"]}, {"t": "o", "q": "80을 어떤 수로 나누었더니 8이 남았어요. 어떤 수가 될 수 있는 것은 몇 개일까요?", "c": "80 - 8 = 72", "why": "72의 약수 가운데 8보다 큰 것은 9, 12, 18, 24, 36, 72로 6개예요.", "ans": ["6"]}, {"t": "o", "q": "네 자리 수 52□4가 9의 배수예요. □에 들어갈 숫자는 무엇일까요?", "c": "자리 숫자의 합이 9의 배수면 돼요", "why": "5 + 2 + 4 = 11이에요. 18이 되려면 7이 필요해요.", "ans": ["7"]}, {"t": "o", "q": "1부터 10까지 모두 곱한 수의 끝에는 0이 몇 개 있을까요?", "c": "2와 5를 곱하면 10이 돼요", "why": "5가 들어 있는 수는 5와 10으로 두 개예요. 2는 넉넉해요. 그래서 0이 두 개예요.", "ans": ["2"]}, {"t": "o", "q": "이진수 11011은 십진수로 얼마일까요?", "c": "자리의 값: 16 8 4 2 1", "why": "16 + 8 + 2 + 1 = 27이에요.", "ans": ["27"]}, {"t": "o", "q": "십진수 20을 이진수로 쓰면 무엇일까요?", "c": "16 + 4", "why": "16의 자리와 4의 자리만 1이에요.", "ans": ["10100"]}, {"t": "o", "q": "이진수 여섯 칸으로 쓸 수 있는 가장 큰 수는 십진수로 얼마일까요?", "c": "111111", "why": "32 + 16 + 8 + 4 + 2 + 1 = 63이에요. 64보다 하나 작아요.", "ans": ["63"]}, {"t": "c", "q": "짝수는 어느 것일까요? 모두 이진수예요.", "c": "맨 오른쪽 숫자를 봐요", "why": "맨 오른쪽이 0이면 짝수예요.", "ans": 2, "opt": ["11011", "10110", "10101"]}, {"t": "o", "q": "이진수 110101을 팔진수로 쓰면 무엇일까요?", "c": "오른쪽부터 세 자리씩: 110 101", "why": "110은 6, 101은 5예요.", "ans": ["65"]}, {"t": "o", "q": "십육진수 2B는 십진수로 얼마일까요?", "c": "B는 11", "why": "2 × 16 + 11 = 43이에요.", "ans": ["43"]}, {"t": "o", "q": "이진수로 썼을 때 1이 가장 많은 수는 몇일까요? 1부터 30까지에서 찾아요. 여러 개면 가장 작은 수를 써요.", "c": "5칸을 써요. 31은 11111", "why": "1이 다섯 개인 31은 안 돼요. 네 개인 수 가운데 가장 작은 것은 1111, 15예요.", "ans": ["15"]}, {"t": "o", "q": "1kg, 2kg, 4kg, 8kg 추가 하나씩 있어요. 한쪽 접시에만 올려서 잴 수 있는 무게는 몇 가지일까요?", "c": "1kg부터 세요. 추를 하나 이상 써요", "why": "켜고 끄는 이진수 네 칸과 같아요. 1부터 15까지 모두 잴 수 있어요.", "ans": ["15"]}, {"t": "o", "q": "이진수 1011과 110을 더하면 이진수로 무엇일까요?", "c": "11 + 6", "why": "11 + 6 = 17이고, 17은 16 + 1이에요.", "ans": ["10001"]}, {"t": "o", "q": "0과 1을 다섯 칸에 써요. 1이 옆으로 나란히 붙지 않게 쓰는 방법은 몇 가지일까요?", "c": "1칸 2가지, 2칸 3가지, 3칸 5가지", "why": "앞의 두 답을 더해요. 5 + 3 = 8, 8 + 5 = 13이에요.", "ans": ["13"]}, {"t": "o", "q": "9 ⊕ 5는 얼마일까요? ⊕는 XOR예요.", "c": "1001\n0101", "why": "다른 자리만 1이라 1100이에요.", "ans": ["12"]}, {"t": "o", "q": "14 ⊕ 11은 얼마일까요?", "c": "1110\n1011", "why": "0101이라 4 + 1 = 5예요.", "ans": ["5"]}, {"t": "o", "q": "계산해 보세요.", "c": "7 ⊕ 2 ⊕ 7 ⊕ 9 ⊕ 2 ⊕ 9 ⊕ 4", "why": "두 번씩 나온 7, 2, 9는 사라져요.", "ans": ["4"]}, {"t": "o", "q": "□에 들어갈 수는 얼마일까요?", "c": "□ ⊕ 13 = 6", "why": "□ = 6 ⊕ 13이에요. 0110과 1101이라 1011, 11이에요.", "ans": ["11"]}, {"t": "o", "q": "1부터 7까지 모두 XOR 하면 얼마일까요?", "c": "1 ⊕ 2 ⊕ 3 ⊕ 4 ⊕ 5 ⊕ 6 ⊕ 7", "why": "1 ⊕ 2 ⊕ 3 = 0, 4 ⊕ 5 = 1, 6 ⊕ 7 = 1이에요. 모두 모으면 0이에요.", "ans": ["0"]}, {"t": "o", "q": "꺼진 전구 50개가 한 줄로 있어요. 먼저 2의 배수 번호의 스위치를, 다음에 3의 배수 번호의 스위치를 한 번씩 눌렀어요. 켜진 전구는 몇 개일까요?", "c": "6의 배수는 두 번 눌러요", "why": "2의 배수 25개, 3의 배수 16개에서 두 번 누른 6의 배수 8개를 양쪽에서 빼요. 17 + 8 = 25예요.", "ans": ["25"]}],KEY='mathcheck3',MA=KEY.startsWith('math');
+const PICS={};
+const TYPE={f:'빈칸 채우기',o:MA?'답 쓰기':'결과 알아내기',e:'틀린 줄 찾기',c:'고르기'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// 푼 기록: 1은 맞힘, 2는 정답을 봄. 새로고침해도 남고, 창을 닫으면 지워져요
+let S=[],k=0,tried=false;try{S=JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 비교하기 좋게 다듬어요
+const PY=false,plain=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/"/g,PY?"'":'"').replace(/[₩￦]/g,'\\'),line=s=>plain(s).split('\n').map(x=>x.trim().replace(/\s+/g,' ')).join('\n').trim(),bare=s=>plain(s).replace(/("[^"]*"|'[^']*')|\s+/g,(m,x)=>x||''),word=s=>bare(s).replace(/;+$/,'');
+// 이산수학은 '15번'처럼 단위를 붙여 써도 맞아요
+const num=s=>plain(s).replace(/[\s,]+/g,'').replace(/(\d)[가-힣]+$/,'$1').toUpperCase(),same=(q,t)=>MA?num(t)===num(q.ans[0]):q.t==='o'?line(t)===line(q.ans[0]):q.ans.some(a=>word(a)===word(t)||a==='\\n'&&/^["']\\n["']$/.test(word(t)));
+function board(){const n=S.filter(x=>x===1).length;$('sc').textContent=n===Q.length?`${Q.length}문제를 모두 맞혔어요! 정말 대단해요!`:`${Q.length}문제 중 ${n}문제를 맞혔어요.`;$('left').hidden=n===Q.length;
+ [...$('ns').children].forEach((b,i)=>{b.className=S[i]===1?'ok':S[i]===2?'see':'';b.setAttribute('aria-label',`${i+1}번 ${S[i]===1?'맞힘':S[i]===2?'정답을 봄':'안 풂'}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+const right=q=>q.t==='c'?q.opt[q.ans-1]:q.t==='e'?`${q.ans}번 줄 → ${q.fix}`:q.ans[0];
+const say=(c,h)=>{$('fb').className=c;$('fb').innerHTML=h};
+function mark(q){if(q.t==='f')document.querySelector('.bk').textContent=q.ans[0];if(q.t==='e')$('code').children[q.ans-1].classList.add('good');if(q.t==='c')$('op').children[q.ans-1].classList.add('ok')}
+function good(){const q=Q[k];S[k]=1;save();board();mark(q);say('ok',`<p><b>맞았어요!</b></p><p>${esc(q.why)}</p>${q.t==='e'?`<p>고친 줄: <code>${esc(q.fix)}</code></p>`:''}`);$('sh').hidden=true;if(k<Q.length-1)$('nx').focus({preventScroll:true})}
+function bad(h){tried=true;$('sh').hidden=false;say('x',`<p><b>아쉬워요.</b></p><p>${h}</p>`)}
+function show(i,move){k=i;tried=false;const q=Q[i],L=q.c.split('\n');board();$('tg').textContent=`${i+1}번 · ${TYPE[q.t]}`;$('qt').textContent=q.q;
+ $('io').innerHTML=(q.in?`<div><p>입력</p><pre>${esc(q.in)}</pre></div>`:'')+(q.out&&q.t!=='o'?`<div><p>나와야 하는 결과</p><pre>${esc(q.out)}</pre></div>`:'');
+ $('pic').innerHTML=PICS[i]?PICS[i]():'';$('code').parentNode.hidden=q.c==='-';$('code').className=q.t==='e'?'ls':'';$('code').innerHTML=q.t==='e'?L.map((x,j)=>`<button type="button" class="cl"><span>${j+1}</span>${esc(x)}</button>`).join(''):esc(q.c).replace('____','<span class="bk">?</span>');
+ const typed=q.t==='f'||q.t==='o';$('fm').hidden=!typed;$('i1').hidden=q.t!=='f'&&!MA;$('i2').hidden=q.t!=='o'||MA;$('i1').value=$('i2').value='';$('lb').textContent=q.t==='f'?'빈칸에 들어갈 것':/^(pz|js|sort|data|stl|method|contest|math)/.test(KEY)?'답':'화면에 나오는 것 (줄이 바뀌면 Enter)';
+ $('op').hidden=q.t!=='c';$('op').innerHTML=q.t==='c'?q.opt.map(x=>`<button type="button" class="btn b">${esc(x)}</button>`).join(''):'';
+ [...$('op').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('x');bad('다른 것을 골라 보세요.')}});
+ if(q.t==='e')[...$('code').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('pick');bad(`${j+1}번 줄은 괜찮아요. 다른 줄을 살펴보세요.`)}});
+ $('pv').disabled=!i;$('nx').disabled=i===Q.length-1;$('sh').hidden=true;
+ if(S[i]){mark(q);say(S[i]===1?'ok':'',`<p><b>${S[i]===1?'맞힌 문제예요.':'정답을 본 문제예요. 다시 풀어 봐요.'}</b> 정답: <code>${esc(right(q))}</code></p><p>${esc(q.why)}</p>`)}
+ else say('',q.t==='e'?'<p>틀린 줄을 눌러 보세요.</p>':q.t==='c'?'<p>알맞은 것을 눌러 보세요.</p>':'<p>답을 쓰고 "확인하기"를 눌러요.</p>');
+ if(move){$('card').scrollIntoView({block:'start'});$('qt').focus({preventScroll:true})}}
+$('i1').oninput=()=>{const b=document.querySelector('.bk');if(b)b.textContent=$('i1').value||'?'};
+$('fm').onsubmit=e=>{e.preventDefault();const q=Q[k],t=$(q.t==='f'||MA?'i1':'i2').value;if(!t.trim()){say('','<p>답을 먼저 써 주세요.</p>');return}
+ if(same(q,t))return good();const a=[].concat(q.ans);if(MA)return bad('문제를 다시 읽고, 그림이나 표를 그려 보세요.');
+ bad(a.some(x=>bare(x)===bare(t))?'글자는 맞아요! 빈칸이나 줄 바꾸기를 확인해 보세요.':a.some(x=>word(x).toLowerCase()===word(t).toLowerCase())?'거의 맞았어요! 대문자와 소문자를 확인해 보세요.':q.t==='f'?'코드를 천천히 읽고 다시 써 보세요.':'컴퓨터가 된 것처럼 한 줄씩 따라가 보세요.')};
+$('sh').onclick=()=>{const q=Q[k];S[k]=2;save();board();mark(q);say('',`<p><b>정답:</b> <code>${esc(right(q))}</code></p><p>${esc(q.why)}</p>`);$('sh').hidden=true};
+$('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);
+$('left').onclick=()=>{for(let d=1;d<=Q.length;d++){const j=(k+d)%Q.length;if(S[j]!==1)return show(j,true)}};
+$('again').onclick=()=>{if(!S.some(Boolean)||confirm('푼 기록을 지우고 처음부터 다시 풀까요?')){S=[];save();show(0,true)}};
+Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>show(i,true);$('ns').append(b)});
+show(Math.max(0,Q.findIndex((q,i)=>S[i]!==1)));
+</script></body></html>
