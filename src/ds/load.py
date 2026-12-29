@@ -1,9 +1,12 @@
 """src/ds/<이름>.txt를 읽는다. 스택과 큐 수업의 프로그램 하나가 한 파일이다 (build.py와 test.py가 함께 쓴다).
-VIEW는 그림 모양(stack, queue, array, ring, tree, graph), INP/ASK/OK는 처음 입력, 안내, 입력 검사. 코드 줄 끝의 " @표시"는 js의 s.at('표시', ...)와 이어진다"""
+VIEW는 그림 모양(stack, queue, array, ring, tree, graph, more.js의 heap, links, line, map, set, bucket), INP/ASK/OK는 처음 입력, 안내, 입력 검사. 코드 줄 끝의 " @표시"는 js의 s.at('표시', ...)와 이어진다"""
 import pathlib, re
 D = pathlib.Path(__file__).resolve().parent
 PAGES = {"stack": ["stack1", "stack2", "stack3", "stack4"], "queue": ["queue1", "queue2", "queue3", "queue4"],
-         "tree": ["tree1", "tree2", "tree3", "tree4", "tree5"], "graph": ["graph1", "graph2", "graph3", "graph4", "graph5"]}
+         "tree": ["tree1", "tree2", "tree3", "tree4", "tree5"], "graph": ["graph1", "graph2", "graph3", "graph4", "graph5"],
+         "pq": ["pq1", "pq2", "pq3", "pq4", "pq5"], "linked": ["linked1", "linked2", "linked3", "linked4", "linked5"],
+         "bsearch": ["bs1", "bs2", "bs3", "bs4", "bs5"], "mapset": ["ms1", "ms2", "ms3", "ms4"]}
+MORE = ("pq", "linked", "bsearch", "mapset")      # 그림 도구 more.js도 쓰는 수업
 def tags(code):
     out, at = [], {}
     for i, l in enumerate(code.split("\n")):

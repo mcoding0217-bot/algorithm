@@ -2,7 +2,7 @@
 C++, 파이썬, 그림의 출력이 같은지, 그림의 단계마다 상자 모습이 파이썬이 실제로 지나간 모습에 차례대로 나오는지 본다"""
 import concurrent.futures as C, http.server, itertools, json, os, pathlib, random, re, subprocess, sys, tempfile, threading
 sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
-from load import PAGES, load
+from load import MORE, PAGES, load
 D = pathlib.Path(__file__).resolve().parent; T = pathlib.Path(tempfile.mkdtemp()); G = r"C:\Program Files (x86)\Dev-Cpp\MinGW64\bin"; ENV = {**os.environ, "PATH": G + ";" + os.environ["PATH"]}
 EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"; R = random.Random(3); bad = []
 S = {k: load(k) for v in PAGES.values() for k in v}
@@ -17,7 +17,55 @@ WATCH = {"graph1": ("g", lambda v, n: [r[1:] for r in v[1:]], lambda x: x["mat"]
          "graph3": ("visited", lambda v, n: [i for i, b in enumerate(v) if b], lambda x: sorted(x["done"])), "graph5": ("dist", lambda v, n: v[1:], lambda x: [int(x["tag"][str(i)]) for i in range(1, x["n"] + 1)] if x["tag"] else [])}
 IN["queue4"] = [str(i) for i in range(1, 11)]; IN["stack3"] = ["CODE", "a", "LevelUpX"]
 IN["stack4"] = ["(())()", *("".join(x) for n in range(1, 5) for x in itertools.product("()", repeat=n)), "(((((())))))"[:12]]
-WANT = {"stack3": lambda t: t[::-1], "stack4": lambda t: "YES" if not re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", t)))))) else "NO"}
+WANT = {"pq3": lambda t: str(min(map(int, t.split()[1:]))), "ms3": lambda t: " ".join(map(str, [*(d := dict.fromkeys(map(int, t.split()[1:]))), len(d)])), "bs4": lambda t: str([1, 3, 3, 5, 5, 5, 8, 9].count(int(t))), "bs3": lambda t: str(sum(v < int(t) for v in [1, 3, 3, 5, 5, 5, 8, 9])),
+        "bs5": lambda t: str(max(m for m in range(1, 11) if 8 // m + 10 // m + 5 // m >= int(t))), "linked4": lambda t: " ".join(t.split()[:0:-1]), "ms4": lambda t: "YES" if int(t) in (12, 27, 5, 31, 22) else "NO",
+        **{k: lambda t: str([3, 8, 15, 21, 29, 34, 46, 58, 67, 80].index(int(t)) if int(t) in (3, 8, 15, 21, 29, 34, 46, 58, 67, 80) else -1) for k in ("bs1", "bs2")},
+        "stack3": lambda t: t[::-1], "stack4": lambda t: "YES" if not re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", re.sub(r"\(\)", "", t)))))) else "NO"}
+# 새 수업(MORE): 그림의 모습 PIC(파이썬 변수 -> 모습)과 단계의 변수가 파이썬이 지나간 순간에 차례대로 나와야 한다
+NEW = {k for p in MORE for k in PAGES[p]}
+nums = lambda n, hi=99: f"{n}\n" + " ".join(str(R.randint(1, hi)) for _ in range(n))
+for k in ("pq3", "pq5", "ms3"): IN[k] = [S[k]["INP"]] + [nums(n, h) for n in range(1, 8) for h in (9, 99)]
+IN["linked4"] = [S["linked4"]["INP"]] + [nums(n) for n in range(1, 6)]
+IN["ms2"] = [S["ms2"]["INP"]] + [f"{n}\n" + " ".join(R.choice(("a", "bee", "cat", "dog")) for _ in range(n)) for n in range(1, 9)]
+for k in ("bs1", "bs2", "bs3", "bs4", "ms4"): IN[k] = [str(i) for i in range(1, 100)]
+IN["bs5"] = [str(i) for i in range(1, 24)]
+def walk(p):
+    r = []
+    while p is not None and len(r) < 20: r.append(p.v); p = p.next
+    return r
+def nwalk(g):
+    r = []; i = g["nxt"][0]
+    while i: r.append(g["v"][i]); i = g["nxt"][i]
+    return r
+def pic(k, g):
+    try: return {"pq1": lambda: list(g["h"]), "pq2": lambda: [-v for v in g["h"]], "pq3": lambda: g["h"][1:], "pq4": lambda: g["h"][1:g["n"] + 1], "pq5": lambda: list(g["h"]),
+                 "linked4": lambda: walk(g["head"]), "linked5": lambda: [nwalk(g), list(g["v"]), list(g["nxt"])], "ms1": lambda: [list(i) for i in g["m"].items()], "ms2": lambda: [list(i) for i in g["m"].items()], "ms3": lambda: sorted(g["s"]), "ms4": lambda: [list(r) for r in g["b"]]}.get(k, (lambda: walk(g["a"])) if k[:2] == "li" else lambda: 0)()
+    except (KeyError, AttributeError, IndexError): return None
+def jpic(k, x):
+    if k[:2] == "pq": return x["h"]
+    if k[:2] == "li":
+        r = []; p = x.get("head"); v = {n["k"]: n["v"] for n in x["N"]}
+        while p is not None: r.append(v[p]); p = x["nx"].get(p)
+        return [r] + [c[1] for c in x["tab"]] if k == "linked5" else r
+    return x["m"] if k in ("ms1", "ms2") else sorted(x["s"]) if k == "ms3" else x["b"] if k == "ms4" else 0
+def moments(k, t):
+    rows = iter(t.split("\n")); g = {"input": lambda: next(rows), "print": lambda *a, **b: None}; tr = []
+    def f(fr, e, a):
+        if fr.f_code.co_filename != "<ds>": return None
+        if fr.f_code.co_name == "<module>": tr.append((json.loads(json.dumps(pic(k, g))), {a: b for a, b in g.items() if type(b) in (int, str)}))
+        return f
+    c = compile(S[k]["py"], "<ds>", "exec"); sys.settrace(f)
+    try: exec(c, g)
+    finally: sys.settrace(None)
+    return tr
+def follow(k, t, st):
+    tr = moments(k, t); i = 0
+    for s in st:
+        if s["t"] not in S[k]["cppat"] or s["t"] not in S[k]["pyat"] or re.search(r"undefined|NaN|null|\(으\)", s["h"]): return f"{k} {s['t']} {s['h']}"
+        w = jpic(k, s["x"]); j = i
+        while j < len(tr) and not ((tr[j][0] == w or not w and tr[j][0] is None) and all(tr[j][1].get(a) == v for a, v in s["vars"].items())): j += 1
+        if j == len(tr): return f"{k} {t!r} [{s['t']}] {w} {s['vars']}가 코드에 없음"
+        i = j
 def py(k, t):
     out = []; tr = []; ln = []; rows = iter(t.split("\n")); conv = lambda v: WATCH[k][1](v, 0) if k in WATCH else list(v); tag = {}; [tag.setdefault(i, []).append(a) for a, i in S[k]["pyat"].items()]; g = {"input": lambda: next(rows), "print": lambda *a, end="\n": out.append(" ".join(map(str, a)) + end)}; name = WATCH[k][0] if k in WATCH else "s" if k[0] == "s" else "q"
     def f(fr, e, a):
@@ -37,7 +85,7 @@ def cpp(k):
     return k, {t: subprocess.run([e], input=t + "\n", capture_output=True, text=True, timeout=10).stdout for t in IN[k]}
 def main():
     with C.ThreadPoolExecutor(6) as x: CP = dict(x.map(cpp, S))
-    page = ('<!DOCTYPE html><meta charset="utf-8"><script>onerror=(m,u,l,c)=>fetch("/r",{method:"POST",body:JSON.stringify([{},[m+" "+l+":"+c]])})</script><script>const PY=false,CL=false;' + (D.parent / "lesson.js").read_text(encoding="utf-8") + "\n" + (D / "viz.js").read_text(encoding="utf-8") + (D / "net.js").read_text(encoding="utf-8")
+    page = ('<!DOCTYPE html><meta charset="utf-8"><script>onerror=(m,u,l,c)=>fetch("/r",{method:"POST",body:JSON.stringify([{},[m+" "+l+":"+c]])})</script><script>const PY=false,CL=false;' + (D.parent / "lesson.js").read_text(encoding="utf-8") + "\n" + (D / "viz.js").read_text(encoding="utf-8") + (D / "net.js").read_text(encoding="utf-8") + (D / "more.js").read_text(encoding="utf-8")
         + "\nconst RUN={" + ",".join(f"{k}:(s,inp)=>{{{s['js']}\n}}" for k, s in S.items()) + "},IN=" + json.dumps(IN) + ",O={};for(const k in RUN)O[k]=IN[k].map(t=>dsrun({run:RUN[k]},t));fetch('/r',{method:'POST',body:JSON.stringify([O,[]])})</script>")
     done = threading.Event(); got = []
     class H(http.server.BaseHTTPRequestHandler):
@@ -60,6 +108,9 @@ def main():
                 while i < len(ln) and s["t"] not in ln[i]: i += 1
                 if i == len(ln): bad.append(f"{k} {t!r} 줄의 차례 {s['t']} {s['h']}"); break
                 i += k[:5] != "graph" or s["t"] not in "z"
+            if k in NEW:
+                if e := follow(k, t, st): bad.append(e)
+                continue
             i = 0
             if k[:4] == "tree": continue
             for s in st:

@@ -1,0 +1,45 @@
+NAME: 해시 직접 만들기
+VIEW: bucket
+INP: 27
+ASK: 찾을 수 (1부터 99까지)
+OK: ^[1-9]\d?$
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int a[5] = {12, 27, 5, 31, 22};
+    vector<int> b[5]; @n
+    for (int i = 0; i < 5; i++)
+        b[a[i] % 5].push_back(a[i]); @a
+    int k, r;
+    bool found = false;
+    cin >> k; @i
+    r = k % 5; @r
+    for (int j = 0; j < (int)b[r].size(); j++) {
+        if (b[r][j] == k) @e
+            found = true; @f
+    }
+    if (found) cout << "YES"; @y
+    else cout << "NO"; @o
+    return 0;
+}
+=== py
+a = [12, 27, 5, 31, 22]
+b = [[] for _ in range(5)] @n
+for x in a:
+    b[x % 5].append(x) @a
+found = False
+k = int(input()) @i
+r = k % 5 @r
+for x in b[r]:
+    if x == k: @e
+        found = True @f
+if found:
+    print("YES") @y
+else:
+    print("NO") @o
+=== js
+const k=+inp,X=s.x={b:[[],[],[],[],[]],row:-1,col:-1};let found=false;s.at('n','상자를 5개 만들었어요. 숫자를 <b>5로 나눈 나머지</b>가 상자 번호예요.');for(const v of [12,27,5,31,22]){const i=v%5;X.b[i].push(v);X.row=i;X.col=X.b[i].length-1;s.at('a',`${v} % 5 = ${i}. ${eul(v)} <b>${i}번 상자</b>에 넣어요.${X.col?' 이미 다른 수가 있으면 뒤에 붙여요.':''}`)}
+X.row=X.col=-1;s.vars={k};s.at('i',`이제 ${eul(k)} 찾아요.`);const r=k%5;X.row=r;s.vars={k,r};s.at('r',`${k} % 5 = ${r}. <b>${r}번 상자만</b> 보면 돼요! 다른 상자는 볼 필요가 없어요.`);X.b[r].forEach((v,j)=>{X.col=j;s.at('e',`상자 안의 ${v}. ${v===k?'<b>찾았어요!</b>':'찾는 수가 아니에요.'}`);if(v===k){found=true;s.at('f','찾았다고 적어 둬요.')}});X.col=-1;s.print(found?'YES':'NO');s.at(found?'y':'o',found?'있으니까 YES를 출력해요.':`${r}번 상자에 없으면 어디에도 없어요. NO를 출력해요.`);

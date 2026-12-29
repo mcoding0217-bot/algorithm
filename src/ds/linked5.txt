@@ -1,0 +1,37 @@
+NAME: 배열 두 개로 만들기
+VIEW: links
+=== cpp
+#include <iostream>
+using namespace std;
+
+int v[6] = {0, 10, 20, 30, 40};
+int nxt[6] = {1, 2, 3, 4, 0}; @n
+
+int main() {
+    v[5] = 25; @v
+    nxt[5] = nxt[2]; @a
+    nxt[2] = 5; @b
+    nxt[0] = nxt[nxt[0]]; @d
+    int i = nxt[0]; @s
+    while (i != 0) { @w
+        cout << v[i] << " "; @o
+        i = nxt[i]; @m
+    }
+    return 0;
+}
+=== py
+v = [0, 10, 20, 30, 40, 0]
+nxt = [1, 2, 3, 4, 0, 0] @n
+v[5] = 25 @v
+nxt[5] = nxt[2] @a
+nxt[2] = 5 @b
+nxt[0] = nxt[nxt[0]] @d
+i = nxt[0] @s
+while i != 0: @w
+    print(v[i], end=" ") @o
+    i = nxt[i] @m
+=== js
+const v=[0,10,20,30,40,0],nx=[1,2,3,4,0,0],N=[1,2,3,4].map(k=>({k:k+'',v:v[k],c:k-1,t:k+'번'})),X=s.x={N,nx:{},mk:{}};const up=(c1,c2)=>{X.tab=[['v',[...v],c1],['nxt',[...nx],c2]];N.forEach(n=>{n.v=v[n.k];X.nx[n.k]=nx[n.k]?nx[n.k]+'':null});X.head=nx[0]+'';if(!X.walk)X.mk={맨앞:X.head}};
+up();s.at('n','화살표 대신 <b>다음 칸의 번호</b>를 nxt 배열에 적어요. 0번 칸은 맨 앞을 알려 주고, 번호 0은 끝이라는 뜻이에요.');v[5]=25;N.push({k:'5',v:25,c:1.5,r:1,t:'5번'});up(5);delete X.nx[5];X.now='5';s.at('v','5번 칸에 25를 넣어요. 20과 30 사이에 끼울 거예요.');nx[5]=nx[2];up(null,5);X.hot='5';s.at('a','5번의 다음은 2번의 다음이었던 <b>3번</b>이에요.');nx[2]=5;up(null,2);X.hot='2';s.at('b','2번의 다음을 <b>5번</b>으로 바꿔요. 끼웠어요!');
+nx[0]=nx[nx[0]];up(null,0);X.hot='';X.now='2';N[0].off=1;s.at('d','맨 앞을 <b>맨 앞의 다음</b>으로 바꿔요. 10이 빠졌어요.');X.walk=1;let i=nx[0];X.mk={i:i+''};X.now=i+'';s.vars={i};up();s.at('s',`맨 앞인 ${i}번부터 따라가요.`);
+while(i){s.at('w','0이 아니에요. 계속해요.');s.print(v[i]+' ');up(i);s.at('o',`${i}번 칸의 ${eul(v[i])} 출력해요.`);const j=i;i=nx[i];s.vars={i};up(null,j);X.mk=i?{i:i+''}:{};X.now=i+'';s.at('m',i?`nxt[${j}]에 적힌 <b>${i}번</b>으로 가요.`:`nxt[${j}]은 0. 끝이에요.`)}up();s.at('w','i가 0이에요. 모두 출력했어요!');

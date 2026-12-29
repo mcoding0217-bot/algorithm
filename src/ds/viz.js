@@ -2,8 +2,10 @@
 function dsrun(p,inp){const st=[];let id=0;const s={L:[],A:null,on:[],marks:{},vars:{},out:'',gone:null,word:null,wi:-1,x:null,range(n){return Array.from({length:n},(_,i)=>i+1)},
  push(v){this.L.push({v,id:id++});this.gone=null},pop(){return this.gone=this.L.pop().v},shift(){return this.gone=this.L.shift().v},top(){return this.L[this.L.length-1].v},print(t){this.out+=t},
  at(t,h,now=[]){const {L,A,on,marks,vars,out,gone,word,wi,x}=this;st.push(JSON.parse(JSON.stringify({t,h,now,L,A,on,marks,vars,out,gone,word,wi,x})))}};p.run(s,inp);return st}
+const VIEWS={};      // more.js의 그림
 // 그림 그리기: 스택은 접시처럼 위로, 큐는 왼쪽이 맨 앞인 줄로 그려요
 function dsdraw(view,s,old){const seen=new Set((old?old.L:[]).map(x=>x.id)),cls=(x,i)=>`${s.now.includes(i)?'now ':''}${old&&!seen.has(x.id)?'new ':''}`,gone=`<p class="gone">${s.gone==null?'':`꺼낸 것: <b>${s.gone}</b>`}</p>`;
+ if(VIEWS[view])return VIEWS[view](s);
  if(s.x)return netdraw(view,s.x);
  if(view==='stack')return `<div class="pw"><div class="pile" role="img" aria-label="스택, 아래부터: ${s.L.map(x=>x.v).join(', ')||'비어 있음'}">${s.L.map((x,i)=>`<div class="${cls(x,i)}${i===s.L.length-1?'tp':''}">${x.v}</div>`).join('')}</div></div>${gone}`;
  if(view==='queue')return `<div class="lw"><span>← 맨 앞 (나가는 곳)</span><span>맨 뒤 ←</span></div><div class="lane" role="img" aria-label="큐, 앞부터: ${s.L.map(x=>x.v).join(', ')||'비어 있음'}">${s.L.map((x,i)=>`<div class="${cls(x,i)}">${x.v}</div>`).join('')}</div>${gone}`;
@@ -25,7 +27,7 @@ function dssteps(id,P){const el=$(id),q=x=>el.querySelector(x);let p,st,k,tm=nul
  const stop=()=>{clearInterval(tm);tm=null;q('.pl').textContent='저절로 보기'},load=t=>{stop();inp=t;st=dsrun(p,t);k=0;code();draw()},pick=x=>{p=x;el.querySelectorAll('.pk button').forEach((b,i)=>b.setAttribute('aria-pressed',P[i]===p));q('.own').hidden=!p.inp;q('.err').textContent='';q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');q('.own input').hidden=p.inp.includes('\n');q('.own textarea').hidden=!p.inp.includes('\n');box().value=p.inp;load(p.inp||'')};
  el.querySelectorAll('.pk button').forEach((b,i)=>b.onclick=()=>pick(P[i]));q('.pv').onclick=()=>{stop();k--;draw()};q('.nx').onclick=()=>{stop();k++;draw(1)};q('.fs').onclick=()=>{stop();k=0;draw()};
  q('.pl').onclick=()=>{if(tm)return stop();if(k===st.length-1){k=0;draw()}q('.pl').textContent='멈추기';tm=setInterval(()=>{if(k<st.length-1){k++;draw(1)}if(k===st.length-1)stop()},1300)};
- q('.own').onsubmit=e=>{e.preventDefault();const t=box().value.trim(),er=p.check?netcheck(t):'',ok=!er&&(p.check||RegExp(p.ok).test(t));if(er){q('.err').textContent=er;return}q('.err').textContent='';if(!ok){q('.err').textContent=p.ask+' 모양으로 써 주세요.';return}load(t)};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=box().value.trim(),er=p.check==='graph'?netcheck(t):p.check?DSCHECK[p.check](t):'',ok=!er&&(p.check||RegExp(p.ok).test(t));if(er){q('.err').textContent=er;return}q('.err').textContent='';if(!ok){q('.err').textContent=p.ask+' 모양으로 써 주세요.';return}load(t)};
  q('.cp').onclick=async()=>{const b=q('.cp'),t=[...el.querySelectorAll('.ln')].map(x=>x.textContent).join('\n')+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'복사했어요!':'직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
  dslang.on(l=>{L=l;code()});pick(P[0])}
 // 마음대로 넣고 빼 보는 칸. 누른 단추가 어떤 명령인지 함께 보여 줘요

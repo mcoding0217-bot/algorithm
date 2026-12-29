@@ -13,3 +13,8 @@
 .net{display:block;width:100%;max-width:440px;margin:0 auto}.net.g{max-width:360px}.net [data-i]{cursor:pointer;outline-offset:4px}.net [data-i]:hover circle{stroke:#1668c7;stroke-width:5}
 .mat{width:auto}.mat th,.mat td{width:38px;padding:4px 6px;font-size:17px;border:1px solid var(--line)}.mat .has{background:#c9ecd4;font-weight:700}.mat .now{background:var(--goal);font-weight:700}
 .adj .rw{align-items:center;margin-bottom:4px}.adj em{font-style:normal;color:var(--sub)}
+.mt{text-align:center;color:var(--sub);margin:30px 0}
+.ln2 small{font-size:15px}
+.lk{display:flex;flex-wrap:wrap;gap:10px}.lk>div{min-width:92px;border:3px solid #9fbccd;border-radius:12px;overflow:hidden;text-align:center;background:#fff}.lk span{display:block;background:#dcebff;padding:2px 10px;font:700 17px/1.6 Consolas,monospace}.lk b{display:block;padding:6px;font-size:22px}.lk .now{border-color:#1c2b3a}.lk .now b{background:var(--goal)}
+.rg{position:relative;height:34px;border-radius:10px;background:#e6edf2;overflow:hidden;margin-top:12px}.rg i{position:absolute;top:0;bottom:0;background:#7fd19a}
+.dv .ax .bx{margin-top:4px}.dv .ax .bx>div{max-width:84px}

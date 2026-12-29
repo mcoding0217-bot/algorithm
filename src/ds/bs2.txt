@@ -1,0 +1,46 @@
+NAME: 반씩 줄여 찾기 (이진 탐색)
+VIEW: line
+INP: 46
+ASK: 찾을 수 (1부터 99까지)
+OK: ^[1-9]\d?$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[10] = {3, 8, 15, 21, 29, 34, 46, 58, 67, 80};
+    int k, at = -1;
+    cin >> k; @i
+    int lo = 0, hi = 9; @s
+    while (lo <= hi) { @w
+        int mid = (lo + hi) / 2; @m
+        if (a[mid] == k) { @e
+            at = mid; @f
+            break;
+        }
+        if (a[mid] < k) lo = mid + 1; @l
+        else hi = mid - 1; @h
+    }
+    cout << at; @o
+    return 0;
+}
+=== py
+a = [3, 8, 15, 21, 29, 34, 46, 58, 67, 80]
+k = int(input()) @i
+at = -1
+lo, hi = 0, 9 @s
+while lo <= hi: @w
+    mid = (lo + hi) // 2 @m
+    if a[mid] == k: @e
+        at = mid @f
+        break
+    if a[mid] < k:
+        lo = mid + 1 @l
+    else:
+        hi = mid - 1 @h
+print(at) @o
+=== js
+const a=[3,8,15,21,29,34,46,58,67,80],k=+inp,X=s.x={a,lo:0,hi:9,m:{},now:-1};let at=-1,lo=0,hi=9,c=0;s.vars={k};s.at('i',`${eul(k)} 찾아요. 숫자가 <b>작은 것부터 놓여 있어서</b> 반씩 줄일 수 있어요.`);const V=o=>{X.lo=lo;X.hi=hi;X.m={lo,hi,...o};s.vars={k,lo,hi,...o}};V();s.at('s','lo부터 hi까지에서 찾아요. 처음에는 전체예요.');
+while(lo<=hi){X.now=-1;V();s.at('w',`찾을 칸이 ${hi-lo+1}개 남았어요.`);const mid=(lo+hi)>>1;c++;X.now=mid;V({mid});s.at('m',`가운데 칸은 (${lo} + ${hi}) ÷ 2의 몫, <b>${mid}번</b>이에요.`);
+ if(a[mid]===k){s.at('e',`${mid}번 칸은 ${a[mid]}. <b>찾았어요!</b>`);at=mid;s.vars={k,lo,hi,mid,at};s.at('f','몇 번 칸인지 at에 적어요.');break}s.at('e',`${mid}번 칸은 ${a[mid]}. 찾는 수가 아니에요.`);if(a[mid]<k){lo=mid+1;V({mid});s.at('l',`${iga(a[mid])} ${k}보다 작아요. ${mid}번과 <b>그 왼쪽은 볼 필요가 없어요.</b>`)}else{hi=mid-1;V({mid});s.at('h',`${iga(a[mid])} ${k}보다 커요. ${mid}번과 <b>그 오른쪽은 볼 필요가 없어요.</b>`)}}
+if(at<0){X.now=-1;V();s.at('w','lo가 hi보다 커졌어요. 찾을 칸이 없어요.')}s.vars={at};s.print(at);s.at('o',at<0?`없어서 -1을 출력해요. 칸을 <b>${c}번</b>만 보고 알아냈어요.`:`${at}번 칸을 출력해요. 칸을 <b>${c}번</b>만 봤어요.`);

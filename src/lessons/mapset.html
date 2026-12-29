@@ -1,0 +1,61 @@
+TITLE: 맵과 셋
+DESC: 이름표로 값을 찾는 맵과 같은 것을 하나만 담는 셋, 그리고 해시를 움직이는 그림과 C++, 파이썬 소스코드로 배워요.
+LEAD: 맵은 <b>이름표가 붙은 사물함</b>, 셋은 <b>같은 것을 하나만 담는 주머니</b>예요. 처음부터 찾지 않아도 빨리 찾아요.
+<svg viewBox="0 0 320 150" style="display:block;width:100%" role="img" aria-label="apple, banana, grape 이름표가 붙은 사물함에 3, 5, 7이 들어 있어요"><g stroke="#1c2b3a" stroke-width="3"><rect x="10" y="22" width="92" height="106" rx="12" fill="#ffd84d"/><rect x="114" y="22" width="92" height="106" rx="12" fill="#c9ecd4"/><rect x="218" y="22" width="92" height="106" rx="12" fill="#9ecbff"/><g fill="#fff"><rect x="18" y="32" width="76" height="30" rx="7"/><rect x="122" y="32" width="76" height="30" rx="7"/><rect x="226" y="32" width="76" height="30" rx="7"/></g></g><g font-weight="700" fill="#1c2b3a" text-anchor="middle"><g font-size="17"><text x="56" y="53">apple</text><text x="160" y="53">banana</text><text x="264" y="53">grape</text></g><g font-size="34"><text x="56" y="108">3</text><text x="160" y="108">5</text><text x="264" y="108">7</text></g></g></svg>
+<!--body-->
+<section><h2>맵과 셋이 뭐예요?</h2><p>배열은 0번, 1번처럼 <b>번호</b>로 찾아요. 맵은 "apple"처럼 <b>내가 붙인 이름표</b>로 찾아요. 셋은 값은 없고 <b>있는지 없는지</b>만 알려 줘요.</p><!--t
+맵 :: <b>이름표(키)와 값</b>이 짝이에요. 같은 이름표는 하나뿐이에요. 파이썬에서는 <b>딕셔너리</b>라고 해요.
+셋 :: <b>같은 것은 하나만</b> 들어가요. 집합이라는 뜻이에요.
+-->
+<h3>어디에 써요?</h3><ul><li><b>개수 세기:</b> 단어마다 몇 번 나왔는지 세어요.</li><li><b>똑같은 것 없애기:</b> 셋에 넣기만 하면 돼요.</li><li><b>본 적 있나 확인하기:</b> 숫자가 아주 많아도 빨라요.</li></ul></section>
+<section><h2>직접 넣고 찾기</h2><p>이름표와 값을 써서 넣어 보세요. 같은 이름표에 다른 값을 넣으면 어떻게 될까요?</p><div id="p1"></div></section>
+<section><h2>명령어 읽기</h2><div class="btns lang" role="group" aria-label="언어 고르기"><button class="btn b" type="button" data-l="cpp">C++</button><button class="btn b" type="button" data-l="py">파이썬</button></div>
+<div class="onlycpp"><h3>맵</h3><!--t
+map&lt;string, int&gt; m; :: 이름표는 단어, 값은 정수인 빈 맵을 만들어요.
+m["apple"] = 3; :: 이름표 apple에 3을 넣어요. 이미 있으면 값을 바꿔요.
+m["apple"] :: 이름표 apple의 값이에요. 없으면 <b>0을 넣어 새로 만들어요.</b>
+m.count("apple") :: 이름표가 있으면 1, 없으면 0이에요.
+m.erase("apple") :: 이름표와 값을 함께 지워요.
+--><h3>셋</h3><!--t
+set&lt;int&gt; s; :: 정수를 담는 빈 셋을 만들어요.
+s.insert(x) :: x를 넣어요. 이미 있으면 그대로예요.
+s.count(x) :: x가 있으면 1, 없으면 0이에요.
+s.erase(x) :: x를 지워요.
+s.size() :: 서로 다른 것이 몇 개인지 알려 줘요.
+--></div>
+<div class="onlypy"><h3>맵 (딕셔너리)</h3><!--t
+m = {} :: 빈 맵을 만들어요.
+m["apple"] = 3 :: 이름표 apple에 3을 넣어요. 이미 있으면 값을 바꿔요.
+m["apple"] :: 이름표 apple의 값이에요. 없으면 <b>오류</b>가 나요.
+m.get("apple", 0) :: 이름표 apple의 값이에요. 없으면 0을 돌려줘요.
+"apple" in m :: 이름표가 있으면 참이에요.
+del m["apple"] :: 이름표와 값을 함께 지워요.
+--><h3>셋</h3><!--t
+s = set() :: 빈 셋을 만들어요.
+s.add(x) :: x를 넣어요. 이미 있으면 그대로예요.
+x in s :: x가 있으면 참이에요.
+s.remove(x) :: x를 지워요. 없으면 오류가 나요.
+len(s) :: 서로 다른 것이 몇 개인지 알려 줘요.
+--></div>
+<div class="onlycpp note">맵은 <code>#include &lt;map&gt;</code>, 셋은 <code>#include &lt;set&gt;</code>을 써요. C++의 맵과 셋은 이름표가 <b>작은 것부터 저절로 줄을 서요.</b> 단어는 사전 순서예요.</div><div class="onlypy note"><code>{}</code>는 빈 <b>맵</b>이에요. 빈 셋은 꼭 <code>set()</code>으로 만들어요. 맵은 넣은 차례를 기억하지만, 셋은 차례가 정해져 있지 않아요.</div></section>
+<section><h2>움직이는 그림과 소스코드</h2><p>프로그램을 고르고 "다음"을 눌러요. 지금 하는 일이 <b>코드의 노란 줄</b>에 보여요.</p><div id="t1"></div></section>
+<section><h2>해시는 왜 빨라요?</h2><p>값으로 <b>상자 번호를 계산</b>해서 그 상자에 넣어요. 찾을 때도 같은 계산을 하면 어느 상자인지 바로 알아요. 이 방법을 <b>해시</b>라고 해요.</p>
+<pre><code>27 % 5 = 2   → 2번 상자
+31 % 5 = 1   → 1번 상자</code></pre><p>12와 27처럼 번호가 같을 때도 있어요. 이것을 <b>충돌</b>이라고 해요. 같은 상자 안에 나란히 넣어 두고 그 상자만 살펴보면 돼요.</p><!--t
+파이썬의 맵과 셋 :: 해시로 만들어요. 보통 한두 번 만에 찾아요.
+C++의 unordered_map, unordered_set :: 해시로 만들어요. 차례는 정해져 있지 않아요.
+C++의 map, set :: <a href="../tree/">이진 탐색 트리</a>로 만들어요. 100만 개여도 몇십 번이면 찾고, 차례대로 줄을 서 있어요.
+--></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<div class="onlycpp"><h3>있는지 보려다 새로 만드는 것</h3><p><code>if (m["grape"] == 0)</code>이라고 쓰면 grape가 <b>새로 생겨요.</b> 있는지 볼 때는 <code>m.count("grape")</code>를 써요.</p></div>
+<div class="onlypy"><h3>없는 이름표를 꺼내는 것</h3><p>없는 이름표를 <code>m["grape"]</code>로 꺼내면 KeyError라는 오류가 나요. <code>m.get("grape", 0)</code>을 쓰거나 먼저 <code>in</code>으로 확인해요.</p></div>
+<h3>셋에서 개수를 세려는 것</h3><p>셋은 같은 것을 하나만 담아요. 몇 번 나왔는지 세려면 <b>맵</b>을 써요.</p>
+<h3>같은 이름표를 두 번 넣는 것</h3><p>두 개가 되지 않아요. <b>앞의 값이 사라지고</b> 나중 값만 남아요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([
+['맵에서 값을 찾을 때 쓰는 것은?','이름표가 붙은 사물함',['이름표','넣은 시간','값의 크기'],0,'이름표(키)로 값을 바로 찾아요.',null],
+['m["apple"]의 값은?','m["apple"] = 3\nm["banana"] = 5\nm["apple"] = 7',['3','7','10'],1,'같은 이름표에 또 넣으면 나중 값으로 바뀌어요.',null],
+['셋에 들어 있는 것은 모두 몇 개일까요?','4, 2, 4, 4, 9를 셋에 넣어요',['3개','4개','5개'],0,'4는 하나만 들어가서 2, 4, 9가 남아요.',null],
+['단어마다 몇 번 나왔는지 세려면?','개수를 적어 둘 곳이 필요해요',['셋','맵','스택'],1,'단어를 이름표로, 개수를 값으로 써요.',null],
+['5로 나눈 나머지가 상자 번호일 때, 18은 몇 번 상자일까요?','18 % 5',['1번','3번','5번'],1,'18을 5로 나누면 몫이 3, 나머지가 3이에요.',null]],'위의 명령어 표를 다시 보세요.');

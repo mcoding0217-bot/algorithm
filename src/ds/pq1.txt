@@ -1,0 +1,36 @@
+NAME: 작은 수부터 꺼내기
+VIEW: heap
+=== cpp
+#include <iostream>
+#include <queue>
+#include <vector>
+#include <functional>
+using namespace std;
+
+int main() {
+    priority_queue<int, vector<int>, greater<int> > q; @n
+    q.push(30); @a
+    q.push(10); @b
+    q.push(20); @c
+    cout << q.top() << "\n"; @t
+    q.pop(); @p
+    cout << q.top() << "\n"; @u
+    cout << q.size() << "\n"; @z
+    return 0;
+}
+=== py
+import heapq
+
+h = [] @n
+heapq.heappush(h, 30) @a
+heapq.heappush(h, 10) @b
+heapq.heappush(h, 20) @c
+print(h[0]) @t
+heapq.heappop(h) @p
+print(h[0]) @u
+print(len(h)) @z
+=== js
+const X=s.x={h:[],cur:0};s.at('n','빈 우선순위 큐를 만들었어요.');
+[[30,'a'],[10,'b'],[20,'c']].forEach(([v,t])=>{X.cur=hpush(X.h,v)+1;s.at(t,`${eul(v)} 넣었어요. ${v===30?'':v===10?'30보다 작아서 <b>맨 위로</b> 올라갔어요.':'맨 위의 10보다 크니까 아래에 있어요.'}`)});
+X.cur=1;s.print(X.h[0]+'\n');s.at('t',`맨 위의 값 <b>${X.h[0]}</b>을 출력해요. 두 번째로 넣었지만 가장 작아서 맨 위예요.`);s.gone=hpop(X.h);X.cur=0;s.at('p',`${eul(s.gone)} <b>뺐어요.</b> 넣은 차례가 아니라 <b>작은 차례</b>로 나와요.`);s.gone=null;
+X.cur=1;s.print(X.h[0]+'\n');s.at('u',`이제 맨 위는 <b>${X.h[0]}</b>이에요. 저절로 바뀌었어요!`);X.cur=0;s.print(X.h.length+'\n');s.at('z',`남은 개수를 출력해요. <b>${X.h.length}개</b>예요.`);

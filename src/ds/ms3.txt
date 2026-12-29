@@ -1,0 +1,36 @@
+NAME: 셋으로 똑같은 것 없애기
+VIEW: set
+INP: 6\n5 3 5 8 3 1
+ASK: 첫 줄에 개수(1부터 7까지), 다음 줄에 숫자들
+CHECK: nums
+=== cpp
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    set<int> s;
+    int n, x;
+    cin >> n; @i
+    for (int i = 0; i < n; i++) {
+        cin >> x; @k
+        if (s.count(x) == 0) { @q
+            s.insert(x); @a
+            cout << x << " "; @p
+        }
+    }
+    cout << "\n" << s.size(); @z
+    return 0;
+}
+=== py
+s = set()
+n = int(input()) @i
+for x in map(int, input().split()): @k
+    if x not in s: @q
+        s.add(x) @a
+        print(x, end=" ") @p
+print()
+print(len(s)) @z
+=== js
+const A=innums(inp),X=s.x={s:[],cur:null};s.at('i',`숫자가 ${A.length}개 있어요. 셋 s에는 <b>같은 것이 하나만</b> 들어가요.`);for(const x of A){X.cur=null;s.vars={x};s.at('k',`${eul(x)} 봐요.`);const has=X.s.includes(x);if(has)X.cur=x;s.at('q',has?`${eun(x)} 이미 s에 있어요. <b>지나가요.</b>`:`${eun(x)} s에 없어요. 처음 나왔어요!`);if(!has){X.s.push(x);X.cur=x;s.at('a',`s에 ${eul(x)} 넣어요.`);s.print(x+' ');s.at('p',`${eul(x)} 출력해요.`)}}
+X.cur=null;s.vars={};s.print('\n'+X.s.length);s.at('z',`서로 다른 숫자는 모두 <b>${X.s.length}개</b>예요.`);

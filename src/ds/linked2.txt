@@ -1,0 +1,42 @@
+NAME: 가운데에 끼워 넣기
+VIEW: links
+=== cpp
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int v;
+    Node* next;
+};
+
+int main() {
+    Node a, b, c, x;
+    a.v = 10; b.v = 20; c.v = 30;
+    a.next = &b; b.next = &c; c.next = NULL; @n
+    x.v = 15; @x
+    x.next = a.next; @p
+    a.next = &x; @q
+    for (Node* p = &a; p != NULL; p = p->next)
+        cout << p->v << " "; @o
+    return 0;
+}
+=== py
+class Node:
+    def __init__(self, v):
+        self.v = v
+        self.next = None
+
+a, b, c = Node(10), Node(20), Node(30)
+a.next = b
+b.next = c @n
+x = Node(15) @x
+x.next = a.next @p
+a.next = x @q
+p = a
+while p is not None:
+    print(p.v, end=" ") @o
+    p = p.next
+=== js
+const X=s.x={N:[['a',10],['b',20],['c',30]].map(([k,v],c)=>({k,v,c})),nx:{a:'b',b:'c',c:null},head:'a',mk:{}};s.at('n','10 → 20 → 30으로 이어진 리스트예요. 10과 20 사이에 15를 넣고 싶어요.');X.N.push({k:'x',v:15,c:.5,r:1});X.now='x';s.at('x','15가 들어 있는 새 칸 x를 만들었어요.');
+X.nx.x='b';X.hot='x';s.at('p','<b>먼저</b> x의 다음을 a의 다음이었던 b로 정해요.');X.nx.a='x';X.hot='a';s.at('q','<b>그다음</b> a의 다음을 x로 바꿔요. 화살표 두 개만 바꾸면 끝이에요!');X.hot='';
+for(let p='a';p;p=X.nx[p]){const v=X.N.find(n=>n.k===p).v;X.now=p;X.mk={p};s.print(v+' ');s.at('o',`화살표를 따라가며 ${eul(v)} 출력해요.`)}

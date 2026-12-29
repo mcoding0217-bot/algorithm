@@ -1,0 +1,29 @@
+NAME: 명령어로 개수 세기
+VIEW: line
+INP: 5
+ASK: 셀 수 (1부터 99까지)
+OK: ^[1-9]\d?$
+=== cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int a[8] = {1, 3, 3, 5, 5, 5, 8, 9};
+    int k;
+    cin >> k; @i
+    int l = lower_bound(a, a + 8, k) - a; @l
+    int r = upper_bound(a, a + 8, k) - a; @r
+    cout << r - l; @o
+    return 0;
+}
+=== py
+from bisect import bisect_left, bisect_right
+
+a = [1, 3, 3, 5, 5, 5, 8, 9]
+k = int(input()) @i
+l = bisect_left(a, k) @l
+r = bisect_right(a, k) @r
+print(r - l) @o
+=== js
+const a=[1,3,3,5,5,5,8,9],k=+inp,X=s.x={a:[...a,'끝'],lo:0,hi:7,m:{},now:-1,keys:0},f=g=>{const i=a.findIndex(g);return i<0?8:i},l=f(v=>v>=k),r=f(v=>v>k),nm=i=>i===8?'끝(8번)':i+'번 칸';s.vars={k};s.at('i',`${iga(k)} 몇 개 있는지 세어요.`);X.m={l};s.vars={k,l};s.at('l',`${k} <b>이상</b>이 처음 나오는 곳은 ${nm(l)}이에요.`);X.m={l,r};s.vars={k,l,r};s.at('r',`${k}보다 <b>큰</b> 수가 처음 나오는 곳은 ${nm(r)}이에요.`);X.lo=l;X.hi=r-1;s.print(r-l);s.at('o',`${r} - ${l} = <b>${r-l}</b>. ${r>l?`${eun(k)} ${r-l}개 있어요.`:`${eun(k)} 하나도 없어요.`}`);

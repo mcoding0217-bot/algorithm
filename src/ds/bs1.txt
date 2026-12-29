@@ -1,0 +1,35 @@
+NAME: 하나씩 찾기 (순차 탐색)
+VIEW: line
+INP: 46
+ASK: 찾을 수 (1부터 99까지)
+OK: ^[1-9]\d?$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[10] = {3, 8, 15, 21, 29, 34, 46, 58, 67, 80};
+    int k, at = -1;
+    cin >> k; @i
+    for (int i = 0; i < 10; i++) {
+        if (a[i] == k) { @e
+            at = i; @f
+            break;
+        }
+    }
+    cout << at; @o
+    return 0;
+}
+=== py
+a = [3, 8, 15, 21, 29, 34, 46, 58, 67, 80]
+k = int(input()) @i
+at = -1
+for i in range(10):
+    if a[i] == k: @e
+        at = i @f
+        break
+print(at) @o
+=== js
+const a=[3,8,15,21,29,34,46,58,67,80],k=+inp,X=s.x={a,lo:0,hi:9,m:{},now:-1};let at=-1,i;s.vars={k};s.at('i',`${eul(k)} 찾아요. 맨 앞부터 하나씩 볼게요.`);
+for(i=0;i<10;i++){X.now=i;X.lo=i;X.m={i};s.vars={k,i};s.at('e',`${i}번 칸은 ${a[i]}. ${a[i]===k?'<b>찾았어요!</b>':'아니에요. 다음 칸으로 가요.'}`);if(a[i]===k){at=i;s.vars={k,i,at};s.at('f',`몇 번 칸인지 at에 적어요.`);break}}
+s.vars={k,at};if(at<0){X.lo=10;X.now=-1;X.m={}}s.print(at);s.at('o',at<0?'끝까지 봤지만 없어요. 없다는 뜻으로 -1을 출력해요. 10번이나 봤어요.':`${at}번 칸을 출력해요. 칸을 <b>${at+1}번</b> 봤어요.`);

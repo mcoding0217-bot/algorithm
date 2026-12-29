@@ -1,0 +1,49 @@
+NAME: 맨 앞에 계속 넣기
+VIEW: links
+INP: 4\n10 20 30 40
+ASK: 첫 줄에 개수(1부터 5까지), 다음 줄에 숫자들
+CHECK: five
+=== cpp
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int v;
+    Node* next;
+};
+
+int main() {
+    int n, x;
+    cin >> n; @i
+    Node* head = NULL; @h
+    for (int i = 0; i < n; i++) {
+        cin >> x; @k
+        Node* t = new Node;
+        t->v = x; @t
+        t->next = head; @a
+        head = t; @b
+    }
+    for (Node* p = head; p != NULL; p = p->next)
+        cout << p->v << " "; @o
+    return 0;
+}
+=== py
+class Node:
+    def __init__(self, v):
+        self.v = v
+        self.next = None
+
+n = int(input()) @i
+head = None @h
+for x in map(int, input().split()): @k
+    t = Node(x) @t
+    t.next = head @a
+    head = t @b
+p = head
+while p is not None:
+    print(p.v, end=" ") @o
+    p = p.next
+=== js
+const A=innums(inp),n=A.length,X=s.x={N:[],nx:{},head:null,mk:{}};s.at('i',`숫자 ${n}개를 넣을게요.`);s.at('h','head는 <b>맨 앞 칸</b>을 가리켜요. 지금은 아무것도 없어요.');
+A.forEach((x,i)=>{s.vars={x};X.now='';s.at('k',`${eul(x)} 읽었어요.`);const k='t'+i;X.N.push({k,v:x,c:n-1-i,t:''});X.now=k;const old=X.head;X.mk=old?{head:old,t:k}:{t:k};s.at('t',`${eul(x)} 담은 새 칸 t를 만들어요.`);X.nx[k]=old;X.hot=k;s.at('a',old?'t의 다음을 <b>지금의 맨 앞</b>으로 정해요.':'아직 아무것도 없으니 t의 다음은 끝이에요.');X.head=k;X.hot='';X.mk={head:k};s.at('b','이제 <b>t가 맨 앞</b>이에요. head를 옮겨요.')});
+s.vars={};for(let p=X.head;p;p=X.nx[p]){const v=X.N.find(n=>n.k===p).v;X.now=p;s.print(v+' ');s.at('o',`${eul(v)} 출력해요.${p===X.head?' 나중에 넣은 것이 맨 앞에 있어요.':''}`)}

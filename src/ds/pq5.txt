@@ -1,0 +1,47 @@
+NAME: 카드 묶음 합치기
+VIEW: heap
+INP: 4\n10 20 40 30
+ASK: 첫 줄에 묶음의 수(1부터 7까지), 다음 줄에 묶음마다 카드 수
+CHECK: nums
+=== cpp
+#include <iostream>
+#include <queue>
+#include <vector>
+#include <functional>
+using namespace std;
+
+int main() {
+    priority_queue<int, vector<int>, greater<int> > q;
+    int n, x, total = 0;
+    cin >> n; @i
+    for (int i = 0; i < n; i++) {
+        cin >> x;
+        q.push(x); @a
+    }
+    while (q.size() > 1) { @w
+        int a = q.top(); q.pop(); @f
+        int b = q.top(); q.pop(); @g
+        total += a + b; @t
+        q.push(a + b); @p
+    }
+    cout << total; @o
+    return 0;
+}
+=== py
+import heapq
+
+n = int(input()) @i
+h = []
+total = 0
+for x in map(int, input().split()):
+    heapq.heappush(h, x) @a
+while len(h) > 1: @w
+    a = heapq.heappop(h) @f
+    b = heapq.heappop(h) @g
+    total += a + b @t
+    heapq.heappush(h, a + b) @p
+print(total) @o
+=== js
+const A=innums(inp),X=s.x={h:[],cur:0},h=X.h;let total=0;s.at('i',`카드 묶음이 ${A.length}개 있어요. 두 묶음을 합치려면 <b>두 묶음의 카드 수만큼</b> 힘이 들어요. 힘을 가장 적게 들여 하나로 합쳐요.`);for(const x of A){X.cur=hpush(h,x)+1;s.vars={x};s.at('a',`${x}장 묶음을 넣어요.`)}
+while(h.length>1){X.cur=0;s.vars={total};s.gone=null;s.at('w',`묶음이 ${h.length}개예요. <b>가장 작은 두 묶음</b>을 합쳐요.`);const a=hpop(h);s.gone=a;s.vars={total,a};s.at('f',`가장 작은 ${a}장 묶음을 꺼내요.`);const b=hpop(h);s.gone=a+', '+b;s.vars={total,a,b};s.at('g',`그다음으로 작은 ${b}장 묶음을 꺼내요.`);total+=a+b;s.vars={total,a,b};s.at('t',`${a} + ${b} = ${a+b}. 힘을 ${a+b}만큼 써서 모두 <b>${total}</b>이 됐어요.`.replace(/(\d+)<\/b>이 /,(_,v)=>v+'</b>'+iga(v).slice(v.length)+' '));X.cur=hpush(h,a+b)+1;s.gone=null;s.at('p',`합친 ${a+b}장 묶음을 다시 넣어요.`)}
+X.cur=1;s.gone=null;s.vars={total};s.at('w','묶음이 하나만 남았어요.');s.print(total);s.at('o',`가장 적게 든 힘은 <b>${total}</b>!`);

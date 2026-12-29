@@ -1,0 +1,32 @@
+NAME: 맵에 넣고 찾기
+VIEW: map
+=== cpp
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    map<string, int> m; @n
+    m["apple"] = 3; @a
+    m["banana"] = 5; @b
+    m["apple"] = 4; @c
+    cout << m["apple"] << "\n"; @o
+    if (m.count("grape") == 0) @q
+        cout << "NO\n"; @r
+    m.erase("banana"); @d
+    cout << m.size(); @z
+    return 0;
+}
+=== py
+m = {} @n
+m["apple"] = 3 @a
+m["banana"] = 5 @b
+m["apple"] = 4 @c
+print(m["apple"]) @o
+if "grape" not in m: @q
+    print("NO") @r
+del m["banana"] @d
+print(len(m)) @z
+=== js
+const X=s.x={m:[],cur:''},m=X.m;s.at('n','빈 맵 m을 만들었어요. 이름표는 단어, 값은 숫자예요.');m.push(['apple',3]);X.cur='apple';s.at('a','이름표 apple에 3을 넣어요.');m.push(['banana',5]);X.cur='banana';s.at('b','이름표 banana에 5를 넣어요.');m[0][1]=4;X.cur='apple';s.at('c','apple은 이미 있어요. 새로 생기지 않고 <b>값만 4로 바뀌어요.</b>');s.print('4\n');s.at('o','이름표 apple로 값을 <b>바로</b> 찾아 출력해요.');X.cur='';s.at('q','grape라는 이름표가 있는지 물어봐요. <b>없어요.</b>');s.print('NO\n');s.at('r','없으니까 NO를 출력해요.');m.pop();s.at('d','banana를 이름표까지 통째로 지워요.');s.print('1');s.at('z','남은 이름표는 <b>1개</b>예요.');

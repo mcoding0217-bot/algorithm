@@ -1,0 +1,37 @@
+NAME: 가운데 것 빼기
+VIEW: links
+=== cpp
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int v;
+    Node* next;
+};
+
+int main() {
+    Node a, b, c;
+    a.v = 10; b.v = 20; c.v = 30;
+    a.next = &b; b.next = &c; c.next = NULL; @n
+    a.next = a.next->next; @d
+    for (Node* p = &a; p != NULL; p = p->next)
+        cout << p->v << " "; @o
+    return 0;
+}
+=== py
+class Node:
+    def __init__(self, v):
+        self.v = v
+        self.next = None
+
+a, b, c = Node(10), Node(20), Node(30)
+a.next = b
+b.next = c @n
+a.next = a.next.next @d
+p = a
+while p is not None:
+    print(p.v, end=" ") @o
+    p = p.next
+=== js
+const X=s.x={N:[['a',10],['b',20],['c',30]].map(([k,v],c)=>({k,v,c})),nx:{a:'b',b:'c',c:null},head:'a',mk:{}};s.at('n','10 → 20 → 30에서 가운데의 20을 빼고 싶어요.');X.nx.a='c';X.hot='a';X.N[1].off=1;s.at('d','a의 다음을 <b>다음의 다음</b>인 c로 바꿔요. b를 건너뛰어요!');X.hot='';
+for(let p='a';p;p=X.nx[p]){const v=X.N.find(n=>n.k===p).v;X.now=p;X.mk={p};s.print(v+' ');s.at('o',`화살표를 따라가며 ${eul(v)} 출력해요.${v===30?' 20은 나오지 않아요.':''}`)}

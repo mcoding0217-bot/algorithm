@@ -1,0 +1,34 @@
+NAME: 큰 수부터 꺼내기
+VIEW: heap
+=== cpp
+#include <iostream>
+#include <queue>
+using namespace std;
+
+int main() {
+    priority_queue<int> q; @n
+    q.push(10); @a
+    q.push(30); @b
+    q.push(20); @c
+    while (!q.empty()) { @w
+        int x = q.top(); @t
+        q.pop();
+        cout << x << " "; @o
+    }
+    return 0;
+}
+=== py
+import heapq
+
+h = [] @n
+heapq.heappush(h, -10) @a
+heapq.heappush(h, -30) @b
+heapq.heappush(h, -20) @c
+while h: @w
+    x = -heapq.heappop(h) @t
+    print(x, end=" ") @o
+=== js
+const X=s.x={h:[],cur:0};s.at('n','빈 우선순위 큐를 만들었어요. C++은 그냥 만들면 <b>큰 수부터</b> 나와요. 파이썬은 언제나 작은 수부터 나와서 <b>빼기를 붙여</b> 넣어요.');
+[[10,'a'],[30,'b'],[20,'c']].forEach(([v,t])=>{X.cur=hpush(X.h,v,large)+1;s.at(t,`${eul(v)} 넣었어요. ${v===30?'가장 커서 <b>맨 위로</b> 올라갔어요.':''}`)});
+while(X.h.length){X.cur=0;s.gone=null;s.vars={};s.at('w',`${X.h.length}개가 남아 있어요. 계속해요.`);const x=hpop(X.h,large);s.gone=x;s.vars={x};s.at('t',`가장 큰 ${eul(x)} 꺼내요.`);s.print(x+' ');s.at('o',`${eul(x)} 출력해요.`)}
+s.gone=null;s.vars={};s.at('w','비었어요. 큰 수부터 차례대로 나왔어요!');

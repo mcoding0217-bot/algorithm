@@ -1,0 +1,43 @@
+NAME: 답을 찾기 (리본 자르기)
+VIEW: line
+INP: 5
+ASK: 필요한 조각 수 (1부터 23까지)
+OK: ^([1-9]|1\d|2[0-3])$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int k, ans = 0;
+    cin >> k; @i
+    int lo = 1, hi = 10; @s
+    while (lo <= hi) { @w
+        int mid = (lo + hi) / 2; @m
+        int cnt = 8 / mid + 10 / mid + 5 / mid; @c
+        if (cnt >= k) { @q
+            ans = mid; @a
+            lo = mid + 1; @l
+        }
+        else hi = mid - 1; @h
+    }
+    cout << ans; @o
+    return 0;
+}
+=== py
+k = int(input()) @i
+ans = 0
+lo, hi = 1, 10 @s
+while lo <= hi: @w
+    mid = (lo + hi) // 2 @m
+    cnt = 8 // mid + 10 // mid + 5 // mid @c
+    if cnt >= k: @q
+        ans = mid @a
+        lo = mid + 1 @l
+    else:
+        hi = mid - 1 @h
+print(ans) @o
+=== js
+const k=+inp,X=s.x={a:[1,2,3,4,5,6,7,8,9,10],lo:0,hi:9,m:{},now:-1,lab:false};let lo=1,hi=10,ans=0;s.vars={k};s.at('i',`길이가 8, 10, 5인 리본이 있어요. <b>똑같은 길이</b>로 잘라 ${k}조각을 만들려고 해요. 한 조각은 얼마나 길 수 있을까요?`);const V=o=>{X.lo=lo-1;X.hi=hi-1;const {mid}=o||{};X.m={lo:lo-1,hi:hi-1,...(mid?{mid:mid-1}:{})};X.now=mid?mid-1:-1;s.vars={k,lo,hi,ans,...o}};V();s.at('s','답은 1부터 10 중에 있어요. <b>답을 이진 탐색</b>해요!');
+while(lo<=hi){V();s.at('w',`답이 될 수 있는 길이가 ${hi-lo+1}개 남았어요.`);const mid=(lo+hi)>>1;V({mid});s.at('m',`가운데인 길이 <b>${mid}</b>. 이 길이로 잘라 볼까요?`);const p=[8,10,5].map(v=>Math.floor(v/mid)),cnt=p[0]+p[1]+p[2];V({mid,cnt});s.at('c',`리본마다 ${p.join('조각, ')}조각이 나와요. 모두 <b>${cnt}조각</b>이에요.`);
+ if(cnt>=k){s.at('q',`${k}조각이 필요한데 충분해요!`);ans=mid;V({mid,cnt});s.at('a',`길이 ${mid}은 될 수 있어요. ans에 적어 둬요.`.replace(/(\d+)은/,(_,v)=>eun(v)));lo=mid+1;V({mid,cnt});s.at('l','<b>더 길게</b> 자를 수 있는지 오른쪽을 봐요.')}else{s.at('q',`${k}조각이 필요한데 모자라요.`);hi=mid-1;V({mid,cnt});s.at('h','너무 길어요. <b>더 짧게</b> 잘라야 하니 왼쪽을 봐요.')}}
+V();s.at('w','볼 길이가 없어요. 다 찾았어요.');X.lo=X.hi=X.now=ans-1;X.m={ans:ans-1};s.vars={ans};s.print(ans);s.at('o',`가장 긴 길이는 <b>${ans}</b>!`);

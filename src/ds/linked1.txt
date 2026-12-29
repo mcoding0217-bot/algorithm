@@ -1,0 +1,42 @@
+NAME: 잇고 따라가기
+VIEW: links
+=== cpp
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int v;
+    Node* next;
+};
+
+int main() {
+    Node a, b, c;
+    a.v = 10; b.v = 20; c.v = 30; @n
+    a.next = &b; @a
+    b.next = &c; @b
+    c.next = NULL; @c
+    Node* p = &a; @s
+    while (p != NULL) { @w
+        cout << p->v << " "; @o
+        p = p->next; @m
+    }
+    return 0;
+}
+=== py
+class Node:
+    def __init__(self, v):
+        self.v = v
+        self.next = None
+
+a, b, c = Node(10), Node(20), Node(30) @n
+a.next = b @a
+b.next = c @b
+c.next = None @c
+p = a @s
+while p is not None: @w
+    print(p.v, end=" ") @o
+    p = p.next @m
+=== js
+const X=s.x={N:[['a',10],['b',20],['c',30]].map(([k,v],c)=>({k,v,c})),nx:{},head:'a',mk:{}};s.at('n','칸을 3개 만들었어요. 칸 하나에는 <b>값</b>과 <b>다음 칸을 가리키는 자리</b>가 있어요. 이 칸을 노드라고 해요.');
+X.nx.a='b';X.hot='a';s.at('a','a의 다음은 <b>b</b>예요. 화살표가 생겼어요.');X.nx.b='c';X.hot='b';s.at('b','b의 다음은 <b>c</b>예요.');X.nx.c=null;X.hot='c';s.at('c','c의 다음은 없어요. <b>끝</b>이라고 표시해요.');X.hot='';let p='a';X.mk={p};X.now=p;s.at('s','p가 첫 칸 a를 가리켜요. 이제 화살표를 따라가요.');
+while(p){const n=X.N.find(n=>n.k===p);s.at('w','p가 끝이 아니에요. 계속해요.');s.print(n.v+' ');s.at('o',`p가 가리키는 칸의 값 ${eul(n.v)} 출력해요.`);p=X.nx[p];X.mk=p?{p}:{};X.now=p;s.at('m',p?`화살표를 따라 <b>${p}</b>로 가요.`:'화살표를 따라가니 끝이에요.')}s.at('w','p가 끝에 왔어요. 모두 출력했어요!');
