@@ -9,7 +9,7 @@
   - 스택, 큐, 트리, 그래프: 글은 `src/lessons/<이름>.html`, 프로그램은 `src/ds/<이름>.txt`, 그림 도구는 `src/ds/viz.js`와 `net.js`(트리, 그래프), `more.js`(우선순위 큐부터). 고친 뒤 `py src/ds/test.py`로 점검한다
 - `stl/`: STL 메뉴(C++만). `stlvector/`~`stlalgo/` 10개와 `stlcheck1~3/`. 자료구조와 같은 틀이라 글은 `src/lessons/stl*.html`, 프로그램은 `src/ds/*.txt`(묶음은 `load.py`의 `PAGES`). 파이썬 코드는 화면에 안 나오고 점검할 때만 쓴다
 - `method/`: 알고리즘 메뉴. `brute/ greedy/ backtrack/ divide/ dp/ prefix/ twoptr/`와 `methodcheck1~3/`. 자료구조와 같은 틀
-- `contest/`: 대회준비반 메뉴. `dq/ unionfind/ mst/ dijkstra/ segtree/ trie/`와 `contestcheck1~3/`. 자료구조와 같은 틀
+- `contest/`: 대회준비반 메뉴. `dq/ unionfind/ mst/ topo/ dijkstra/ segtree/ trie/`와 `contestcheck1~4/`. 자료구조와 같은 틀
 - 자료구조와 같은 틀인 메뉴를 더 만들 때: `build.py`의 `DSC`, `TOP`, `ABOUT`, `INTROS`, 확인문제 목록과 `src/ds/load.py`의 `PAGES`에 적는다. 점검은 `py src/ds/test.py [수업 이름...]`
 - `sortselect/`~`sortintro/`: 정렬 21가지, `sortuse/`: sort 명령어, `sortcheck1/`: 확인문제 30개
   - 정렬마다 글, C++, 파이썬, 그림의 단계가 `src/sort/<이름>.txt` 한 파일에 있다(형식은 `src/sort/load.py`). 그림 도구는 `src/sort/viz.js`, 묶음과 순서는 `build.py`의 `GROUPS`와 `load.py`의 `ORDER`

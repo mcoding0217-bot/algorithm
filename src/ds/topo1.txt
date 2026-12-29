@@ -1,0 +1,52 @@
+NAME: 할 수 있는 일부터 하기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <queue>
+#include <vector>
+using namespace std;
+
+int main() {
+    int e[7][2] = {{3,1}, {3,6}, {1,4}, {6,4}, {6,2}, {4,5}, {2,5}};
+    vector<int> g[7];
+    int deg[7] = {0};
+    for (int i = 0; i < 7; i++) {
+        g[e[i][0]].push_back(e[i][1]);
+        deg[e[i][1]]++;
+    }
+    queue<int> q; @n
+    for (int i = 1; i <= 6; i++)
+        if (deg[i] == 0) q.push(i); @s
+    while (!q.empty()) {
+        int x = q.front();
+        q.pop(); @p
+        cout << x << " "; @o
+        for (int j = 0; j < (int)g[x].size(); j++) {
+            int y = g[x][j];
+            deg[y]--; @d
+            if (deg[y] == 0) q.push(y); @a
+        }
+    }
+    return 0;
+}
+=== py
+from collections import deque
+e = [[3,1], [3,6], [1,4], [6,4], [6,2], [4,5], [2,5]]
+g = [[] for i in range(7)]
+deg = [0] * 7
+for a, b in e:
+    g[a].append(b)
+    deg[b] += 1
+q = deque() @n
+for i in range(1, 7):
+    if deg[i] == 0:
+        q.append(i) @s
+while q:
+    x = q.popleft() @p
+    print(x, end=" ") @o
+    for y in g[x]:
+        deg[y] -= 1 @d
+        if deg[y] == 0:
+            q.append(y) @a
+=== js
+const T=toposet(TOPE),{deg,g}=T,q=[],a=stl(s,{deg,q}),pic=T.pic(s);pic(0);a('n','화살표는 <b>먼저 할 일 → 나중에 할 일</b>이에요. deg는 <b>먼저 해야 할 일이 몇 개 남았는지</b>예요.');for(let i=1;i<7;i++)if(!deg[i]){q.push(i);a('s',`${i}번은 deg가 0이에요. <b>바로 할 수 있으니</b> 큐에 넣어요.`,{deg:[i],q:[q.length-1]})}while(q.length){const x=q.shift();T.done.push(x);pic(x);s.vars={x};a('p',`큐에서 ${x}번을 꺼냈어요.`,{deg:[x]});s.print(x+' ');a('o',`<b>${x}번 일</b>을 해요.`,{deg:[x]});for(const y of g[x]){deg[y]--;pic(x,[x,y]);s.vars={x,y};a('d',`${x}번이 끝났으니 ${y}번으로 가는 화살표를 지워요. ${y}번에 남은 화살표는 <b>${deg[y]}개</b>.`,{deg:[y]});T.cut(x,y);if(!deg[y]){q.push(y);pic(x);a('a',`${y}번은 이제 <b>할 수 있어요!</b> 큐에 넣어요.`,{deg:[y],q:[q.length-1]})}}}
