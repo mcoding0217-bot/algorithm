@@ -1,0 +1,51 @@
+NAME: 가장 적은 돈으로 모두 잇기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int p[6] = {0, 1, 2, 3, 4, 5};
+
+int root(int x) {
+    if (p[x] == x) return x;
+    return p[x] = root(p[x]);
+}
+
+int main() {
+    int e[7][3] = {{4,1,2}, {2,1,3}, {3,2,3}, {7,2,4}, {5,3,4}, {1,4,5}, {6,3,5}};
+    vector<vector<int> > v;
+    for (int i = 0; i < 7; i++)
+        v.push_back(vector<int>(e[i], e[i] + 3)); @n
+    sort(v.begin(), v.end()); @s
+    int total = 0;
+    for (int i = 0; i < 7; i++) {
+        int x = root(v[i][1]), y = root(v[i][2]); @f
+        if (x == y) continue; @c
+        p[y] = x;
+        total += v[i][0]; @a
+    }
+    cout << total; @o
+    return 0;
+}
+=== py
+p = [0, 1, 2, 3, 4, 5]
+
+def root(x):
+    if p[x] != x:
+        p[x] = root(p[x])
+    return p[x]
+
+v = [[4,1,2], [2,1,3], [3,2,3], [7,2,4], [5,3,4], [1,4,5], [6,3,5]] @n
+v.sort() @s
+total = 0
+for i in range(7):
+    x, y = root(v[i][1]), root(v[i][2]) @f
+    if x == y:
+        continue @c
+    p[y] = x
+    total += v[i][0] @a
+print(total) @o
+=== js
+const p=[0,1,2,3,4,5],v=[[4,1,2],[2,1,3],[3,2,3],[7,2,4],[5,3,4],[1,4,5],[6,3,5]],a=stl(s,{v,p}),X=s.x,rt=x=>p[x]===x?x:p[x]=rt(p[x]);X.graph={n:5,cur:0,e:v.map(e=>e.slice(1)),w:v.map(e=>e[0]),on:[]};a('n','마을 5개를 길로 모두 이어요. 선의 숫자는 길을 놓는 돈이에요. v에는 (돈, 마을, 마을)을 적었어요.');v.sort((a,b)=>a[0]-b[0]);X.graph.e=v.map(e=>e.slice(1));X.graph.w=v.map(e=>e[0]);a('s','<b>싼 길부터</b> 줄을 세웠어요. 그리디예요!');let total=0;v.forEach(([w,q,r],i)=>{const x=rt(q),y=rt(r);X.graph.to=[q,r];s.vars={i,x,y,total};a('f',`${w}원짜리 ${q}-${r} 길이에요. 대장은 ${x}와 ${y}. ${x===y?'<b>벌써 이어져 있어요.</b>':'아직 다른 편이에요.'}`,{v:[i]});if(x===y){a('c','또 놓으면 돈만 들어요. 지나가요.',{v:[i]});return}p[y]=x;total+=w;X.graph.on.push([q,r]);s.vars={i,x,y,total};a('a',`길을 놓아요! 지금까지 <b>${total}원</b>.`,{v:[i],p:[y]})});X.graph.to=null;s.vars={total};s.print(total);a('o',`가장 적은 돈은 <b>${total}원</b>. 초록색 길 4개로 모두 이어졌어요.`);

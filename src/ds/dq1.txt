@@ -1,0 +1,41 @@
+NAME: 앞뒤가 똑같은 말
+VIEW: box
+INP: level
+ASK: 영어 소문자 단어 (8글자까지)
+OK: ^[a-z]{1,8}$
+=== cpp
+#include <iostream>
+#include <deque>
+#include <string>
+using namespace std;
+
+int main() {
+    string w;
+    cin >> w; @i
+    deque<char> d(w.begin(), w.end()); @n
+    bool same = true;
+    while (d.size() > 1) {
+        if (d.front() != d.back()) { @q
+            same = false; @x
+            break;
+        }
+        d.pop_front();
+        d.pop_back(); @p
+    }
+    cout << (same ? "YES" : "NO"); @o
+    return 0;
+}
+=== py
+from collections import deque
+w = input() @i
+d = deque(w) @n
+same = True
+while len(d) > 1:
+    if d[0] != d[-1]: @q
+        same = False @x
+        break
+    d.popleft()
+    d.pop() @p
+print("YES" if same else "NO") @o
+=== js
+const w=inp.trim(),c={},a=stl(s,c);let same=true;a('i',`${w}는 거꾸로 읽어도 똑같을까요?`);const d=c.d=[...w];a('n','글자를 하나씩 덱에 넣었어요. 덱은 <b>양쪽에서</b> 뺄 수 있어요.');while(d.length>1){const e=d.length-1,ok=d[0]===d[e];a('q',`맨 앞은 ${d[0]}, 맨 뒤는 ${d[e]}. ${ok?'<b>같아요.</b>':'<b>달라요!</b>'}`,{d:[0,e]});if(!ok){same=false;a('x','더 볼 필요가 없어요. 그만둬요.');break}d.shift();d.pop();a('p','양쪽에서 하나씩 뺐어요.')}s.print(same?'YES':'NO');a('o',same?'끝까지 모두 같았어요. <b>YES</b>!':'앞뒤가 다른 말이에요. <b>NO</b>.');

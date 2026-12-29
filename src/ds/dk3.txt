@@ -1,0 +1,61 @@
+NAME: 어느 길로 갔는지 알아내기
+VIEW: box
+INP: 5
+ASK: 도착할 곳 (2부터 5까지)
+OK: ^[2-5]$
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int main() {
+    int g[6][6] = {{0}, {0,0,4,1,0,0}, {0,4,0,2,1,0}, {0,1,2,0,6,0},
+                   {0,0,1,6,0,3}, {0,0,0,0,3,0}};
+    int d[6] = {99, 0, 99, 99, 99, 99}, done[6] = {0}, pre[6] = {0};
+    int t;
+    cin >> t; @n
+    for (int k = 0; k < 5; k++) {
+        int x = 0;
+        for (int i = 1; i <= 5; i++)
+            if (!done[i] && d[i] < d[x]) x = i;
+        done[x] = 1;
+        for (int i = 1; i <= 5; i++)
+            if (g[x][i] && d[x] + g[x][i] < d[i]) {
+                d[i] = d[x] + g[x][i];
+                pre[i] = x; @u
+            }
+    }
+    vector<int> path;
+    for (int x = t; x != 0; x = pre[x])
+        path.push_back(x); @b
+    reverse(path.begin(), path.end()); @r
+    for (int i = 0; i < (int)path.size(); i++) cout << path[i] << " "; @o
+    return 0;
+}
+=== py
+g = [[0,0,0,0,0,0], [0,0,4,1,0,0], [0,4,0,2,1,0], [0,1,2,0,6,0],
+     [0,0,1,6,0,3], [0,0,0,0,3,0]]
+d = [99, 0, 99, 99, 99, 99]
+done = [0] * 6
+pre = [0] * 6
+t = int(input()) @n
+for k in range(5):
+    x = 0
+    for i in range(1, 6):
+        if not done[i] and d[i] < d[x]:
+            x = i
+    done[x] = 1
+    for i in range(1, 6):
+        if g[x][i] and d[x] + g[x][i] < d[i]:
+            d[i] = d[x] + g[x][i]
+            pre[i] = x @u
+path = []
+x = t
+while x != 0:
+    path.append(x) @b
+    x = pre[x]
+path.reverse() @r
+print(*path) @o
+=== js
+const E=ROADS,t=+inp,g=Array.from({length:6},()=>Array(6).fill(0));E.forEach(([a,b,w])=>g[a][b]=g[b][a]=w);const d=[99,0,99,99,99,99],done=[0,0,0,0,0,0],pre=[0,0,0,0,0,0],c={d,pre},a=stl(s,c),X=s.x,on=[],pic=(cur,to)=>X.graph={n:5,cur,to,on:[...on],e:E.map(e=>e.slice(0,2)),w:E.map(e=>e[2]),done:[1,2,3,4,5].filter(i=>done[i]),tag:d.map((v,i)=>i?v===99?'?':v:null)};pic(0);s.vars={t};a('n',`1번에서 ${t}번까지 가는 길을 알아내요. pre[i]에는 <b>i번 바로 앞에 어디였는지</b>를 적어요.`);for(let k=0;k<5;k++){let x=0;for(let i=1;i<6;i++)if(!done[i]&&d[i]<d[x])x=i;done[x]=1;for(let i=1;i<6;i++)if(g[x][i]&&d[x]+g[x][i]<d[i]){d[i]=d[x]+g[x][i];pre[i]=x;pic(x,[x,i]);s.vars={t,k,x,i};a('u',`${i}번에 더 짧게(${d[i]}) 가요. <b>${x}번에서 왔다</b>고 적어요.`,{d:[i],pre:[i]})}}const path=c.path=[];for(let x=t;x;x=pre[x]){path.push(x);if(pre[x])on.push([pre[x],x]);pic(x);s.vars={t,x};a('b',x===1?'1번까지 돌아왔어요!':`${x}번을 적고, 바로 앞의 ${pre[x]}번으로 <b>거꾸로</b> 가요.`,{path:[path.length-1],pre:[x]})}path.reverse();pic(0);s.vars={t};a('r','거꾸로 적었으니 뒤집어요.');s.print(path.join(' '));a('o',`가는 길은 <b>${path.join(' → ')}</b>, 거리는 ${d[t]}예요.`);

@@ -1,0 +1,34 @@
+NAME: 대장에게 바로 잇기 (경로 압축)
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int p[7] = {0, 1, 1, 2, 3, 4, 5};
+
+int root(int x) {
+    if (p[x] == x) return x; @r
+    int r = root(p[x]); @d
+    p[x] = r; @c
+    return r;
+}
+
+int main() {
+    root(6); @s
+    for (int i = 1; i <= 6; i++) cout << p[i] << " "; @o
+    return 0;
+}
+=== py
+p = [0, 1, 1, 2, 3, 4, 5]
+
+def root(x):
+    if p[x] == x:
+        return x @r
+    r = root(p[x]) @d
+    p[x] = r @c
+    return r
+
+root(6) @s
+print(*p[1:]) @o
+=== js
+const p=[0,1,1,2,3,4,5],a=stl(s,{p}),X=s.x,pic=(cur=0)=>X.graph={n:6,cur,e:p.map((v,i)=>[i,v]).filter(([i,v])=>i!==v),done:[1]};pic();a('s','한 줄로 길게 이어져 있어요. 6번의 대장을 찾으려면 멀리 올라가야 해요.');const go=x=>{pic(x);s.vars={x};if(p[x]===x){a('r','<b>1번이 대장</b>이에요! 돌아가면서 알려 줘요.',{p:[x]});return x}a('d',`${x}번의 윗사람은 ${p[x]}번. 한 칸 올라가서 물어봐요.`,{p:[x]});const r=go(p[x]),o=p[x];p[x]=r;pic(x);s.vars={x,r};a('c',o===r?`${x}번은 벌써 대장 바로 아래예요.`:`${x}번을 대장 <b>${r}번에 바로</b> 이어요. 다음부터는 한 번에 찾아요.`,{p:[x]});return r};go(6);pic();s.vars={};s.print(p.slice(1).join(' '));a('o','모두 대장 바로 아래가 됐어요!');

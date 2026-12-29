@@ -1,0 +1,69 @@
+NAME: 단어 찾기
+VIEW: box
+INP: do
+ASK: 영어 소문자 (6글자까지)
+OK: ^[a-z]{1,6}$
+=== cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int nx[50][26], cnt = 0;
+bool fin[50];
+
+void add(string w) {
+    int x = 0;
+    for (int i = 0; i < (int)w.size(); i++) {
+        int c = w[i] - 'a';
+        if (nx[x][c] == 0) nx[x][c] = ++cnt;
+        x = nx[x][c];
+    }
+    fin[x] = true;
+}
+
+bool has(string w) {
+    int x = 0;
+    for (int i = 0; i < (int)w.size(); i++) {
+        int c = w[i] - 'a';
+        if (nx[x][c] == 0) return false; @x
+        x = nx[x][c]; @g
+    }
+    return fin[x]; @f
+}
+
+int main() {
+    string w[4] = {"car", "care", "do", "dog"}, t;
+    for (int i = 0; i < 4; i++) add(w[i]);
+    cin >> t; @i
+    cout << (has(t) ? "YES" : "NO"); @o
+    return 0;
+}
+=== py
+nx = [{}]
+fin = [False]
+
+def add(w):
+    x = 0
+    for c in w:
+        if c not in nx[x]:
+            nx.append({})
+            fin.append(False)
+            nx[x][c] = len(nx) - 1
+        x = nx[x][c]
+    fin[x] = True
+
+def has(w):
+    x = 0
+    for c in w:
+        if c not in nx[x]:
+            return False @x
+        x = nx[x][c] @g
+    return fin[x] @f
+
+for w in ["car", "care", "do", "dog"]:
+    add(w)
+t = input() @i
+ans = has(t)
+print("YES" if ans else "NO") @o
+=== js
+const nx=[{}],fin=[false],a=stl(s,{nx,fin},{nx:'trie',fin:'none'}),X=s.x,t=inp.trim();trieadd(nx,fin,['car','care','do','dog']);X.cur=0;X.path=[];a('i',`car, care, do, dog를 넣어 두었어요. <b>${t}</b>를 찾아요.`.replace('</b>를 찾','</b> 단어를 찾'));let x=0,r=null;for(const c of t){if(nx[x][c]==null){s.vars={x};a('x',`아래에 ${c} 칸이 없어요. <b>없는 단어</b>예요.`);r=false;break}X.path.push(x);x=nx[x][c];X.cur=x;s.vars={x};a('g',`${c} 칸으로 내려가요.`)}if(r===null){r=fin[x];s.vars={x};a('f',r?'끝 표시가 있어요. <b>있는 단어</b>예요!':'칸은 있지만 <b>끝 표시가 없어요.</b> 다른 단어의 앞부분일 뿐이에요.')}s.vars={};s.print(r?'YES':'NO');a('o',`답은 <b>${r?'YES':'NO'}</b>.`);

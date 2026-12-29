@@ -1,0 +1,25 @@
+NAME: 나무로 합 만들기
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[8] = {3, 1, 4, 2, 6, 5, 2, 7};
+    int s[16] = {0}; @n
+    for (int i = 0; i < 8; i++) s[i + 8] = a[i]; @c
+    for (int i = 7; i >= 1; i--)
+        s[i] = s[i * 2] + s[i * 2 + 1]; @a
+    cout << s[1]; @o
+    return 0;
+}
+=== py
+a = [3, 1, 4, 2, 6, 5, 2, 7]
+s = [0] * 16 @n
+for i in range(8):
+    s[i + 8] = a[i] @c
+for i in range(7, 0, -1):
+    s[i] = s[i * 2] + s[i * 2 + 1] @a
+print(s[1]) @o
+=== js
+const v=SEGA,S=Array(16).fill(0),a=stl(s,{s:S}),X=s.x;X.tree={cur:0,done:[]};a('n','숫자가 8개 있어요. 칸 16개짜리 나무를 만들어요. 0번 칸은 쓰지 않아요.');v.forEach((x,i)=>{S[i+8]=x;X.tree={cur:i+8,done:[]};s.vars={i};a('c',`맨 아래 ${i+8}번 칸에 ${eul(x)} 넣어요.`,{s:[i+8]})});for(let i=7;i;i--){S[i]=S[i*2]+S[i*2+1];X.tree={cur:i,done:[i*2,i*2+1]};s.vars={i};a('a',`${i}번 칸은 아래 두 칸의 합이에요. ${S[i*2]} + ${S[i*2+1]} = <b>${S[i]}</b>.`,{s:[i]})}X.tree={cur:1,done:[]};s.vars={};s.print(S[1]);a('o',`맨 위에 <b>모두 더한 값 ${S[1]}</b>이 있어요.`,{s:[1]});

@@ -1,0 +1,45 @@
+NAME: 구간의 합 묻기
+VIEW: box
+INP: 2 7
+ASK: 몇 번째부터 몇 번째까지 (1부터 8까지)
+OK: ^(1 [1-8]|2 [2-8]|3 [3-8]|4 [4-8]|5 [5-8]|6 [6-8]|7 [78]|8 8)$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int s[16] = {0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 4, 2, 6, 5, 2, 7};
+    for (int i = 7; i >= 1; i--) s[i] = s[i * 2] + s[i * 2 + 1];
+    int l, r, total = 0;
+    cin >> l >> r;
+    l += 7;
+    r += 7; @i
+    while (l <= r) {
+        if (l % 2 == 1) total += s[l++]; @l
+        if (r % 2 == 0) total += s[r--]; @r
+        l /= 2;
+        r /= 2; @u
+    }
+    cout << total; @o
+    return 0;
+}
+=== py
+s = [0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 4, 2, 6, 5, 2, 7]
+for i in range(7, 0, -1):
+    s[i] = s[i * 2] + s[i * 2 + 1]
+l, r = map(int, input().split())
+total = 0
+l += 7
+r += 7 @i
+while l <= r:
+    if l % 2 == 1:
+        total += s[l]
+        l += 1 @l
+    if r % 2 == 0:
+        total += s[r]
+        r -= 1 @r
+    l //= 2
+    r //= 2 @u
+print(total) @o
+=== js
+const S=[...Array(8).fill(0),...SEGA];for(let i=7;i;i--)S[i]=S[i*2]+S[i*2+1];const [P,Q]=inp.trim().split(/\s+/).map(Number),a=stl(s,{s:S}),X=s.x,used=[];let l=P+7,r=Q+7,total=0;const pic=()=>{X.tree={cur:0,done:[...used],stack:l<=r?[l,r]:[]};s.vars={l,r,total}};pic();a('i',`${P}번째부터 ${Q}번째까지의 합이에요. 맨 아래 ${l}번 칸과 ${r}번 칸에서 시작해요. (보라색)`,{s:[l,r]});while(l<=r){if(l%2){total+=S[l];used.push(l);l++;pic();X.tree.cur=l-1;a('l',`l은 <b>오른쪽 자식</b>이라 부모를 쓰면 왼쪽 것까지 들어가요. ${l-1}번 칸의 ${eul(S[l-1])} 지금 더해요. 합은 <b>${total}</b>.`,{s:[l-1]})}if(r%2===0){total+=S[r];used.push(r);r--;pic();X.tree.cur=r+1;a('r',`r은 <b>왼쪽 자식</b>이라 부모를 쓰면 오른쪽 것까지 들어가요. ${r+1}번 칸의 ${eul(S[r+1])} 지금 더해요. 합은 <b>${total}</b>.`,{s:[r+1]})}l>>=1;r>>=1;pic();a('u',l<=r?`한 층 위로 올라가요. 이제 ${l}번과 ${r}번이에요.`:'l이 r보다 커졌어요. 다 더했어요!')}s.vars={total};s.print(total);a('o',`초록색 <b>${used.length}칸</b>만 더해서 답 <b>${total}</b>을 구했어요.`.replace(`<b>${total}</b>을`,`<b>${total}</b>${eul(total).slice(String(total).length)}`));

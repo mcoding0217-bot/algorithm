@@ -51,6 +51,8 @@ def jpic(k, x):
         while p is not None: r.append(v[p]); p = x["nx"].get(p)
         return [r] + [c[1] for c in x["tab"]] if k == "linked5" else r
     return x["m"] if k in ("ms1", "ms2") else sorted(x["s"]) if k == "ms3" else x["b"] if k == "ms4" else 0
+IN["dq1"] = ["level", "abba", "abca", "a", "ab", "aa", "abcdcba", "abcdefgh", "noon"]
+for k in ("trie2", "trie3"): IN[k] = ["do", "car", "ca", "c", "d", "dog", "dogs", "care", "cared", "cat", "x", "card", "dg"]
 def moments(k, t, names=()):
     rows = iter(t.split("\n")); g = {"input": lambda: next(rows), "print": lambda *a, **b: None}; tr = []
     def f(fr, e, a):
@@ -64,7 +66,7 @@ def moments(k, t, names=()):
 def box(names, g):
     r = {}
     for n in names:
-        try: r[n] = eval(n, dict(g))
+        try: r[n] = eval(n, dict(g)); r[n] = list(r[n]) if type(r[n]).__name__ == "deque" else r[n]
         except (NameError, IndexError): pass
     return r
 def follow(k, t, st):

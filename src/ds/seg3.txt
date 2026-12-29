@@ -1,0 +1,36 @@
+NAME: 숫자 하나 바꾸기
+VIEW: box
+INP: 3 9
+ASK: 몇 번째를(1부터 8까지) 무엇으로(1부터 9까지)
+OK: ^[1-8] [1-9]$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int s[16] = {0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 4, 2, 6, 5, 2, 7};
+    for (int i = 7; i >= 1; i--) s[i] = s[i * 2] + s[i * 2 + 1];
+    int k, v;
+    cin >> k >> v; @i
+    int x = k + 7;
+    s[x] = v; @c
+    while (x > 1) {
+        x /= 2;
+        s[x] = s[x * 2] + s[x * 2 + 1]; @a
+    }
+    cout << s[1]; @o
+    return 0;
+}
+=== py
+s = [0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 4, 2, 6, 5, 2, 7]
+for i in range(7, 0, -1):
+    s[i] = s[i * 2] + s[i * 2 + 1]
+k, v = map(int, input().split()) @i
+x = k + 7
+s[x] = v @c
+while x > 1:
+    x //= 2
+    s[x] = s[x * 2] + s[x * 2 + 1] @a
+print(s[1]) @o
+=== js
+const S=[...Array(8).fill(0),...SEGA];for(let i=7;i;i--)S[i]=S[i*2]+S[i*2+1];const [k,v]=inp.trim().split(/\s+/).map(Number),a=stl(s,{s:S}),X=s.x;X.tree={cur:0,done:[]};s.vars={k,v};a('i',`${k}번째 숫자를 ${ro(v)} 바꿔요. 나무도 함께 고쳐야 해요.`);let x=k+7;S[x]=v;X.tree={cur:x,done:[]};s.vars={k,v,x};a('c',`맨 아래 ${x}번 칸을 ${ro(v)} 바꿨어요.`,{s:[x]});while(x>1){x>>=1;S[x]=S[x*2]+S[x*2+1];X.tree={cur:x,done:[x*2,x*2+1]};s.vars={k,v,x};a('a',`부모인 ${x}번 칸을 다시 더해요. ${S[x*2]} + ${S[x*2+1]} = <b>${S[x]}</b>.`,{s:[x]})}s.print(S[1]);a('o',`위로 <b>세 칸만</b> 고치면 돼요. 이제 모두 더하면 ${eun(S[1])}`.replace(/(\d+)(은|는)$/,'<b>$1</b>이에요.').replace('<b>'+S[1]+'</b>이에요','<b>'+S[1]+'</b>'+(/[0136-8]$/.test(S[1])?'이에요':'예요')),{s:[1]});

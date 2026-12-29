@@ -1,0 +1,52 @@
+NAME: 벽을 가장 적게 부수기 (0-1 BFS)
+VIEW: box
+=== cpp
+#include <iostream>
+#include <deque>
+#include <utility>
+using namespace std;
+
+int main() {
+    int g[3][4] = {{0, 1, 0, 0}, {0, 1, 1, 0}, {1, 0, 1, 0}};
+    int dy[4] = {0, 0, 1, -1}, dx[4] = {1, -1, 0, 0};
+    int dist[3][4];
+    for (int i = 0; i < 12; i++) dist[i / 4][i % 4] = 99;
+    deque<pair<int, int> > d;
+    dist[0][0] = 0;
+    d.push_back(make_pair(0, 0)); @n
+    while (!d.empty()) {
+        int y = d.front().first, x = d.front().second;
+        d.pop_front(); @p
+        for (int k = 0; k < 4; k++) {
+            int a = y + dy[k], b = x + dx[k];
+            if (a < 0 || a > 2 || b < 0 || b > 3) continue;
+            if (dist[y][x] + g[a][b] >= dist[a][b]) continue;
+            dist[a][b] = dist[y][x] + g[a][b];
+            if (g[a][b]) d.push_back(make_pair(a, b)); @b
+            else d.push_front(make_pair(a, b)); @f
+        }
+    }
+    cout << dist[2][3]; @o
+    return 0;
+}
+=== py
+from collections import deque
+g = [[0, 1, 0, 0], [0, 1, 1, 0], [1, 0, 1, 0]]
+dist = [[99] * 4 for i in range(3)]
+dist[0][0] = 0
+d = deque([(0, 0)]) @n
+while d:
+    y, x = d.popleft() @p
+    for a, b in ((y, x + 1), (y, x - 1), (y + 1, x), (y - 1, x)):
+        if a < 0 or a > 2 or b < 0 or b > 3:
+            continue
+        if dist[y][x] + g[a][b] >= dist[a][b]:
+            continue
+        dist[a][b] = dist[y][x] + g[a][b]
+        if g[a][b]:
+            d.append((a, b)) @b
+        else:
+            d.appendleft((a, b)) @f
+print(dist[2][3]) @o
+=== js
+const g=[[0,1,0,0],[0,1,1,0],[1,0,1,0]],dist=g.map(r=>r.map(()=>99)),d=[[0,0]],a=stl(s,{g,dist,d},{g:'grid',dist:'grid'});dist[0][0]=0;a('n','0은 길, 1은 벽이에요. 왼쪽 위에서 오른쪽 아래까지 <b>벽을 가장 적게</b> 부수고 가요. dist는 부순 벽의 수예요.',{d:[0]});while(d.length){const [y,x]=d.shift(),P=[y+','+x];s.vars={y,x};a('p',`맨 앞의 (${y}, ${x})로 가요. 벽을 ${dist[y][x]}개 부수고 왔어요.`,{g:P,dist:P});for(const [p,q] of [[y,x+1],[y,x-1],[y+1,x],[y-1,x]]){if(p<0||p>2||q<0||q>3||dist[y][x]+g[p][q]>=dist[p][q])continue;dist[p][q]=dist[y][x]+g[p][q];const w=g[p][q];w?d.push([p,q]):d.unshift([p,q]);s.vars={y,x,a:p,b:q};a(w?'b':'f',w?`(${p}, ${q})는 벽이라 하나 부숴야 해요. 나중에 가려고 <b>뒤에</b> 넣어요.`:`(${p}, ${q})는 길이에요. 더 부수지 않으니 먼저 가려고 <b>앞에</b> 넣어요.`,{g:[p+','+q],dist:[p+','+q],d:[w?d.length-1:0]})}}s.vars={};s.print(dist[2][3]);a('o',`벽을 <b>${dist[2][3]}개</b>만 부수면 돼요.`,{dist:['2,3']});
