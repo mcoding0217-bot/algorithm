@@ -201,9 +201,18 @@ def sortlesson(k):
         f'<section><h2>이런 점이 달라요</h2><div class="scroll"><table class="fact">{fact}</table></div><p style="margin-top:12px"><a href="../sort/">O(n²)의 뜻과 다른 정렬 보기</a></p></section>'
         '<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section><!--js-->\n'
         f'const CODE={dump(code)};\n{rd("sort/viz.js")}sorter("t1",(s,n,v)=>{{\n{s["js"]}\n}},{{{s["opt"]}}});\nquiz({dump(quiz)},"그림을 다시 보고 골라 보세요.");')
+# 수업 끝의 "문제 풀어 보기": src/ds/problems.txt에 적힌 정올과 백준 문제로 가는 링크
+PROBLEMS = {l.split(" = ")[0]: [x.split(" ", 2) for x in l.split(" = ")[1].split(" / ")] for l in rd("ds/problems.txt").strip().split("\n") if l[0] != "#"}
+def problems(name):
+    out = '<section><h2>문제 풀어 보기</h2><p>배운 것으로 진짜 문제를 풀어 봐요. <b>위에 있는 것부터</b> 풀면 좋아요.</p>'
+    for s, site, url in (("J", "정올", "https://jungol.co.kr/problem/"), ("B", "백준", "https://www.acmicpc.net/problem/")):
+        L = [(n, t) for k, n, t in PROBLEMS[name] if k == s]
+        if L: out += f'<h3>{site}</h3><ul class="pb">' + "".join(f'<li><a href="{url}{n}" target="_blank" rel="noopener"><b>{n}</b> {html.escape(t)}</a></li>' for n, t in L) + "</ul>"
+    return out + '<p style="margin:14px 0 0">새 창으로 열려요. 답을 제출하려면 그 사이트에 로그인해요.</p></section>'
 def lesson(name, text=None):
     head = (text or rd(f"lessons/{name}.html")).split("\n", 3)
     hero, rest = head[3].split("<!--body-->"); body, js = rest.split("<!--js-->")
+    if name in PROBLEMS: body = body.rstrip() + "\n" + problems(name) + "\n"
     # <!--t 다음 줄부터 "코드 :: 뜻"을 쓰면 표가 된다
     tr = lambda l: "<tr><td class=l><code>%s</code></td><td class=l>%s</td></tr>" % tuple(l.split(" :: "))
     body = re.sub(r"<!--t\n(.*?)\n-->", lambda m: '<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr>' + "".join(map(tr, m[1].split("\n"))) + "</table></div>", body, flags=re.S)

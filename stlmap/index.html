@@ -108,6 +108,7 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 .hr{margin:0 0 10px}.hr p{margin:0;font-size:16px;font-weight:700}.hr .bx{margin:2px 0 0}.hr .bx b{height:42px;font-size:20px}
 .fact th{width:1%;white-space:nowrap;text-align:left;font-size:17px;color:var(--ink)}
 .sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;list-style:none;padding:0;margin:8px 0 18px}.sl li{margin:0}.sl a{display:block;height:100%;background:#eef6ff;border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none}.sl a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.sl b{font:400 21px/1.3 Jua,sans-serif}.sl span{display:block;font-size:16px;line-height:1.5;color:var(--sub)}
+.pb{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}.pb a{display:block;height:100%;padding:10px 16px;border-radius:12px;background:var(--cwbg);color:#0d4d98;text-decoration:none}.pb a:hover{text-decoration:underline}.pb b{display:inline-block;min-width:3.4em}
 .dv{min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
 .pile{align-self:center;width:170px;min-height:190px;border:4px solid #9fbccd;border-top:0;border-radius:0 0 16px 16px;padding:8px;display:flex;flex-direction:column-reverse;gap:5px}
 .pile div,.lane div{display:flex;align-items:center;justify-content:center;border-radius:9px;background:#c9ecd4;font-weight:700;font-size:20px;min-height:34px;position:relative}
@@ -152,8 +153,8 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 [hidden]{display:none!important}
 .yes{color:#17703a}.nope{color:#a32c10}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=dcb544c2">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../c/?v=dcb544c2">C언어</a><a href="../cpp/?v=dcb544c2">C++언어</a><a href="../python/?v=dcb544c2">파이썬</a><a href="../pgzero/?v=dcb544c2">파이게임 제로</a><a href="../javascript/?v=dcb544c2">자바스크립트</a><a href="../jsgame/?v=dcb544c2">자바스크립트 게임</a><a href="../data/?v=dcb544c2">자료구조</a><a href="../stl/?v=dcb544c2" aria-current="true">STL</a><a href="../method/?v=dcb544c2">알고리즘</a><a href="../contest/?v=dcb544c2">대회준비반</a><a href="../math/?v=dcb544c2">이산수학</a><a href="../algo/?v=dcb544c2">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="STL 메뉴"><a href="../stlvector/?v=dcb544c2">vector</a><a href="../stlpair/?v=dcb544c2">pair</a><a href="../stliter/?v=dcb544c2">반복자</a><a href="../stlcheck1/?v=dcb544c2" class=ck>확인문제 1</a><a href="../stlstack/?v=dcb544c2">stack과 queue</a><a href="../stldeque/?v=dcb544c2">deque</a><a href="../stlpq/?v=dcb544c2">priority_queue</a><a href="../stlcheck2/?v=dcb544c2" class=ck>확인문제 2</a><a href="../stlset/?v=dcb544c2">set</a><a href="../stlmap/?v=dcb544c2" aria-current="true">map</a><a href="../stlsort/?v=dcb544c2">sort</a><a href="../stlalgo/?v=dcb544c2">algorithm</a><a href="../stlcheck3/?v=dcb544c2" class=ck>확인문제 3</a></nav>
+<a class="brand" href="../?v=861f450c">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=861f450c">C언어</a><a href="../cpp/?v=861f450c">C++언어</a><a href="../python/?v=861f450c">파이썬</a><a href="../pgzero/?v=861f450c">파이게임 제로</a><a href="../javascript/?v=861f450c">자바스크립트</a><a href="../jsgame/?v=861f450c">자바스크립트 게임</a><a href="../data/?v=861f450c">자료구조</a><a href="../stl/?v=861f450c" aria-current="true">STL</a><a href="../method/?v=861f450c">알고리즘</a><a href="../contest/?v=861f450c">대회준비반</a><a href="../math/?v=861f450c">이산수학</a><a href="../algo/?v=861f450c">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="STL 메뉴"><a href="../stlvector/?v=861f450c">vector</a><a href="../stlpair/?v=861f450c">pair</a><a href="../stliter/?v=861f450c">반복자</a><a href="../stlcheck1/?v=861f450c" class=ck>확인문제 1</a><a href="../stlstack/?v=861f450c">stack과 queue</a><a href="../stldeque/?v=861f450c">deque</a><a href="../stlpq/?v=861f450c">priority_queue</a><a href="../stlcheck2/?v=861f450c" class=ck>확인문제 2</a><a href="../stlset/?v=861f450c">set</a><a href="../stlmap/?v=861f450c" aria-current="true">map</a><a href="../stlsort/?v=861f450c">sort</a><a href="../stlalgo/?v=861f450c">algorithm</a><a href="../stlcheck3/?v=861f450c" class=ck>확인문제 3</a></nav>
 <header class="hero"><div><h1>map</h1><p style="margin-top:12px">map은 <b>이름표와 값을 짝지어</b> 담아요. 배열의 칸 번호 자리에 글자도 쓸 수 있어요. 맵이라고 읽어요.</p></div>
 <div class="hv"><div class="hr"><p>이름표</p><div class="bx"><div class="has"><b>ant</b></div><div class="has"><b>cat</b></div><div class="has"><b>dog</b></div></div></div>
 <div class="hr"><p>값</p><div class="bx"><div class="has"><b>1</b></div><div class="has"><b>1</b></div><div class="has"><b>3</b></div></div></div></div></header>
@@ -166,9 +167,9 @@ select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #
 <section id="s6"><h2>6. 틀리기 쉬운 곳</h2>
 <h3>있는지 보려다 새로 만드는 것</h3><p><code>if (m["fox"] == 0)</code>이라고 쓰면 fox가 새로 생겨요. <code>m.count("fox")</code>를 써요.</p>
 <h3>넣은 차례대로 나온다고 생각하는 것</h3><p>이름표가 작은 것부터 나와요. 글자는 사전 순서, 숫자는 작은 수부터예요.</p>
-<h3>값이 큰 순서로 정렬하려는 것</h3><p>map은 이름표로만 줄을 서요. 값으로 줄을 세우려면 <b>(값, 이름표)</b> <a href="../stlpair/?v=dcb544c2">pair</a>를 vector에 옮겨 담아 정렬해요.</p></section>
+<h3>값이 큰 순서로 정렬하려는 것</h3><p>map은 이름표로만 줄을 서요. 값으로 줄을 세우려면 <b>(값, 이름표)</b> <a href="../stlpair/?v=861f450c">pair</a>를 vector에 옮겨 담아 정렬해요.</p></section>
 <section id="s7"><h2>7. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
-<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../stlsort/?v=dcb544c2">sort 배우기</a></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../stlsort/?v=861f450c">sort 배우기</a></div></section>
 </div>
 <script>
 const PY=false,CL=false;
