@@ -1,0 +1,30 @@
+NAME: 욕심이 틀릴 때
+VIEW: box
+INP: 6
+ASK: 만들 돈 (1부터 20까지)
+OK: ^([1-9]|1\d|20)$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int coin[3] = {4, 3, 1};
+    int k, cnt = 0;
+    cin >> k; @i
+    for (int i = 0; i < 3; i++) {
+        cnt += k / coin[i]; @c
+        k = k % coin[i]; @m
+    }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+coin = [4, 3, 1]
+k = int(input()) @i
+cnt = 0
+for i in range(3):
+    cnt += k // coin[i] @c
+    k = k % coin[i] @m
+print(cnt) @o
+=== js
+const coin=[4,3,1],a=stl(s,{coin});let k=+inp,cnt=0;const K=k,D=[0];for(let i=1;i<=k;i++)D.push(1+Math.min(...coin.filter(c=>c<=i).map(c=>D[i-c])));s.vars={k,cnt};a('i',`이 나라의 동전은 4원, 3원, 1원이에요. ${k}원을 만들어요. 이번에도 큰 동전부터 써 볼게요.`);coin.forEach((c,i)=>{const n=Math.floor(k/c);cnt+=n;s.vars={k,cnt};a('c',`${c}원짜리를 ${n}개 써요.`,{coin:[i]});k%=c;s.vars={k,cnt};a('m',`${k}원이 남았어요.`,{coin:[i]})});s.print(cnt);a('o',`${cnt}개가 나왔어요. ${cnt===D[K]?`${K}원은 다행히 이것이 가장 적어요. <b>6원</b>도 해 보세요.`:`그런데 <b>${D[K]}개</b>로도 만들 수 있어요! 욕심쟁이 방법이 <b>틀렸어요.</b>`}`);

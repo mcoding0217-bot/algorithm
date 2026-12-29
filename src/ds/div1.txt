@@ -1,0 +1,37 @@
+NAME: 나누어 가장 큰 수 찾기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int a[8] = {4, 9, 2, 7, 5, 12, 8, 1};
+
+int big(int l, int r) {
+    if (l == r) return a[l]; @o
+    int m = (l + r) / 2; @m
+    int x = big(l, m);
+    int y = big(m + 1, r);
+    return max(x, y); @r
+}
+
+int main() {
+    int ans = big(0, 7); @p
+    cout << ans; @z
+    return 0;
+}
+=== py
+a = [4, 9, 2, 7, 5, 12, 8, 1]
+
+def big(l, r):
+    if l == r:
+        return a[l] @o
+    m = (l + r) // 2 @m
+    x = big(l, m)
+    y = big(m + 1, r)
+    return max(x, y) @r
+
+ans = big(0, 7) @p
+print(ans) @z
+=== js
+const v=[4,9,2,7,5,12,8,1],a=stl(s,{a:v}),X=s.x,rg=(l,r)=>X.off={a:v.map((_,i)=>i<l||i>r?i:-1)};a('p','8개 중에서 가장 큰 수를 찾아요. 반으로 나누어 <b>친구 두 명에게</b> 맡긴다고 생각해요.');const big=(l,r)=>{rg(l,r);if(l===r){s.vars={l,r};a('o',`한 개뿐이에요. 가장 큰 수는 ${v[l]}.`,{a:[l]});return v[l]}const m=(l+r)>>1;s.vars={l,r,m};a('m',`${l}번부터 ${r}번까지를 <b>${l}~${m}번과 ${m+1}~${r}번</b>으로 나눠요.`);const x=big(l,m),y=big(m+1,r);rg(l,r);s.vars={l,r,x,y};a('r',`왼쪽에서 ${x}, 오른쪽에서 ${iga(y)} 왔어요. 더 큰 것은 <b>${Math.max(x,y)}</b>.`,{a:[v.indexOf(Math.max(x,y))]});return Math.max(x,y)};const t=big(0,7);X.off={};s.vars={};s.print(t);a('z',`가장 큰 수는 <b>${t}</b>!`,{a:[v.indexOf(t)]});

@@ -1,0 +1,55 @@
+NAME: 넘으면 그만두기 (가지치기)
+VIEW: box
+INP: 8
+ASK: k (1부터 16까지)
+OK: ^([1-9]|1[0-6])$
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int a[4] = {6, 5, 3, 2};
+int k, cnt = 0;
+vector<int> pick;
+
+void go(int i, int total) {
+    if (total > k) return; @x
+    if (i == 4) { @e
+        if (total == k) cnt++; @c
+        return;
+    }
+    pick.push_back(a[i]);
+    go(i + 1, total + a[i]); @t
+    pick.pop_back();
+    go(i + 1, total); @n
+}
+
+int main() {
+    cin >> k; @i
+    go(0, 0);
+    cout << cnt; @o
+    return 0;
+}
+=== py
+a = [6, 5, 3, 2]
+cnt = 0
+pick = []
+
+def go(i, total):
+    global cnt
+    if total > k:
+        return @x
+    if i == 4: @e
+        if total == k:
+            cnt += 1 @c
+        return
+    pick.append(a[i])
+    go(i + 1, total + a[i]) @t
+    pick.pop()
+    go(i + 1, total) @n
+
+k = int(input()) @i
+go(0, 0)
+print(cnt) @o
+=== js
+const v=[6,5,3,2],k=+inp,pick=[],a=stl(s,{a:v,pick});let cnt=0;s.vars={k};a('i',`몇 개를 골라 더해서 ${eul(k)} 만들어요. 넘으면 <b>더 해 보지 않고</b> 돌아와요.`);const go=(i,total)=>{if(total>k){s.vars={k,i,total,cnt};a('x',`합이 ${total}. ${eul(k)} 넘었어요. 더 골라도 커지기만 하니 <b>그만둬요!</b>`);return}if(i===4){s.vars={k,i,total,cnt};a('e',`끝까지 정했어요. 합은 ${total}. ${total===k?'<b>맞아요!</b>':'아니에요.'}`);if(total===k){cnt++;s.vars={k,cnt};a('c','하나 찾았어요. 1 늘려요.')}return}pick.push(v[i]);s.vars={k,i,total,cnt};a('t',`${eul(v[i])} <b>골라요.</b>`,{a:[i],pick:[pick.length-1]});go(i+1,total+v[i]);pick.pop();s.vars={k,i,total,cnt};a('n',`이번에는 ${eul(v[i])} <b>고르지 않아요.</b>`,{a:[i]});go(i+1,total)};go(0,0);s.vars={k,cnt};s.print(cnt);a('o',`만드는 방법은 <b>${cnt}</b>가지예요.`);

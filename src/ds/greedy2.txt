@@ -1,0 +1,41 @@
+NAME: 놀이기구 가장 많이 타기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <utility>
+#include <vector>
+using namespace std;
+
+int main() {
+    int st[6] = {6, 1, 8, 2, 5, 4}, en[6] = {7, 3, 10, 5, 9, 6};
+    vector<pair<int, int> > v; @n
+    for (int i = 0; i < 6; i++)
+        v.push_back(make_pair(en[i], st[i])); @a
+    sort(v.begin(), v.end()); @s
+    int last = 0, cnt = 0;
+    for (int i = 0; i < 6; i++) {
+        if (v[i].second >= last) { @q
+            last = v[i].first;
+            cnt++; @c
+        }
+    }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+st = [6, 1, 8, 2, 5, 4]
+en = [7, 3, 10, 5, 9, 6]
+v = [] @n
+for i in range(6):
+    v.append((en[i], st[i])) @a
+v.sort() @s
+last = 0
+cnt = 0
+for i in range(6):
+    if v[i][1] >= last: @q
+        last = v[i][0]
+        cnt += 1 @c
+print(cnt) @o
+=== js
+const st=[6,1,8,2,5,4],en=[7,3,10,5,9,6],v=[],a=stl(s,{v}),done=[];a('n','놀이기구 6개를 가장 많이 타려고 해요. 한 번에 하나만 탈 수 있어요.');st.forEach((x,i)=>{v.push([en[i],x]);a('a',`${x}시에 시작해 ${en[i]}시에 끝나요. <b>끝나는 시간을 먼저</b> 묶어요.`,{v:[i]})});v.sort((a,b)=>a[0]-b[0]);a('s','<b>빨리 끝나는 것부터</b> 줄을 세웠어요. 빨리 끝나야 남은 시간이 많아요.');let last=0,cnt=0;v.forEach(([e,b],i)=>{const ok=b>=last;s.vars={last,cnt};a('q',`${b}시에 시작해요. 앞의 것이 ${last}시에 끝나니 ${ok?'<b>탈 수 있어요!</b>':'겹쳐서 못 타요.'}`,{v:[i]});if(ok){last=e;cnt++;done.push(i);s.vars={last,cnt};a('c',`탔어요. ${e}시에 끝나요. 지금까지 ${cnt}개예요.`,{v:[i]})}});s.print(cnt);a('o',`가장 많이 타면 <b>${cnt}개</b>예요.`,{v:done});

@@ -1,0 +1,32 @@
+NAME: 거스름돈 가장 적게 주기
+VIEW: box
+INP: 780
+ASK: 거스름돈 (10원부터 990원까지, 10원씩)
+OK: ^[1-9]\d?0$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int coin[4] = {500, 100, 50, 10};
+    int k, cnt = 0;
+    cin >> k; @i
+    for (int i = 0; i < 4; i++) {
+        int n = k / coin[i]; @n
+        cnt += n; @c
+        k = k % coin[i]; @m
+    }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+coin = [500, 100, 50, 10]
+k = int(input()) @i
+cnt = 0
+for i in range(4):
+    n = k // coin[i] @n
+    cnt += n @c
+    k = k % coin[i] @m
+print(cnt) @o
+=== js
+const coin=[500,100,50,10],a=stl(s,{coin});let k=+inp,cnt=0;s.vars={k,cnt};a('i',`${k}원을 동전으로 거슬러 줘요. 동전 수를 가장 적게 하려면 <b>큰 동전부터</b> 써요.`);coin.forEach((c,i)=>{const n=Math.floor(k/c);s.vars={k,cnt,n};a('n',`${k}원에 ${c}원짜리는 <b>${n}개</b> 들어가요.`,{coin:[i]});cnt+=n;s.vars={k,cnt,n};a('c',`동전은 모두 ${cnt}개가 됐어요.`,{coin:[i]});k%=c;s.vars={k,cnt,n};a('m',`이제 <b>${k}원</b>이 남았어요.`,{coin:[i]})});s.vars={cnt};s.print(cnt);a('o',`동전 <b>${cnt}개</b>면 돼요.`);

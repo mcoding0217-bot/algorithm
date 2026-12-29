@@ -1,0 +1,57 @@
+NAME: 퀸 4개 놓기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+int col[4] = {-1, -1, -1, -1};
+
+bool ok(int r, int c) {
+    for (int i = 0; i < r; i++)
+        if (col[i] == c || abs(col[i] - c) == r - i) return false;
+    return true;
+}
+
+bool put(int r) {
+    if (r == 4) return true; @e
+    for (int c = 0; c < 4; c++) {
+        if (!ok(r, c)) continue; @q
+        col[r] = c; @p
+        if (put(r + 1)) return true;
+        col[r] = -1; @b
+    }
+    return false; @f
+}
+
+int main() {
+    put(0);
+    for (int i = 0; i < 4; i++) cout << col[i] << " "; @o
+    return 0;
+}
+=== py
+col = [-1, -1, -1, -1]
+
+def ok(r, c):
+    for i in range(r):
+        if col[i] == c or abs(col[i] - c) == r - i:
+            return False
+    return True
+
+def put(r):
+    if r == 4:
+        return True @e
+    for c in range(4):
+        if not ok(r, c): @q
+            continue
+        col[r] = c @p
+        if put(r + 1):
+            return True
+        col[r] = -1 @b
+    return False @f
+
+put(0)
+print(*col) @o
+=== js
+const col=[-1,-1,-1,-1],c={'~체스판':[],col},a=stl(s,c,{'~체스판':'grid'}),bd=()=>c['~체스판']=col.map(x=>[0,1,2,3].map(j=>j===x?'Q':'')),ok=(r,x)=>col.slice(0,r).every((v,i)=>v!==x&&Math.abs(v-x)!==r-i),N={get(){return 0}};
+const put=r=>{bd();if(r===4){s.vars={r};a('e','네 줄에 모두 놓았어요! 찾았어요.');return true}for(let x=0;x<4;x++){bd();s.vars={r,c:x};const g=ok(r,x);a('q',`${r}번 줄의 ${x}번 칸에 놓을 수 있을까요? ${g?'<b>괜찮아요.</b>':'다른 퀸이 <b>공격해요.</b> 못 놓아요.'}`,{'~체스판':[r+','+x]});if(!g)continue;col[r]=x;bd();a('p','퀸을 놓고 다음 줄로 가요.',{'~체스판':[r+','+x],col:[r]});if(put(r+1))return true;col[r]=-1;bd();s.vars={r,c:x};a('b',`막혔으니 ${r}번 줄의 퀸을 <b>도로 치워요.</b> 다음 칸에 놓아 봐요.`,{'~체스판':[r+','+x],col:[r]})}s.vars={r};a('f',`${r}번 줄에는 놓을 곳이 없어요. <b>앞 줄로 돌아가요.</b>`);return false};put(0);s.vars={};s.print(col.join(' '));a('o','줄마다 몇 번 칸에 놓았는지 출력해요.');

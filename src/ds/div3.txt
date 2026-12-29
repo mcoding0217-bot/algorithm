@@ -1,0 +1,36 @@
+NAME: 하노이 탑 옮기기
+VIEW: box
+INP: 3
+ASK: 원판의 수 (1부터 4까지)
+OK: ^[1-4]$
+=== cpp
+#include <iostream>
+using namespace std;
+
+void go(int n, int a, int b) {
+    if (n == 0) return;
+    int c = 6 - a - b;
+    go(n - 1, a, c);
+    cout << a << " " << b << "\n"; @o
+    go(n - 1, c, b);
+}
+
+int main() {
+    int n;
+    cin >> n; @i
+    go(n, 1, 3); @s
+    return 0;
+}
+=== py
+def go(n, a, b):
+    if n == 0:
+        return
+    c = 6 - a - b
+    go(n - 1, a, c)
+    print(a, b) @o
+    go(n - 1, c, b)
+
+n = int(input()) @i
+go(n, 1, 3) @s
+=== js
+const K=+inp,P=[0,1,2].map(()=>[]),c={},nm=i=>`~${i}번 기둥 (오른쪽이 위)`;for(let i=K;i;i--)P[0].push(i);[1,2,3].forEach(i=>c[nm(i)]=P[i-1]);const a=stl(s,c);s.vars={n:K};a('i',`원판이 ${K}개예요. 숫자가 클수록 큰 원판이에요. <b>작은 것 위에 큰 것을 놓을 수 없어요.</b>`);a('s','1번 기둥의 것을 모두 3번 기둥으로 옮겨요. 위의 것들을 먼저 치우고, 맨 아래를 옮기고, 다시 올려요.');let t=0;const go=(n,x,y)=>{if(!n)return;const z=6-x-y;go(n-1,x,z);P[y-1].push(P[x-1].pop());s.vars={n,a:x,b:y,c:z};s.print(x+' '+y+'\n');t++;a('o',`${t}번째: <b>${n}번 원판</b>을 ${x}번에서 ${y}번 기둥으로 옮겨요.${t===2**K-1?' 다 옮겼어요!':''}`,{[nm(y)]:[P[y-1].length-1]});go(n-1,z,y)};go(K,1,3);

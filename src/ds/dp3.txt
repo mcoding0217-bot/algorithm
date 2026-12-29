@@ -1,0 +1,23 @@
+NAME: 숫자 삼각형
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int t[4][4] = {{7}, {3, 8}, {8, 1, 0}, {2, 7, 4, 4}}; @n
+    for (int i = 2; i >= 0; i--)
+        for (int j = 0; j <= i; j++)
+            t[i][j] += max(t[i + 1][j], t[i + 1][j + 1]); @a
+    cout << t[0][0]; @o
+    return 0;
+}
+=== py
+t = [[7], [3, 8], [8, 1, 0], [2, 7, 4, 4]] @n
+for i in range(2, -1, -1):
+    for j in range(i + 1):
+        t[i][j] += max(t[i + 1][j], t[i + 1][j + 1]) @a
+print(t[0][0]) @o
+=== js
+const t=[[7],[3,8],[8,1,0],[2,7,4,4]],a=stl(s,{t},{t:'grid'}),X=s.x;a('n','맨 위에서 바로 아래나 오른쪽 아래로만 내려가요. 지나간 수의 합을 <b>가장 크게</b> 만들어요. 아래 줄부터 거꾸로 계산할게요.');for(let i=2;i>=0;i--)for(let j=0;j<=i;j++){const o=t[i][j],p=t[i+1][j],q=t[i+1][j+1];t[i][j]+=Math.max(p,q);X.hi={t:[(i+1)+','+j,(i+1)+','+(j+1)]};s.vars={i,j};a('a',`여기서 내려가면 ${p} 또는 ${q}. 더 큰 쪽을 더해요. ${o} + ${Math.max(p,q)} = <b>${t[i][j]}</b>.`,{t:[i+','+j]})}X.hi={};s.vars={};s.print(t[0][0]);a('o',`맨 위에 답이 모였어요. 가장 큰 합은 <b>${t[0][0]}</b>.`,{t:['0,0']});

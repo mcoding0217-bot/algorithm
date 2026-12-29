@@ -1,0 +1,30 @@
+NAME: 닭과 토끼는 몇 마리?
+VIEW: box
+INP: 14
+ASK: 다리의 수 (10부터 20까지)
+OK: ^(1\d|20)$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int k, ans = -1;
+    cin >> k; @i
+    for (int hen = 0; hen <= 5; hen++) {
+        int rabbit = 5 - hen; @r
+        if (hen * 2 + rabbit * 4 == k) @q
+            ans = hen; @a
+    }
+    cout << ans; @o
+    return 0;
+}
+=== py
+k = int(input()) @i
+ans = -1
+for hen in range(6):
+    rabbit = 5 - hen @r
+    if hen * 2 + rabbit * 4 == k: @q
+        ans = hen @a
+print(ans) @o
+=== js
+const k=+inp,c={'~닭과 토끼':[]},a=stl(s,c);let ans=-1;s.vars={k};a('i',`닭과 토끼가 모두 5마리이고, 다리는 ${k}개예요. 닭은 몇 마리일까요?`);for(let hen=0;hen<=5;hen++){const rabbit=5-hen;c['~닭과 토끼']=[...Array(hen).fill('닭'),...Array(rabbit).fill('토끼')];s.vars={k,hen,rabbit};a('r',`닭이 ${hen}마리라면 토끼는 5 - ${hen} = ${rabbit}마리예요.`);const t=hen*2+rabbit*4;a('q',`다리는 ${hen} × 2 + ${rabbit} × 4 = <b>${t}개</b>. ${t===k?'<b>맞아요!</b>':'아니에요. 다음으로 가요.'}`);if(t===k){ans=hen;s.vars={k,hen,rabbit,ans};a('a','답을 적어 둬요.')}}s.vars={k,ans};s.print(ans);a('o',ans<0?'모두 해 봤지만 맞는 것이 없어요. -1을 출력해요.':`닭은 <b>${ans}마리</b>예요.`);

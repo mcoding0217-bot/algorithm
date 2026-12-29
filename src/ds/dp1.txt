@@ -1,0 +1,27 @@
+NAME: 계단 오르기
+VIEW: box
+INP: 6
+ASK: 계단의 수 (1부터 12까지)
+OK: ^([1-9]|1[0-2])$
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    vector<int> d(2, 1); @n
+    for (int i = 2; i <= n; i++)
+        d.push_back(d[i - 1] + d[i - 2]); @a
+    cout << d[n]; @o
+    return 0;
+}
+=== py
+n = int(input()) @i
+d = [1, 1] @n
+for i in range(2, n + 1):
+    d.append(d[i - 1] + d[i - 2]) @a
+print(d[n]) @o
+=== js
+const n=+inp,c={},a=stl(s,c);s.vars={n};a('i',`한 번에 1칸이나 2칸을 올라요. ${n}칸을 오르는 방법은 몇 가지일까요?`);const d=c.d=[1,1];a('n','d[i]는 i칸을 오르는 방법의 수예요. 0칸과 1칸은 <b>1가지</b>예요.',{d:[0,1]});for(let i=2;i<=n;i++){d.push(d[i-1]+d[i-2]);s.vars={n,i};a('a',`${i}칸에는 ${i-1}칸에서 1칸, 또는 ${i-2}칸에서 2칸 올라와요. ${d[i-1]} + ${d[i-2]} = <b>${d[i]}</b>.`,{d:[i]})}s.vars={n};s.print(d[n]);a('o',`답은 <b>${d[n]}가지</b>예요.`,{d:[n]});

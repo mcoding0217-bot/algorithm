@@ -8,6 +8,8 @@ PAGES = {"stack": ["stack1", "stack2", "stack3", "stack4"], "queue": ["queue1", 
          "bsearch": ["bs1", "bs2", "bs3", "bs4", "bs5"], "mapset": ["ms1", "ms2", "ms3", "ms4"]}
 PAGES.update({"stlvector": ["vec1", "vec2", "vec3", "vec4"], "stlpair": ["pair1", "pair2"], "stliter": ["iter1", "iter2"], "stlstack": ["sstk1", "sstk2"], "stldeque": ["sdq1", "sdq2"], "stlpq": ["spq1", "spq2", "spq3"],
               "stlset": ["sset1", "sset2", "sset3"], "stlmap": ["smap1", "smap2"], "stlsort": ["ssort1", "ssort2", "ssort3"], "stlalgo": ["salg1", "salg2", "salg3"]})
+PAGES.update({"brute": ["brute1", "brute2", "brute3"], "greedy": ["greedy1", "greedy2", "greedy3"], "backtrack": ["back1", "back2", "back3"], "divide": ["div1", "div2", "div3"],
+              "dp": ["dp1", "dp2", "dp3", "dp4", "dp5"], "prefix": ["pre1", "pre2", "pre3"], "twoptr": ["two1", "two2", "two3"]})
 MORE = [k for k in PAGES if k not in ("stack", "queue", "tree", "graph")]      # 그림 도구 more.js도 쓰는 수업
 ONLY = [k for k in PAGES if k[:3] == "stl"]      # C++만 보여 주는 수업. 파이썬 코드는 점검할 때만 쓴다
 def tags(code):

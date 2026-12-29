@@ -1,0 +1,38 @@
+NAME: 동전 가장 적게 쓰기
+VIEW: box
+INP: 6
+ASK: 만들 돈 (1부터 12까지)
+OK: ^([1-9]|1[0-2])$
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int coin[3] = {1, 3, 4};
+    int k;
+    cin >> k; @i
+    vector<int> d(1, 0); @n
+    for (int i = 1; i <= k; i++) {
+        int best = 999; @s
+        for (int j = 0; j < 3; j++)
+            if (i >= coin[j] && d[i - coin[j]] + 1 < best)
+                best = d[i - coin[j]] + 1; @b
+        d.push_back(best); @a
+    }
+    cout << d[k]; @o
+    return 0;
+}
+=== py
+coin = [1, 3, 4]
+k = int(input()) @i
+d = [0] @n
+for i in range(1, k + 1):
+    best = 999 @s
+    for j in range(3):
+        if i >= coin[j] and d[i - coin[j]] + 1 < best:
+            best = d[i - coin[j]] + 1 @b
+    d.append(best) @a
+print(d[k]) @o
+=== js
+const coin=[1,3,4],k=+inp,c={coin},a=stl(s,c);s.vars={k};a('i',`1원, 3원, 4원 동전으로 ${k}원을 만들어요. 동전을 가장 적게 쓰고 싶어요.`);const d=c.d=[0];a('n','d[i]는 i원을 만드는 가장 적은 동전 수예요. 0원은 0개예요.',{d:[0]});for(let i=1;i<=k;i++){let best=999;s.vars={k,i,best};a('s',`<b>${i}원</b>을 만들어요. 마지막에 어떤 동전을 썼을지 하나씩 생각해요.`);coin.forEach((x,j)=>{if(i>=x&&d[i-x]+1<best){best=d[i-x]+1;s.vars={k,i,j,best};a('b',`마지막이 ${x}원이면 ${i-x}원의 답 ${d[i-x]}개에 하나를 더해 <b>${best}개</b>예요. 지금까지 가장 적어요.`,{coin:[j],d:[i-x]})}});d.push(best);s.vars={k,i,best};a('a',`d[${i}]에 ${eul(best)} 적어요.`,{d:[i]})}s.vars={k};s.print(d[k]);a('o',`${k}원은 동전 <b>${d[k]}개</b>면 돼요.`,{d:[k]});

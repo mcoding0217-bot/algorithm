@@ -31,7 +31,7 @@ for k in ("bs1", "bs2", "bs3", "bs4", "ms4"): IN[k] = [str(i) for i in range(1, 
 IN["bs5"] = [str(i) for i in range(1, 24)]
 for k in NEW:      # 따로 정하지 않은 것은 입력 검사 모양에 맞춰 만든다
     if IN[k] == [""] and S[k]["INP"]:
-        c = S[k].get("CHECK"); IN[k] = [S[k]["INP"]] + ([nums(n, h) for n in range(1, 8) for h in (5, 99)] if c == "nums" else [f"{n}\n" + " ".join(R.choice(("a", "bee", "ant", "dog", "tiger")) for _ in range(n)) for n in range(1, 9)] if c == "words" else [str(i) for i in range(100) if re.search(S[k]["OK"], str(i))])
+        c = S[k].get("CHECK"); IN[k] = [S[k]["INP"]] + ([nums(n, h) for n in range(1, 8) for h in (5, 99)] if c == "nums" else [f"{n}\n" + " ".join(R.choice(("a", "bee", "ant", "dog", "tiger")) for _ in range(n)) for n in range(1, 9)] if c == "words" else [t for t in [*map(str, range(1000)), *(f"{a} {b}" for a in range(1, 10) for b in range(1, 10))] if re.search(S[k]["OK"], t)])
 def walk(p):
     r = []
     while p is not None and len(r) < 20: r.append(p.v); p = p.next
@@ -55,7 +55,7 @@ def moments(k, t, names=()):
     rows = iter(t.split("\n")); g = {"input": lambda: next(rows), "print": lambda *a, **b: None}; tr = []
     def f(fr, e, a):
         if fr.f_code.co_filename != "<ds>": return None
-        if fr.f_code.co_name == "<module>": tr.append((json.loads(json.dumps(box(names, g) if names else pic(k, g))), {a: b for a, b in g.items() if type(b) in (int, str)}))
+        if fr.f_code.co_name[0] != "_": tr.append((json.loads(json.dumps(box(names, g) if names else pic(k, g))), {a: b for a, b in {**g, **fr.f_locals}.items() if type(b) in (int, str)}))
         return f
     c = compile(S[k]["py"], "<ds>", "exec"); sys.settrace(f)
     try: exec(c, g)
@@ -68,16 +68,16 @@ def box(names, g):
         except (NameError, IndexError): pass
     return r
 def follow(k, t, st):
-    bx = S[k]["VIEW"] == "box"; tr = moments(k, t, sorted({n for s in st for n in s["x"]["c"]}) if bx else ()); i = 0
+    bx = S[k]["VIEW"] == "box"; tr = moments(k, t, sorted({n for s in st for n in s["x"]["c"] if n[0] != "~"}) if bx else ()); i = 0
     for s in st:
         if s["t"] not in S[k]["cppat"] or s["t"] not in S[k]["pyat"] or re.search(r"undefined|NaN|null|\(으\)", s["h"]): return f"{k} {s['t']} {s['h']}"
-        w = s["x"]["c"] if bx else jpic(k, s["x"]); j = i
+        w = {n: v for n, v in s["x"]["c"].items() if n[0] != "~"} if bx else jpic(k, s["x"]); j = i
         if bx: s["vars"].update({a: v for m in s["x"]["mk"].values() for a, v in m.items()})
         while j < len(tr) and not ((tr[j][0] == w or bx and all(tr[j][0].get(n, [] if v == [] else None) == v for n, v in w.items()) or not w and tr[j][0] is None) and all(tr[j][1].get(a) == v for a, v in s["vars"].items())): j += 1
         if j == len(tr): return f"{k} {t!r} [{s['t']}] {w} {s['vars']}가 코드에 없음"
         i = j
 def py(k, t):
-    out = []; tr = []; ln = []; rows = iter(t.split("\n")); conv = lambda v: WATCH[k][1](v, 0) if k in WATCH else list(v); tag = {}; [tag.setdefault(i, []).append(a) for a, i in S[k]["pyat"].items()]; g = {"input": lambda: next(rows), "print": lambda *a, end="\n": out.append(" ".join(map(str, a)) + end)}; name = WATCH[k][0] if k in WATCH else "s" if k[0] == "s" else "q"
+    out = []; tr = []; ln = []; rows = iter(t.split("\n")); conv = lambda v: WATCH[k][1](v, 0) if k in WATCH else list(v); tag = {}; [tag.setdefault(i, []).append(a) for a, i in S[k]["pyat"].items()]; g = {"input": lambda: next(rows), "print": lambda *a, end="\n", sep=" ": out.append(sep.join(map(str, a)) + end)}; name = WATCH[k][0] if k in WATCH else "s" if k[0] == "s" else "q"
     def f(fr, e, a):
         if fr.f_code.co_filename != "<ds>": return None
         v = g.get(name)

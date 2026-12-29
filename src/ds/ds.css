@@ -20,3 +20,10 @@
 .dv .ax .bx{margin-top:4px}.dv .ax .bx>div{max-width:84px}
 .ax .rw.stl>span{min-width:46px}.ax .rw.stl small{min-height:1.4em;font-size:15px}.itm{color:var(--cw);font-weight:700}
 .ctl .ix,.ctl .v,.ctl .k{height:auto;font:inherit;padding:8px 12px}
+.mat.gr td{height:38px;text-align:center;min-width:34px}
+.sq{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:44px;border:2px solid #9fbccd;border-radius:10px;background:#fff;color:var(--ink);font:700 19px/1 "Gowun Dodum","Malgun Gothic",sans-serif;padding:0 4px}button.sq{cursor:pointer}button.sq:hover{border-color:var(--cw)}.sq.on{background:var(--goal)}.sq.can{background:#c9ecd4}.sq:disabled{cursor:default}.sq.coin{border-radius:50%;width:58px;height:58px;background:#fff0b3}.sq.big2{width:58px;height:62px;font-size:30px}
+.pg .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.qb{display:grid;grid-template-columns:repeat(var(--n),1fr);max-width:320px;margin:12px 0;border:3px solid #1c2b3a;border-radius:8px;overflow:hidden}.qb .sq{border:0;border-radius:0;aspect-ratio:1;min-width:0;font-size:30px;background:#fff}.qb .dk{background:#dcebff}.qb .on{background:var(--goal)}.qb .x{background:#ffc9b8;color:#a32c10}.qb .sq:focus-visible{outline-offset:-4px}
+.hn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:12px 0}.hn button{border:3px solid #cfe3fa;border-radius:14px;background:#fff;color:var(--ink);font:700 17px/1.8 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer;padding:8px 6px 2px}.hn .on{border-color:var(--cw)}.pole{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;height:128px;border-bottom:5px solid #9fbccd;background:linear-gradient(#cfdde6,#cfdde6) center bottom/6px 100% no-repeat}.pole i{font-style:normal;line-height:27px;border-radius:8px;border:2px solid #1c2b3a;max-width:100%;box-sizing:border-box}
+.ti{margin:12px 0}.ti>div{display:flex;justify-content:center;gap:8px;margin-bottom:8px}.ti .sq{width:52px;height:46px}
+.pf{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:500px;margin:6px 0}.pf .sq{min-width:0}

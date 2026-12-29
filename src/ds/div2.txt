@@ -1,0 +1,36 @@
+NAME: 빠른 거듭제곱
+VIEW: box
+INP: 13
+ASK: n (1부터 30까지)
+OK: ^([1-9]|[12]\d|30)$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int power(int n) {
+    if (n == 0) return 1; @z
+    int h = power(n / 2); @h
+    if (n % 2 == 0) return h * h; @e
+    return h * h * 2; @d
+}
+
+int main() {
+    int n;
+    cin >> n; @i
+    cout << power(n); @o
+    return 0;
+}
+=== py
+def power(n):
+    if n == 0:
+        return 1 @z
+    h = power(n // 2) @h
+    if n % 2 == 0:
+        return h * h @e
+    return h * h * 2 @d
+
+n = int(input()) @i
+ans = power(n)
+print(ans) @o
+=== js
+const K=+inp,c={'~부른 함수':[]},a=stl(s,c),f=c['~부른 함수'];s.vars={n:K};a('i',`2를 ${K}번 곱한 값을 구해요. 하나씩 곱하지 않고 <b>반을 구해서 두 번</b> 써요.`);let mul=0;const pw=n=>{f.push(`power(${n})`);s.vars={n};if(!n){a('z','0번 곱하면 1이에요.',{'~부른 함수':[f.length-1]});f.pop();return 1}a('h',`반인 ${n>>1}번 곱한 값을 먼저 구해요.`,{'~부른 함수':[f.length-1]});const h=pw(n>>1);s.vars={n,h};const r=n%2?h*h*2:h*h;mul+=1+n%2;a(n%2?'d':'e',n%2?`${eun(n)} 홀수예요. ${h} × ${h}에 <b>2를 한 번 더</b> 곱해요. 답은 ${r}.`:`${eun(n)} 짝수예요. ${h} × ${h} = <b>${r}</b>.`,{'~부른 함수':[f.length-1]});f.pop();return r};const r=pw(K);s.vars={};s.print(r);a('o',`답은 <b>${r}</b>. 곱셈을 ${mul}번 했어요.`);

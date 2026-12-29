@@ -1,0 +1,28 @@
+NAME: 창문 밀기 (이어진 3일)
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[8] = {3, 5, 1, 6, 4, 7, 2, 3};
+    int total = a[0] + a[1] + a[2]; @n
+    int best = total;
+    for (int r = 3; r < 8; r++) {
+        total += a[r] - a[r - 3]; @m
+        if (total > best) best = total; @b
+    }
+    cout << best; @o
+    return 0;
+}
+=== py
+a = [3, 5, 1, 6, 4, 7, 2, 3]
+total = a[0] + a[1] + a[2] @n
+best = total
+for r in range(3, 8):
+    total += a[r] - a[r - 3] @m
+    if total > best:
+        best = total @b
+print(best) @o
+=== js
+const v=[3,5,1,6,4,7,2,3],a=stl(s,{a:v}),X=s.x,m=r=>X.off={a:v.map((_,i)=>i<r-2||i>r?i:-1)};let total=9,best=9;m(2);s.vars={total};a('n','8일 동안 푼 문제 수예요. <b>이어진 3일</b>에 가장 많이 푼 때를 찾아요. 처음 3일은 3 + 5 + 1 = 9개.');for(let r=3;r<8;r++){total+=v[r]-v[r-3];m(r);s.vars={r,total,best};a('m',`창문을 한 칸 밀어요. 새로 들어온 ${eul(v[r])} 더하고 나간 ${eul(v[r-3])} 빼요. <b>${total}</b>.`,{a:[r]});if(total>best){best=total;s.vars={r,total,best};a('b',`지금까지 가장 많아요! best를 ${ro(best)} 고쳐요.`)}}X.off={};s.vars={best};s.print(best);a('o',`가장 많이 푼 3일은 <b>${best}개</b>예요.`);

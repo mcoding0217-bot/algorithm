@@ -1,0 +1,37 @@
+NAME: 점점 커지는 수 고르기
+VIEW: box
+INP: 6\n3 7 1 5 2 8
+ASK: 첫 줄에 개수(1부터 7까지), 다음 줄에 숫자들
+CHECK: nums
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    vector<int> a(n), d;
+    for (int i = 0; i < n; i++) cin >> a[i]; @r
+    for (int i = 0; i < n; i++) {
+        d.push_back(1); @p
+        for (int j = 0; j < i; j++)
+            if (a[j] < a[i] && d[j] + 1 > d[i]) @q
+                d[i] = d[j] + 1; @u
+    }
+    cout << *max_element(d.begin(), d.end()); @o
+    return 0;
+}
+=== py
+n = int(input()) @i
+a = list(map(int, input().split())) @r
+d = []
+for i in range(n):
+    d.append(1) @p
+    for j in range(i):
+        if a[j] < a[i] and d[j] + 1 > d[i]: @q
+            d[i] = d[j] + 1 @u
+print(max(d)) @o
+=== js
+const v=innums(inp),n=v.length,c={},a=stl(s,c),d=[];s.vars={n};a('i',`숫자가 ${n}개 있어요. 왼쪽부터 골라서 <b>점점 커지게</b> 만들어요. 가장 많이 고르면 몇 개일까요?`);c.a=v;a('r','숫자를 모두 읽었어요.');c.d=d;for(let i=0;i<n;i++){d.push(1);s.vars={n,i};a('p',`d[${i}]는 <b>${eul(v[i])} 마지막으로</b> 고를 때의 가장 많은 개수예요. 혼자면 1개예요.`,{a:[i],d:[i]});for(let j=0;j<i;j++){const g=v[j]<v[i],h=d[j]+1>d[i];s.vars={n,i,j};a('q',`${v[j]} 다음에 ${eul(v[i])} 고를 수 있을까요? ${!g?'점점 커지지 않아요.':h?'커져요! 게다가 더 많아져요.':'커지지만 더 많아지지는 않아요.'}`,{a:[j,i],d:[j]});if(g&&h){d[i]=d[j]+1;a('u',`${d[j]}개 뒤에 붙여서 <b>${d[i]}개</b>가 됐어요.`,{a:[j,i],d:[i]})}}}const m=Math.max(...d);s.vars={n};s.print(m);a('o',`d에서 가장 큰 수가 답이에요. <b>${m}개</b>를 고를 수 있어요.`,{d:[d.indexOf(m)]});

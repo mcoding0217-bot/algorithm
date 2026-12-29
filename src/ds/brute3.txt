@@ -1,0 +1,36 @@
+NAME: 고르는 방법 모두 해 보기
+VIEW: box
+INP: 8
+ASK: k (1부터 16까지)
+OK: ^([1-9]|1[0-6])$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[4] = {2, 3, 5, 6};
+    int k, cnt = 0;
+    cin >> k; @i
+    for (int s = 0; s < 16; s++) { @s
+        int total = 0;
+        for (int i = 0; i < 4; i++)
+            if (s & (1 << i)) total += a[i]; @t
+        if (total == k) cnt++; @c
+    }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+a = [2, 3, 5, 6]
+k = int(input()) @i
+cnt = 0
+for s in range(16): @s
+    total = 0
+    for i in range(4):
+        if s & (1 << i):
+            total += a[i] @t
+    if total == k:
+        cnt += 1 @c
+print(cnt) @o
+=== js
+const v=[2,3,5,6],k=+inp,a=stl(s,{a:v});let cnt=0;s.vars={k};a('i',`몇 개를 골라 더해서 ${eul(k)} 만들어요. 카드마다 <b>고르기와 안 고르기</b> 두 가지라서 2 × 2 × 2 × 2 = 16가지예요.`);for(let n=0;n<16;n++){const on=[0,1,2,3].filter(i=>n>>i&1);s.vars={k,s:n,cnt};a('s',`${n}번 방법. ${n}을 이진수로 쓰면 <b>${n.toString(2).padStart(4,'0')}</b>. 오른쪽부터 0번 칸이에요.`,{a:on});let total=0;on.forEach(i=>total+=v[i]);if(on.length){s.vars={k,s:n,total,cnt};a('t',`${on.map(i=>v[i]).join(' + ')} = <b>${total}</b>.`,{a:on})}if(total===k){cnt++;s.vars={k,s:n,total,cnt};a('c',`${iga(k)} 됐어요! 1 늘려요.`,{a:on})}}s.vars={k,cnt};s.print(cnt);a('o',`16가지를 모두 해 봤어요. 답은 <b>${cnt}</b>.`);

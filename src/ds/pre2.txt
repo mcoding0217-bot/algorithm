@@ -1,0 +1,33 @@
+NAME: 네모난 칸의 합
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[4][5] = {{0}, {0, 1, 2, 3, 4}, {0, 5, 6, 7, 8}, {0, 9, 1, 2, 3}};
+    int s[4][5] = {0}; @n
+    for (int i = 1; i <= 3; i++)
+        for (int j = 1; j <= 4; j++)
+            s[i][j] = a[i][j] + s[i-1][j] + s[i][j-1] - s[i-1][j-1]; @a
+    int ans = s[3][4]; @p
+    ans -= s[1][4]; @q
+    ans -= s[3][1]; @r
+    ans += s[1][1]; @t
+    cout << ans; @o
+    return 0;
+}
+=== py
+a = [[0, 0, 0, 0, 0], [0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [0, 9, 1, 2, 3]]
+s = [[0] * 5 for i in range(4)] @n
+for i in range(1, 4):
+    for j in range(1, 5):
+        s[i][j] = a[i][j] + s[i-1][j] + s[i][j-1] - s[i-1][j-1] @a
+ans = s[3][4] @p
+ans -= s[1][4] @q
+ans -= s[3][1] @r
+ans += s[1][1] @t
+print(ans) @o
+=== js
+const v=[[0,0,0,0,0],[0,1,2,3,4],[0,5,6,7,8],[0,9,1,2,3]],S=v.map(()=>Array(5).fill(0)),a=stl(s,{a:v,s:S},{a:'grid',s:'grid'}),X=s.x,box=(r,c)=>{const o=[];for(let i=1;i<=r;i++)for(let j=1;j<=c;j++)o.push(i+','+j);return o};a('n','s[i][j]에는 왼쪽 위부터 i줄 j칸까지, <b>네모 안의 합</b>을 적어요.');for(let i=1;i<4;i++)for(let j=1;j<5;j++){S[i][j]=v[i][j]+S[i-1][j]+S[i][j-1]-S[i-1][j-1];s.vars={i,j};X.hi={a:box(i,j)};a('a',`나 ${v[i][j]} + 위 ${S[i-1][j]} + 왼쪽 ${S[i][j-1]} - 두 번 더한 ${S[i-1][j-1]} = <b>${S[i][j]}</b>.`,{s:[i+','+j],a:[i+','+j]})}
+const want=['2,2','2,3','2,4','3,2','3,3','3,4'];let ans=S[3][4];s.vars={ans};X.hi={a:box(3,4)};a('p',`이제 <b>2~3줄, 2~4칸</b>의 합을 구해요. 먼저 전체 ${ans}.`,{s:['3,4']});ans-=S[1][4];s.vars={ans};X.hi={a:box(3,4).filter(k=>k[0]>1)};a('q',`위쪽 ${eul(S[1][4])} 빼요. ${ans}.`,{s:['1,4']});ans-=S[3][1];s.vars={ans};X.hi={a:want};a('r',`왼쪽 ${eul(S[3][1])} 빼요. ${ans}. 그런데 왼쪽 위 모서리를 <b>두 번</b> 뺐어요!`,{s:['3,1']});ans+=S[1][1];s.vars={ans};a('t',`그래서 모서리 ${eul(S[1][1])} 한 번 더해 줘요. <b>${ans}</b>.`,{s:['1,1']});s.print(ans);a('o',`6칸의 합은 <b>${ans}</b>.`);
