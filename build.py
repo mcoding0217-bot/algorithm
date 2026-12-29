@@ -406,6 +406,26 @@ for no in NEED:
     f = R / str(no) / "index.html"; t = f.read_text(encoding="utf-8"); assert t.count('<section id="s1">') == 1, no
     f.write_text(t.replace('<section id="s1">', needbox(no) + '<section id="s1">'), encoding="utf-8", newline="\n")
 
+# 첫 화면의 검색: 메뉴, 수업, 확인문제, 대회문제를 [주소, 이름, 메뉴, 소개, 다른 낱말, 확인문제인지]로 모은다. 다른 낱말은 src/find.txt
+WORDS = {}
+for l in rd("find.txt").strip().split("\n"):
+    if l[0] == "#": continue
+    k, v = l.split(" = "); own = k.lstrip("*")
+    ks = [x for x in ([own, "c" + own, "py" + own, "jb" + own] if k[0] == "*" else [own]) if x in NAMES]; assert ks, own
+    for x in ks: WORDS[x] = (WORDS.get(x, "") + " " + v).strip()
+strip = lambda s: html.unescape(re.sub(r"<.*?>", "", s))
+def findlist():
+    out = [(k, n, "메뉴", "", "", 0) for k, n in TOP]
+    for c, (M, label) in sorted(COURSE.items(), key=lambda x: [k for k, _ in TOP].index(x[0])):
+        since = []
+        for k, n in M:
+            if "check" in k and k not in ABOUT: d = ", ".join(since) + " 30문제"; since = []
+            else: d = ABOUT.get(k) or INTRO.get(k) or (SORTS[k[4:]]["CARD"] if k[4:] in SORTS and k[:4] == "sort" else "명령어 한 줄로 정렬하기" if k == "sortuse" else ""); since += [n] if "notepad" not in k and k != "sort" else []
+            out.append((k, n, label, strip(d), WORDS.get(k, ""), int("check" in k)))
+    return out + [(str(no), a, "대회문제", strip(b) + " (" + ", ".join(NAMES[x] for x in NEED[no]) + ")", str(no), 0) for no, (a, b) in KOI.items()]
+f = R / "index.html"; t = f.read_text(encoding="utf-8")
+f.write_text(t.replace("{{FINDLIST}}", json.dumps(findlist(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")).replace("{{FINDJS}}", rd("find.js")), encoding="utf-8", newline="\n")
+
 # 브라우저가 예전 페이지를 10분쯤 기억해서 메뉴가 옛날 모습으로 보이는 일을 막는다.
 # 사이트 안의 링크마다 판 번호를 붙이면, 내용을 고칠 때마다 번호가 바뀌어 새 페이지를 받아 온다.
 VER = hashlib.md5(b"".join(p.read_bytes() for p in sorted([*(p for p in S.rglob("*.*") if "__pycache__" not in p.parts), *R.glob("pgzero/*/*.*"), R / "build.py"]))).hexdigest()[:8]

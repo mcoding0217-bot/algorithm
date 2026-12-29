@@ -21,6 +21,7 @@
 - `type/` `skip/`(C는 `ctype/` `cskip/`), `pyfloat/` `pyskip/` `pytuple/` `pyimport/`: 자료형, continue와 switch, 파이썬 실수·튜플·집합·import
 - `check1/`~`check11/`: 확인문제 30개씩 (내용은 `src/checks/`). 이름의 번호는 `build.py`의 `nums`가 메뉴 차례대로 붙여서 주소의 번호와 다를 수 있다
   - 점검: `py src/tools/check_code.py 10 c10 py10 ...`(문제를 진짜로 실행), `py src/tools/check_steps.py 9101 type pyfloat ...`(그림과 실행 결과 견주기), `bash src/tools/shot.sh 1000 2600 type`(화면 사진)
+- 첫 화면 검색: `src/find.js`(찾는 방법), `src/find.txt`(이름 말고도 찾게 해 주는 낱말). 수업과 대회문제 목록은 `build.py`의 `findlist`가 메뉴에서 저절로 모은다
 - `src/algo_lessons.txt`: 대회문제마다 필요한 수업. 문제 쪽의 "이 문제에 필요한 수업"과 수업 쪽의 "이제 풀 수 있는 대회문제"를 여기에서 만든다. 대회문제를 새로 넣으면 여기에도 한 줄 적는다
 - `cprintf/` `cscanf/` `cif/`…`cpointer/`, `ccheck1/`~`ccheck11/`: C언어 배우기 15개와 확인문제 11개 (내용은 `src/lessons/c*.html`, `src/carray*.html`, `src/checks/c*.txt`)
 - `pyprint/`~`pyclass/`, `pycheck1/`~`pycheck13/`: 파이썬 배우기 17개, 메모장으로 실행하는 방법(`pynotepad/`), 확인문제 13개 (내용은 `src/lessons/py*.html`, `src/checks/py*.txt`)

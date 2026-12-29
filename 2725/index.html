@@ -61,8 +61,8 @@ li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
 .list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
 @media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
 </style></head><body><div class="wrap">
-<a class="brand" href="../?v=f891c8d9">명문코딩컴퓨터학원 알고리즘 교실</a>
-<nav class="menu" aria-label="메뉴"><a href="../c/?v=f891c8d9">C언어</a><a href="../cpp/?v=f891c8d9">C++언어</a><a href="../python/?v=f891c8d9">파이썬</a><a href="../pgzero/?v=f891c8d9">파이게임 제로</a><a href="../javascript/?v=f891c8d9">자바스크립트</a><a href="../jsgame/?v=f891c8d9">자바스크립트 게임</a><a href="../data/?v=f891c8d9">자료구조</a><a href="../stl/?v=f891c8d9">STL</a><a href="../method/?v=f891c8d9">알고리즘</a><a href="../contest/?v=f891c8d9">대회준비반</a><a href="../math/?v=f891c8d9">이산수학</a><a href="../think/?v=f891c8d9">컴퓨터 사고력</a><a href="../algo/?v=f891c8d9" aria-current="true">대회문제(KOI)</a></nav>
+<a class="brand" href="../?v=7184a026">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=7184a026">C언어</a><a href="../cpp/?v=7184a026">C++언어</a><a href="../python/?v=7184a026">파이썬</a><a href="../pgzero/?v=7184a026">파이게임 제로</a><a href="../javascript/?v=7184a026">자바스크립트</a><a href="../jsgame/?v=7184a026">자바스크립트 게임</a><a href="../data/?v=7184a026">자료구조</a><a href="../stl/?v=7184a026">STL</a><a href="../method/?v=7184a026">알고리즘</a><a href="../contest/?v=7184a026">대회준비반</a><a href="../math/?v=7184a026">이산수학</a><a href="../think/?v=7184a026">컴퓨터 사고력</a><a href="../algo/?v=7184a026" aria-current="true">대회문제(KOI)</a></nav>
 <header class="hero"><div><h1>복불복</h1>
 <p style="margin-top:12px">정올 2725번 문제예요. 둥근 게임판을 가장 적은 힘으로 돌려서 원하는 칸에 가 봐요.</p>
 <div class="btns"><button class="btn b" id="p1">시계방향 +1</button><button class="btn r" id="m1">반시계방향 -1</button></div>
@@ -71,7 +71,7 @@ li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
 <div class="wheel" id="w0"></div></header>
 <nav class="toc" aria-label="차례"><a href="#s1">1 문제 요약</a><a href="#s2">2 구해야 할 것</a><a href="#s3">3 어떤 알고리즘?</a><a href="#s4">4 알고리즘 설명</a><a href="#s5">5 문제에 적용</a><a href="#s6">6 입력 데이터</a><a href="#s7">7 결과가 나오는 과정</a><a href="#s8">8 소스코드</a></nav>
 
-<style>.need ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.need a{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--cwbg);color:#0d4d98;text-decoration:none}</style><section class="need"><h2>이 문제에 필요한 수업</h2><p>아직 안 배운 것이 있으면 <b>앞에 있는 것부터</b> 배우고 와요.</p><ul><li><a href="../if/?v=f891c8d9">if (C++)</a> <a href="../pyif/?v=f891c8d9">if (파이썬)</a></li><li><a href="../for/?v=f891c8d9">for (C++)</a> <a href="../pyfor/?v=f891c8d9">for (파이썬)</a></li><li><a href="../type/?v=f891c8d9">변수와 자료형 (C++)</a></li></ul></section>
+<style>.need ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.need a{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--cwbg);color:#0d4d98;text-decoration:none}</style><section class="need"><h2>이 문제에 필요한 수업</h2><p>아직 안 배운 것이 있으면 <b>앞에 있는 것부터</b> 배우고 와요.</p><ul><li><a href="../if/?v=7184a026">if (C++)</a> <a href="../pyif/?v=7184a026">if (파이썬)</a></li><li><a href="../for/?v=7184a026">for (C++)</a> <a href="../pyfor/?v=7184a026">for (파이썬)</a></li><li><a href="../type/?v=7184a026">변수와 자료형 (C++)</a></li></ul></section>
 <section id="s1"><h2>1. 문제 요약</h2>
 <ul><li>둥근 게임판이 있고, 칸마다 미션이나 벌칙이 적혀 있어요.</li>
 <li>힘 1로 <span class="cw">시계방향</span>으로 돌리면 위치가 <span class="cw">+1</span>, <span class="ccw">반시계방향</span>으로 돌리면 <span class="ccw">-1</span>이 돼요.</li>
