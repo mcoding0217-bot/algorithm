@@ -94,5 +94,6 @@
 
 ## 컴퓨터 사고력
 - `think/`, `thinkcheck1`~`thinkcheck10`: 모의고사 10회(10문제씩). 문제는 `src/think/<회>.js`, 그림 도구는 `draw.js`, 화면은 `think.html`, `play.js`, `think.css`.
+- 모의고사 시간은 `build.py`의 `THINKMIN`(30분). 타이머는 이산수학과 같은 `src/math/timer.*`라서 고치면 두 메뉴를 함께 점검해요(`src/math/timertest.js`).
 - 문제마다 `c`에 답을 다시 계산하는 함수가 있어요. 고친 뒤 `py build.py`와 `bash src/think/test.sh`를 실행하면 답과 화면을 점검해요.
 - 비버챌린지는 어떤 생각을 묻는지만 참고하고, 이야기와 그림과 숫자는 모두 새로 만들어요. 원래 문제를 옮겨 적지 않아요.

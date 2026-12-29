@@ -69,6 +69,9 @@ MATHMENU = (("mathpattern", "규칙과 수열"), ("mathlogic", "논리와 추리
             ("mathcheck8", "정보올림피아드 1차 모의고사 1"), ("mathcheck10", "정보올림피아드 1차 모의고사 2"), ("mathcheck12", "정보올림피아드 1차 모의고사 3"))
 MATHS = [k for k, _ in MATHMENU if "check" not in k]
 # 컴퓨터 사고력: 모의고사 10회. 문제는 src/think/<회>.js, 그림 도구는 draw.js, 화면은 think.html과 play.js
+THINKMIN = 30      # 시험 시간(분)
+def timer(m):
+    return {k: "\n" + rd("math/" + f).replace("MIN", str(m)) if m else "" for k, f in (("TIMER", "timer.html"), ("TIMERJS", "timer.js"))}
 THINKMENU = tuple((f"thinkcheck{i}", f"모의고사 {i}회") for i in range(1, 11))
 DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
@@ -286,7 +289,7 @@ def check(no, *topics):
     assert len(data) == 30, (no, len(data))
     lang, num = re.fullmatch(r"([a-z]*)(\d+)", str(no)).groups(); py = lang in ("py", "pz", "js", "jb"); name = f"{lang}check{num}"
     mock = "모의고사" in NAMES[name]      # 모의고사에는 80분 타이머를 넣는다
-    v = {"TIMER": "\n" + rd("math/timer.html") if mock else "", "TIMERJS": "\n" + rd("math/timer.js") if mock else "", "PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "js": "자바스크립트 게임 ", "jb": "자바스크립트 ", "sort": "정렬 ", "data": "자료구조 ", **{k: n + " " for k, (_, n) in DSC.items()}, "": ""}[lang] + NAMES[name], "TOPIC": "이산수학 전체" if len(topics) == len(MATHS) else ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css") + ("".join("\n" + rd(f).rstrip() for f in ("sort/sort.css", "ds/ds.css", "math/math.css")) if lang == "math" else ""), "MENU": menu("../", name), "NEXT": nextlink(name),
+    v = {**timer(80 if mock else 0), "PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "js": "자바스크립트 게임 ", "jb": "자바스크립트 ", "sort": "정렬 ", "data": "자료구조 ", **{k: n + " " for k, (_, n) in DSC.items()}, "": ""}[lang] + NAMES[name], "TOPIC": "이산수학 전체" if len(topics) == len(MATHS) else ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css") + ("".join("\n" + rd(f).rstrip() for f in ("sort/sort.css", "ds/ds.css", "math/math.css")) if lang == "math" else ""), "MENU": menu("../", name), "NEXT": nextlink(name),
          "PICS": (rd("ds/net.js").split("function netdraw")[0] + rd("math/math.js") if pics else "") + "const PICS={" + ",".join(pics) + "};", "INTRO": "30문제로 확인해요. 그림이나 표를 그리며 천천히 풀어요. 답에는 숫자만 써도 돼요." if lang == "math" else "30문제로 확인해요. 빈칸을 채우고, 결과를 알아맞히고, 틀린 줄을 찾아봐요.",
          "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
@@ -307,7 +310,7 @@ THINKABOUT = {}
 for i, (name, title) in enumerate(THINKMENU, 1):
     data = rd(f"think/{i}.js").strip(); names = re.findall(r"^\{n:'(.*?)'", data, re.M); assert len(names) == 10, (i, len(names))
     THINKABOUT[name] = ", ".join(names[:3]) + "처럼 그림을 보고 푸는 10문제"
-    v = {"FONT": FONT, "CSS": rd("style.css"), "THINK": rd("think/think.css").rstrip(), "MENU": menu("../", name), "TITLE": title, "NEXT": nextlink(name), "DRAW": rd("think/draw.js").rstrip(), "DATA": data, "PLAY": rd("think/play.js").rstrip().replace("{{NAME}}", name)}
+    v = {**timer(THINKMIN), "FONT": FONT, "CSS": rd("style.css"), "THINK": rd("think/think.css").rstrip(), "MENU": menu("../", name), "TITLE": title, "NEXT": nextlink(name), "DRAW": rd("think/draw.js").rstrip(), "DATA": data, "PLAY": rd("think/play.js").rstrip().replace("{{NAME}}", name)}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("think/think.html")), encoding="utf-8", newline="\n")
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
@@ -364,7 +367,7 @@ f.write_text(t, encoding="utf-8", newline="\n")
 INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들어져 있는 도구 상자</b>예요. 직접 만들지 않아도 한 줄로 쓸 수 있어서 문제를 빨리 풀 수 있어요."),
           "method": ("완전 탐색, 그리디, 동적 계획법을", "알고리즘은 <b>문제를 푸는 방법</b>이에요. 어떤 문제에 어떤 방법을 쓰면 좋을지 하나씩 알아봐요."),
           "math": ("규칙 찾기, 경우의 수, 이진수, 점과 선, 게임 전략을", "이산수학은 <b>셀 수 있는 것을 다루는 수학</b>이에요. 코딩을 몰라도 배울 수 있어요. 차례대로 배우고 모의고사까지 풀면 <b>영재원</b>과 <b>정보올림피아드 1차 대회</b>를 준비할 수 있어요."),
-          "think": ("그림으로 푸는 컴퓨터 사고력 모의고사 10회를", "컴퓨터 사고력은 <b>컴퓨터처럼 차근차근 생각하는 힘</b>이에요. 코딩을 몰라도 그림을 보고 풀 수 있어요. 모의고사마다 10문제가 있고, 문제마다 <b>힌트 보기</b>와 <b>정답 보기</b>가 있어요."),
+          "think": ("그림으로 푸는 컴퓨터 사고력 모의고사 10회를", "컴퓨터 사고력은 <b>컴퓨터처럼 차근차근 생각하는 힘</b>이에요. 코딩을 몰라도 그림을 보고 풀 수 있어요. 모의고사마다 30분 동안 푸는 10문제가 있고, 문제마다 <b>힌트 보기</b>와 <b>정답 보기</b>가 있어요."),
           "contest": ("덱, 다익스트라, 세그먼트 트리를", "대회에 나오는 <b>조금 어려운 도구</b>들이에요. 자료구조와 알고리즘을 먼저 배우고 오면 훨씬 쉬워요.")}
 for k, (m, n) in DSC.items():
     f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")
