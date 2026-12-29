@@ -204,7 +204,7 @@ def sortlesson(k):
 # 수업 끝의 "문제 풀어 보기": src/ds/problems.txt에 적힌 정올과 백준 문제로 가는 링크
 PROBLEMS = {l.split(" = ")[0]: [x.split(" ", 2) for x in l.split(" = ")[1].split(" / ")] for l in rd("ds/problems.txt").strip().split("\n") if l[0] != "#"}
 def problems(name):
-    out = '<section><h2>문제 풀어 보기</h2><p>배운 것으로 진짜 문제를 풀어 봐요. <b>위에 있는 것부터</b> 풀면 좋아요.</p>'
+    out = '<section><h2>문제 풀어 보기</h2><p>배운 것으로 진짜 문제를 풀어 봐요. 사이트마다 <b>앞에 있는 것부터</b> 풀면 좋아요.</p>'
     for s, site, url in (("J", "정올", "https://jungol.co.kr/problem/"), ("B", "백준", "https://www.acmicpc.net/problem/")):
         L = [(n, t) for k, n, t in PROBLEMS[name] if k == s]
         if L: out += f'<h3>{site}</h3><ul class="pb">' + "".join(f'<li><a href="{url}{n}" target="_blank" rel="noopener"><b>{n}</b> {html.escape(t)}</a></li>' for n, t in L) + "</ul>"
