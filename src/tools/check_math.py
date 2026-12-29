@@ -78,10 +78,15 @@ def night(T):                     # 밤에 다리 건너기
 def pour(a, b, t):                # 물통 두 개로 t리터를 만드는 가장 적은 횟수
     nx = lambda s: [(a, s[1]), (s[0], b), (0, s[1]), (s[0], 0), (s[0] - min(s[0], b - s[1]), s[1] + min(s[0], b - s[1])), (s[0] + min(s[1], a - s[0]), s[1] - min(s[1], a - s[0]))]
     return min(x for x in [bfs((0, 0), (t, y), nx) for y in R(0, b)] + [bfs((0, 0), (y, t), nx) for y in R(0, a)] if x is not None)
+def pre(ino, pos): return "" if not pos else pos[-1] + pre(ino[:ino.index(pos[-1])], pos[:ino.index(pos[-1])]) + pre(ino[ino.index(pos[-1]) + 1:], pos[ino.index(pos[-1]):-1])
+def cut(s, a, b):                 # a에서 b로 못 가게 끊는 가장 싼 값
+    V = sorted(deg(s)); O = [v for v in V if v not in (a, b)]
+    return min(sum(w for u, v, w in E(s) if (u in S) != (v in S)) for k in R(0, len(O)) for c in C(O, k) for S in [{a, *c}])
+def rem(t): return max((abs(t[i] - t[i + 1]) + rem(t[:i] + t[i + 2:]) for i in range(len(t) - 1)), default=0)
 def ends(s): return max([s[0] + ends(s[1:]), s[-1] + ends(s[:-1])]) if s else ""
 if __name__ == "__main__":
     bad = 0
-    for no in sys.argv[1:] or "12345678":
+    for no in sys.argv[1:] or R(1, 12):
         B = (pathlib.Path(__file__).resolve().parents[1] / "checks" / f"math{no}.txt").read_text(encoding="utf-8").strip().split("\n---\n"); hand = 0; K = collections.Counter(); qs = set()
         for i, b in enumerate(B, 1):
             m = dict(l[2:].split(": ", 1) for l in b.split("\n") if l.startswith("> ")); a = m["ans"]; K[b[0]] += 1

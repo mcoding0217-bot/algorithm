@@ -10,7 +10,7 @@
 - `stl/`: STL 메뉴(C++만). `stlvector/`~`stlalgo/` 10개와 `stlcheck1~3/`. 자료구조와 같은 틀이라 글은 `src/lessons/stl*.html`, 프로그램은 `src/ds/*.txt`(묶음은 `load.py`의 `PAGES`). 파이썬 코드는 화면에 안 나오고 점검할 때만 쓴다
 - `method/`: 알고리즘 메뉴. `brute/ greedy/ backtrack/ divide/ dp/ prefix/ twoptr/`와 `methodcheck1~3/`. 자료구조와 같은 틀
 - `contest/`: 대회준비반 메뉴. `dq/`부터 차례는 `build.py`의 `CONTESTMENU`, 확인문제는 `contestcheck<번호>/`. 자료구조와 같은 틀
-- `math/`: 이산수학 메뉴(코드 없음). 차례는 `build.py`의 `MATHMENU`: 수업 18개(`mathpattern/`~`mathflow/`), 확인문제 `mathcheck1~6/`, 모의고사 `mathcheck7/`(영재원), `mathcheck8/`(정보올림피아드 1차)
+- `math/`: 이산수학 메뉴(코드 없음). 차례는 `build.py`의 `MATHMENU`: 수업 18개(`mathpattern/`~`mathflow/`), 확인문제 `mathcheck1~6/`, 모의고사 `mathcheck7/ 9/ 11/`(영재원 1~3), `mathcheck8/ 10/ 12/`(정보올림피아드 1차 1~3)
   - 글은 `src/lessons/math*.html`, 놀이(`<이름>play`)와 한 걸음씩 풀이(`solve`)는 `src/math/<이름>.js`, 함께 쓰는 그림 도구는 `src/math/math.js`. 풀이의 `chk`는 답을 따로 세어 보는 점검용 함수이고 `src/sort/page.js`가 답과 비교한다
   - 문제는 `src/checks/math*.txt`. `> v:`는 정답을 계산하는 파이썬 식(`py src/tools/check_math.py`로 점검), `> pic:`은 그림. 기출문제를 베끼지 않고 새로 만든다
 - 자료구조와 같은 틀인 메뉴를 더 만들 때: `build.py`의 `DSC`, `TOP`, `ABOUT`, `INTROS`, 확인문제 목록과 `src/ds/load.py`의 `PAGES`에 적는다. 점검은 `py src/ds/test.py [수업 이름...]`

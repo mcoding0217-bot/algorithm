@@ -65,7 +65,8 @@ MATHMENU = (("mathpattern", "규칙과 수열"), ("mathlogic", "논리와 추리
             ("mathrec", "점화식"), ("mathprob", "확률"), ("mathcheck4", "확인문제 4"),
             ("mathgraph", "점과 선"), ("mathtree", "트리와 순회"), ("mathpath", "길 찾기"), ("mathcheck5", "확인문제 5"),
             ("mathgame", "게임에서 이기기"), ("mathpuzzle", "생각하는 전략"), ("mathcode", "암호와 약속"), ("mathflow", "명령 따라가기"), ("mathcheck6", "확인문제 6"),
-            ("mathcheck7", "영재원 모의고사"), ("mathcheck8", "정보올림피아드 1차 모의고사"))
+            ("mathcheck7", "영재원 모의고사 1"), ("mathcheck9", "영재원 모의고사 2"), ("mathcheck11", "영재원 모의고사 3"),
+            ("mathcheck8", "정보올림피아드 1차 모의고사 1"), ("mathcheck10", "정보올림피아드 1차 모의고사 2"), ("mathcheck12", "정보올림피아드 1차 모의고사 3"))
 MATHS = [k for k, _ in MATHMENU if "check" not in k]
 DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
@@ -288,7 +289,7 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6"), ("sort1", "sort"), ("data1", "stack", "queue"), ("data2", "tree", "graph"), ("data3", "pq", "linked"), ("data4", "bsearch", "mapset"),
           ("stl1", "stlvector", "stlpair", "stliter"), ("stl2", "stlstack", "stldeque", "stlpq"), ("stl3", "stlset", "stlmap", "stlsort", "stlalgo"),
           ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest9", "bitdp", "rangedp", "treedp"), ("contest10", "kmp", "ccw"), ("contest7", "number", "compress", "sweep"), ("contest8", "fenwick", "lazy", "lca"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono"),
-          ("math1", "mathpattern", "mathlogic", "mathset"), ("math2", "mathcount", "mathperm", "mathpigeon"), ("math3", "mathmod", "mathbase", "mathxor"), ("math4", "mathrec", "mathprob"), ("math5", "mathgraph", "mathtree", "mathpath"), ("math6", "mathgame", "mathpuzzle", "mathcode", "mathflow"), ("math7", *MATHS), ("math8", *MATHS)): check(*a)
+          ("math1", "mathpattern", "mathlogic", "mathset"), ("math2", "mathcount", "mathperm", "mathpigeon"), ("math3", "mathmod", "mathbase", "mathxor"), ("math4", "mathrec", "mathprob"), ("math5", "mathgraph", "mathtree", "mathpath"), ("math6", "mathgame", "mathpuzzle", "mathcode", "mathflow"), ("math7", *MATHS), *((f"math{i}", *MATHS) for i in range(8, 13))): check(*a)
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
@@ -318,7 +319,7 @@ for name, items, rng in (("javascript", JBMENU, "자바스크립트를 console.l
 ABOUT = {"mathpattern": "되풀이되는 것과 커지는 것을 찾아요.", "mathlogic": "참과 거짓을 따져 범인을 찾아요.", "mathset": "동그라미를 겹쳐 그려 둘 다인 것을 세요.", "mathcount": "빠짐없이, 겹치지 않게 세요.", "mathperm": "줄 세우기와 뽑기의 차이를 알아요.", "mathpigeon": "가장 운이 나쁜 때를 생각해요.",
          "mathmod": "남은 수로 요일과 시각을 맞혀요.", "mathbase": "0과 1만으로 수를 써요.", "mathxor": "다르면 1, 같으면 0이에요.", "mathrec": "작은 답으로 큰 답을 만들어요.", "mathprob": "얼마나 잘 일어나는지 분수로 나타내요.", "mathgraph": "악수와 한붓그리기를 점과 선으로 풀어요.",
          "mathtree": "가지를 따라 차례대로 방문해요.", "mathpath": "가장 빠른 길과 가장 싼 길을 찾아요.", "mathgame": "끝에서부터 생각해 꼭 이겨요.", "mathpuzzle": "저울, 다리, 물통 퍼즐을 풀어요.", "mathcode": "암호를 풀고 틀린 칸을 찾아요.", "mathflow": "컴퓨터가 되어 한 줄씩 따라가요.",
-         "mathcheck7": "영재원처럼 깊이 생각하는 30문제", "mathcheck8": "정보올림피아드 1차 대회처럼 섞인 30문제", "stack": "위로 쌓고, 나중에 넣은 것부터 꺼내요.", "queue": "줄을 서고, 먼저 온 것부터 꺼내요.", "tree": "나무처럼 가지를 치고, 빠짐없이 방문해요.", "graph": "점과 선을 잇고, 길을 찾아가요.",
+         "mathcheck7": "영재원처럼 깊이 생각하는 30문제", "mathcheck8": "정보올림피아드 1차 대회처럼 섞인 30문제", "mathcheck9": "도형, 나이, 논리까지 새로운 30문제", "mathcheck10": "길 찾기와 이진수가 많은 새로운 30문제", "mathcheck11": "차근차근 따져 보는 새로운 30문제", "mathcheck12": "그래프와 전략이 많은 새로운 30문제", "stack": "위로 쌓고, 나중에 넣은 것부터 꺼내요.", "queue": "줄을 서고, 먼저 온 것부터 꺼내요.", "tree": "나무처럼 가지를 치고, 빠짐없이 방문해요.", "graph": "점과 선을 잇고, 길을 찾아가요.",
          "pq": "급한 것부터, 가장 작은 것부터 꺼내요.", "linked": "화살표로 이어서 쉽게 끼우고 빼요.", "bsearch": "업다운 게임처럼 반씩 줄여 찾아요.", "mapset": "이름표로 찾고, 같은 것은 하나만 담아요.",
          "stlvector": "크기가 저절로 늘어나는 배열", "stlpair": "두 값을 한 묶음으로 만들기", "stliter": "칸을 하나씩 가리키는 화살표", "stlstack": "쌓고 꺼내기, 줄 서고 나가기", "stldeque": "앞과 뒤, 양쪽으로 넣고 빼기",
          "stlpq": "큰 수부터 저절로 꺼내기", "stlset": "같은 것 없이 차례대로 담기", "stlmap": "이름표를 붙여 담기", "stlsort": "한 줄로 정렬하고 규칙 정하기", "stlalgo": "가장 큰 것, 개수, 뒤집기를 한 줄로",
