@@ -23,7 +23,12 @@ def lca(t):
     a, b = map(int, t.split())
     while a != b: a, b = (a // 2, b) if a > b else (a, b // 2)
     return str(a)
-WANT = {"nu1": lambda t: "2 3 5 7 11 13 17 19 23 29", "nu2": lambda t: (lambda a, b: f"{math.gcd(a, b)} {a * b // math.gcd(a, b)}")(*map(int, t.split())), "co1": lambda t: "3 0 1 0 2", "co2": lambda t: "2", "sw1": lambda t: "9", "sw2": lambda t: "3",
+def pal(t):  # 끼워 넣을 글자 수 = 길이 - 거꾸로 읽어도 같은 가장 긴 부분
+    return str(len(t) - max(len(c) for n in range(1, len(t) + 1) for c in itertools.combinations(t, n) if c == c[::-1]))
+WANT = {"bd1": lambda t: "5 yes 1", "bd2": lambda t: "9", "rd1": lambda t: "25", "rd2": pal, "td1": lambda t: "9 5", "td2": lambda t: "21", "km2": lambda t: "2", "cc2": lambda t: "5", "cc3": lambda t: "14.5",
+        "km1": lambda t: " ".join(str(max(k for k in range(i) if t[:k] == t[i - k:i])) for i in range(1, len(t) + 1)),
+        "cc1": lambda t: (lambda x, y: "left" if 2 * y > x + 1 else "right" if 2 * y < x + 1 else "line")(*map(int, t.split())),
+        "nu1": lambda t: "2 3 5 7 11 13 17 19 23 29", "nu2": lambda t: (lambda a, b: f"{math.gcd(a, b)} {a * b // math.gcd(a, b)}")(*map(int, t.split())), "co1": lambda t: "3 0 1 0 2", "co2": lambda t: "2", "sw1": lambda t: "9", "sw2": lambda t: "3",
         "fe1": lambda t: str(sum(SG[:int(t)])), "fe2": lambda t: "6", "la1": lambda t: "42", "la2": lambda t: (lambda a, b: str(sum(v + 3 for v in SG[a - 1:b])))(*map(int, t.split())), "lc1": lca, "lc2": lca,
         "fw1": lambda t: "6 4", "fw2": lambda t: "2", "bf1": lambda t: "0 4 2 4", "bf2": lambda t: "-1" if int(t) < 4 else "2", "fl1": lambda t: "4", "fl2": lambda t: "9",
         "pa1": lambda t: str(max(x for x in range(10) if sum(max(0, h - x) for h in (7, 3, 9, 5)) >= int(t))),
@@ -65,6 +70,8 @@ def jpic(k, x):
     return x["m"] if k in ("ms1", "ms2") else sorted(x["s"]) if k == "ms3" else x["b"] if k == "ms4" else 0
 IN["dq1"] = ["level", "abba", "abca", "a", "ab", "aa", "abcdcba", "abcdefgh", "noon"]
 for k in ("trie2", "trie3"): IN[k] = ["do", "car", "ca", "c", "d", "dog", "dogs", "care", "cared", "cat", "x", "card", "dg"]
+IN["rd2"] = ["abcda", "ab", "aa", "abc", "aba", "level", "abcab", "zzazz", "abcde"]
+IN["km1"] = ["ababaca", "a", "aaaaaaaa", "abcabcab", "aabaaab", "abacabab", "abcdefgh"]
 IN["nu2"] += ["48 18", "18 48", "17 5", "99 66", "36 36"]
 def moments(k, t, names=()):
     rows = iter(t.split("\n")); g = {"input": lambda: next(rows), "print": lambda *a, **b: None}; tr = []

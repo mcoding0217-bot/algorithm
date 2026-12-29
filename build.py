@@ -55,7 +55,9 @@ CONTESTMENU = (("dq", "덱"), ("unionfind", "유니온 파인드"), ("contestche
                ("contestcheck5", "확인문제 5"), ("flood", "격자 탐색"), ("param", "매개 변수 탐색"), ("mono", "모노톤 스택"),
                ("contestcheck6", "확인문제 6"), ("number", "소수와 약수"), ("compress", "좌표 압축"), ("sweep", "스위핑"),
                ("contestcheck7", "확인문제 7"), ("fenwick", "펜윅 트리"), ("lazy", "느린 세그먼트 트리"), ("lca", "최소 공통 조상"),
-               ("contestcheck8", "확인문제 8"))
+               ("contestcheck8", "확인문제 8"), ("bitdp", "비트마스크 DP"), ("rangedp", "구간 DP"), ("treedp", "트리 DP"),
+               ("contestcheck9", "확인문제 9"), ("kmp", "KMP"), ("ccw", "기하"),
+               ("contestcheck10", "확인문제 10"))
 DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
@@ -258,7 +260,7 @@ def check(no, *topics):
         else: d["ans"] = int(a[0]); d["opt"] = m["opt"].split(" ;; ")
         data.append(d)
     assert len(data) == 30, (no, len(data))
-    lang, num = re.fullmatch(r"([a-z]*)(\d)", str(no)).groups(); py = lang in ("py", "pz", "js", "jb"); name = f"{lang}check{num}"
+    lang, num = re.fullmatch(r"([a-z]*)(\d+)", str(no)).groups(); py = lang in ("py", "pz", "js", "jb"); name = f"{lang}check{num}"
     v = {"PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "js": "자바스크립트 게임 ", "jb": "자바스크립트 ", "sort": "정렬 ", "data": "자료구조 ", **{k: n + " " for k, (_, n) in DSC.items()}, "": ""}[lang] + NAMES[name], "TOPIC": ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css"), "MENU": menu("../", name), "NEXT": nextlink(name),
          "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
@@ -272,7 +274,7 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("jb1", "jblog", "jbvar", "jbprompt", "jbif", "jbfor", "jbwhile"), ("jb2", "jbfor2"), ("jb3", "jbarray"), ("jb4", "jbarray2"), ("jb5", "jbstring"), ("jb6", "jbfunction"), ("jb7", "jbrecursion"), ("jb8", "jbobject"), ("jb9", "jbclass"),
           ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6"), ("sort1", "sort"), ("data1", "stack", "queue"), ("data2", "tree", "graph"), ("data3", "pq", "linked"), ("data4", "bsearch", "mapset"),
           ("stl1", "stlvector", "stlpair", "stliter"), ("stl2", "stlstack", "stldeque", "stlpq"), ("stl3", "stlset", "stlmap", "stlsort", "stlalgo"),
-          ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest7", "number", "compress", "sweep"), ("contest8", "fenwick", "lazy", "lca"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono")): check(*a)
+          ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest9", "bitdp", "rangedp", "treedp"), ("contest10", "kmp", "ccw"), ("contest7", "number", "compress", "sweep"), ("contest8", "fenwick", "lazy", "lca"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono")): check(*a)
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
@@ -308,6 +310,7 @@ ABOUT = {"stack": "위로 쌓고, 나중에 넣은 것부터 꺼내요.", "queue
          "dq": "앞뒤로 넣고 빼며 창문 안의 가장 큰 수를 찾아요.", "unionfind": "대장을 찾아 같은 편인지 알아봐요.", "mst": "모든 마을을 가장 적은 돈으로 이어요.", "topo": "먼저 할 일과 나중에 할 일의 차례를 정해요.", "dijkstra": "가장 짧은 길을 찾아요.", "segtree": "숫자가 바뀌어도 구간의 합을 금방 구해요.", "trie": "글자를 따라가며 단어를 찾아요.",
          "floyd": "모든 곳에서 모든 곳까지의 거리표를 만들어요.", "bellman": "0보다 작은 길이 있어도 가장 짧은 길을 찾아요.", "flood": "지도에서 이어진 땅을 세고 미로를 빠져나와요.", "param": "답을 정해 보고 되는지 확인하며 줄여 가요.", "mono": "나보다 큰 첫 번째 수를 빠르게 찾아요.",
          "number": "소수를 한꺼번에 찾고 최대공약수를 구해요.", "compress": "큰 숫자를 작은 번호로 바꿔요.", "sweep": "정렬하고 왼쪽부터 한 번만 훑어요.", "fenwick": "짧은 코드로 구간의 합을 구해요.", "lazy": "쪽지를 붙여 구간에 한꺼번에 더해요.", "lca": "나무에서 두 칸이 처음 만나는 곳을 찾아요.",
+         "bitdp": "켜고 끈 모습을 숫자 하나로 적어요.", "rangedp": "짧은 구간부터 답을 늘려 가요.", "treedp": "나무의 아래에서 위로 답을 올려요.", "kmp": "긴 글에서 말을 빨리 찾아요.", "ccw": "꺾이는 방향으로 점과 선 문제를 풀어요.",
          "sort": f"차례대로 줄을 세우는 방법 {len(SORTS)}가지를 움직이는 그림과 C++, 파이썬 코드로 배워요."}
 def dscards(items):
     out, since = "", []

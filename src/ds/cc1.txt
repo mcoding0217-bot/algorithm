@@ -1,0 +1,30 @@
+NAME: 왼쪽일까, 오른쪽일까?
+VIEW: box
+INP: 3 5
+ASK: 점 c의 x와 y (0부터 6까지)
+OK: ^[0-6] [0-6]$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int ax = 1, ay = 1, bx = 5, by = 3, cx, cy;
+    cin >> cx >> cy; @i
+    int s = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); @c
+    if (s > 0) cout << "left"; @l
+    else if (s < 0) cout << "right"; @r
+    else cout << "line"; @z
+    return 0;
+}
+=== py
+ax, ay, bx, by = 1, 1, 5, 3
+cx, cy = map(int, input().split()) @i
+s = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax) @c
+if s > 0:
+    print("left") @l
+elif s < 0:
+    print("right") @r
+else:
+    print("line") @z
+=== js
+const [x,y]=inp.trim().split(/\s+/).map(Number),a=stl(s,{}),X=s.x,P=[[1,1,'a'],[5,3,'b'],[x,y,'c']],v=4*(y-1)-2*(x-1);X.top=ptsvg(P,{line:[[1,1],[5,3]]});s.vars={cx:x,cy:y};a('i','a에서 b를 바라보고 서 있어요. c는 <b>왼쪽</b>에 있을까요, <b>오른쪽</b>에 있을까요?');X.top=ptsvg(P,{fill:[[1,1],[5,3],[x,y]]});s.vars={cx:x,cy:y,s:v};a('c',`계산만 하면 돼요. 4 × (${y} - 1) - 2 × (${x} - 1) = <b>${v}</b>.`);s.print(v>0?'left':v<0?'right':'line');a(v>0?'l':v<0?'r':'z',v>0?'0보다 크면 <b>왼쪽</b>이에요. 시계가 도는 방향과 반대로 꺾여요.':v<0?'0보다 작으면 <b>오른쪽</b>이에요. 시계가 도는 방향으로 꺾여요.':'0이면 세 점이 <b>한 줄</b>에 있어요.');

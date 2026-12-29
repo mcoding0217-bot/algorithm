@@ -1,0 +1,37 @@
+NAME: 돌무더기 합치기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int a[5] = {0, 4, 3, 1, 5}, p[5] = {0};
+    int d[5][5] = {{0}};
+    for (int i = 1; i <= 4; i++) p[i] = p[i - 1] + a[i]; @n
+    for (int len = 2; len <= 4; len++)
+        for (int l = 1; l + len - 1 <= 4; l++) {
+            int r = l + len - 1;
+            d[l][r] = 99;
+            for (int m = l; m < r; m++)
+                d[l][r] = min(d[l][r], d[l][m] + d[m + 1][r]);
+            d[l][r] += p[r] - p[l - 1]; @u
+        }
+    cout << d[1][4]; @o
+    return 0;
+}
+=== py
+a = [0, 4, 3, 1, 5]
+p = [0] * 5
+d = [[0] * 5 for i in range(5)]
+for i in range(1, 5):
+    p[i] = p[i - 1] + a[i]
+ready = True @n
+for size in range(2, 5):
+    for l in range(1, 6 - size):
+        r = l + size - 1
+        best = min(d[l][m] + d[m + 1][r] for m in range(l, r))
+        d[l][r] = best + p[r] - p[l - 1] @u
+print(d[1][4]) @o
+=== js
+const v=[0,4,3,1,5],p=[0,4,7,8,13],d=Array.from({length:5},()=>Array(5).fill(0)),a=stl(s,{a:v,p,d},{d:'grid'}),X=s.x;X.hd={d:1};X.off={a:[0]};a('n','<b>옆에 있는</b> 두 무더기를 합치면 돌의 수만큼 힘이 들어요. 모두 합칠 때 가장 적은 힘은? d[l][r]은 l번째부터 r번째까지 합치는 힘이에요.');for(let n=2;n<5;n++)for(let l=1;l+n<=5;l++){const r=l+n-1;let b=99,M=l;for(let m=l;m<r;m++)if(d[l][m]+d[m+1][r]<b){b=d[l][m]+d[m+1][r];M=m}const t=p[r]-p[l-1];d[l][r]=b+t;X.hi={d:[l+','+M,(M+1)+','+r]};s.vars={l,r};a('u',`${l}~${r}번째. ${n===2?'두 무더기를 바로 합쳐요.':`<b>${l===M?l:l+'~'+M}</b>와 <b>${M+1===r?r:(M+1)+'~'+r}</b>로 나눌 때가 가장 좋아요.`} ${b} + 돌 ${t}개 = <b>${b+t}</b>.`.replace(/<b>([\d~]+)<\/b>와 <b>([\d~]+)<\/b>로/,(z,x,y)=>`<b>${x}</b>번째와 <b>${y}</b>번째로`),{d:[l+','+r],a:Array.from({length:n},(_,i)=>l+i)})}X.hi={};s.vars={};s.print(d[1][4]);a('o',`모두 합치는 가장 적은 힘은 <b>${d[1][4]}</b>.`,{d:['1,4']});

@@ -13,6 +13,7 @@ PAGES.update({"brute": ["brute1", "brute2", "brute3"], "greedy": ["greedy1", "gr
 PAGES.update({"dq": ["dq1", "dq2", "dq3"], "unionfind": ["uf1", "uf2", "uf3"], "mst": ["mst1", "mst2", "mst3", "mst4"], "topo": ["topo1", "topo2", "topo3", "topo4"], "dijkstra": ["dk1", "dk2", "dk3"], "segtree": ["seg1", "seg2", "seg3", "seg4"], "trie": ["trie1", "trie2", "trie3"]})
 PAGES.update({"floyd": ["fw1", "fw2", "fw3"], "bellman": ["bf1", "bf2"], "flood": ["fl1", "fl2", "fl3"], "param": ["pa1", "pa2"], "mono": ["mo1", "mo2"]})
 PAGES.update({"number": ["nu1", "nu2", "nu3"], "compress": ["co1", "co2"], "sweep": ["sw1", "sw2"], "fenwick": ["fe1", "fe2"], "lazy": ["la1", "la2"], "lca": ["lc1", "lc2"]})
+PAGES.update({"bitdp": ["bd1", "bd2"], "rangedp": ["rd1", "rd2"], "treedp": ["td1", "td2"], "kmp": ["km1", "km2"], "ccw": ["cc1", "cc2", "cc3"]})
 MORE = [k for k in PAGES if k not in ("stack", "queue", "tree", "graph")]      # 그림 도구 more.js도 쓰는 수업
 ONLY = [k for k in PAGES if k[:3] == "stl"]      # C++만 보여 주는 수업. 파이썬 코드는 점검할 때만 쓴다
 def tags(code):

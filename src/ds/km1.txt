@@ -1,0 +1,37 @@
+NAME: 되돌아갈 곳 적어 두기
+VIEW: box
+INP: ababaca
+ASK: 찾을 말 (소문자 1개부터 8개까지)
+OK: ^[a-z]{1,8}$
+=== cpp
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+int main() {
+    string p;
+    cin >> p;
+    int n = p.size(), j = 0;
+    vector<int> f(n, 0); @i
+    for (int i = 1; i < n; i++) {
+        while (j > 0 && p[i] != p[j]) j = f[j - 1]; @b
+        if (p[i] == p[j]) j++;
+        f[i] = j; @f
+    }
+    for (int i = 0; i < n; i++) cout << f[i] << " "; @o
+    return 0;
+}
+=== py
+p = input()
+n, j = len(p), 0
+f = [0] * n @i
+for i in range(1, n):
+    while j > 0 and p[i] != p[j]:
+        j = f[j - 1] @b
+    if p[i] == p[j]:
+        j += 1
+    f[i] = j @f
+print(*f) @o
+=== js
+const p=inp.trim(),n=p.length,f=Array(n).fill(0),a=stl(s,{'~찾을 말':[...p],f}),X=s.x;let j=0;s.vars={j};a('i','f[i]에는 <b>앞에서부터의 글자와 뒤에서부터의 글자가 같은 가장 긴 길이</b>를 적어요. 말 전체는 빼고요. 첫 칸은 언제나 0이에요.',{f:[0]});for(let i=1;i<n;i++){while(j&&p[i]!==p[j]){const o=j;j=f[j-1];s.vars={i,j};a('b',`${i}번 글자 ${p[i]}, ${o}번 글자 ${p[o]}. 달라요! 처음부터 하지 않고 <b>f[${o-1}]에 적힌 ${j}</b>${/[013678]$/.test(j)?'으':''}로 돌아가요.`,{'~찾을 말':[i,o],f:[o-1]})}const k=j,ok=p[i]===p[j];if(ok)j++;f[i]=j;s.vars={i,j};a('f',ok?`${i}번과 ${k}번 글자가 <b>${p[i]}</b>로 같아요. 앞의 ${j}글자와 뒤의 ${j}글자가 같으니 ${j}${/[013678]$/.test(j)?'을':'를'} 적어요.`:'같은 것이 없어서 0을 적어요.',{'~찾을 말':[i,k],f:[i]})}s.vars={j};s.print(f.join(' '));a('o','되돌아갈 곳을 모두 적었어요. 이 표를 <b>실패 함수</b>라고 해요.');

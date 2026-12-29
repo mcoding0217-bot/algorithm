@@ -1,0 +1,27 @@
+NAME: 비트로 켜고 끄기
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int s = 0; @n
+    s = s | (1 << 2); @a
+    s = s | (1 << 0); @b
+    cout << s << " "; @o
+    if (s & (1 << 2)) cout << "yes "; @c
+    s = s & ~(1 << 2); @d
+    cout << s; @e
+    return 0;
+}
+=== py
+s = 0 @n
+s = s | (1 << 2) @a
+s = s | (1 << 0) @b
+print(s, end=" ") @o
+if s & (1 << 2):
+    print("yes", end=" ") @c
+s = s & ~(1 << 2) @d
+print(s) @e
+=== js
+const a=stl(s,{}),X=s.x;let v=0;const pic=()=>{X.top=bitsvg(v,4);s.vars={s:v}};pic();a('n','전구 4개가 모두 꺼져 있어요. 켜진 전구를 <b>숫자 하나</b>로 나타낼 거예요. 전구 번호는 오른쪽부터 0, 1, 2, 3이에요.');v=4;pic();a('a','<code>|</code>는 <b>켜기</b>예요. 2번 전구를 켜요. 2번 전구의 값은 4예요.');v=5;pic();a('b','0번 전구도 켜요. 4 + 1 = <b>5</b>. 숫자 5는 "0번과 2번이 켜짐"이라는 뜻이에요.');s.print('5 ');a('o','s를 출력해요.');s.print('yes ');a('c','<code>&amp;</code>는 <b>켜져 있는지 보기</b>예요. 2번 전구가 켜져 있으니 yes!');v=1;pic();a('d','<code>&amp; ~</code>는 <b>끄기</b>예요. 2번 전구를 꺼요.');s.print('1');a('e','이제 0번만 켜져 있어서 1이에요.');

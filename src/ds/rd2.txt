@@ -1,0 +1,41 @@
+NAME: 거꾸로 읽어도 같은 말 만들기
+VIEW: box
+INP: abcda
+ASK: 소문자 2개부터 5개까지
+OK: ^[a-z]{2,5}$
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <string>
+using namespace std;
+
+int main() {
+    string t;
+    cin >> t;
+    int n = t.size();
+    int d[5][5] = {{0}}; @i
+    for (int len = 2; len <= n; len++)
+        for (int l = 0; l + len - 1 < n; l++) {
+            int r = l + len - 1;
+            if (t[l] == t[r])
+                d[l][r] = d[l + 1][r - 1]; @s
+            else
+                d[l][r] = min(d[l + 1][r], d[l][r - 1]) + 1; @x
+        }
+    cout << d[0][n - 1]; @o
+    return 0;
+}
+=== py
+t = input()
+n = len(t)
+d = [[0] * n for i in range(n)] @i
+for size in range(2, n + 1):
+    for l in range(n - size + 1):
+        r = l + size - 1
+        if t[l] == t[r]:
+            d[l][r] = d[l + 1][r - 1] @s
+        else:
+            d[l][r] = min(d[l + 1][r], d[l][r - 1]) + 1 @x
+print(d[0][n - 1]) @o
+=== js
+const t=inp.trim(),n=t.length,d=Array.from({length:n},()=>Array(n).fill(0)),a=stl(s,{'~글자':[...t],d},{d:'grid'}),X=s.x;s.vars={n};a('i','글자를 <b>끼워 넣어서</b> 앞으로 읽어도 뒤로 읽어도 같은 말을 만들어요. d[l][r]은 l번부터 r번까지에 넣어야 하는 가장 적은 글자 수예요.');for(let k=2;k<=n;k++)for(let l=0;l+k<=n;l++){const r=l+k-1,P={'~글자':[l,r],d:[l+','+r]};s.vars={n,l,r};if(t[l]===t[r]){d[l][r]=d[l+1][r-1];X.hi={d:k>2?[(l+1)+','+(r-1)]:[]};a('s',`양쪽 끝이 <b>${t[l]}</b>로 같아요! 안쪽만 보면 되니 <b>${d[l][r]}</b>.`,P)}else{d[l][r]=Math.min(d[l+1][r],d[l][r-1])+1;X.hi={d:[(l+1)+','+r,l+','+(r-1)]};a('x',`끝의 ${t[l]}, ${t[r]}가 달라요. 하나를 끼워 넣어야 해요. 더 작은 쪽 ${d[l][r]-1} + 1 = <b>${d[l][r]}</b>.`.replace(/([a-z])가 달라요/,(z,c)=>`${c}${/[lmnr]/.test(c)?'이':'가'} 달라요`),P)}}X.hi={};s.vars={n};s.print(d[0][n-1]);a('o',`가장 적게 <b>${d[0][n-1]}글자</b>를 넣으면 돼요.`,{d:['0,'+(n-1)]});

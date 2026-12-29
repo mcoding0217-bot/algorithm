@@ -1,0 +1,27 @@
+NAME: 점만 보고 넓이 구하기
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x[4] = {1, 5, 6, 2}, y[4] = {1, 1, 4, 5};
+    int s = 0; @n
+    for (int i = 0; i < 4; i++) {
+        int j = (i + 1) % 4;
+        s += x[i] * y[j] - x[j] * y[i]; @u
+    }
+    if (s < 0) s = -s;
+    cout << s / 2.0; @o
+    return 0;
+}
+=== py
+x = [1, 5, 6, 2]
+y = [1, 1, 4, 5]
+s = 0 @n
+for i in range(4):
+    j = (i + 1) % 4
+    s += x[i] * y[j] - x[j] * y[i] @u
+print(abs(s) / 2) @o
+=== js
+const x=[1,5,6,2],y=[1,1,4,5],P=x.map((v,i)=>[v,y[i]]),a=stl(s,{x,y}),X=s.x;let S=0;X.top=ptsvg(P,{fill:P});s.vars={s:S};a('n','네모의 꼭짓점을 <b>한 바퀴 도는 차례</b>로 적었어요. 자로 재지 않아도 넓이를 알 수 있어요.');for(let i=0;i<4;i++){const j=(i+1)%4,v=x[i]*y[j]-x[j]*y[i];S+=v;X.top=ptsvg(P,{fill:P,line:[P[i],P[j]],now:P[i]});s.vars={i,j,s:S};a('u',`${i}번 점과 ${j}번 점. <b>엇갈려 곱하고</b> 빼요. ${x[i]} × ${y[j]} - ${x[j]} × ${y[i]} = ${v}. 모두 더하면 ${S}.`,{x:[i,j],y:[i,j]})}X.top=ptsvg(P,{fill:P});s.vars={s:S};s.print(S/2);a('o',`마지막에 <b>반으로 나누면</b> 넓이예요. ${S} ÷ 2 = <b>${S/2}</b>. 신발 끈처럼 엇갈려 곱해서 신발끈 공식이라고 해요.`);

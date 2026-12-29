@@ -1,0 +1,28 @@
+NAME: 붙어 있는 칸은 함께 못 골라요
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int p[10] = {0, 0, 1, 1, 2, 2, 3, 3, 4, 4};
+    int a[10] = {0, 3, 5, 4, 6, 1, 2, 7, 3, 4};
+    int b[10] = {0}; @n
+    for (int i = 9; i >= 2; i--) {
+        a[p[i]] += b[i];
+        b[p[i]] += max(a[i], b[i]); @u
+    }
+    cout << max(a[1], b[1]); @o
+    return 0;
+}
+=== py
+p = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]
+a = [0, 3, 5, 4, 6, 1, 2, 7, 3, 4]
+b = [0] * 10 @n
+for i in range(9, 1, -1):
+    a[p[i]] += b[i]
+    b[p[i]] += max(a[i], b[i]) @u
+print(max(a[1], b[1])) @o
+=== js
+const W=TDW,p=[0,0,1,1,2,2,3,3,4,4],A=[...W],B=Array(10).fill(0),a=stl(s,{a:A,b:B}),X=s.x,done=[],pic=(c,d=done)=>X.top=treesvg({n:9,val:W,cur:c,done:d});pic();a('n','동그라미 안의 수를 골라 가장 크게 더해요. <b>선으로 이어진 두 칸은 함께 고를 수 없어요.</b> a는 나를 고를 때, b는 나를 안 고를 때 가장 큰 합이에요.');for(let i=9;i>1;i--){const q=p[i],m=Math.max(A[i],B[i]);A[q]+=B[i];B[q]+=m;done.push(i);pic(q);s.vars={i};a('u',`${i}번에서 ${q}번으로 올려요. ${q}번을 <b>고르면</b> ${i}번은 못 고르니 b의 ${B[i]}만 더해요. ${q}번을 <b>안 고르면</b> a와 b 중에서 큰 ${eul(m)} 더해요.`,{a:[i,q],b:[i,q]})}const pick=[],go=(i,ok)=>{if(i>9)return;const t=ok&&A[i]>B[i];if(t)pick.push(i);go(i*2,!t);go(i*2+1,!t)};go(1,true);pic(0,pick);s.vars={};s.print(Math.max(A[1],B[1]));a('o',`가장 큰 합은 <b>${Math.max(A[1],B[1])}</b>. 초록색 칸을 고르면 돼요: ${pick.map(i=>W[i]).join(' + ')}.`,{a:[1],b:[1]});

@@ -1,0 +1,22 @@
+NAME: 아래에 몇 칸이 있을까?
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int p[10] = {0, 0, 1, 1, 2, 2, 3, 3, 4, 4};
+    int z[10] = {0, 1, 1, 1, 1, 1, 1, 1, 1, 1}; @n
+    for (int i = 9; i >= 2; i--)
+        z[p[i]] += z[i]; @u
+    cout << z[1] << " " << z[2]; @o
+    return 0;
+}
+=== py
+p = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]
+z = [0] + [1] * 9 @n
+for i in range(9, 1, -1):
+    z[p[i]] += z[i] @u
+print(z[1], z[2]) @o
+=== js
+const p=[0,0,1,1,2,2,3,3,4,4],z=[0,...Array(9).fill(1)],a=stl(s,{p,z}),X=s.x,done=[],pic=c=>X.top=treesvg({n:9,cur:c,done,tag:z.map((v,i)=>i?v+'칸':'')});pic();a('n','z는 <b>나와 내 아래에 있는 칸의 수</b>예요. 처음에는 나 하나뿐이에요. 부모의 번호는 언제나 나보다 작아요.');for(let i=9;i>1;i--){z[p[i]]+=z[i];done.push(i);pic(p[i]);s.vars={i};a('u',`${i}번은 다 구했어요. ${z[i]}칸을 <b>부모 ${p[i]}번</b>에게 더해 줘요.`,{p:[i],z:[p[i]]})}pic();s.vars={};s.print(z[1]+' '+z[2]);a('o',`1번 아래는 모두 <b>${z[1]}칸</b>, 2번 아래는 <b>${z[2]}칸</b>이에요. 큰 번호부터 하면 자식이 먼저 끝나요.`);

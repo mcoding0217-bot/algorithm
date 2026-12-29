@@ -1,0 +1,34 @@
+NAME: 긴 글에서 찾기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string t = "abababcab", p = "ababc";
+    int f[5] = {0, 0, 1, 2, 0}, j = 0; @n
+    for (int i = 0; i < 9; i++) {
+        while (j > 0 && t[i] != p[j]) j = f[j - 1]; @b
+        if (t[i] == p[j]) j++; @m
+        if (j == 5) {
+            cout << i - 4;
+            j = f[4]; @o
+        }
+    }
+    return 0;
+}
+=== py
+t, p = "abababcab", "ababc"
+f = [0, 0, 1, 2, 0]
+j = 0 @n
+for i in range(9):
+    while j > 0 and t[i] != p[j]:
+        j = f[j - 1] @b
+    if t[i] == p[j]:
+        j += 1 @m
+    if j == 5:
+        print(i - 4)
+        j = f[4] @o
+=== js
+const t='abababcab',p='ababc',f=[0,0,1,2,0],a=stl(s,{f}),X=s.x,pic=(o,k,bad,fd)=>X.top=kmpgrid(t,p,o,k,bad,fd);let j=0;pic(0,0);s.vars={j};a('n','위는 긴 글, 아래는 찾을 말이에요. j는 <b>지금까지 맞은 글자 수</b>예요.');for(let i=0;i<9;i++){while(j&&t[i]!==p[j]){const o=j;j=f[j-1];pic(i-j,j);s.vars={i,j};a('b',`글은 ${t[i]}, 찾을 말은 ${p[o]}. 달라요! 하지만 앞의 <b>${j}글자</b>는 벌써 맞아요. 찾을 말만 오른쪽으로 ${o-j}칸 밀어요.`,{f:[o-1]})}if(t[i]===p[j]){j++;pic(i-j+1,j);s.vars={i,j};a('m',`${i}번 글자 <b>${t[i]}</b>가 맞았어요. 모두 ${j}글자가 맞아요.`)}if(j===5){s.print(i-4);pic(i-4,5,0,1);j=f[4];s.vars={i,j};a('o',`<b>찾았어요!</b> ${i-4}번 글자부터예요. 긴 글은 한 번도 되돌아가지 않았어요.`)}}
