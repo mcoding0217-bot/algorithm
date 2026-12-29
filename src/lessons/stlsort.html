@@ -1,0 +1,29 @@
+TITLE: sort
+DESC: vector를 한 줄로 정렬하고, 큰 수부터 정렬하고, 내가 정한 규칙으로 정렬하는 방법을 C++ 소스코드로 배워요.
+LEAD: sort는 <b>한 줄로 끝내는 정렬</b>이에요. 규칙을 알려 주면 내가 원하는 순서로도 줄을 세워 줘요.
+<div class="hr"><p>정렬하기 전</p><div class="bx"><div class="has"><b>4</b></div><div class="has"><b>1</b></div><div class="has"><b>3</b></div><div class="has"><b>5</b></div></div></div>
+<div class="hr"><p>sort(v.begin(), v.end());</p><div class="bx"><div class="has"><b>1</b></div><div class="has"><b>3</b></div><div class="has"><b>4</b></div><div class="has"><b>5</b></div></div></div>
+<!--body-->
+<section><h2>어떻게 써요?</h2><p>어디부터 어디까지 정렬할지 <b>두 자리</b>를 알려 줘요. 끝은 언제나 마지막의 <b>바로 다음</b>이에요.</p><!--t
+sort(v.begin(), v.end()) :: 벡터 전체를 작은 것부터 정렬해요.
+sort(a, a + n) :: 배열 a의 앞 n개를 정렬해요.
+sort(v.begin(), v.end(), greater&lt;int&gt;()) :: 큰 것부터 정렬해요. <code>&lt;functional&gt;</code>에 있어요.
+sort(v.begin(), v.end(), cmp) :: 내가 만든 규칙 cmp로 정렬해요.
+stable_sort(v.begin(), v.end(), cmp) :: 규칙으로 보아 같은 것끼리는 <b>원래 차례</b>를 지켜요.
+--><div class="note"><code>#include &lt;algorithm&gt;</code>을 써요. 속에서 어떻게 정렬하는지 궁금하면 <a href="../sort/">정렬</a>에서 21가지 방법을 볼 수 있어요.</div></section>
+<section><h2>움직이는 그림과 소스코드</h2><p>프로그램을 고르고 "다음"을 눌러요. 지금 하는 일이 <b>코드의 노란 줄</b>에 보여요.</p><div id="t1"></div></section>
+<section><h2>규칙 만들기</h2><p>cmp는 두 개를 받아서 <b>a가 앞에 서야 하면 참</b>을 돌려주는 함수예요.</p><!--t
+return a &lt; b; :: 작은 것이 앞이에요.
+return a &gt; b; :: 큰 것이 앞이에요.
+return a % 10 &lt; b % 10; :: 끝자리가 작은 것이 앞이에요.
+--><h3>견줄 것이 두 가지라면</h3><p>첫째가 다르면 첫째로, 같으면 둘째로 견줘요.</p><pre><code>bool cmp(pair&lt;int, int&gt; a, pair&lt;int, int&gt; b) {
+    if (a.first != b.first) return a.first &gt; b.first;
+    return a.second &lt; b.second;
+}</code></pre></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>규칙에 같다(=)를 넣는 것</h3><p><code>return a &lt;= b;</code>라고 쓰면 안 돼요. 같은 값끼리 서로 앞이라고 우겨서 프로그램이 멈출 수 있어요. 꼭 <code>&lt;</code>나 <code>&gt;</code>만 써요.</p>
+<h3>cmp에 괄호를 붙이는 것</h3><p><code>sort(..., cmp)</code>처럼 이름만 써요. greater는 반대로 <code>greater&lt;int&gt;()</code>처럼 괄호가 있어야 해요.</p>
+<h3>1번부터 넣은 배열</h3><p>1번부터 n번까지 썼다면 <code>sort(a + 1, a + n + 1)</code>이에요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([["큰 수부터 정렬하는 규칙은?", "bool cmp(int a, int b)", ["return a > b;", "return a == b;", "return a < b;"], 0, "큰 것이 앞에 서야 하니 a > b예요.", null], ["정렬한 결과는?", "v = 5 2 9 1\nsort(v.begin(), v.end());", ["1 2 5 9", "9 5 2 1", "5 2 9 1"], 0, "그냥 쓰면 작은 수부터예요.", null], ["끝자리가 작은 것부터 정렬하면?", "v = 31 12 50\nreturn a % 10 < b % 10;", ["12 31 50", "50 31 12", "50 12 31"], 1, "끝자리가 0, 1, 2 차례예요.", null], ["규칙에 쓰면 안 되는 것은?", "같은 값끼리 견줄 때 문제가 생겨요", ["return a < b;", "return a > b;", "return a <= b;"], 2, "같은 값에는 거짓을 돌려줘야 해요.", null], ["배열 a의 앞 5개를 정렬해요.", "int a[100];", ["sort(a, a + 4);", "sort(a, 5);", "sort(a, a + 5);"], 2, "끝은 마지막의 바로 다음이에요.", null]],"규칙은 \"a가 앞이면 참\"이에요.");

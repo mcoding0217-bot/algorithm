@@ -1,0 +1,30 @@
+NAME: 급한 일부터 (묶음 넣기)
+VIEW: box
+=== cpp
+#include <iostream>
+#include <queue>
+#include <string>
+#include <utility>
+using namespace std;
+
+int main() {
+    priority_queue<pair<int, string> > q; @n
+    q.push(make_pair(2, "snack")); @a
+    q.push(make_pair(5, "homework")); @b
+    q.push(make_pair(3, "piano")); @c
+    while (!q.empty()) { @w
+        cout << q.top().second << " "; @t
+        q.pop(); @p
+    }
+    return 0;
+}
+=== py
+q = [] @n
+q = sorted(q + [(2, "snack")], reverse=True) @a
+q = sorted(q + [(5, "homework")], reverse=True) @b
+q = sorted(q + [(3, "piano")], reverse=True) @c
+while q: @w
+    print(q[0][1], end=" ") @t
+    q = q[1:] @p
+=== js
+const c={q:[]},a=stl(s,c,{q:'pq'});a('n','(급한 정도, 할 일) 묶음을 담아요. <b>first가 큰 것부터</b> 나와요.');[[2,'snack','a'],[5,'homework','b'],[3,'piano','c']].forEach(([x,w,t])=>{const p=[x,w];c.q.push(p);c.q.sort((a,b)=>b[0]-a[0]);a(t,`급한 정도 ${x}인 ${w}, 넣어요.`,{q:[c.q.indexOf(p)]})});while(c.q.length){a('w',`할 일이 ${c.q.length}개 남았어요.`);s.print(c.q[0][1]+' ');a('t',`가장 급한 일은 <b>${c.q[0][1]}</b>. top().second로 할 일을 봐요.`,{q:[0]});c.q.shift();a('p','한 일은 빼요.')}a('w','할 일을 다 했어요!');

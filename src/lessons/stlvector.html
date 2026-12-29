@@ -1,0 +1,37 @@
+TITLE: vector
+DESC: 크기가 저절로 늘어나는 배열 vector에 넣고, 빼고, 끼우고, 지우는 방법을 움직이는 그림과 C++ 소스코드로 배워요.
+LEAD: vector는 <b>저절로 길어지는 배열</b>이에요. 몇 개를 넣을지 몰라도 괜찮아요. 벡터라고 읽어요.
+<div class="hr"><p>v.push_back(40);</p><div class="bx"><div class="has"><b>10</b></div><div class="has"><b>20</b></div><div class="has"><b>30</b></div><div class="now"><b>40</b></div></div></div>
+<div class="hr"><p>v.pop_back();</p><div class="bx"><div class="has"><b>10</b></div><div class="has"><b>20</b></div><div class="has"><b>30</b></div></div></div>
+<!--body-->
+<section><h2>vector가 뭐예요?</h2><p>배열은 만들 때 크기를 정해야 해요. 모자라면 큰일이고, 너무 크면 아까워요. vector는 <b>넣는 만큼 늘어나요.</b> 칸 번호로 보는 것은 배열과 똑같아요.</p>
+<div class="note"><b>STL이 뭐예요?</b><br>C++에 미리 들어 있는 도구 상자예요. vector도 그 도구 가운데 하나예요. 맨 위에 <code>#include &lt;vector&gt;</code>를 써야 꺼내 쓸 수 있어요.</div></section>
+<section><h2>직접 해 보기</h2><p>숫자와 칸 번호를 정하고 단추를 눌러요. 그때 쓰는 명령이 함께 나와요.</p><div id="p1"></div></section>
+<section><h2>만드는 방법</h2><!--t
+vector&lt;int&gt; v; :: 비어 있는 벡터예요.
+vector&lt;int&gt; v(5); :: 칸이 5개이고 모두 <b>0</b>이에요.
+vector&lt;int&gt; v(5, 7); :: 칸이 5개이고 모두 <b>7</b>이에요.
+vector&lt;int&gt; v(a, a + 4); :: 배열 a의 앞 4개를 옮겨 담아요.
+vector&lt;string&gt; w; :: 글자를 담는 벡터예요. <code>&lt; &gt;</code> 안에 담을 것을 써요.
+vector&lt;vector&lt;int&gt; &gt; t(3, vector&lt;int&gt;(4)); :: 3줄 4칸짜리 표예요. 모두 0이에요.
+--></section>
+<section><h2>명령어 읽기</h2><!--t
+v.push_back(x) :: x를 맨 뒤에 넣어요.
+v.pop_back() :: 맨 뒤의 값을 빼요. 값을 돌려주지는 않아요.
+v[i] :: i번 칸이에요. 0번부터 세어요.
+v.front(), v.back() :: 맨 앞의 값, 맨 뒤의 값이에요.
+v.size(), v.empty() :: 들어 있는 개수, 비어 있으면 참이에요.
+v.insert(v.begin() + i, x) :: i번 칸 자리에 x를 끼워요.
+v.erase(v.begin() + i) :: i번 칸을 지워요.
+v.clear() :: 모두 지워요.
+v.resize(n) :: 칸을 n개로 맞춰요.
+--></section>
+<section><h2>움직이는 그림과 소스코드</h2><p>프로그램을 고르고 "다음"을 눌러요. 지금 하는 일이 <b>코드의 노란 줄</b>에 보여요.</p><div id="t1"></div></section>
+<section><h2>빠른 명령과 느린 명령</h2><p>vector는 칸이 나란히 붙어 있어요. 그래서 <b>맨 뒤</b>에서 하는 일은 빨라요. <b>앞이나 가운데</b>에 끼우거나 지우면 뒤의 것을 모두 옮겨야 해서 느려요. 앞에도 자주 넣는다면 <a href="../stldeque/">deque</a>를 써요.</p></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>비어 있는데 칸 번호로 넣는 것</h3><p><code>vector&lt;int&gt; v;</code>는 칸이 하나도 없어요. 이때 <code>v[0] = 5;</code>라고 쓰면 <b>없는 칸</b>이라 프로그램이 멈출 수 있어요. <code>push_back</code>으로 넣거나 처음부터 칸을 만들어요.</p>
+<h3>비어 있는데 빼는 것</h3><p><code>pop_back</code>이나 <code>back</code>을 쓰기 전에 <code>v.empty()</code>로 확인해요.</p>
+<h3>size()에서 1을 빼는 것</h3><p>비어 있을 때 <code>v.size() - 1</code>은 -1이 아니라 <b>아주 큰 수</b>가 돼요. <code>(int)v.size() - 1</code>이라고 써요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([["vector가 배열과 다른 점은?", "넣는 만큼", ["크기가 저절로 늘어난다", "칸 번호가 없다", "숫자만 담는다"], 0, "칸 번호로 보는 것은 똑같고, 크기가 저절로 늘어나요.", null], ["v에 남은 것은?", "v.push_back(3);\nv.push_back(6);\nv.pop_back();", ["3", "3 6", "6"], 0, "맨 뒤의 6을 뺐어요.", null], ["vector<int> v(4); 는 어떤 벡터일까요?", "vector<int> v(4);", ["비어 있다", "4 하나가 들어 있다", "0이 4개 들어 있다"], 2, "소괄호 안의 4는 칸의 수예요.", null], ["가장 느린 것은? (숫자가 아주 많을 때)", "뒤의 것을 옮겨야 해요", ["5번 칸 보기", "맨 앞에 끼우기", "맨 뒤에 넣기"], 1, "맨 앞에 끼우면 모든 칸을 하나씩 밀어요.", null], ["빈 벡터 v에 5를 넣는 바른 방법은?", "vector<int> v;", ["v = 5;", "v[0] = 5;", "v.push_back(5);"], 2, "칸이 없으니 push_back으로 새 칸을 만들며 넣어요.", null]],"위의 \"직접 해 보기\"에서 따라 해 보세요.");

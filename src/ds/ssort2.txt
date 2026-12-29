@@ -1,0 +1,35 @@
+NAME: 내가 정한 규칙으로
+VIEW: box
+INP: 4\nmonkey cat ant tiger
+ASK: 첫 줄에 개수(1부터 8까지), 다음 줄에 영어 소문자 단어들
+CHECK: words
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <string>
+#include <vector>
+using namespace std;
+
+bool cmp(string a, string b) {
+    if (a.size() != b.size()) return a.size() < b.size();
+    return a < b;
+}
+
+int main() {
+    int n;
+    cin >> n; @i
+    vector<string> v(n);
+    for (int i = 0; i < n; i++) cin >> v[i]; @r
+    sort(v.begin(), v.end(), cmp); @a
+    for (int i = 0; i < n; i++)
+        cout << v[i] << " "; @o
+    return 0;
+}
+=== py
+n = int(input()) @i
+v = input().split() @r
+v.sort(key=lambda w: (len(w), w)) @a
+for i in range(n):
+    print(v[i], end=" ") @o
+=== js
+const v=inwords(inp),c={},a=stl(s,c);a('i',`단어가 ${v.length}개 있어요.`);c.v=v;a('r','벡터에 모두 읽어 넣었어요.');v.sort((a,b)=>a.length-b.length||(a<b?-1:a>b?1:0));a('a','cmp는 <b>a가 앞에 서야 하면 참</b>을 돌려줘요. 짧은 단어가 앞, 길이가 같으면 사전 순서예요.');v.forEach((w,i)=>{s.vars={i};s.print(w+' ');a('o',`${w}, 길이는 ${w.length}.`,{v:[i]})});

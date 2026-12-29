@@ -1,0 +1,35 @@
+NAME: 이진 탐색 명령어
+VIEW: box
+INP: 5
+ASK: 찾을 수 (1부터 99까지)
+OK: ^[1-9]\d?$
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int main() {
+    int a[7] = {1, 3, 5, 5, 5, 8, 9}, k;
+    vector<int> v(a, a + 7); @n
+    cin >> k; @i
+    int l = lower_bound(v.begin(), v.end(), k) - v.begin(); @l
+    int r = upper_bound(v.begin(), v.end(), k) - v.begin(); @r
+    cout << l << " " << r - l << "\n"; @o
+    if (binary_search(v.begin(), v.end(), k)) cout << "YES"; @y
+    else cout << "NO"; @x
+    return 0;
+}
+=== py
+from bisect import bisect_left, bisect_right
+v = [1, 3, 5, 5, 5, 8, 9] @n
+k = int(input()) @i
+l = bisect_left(v, k) @l
+r = bisect_right(v, k) @r
+print(l, r - l) @o
+if k in v:
+    print("YES") @y
+else:
+    print("NO") @x
+=== js
+const v=[1,3,5,5,5,8,9],k=+inp,a=stl(s,{v}),l=v.filter(x=>x<k).length,r=v.filter(x=>x<=k).length;a('n','정렬되어 있는 벡터예요. <b>정렬되어 있을 때만</b> 쓸 수 있어요.');s.vars={k};a('i',`${eul(k)} 찾아요.`);s.vars={k,l};a('l',`${k} <b>이상</b>이 처음 나오는 칸은 ${l}번이에요. v.begin()을 빼면 칸 번호가 돼요.`,{v:[l]},{v:{l}});s.vars={k,l,r};a('r',`${k}보다 <b>큰</b> 수가 처음 나오는 칸은 ${r}번이에요.`,{v:[r]},{v:{l,r}});s.print(l+' '+(r-l)+'\n');a('o',`${iga(k)} ${r-l}개 있어요.`);s.print(r>l?'YES':'NO');a(r>l?'y':'x',r>l?'있으면 참이에요.':'없으면 거짓이에요.');

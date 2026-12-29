@@ -1,0 +1,25 @@
+TITLE: priority_queue
+DESC: 큰 수나 작은 수부터 저절로 나오는 STL의 priority_queue를 쓰는 방법을 움직이는 그림과 C++ 소스코드로 배워요.
+LEAD: priority_queue는 <b>큰 것부터 저절로 나오는 상자</b>예요. 넣기만 하면 알아서 차례를 정해 줘요.
+<div class="hr"><p>priority_queue&lt;int&gt; q;</p><div class="bx"><div class="now"><b>9</b></div><div class="has"><b>5</b></div><div class="has"><b>3</b></div></div></div>
+<div class="hr"><p>greater를 붙이면</p><div class="bx"><div class="now"><b>3</b></div><div class="has"><b>5</b></div><div class="has"><b>9</b></div></div></div>
+<!--body-->
+<section><h2>어떻게 써요?</h2><p>queue와 명령이 비슷하지만 <b>front가 아니라 top</b>을 써요. 속이 어떻게 생겼는지는 <a href="../pq/">우선순위 큐</a>에서 배워요. 여기서는 쓰는 방법에 집중해요.</p><!--t
+priority_queue&lt;int&gt; q; :: <b>큰 수부터</b> 나와요.
+priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt; &gt; q; :: <b>작은 수부터</b> 나와요. 통째로 외워 두면 편해요.
+q.push(x) :: x를 넣어요.
+q.top() :: 다음에 나올 값을 봐요.
+q.pop() :: 맨 위의 값을 빼요. 값을 돌려주지는 않아요.
+q.size(), q.empty() :: 개수, 비어 있으면 참이에요.
+--><div class="note"><code>#include &lt;queue&gt;</code>에 들어 있어요. 작은 수부터 쓸 때는 <code>&lt;vector&gt;</code>와 <code>&lt;functional&gt;</code>도 함께 써요.</div></section>
+<section><h2>직접 해 보기</h2><p>작은 수부터 나오는 상자예요. 나무 모양의 맨 위가 다음에 나올 수예요.</p><div id="p1"></div></section>
+<section><h2>움직이는 그림과 소스코드</h2><p>프로그램을 고르고 "다음"을 눌러요. 지금 하는 일이 <b>코드의 노란 줄</b>에 보여요.</p><div id="t1"></div></section>
+<section><h2>작은 수부터 꺼내는 쉬운 꾀</h2><p>greater가 어려우면 <b>빼기를 붙여</b> 넣어도 돼요. 3, 9, 5를 -3, -9, -5로 넣으면 가장 큰 -3이 먼저 나와요. 꺼낼 때 다시 빼기를 붙이면 3이에요.</p><pre><code>q.push(-x);
+int smallest = -q.top();</code></pre></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>front라고 쓰는 것</h3><p>priority_queue에는 front가 없어요. <code>q.top()</code>이에요.</p>
+<h3>가운데를 보거나 지우려는 것</h3><p>맨 위만 보고 뺄 수 있어요. 가운데 것도 지워야 하면 <a href="../stlset/">set이나 multiset</a>을 써요.</p>
+<h3>묶음의 차례를 헷갈리는 것</h3><p>pair를 넣으면 <b>first가 큰 것부터</b> 나와요. 먼저 견줄 값을 first에 넣어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([["무엇이 출력될까요?", "priority_queue<int> q;\nq.push(4); q.push(8); q.push(6);\ncout << q.top();", ["8", "6", "4"], 0, "그냥 만들면 가장 큰 수가 맨 위예요.", null], ["greater를 붙이면 무엇부터 나올까요?", "greater<int>", ["넣은 차례대로", "큰 수부터", "작은 수부터"], 2, "greater를 붙이면 작은 수부터 나와요.", null], ["다음에 나올 값을 보는 명령은?", "priority_queue<int> q;", ["q.front()", "q.top()", "q.back()"], 1, "맨 위라는 뜻의 top이에요.", null], ["(3, 7), (5, 1), (4, 9)를 넣었어요. 먼저 나오는 것은?", "priority_queue<pair<int, int> > q;", ["(5, 1)", "(4, 9)", "(3, 7)"], 0, "first가 가장 큰 5예요.", null], ["-2, -7, -4를 넣고 맨 위를 보면?", "priority_queue<int> q;", ["-4", "-7", "-2"], 2, "셋 중에서 가장 큰 수는 -2예요.", null]],"그냥 만들면 큰 수부터예요.");

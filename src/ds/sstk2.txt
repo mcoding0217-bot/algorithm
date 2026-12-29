@@ -1,0 +1,29 @@
+NAME: 차례대로 하기 (queue)
+VIEW: box
+=== cpp
+#include <iostream>
+#include <queue>
+#include <string>
+using namespace std;
+
+int main() {
+    queue<string> q; @n
+    q.push("Mina"); @a
+    q.push("Juno"); @b
+    q.push("Dana"); @c
+    while (!q.empty()) { @w
+        cout << q.front() << " "; @f
+        q.pop(); @p
+    }
+    return 0;
+}
+=== py
+q = [] @n
+q.append("Mina") @a
+q.append("Juno") @b
+q.append("Dana") @c
+while q: @w
+    print(q[0], end=" ") @f
+    q.pop(0) @p
+=== js
+const q=[],a=stl(s,{q});a('n','빈 큐를 만들었어요. 왼쪽이 맨 앞이에요.');[['Mina','a'],['Juno','b'],['Dana','c']].forEach(([x,t],i)=>{q.push(x);a(t,`${x}, 맨 뒤에 줄을 서요.`,{q:[i]})});while(q.length){a('w',`${q.length}명이 남아 있어요.`);s.print(q[0]+' ');a('f',`맨 앞은 <b>${q[0]}</b>. 이름을 출력해요.`,{q:[0]});const x=q.shift();a('p',`${x}, 줄에서 나가요.`)}a('w','비었어요. 온 차례대로 모두 끝났어요.');

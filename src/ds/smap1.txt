@@ -1,0 +1,34 @@
+NAME: 단어 세어 사전 순서로
+VIEW: box
+INP: 5\ndog cat dog ant dog
+ASK: 첫 줄에 개수(1부터 8까지), 다음 줄에 영어 소문자 단어들
+CHECK: words
+=== cpp
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    map<string, int> m; @n
+    int n;
+    string w;
+    cin >> n; @i
+    for (int i = 0; i < n; i++) {
+        cin >> w;
+        m[w]++; @a
+    }
+    map<string, int>::iterator it;
+    for (it = m.begin(); it != m.end(); it++)
+        cout << it->first << " " << it->second << "\n"; @o
+    return 0;
+}
+=== py
+m = [] @n
+n = int(input()) @i
+for w in input().split():
+    t = dict(m); t[w] = t.get(w, 0) + 1; m = sorted(t.items()) @a
+for it in range(len(m)):
+    print(m[it][0], m[it][1]) @o
+=== js
+const A=inwords(inp),c={m:[]},a=stl(s,c,{m:'map'});a('n','이름표는 글자, 값은 정수인 빈 맵이에요.');a('i',`단어가 ${A.length}개 있어요.`);A.forEach(w=>{let e=c.m.find(e=>e[0]===w);const h=!!e;if(h)e[1]++;else{e=[w,1];c.m.push(e);c.m.sort((a,b)=>a[0]<b[0]?-1:1)}a('a',h?`${w}, 이미 있어요. 값이 ${ro(e[1])} 늘어요.`:`${w}, 처음 나왔어요. 0으로 새로 생기고 1이 돼요. <b>사전 순서</b>에 맞는 자리로 가요.`,{m:[c.m.indexOf(e)]})});c.m.forEach(([k,v],i)=>{s.print(k+' '+v+'\n');a('o',`it-&gt;first는 이름표 <b>${k}</b>, it-&gt;second는 값 <b>${v}</b>.`,{m:[i]})});

@@ -1,0 +1,27 @@
+NAME: 뒤에 넣고 빼기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> v; @n
+    v.push_back(10); @a
+    v.push_back(20); @b
+    v.push_back(30); @c
+    v.pop_back(); @p
+    cout << v.size() << "\n"; @z
+    cout << v[0] << " " << v.back(); @o
+    return 0;
+}
+=== py
+v = [] @n
+v.append(10) @a
+v.append(20) @b
+v.append(30) @c
+v.pop() @p
+print(len(v)) @z
+print(v[0], v[-1]) @o
+=== js
+const v=[],a=stl(s,{v});a('n','정수를 담는 빈 벡터 v를 만들었어요. 크기를 정하지 않아도 돼요.');[[10,'a'],[20,'b'],[30,'c']].forEach(([x,t],i)=>{v.push(x);a(t,`${eul(x)} <b>맨 뒤에</b> 넣었어요. 칸이 저절로 늘어나요.`,{v:[i]})});v.pop();a('p','맨 뒤의 30을 뺐어요.');s.print('2\n');a('z','지금 <b>2개</b>가 들어 있어요.');s.print('10 20');a('o','배열처럼 v[0]으로 볼 수 있어요. v.back()은 맨 뒤의 값이에요.',{v:[0,1]});

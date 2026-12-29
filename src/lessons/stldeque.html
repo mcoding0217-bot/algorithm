@@ -1,0 +1,24 @@
+TITLE: deque
+DESC: 앞과 뒤 양쪽으로 넣고 뺄 수 있는 deque를 직접 눌러 보고 움직이는 그림과 C++ 소스코드로 배워요.
+LEAD: deque는 <b>문이 양쪽에 있는 줄</b>이에요. 앞으로도 뒤로도 넣고 뺄 수 있어요. 덱 또는 데크라고 읽어요.
+<div class="hr"><p>d.push_front(5);</p><div class="bx"><div class="now"><b>5</b></div><div class="has"><b>10</b></div><div class="has"><b>20</b></div></div></div>
+<div class="hr"><p>d.push_back(30);</p><div class="bx"><div class="has"><b>5</b></div><div class="has"><b>10</b></div><div class="has"><b>20</b></div><div class="now"><b>30</b></div></div></div>
+<!--body-->
+<section><h2>deque가 뭐예요?</h2><p>vector는 뒤에서만 빨라요. deque는 <b>앞에서도 뒤에서도</b> 빨라요. 게다가 vector처럼 칸 번호로 볼 수도 있어요.</p><div class="scroll"><table><tr><th class="l">하는 일</th><th>vector</th><th>queue</th><th>deque</th></tr><tr><td class="l">뒤에 넣기</td><td>빨라요</td><td>빨라요</td><td>빨라요</td></tr><tr><td class="l">앞에서 빼기</td><td>느려요</td><td>빨라요</td><td>빨라요</td></tr><tr><td class="l">앞에 넣기</td><td>느려요</td><td>못 해요</td><td>빨라요</td></tr><tr><td class="l">칸 번호로 보기</td><td>돼요</td><td>못 해요</td><td>돼요</td></tr></table></div></section>
+<section><h2>직접 해 보기</h2><p>앞과 뒤로 넣고 빼 보세요. 앞에 넣으면 칸 번호가 어떻게 바뀔까요?</p><div id="p1"></div></section>
+<section><h2>명령어 읽기</h2><!--t
+deque&lt;int&gt; d; :: 비어 있는 덱이에요. <code>#include &lt;deque&gt;</code>를 써요.
+d.push_back(x), d.push_front(x) :: 뒤에 넣기, 앞에 넣기예요.
+d.pop_back(), d.pop_front() :: 뒤에서 빼기, 앞에서 빼기예요.
+d.back(), d.front() :: 맨 뒤의 값, 맨 앞의 값이에요.
+d[i] :: 앞에서부터 i번 칸이에요. 0번부터 세어요.
+d.size(), d.empty(), d.clear() :: 개수, 비었는지, 모두 지우기예요.
+--></section>
+<section><h2>움직이는 그림과 소스코드</h2><p>프로그램을 고르고 "다음"을 눌러요. 지금 하는 일이 <b>코드의 노란 줄</b>에 보여요.</p><div id="t1"></div></section>
+<section><h2>언제 써요?</h2><ul><li><b>양쪽에서 빼는 놀이:</b> 카드 줄의 앞과 뒤에서 하나씩 가져가요.</li><li><b>빙글빙글 도는 줄:</b> 앞에서 빼서 뒤에 넣어요.</li><li><b>칸을 밀며 가장 큰 수 찾기:</b> 대회 문제에 나오는 방법이에요.</li></ul></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>push라고만 쓰는 것</h3><p>문이 두 개라서 <b>어느 쪽인지</b> 꼭 써야 해요. <code>push_back</code> 또는 <code>push_front</code>예요.</p>
+<h3>칸 번호가 그대로라고 생각하는 것</h3><p>앞에 하나를 넣으면 모든 칸 번호가 1씩 커져요. 앞에서 빼면 1씩 작아져요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+quiz([["deque만 할 수 있는 일은? (vector, queue와 견줘서)", "문이 양쪽에 있어요", ["개수 세기", "뒤에 넣기", "앞에 빨리 넣으면서 칸 번호로 보기"], 2, "앞에 넣기와 칸 번호 보기를 모두 잘해요.", null], ["앞에서부터 차례대로 쓰면?", "d.push_back(1);\nd.push_front(2);\nd.push_back(3);", ["1 2 3", "2 1 3", "3 1 2"], 1, "2는 앞에, 3은 뒤에 들어갔어요.", null], ["무엇이 출력될까요?", "d에 5 6 7\nd.push_front(4);\ncout << d[1];", ["6", "4", "5"], 2, "4가 0번이 되고 5가 1번으로 밀렸어요.", null], ["1 2 3 4에서 맨 앞을 맨 뒤로 옮기기를 두 번 하면?", "d.push_back(d.front());\nd.pop_front();", ["3 4 1 2", "2 3 4 1", "4 3 2 1"], 0, "한 번에 2 3 4 1, 두 번에 3 4 1 2가 돼요.", null], ["맨 뒤에서 빼는 명령은?", "deque<int> d;", ["d.pop_back()", "d.pop()", "d.pop_front()"], 0, "뒤라는 뜻의 back이에요.", null]],"양쪽 문을 떠올려 보세요.");

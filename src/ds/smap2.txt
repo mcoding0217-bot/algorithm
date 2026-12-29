@@ -1,0 +1,31 @@
+NAME: find로 찾기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    map<string, int> m;
+    m["cola"] = 1500;
+    m["milk"] = 1200; @n
+    map<string, int>::iterator it;
+    it = m.find("milk"); @f
+    if (it != m.end()) cout << it->second << "\n"; @o
+    if (m.find("juice") == m.end()) @j
+        cout << "NO\n"; @p
+    cout << m["juice"] << "\n"; @q
+    cout << m.size(); @z
+    return 0;
+}
+=== py
+m = [("cola", 1500), ("milk", 1200)] @n
+it = 1 @f
+print(m[it][1]) @o
+if "juice" not in dict(m): @j
+    print("NO") @p
+m = sorted(m + [("juice", 0)]); print(dict(m)["juice"]) @q
+print(len(m)) @z
+=== js
+const c={m:[['cola',1500],['milk',1200]]},a=stl(s,c,{m:'map'});a('n','물건 이름표마다 값을 적어 두었어요.');a('f','milk 이름표를 찾았어요. it이 가리켜요.',{m:[1]});s.print('1200\n');a('o','끝이 아니니 찾은 거예요. 값은 it-&gt;second예요.',{m:[1]});a('j','juice를 찾으니 m.end()예요. <b>없다</b>는 뜻이에요.');s.print('NO\n');a('p','없으니까 NO를 출력해요. find는 새로 만들지 않아요.');c.m=[['cola',1500],['juice',0],['milk',1200]];s.print('0\n');a('q','그런데 m["juice"]라고 쓰면 <b>값이 0인 칸이 새로 생겨요!</b>',{m:[1]});s.print('3');a('z','그래서 이름표가 3개가 됐어요.');

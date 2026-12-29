@@ -1,0 +1,33 @@
+NAME: 같은 것도 담기 (multiset)
+VIEW: box
+=== cpp
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    multiset<int> s; @n
+    s.insert(5); @a
+    s.insert(3); @b
+    s.insert(5); @c
+    s.insert(5); @d
+    cout << s.count(5) << "\n"; @o
+    s.erase(s.find(5)); @f
+    cout << s.size() << "\n"; @z
+    s.erase(5); @e
+    cout << s.size(); @y
+    return 0;
+}
+=== py
+s = [] @n
+s = sorted(s + [5]) @a
+s = sorted(s + [3]) @b
+s = sorted(s + [5]) @c
+s = sorted(s + [5]) @d
+print(s.count(5)) @o
+s.remove(5) @f
+print(len(s)) @z
+s = [x for x in s if x != 5] @e
+print(len(s)) @y
+=== js
+const c={s:[]},a=stl(s,c,{s:'set'});a('n','multiset은 <b>같은 것도 여러 개</b> 담아요. 줄은 똑같이 저절로 서요.');[[5,'a'],[3,'b'],[5,'c'],[5,'d']].forEach(([x,t])=>{c.s.push(x);c.s.sort((a,b)=>a-b);a(t,`${eul(x)} 넣어요.`,{s:[c.s.lastIndexOf(x)]})});s.print('3\n');a('o','5가 모두 <b>3개</b> 있어요.',{s:[1,2,3]});c.s.splice(1,1);a('f','find로 찾은 <b>하나만</b> 지워요.');s.print('3\n');a('z','3개가 남았어요.');c.s=[3];a('e','값을 바로 쓰면 5가 <b>모두</b> 지워져요. 조심해요!');s.print('1');a('y','3 하나만 남았어요.');

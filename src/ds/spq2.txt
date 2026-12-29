@@ -1,0 +1,36 @@
+NAME: 작은 수부터
+VIEW: box
+INP: 5\n4 1 3 1 5
+ASK: 첫 줄에 개수(1부터 7까지), 다음 줄에 숫자들
+CHECK: nums
+=== cpp
+#include <iostream>
+#include <functional>
+#include <queue>
+#include <vector>
+using namespace std;
+
+int main() {
+    priority_queue<int, vector<int>, greater<int> > q; @n
+    int n, x;
+    cin >> n; @i
+    for (int i = 0; i < n; i++) {
+        cin >> x;
+        q.push(x); @a
+    }
+    while (!q.empty()) { @w
+        cout << q.top() << " "; @t
+        q.pop(); @p
+    }
+    return 0;
+}
+=== py
+q = [] @n
+n = int(input()) @i
+for x in map(int, input().split()):
+    q = sorted(q + [x]) @a
+while q: @w
+    print(q[0], end=" ") @t
+    q = q[1:] @p
+=== js
+const A=innums(inp),c={q:[]},a=stl(s,c,{q:'pq'});a('n','<b>greater</b>를 붙이면 작은 수부터 나와요.');a('i',`숫자 ${A.length}개를 넣을게요.`);A.forEach(x=>{c.q.push(x);c.q.sort((a,b)=>a-b);a('a',`${eul(x)} 넣어요.`,{q:[c.q.indexOf(x)]})});while(c.q.length){a('w',`${c.q.length}개 남았어요.`);s.print(c.q[0]+' ');a('t',`가장 작은 ${eul(c.q[0])} 출력해요.`,{q:[0]});c.q.shift();a('p','맨 위를 빼요.')}a('w','비었어요. 작은 수부터 차례대로 나왔어요.');

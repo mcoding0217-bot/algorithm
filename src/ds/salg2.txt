@@ -1,0 +1,28 @@
+NAME: 모든 순서 만들기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int main() {
+    int a[3] = {1, 2, 3};
+    vector<int> v(a, a + 3); @n
+    do {
+        cout << v[0] << v[1] << v[2] << " "; @o
+    } while (next_permutation(v.begin(), v.end())); @w
+    return 0;
+}
+=== py
+from itertools import permutations
+P = [list(p) for p in permutations([1, 2, 3])]
+v = P[0] @n
+i = 0
+while True:
+    print("%d%d%d" % tuple(v), end=" ") @o
+    i += 1
+    v = P[i % 6] @w
+    if i == 6: break
+=== js
+const c={v:[1,2,3]},a=stl(s,c),P=['123','132','213','231','312','321'];a('n','작은 수부터 놓여 있어야 <b>모든 순서</b>를 빠짐없이 만들어요.');P.forEach((p,i)=>{s.print(p+' ');a('o',`${i+1}번째 순서 <b>${p}</b>.`,{v:[0,1,2]});c.v=[...P[(i+1)%6]].map(Number);a('w',i<5?'다음 순서로 바꿨어요. 참이니까 또 해요.':'다음 순서가 없어요. 처음으로 돌아가고 <b>거짓</b>이 돼요. 끝!')});

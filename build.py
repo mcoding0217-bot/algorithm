@@ -10,7 +10,7 @@ esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴 8개. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("algo", "대회문제(KOI)"))
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("algo", "대회문제(KOI)"))
 # C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
 MENU = (("cout", "cout"), ("notepad", "메모장으로 실행"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
@@ -47,7 +47,9 @@ DATAMENU = (("stack", "스택"), ("queue", "큐"), ("datacheck1", "확인문제 
             ("sort", "정렬"), ("bsearch", "이진 탐색"), ("mapset", "맵과 셋"), ("datacheck4", "확인문제 4"))
 SORTMENU = (*(("sort" + k, s["NAME"]) for k, s in SORTS.items()), ("sortuse", "sort 명령어"), ("sortcheck1", "확인문제"))
 # 그림 단계(src/ds)를 쓰는 다른 메뉴들: 주소 -> (메뉴, 이름). 배울 것마다 한 줄 소개는 아래의 ABOUT
-DSC = {}
+STLMENU = (("stlvector", "vector"), ("stlpair", "pair"), ("stliter", "반복자"), ("stlcheck1", "확인문제 1"), ("stlstack", "stack과 queue"), ("stldeque", "deque"), ("stlpq", "priority_queue"), ("stlcheck2", "확인문제 2"),
+           ("stlset", "set"), ("stlmap", "map"), ("stlsort", "sort"), ("stlalgo", "algorithm"), ("stlcheck3", "확인문제 3"))
+DSC = {"stl": (STLMENU, "STL")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
@@ -211,9 +213,9 @@ def dslesson(name):
     """스택, 큐, 트리, 그래프와 그 뒤의 수업들: 프로그램 여러 개를 한 쪽에 넣는다"""
     P = []
     for s in map(DL.load, DL.PAGES[name]):
-        code = {l: {"html": "".join(f'<span class="ln">{x}</span>' for x in paint(s[l], "//" if l == "cpp" else "#").split("\n")), "at": s[l + "at"]} for l in ("cpp", "py")}
+        code = {l: {"html": "".join(f'<span class="ln">{x}</span>' for x in paint(s[l], "//" if l == "cpp" else "#").split("\n")), "at": s[l + "at"]} for l in (("cpp",) if name in DL.ONLY else ("cpp", "py"))}
         P.append("{" + json.dumps({"name": s["NAME"], "view": s["VIEW"], "inp": s.get("INP", ""), "ask": s.get("ASK", ""), "check": s.get("CHECK", ""), "ok": s.get("OK", ""), "code": code}, ensure_ascii=False).replace("</", "<\\/")[1:-1] + ",run:(s,inp)=>{\n" + s["js"] + "\n}}")
-    return rd(f"lessons/{name}.html").replace("<!--js-->", "<!--js-->\n" + rd("ds/viz.js") + (rd("ds/net.js") + (rd("ds/more.js") if name in DL.MORE else "") + f"if(typeof {name}play==='function')" + f"{name}play('p1');" if name in ("tree", "graph", *DL.MORE) else f"dsplay('p1','{name}');") + f"\ndssteps('t1',[" + ",\n".join(P) + "]);\ndslang.start();\n")
+    return rd(f"lessons/{name}.html").replace("<!--js-->", "<!--js-->\nconst ONLY=" + ("true" if name in DL.ONLY else "false") + ";\n" + rd("ds/viz.js") + (rd("ds/net.js") + (rd("ds/more.js") if name in DL.MORE else "") + f"if(typeof {name}play==='function')" + f"{name}play('p1');" if name in ("tree", "graph", *DL.MORE) else f"dsplay('p1','{name}');") + f"\ndssteps('t1',[" + ",\n".join(P) + "]);\ndslang.start();\n")
 for k in DL.PAGES: lesson(k, dslesson(k))
 for k in SORTS: lesson("sort" + k, sortlesson(k))
 lesson("sortuse")
@@ -261,7 +263,8 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("pz4", "pzgame1", "pzgame2", "pzgame3", "pzgame4", "pzgame5", "pzgame6"),
           ("js1", "jsstart", "jsvar", "jsif", "jsfor"), ("js2", "jsfunc", "jsarray", "jsdraw"), ("js3", "jsactor", "jsmove", "jskey", "jsmouse", "jshit"), ("js4", "jsclock", "jsmany", "jsanim", "jsstate"),
           ("jb1", "jblog", "jbvar", "jbprompt", "jbif", "jbfor", "jbwhile"), ("jb2", "jbfor2"), ("jb3", "jbarray"), ("jb4", "jbarray2"), ("jb5", "jbstring"), ("jb6", "jbfunction"), ("jb7", "jbrecursion"), ("jb8", "jbobject"), ("jb9", "jbclass"),
-          ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6"), ("sort1", "sort"), ("data1", "stack", "queue"), ("data2", "tree", "graph"), ("data3", "pq", "linked"), ("data4", "bsearch", "mapset")): check(*a)
+          ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6"), ("sort1", "sort"), ("data1", "stack", "queue"), ("data2", "tree", "graph"), ("data3", "pq", "linked"), ("data4", "bsearch", "mapset"),
+          ("stl1", "stlvector", "stlpair", "stliter"), ("stl2", "stlstack", "stldeque", "stlpq"), ("stl3", "stlset", "stlmap", "stlsort", "stlalgo")): check(*a)
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
@@ -290,6 +293,8 @@ for name, items, rng in (("javascript", JBMENU, "자바스크립트를 console.l
 
 ABOUT = {"stack": "위로 쌓고, 나중에 넣은 것부터 꺼내요.", "queue": "줄을 서고, 먼저 온 것부터 꺼내요.", "tree": "나무처럼 가지를 치고, 빠짐없이 방문해요.", "graph": "점과 선을 잇고, 길을 찾아가요.",
          "pq": "급한 것부터, 가장 작은 것부터 꺼내요.", "linked": "화살표로 이어서 쉽게 끼우고 빼요.", "bsearch": "업다운 게임처럼 반씩 줄여 찾아요.", "mapset": "이름표로 찾고, 같은 것은 하나만 담아요.",
+         "stlvector": "크기가 저절로 늘어나는 배열", "stlpair": "두 값을 한 묶음으로 만들기", "stliter": "칸을 하나씩 가리키는 화살표", "stlstack": "쌓고 꺼내기, 줄 서고 나가기", "stldeque": "앞과 뒤, 양쪽으로 넣고 빼기",
+         "stlpq": "큰 수부터 저절로 꺼내기", "stlset": "같은 것 없이 차례대로 담기", "stlmap": "이름표를 붙여 담기", "stlsort": "한 줄로 정렬하고 규칙 정하기", "stlalgo": "가장 큰 것, 개수, 뒤집기를 한 줄로",
          "sort": f"차례대로 줄을 세우는 방법 {len(SORTS)}가지를 움직이는 그림과 C++, 파이썬 코드로 배워요."}
 def dscards(items):
     out, since = "", []
@@ -302,6 +307,11 @@ for a, b in (("TITLE", "자료구조"), ("RANGE", "자료구조와 정렬을"), 
              ("CARDS", dscards(DATAMENU))):
     assert a in t, a; t = t.replace("{{" + a + "}}" if a.isupper() else a, b)
 f.write_text(t, encoding="utf-8", newline="\n")
+INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들어져 있는 도구 상자</b>예요. 직접 만들지 않아도 한 줄로 쓸 수 있어서 문제를 빨리 풀 수 있어요.")}
+for k, (m, n) in DSC.items():
+    f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")
+    for a, b in (("{{TITLE}}", n), ("{{RANGE}}", INTROS[k][0]), ("왼쪽 위부터 차례대로 배워요. 노란색은 배운 것을 확인하는 문제예요.", INTROS[k][1]), ("{{CARDS}}", dscards(m))): assert a in t, a; t = t.replace(a, b)
+    f.write_text(t, encoding="utf-8", newline="\n")
 
 # 브라우저가 예전 페이지를 10분쯤 기억해서 메뉴가 옛날 모습으로 보이는 일을 막는다.
 # 사이트 안의 링크마다 판 번호를 붙이면, 내용을 고칠 때마다 번호가 바뀌어 새 페이지를 받아 온다.

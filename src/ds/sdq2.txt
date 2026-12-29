@@ -1,0 +1,33 @@
+NAME: 빙글빙글 돌리기
+VIEW: box
+INP: 2
+ASK: 돌리는 횟수 (1부터 9까지)
+OK: ^[1-9]$
+=== cpp
+#include <iostream>
+#include <deque>
+using namespace std;
+
+int main() {
+    deque<int> d;
+    for (int i = 1; i <= 5; i++) d.push_back(i); @n
+    int k;
+    cin >> k; @i
+    while (k > 0) { @w
+        d.push_back(d.front()); @a
+        d.pop_front(); @b
+        k--; @c
+    }
+    for (int i = 0; i < 5; i++) cout << d[i] << " "; @o
+    return 0;
+}
+=== py
+d = [1, 2, 3, 4, 5] @n
+k = int(input()) @i
+while k > 0: @w
+    d.append(d[0]) @a
+    d.pop(0) @b
+    k -= 1 @c
+print(*d) @o
+=== js
+const d=[1,2,3,4,5],a=stl(s,{d});let k=+inp;a('n','1부터 5까지 줄을 섰어요.');s.vars={k};a('i',`맨 앞 사람이 맨 뒤로 가는 일을 ${k}번 해요.`);while(k){s.vars={k};a('w',`${k}번 남았어요.`);d.push(d[0]);a('a',`맨 앞의 ${eul(d[0])} 맨 뒤에도 넣어요.`,{d:[0,5]});d.shift();a('b','맨 앞의 것을 빼요.',{d:[4]});k--;s.vars={k};a('c','한 번 했어요.')}a('w','다 돌렸어요.');s.print(d.join(' '));a('o','앞에서부터 모두 출력해요.');

@@ -6,7 +6,10 @@ PAGES = {"stack": ["stack1", "stack2", "stack3", "stack4"], "queue": ["queue1", 
          "tree": ["tree1", "tree2", "tree3", "tree4", "tree5"], "graph": ["graph1", "graph2", "graph3", "graph4", "graph5"],
          "pq": ["pq1", "pq2", "pq3", "pq4", "pq5"], "linked": ["linked1", "linked2", "linked3", "linked4", "linked5"],
          "bsearch": ["bs1", "bs2", "bs3", "bs4", "bs5"], "mapset": ["ms1", "ms2", "ms3", "ms4"]}
-MORE = ("pq", "linked", "bsearch", "mapset")      # 그림 도구 more.js도 쓰는 수업
+PAGES.update({"stlvector": ["vec1", "vec2", "vec3", "vec4"], "stlpair": ["pair1", "pair2"], "stliter": ["iter1", "iter2"], "stlstack": ["sstk1", "sstk2"], "stldeque": ["sdq1", "sdq2"], "stlpq": ["spq1", "spq2", "spq3"],
+              "stlset": ["sset1", "sset2", "sset3"], "stlmap": ["smap1", "smap2"], "stlsort": ["ssort1", "ssort2", "ssort3"], "stlalgo": ["salg1", "salg2", "salg3"]})
+MORE = [k for k in PAGES if k not in ("stack", "queue", "tree", "graph")]      # 그림 도구 more.js도 쓰는 수업
+ONLY = [k for k in PAGES if k[:3] == "stl"]      # C++만 보여 주는 수업. 파이썬 코드는 점검할 때만 쓴다
 def tags(code):
     out, at = [], {}
     for i, l in enumerate(code.split("\n")):

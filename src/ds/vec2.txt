@@ -1,0 +1,24 @@
+NAME: 가운데에 넣고 지우기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int a[4] = {1, 2, 4, 5};
+    vector<int> v(a, a + 4); @n
+    v.insert(v.begin() + 2, 3); @i
+    v.erase(v.begin()); @e
+    for (int i = 0; i < (int)v.size(); i++)
+        cout << v[i] << " "; @o
+    return 0;
+}
+=== py
+v = [1, 2, 4, 5] @n
+v.insert(2, 3) @i
+del v[0] @e
+for i in range(len(v)):
+    print(v[i], end=" ") @o
+=== js
+const v=[1,2,4,5],a=stl(s,{v});a('n','배열 a를 그대로 옮겨 담았어요.');v.splice(2,0,3);a('i','<b>2번 칸 자리</b>에 3을 끼웠어요. 4와 5는 한 칸씩 밀렸어요.',{v:[2]});v.shift();a('e','맨 앞 칸을 지웠어요. 뒤의 것들이 한 칸씩 당겨졌어요.');v.forEach((x,i)=>{s.vars={i};s.print(x+' ');a('o',`${i}번 칸의 ${eul(x)} 출력해요.`,{v:[i]})});

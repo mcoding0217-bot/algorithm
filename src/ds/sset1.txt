@@ -1,0 +1,32 @@
+NAME: 같은 것 없애고 줄 세우기
+VIEW: box
+INP: 5\n4 1 3 1 5
+ASK: 첫 줄에 개수(1부터 7까지), 다음 줄에 숫자들
+CHECK: nums
+=== cpp
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    set<int> s; @n
+    int n, x;
+    cin >> n; @i
+    for (int i = 0; i < n; i++) {
+        cin >> x;
+        s.insert(x); @a
+    }
+    set<int>::iterator it;
+    for (it = s.begin(); it != s.end(); it++)
+        cout << *it << " "; @o
+    return 0;
+}
+=== py
+s = [] @n
+n = int(input()) @i
+for x in map(int, input().split()):
+    s = sorted({*s, x}) @a
+for it in range(len(s)):
+    print(s[it], end=" ") @o
+=== js
+const A=innums(inp),c={s:[]},a=stl(s,c,{s:'set'});a('n','정수를 담는 빈 셋을 만들었어요.');a('i',`숫자 ${A.length}개를 넣을게요.`);A.forEach(x=>{const h=c.s.includes(x);if(!h){c.s.push(x);c.s.sort((a,b)=>a-b)}a('a',h?`${eun(x)} 이미 있어요. <b>그대로예요.</b>`:`${eul(x)} 넣어요. 크기에 맞는 자리로 가요.`,{s:[c.s.indexOf(x)]})});c.s.forEach((x,i)=>{s.print(x+' ');a('o',`it이 가리키는 ${eul(x)} 출력해요.${i?'':' <b>작은 수부터</b> 나와요.'}`,{s:[i]},{s:{it:i}})});

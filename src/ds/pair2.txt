@@ -1,0 +1,30 @@
+NAME: 점수 순서로 줄 세우기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <string>
+#include <utility>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<pair<int, string> > v; @n
+    v.push_back(make_pair(80, "Mina")); @a
+    v.push_back(make_pair(70, "Juno")); @b
+    v.push_back(make_pair(80, "Dana")); @c
+    sort(v.begin(), v.end()); @s
+    for (int i = 0; i < 3; i++)
+        cout << v[i].second << " "; @o
+    return 0;
+}
+=== py
+v = [] @n
+v.append((80, "Mina")) @a
+v.append((70, "Juno")) @b
+v.append((80, "Dana")) @c
+v.sort() @s
+for i in range(3):
+    print(v[i][1], end=" ") @o
+=== js
+const v=[],a=stl(s,{v});a('n','(점수, 이름) 묶음을 담는 빈 벡터예요.');[[80,'Mina','a'],[70,'Juno','b'],[80,'Dana','c']].forEach(([x,n,t],i)=>{v.push([x,n]);a(t,`(${x}, ${n}) 묶음을 넣어요.`,{v:[i]})});v.splice(0,3,[70,'Juno'],[80,'Dana'],[80,'Mina']);a('s','정렬하면 <b>first부터</b> 견줘요. 점수가 80으로 같으면 <b>second</b>를 견줘서 Dana가 앞이에요.');v.forEach((p,i)=>{s.vars={i};s.print(p[1]+' ');a('o',`${i}번 칸의 이름 ${p[1]}, 출력해요.`,{v:[i]})});

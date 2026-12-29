@@ -1,0 +1,27 @@
+NAME: 큰 수부터
+VIEW: box
+=== cpp
+#include <iostream>
+#include <queue>
+using namespace std;
+
+int main() {
+    priority_queue<int> q; @n
+    q.push(3); @a
+    q.push(9); @b
+    q.push(5); @c
+    cout << q.top() << "\n"; @t
+    q.pop(); @p
+    cout << q.top(); @u
+    return 0;
+}
+=== py
+q = [] @n
+q = sorted(q + [3], reverse=True) @a
+q = sorted(q + [9], reverse=True) @b
+q = sorted(q + [5], reverse=True) @c
+print(q[0]) @t
+q = q[1:] @p
+print(q[0]) @u
+=== js
+const c={q:[]},a=stl(s,c,{q:'pq'});a('n','아무 말도 덧붙이지 않으면 <b>큰 수부터</b> 나와요.');[[3,'a'],[9,'b'],[5,'c']].forEach(([x,t])=>{c.q.push(x);c.q.sort((a,b)=>b-a);a(t,`${eul(x)} 넣어요.`,{q:[c.q.indexOf(x)]})});s.print('9\n');a('t','가장 큰 9가 맨 위에 있어요. front가 아니라 <b>top</b>이에요.',{q:[0]});c.q.shift();a('p','맨 위의 9를 빼요.');s.print('5');a('u','이제 5가 맨 위예요.',{q:[0]});

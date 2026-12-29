@@ -1,0 +1,32 @@
+NAME: 작은 수부터, 큰 수부터
+VIEW: box
+INP: 5\n4 1 3 1 5
+ASK: 첫 줄에 개수(1부터 7까지), 다음 줄에 숫자들
+CHECK: nums
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <functional>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    vector<int> v(n);
+    for (int i = 0; i < n; i++) cin >> v[i]; @r
+    sort(v.begin(), v.end()); @a
+    cout << v[0] << "\n"; @o
+    sort(v.begin(), v.end(), greater<int>()); @b
+    cout << v[0]; @p
+    return 0;
+}
+=== py
+n = int(input()) @i
+v = list(map(int, input().split())) @r
+v.sort() @a
+print(v[0]) @o
+v.sort(reverse=True) @b
+print(v[0]) @p
+=== js
+const v=innums(inp),c={},a=stl(s,c);a('i',`숫자가 ${v.length}개 있어요.`);c.v=v;a('r','벡터에 모두 읽어 넣었어요.');v.sort((a,b)=>a-b);a('a','<b>v.begin()부터 v.end()까지</b> 작은 수부터 줄을 세웠어요.');s.print(v[0]+'\n');a('o',`맨 앞은 가장 작은 ${v[0]}.`,{v:[0]});v.sort((a,b)=>b-a);a('b','greater를 붙이면 <b>큰 수부터</b>예요.');s.print(v[0]);a('p',`맨 앞은 가장 큰 ${v[0]}.`,{v:[0]});

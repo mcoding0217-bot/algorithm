@@ -1,0 +1,25 @@
+NAME: 벡터를 따라가기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int a[3] = {10, 20, 30};
+    vector<int> v(a, a + 3); @n
+    vector<int>::iterator it = v.begin(); @b
+    while (it != v.end()) { @w
+        cout << *it << " "; @o
+        it++; @m
+    }
+    return 0;
+}
+=== py
+v = [10, 20, 30] @n
+it = 0 @b
+while it != len(v): @w
+    print(v[it], end=" ") @o
+    it += 1 @m
+=== js
+const v=[10,20,30],a=stl(s,{v});a('n','숫자 3개가 들어 있는 벡터예요.');let i=0;a('b','반복자 it이 <b>맨 앞 칸</b>을 가리켜요.',{v:[0]},{v:{it:0}});while(i<3){a('w','it이 끝이 아니에요. 계속해요.',{v:[i]});s.print(v[i]+' ');a('o',`<b>*it</b>은 it이 가리키는 칸의 값이에요. ${eul(v[i])} 출력해요.`,{v:[i]});i++;a('m',i<3?'it을 다음 칸으로 옮겨요.':'it을 옮기니 <b>끝</b>이에요. 마지막 칸의 바로 다음이에요.',{v:[i]},{v:{it:i}})}a('w','it이 v.end()와 같아요. 그만해요.');

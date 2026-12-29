@@ -1,0 +1,24 @@
+NAME: 둘을 한 묶음으로
+VIEW: box
+=== cpp
+#include <iostream>
+#include <string>
+#include <utility>
+using namespace std;
+
+int main() {
+    pair<string, int> p; @n
+    p = make_pair("Mina", 90); @m
+    cout << p.first << "\n"; @f
+    p.second = 95; @c
+    cout << p.second; @s
+    return 0;
+}
+=== py
+p = ["", 0] @n
+p = ["Mina", 90] @m
+print(p[0]) @f
+p[1] = 95 @c
+print(p[1]) @s
+=== js
+const c={p:['',0]},a=stl(s,c,{p:'pair'});a('n','글자와 정수를 한 묶음으로 담는 p를 만들었어요.');c.p=['Mina',90];a('m','make_pair로 두 값을 한꺼번에 넣어요.',{p:[0,1]});s.print('Mina\n');a('f','첫 번째 값은 <b>p.first</b>예요.',{p:[0]});c.p[1]=95;a('c','p.second에 95를 넣어 두 번째 값을 바꿔요.',{p:[1]});s.print('95');a('s','두 번째 값은 <b>p.second</b>예요.',{p:[1]});

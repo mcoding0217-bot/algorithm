@@ -1,0 +1,31 @@
+NAME: 정렬하고 같은 것 지우기
+VIEW: box
+INP: 5\n4 1 3 1 5
+ASK: 첫 줄에 개수(1부터 7까지), 다음 줄에 숫자들
+CHECK: nums
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    vector<int> v(n);
+    for (int i = 0; i < n; i++) cin >> v[i]; @r
+    sort(v.begin(), v.end()); @a
+    v.erase(unique(v.begin(), v.end()), v.end()); @u
+    for (int i = 0; i < (int)v.size(); i++)
+        cout << v[i] << " "; @o
+    return 0;
+}
+=== py
+n = int(input()) @i
+v = list(map(int, input().split())) @r
+v.sort() @a
+v = sorted(set(v)) @u
+for i in range(len(v)):
+    print(v[i], end=" ") @o
+=== js
+const c={},a=stl(s,c),A=innums(inp);a('i',`숫자가 ${A.length}개 있어요.`);c.v=A;a('r','벡터에 모두 읽어 넣었어요.');A.sort((a,b)=>a-b);a('a','정렬하면 <b>같은 수끼리 붙어요.</b>');c.v=[...new Set(A)];a('u','unique는 붙어 있는 같은 수를 하나만 남기고 앞으로 모아요. 뒤에 남은 자리는 <b>erase</b>로 지워요.');c.v.forEach((x,i)=>{s.vars={i};s.print(x+' ');a('o',`${eul(x)} 출력해요.`,{v:[i]})});

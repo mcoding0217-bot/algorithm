@@ -1,0 +1,28 @@
+NAME: 뒤로 가기 (stack)
+VIEW: box
+=== cpp
+#include <iostream>
+#include <stack>
+#include <string>
+using namespace std;
+
+int main() {
+    stack<string> s; @n
+    s.push("home"); @a
+    s.push("news"); @b
+    s.push("game"); @c
+    s.pop(); @p
+    cout << s.top() << "\n"; @t
+    cout << s.size(); @z
+    return 0;
+}
+=== py
+s = [] @n
+s.append("home") @a
+s.append("news") @b
+s.append("game") @c
+s.pop() @p
+print(s[-1]) @t
+print(len(s)) @z
+=== js
+const v=[],a=stl(s,{s:v});a('n','글자를 담는 빈 스택이에요. 들어간 쪽을 차례대로 쌓아요.');[['home','a'],['news','b'],['game','c']].forEach(([x,t],i)=>{v.push(x);a(t,`${x} 쪽으로 갔어요. 맨 위에 쌓아요.`,{s:[i]})});v.pop();a('p','<b>뒤로 가기!</b> 맨 위의 game을 빼요.');s.print('news\n');a('t','지금 맨 위는 <b>news</b>예요. 바로 전에 보던 쪽이에요.',{s:[1]});s.print('2');a('z','2개가 남아 있어요.');

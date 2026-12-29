@@ -1,0 +1,29 @@
+NAME: k 이상인 가장 작은 수
+VIEW: box
+INP: 25
+ASK: k (1부터 99까지)
+OK: ^[1-9]\d?$
+=== cpp
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    int a[4] = {10, 20, 30, 50}, k;
+    set<int> s(a, a + 4); @n
+    cin >> k; @i
+    set<int>::iterator it = s.lower_bound(k); @l
+    if (it == s.end()) cout << "NONE"; @e
+    else cout << *it; @o
+    return 0;
+}
+=== py
+s = [10, 20, 30, 50] @n
+k = int(input()) @i
+it = sum(x < k for x in s) @l
+if it == len(s):
+    print("NONE") @e
+else:
+    print(s[it]) @o
+=== js
+const v=[10,20,30,50],k=+inp,a=stl(s,{s:v},{s:'set'});a('n','배열을 그대로 셋에 옮겨 담았어요.');s.vars={k};a('i',`${k} <b>이상</b>인 수 중에서 가장 작은 것을 찾아요.`);const i=v.filter(x=>x<k).length;a('l',i<4?`s.lower_bound(${k})가 ${eul(v[i])} 찾았어요.`:'그런 수가 없어서 <b>s.end()</b>를 돌려줬어요.',{s:[i]},{s:{it:i}});if(i<4){s.print(v[i]);a('o',`${eul(v[i])} 출력해요.`,{s:[i]})}else{s.print('NONE');a('e','끝이니까 NONE을 출력해요. 끝에서 *it을 쓰면 안 돼요!')}

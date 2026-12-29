@@ -1,4 +1,4 @@
-"""스택과 큐 점검: py src/ds/test.py  (g++와 Edge가 있어야 한다)
+"""자료구조, STL 등 그림 단계가 있는 수업 점검: py src/ds/test.py [수업 이름...]  (g++와 Edge가 있어야 한다)
 C++, 파이썬, 그림의 출력이 같은지, 그림의 단계마다 상자 모습이 파이썬이 실제로 지나간 모습에 차례대로 나오는지 본다"""
 import concurrent.futures as C, http.server, itertools, json, os, pathlib, random, re, subprocess, sys, tempfile, threading
 sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
@@ -29,6 +29,9 @@ IN["linked4"] = [S["linked4"]["INP"]] + [nums(n) for n in range(1, 6)]
 IN["ms2"] = [S["ms2"]["INP"]] + [f"{n}\n" + " ".join(R.choice(("a", "bee", "cat", "dog")) for _ in range(n)) for n in range(1, 9)]
 for k in ("bs1", "bs2", "bs3", "bs4", "ms4"): IN[k] = [str(i) for i in range(1, 100)]
 IN["bs5"] = [str(i) for i in range(1, 24)]
+for k in NEW:      # 따로 정하지 않은 것은 입력 검사 모양에 맞춰 만든다
+    if IN[k] == [""] and S[k]["INP"]:
+        c = S[k].get("CHECK"); IN[k] = [S[k]["INP"]] + ([nums(n, h) for n in range(1, 8) for h in (5, 99)] if c == "nums" else [f"{n}\n" + " ".join(R.choice(("a", "bee", "ant", "dog", "tiger")) for _ in range(n)) for n in range(1, 9)] if c == "words" else [str(i) for i in range(100) if re.search(S[k]["OK"], str(i))])
 def walk(p):
     r = []
     while p is not None and len(r) < 20: r.append(p.v); p = p.next
@@ -48,22 +51,29 @@ def jpic(k, x):
         while p is not None: r.append(v[p]); p = x["nx"].get(p)
         return [r] + [c[1] for c in x["tab"]] if k == "linked5" else r
     return x["m"] if k in ("ms1", "ms2") else sorted(x["s"]) if k == "ms3" else x["b"] if k == "ms4" else 0
-def moments(k, t):
+def moments(k, t, names=()):
     rows = iter(t.split("\n")); g = {"input": lambda: next(rows), "print": lambda *a, **b: None}; tr = []
     def f(fr, e, a):
         if fr.f_code.co_filename != "<ds>": return None
-        if fr.f_code.co_name == "<module>": tr.append((json.loads(json.dumps(pic(k, g))), {a: b for a, b in g.items() if type(b) in (int, str)}))
+        if fr.f_code.co_name == "<module>": tr.append((json.loads(json.dumps(box(names, g) if names else pic(k, g))), {a: b for a, b in g.items() if type(b) in (int, str)}))
         return f
     c = compile(S[k]["py"], "<ds>", "exec"); sys.settrace(f)
     try: exec(c, g)
     finally: sys.settrace(None)
     return tr
+def box(names, g):
+    r = {}
+    for n in names:
+        try: r[n] = eval(n, dict(g))
+        except (NameError, IndexError): pass
+    return r
 def follow(k, t, st):
-    tr = moments(k, t); i = 0
+    bx = S[k]["VIEW"] == "box"; tr = moments(k, t, sorted({n for s in st for n in s["x"]["c"]}) if bx else ()); i = 0
     for s in st:
         if s["t"] not in S[k]["cppat"] or s["t"] not in S[k]["pyat"] or re.search(r"undefined|NaN|null|\(으\)", s["h"]): return f"{k} {s['t']} {s['h']}"
-        w = jpic(k, s["x"]); j = i
-        while j < len(tr) and not ((tr[j][0] == w or not w and tr[j][0] is None) and all(tr[j][1].get(a) == v for a, v in s["vars"].items())): j += 1
+        w = s["x"]["c"] if bx else jpic(k, s["x"]); j = i
+        if bx: s["vars"].update({a: v for m in s["x"]["mk"].values() for a, v in m.items()})
+        while j < len(tr) and not ((tr[j][0] == w or bx and all(tr[j][0].get(n, [] if v == [] else None) == v for n, v in w.items()) or not w and tr[j][0] is None) and all(tr[j][1].get(a) == v for a, v in s["vars"].items())): j += 1
         if j == len(tr): return f"{k} {t!r} [{s['t']}] {w} {s['vars']}가 코드에 없음"
         i = j
 def py(k, t):
@@ -84,8 +94,10 @@ def cpp(k):
     if r.stderr: return k, r.stderr[:300]
     return k, {t: subprocess.run([e], input=t + "\n", capture_output=True, text=True, timeout=10).stdout for t in IN[k]}
 def main():
+    if sys.argv[1:]:      # py test.py stack queue 처럼 수업 이름을 쓰면 그것만 점검한다
+        for k in set(S) - {k for p in sys.argv[1:] for k in PAGES[p]}: S.pop(k); IN.pop(k)
     with C.ThreadPoolExecutor(6) as x: CP = dict(x.map(cpp, S))
-    page = ('<!DOCTYPE html><meta charset="utf-8"><script>onerror=(m,u,l,c)=>fetch("/r",{method:"POST",body:JSON.stringify([{},[m+" "+l+":"+c]])})</script><script>const PY=false,CL=false;' + (D.parent / "lesson.js").read_text(encoding="utf-8") + "\n" + (D / "viz.js").read_text(encoding="utf-8") + (D / "net.js").read_text(encoding="utf-8") + (D / "more.js").read_text(encoding="utf-8")
+    page = ('<!DOCTYPE html><meta charset="utf-8"><script>onerror=(m,u,l,c)=>fetch("/r",{method:"POST",body:JSON.stringify([{},[m+" "+l+":"+c]])})</script><script>const PY=false,CL=false,ONLY=false;' + (D.parent / "lesson.js").read_text(encoding="utf-8") + "\n" + (D / "viz.js").read_text(encoding="utf-8") + (D / "net.js").read_text(encoding="utf-8") + (D / "more.js").read_text(encoding="utf-8")
         + "\nconst RUN={" + ",".join(f"{k}:(s,inp)=>{{{s['js']}\n}}" for k, s in S.items()) + "},IN=" + json.dumps(IN) + ",O={};for(const k in RUN)O[k]=IN[k].map(t=>dsrun({run:RUN[k]},t));fetch('/r',{method:'POST',body:JSON.stringify([O,[]])})</script>")
     done = threading.Event(); got = []
     class H(http.server.BaseHTTPRequestHandler):

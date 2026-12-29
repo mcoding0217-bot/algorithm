@@ -1,0 +1,31 @@
+NAME: 찾아서 지우기
+VIEW: box
+INP: 20
+ASK: 지울 수 (1부터 99까지)
+OK: ^[1-9]\d?$
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int main() {
+    int a[4] = {10, 20, 30, 40}, k;
+    vector<int> v(a, a + 4); @n
+    cin >> k; @i
+    vector<int>::iterator it;
+    it = find(v.begin(), v.end(), k); @f
+    if (it != v.end()) @q
+        v.erase(it); @e
+    cout << v.size(); @o
+    return 0;
+}
+=== py
+v = [10, 20, 30, 40] @n
+k = int(input()) @i
+it = v.index(k) if k in v else len(v) @f
+if it != len(v): @q
+    del v[it] @e
+print(len(v)) @o
+=== js
+const v=[10,20,30,40],k=+inp,a=stl(s,{v});a('n','숫자 4개가 들어 있어요.');s.vars={k};a('i',`${eul(k)} 찾아서 지울 거예요.`);const i=v.indexOf(k)<0?4:v.indexOf(k);a('f',i<4?`find가 ${k}의 자리를 찾아 줬어요. it이 가리켜요.`:`${eun(k)} 없어요. find는 못 찾으면 <b>v.end()</b>를 돌려줘요.`,{v:[i]},{v:{it:i}});a('q',i<4?'it이 끝이 아니니 찾은 거예요.':'it이 끝이에요. 지우면 안 돼요!',{v:[i]});if(i<4){v.splice(i,1);a('e',`it이 가리키는 ${eul(k)} 지워요. 지운 다음에는 it을 <b>다시 쓰면 안 돼요.</b>`,{},{})}s.print(v.length);a('o',`이제 ${v.length}개예요.`);

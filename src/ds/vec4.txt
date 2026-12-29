@@ -1,0 +1,27 @@
+NAME: 벡터 여러 개 (줄마다 길이가 달라요)
+VIEW: box
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> g[3]; @n
+    g[0].push_back(5); @a
+    g[2].push_back(7); @b
+    g[2].push_back(8); @c
+    g[2].push_back(9); @d
+    for (int i = 0; i < 3; i++)
+        cout << g[i].size() << " "; @o
+    return 0;
+}
+=== py
+g = [[], [], []] @n
+g[0].append(5) @a
+g[2].append(7) @b
+g[2].append(8) @c
+g[2].append(9) @d
+for i in range(3):
+    print(len(g[i]), end=" ") @o
+=== js
+const c={'g[0]':[],'g[1]':[],'g[2]':[]},a=stl(s,c);a('n','빈 벡터를 <b>3개</b> 만들었어요. 그래프의 이웃 목록을 만들 때 자주 써요.');c['g[0]'].push(5);a('a','g[0]의 뒤에 5를 넣어요.',{'g[0]':[0]});[[7,'b'],[8,'c'],[9,'d']].forEach(([x,t],i)=>{c['g[2]'].push(x);a(t,`g[2]의 뒤에 ${eul(x)} 넣어요.`,{'g[2]':[i]})});Object.values(c).forEach((v,i)=>{s.vars={i};s.print(v.length+' ');a('o',`g[${i}]에는 ${v.length}개가 있어요. 줄마다 길이가 달라도 돼요.`)});

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stack과 queue - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="STL의 stack과 queue 명령을 한눈에 견주고, 뒤로 가기와 줄 서기 프로그램을 움직이는 그림과 C++ 소스코드로 배워요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bx{display:flex;gap:4px;margin:8px 0 4px;max-width:560px}
+.bx>*{flex:1 1 0;max-width:84px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center}
+.bx b{white-space:nowrap;overflow-wrap:normal;display:flex;align-items:center;justify-content:center;height:58px;border-radius:10px;background:var(--cwbg);font-size:clamp(16px,4.6vw,23px);line-height:1}
+.bx small{display:block;font-size:15px;line-height:1.7;color:var(--sub);white-space:nowrap}
+.bx .has b{background:#c9ecd4}.bx .now b{background:var(--goal)}.bx .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.bx .now small{color:var(--ink);font-weight:700}
+.bx button{cursor:pointer}.bx button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.nm{font-weight:700}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.tr h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}
+.tr .bl{margin-bottom:14px}
+.ln{display:block;min-height:1.6em;margin:0 -8px;padding:0 8px;border-radius:6px}.ln.on{background:var(--goal)}
+.in{font:700 20px/1.7 Consolas,"D2Coding",monospace}.in div+div{margin-top:6px}.in div{display:flex;flex-wrap:wrap;gap:5px}
+.in span{padding:0 9px;border-radius:8px;background:#eef4f8}.in .rd{background:#c9ecd4}.in .now{background:var(--goal)}
+.vars{display:flex;flex-wrap:wrap;gap:8px}.vars span{background:#eef4f8;border-radius:10px;padding:4px 14px}.vars .now{background:var(--goal)}
+.out{min-height:58px;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 20px/1.6 Consolas,"D2Coding",monospace}
+.st{min-height:5.6em;background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.st p{margin:0}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pk button[aria-pressed=true]{background:var(--cw);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}.own label{margin:0;flex:1 1 240px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ctl label{margin:0;width:110px}
+select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:18px 0 8px}.q:first-child{border:0;padding-top:4px}
+.q .btn.ok{background:#bfe6cb;color:var(--ink)}.q .btn.x{background:var(--ccwbg);color:#a32c10}
+.q pre{margin:8px 0}.ex{min-height:1.75em}
+.big{font-size:22px}
+@media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}
+.bars{position:relative;height:236px;margin:12px 0 4px;border-bottom:3px solid #9fbccd}
+.bars div{position:absolute;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 2px;text-align:center;transition:left .4s ease,opacity .2s}
+.bars i{display:block;border-radius:8px 8px 0 0;background:#9ecbff;transition:background .2s}
+.bars b{font-size:clamp(15px,3.6vw,21px);line-height:1.3;white-space:nowrap}
+.bars .c i{background:#ffd84d}.bars .m i{background:#ff9d7a}.bars .p i{background:#c9a7ff}.bars .d i{background:#7fd19a}.bars .off{opacity:.35}
+.ix{position:relative;height:28px}.ix span{position:absolute;text-align:center;font-size:15px;color:var(--sub)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:16px}.key span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px;background:var(--k)}
+.ax{margin:10px 0 0}.ax p{margin:0 0 2px;font-size:16px;font-weight:700}.ax .rw{display:flex;flex-wrap:wrap;gap:4px;min-height:44px}
+.ax .rw>span{min-width:40px;padding:4px 8px;border-radius:9px;background:#c9ecd4;text-align:center;font-weight:700;font-size:18px;line-height:1.35}.ax .rw .now{background:var(--goal)}.ax .rw .no{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.ax .rw small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.boxes div{border:2px solid #9fbccd;border-top:0;border-radius:0 0 10px 10px;min-height:66px;padding:4px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.boxes div.now{border-color:#e0a100;background:#fff7d6}.boxes b{background:#c9ecd4;border-radius:7px;padding:0 9px;line-height:1.5}.boxes small{font-size:14px;color:var(--sub);white-space:nowrap}
+.tree{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 0}
+.sv pre{max-height:640px;overflow:auto}.sv .st{min-height:7.4em}
+.step{counter-reset:n;list-style:none;padding:0}.step li{counter-increment:n;position:relative;padding:6px 0 6px 46px;min-height:44px}.step li::before{content:counter(n);position:absolute;left:0;top:4px;width:34px;height:34px;border-radius:50%;background:var(--goal);text-align:center;font:400 20px/34px Jua,sans-serif}
+.hr{margin:0 0 10px}.hr p{margin:0;font-size:16px;font-weight:700}.hr .bx{margin:2px 0 0}.hr .bx b{height:42px;font-size:20px}
+.fact th{width:1%;white-space:nowrap;text-align:left;font-size:17px;color:var(--ink)}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;list-style:none;padding:0;margin:8px 0 18px}.sl li{margin:0}.sl a{display:block;height:100%;background:#eef6ff;border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none}.sl a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.sl b{font:400 21px/1.3 Jua,sans-serif}.sl span{display:block;font-size:16px;line-height:1.5;color:var(--sub)}
+.dv{min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
+.pile{align-self:center;width:170px;min-height:190px;border:4px solid #9fbccd;border-top:0;border-radius:0 0 16px 16px;padding:8px;display:flex;flex-direction:column-reverse;gap:5px}
+.pile div,.lane div{display:flex;align-items:center;justify-content:center;border-radius:9px;background:#c9ecd4;font-weight:700;font-size:20px;min-height:34px;position:relative}
+.pile .now,.lane .now{background:var(--goal)}.pile .new,.lane .new{animation:ds .35s ease}@keyframes ds{from{transform:translateY(-26px);opacity:.2}}.lane .new{animation-name:dl}@keyframes dl{from{transform:translateX(34px);opacity:.2}}
+.pile .tp::after{content:"← 맨 위";position:absolute;left:calc(100% + 18px);white-space:nowrap;font-size:16px;color:var(--cw)}.pw{display:flex;justify-content:center;padding-right:70px}
+.lane{border:solid #9fbccd;border-width:4px 0;padding:9px 0;display:flex;gap:4px;min-height:74px}.lane div{flex:1 1 0;max-width:64px;min-height:48px}
+.lw{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin:0 0 4px;color:var(--cw)}
+.gone{min-height:32px;margin:8px 0 0;font-size:17px}.gone b{background:var(--ccwbg);border-radius:8px;padding:2px 12px}
+.dv .bx{margin-top:62px;max-width:none}.dv .bx>div{position:relative;max-width:none}.dv .mk{position:absolute;left:0;right:0;bottom:calc(100% + 2px);font-size:15px;font-weight:700;color:var(--cw);line-height:1.2}
+.ring{display:block;width:100%;max-width:330px;margin:0 auto}
+.wd{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}.wd span{min-width:28px;text-align:center;border-radius:7px;background:#eef4f8;font:700 20px/1.6 Consolas,monospace}.wd .now{background:var(--goal)}
+.pg .dv{margin:12px 0}
+.net{display:block;width:100%;max-width:440px;margin:0 auto}.net.g{max-width:360px}.net [data-i]{cursor:pointer;outline-offset:4px}.net [data-i]:hover circle{stroke:#1668c7;stroke-width:5}
+.mat{width:auto}.mat th,.mat td{width:38px;padding:4px 6px;font-size:17px;border:1px solid var(--line)}.mat .has{background:#c9ecd4;font-weight:700}.mat .now{background:var(--goal);font-weight:700}
+.adj .rw{align-items:center;margin-bottom:4px}.adj em{font-style:normal;color:var(--sub)}
+.mt{text-align:center;color:var(--sub);margin:30px 0}
+.ln2 small{font-size:15px}
+.lk{display:flex;flex-wrap:wrap;gap:10px}.lk>div{min-width:92px;border:3px solid #9fbccd;border-radius:12px;overflow:hidden;text-align:center;background:#fff}.lk span{display:block;background:#dcebff;padding:2px 10px;font:700 17px/1.6 Consolas,monospace}.lk b{display:block;padding:6px;font-size:22px}.lk .now{border-color:#1c2b3a}.lk .now b{background:var(--goal)}
+.rg{position:relative;height:34px;border-radius:10px;background:#e6edf2;overflow:hidden;margin-top:12px}.rg i{position:absolute;top:0;bottom:0;background:#7fd19a}
+.dv .ax .bx{margin-top:4px}.dv .ax .bx>div{max-width:84px}
+.ax .rw.stl>span{min-width:46px}.ax .rw.stl small{min-height:1.4em;font-size:15px}.itm{color:var(--cw);font-weight:700}
+.ctl .ix,.ctl .v,.ctl .k{height:auto;font:inherit;padding:8px 12px}
+.out{white-space:pre;overflow-x:auto;line-height:1.45}
+.own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
+.vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
+.vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.vb .tg b{box-shadow:0 0 0 4px var(--cw)}
+.lst .bx{margin:4px 0 0}.lst .tgb b{box-shadow:0 0 0 3px var(--cw)}
+.hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.yes{color:#17703a}.nope{color:#a32c10}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=bb9a427e">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=bb9a427e">C언어</a><a href="../cpp/?v=bb9a427e">C++언어</a><a href="../python/?v=bb9a427e">파이썬</a><a href="../pgzero/?v=bb9a427e">파이게임 제로</a><a href="../javascript/?v=bb9a427e">자바스크립트</a><a href="../jsgame/?v=bb9a427e">자바스크립트 게임</a><a href="../data/?v=bb9a427e">자료구조</a><a href="../stl/?v=bb9a427e" aria-current="true">STL</a><a href="../algo/?v=bb9a427e">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="STL 메뉴"><a href="../stlvector/?v=bb9a427e">vector</a><a href="../stlpair/?v=bb9a427e">pair</a><a href="../stliter/?v=bb9a427e">반복자</a><a href="../stlcheck1/?v=bb9a427e" class=ck>확인문제 1</a><a href="../stlstack/?v=bb9a427e" aria-current="true">stack과 queue</a><a href="../stldeque/?v=bb9a427e">deque</a><a href="../stlpq/?v=bb9a427e">priority_queue</a><a href="../stlcheck2/?v=bb9a427e" class=ck>확인문제 2</a><a href="../stlset/?v=bb9a427e">set</a><a href="../stlmap/?v=bb9a427e">map</a><a href="../stlsort/?v=bb9a427e">sort</a><a href="../stlalgo/?v=bb9a427e">algorithm</a><a href="../stlcheck3/?v=bb9a427e" class=ck>확인문제 3</a></nav>
+<header class="hero"><div><h1>stack과 queue</h1><p style="margin-top:12px"><b>stack</b>은 나중에 넣은 것부터, <b>queue</b>는 먼저 넣은 것부터 나와요. 직접 만들지 않고 STL로 바로 써요.</p></div>
+<div class="hv"><div class="hr"><p>stack: 맨 위(오른쪽)에서 나가요</p><div class="bx"><div class="has"><b>1</b></div><div class="has"><b>2</b></div><div class="now"><b>3</b></div></div></div>
+<div class="hr"><p>queue: 맨 앞(왼쪽)에서 나가요</p><div class="bx"><div class="now"><b>1</b></div><div class="has"><b>2</b></div><div class="has"><b>3</b></div></div></div></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 둘을 견줘 봐요</a><a href="#s2">2 직접 해 보기</a><a href="#s3">3 움직이는 그림과 소스코드</a><a href="#s4">4 자주 쓰는 모양</a><a href="#s5">5 틀리기 쉬운 곳</a><a href="#s6">6 퀴즈로 확인해요</a></nav>
+<section id="s1"><h2>1. 둘을 견줘 봐요</h2><div class="scroll"><table><tr><th class="l">하는 일</th><th class="l">stack</th><th class="l">queue</th></tr><tr><td class="l">불러오기</td><td class="l"><code>#include &lt;stack&gt;</code></td><td class="l"><code>#include &lt;queue&gt;</code></td></tr><tr><td class="l">만들기</td><td class="l"><code>stack&lt;int&gt; s;</code></td><td class="l"><code>queue&lt;int&gt; q;</code></td></tr><tr><td class="l">넣기</td><td class="l"><code>s.push(x)</code></td><td class="l"><code>q.push(x)</code></td></tr><tr><td class="l">빼기</td><td class="l"><code>s.pop()</code></td><td class="l"><code>q.pop()</code></td></tr><tr><td class="l">다음에 나갈 것 보기</td><td class="l"><b><code>s.top()</code></b></td><td class="l"><b><code>q.front()</code></b></td></tr><tr><td class="l">개수, 비었는지</td><td class="l"><code>s.size()</code> <code>s.empty()</code></td><td class="l"><code>q.size()</code> <code>q.empty()</code></td></tr></table></div>
+<p style="margin-top:12px">왜 이렇게 움직이는지는 <a href="../stack/?v=bb9a427e">스택</a>과 <a href="../queue/?v=bb9a427e">큐</a>에서 자세히 배워요. 거기에는 배열로 직접 만드는 방법도 있어요.</p></section>
+<section id="s2"><h2>2. 직접 해 보기</h2><p>stack에 넣고 빼 보세요.</p><div id="p1"></div></section>
+<section id="s3"><h2>3. 움직이는 그림과 소스코드</h2><p>프로그램을 고르고 "다음"을 눌러요. 지금 하는 일이 <b>코드의 노란 줄</b>에 보여요.</p><div id="t1"></div></section>
+<section id="s4"><h2>4. 자주 쓰는 모양</h2><h3>빌 때까지 꺼내기</h3><pre><code>while (!q.empty()) {
+    int x = q.front();
+    q.pop();
+    cout &lt;&lt; x &lt;&lt; " ";
+}</code></pre><p>먼저 <b>보고</b>, 그다음 <b>빼요</b>. 두 줄이 늘 붙어 다녀요.</p>
+<h3>묶음을 담기</h3><p>미로 찾기에서는 가로와 세로를 함께 담아요. <a href="../stlpair/?v=bb9a427e">pair</a>를 쓰면 돼요.</p><pre><code>queue&lt;pair&lt;int, int&gt; &gt; q;
+q.push(make_pair(1, 1));</code></pre></section>
+<section id="s5"><h2>5. 틀리기 쉬운 곳</h2>
+<h3>pop()의 값을 쓰려는 것</h3><p><code>int x = s.pop();</code>은 오류예요. pop은 빼기만 해요. <code>top()</code>이나 <code>front()</code>로 먼저 봐요.</p>
+<h3>비어 있는데 보거나 빼는 것</h3><p>프로그램이 멈출 수 있어요. 언제나 <code>empty()</code>를 먼저 확인해요.</p>
+<h3>size()가 바뀌는데 for를 쓰는 것</h3><p><code>for (int i = 0; i &lt; q.size(); i++) q.pop();</code>은 <b>절반만</b> 빠져요. 뺄수록 size가 줄거든요. while을 써요.</p></section>
+<section id="s6"><h2>6. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../stldeque/?v=bb9a427e">deque 배우기</a></div></section>
+</div>
+<script>
+const PY=false,CL=false;
+const $=i=>document.getElementById(i);
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가'),ro=v=>v+(/[036]$/.test(v)?'으로':'로');
+const cp=v=>Array.isArray(v)?v.map(cp):v&&typeof v==='object'?{...v}:v;
+// 파이썬에서는 글자에 따옴표를 붙여 숫자와 구별해요
+const val=x=>PY==='js'?(typeof x==='string'||x&&typeof x==='object'?show(x,1):x):PY&&typeof x==='string'?`'${x}'`:PY&&typeof x==='boolean'?(x?'True':'False'):x;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOP=CL?'#include <stdio.h>\n\n':'#include <iostream>\nusing namespace std;\n\n',inMain=c=>TOP+'int main() {\n'+c.trim().split('\n').map(x=>x&&'    '+x).join('\n')+'\n\n    return 0;\n}';
+// 입력 검사: 정수 n개, 저마다 lo부터 hi까지
+const ints=(n,lo,hi)=>t=>t.length===n&&t.every(v=>/^-?\d{1,4}$/.test(v)&&+v>=lo&&+v<=hi)?'':`${lo}부터 ${hi}까지의 정수를 ${n}개 써 주세요.`;
+const PROGS=[];
+// 프로그램을 실행하며 단계를 모아요. p.run(s, 입력)에서 s.at(코드 조각, 설명)을 부르면 한 단계가 돼요
+function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:text.trim()?text.trim().split('\n').map(l=>l.trim().split(/\s+/)):[],t=lines.flat();
+ const s={frames:[{name:'main',v:{}}],out:'',rd:0,li:0,str:null,m:{},
+  // 파이썬의 input(): 한 줄을 통째로 읽어요
+  ln(){const l=lines[this.li++];this.rd+=l.length;return l},get v(){return this.frames[this.frames.length-1].v},
+  read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
+  at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},m:{...this.m},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,cp(v)]))}))})}};
+ p.run(s,t);st.lines=lines;return st}
+function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
+ el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>${PY==='js'?'자바스크립트':PY?'파이썬':CL?'C언어':'C++'} 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl bi"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl bv"><h4>변수 상자</h4><div class="vs"></div></div><div class="bl bs"><h4></h4><div class="bx"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label><span></span><textarea spellcheck="false" autocapitalize="off"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],o=st[k-1];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  // p.addr가 있으면 상자의 주소를 적고, 포인터가 가리키는 상자에 테두리를 그려요
+  const A=p.addr||{},ptr=x=>Object.keys(A).find(k=>A[k]===x),aim=s.frames.flatMap(f=>Object.values(f.v)).map(ptr);
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const p2=x=>ptr(x)?' → '+ptr(x):'',cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''&&!PY?'no':val(p[a])!==val(x)?'now':''}${!dot&&A[a]&&aim.includes(a)?' tg':''}"><b>${x==null?'?':x===''&&!PY?'빈칸':esc(val(x))}</b><small>${dot==='['?`['${esc(a)}']`:dot+a}${p2(x)}${!dot&&A[a]?'<br>'+A[a]:''}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   // 리스트는 번호가 붙은 칸으로 그려요. m은 지금 보고 있는 칸이에요
+   const list=(a,v,p,m)=>{const row=(r,q,h)=>`<div class="bx">${r.map((x,i)=>`<div class="${val(q[i])!==val(x)?'now':'has'}${String(m)===h+i?' tgb':''}"><b>${esc(val(x))}</b><small>${h?`[${h.slice(0,-1)}]`:''}[${i}]</small></div>`).join('')}</div>`;
+    return `<div class="fr lst" style="margin-top:8px"><p>${a} ${PY==='js'?'배열':'리스트'}</p>${!v.length?'비어 있어요. []':Array.isArray(v[0])?v.map((r,i)=>row(r,p[i]||[],i+',')).join(''):row(v,p,'')}</div>`};
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>Array.isArray(v)?list(a,v,old[a]||[],s.m[a]):`<div class="fr top" style="margin-top:8px"><p>${a}${p.dict?' 딕셔너리':PY==='js'&&a!=='this'?' 객체':''}</p>${cells(v,old[a]||{},p.dict?'[':'.')}</div>`).join('');
+   return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${PY&&f.name==='main'?'함수 밖':f.name+' 함수'}</p>${box}</div>`:box}).join('');
+  q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
+  q('.out').textContent=s.out||' '};
+ // 파이썬은 input()마다 한 줄을 읽으니 줄을 나눈 모양도 맞아야 해요
+ const rows=t=>{if(!PY||p.line)return '';const n=x=>x.trim().split('\n').map(l=>l.trim().split(/\s+/).length).join(),w=p.rows?p.rows(t.trim().split(/\s+/)):n(p.inp);return n(t)===w?'':'줄을 나눈 모양을 확인해 주세요. '+p.ask};
+ const load=()=>{st=trace(p,text);k=0;q('pre code').innerHTML=p.code.split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  q('.bi').hidden=q('.own').hidden=!p.inp;q('.bv').hidden=!st.some(s=>s.frames.some(f=>Object.keys(f.v).length));el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',progs[b.dataset.k]===p));draw()};
+ const pick=x=>{p=x;text=p.inp||'';q('.err').textContent='';q('.own textarea').value=text;q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');load()};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>pick(progs[b.dataset.k]));
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.replace(/\s+$/,''),er=p.check(p.line?[t]:t.trim()?t.trim().split(/\s+/):[])||rows(t);q('.err').textContent=er;if(er)return;text=t;load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=p.code+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ pick(p)}
+// 퀴즈: [질문, 코드, 보기, 정답 번호, 설명, 점검용 입력(null이면 자동 점검 안 함)]
+let QUIZ=[];
+function quiz(Q,hint){QUIZ=Q;let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+ Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${esc(x)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. '+hint}});$('quiz').append(d)});score()}
+const opts=(a,d)=>a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
+const ONLY=true;
+// 스택과 큐의 단계를 모아요. s.at(표시, 설명, 노란 칸 번호들)이 한 단계예요
+function dsrun(p,inp){const st=[];let id=0;const s={L:[],A:null,on:[],marks:{},vars:{},out:'',gone:null,word:null,wi:-1,x:null,range(n){return Array.from({length:n},(_,i)=>i+1)},
+ push(v){this.L.push({v,id:id++});this.gone=null},pop(){return this.gone=this.L.pop().v},shift(){return this.gone=this.L.shift().v},top(){return this.L[this.L.length-1].v},print(t){this.out+=t},
+ at(t,h,now=[]){const {L,A,on,marks,vars,out,gone,word,wi,x}=this;st.push(JSON.parse(JSON.stringify({t,h,now,L,A,on,marks,vars,out,gone,word,wi,x})))}};p.run(s,inp);return st}
+const VIEWS={};      // more.js의 그림
+// 그림 그리기: 스택은 접시처럼 위로, 큐는 왼쪽이 맨 앞인 줄로 그려요
+function dsdraw(view,s,old){const seen=new Set((old?old.L:[]).map(x=>x.id)),cls=(x,i)=>`${s.now.includes(i)?'now ':''}${old&&!seen.has(x.id)?'new ':''}`,gone=`<p class="gone">${s.gone==null?'':`꺼낸 것: <b>${s.gone}</b>`}</p>`;
+ if(VIEWS[view])return VIEWS[view](s);
+ if(s.x)return netdraw(view,s.x);
+ if(view==='stack')return `<div class="pw"><div class="pile" role="img" aria-label="스택, 아래부터: ${s.L.map(x=>x.v).join(', ')||'비어 있음'}">${s.L.map((x,i)=>`<div class="${cls(x,i)}${i===s.L.length-1?'tp':''}">${x.v}</div>`).join('')}</div></div>${gone}`;
+ if(view==='queue')return `<div class="lw"><span>← 맨 앞 (나가는 곳)</span><span>맨 뒤 ←</span></div><div class="lane" role="img" aria-label="큐, 앞부터: ${s.L.map(x=>x.v).join(', ')||'비어 있음'}">${s.L.map((x,i)=>`<div class="${cls(x,i)}">${x.v}</div>`).join('')}</div>${gone}`;
+ const mark=i=>Object.keys(s.marks).filter(k=>s.marks[k]===i),c=i=>s.now.includes(i)?'now':s.on[i]?'has':'no';
+ if(view==='array')return `<div class="bx">${s.A.map((v,i)=>`<div class="${c(i)}">${mark(i).length?`<span class="mk">${mark(i).join('<br>')}<br>↓</span>`:''}<b>${v}</b><small>${i}번</small></div>`).join('')}</div>`;
+ const F={now:'#ffd84d',has:'#c9ecd4',no:'#e6edf2'},n=s.A.length;return `<svg class="ring" viewBox="0 0 330 300" role="img" aria-label="동그랗게 이은 칸: ${s.A.map((v,i)=>s.on[i]?v:'빈칸').join(', ')}"><circle cx="165" cy="150" r="78" fill="none" stroke="#9fbccd" stroke-width="5" stroke-dasharray="9 8"/>${s.A.map((v,i)=>{const a=(i/n-3/8)*2*Math.PI,x=165+78*Math.cos(a),y=150+78*Math.sin(a),top=y<150;return `<rect x="${x-34}" y="${y-28}" width="68" height="56" rx="12" fill="${F[c(i)]}" stroke="#1c2b3a" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="24" font-weight="700" fill="#1c2b3a">${s.on[i]||s.now.includes(i)?v:''}</text><text x="${x+(x<165?-56:56)}" y="${y+6}" text-anchor="middle" font-size="15" fill="#4a6072">${i}번</text><text x="${x}" y="${top?y-38:y+48}" text-anchor="middle" font-size="16" font-weight="700" fill="#1668c7">${mark(i).join(', ')}</text>`}).join('')}</svg>`}
+const dslang=(()=>{let l='cpp';const fs=[];try{if(!ONLY&&localStorage.getItem('lang')==='py')l='py'}catch(e){}const show=()=>{document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.querySelectorAll('.onlycpp,.onlypy').forEach(e=>e.hidden=!e.classList.contains('only'+l));fs.forEach(f=>f(l))};
+ return {on(f){fs.push(f)},start(){document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=b.dataset.l;try{localStorage.setItem('lang',l)}catch(e){}show()});show()}}})();
+const dslangs=ONLY?'':'<div class="btns lang" role="group" aria-label="언어 고르기" style="margin-top:0"><button class="btn b" type="button" data-l="cpp">C++</button><button class="btn b" type="button" data-l="py">파이썬</button></div>';
+function dssteps(id,P){const el=$(id),q=x=>el.querySelector(x);let p,st,k,tm=null,L='cpp',inp;el.classList.add('sv');
+ el.innerHTML=`<div class="pk" role="group" aria-label="프로그램 고르기">${P.map(p=>`<button class="btn b" type="button">${p.name}</button>`).join('')}</div><div class="st" aria-live="polite"></div><div class="btns"><button class="btn pl">저절로 보기</button><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code">${dslangs}<pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div><div><div class="wd"></div><div class="dv"></div><div class="ax vr"></div><h4 style="margin-top:12px">출력 화면</h4><div class="out"></div></div></div>
+ <form class="own"><label><span></span><input autocomplete="off" autocapitalize="off" spellcheck="false"><textarea spellcheck="false"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const box=()=>q(p.inp.includes('\n')?'.own textarea':'.own input');
+ const line=()=>{const i=p.code[L].at[st[k].t],B=q('pre');el.querySelectorAll('.ln').forEach((x,j)=>x.classList.toggle('on',i===j));const e=el.querySelectorAll('.ln')[i];if(e)B.scrollTop=e.offsetTop-B.offsetTop-B.clientHeight/2};
+ const code=()=>{q('pre code').innerHTML=p.code[L].html;line()};
+ const draw=fwd=>{const s=st[k];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;q('.dv').innerHTML=dsdraw(p.view,s,fwd?st[k-1]:null);q('.wd').innerHTML=s.word?s.word.map((c,i)=>`<span class="${i===s.wi?'now':''}">${c}</span>`).join(''):'';
+  const V=Object.entries(s.vars);q('.vr').innerHTML=V.length?`<p>변수</p><div class="vars">${V.map(([a,v])=>`<span>${a} = <b>${v}</b></span>`).join('')}</div>`:'';q('.out').textContent=s.out||' ';q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;line()};
+ const stop=()=>{clearInterval(tm);tm=null;q('.pl').textContent='저절로 보기'},load=t=>{stop();inp=t;st=dsrun(p,t);k=0;code();draw()},pick=x=>{p=x;el.querySelectorAll('.pk button').forEach((b,i)=>b.setAttribute('aria-pressed',P[i]===p));q('.own').hidden=!p.inp;q('.err').textContent='';q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');q('.own input').hidden=p.inp.includes('\n');q('.own textarea').hidden=!p.inp.includes('\n');box().value=p.inp;load(p.inp||'')};
+ el.querySelectorAll('.pk button').forEach((b,i)=>b.onclick=()=>pick(P[i]));q('.pv').onclick=()=>{stop();k--;draw()};q('.nx').onclick=()=>{stop();k++;draw(1)};q('.fs').onclick=()=>{stop();k=0;draw()};
+ q('.pl').onclick=()=>{if(tm)return stop();if(k===st.length-1){k=0;draw()}q('.pl').textContent='멈추기';tm=setInterval(()=>{if(k<st.length-1){k++;draw(1)}if(k===st.length-1)stop()},1300)};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=box().value.trim(),er=p.check==='graph'?netcheck(t):p.check?DSCHECK[p.check](t):'',ok=!er&&(p.check||RegExp(p.ok).test(t));if(er){q('.err').textContent=er;return}q('.err').textContent='';if(!ok){q('.err').textContent=p.ask+' 모양으로 써 주세요.';return}load(t)};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=[...el.querySelectorAll('.ln')].map(x=>x.textContent).join('\n')+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'복사했어요!':'직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ dslang.on(l=>{L=l;code()});pick(P[0])}
+// 마음대로 넣고 빼 보는 칸. 누른 단추가 어떤 명령인지 함께 보여 줘요
+function dsplay(id,kind){const el=$(id),S=kind==='stack',c=S?'s':'q',q=x=>el.querySelector(x);let L=[10,20].map((v,i)=>({v,id:i})),id2=2,L0,cmd=null,lang='cpp';el.classList.add('pg');
+ const C={push:v=>[`${c}.push(${v});`,`${c}.append(${v})`],pop:()=>[`${c}.pop();`,S?'s.pop()':'q.popleft()'],see:()=>[S?'cout << s.top();':'cout << q.front();',S?'print(s[-1])':'print(q[0])'],size:()=>[`cout << ${c}.size();`,`print(len(${c}))`],empty:()=>[`if (${c}.empty()) ...`,`if not ${c}: ...`]};
+ el.innerHTML=`<div class="ctl"><label>넣을 숫자<input inputmode="numeric" value="30" maxlength="3"></label><button class="btn" data-c="push">넣기</button><button class="btn" data-c="pop">빼기</button><button class="btn b" data-c="see">${S?'맨 위 보기':'맨 앞 보기'}</button><button class="btn b" data-c="size">몇 개예요?</button><button class="btn b" data-c="empty">비었나요?</button></div>${dslangs}<pre><code></code></pre><div class="dv"></div><div class="st" aria-live="polite" style="min-height:5em"></div>`;
+ const code=()=>q('pre code').textContent=cmd?cmd[lang==='py'?1:0]:(lang==='py'?'# ':'// ')+'단추를 누르면 명령이 여기에 나와요',draw=(h,now=[],gone=null)=>{q('.dv').innerHTML=dsdraw(kind,{L,now,gone},L0);L0={L:[...L]};q('.st').innerHTML=`<p>${h}</p>`;code()};
+ const go={push(){const t=q('input').value.trim();if(!/^\d{1,3}$/.test(t))return draw('0부터 999까지의 숫자를 써 주세요.');if(L.length>=6){cmd=null;return draw('그림에는 6개까지만 그려요. 먼저 빼 보세요. 진짜 프로그램에서는 더 많이 넣을 수 있어요.')}cmd=C.push(+t);L.push({v:+t,id:id2++});draw(`${eul(+t)} ${S?'맨 위에 쌓았어요.':'맨 뒤에 세웠어요.'}`,[L.length-1]);q('input').value=(+t+10)%1000},
+  pop(){cmd=C.pop();if(!L.length)return draw('<b>비어 있어서 뺄 수 없어요!</b> 진짜 프로그램에서는 오류가 나요. 빼기 전에 비었는지 꼭 확인해요.');const x=(S?L.pop():L.shift()).v;draw(`${S?'맨 위':'맨 앞'}의 ${eul(x)} 뺐어요.`,[],x)},
+  see(){cmd=C.see();if(!L.length)return draw('<b>비어 있어서 볼 것이 없어요!</b> 진짜 프로그램에서는 오류가 나요.');const i=S?L.length-1:0;draw(`${S?'맨 위':'맨 앞'}의 값은 <b>${L[i].v}</b>. 보기만 해서 그대로 남아 있어요.`,[i])},
+  size(){cmd=C.size();draw(`지금 <b>${L.length}개</b>가 들어 있어요.`)},empty(){cmd=C.empty();draw(L.length?'비어 있지 않아요. <b>거짓</b>이에요.':'비어 있어요. <b>참</b>이에요.')}};
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go[b.dataset.c]());dslang.on(l=>{lang=l;code()});draw(S?'10을 먼저, 20을 나중에 넣어 두었어요. 단추를 눌러 보세요.':'10이 먼저, 20이 나중에 줄을 섰어요. 단추를 눌러 보세요.')}
+// 트리: x번의 아래는 2x번과 2x+1번이에요. 그래프: 점을 동그랗게 놓고 선으로 이어요
+const NODE=(x,y,v,c,t,ex='')=>`<g${ex}><circle cx="${x}" cy="${y}" r="23" fill="${c}" stroke="#1c2b3a" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#1c2b3a">${v}</text></g>${t==null?'':`<text x="${x}" y="${y+42}" text-anchor="middle" font-size="16" font-weight="700" fill="#1668c7">${t}</text>`}`;
+const COL=(X,i)=>i===X.cur?'#ffd84d':(X.done||[]).includes(i)?'#9fdfb4':(X.stack||[]).includes(i)?'#dccbff':'#fff';
+function treesvg(X,ex=()=>''){const D=Math.floor(Math.log2(X.n)),W=D<3?340:408,P=i=>{const d=Math.floor(Math.log2(i));return [W*(i-2**d+.5)/2**d,32+82*d]};let h='';
+ for(let i=2;i<=X.n;i++){const [a,b]=P(i),[c,d]=P(i>>1);h+=`<path d="M${a} ${b}L${c} ${d}" stroke="#9fbccd" stroke-width="4"/>`}
+ for(let i=1;i<=X.n;i++){const [a,b]=P(i);h+=NODE(a,b,X.val?X.val[i]:i,COL(X,i),X.tag&&X.tag[i],ex(i))}return `<svg class="net" viewBox="0 0 ${W} ${82*D+(X.tag?82:64)}" role="img" aria-label="칸이 ${X.n}개인 트리">${h}</svg>`}
+function graphsvg(X,ex=()=>''){const P=i=>{const a=((i-1)/X.n-.25)*2*Math.PI;return [180+118*Math.cos(a),148+108*Math.sin(a)]};let h='';
+ for(const [a,b] of X.e){const [p,q]=P(a),[r,s]=P(b),on=X.to&&(X.to[0]===a&&X.to[1]===b||X.to[0]===b&&X.to[1]===a);h+=`<path d="M${p} ${q}L${r} ${s}" stroke="${on?'#ff8a5c':'#9fbccd'}" stroke-width="${on?8:4}"/>`}
+ for(let i=1;i<=X.n;i++){const [a,b]=P(i);h+=NODE(a,b,i,COL(X,i),null,ex(i));if(X.tag&&X.tag[i]!=null)h+=`<g><rect x="${a+12}" y="${b-40}" width="32" height="25" rx="8" fill="#1668c7"/><text x="${a+28}" y="${b-21}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${X.tag[i]}</text></g>`}
+ return `<svg class="net g" viewBox="0 0 360 300" role="img" aria-label="점 ${X.n}개, 선 ${X.e.length}개인 그래프">${h}</svg>`}
+function netdraw(view,X){const chip=(a,e)=>`<div class="rw">${a.map(x=>`<span>${x}</span>`).join('')||`<span class="no">${e}</span>`}</div>`;let h=view==='tree'?treesvg(X):graphsvg(X);
+ if(view==='tree'||X.stack||X.q)h+=`<p class="key"><span style="--k:#ffd84d">지금 있는 곳</span>${X.stack?`<span style="--k:#dccbff">${X.val?'지나온 곳':'돌아올 곳'}</span>`:''}<span style="--k:#9fdfb4">${X.val?'찾은 곳':X.tag&&view==='graph'?'거리를 아는 곳':X.tag?'높이를 아는 곳':view==='tree'?'출력한 곳':'표시한 곳'}</span></p>`;
+ if(X.q)h+=`<div class="ax"><p>큐 (왼쪽이 맨 앞)</p>${chip(X.q,'비어 있어요')}</div>`;
+ if(X.stack&&view==='graph')h+=`<div class="ax"><p>들어온 길</p>${chip(X.stack,'없어요')}</div>`;
+ return h+netside(X)}
+const netside=X=>(X.mat?`<div class="ax"><p>표 g</p><table class="mat"><tr><th></th>${X.mat.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr>${X.mat.map((r,i)=>`<tr><th>${i+1}</th>${r.map((v,j)=>`<td class="${X.cell&&X.cell[0]===i+1&&X.cell[1]===j+1||X.row===i+1?'now':v?'has':''}">${v}</td>`).join('')}</tr>`).join('')}</table></div>`:'')
+ +(X.adj?`<div class="ax adj"><p>이웃 목록 g</p>${X.adj.map((r,i)=>`<div class="rw"><span class="${X.row===i+1?'now':'no'}">${i+1}번</span>→${r.map(v=>`<span>${v}</span>`).join('')||'<em>없어요</em>'}</div>`).join('')}</div>`:'');
+// 그래프 입력 검사
+function netcheck(t){const L=t.split('\n').map(l=>l.trim().split(/\s+/));if(L.some(l=>l.length!==2||l.some(v=>!/^\d{1,2}$/.test(v))))return '한 줄에 숫자를 두 개씩 써 주세요.';const [[n,m],...E]=L.map(l=>l.map(Number));if(n<2||n>6)return '점의 수는 2부터 6까지예요.';if(m<1||m!==E.length)return `첫 줄에 선이 ${m}개라고 썼는데 아래에는 ${E.length}개가 있어요.${m<1?' 선은 1개보다 많아야 해요.':''}`;
+ const S=new Set();for(const [a,b] of E){if(a<1||b<1||a>n||b>n)return `점의 번호는 1부터 ${n}까지예요.`;if(a===b)return '같은 점끼리는 잇지 않아요.';const k=Math.min(a,b)+' '+Math.max(a,b);if(S.has(k))return `${k} 선을 두 번 썼어요.`;S.add(k)}return ''}
+// 눌러 보기
+const pick=(el,f)=>el.querySelectorAll('[data-i]').forEach(g=>{g.onclick=()=>f(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(+g.dataset.i)}}});
+const btn=i=>` data-i="${i}" role="button" tabindex="0" aria-label="${i}번"`;
+function treeplay(id){const el=$(id),n=9,go=(x,foc)=>{const up=x>1?x>>1:0,ch=[x*2,x*2+1].filter(i=>i<=n),d=Math.floor(Math.log2(x));el.innerHTML=treesvg({n,cur:x,done:ch,stack:up?[up]:[]},btn)+`<p class="key"><span style="--k:#ffd84d">누른 칸</span><span style="--k:#dccbff">부모</span><span style="--k:#9fdfb4">자식</span></p><div class="st" aria-live="polite"><p><b>${x}번</b> ${x===1?'<b>뿌리</b>예요. 부모가 없어요.':`부모는 ${up}번이에요.`}</p><p>${ch.length?`자식은 ${ch.join('번과 ')}번이에요.`:'자식이 없어서 <b>잎</b>이에요.'} 깊이는 ${d}예요.</p></div>`;pick(el,i=>go(i,1));if(foc)el.querySelector(`[data-i="${x}"]`).focus({preventScroll:true})};go(2)}
+function graphplay(id){const el=$(id),X={n:5,e:[[1,2],[1,3],[2,4]],cur:0,done:[]};const draw=(h,foc)=>{X.mat=Array.from({length:5},()=>Array(5).fill(0));X.adj=Array.from({length:5},()=>[]);X.e.forEach(([a,b])=>{X.mat[a-1][b-1]=X.mat[b-1][a-1]=1;X.adj[a-1].push(b);X.adj[b-1].push(a)});X.row=X.cur;
+ el.innerHTML=`<div class="two2"><div>${graphsvg(X,btn)}<div class="btns"><button class="btn b" type="button">선 모두 지우기</button></div></div><div>${netside(X)}</div></div><div class="st" aria-live="polite" style="min-height:5em"><p>${h}</p></div>`;pick(el,go);el.querySelector('button').onclick=()=>{X.e=[];X.cur=0;draw('선을 모두 지웠어요. 점 두 개를 차례대로 눌러 이어 보세요.')};if(foc)el.querySelector(`[data-i="${foc}"]`).focus({preventScroll:true})};
+ const go=i=>{const c=X.cur;if(!c){X.cur=i;const k=X.e.filter(e=>e.includes(i)).length;return draw(`${i}번을 골랐어요. 지금은 점 <b>${k}개</b>와 이어져 있어요. 이을 점을 하나 더 눌러요.`,i)}X.cur=0;if(c===i)return draw('고른 것을 취소했어요.',i);const at=X.e.findIndex(e=>e.includes(c)&&e.includes(i));if(at>=0){X.e.splice(at,1);draw(`${J(c,'과','와')} ${i} 사이의 선을 <b>지웠어요.</b> 표의 1이 0으로 바뀌었어요.`,i)}else{X.e.push([c,i]);draw(`${J(c,'과','와')} ${eul(i)} <b>이었어요.</b> 표의 두 칸이 1로 바뀌었어요.`,i)}};draw('점 두 개를 차례대로 누르면 선이 생겨요. 이미 이어진 두 점을 누르면 선이 지워져요.')}
+// 우선순위 큐, 연결 리스트, 이진 탐색, 맵과 셋의 그림과 눌러 보는 칸. VIEWS[모양](단계)가 그림 하나를 돌려줘요
+const keys=a=>`<p class="key">${a.map(([c,t])=>`<span style="--k:${c}">${t}</span>`).join('')}</p>`,goneP=v=>`<p class="gone">${v==null?'':`꺼낸 것: <b>${v}</b>`}</p>`;
+// 힙: 파이썬의 heapq와 같은 차례로 자리를 바꿔요. up(a,b)는 a가 b보다 위로 가야 하면 참
+const small=(a,b)=>a<b,large=(a,b)=>a>b;
+function hpush(h,v,up=small){h.push(v);let i=h.length-1;while(i&&up(h[i],h[(i-1)>>1])){const p=(i-1)>>1;[h[i],h[p]]=[h[p],h[i]];i=p}return i}
+function hpop(h,up=small){const r=h[0],x=h.pop();if(h.length){h[0]=x;for(let i=0;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&!up(h[c],h[c+1]))c++;if(!up(h[c],h[i]))break;[h[i],h[c]]=[h[c],h[i]];i=c}}return r}
+const cells=(a,cl,lab)=>`<div class="bx">${a.map((v,i)=>`<div class="${cl(i)}"><b>${v}</b><small>${lab(i)}</small></div>`).join('')}</div>`;
+VIEWS.heap=s=>{const X=s.x,n=X.h.length;return (n?treesvg({n,val:[0,...X.h],cur:X.cur,done:X.cmp||[]}):'<p class="mt">비어 있어요</p>')+(X.key?keys(X.key):'')+(X.arr&&n?`<div class="ax"><p>배열 h</p>${cells(X.h,i=>i+1===X.cur?'now':(X.cmp||[]).includes(i+1)?'has':'no',i=>i+1+'번')}</div>`:'')+goneP(s.gone)};
+// 연결 리스트: N은 칸(k 이름, v 값, c 가로 자리, r 세로 자리), nx는 다음 칸의 이름(null이면 끝), mk는 칸을 가리키는 변수
+function linksvg(X,ex=()=>''){const at=k=>{const n=X.N.find(n=>n.k===k);return [10+88*n.c,52+92*(n.r||0)]},W=88*(Math.max(3,...X.N.map(n=>n.c+1)))+44,H=X.N.some(n=>n.r)?238:X.H||158;let h='',a='';
+ for(const n of X.N){const [x,y]=at(n.k),now=X.now===n.k,t=X.nx[n.k],o=X.hot===n.k?'#e8542f':n.off?'#b9c7d1':'#1668c7',mk=Object.keys(X.mk||{}).filter(m=>X.mk[m]===n.k).join(', '),X0=x+53,Y0=y+23;
+  h+=`<g${ex(n.k)}><rect x="${x}" y="${y}" width="64" height="46" rx="10" fill="${now?'#ffd84d':n.off?'#e6edf2':'#c9ecd4'}" stroke="#1c2b3a" stroke-width="3"/><path d="M${x+42} ${y}v46" stroke="#1c2b3a" stroke-width="2"/><text x="${x+21}" y="${y+30}" text-anchor="middle" font-size="20" font-weight="700" fill="#1c2b3a">${n.v}</text></g>`;
+  h+=`<text x="${x+21}" y="${n.r?y+66:y-9}" text-anchor="middle" font-size="16" fill="#4a6072">${n.t==null?n.k:n.t}</text>`+(mk?`<text x="${x+21}" y="${n.r?y+84:y-29}" text-anchor="middle" font-size="17" font-weight="700" fill="#1668c7">${mk} ${n.r?'↑':'↓'}</text>`:'');
+  if(t===undefined)continue;a+=`<circle cx="${X0}" cy="${Y0}" r="5" fill="${o}"/>`;const L=(d,x,y,g)=>{const w=11,p=(b)=>`${x-w*Math.cos(g+b)} ${y-w*Math.sin(g+b)}`;a+=`<path d="${d}M${p(.5)}L${x} ${y}L${p(-.5)}" fill="none" stroke="${o}" stroke-width="4"/>`};
+  if(t===null){L(`M${X0} ${Y0}H${x+82}`,x+82,Y0,0);a+=`<text x="${x+86}" y="${Y0+6}" font-size="16" font-weight="700" fill="${o}">끝</text>`;continue}
+  const [p,q]=at(t);if(q===y&&p-x===88)L(`M${X0} ${Y0}H${p-4}`,p-4,Y0,0);else if(q===y)L(`M${X0} ${Y0}Q${(X0+p+21)/2} ${y+126} ${p+21} ${y+52}`,p+21,y+52,Math.atan2(-74,(p+21-X0)/2));else{const e=q>y?q-5:q+52;L(`M${X0} ${Y0}L${p+21} ${e}`,p+21,e,Math.atan2(e-Y0,p+21-X0))}}
+ return `<svg class="net" viewBox="0 0 ${W} ${H}" role="img" aria-label="연결 리스트: ${chain(X).join(', 다음 ')}">${h}${a}</svg>`}
+const chain=X=>{const r=[];for(let k=X.head;k!=null&&r.length<20;k=X.nx[k])r.push(X.N.find(n=>n.k===k).v);return r};
+VIEWS.links=s=>{const X=s.x;return (X.N.length?linksvg(X):'<p class="mt">아직 아무것도 없어요</p>')+(X.tab?X.tab.map(([n,a,c])=>`<div class="ax"><p>배열 ${n}</p>${cells(a,i=>c===i?'now':a[i]===''?'no':'has',i=>i+'번')}</div>`).join(''):'')};
+// 이진 탐색: a는 칸, lo부터 hi까지가 아직 찾는 곳, m은 표시
+VIEWS.line=s=>{const X=s.x,mk=i=>Object.keys(X.m).filter(k=>X.m[k]===i);return `<div class="bx ln2">${X.a.map((v,i)=>`<div class="${X.now===i?'now':i>=X.lo&&i<=X.hi?'has':'no'}">${mk(i).length?`<span class="mk">${mk(i).join('<br>')}<br>↓</span>`:''}<b>${v}</b>${X.lab===false?'':`<small>${i}</small>`}</div>`).join('')}</div>`+(X.keys===0?'':keys([['#ffd84d','지금 보는 칸'],['#c9ecd4','아직 찾는 곳'],['#e6edf2','볼 필요 없는 곳']]))};
+const card=(k,v,c)=>`<div class="${c}"><span>${k}</span><b>${v}</b></div>`;
+VIEWS.map=s=>{const X=s.x;return `<div class="lk" role="img" aria-label="맵: ${X.m.map(([k,v])=>k+' '+v).join(', ')||'비어 있음'}">${X.m.map(([k,v])=>card(k,v,k===X.cur?'now':'')).join('')||'<p class="mt">비어 있어요</p>'}</div>`};
+VIEWS.set=s=>{const X=s.x;return `<div class="ax"><p>셋 s</p><div class="rw">${X.s.map(v=>`<span class="${v===X.cur?'now':''}">${v}</span>`).join('')||'<span class="no">비어 있어요</span>'}</div></div>`};
+VIEWS.bucket=s=>{const X=s.x;return `<div class="ax adj"><p>상자 b</p>${X.b.map((r,i)=>`<div class="rw"><span class="${X.row===i?'now':'no'}">${i}번</span>→${r.map((v,j)=>`<span class="${X.row===i&&X.col===j?'now':''}">${v}</span>`).join('')||'<em>없어요</em>'}</div>`).join('')}</div>`};
+// 입력 검사
+const DSCHECK={nums(t){const L=t.split('\n').map(l=>l.trim().split(/\s+/));if(L.length!==2||L[0].length!==1||!/^[1-7]$/.test(L[0][0]))return '첫 줄에 1부터 7까지의 개수, 다음 줄에 숫자들을 써 주세요.';if(L[1].length!==+L[0][0])return `첫 줄에 ${L[0][0]}개라고 썼는데 숫자는 ${L[1].length}개예요.`;return L[1].every(v=>/^[1-9]\d?$/.test(v))?'':'1부터 99까지의 숫자를 써 주세요.'},
+ five(t){return /^[67]/.test(t)?'그림에는 5개까지만 그려요.':DSCHECK.nums(t)},
+ words(t){const L=t.split('\n').map(l=>l.trim().split(/\s+/));if(L.length!==2||L[0].length!==1||!/^[1-8]$/.test(L[0][0]))return '첫 줄에 1부터 8까지의 개수, 다음 줄에 단어들을 써 주세요.';if(L[1].length!==+L[0][0])return `첫 줄에 ${L[0][0]}개라고 썼는데 단어는 ${L[1].length}개예요.`;return L[1].every(v=>/^[a-z]{1,8}$/.test(v))?'':'단어는 영어 소문자 8글자까지 써 주세요.'}};
+const innums=t=>t.split('\n')[1].trim().split(/\s+/).map(Number);
+// 눌러 보는 칸의 공통 틀: 단추, 명령 보기, 그림, 설명
+function board(id,ctl,first){const el=$(id),q=x=>el.querySelector(x);let cmd=null,lang='cpp';el.classList.add('pg');el.innerHTML=`<div class="ctl">${ctl}</div>${dslangs}<pre><code></code></pre><div class="dv"></div><div class="st" aria-live="polite" style="min-height:5em"></div>`;
+ const code=()=>q('pre code').textContent=cmd?cmd[lang==='py'?1:0]:(lang==='py'?'# ':'// ')+'단추를 누르면 명령이 여기에 나와요';dslang.on(l=>{lang=l;code()});
+ const B={el,q,show(h,pic,c=null){cmd=c;q('.dv').innerHTML=pic;q('.st').innerHTML=`<p>${h}</p>`;code()},on(go){el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go[b.dataset.c]())}};return B}
+const but=(c,t,b='')=>`<button class="btn${b&&' b'}" type="button" data-c="${c}">${t}</button>`;
+function pqplay(id){const h=[];[30,10,20].forEach(v=>hpush(h,v));const B=board(id,`<label>넣을 숫자<input inputmode="numeric" value="5" maxlength="2"></label>${but('push','넣기')}${but('pop','빼기')}${but('see','맨 위 보기',1)}${but('size','몇 개예요?',1)}`),d=(t,c,cur=0,gone=null)=>B.show(t,VIEWS.heap({x:{h,cur},gone}),c);
+ B.on({push(){const t=B.q('input').value.trim();if(!/^\d{1,2}$/.test(t))return d('0부터 99까지의 숫자를 써 주세요.');if(h.length>=7)return d('그림에는 7개까지만 그려요. 먼저 빼 보세요. 진짜 프로그램에서는 더 많이 넣을 수 있어요.');const i=hpush(h,+t)+1;d(`${eul(+t)} 넣었어요. ${i===1?'가장 작아서 <b>맨 위</b>로 올라갔어요.':'위의 수보다 작지 않아서 여기에 멈췄어요.'}`,[`q.push(${+t});`,`heapq.heappush(h, ${+t})`],i);B.q('input').value=(+t*7+4)%100},
+  pop(){const c=['q.pop();','heapq.heappop(h)'];if(!h.length)return d('<b>비어 있어서 뺄 수 없어요!</b> 진짜 프로그램에서는 오류가 나요.',c);const v=hpop(h);d(`가장 작은 ${eul(v)} 뺐어요. ${h.length?`이제 ${iga(h[0])} 맨 위예요.`:'이제 비었어요.'}`,c,h.length?1:0,v)},
+  see(){const c=['cout << q.top();','print(h[0])'];d(h.length?`맨 위의 값은 <b>${h[0]}</b>. 들어 있는 것 중에서 가장 작아요.`:'<b>비어 있어서 볼 것이 없어요!</b>',c,h.length?1:0)},size(){d(`지금 <b>${h.length}개</b>가 들어 있어요.`,['cout << q.size();','print(len(h))'])}});d('30, 10, 20을 차례대로 넣어 두었어요. 가장 작은 10이 맨 위에 있어요. 단추를 눌러 보세요.',null)}
+function linkedplay(id){let L=[10,20,30],p=0;const B=board(id,`<label>넣을 숫자<input inputmode="numeric" value="15" maxlength="2"></label>${but('ins','p 뒤에 끼워 넣기')}${but('del','p의 다음 것 빼기')}${but('next','다음으로 가기',1)}${but('head','처음으로 가기',1)}`);
+ const d=(t,c,foc)=>{const N=L.map((v,i)=>({k:'n'+i,v,c:i,t:''})),nx={};N.forEach((n,i)=>nx[n.k]=i<L.length-1?'n'+(i+1):null);B.show(t,linksvg({N,nx,head:'n0',mk:{p:'n'+p},now:'n'+p,H:122},k=>` data-i="${k.slice(1)}" role="button" tabindex="0" aria-label="${L[+k.slice(1)]}"`),c);pick(B.q('.dv'),i=>{p=i;d(`p가 ${eul(L[p])} 가리켜요.`,null,1)});if(foc)B.q(`[data-i="${p}"]`).focus({preventScroll:true})};
+ B.on({ins(){const t=B.q('input').value.trim();if(!/^\d{1,2}$/.test(t))return d('0부터 99까지의 숫자를 써 주세요.');if(L.length>=5)return d('그림에는 5개까지만 그려요. 먼저 빼 보세요.');L.splice(p+1,0,+t);d(`${L[p]} 뒤에 ${eul(+t)} 끼웠어요. <b>화살표 두 개</b>만 바꿨고, 다른 칸은 움직이지 않았어요.`,[`Node* x = new Node;\nx->v = ${+t};\nx->next = p->next;\np->next = x;`,`x = Node(${+t})\nx.next = p.next\np.next = x`]);B.q('input').value=(+t+17)%100},
+  del(){const c=['p->next = p->next->next;','p.next = p.next.next'];if(p===L.length-1)return d('<b>p의 다음 칸이 없어요!</b> 진짜 프로그램에서는 오류가 나요. 먼저 다음 칸이 있는지 확인해요.',c);const [v]=L.splice(p+1,1);d(`${eul(v)} 건너뛰게 했어요. <b>화살표 하나</b>만 바꾸면 돼요.`,c)},
+  next(){const c=['p = p->next;','p = p.next'];if(p===L.length-1)return d('여기가 끝이에요. 다음 칸이 없어요.');p++;d(`화살표를 따라 ${ro(L[p])} 갔어요.`,c)},head(){p=0;d(`처음으로 돌아왔어요. p가 ${eul(L[0])} 가리켜요.`,['p = head;','p = head'])}});d('칸을 누르거나 단추를 눌러 보세요. p는 지금 보고 있는 칸이에요.',null)}
+function bsearchplay(id){const el=$(id);let lo,hi,n,log;const mid=()=>(lo+hi)>>1,draw=(h,end)=>{const m=mid();el.innerHTML=`<div class="rg" role="img" aria-label="아직 남은 수 ${lo}부터 ${hi}까지"><i style="left:${lo-1}%;width:${Math.max(1,hi-lo+1)}%"></i></div><div class="lw"><span>1</span><span>100</span></div><div class="st" aria-live="polite"><p>${h}</p></div><div class="btns">${end?but('new','다시 하기'):but('up','더 커요')+but('down','더 작아요')+but('yes','맞아요!')}</div><p class="gone">${log.length?'물어본 수: '+log.map(v=>`<b>${v}</b>`).join(' '):''}</p>`;el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go[b.dataset.c]())};
+ const ask=()=>{if(lo>hi){lo=1;hi=100;return draw('어라, 맞는 수가 하나도 안 남았어요. 대답이 하나 잘못된 것 같아요. 다시 해 볼까요?',1)}n++;log.push(mid());draw(`남은 수는 ${lo}부터 ${hi}까지 <b>${hi-lo+1}개</b>예요. 가운데 수를 물어볼게요.<br><b>${n}번째 질문:</b> 생각한 수가 <b class="big">${mid()}</b>인가요?`)};
+ const go={new(){lo=1;hi=100;n=0;log=[];ask()},up(){lo=mid()+1;ask()},down(){hi=mid()-1;ask()},yes(){const m=mid();lo=hi=m;draw(`맞혔어요! 100개 중에서 <b>${n}번</b> 만에 ${eul(m)} 찾았어요. 아무리 어려워도 7번이면 돼요.`,1)}};go.new()}
+function mapsetplay(id){const m=[['apple',3],['banana',5]],B=board(id,`<label style="width:150px">이름표<input class="k" value="grape" maxlength="8" autocapitalize="off" autocomplete="off" spellcheck="false"></label><label>값<input class="v" inputmode="numeric" value="7" maxlength="2"></label>${but('put','넣기')}${but('get','찾기',1)}${but('has','있나요?',1)}${but('del','지우기',1)}${but('size','몇 개예요?',1)}`),d=(t,c,cur)=>B.show(t,VIEWS.map({x:{m,cur}}),c),f=k=>m.findIndex(e=>e[0]===k);
+ const w=g=>()=>{const k=B.q('.k').value.trim();if(!/^[a-z]{1,8}$/.test(k))return d('이름표는 영어 소문자로 8글자까지 써 주세요.');g(k,f(k))};
+ B.on({put:w((k,i)=>{const v=B.q('.v').value.trim();if(!/^\d{1,2}$/.test(v))return d('값은 0부터 99까지의 숫자로 써 주세요.');const c=[`m["${k}"] = ${+v};`,`m["${k}"] = ${+v}`];if(i>=0){m[i][1]=+v;return d(`${k}는 이미 있어요. 새로 생기지 않고 값만 <b>${+v}</b>${ro(+v).slice(String(+v).length)} 바뀌었어요.`,c,k)}if(m.length>=6)return d('그림에는 6개까지만 그려요. 먼저 지워 보세요.');m.push([k,+v]);d(`이름표 ${k}에 ${eul(+v)} 넣었어요.`,c,k)}),
+  get:w((k,i)=>i<0?d(`${k} 이름표가 <b>없어요!</b> ${ONLY?'이렇게 보면 값이 0인 칸이 새로 생겨 버려요.':'C++은 값이 0인 칸을 새로 만들어 버리고, 파이썬은 오류가 나요.'} 먼저 "있나요?"로 확인해요.`,[`cout << m["${k}"];`,`print(m["${k}"])`]):d(`${k}의 값은 <b>${m[i][1]}</b>. 처음부터 하나씩 보지 않고 이름표로 바로 찾아요.`,[`cout << m["${k}"];`,`print(m["${k}"])`],k)),
+  has:w((k,i)=>d(i<0?`${k} 이름표는 없어요. <b>거짓</b>이에요.`:`${k} 이름표가 있어요. <b>참</b>이에요.`,[`if (m.count("${k}")) ...`,`if "${k}" in m: ...`],k)),
+  del:w((k,i)=>{const c=[`m.erase("${k}");`,`del m["${k}"]`];if(i<0)return d(`${k} 이름표가 없어서 지울 것이 없어요.${ONLY?'':' 파이썬에서는 오류가 나요.'}`,c);m.splice(i,1);d(`${k} 이름표와 값을 함께 지웠어요.`,c)}),size(){d(`이름표가 <b>${m.length}개</b> 있어요.`,['cout << m.size();','print(len(m))'])}});d('이름표 apple에는 3, banana에는 5를 넣어 두었어요. 단추를 눌러 보세요.',null)}
+// STL: 이름마다 담긴 것을 줄로 그려요. c는 {이름: 값들}, t는 모양(map, pair), now는 {이름: [노란 칸]}, mk는 {이름: {반복자: 칸}}. 반복자가 있으면 맨 뒤에 '끝' 칸을 그려요
+const cell1=v=>Array.isArray(v)?`(${v.join(', ')})`:v===''?'빈칸':v;
+VIEWS.box=s=>{const X=s.x;if(!Object.keys(X.c).length)return '<p class="mt">아직 만든 것이 없어요</p>';return Object.entries(X.c).map(([n,a])=>{const on=i=>(X.now[n]||[]).includes(i)?'now':'',M=X.mk[n],t=X.t[n]||'',lab=i=>{const k=M?Object.keys(M).filter(k=>M[k]===i):[];return (t==='pair'?['first','second'][i]:t==='set'||t==='pq'?'':i)+(k.length?` <b class="itm">↑${k.join(', ')}</b>`:'')};
+ if(t==='map')return `<div class="ax"><p>${n}</p><div class="lk">${a.map(([k,v],i)=>card(k,v,on(i))).join('')||'<p class="mt">비어 있어요</p>'}</div></div>`;
+ return `<div class="ax"><p>${n}${t==='pq'?' (나오는 차례대로)':''}</p><div class="rw stl">${a.map((v,i)=>`<span class="${on(i)}">${cell1(v)}<small>${lab(i)}</small></span>`).join('')||'<span class="no">비어 있어요</span>'}${M?`<span class="no">끝<small>${lab(a.length).replace(/^\d+/,'')}</small></span>`:''}</div></div>`}).join('')};
+const stl=(s,c,t={})=>{const X=s.x={c,t,now:{},mk:{}};return (tag,h,now={},mk)=>{X.now=now;if(mk)X.mk=mk;s.at(tag,h)}};
+const inwords=t=>t.split('\n')[1].trim().split(/\s+/);
+// 양쪽이나 한쪽으로 넣고 빼는 칸. kind는 vector나 deque
+function rowplay(id,kind){const D=kind==='deque',c=D?'d':'v',L=[10,20,30],B=board(id,`<label>넣을 숫자<input inputmode="numeric" value="40" maxlength="2"></label><label>칸 번호<input class="ix" inputmode="numeric" value="1" maxlength="1"></label>${but('pb','뒤에 넣기')}${but('ob','뒤에서 빼기')}${D?but('pf','앞에 넣기')+but('of','앞에서 빼기'):''}${but('ins','칸 앞에 끼우기',1)}${but('del','칸 지우기',1)}${but('set','칸 바꾸기',1)}${but('size','몇 개예요?',1)}`);
+ const d=(t,cmd,i)=>B.show(t,VIEWS.box({x:{c:{[c]:L},t:{},now:{[c]:[i]},mk:{}}}),cmd&&[cmd,'']),num=f=>()=>{const t=B.q('input').value.trim();if(!/^\d{1,2}$/.test(t))return d('0부터 99까지의 숫자를 써 주세요.');f(+t)},ix=(f,end)=>()=>{const t=B.q('.ix').value.trim();if(!/^\d$/.test(t)||+t>=L.length+end)return d(`칸 번호는 0부터 ${L.length-1+end}까지 쓸 수 있어요.${L.length?` 진짜 프로그램에서는 없는 칸을 쓰면 오류가 나거나 엉뚱한 값이 나와요.`:''}`);f(+t)},full=()=>L.length>=9&&(d('그림에는 9개까지만 그려요. 먼저 빼 보세요.'),1),none=x=>!L.length&&(d('<b>비어 있어서 뺄 수 없어요!</b> 진짜 프로그램에서는 오류가 나요.',x),1);
+ B.on({pb:num(x=>{if(full())return;L.push(x);d(`${eul(x)} <b>맨 뒤에</b> 넣었어요.`,`${c}.push_back(${x});`,L.length-1)}),pf:num(x=>{if(full())return;L.unshift(x);d(`${eul(x)} <b>맨 앞에</b> 넣었어요. 칸 번호가 하나씩 밀렸어요.`,`${c}.push_front(${x});`,0)}),
+  ob(){const m=`${c}.pop_back();`;if(none(m))return;d(`맨 뒤의 ${eul(L.pop())} 뺐어요.`,m)},of(){const m=`${c}.pop_front();`;if(none(m))return;d(`맨 앞의 ${eul(L.shift())} 뺐어요.`,m)},
+  ins:num(x=>{if(!full())ix(i=>{L.splice(i,0,x);d(`${i}번 칸 자리에 ${eul(x)} 끼웠어요. 뒤의 것들은 한 칸씩 밀렸어요.`,`${c}.insert(${c}.begin() + ${i}, ${x});`,i)},1)()}),del:ix(i=>{const [x]=L.splice(i,1);d(`${i}번 칸의 ${eul(x)} 지웠어요. 뒤의 것들이 한 칸씩 당겨졌어요.`,`${c}.erase(${c}.begin() + ${i});`)},0),set:num(x=>ix(i=>{L[i]=x;d(`${i}번 칸의 값을 ${ro(x)} 바꿨어요.`,`${c}[${i}] = ${x};`,i)},0)()),size(){d(`지금 <b>${L.length}개</b>가 들어 있어요.`,`cout << ${c}.size();`)}});d('10, 20, 30이 들어 있어요. 단추를 눌러 보세요.')}
+function stlvectorplay(id){rowplay(id,'vector')}
+function stldequeplay(id){rowplay(id,'deque')}
+function stlpqplay(id){pqplay(id)}
+function stlmapplay(id){mapsetplay(id)}
+function stlstackplay(id){dsplay(id,'stack')}
+function stlsetplay(id){const L=[10,20,40],B=board(id,`<label>숫자<input inputmode="numeric" value="30" maxlength="2"></label>${but('ins','넣기')}${but('del','지우기')}${but('has','있나요?',1)}${but('low','x 이상 찾기',1)}${but('size','몇 개예요?',1)}`),d=(t,c,i)=>B.show(t,VIEWS.box({x:{c:{s:L},t:{s:'set'},now:{s:[i]},mk:{}}}),c&&[c,'']),w=f=>()=>{const t=B.q('input').value.trim();if(!/^\d{1,2}$/.test(t))return d('0부터 99까지의 숫자를 써 주세요.');f(+t,L.indexOf(+t))};
+ B.on({ins:w((x,i)=>{const c=`s.insert(${x});`;if(i>=0)return d(`${eun(x)} 이미 있어요. <b>그대로예요.</b>`,c,i);if(L.length>=8)return d('그림에는 8개까지만 그려요. 먼저 지워 보세요.');L.push(x);L.sort((a,b)=>a-b);d(`${eul(x)} 넣었어요. <b>크기에 맞는 자리</b>로 저절로 갔어요.`,c,L.indexOf(x))}),del:w((x,i)=>{const c=`s.erase(${x});`;if(i<0)return d(`${eun(x)} 없어요. 지워도 아무 일도 없어요.`,c);L.splice(i,1);d(`${eul(x)} 지웠어요.`,c)}),has:w((x,i)=>d(i<0?`${eun(x)} 없어요. <b>0</b>이에요.`:`${iga(x)} 있어요. <b>1</b>이에요.`,`cout << s.count(${x});`,i)),low:w(x=>{const i=L.findIndex(v=>v>=x);d(i<0?`${x} 이상인 수가 없어요. <b>s.end()</b>를 돌려줘요.`:`${x} 이상인 수 중에서 가장 작은 것은 <b>${L[i]}</b>.`,`it = s.lower_bound(${x});`,i)}),size(){d(`서로 다른 숫자가 <b>${L.length}개</b> 있어요.`,'cout << s.size();')}});d('10, 20, 40이 들어 있어요. 단추를 눌러 보세요.')}
+if(typeof stlstackplay==='function')stlstackplay('p1');
+dssteps('t1',[{"name": "뒤로 가기 (stack)", "view": "box", "inp": "", "ask": "", "check": "", "ok": "", "code": {"cpp": {"html": "<span class=\"ln\">#include &lt;iostream&gt;<\/span><span class=\"ln\">#include &lt;stack&gt;<\/span><span class=\"ln\">#include &lt;string&gt;<\/span><span class=\"ln\">using namespace std;<\/span><span class=\"ln\"><\/span><span class=\"ln\">int main() {<\/span><span class=\"ln\">    stack&lt;string&gt; s;<\/span><span class=\"ln\">    s.push(\"home\");<\/span><span class=\"ln\">    s.push(\"news\");<\/span><span class=\"ln\">    s.push(\"game\");<\/span><span class=\"ln\">    s.pop();<\/span><span class=\"ln\">    cout &lt;&lt; s.top() &lt;&lt; \"\\n\";<\/span><span class=\"ln\">    cout &lt;&lt; s.size();<\/span><span class=\"ln\">    return 0;<\/span><span class=\"ln\">}<\/span>", "at": {"n": 6, "a": 7, "b": 8, "c": 9, "p": 10, "t": 11, "z": 12}}},run:(s,inp)=>{
+const v=[],a=stl(s,{s:v});a('n','글자를 담는 빈 스택이에요. 들어간 쪽을 차례대로 쌓아요.');[['home','a'],['news','b'],['game','c']].forEach(([x,t],i)=>{v.push(x);a(t,`${x} 쪽으로 갔어요. 맨 위에 쌓아요.`,{s:[i]})});v.pop();a('p','<b>뒤로 가기!</b> 맨 위의 game을 빼요.');s.print('news\n');a('t','지금 맨 위는 <b>news</b>예요. 바로 전에 보던 쪽이에요.',{s:[1]});s.print('2');a('z','2개가 남아 있어요.');
+}},
+{"name": "차례대로 하기 (queue)", "view": "box", "inp": "", "ask": "", "check": "", "ok": "", "code": {"cpp": {"html": "<span class=\"ln\">#include &lt;iostream&gt;<\/span><span class=\"ln\">#include &lt;queue&gt;<\/span><span class=\"ln\">#include &lt;string&gt;<\/span><span class=\"ln\">using namespace std;<\/span><span class=\"ln\"><\/span><span class=\"ln\">int main() {<\/span><span class=\"ln\">    queue&lt;string&gt; q;<\/span><span class=\"ln\">    q.push(\"Mina\");<\/span><span class=\"ln\">    q.push(\"Juno\");<\/span><span class=\"ln\">    q.push(\"Dana\");<\/span><span class=\"ln\">    while (!q.empty()) {<\/span><span class=\"ln\">        cout &lt;&lt; q.front() &lt;&lt; \" \";<\/span><span class=\"ln\">        q.pop();<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    return 0;<\/span><span class=\"ln\">}<\/span>", "at": {"n": 6, "a": 7, "b": 8, "c": 9, "w": 10, "f": 11, "p": 12}}},run:(s,inp)=>{
+const q=[],a=stl(s,{q});a('n','빈 큐를 만들었어요. 왼쪽이 맨 앞이에요.');[['Mina','a'],['Juno','b'],['Dana','c']].forEach(([x,t],i)=>{q.push(x);a(t,`${x}, 맨 뒤에 줄을 서요.`,{q:[i]})});while(q.length){a('w',`${q.length}명이 남아 있어요.`);s.print(q[0]+' ');a('f',`맨 앞은 <b>${q[0]}</b>. 이름을 출력해요.`,{q:[0]});const x=q.shift();a('p',`${x}, 줄에서 나가요.`)}a('w','비었어요. 온 차례대로 모두 끝났어요.');
+}}]);
+dslang.start();
+
+quiz([["queue에서 다음에 나갈 값을 보는 명령은?", "queue<int> q;", ["q.front()", "q.pop()", "q.top()"], 0, "맨 앞이라는 뜻의 front예요.", null], ["무엇이 출력될까요?", "stack<int> s;\ns.push(1); s.push(2); s.push(3);\ns.pop();\ncout << s.top();", ["3", "1", "2"], 2, "3을 빼면 맨 위는 2예요.", null], ["무엇이 출력될까요?", "queue<int> q;\nq.push(1); q.push(2); q.push(3);\nq.pop();\ncout << q.front();", ["2", "3", "1"], 0, "먼저 넣은 1이 나가고 2가 맨 앞이에요.", null], ["오류가 나는 줄은?", "stack<int> s;", ["int x = s.top();", "s.push(5);", "int x = s.pop();"], 2, "pop은 값을 돌려주지 않아요.", null], ["\"뒤로 가기\" 단추를 만들 때 좋은 것은?", "바로 전에 본 쪽으로 가요", ["둘 다 안 된다", "stack", "queue"], 1, "가장 나중에 본 쪽부터 나와야 하니 stack이에요.", null]],"표를 다시 보고 골라 보세요.");
+</script></body></html>
