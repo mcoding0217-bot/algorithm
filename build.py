@@ -391,5 +391,6 @@ engine("jsgame", core, "true", "js/easy.js", "js/pack.js")
 esc_js = "const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');\n"
 (R / "jsgame" / "tool.js").write_text(core + f"(()=>{{\nconst IMGS={json.dumps(IMGS)},SNDS={json.dumps(SNDS)};\n" + esc_js + rd("pz/paint.js") + rd("js/easy.js") + rd("js/play.js") + "})();\n", encoding="utf-8", newline="\n")
 (R / "jsgame" / "start.html").write_text(rd("js/start.html"), encoding="utf-8", newline="\n")
+GUARD = '<meta charset="utf-8">' + rd("guard.html").strip()      # 복사 막기. 원본은 클로드/site-guard/guard.html
 for f in [R / "index.html", *(p for p in R.glob("*/index.html") if p.parent != S)]:
-    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', f.read_text(encoding="utf-8").replace("{{VER}}", VER)), encoding="utf-8", newline="\n")
+    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', f.read_text(encoding="utf-8").replace("{{VER}}", VER).replace('<meta charset="utf-8">', GUARD, 1)), encoding="utf-8", newline="\n")

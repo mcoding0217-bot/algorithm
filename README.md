@@ -92,6 +92,9 @@
 
 수업 끝의 "문제 풀어 보기"(정올·백준 링크)는 `src/ds/problems.txt`에 적는다. 한 줄에 수업 하나이고 `build.py`가 자료구조·STL·알고리즘·대회준비반 수업 끝에 넣는다. 번호와 제목은 사이트에서 열어 보고 적을 것.
 
+## 복사 막기
+- 모든 페이지에 `src/guard.html`이 들어가요(`build.py` 마지막 단계). 입력 칸, 복사 단추, 직접 만든 영상은 그대로 쓸 수 있어요. 글을 직접 선택하게 하려면 그 칸에 `data-copy`를 붙여요.
+
 ## 컴퓨터 사고력
 - `think/`, `thinkcheck1`~`thinkcheck10`: 모의고사 10회(10문제씩). 문제는 `src/think/<회>.js`, 그림 도구는 `draw.js`, 화면은 `think.html`, `play.js`, `think.css`.
 - 모의고사 시간은 `build.py`의 `THINKMIN`(30분). 타이머는 이산수학과 같은 `src/math/timer.*`라서 고치면 두 메뉴를 함께 점검해요(`src/math/timertest.js`).
