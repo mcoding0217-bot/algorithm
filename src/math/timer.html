@@ -1,0 +1,8 @@
+<style>
+#tm{position:sticky;top:0;z-index:5;margin:0 0 18px;padding:10px 18px;border-radius:0 0 18px 18px;background:#fff3b8;box-shadow:0 3px 10px #2a5a7a26}
+#tm .r{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#tm .r b{font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}#tm .r .btn{padding:8px 18px}
+#tm .g{height:8px;margin-top:8px;border-radius:9px;background:#fff;overflow:hidden}#tm .g i{display:block;height:100%;border-radius:9px;background:var(--cw)}
+#tm p{margin:6px 0 0}#tm p:empty{display:none}#tm.hurry{background:#ffe0d3}#tm.fin{background:#d6f2df}
+@media(max-width:480px){#tm{padding:8px 14px}#tm .r{gap:6px 10px}#tm .r b{font-size:26px}#tm .r .btn{padding:6px 14px}}
+</style>
+<div id="tm"><div class="r"><span id="tl">시험 시간</span><b id="tt" role="timer">80:00</b><button class="btn" id="tg1">시작하기</button><button class="btn b" id="tr">다시 80분</button></div><div class="g"><i id="tb"></i></div><p id="ts" aria-live="polite"></p></div>

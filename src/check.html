@@ -23,7 +23,7 @@
 <a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
 {{MENU}}
 <h1 style="font-size:clamp(34px,7vw,52px)">{{TITLE}}</h1>
-<p style="margin:12px 0 18px"><b>{{TOPIC}}</b>에서 배운 것을 {{INTRO}}</p>
+<p style="margin:12px 0 18px"><b>{{TOPIC}}</b>에서 배운 것을 {{INTRO}}</p>{{TIMER}}
 <section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
 <div class="key"><span><i style="background:#bfe6cb"></i>맞힌 문제</span><span><i style="background:#ffd9c9"></i>정답을 본 문제</span><span><i style="background:#eef4f8"></i>아직 안 푼 문제</span></div>
 <div class="btns" style="margin-bottom:0"><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
@@ -72,5 +72,5 @@ $('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);
 $('left').onclick=()=>{for(let d=1;d<=Q.length;d++){const j=(k+d)%Q.length;if(S[j]!==1)return show(j,true)}};
 $('again').onclick=()=>{if(!S.some(Boolean)||confirm('푼 기록을 지우고 처음부터 다시 풀까요?')){S=[];save();show(0,true)}};
 Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>show(i,true);$('ns').append(b)});
-show(Math.max(0,Q.findIndex((q,i)=>S[i]!==1)));
+show(Math.max(0,Q.findIndex((q,i)=>S[i]!==1)));{{TIMERJS}}
 </script></body></html>
