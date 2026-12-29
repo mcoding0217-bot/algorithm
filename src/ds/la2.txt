@@ -1,0 +1,65 @@
+NAME: 필요할 때만 쪽지 나눠 주기
+VIEW: box
+INP: 3 5
+ASK: 몇 번째부터 몇 번째까지 (1부터 8까지)
+OK: ^(1 [1-8]|2 [2-8]|3 [3-8]|4 [4-8]|5 [5-8]|6 [6-8]|7 [78]|8 8)$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int s[16] = {0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 4, 2, 6, 5, 2, 7}, z[16];
+
+void push(int x, int half) {
+    for (int c = x * 2; c <= x * 2 + 1; c++) {
+        s[c] += z[x] * half;
+        z[c] += z[x];
+    }
+    z[x] = 0; @p
+}
+
+int ask(int x, int l, int r, int a, int b) {
+    if (b < l || r < a) return 0;
+    if (a <= l && r <= b) return s[x]; @t
+    if (z[x] != 0) push(x, (r - l + 1) / 2);
+    int m = (l + r) / 2;
+    return ask(x * 2, l, m, a, b) + ask(x * 2 + 1, m + 1, r, a, b);
+}
+
+int main() {
+    for (int i = 7; i >= 1; i--) s[i] = s[i * 2] + s[i * 2 + 1];
+    s[1] += 3 * 8;
+    z[1] += 3;
+    int a, b;
+    cin >> a >> b; @i
+    cout << ask(1, 1, 8, a, b); @o
+    return 0;
+}
+=== py
+s = [0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 4, 2, 6, 5, 2, 7]
+z = [0] * 16
+
+def push(x, half):
+    for c in (x * 2, x * 2 + 1):
+        s[c] += z[x] * half
+        z[c] += z[x]
+    z[x] = 0 @p
+
+def ask(x, l, r, a, b):
+    if b < l or r < a:
+        return 0
+    if a <= l and r <= b:
+        return s[x] @t
+    if z[x] != 0:
+        push(x, (r - l + 1) // 2)
+    m = (l + r) // 2
+    return ask(x * 2, l, m, a, b) + ask(x * 2 + 1, m + 1, r, a, b)
+
+for i in range(7, 0, -1):
+    s[i] = s[i * 2] + s[i * 2 + 1]
+s[1] += 3 * 8
+z[1] += 3
+a, b = map(int, input().split()) @i
+ans = ask(1, 1, 8, a, b)
+print(ans) @o
+=== js
+const [S,z]=lztree(),[A,B]=inp.trim().split(/\s+/).map(Number),a=stl(s,{s:S,z}),X=s.x,on=[],pic=c=>X.top=lzsvg(S,z,c,on);S[1]+=24;z[1]=3;pic();a('i',`모든 수에 3씩 더하고 맨 위에 <b>쪽지 +3</b>만 붙여 두었어요. 이제 ${A}번째부터 ${B}번째까지의 합을 물어봐요.`,{z:[1]});const f=(x,l,r)=>{if(B<l||r<A)return 0;if(A<=l&&r<=B){on.push(x);pic(x);a('t',`${x}번 칸(${l}~${r}번째)은 모두 필요한 곳이에요. <b>${eul(S[x]).replace(/(\D)$/,'</b>$1')} 가져가요.`,{s:[x]});return S[x]}if(z[x]){const h=(r-l+1)/2;for(const c of [x*2,x*2+1]){S[c]+=z[x]*h;z[c]+=z[x]}const o=z[x];z[x]=0;pic(x);a('p',`아래로 내려가야 하니 <b>쪽지 +${o}</b>을 두 자식에게 나눠 줘요. 자식의 합도 ${o} × ${h}씩 늘려요.`,{s:[x*2,x*2+1],z:[x*2,x*2+1]})}const m=(l+r)>>1;return f(x*2,l,m)+f(x*2+1,m+1,r)};const r=f(1,1,8);pic();s.print(r);a('o',`합은 <b>${r}</b>. 필요하지 않은 곳에는 쪽지가 그대로 남아 있어요.`);

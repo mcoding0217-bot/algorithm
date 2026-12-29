@@ -1,0 +1,56 @@
+NAME: 두 배씩 건너뛰기
+VIEW: box
+INP: 9 5
+ASK: 두 칸의 번호 (1부터 9까지)
+OK: ^[1-9] [1-9]$
+=== cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int up[2][10] = {{0, 0, 1, 1, 2, 2, 3, 3, 4, 4}};
+    int dep[10] = {0};
+    for (int i = 2; i <= 9; i++) {
+        dep[i] = dep[up[0][i]] + 1;
+        up[1][i] = up[0][up[0][i]];
+    }
+    int a, b;
+    cin >> a >> b;
+    if (dep[a] < dep[b]) swap(a, b); @i
+    for (int k = 1; k >= 0; k--)
+        while (dep[a] - (1 << k) >= dep[b]) a = up[k][a]; @a
+    if (a != b) {
+        for (int k = 1; k >= 0; k--)
+            if (up[k][a] != up[k][b]) {
+                a = up[k][a];
+                b = up[k][b]; @u
+            }
+        a = up[0][a]; @p
+    }
+    cout << a; @o
+    return 0;
+}
+=== py
+up = [[0, 0, 1, 1, 2, 2, 3, 3, 4, 4], [0] * 10]
+dep = [0] * 10
+for i in range(2, 10):
+    dep[i] = dep[up[0][i]] + 1
+    up[1][i] = up[0][up[0][i]]
+a, b = map(int, input().split())
+if dep[a] < dep[b]:
+    a, b = b, a
+k = 1 @i
+while k >= 0:
+    while dep[a] - (1 << k) >= dep[b]:
+        a = up[k][a] @a
+    k -= 1
+if a != b:
+    for k in (1, 0):
+        if up[k][a] != up[k][b]:
+            a = up[k][a]
+            b = up[k][b] @u
+    a = up[0][a] @p
+print(a) @o
+=== js
+const U=[[0,0,1,1,2,2,3,3,4,4],Array(10).fill(0)],dep=Array(10).fill(0);for(let i=2;i<10;i++){dep[i]=dep[U[0][i]]+1;U[1][i]=U[0][U[0][i]]}let [x,y]=inp.trim().split(/\s+/).map(Number);if(dep[x]<dep[y])[x,y]=[y,x];const a=stl(s,{'up[0]':U[0],'up[1]':U[1],dep}),X=s.x,seen=[],pic=c=>{X.top=treesvg({n:9,cur:c,done:[x,y],stack:seen});s.vars={a:x,b:y}};pic();a('i',`up[0]은 한 칸 위, up[1]은 <b>두 칸 위</b>예요. 더 아래에 있는 쪽을 a로 정해요. a는 ${x}, b는 ${y}.`,{dep:[x,y]});for(let k=1;k>=0;k--)while(dep[x]-(1<<k)>=dep[y]){const o=x;seen.push(o);x=U[k][x];pic();a('a',`<b>${k?'두 칸':'한 칸'}</b> 뛰어올라 높이를 맞춰요. ${o}번에서 ${x}번으로 가요.`,{['up['+k+']']:[o]})}if(x!==y){for(let k=1;k>=0;k--)if(U[k][x]!==U[k][y]){const o=[x,y];seen.push(x,y);x=U[k][x];y=U[k][y];pic();a('u',`${k?'두 칸':'한 칸'} 뛰어도 <b>아직 다른 곳</b>이에요. 둘 다 뛰어요. ${x}번과 ${y}번.`,{['up['+k+']']:o})}const o=x;seen.push(x);x=U[0][x];pic(x);a('p',`이제 <b>한 칸 위</b>에서 만나요. ${x}번이에요.`,{'up[0]':[o]})}pic(x);s.print(x);a('o',`최소 공통 조상은 <b>${x}번</b>. 나무가 아주 높아도 몇 번만 뛰면 돼요.`);

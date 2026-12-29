@@ -1,0 +1,54 @@
+NAME: 차례가 뒤바뀐 짝 세기
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int t[7];
+
+void add(int x) {
+    for (; x <= 6; x += x & -x) t[x]++;
+}
+
+int ask(int x) {
+    int r = 0;
+    for (; x > 0; x -= x & -x) r += t[x];
+    return r;
+}
+
+int main() {
+    int a[6] = {4, 1, 3, 6, 2, 5};
+    int ans = 0; @n
+    for (int i = 0; i < 6; i++) {
+        int small = ask(a[i]);
+        ans += i - small; @s
+        add(a[i]); @a
+    }
+    cout << ans; @o
+    return 0;
+}
+=== py
+t = [0] * 7
+
+def add(x):
+    while x <= 6:
+        t[x] += 1
+        x += x & -x
+
+def ask(x):
+    r = 0
+    while x > 0:
+        r += t[x]
+        x -= x & -x
+    return r
+
+a = [4, 1, 3, 6, 2, 5]
+ans = 0 @n
+for i in range(6):
+    small = ask(a[i])
+    ans += i - small @s
+    add(a[i]) @a
+done = True
+print(ans) @o
+=== js
+const v=[4,1,3,6,2,5],t=Array(7).fill(0),a=stl(s,{a:v,t}),X=s.x;let ans=0;const pic=()=>X.top=fensvg(t);pic();s.vars={ans};a('n','큰 수가 앞에 있으면 <b>뒤바뀐 짝</b>이에요. 모두 몇 짝일까요? t에는 지금까지 나온 수를 세어 둬요.');v.forEach((x,i)=>{const sm=v.slice(0,i).filter(y=>y<x).length;ans+=i-sm;X.off={a:v.map((_,j)=>j>i?j:-1)};s.vars={i,small:sm,ans};a('s',`앞에 나온 ${i}개 중에서 ${x}보다 작은 수는 ${sm}개. 그러니 더 큰 수는 <b>${i-sm}개</b>예요. 모두 ${ans}짝.`,{a:[i]});for(let y=x;y<7;y+=y&-y)t[y]++;pic();s.vars={i,ans};a('a',`${iga(x)} 나왔다고 적어요.`,{a:[i]})});X.off={};s.vars={ans};s.print(ans);a('o',`뒤바뀐 짝은 모두 <b>${ans}짝</b>이에요. 옆끼리 바꿔서 정렬하면 꼭 이만큼 바꿔요.`);

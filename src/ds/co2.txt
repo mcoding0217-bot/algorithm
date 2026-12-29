@@ -1,0 +1,46 @@
+NAME: 가장 많이 겹치는 곳
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int main() {
+    int s[4] = {100, 300, 500, 20}, e[4] = {500, 900, 700, 300};
+    vector<int> v;
+    for (int i = 0; i < 4; i++) {
+        v.push_back(s[i]);
+        v.push_back(e[i]);
+    }
+    sort(v.begin(), v.end());
+    v.erase(unique(v.begin(), v.end()), v.end()); @n
+    vector<int> d(v.size(), 0);
+    for (int i = 0; i < 4; i++) {
+        d[lower_bound(v.begin(), v.end(), s[i]) - v.begin()]++;
+        d[lower_bound(v.begin(), v.end(), e[i]) - v.begin()]--; @d
+    }
+    int now = 0, best = 0;
+    for (int i = 0; i < (int)d.size(); i++) {
+        now += d[i];
+        best = max(best, now); @p
+    }
+    cout << best; @o
+    return 0;
+}
+=== py
+from bisect import bisect_left
+s = [100, 300, 500, 20]
+e = [500, 900, 700, 300]
+v = sorted(set(s + e))
+d = [0] * len(v) @n
+for i in range(4):
+    d[bisect_left(v, s[i])] += 1
+    d[bisect_left(v, e[i])] -= 1 @d
+now = best = 0
+for i in range(len(d)):
+    now += d[i]
+    best = max(best, now) @p
+print(best) @o
+=== js
+const S=[100,300,500,20],E=[500,900,700,300],v=[...new Set([...S,...E])].sort((x,y)=>x-y),d=v.map(()=>0),a=stl(s,{v}),X=s.x,sg=S.map((x,i)=>[v.indexOf(x),v.indexOf(E[i])]),pic=(now,at)=>X.top=segsvg(sg,{now,at,lab:v});pic();a('n','선 4개가 있어요. 끝점이 900까지 가지만, 나오는 수는 <b>7개뿐</b>이에요. 번호를 새로 매겨요.'.replace('7개',v.length+'개'));X.c.d=d;S.forEach((x,i)=>{const p=sg[i][0],q=sg[i][1];d[p]++;d[q]--;pic(i);s.vars={i};a('d',`${x}부터 ${E[i]}까지의 선은 새 번호로 <b>${p}번부터 ${q}번까지</b>예요. 시작에 1을 더하고 끝에서 1을 빼요.`,{v:[p,q],d:[p,q]})});let now=0,best=0;d.forEach((x,i)=>{now+=x;best=Math.max(best,now);pic(null,i);s.vars={i,now,best};a('p',`${v[i]}부터는 선이 <b>${now}개</b> 겹쳐요. 지금까지 가장 많은 것은 ${best}개.`,{v:[i],d:[i]})});pic();s.vars={best};s.print(best);a('o',`가장 많이 겹치면 <b>${best}개</b>예요.`);

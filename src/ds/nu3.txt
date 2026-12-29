@@ -1,0 +1,32 @@
+NAME: 소수로 쪼개기
+VIEW: box
+INP: 60
+ASK: 숫자 (2부터 99까지)
+OK: ^([2-9]|[1-9]\d)$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    for (int p = 2; p * p <= n; p++)
+        while (n % p == 0) {
+            cout << p << " ";
+            n /= p; @d
+        }
+    if (n > 1) cout << n; @o
+    return 0;
+}
+=== py
+n = int(input()) @i
+p = 2
+while p * p <= n:
+    while n % p == 0:
+        print(p, end=" ")
+        n //= p @d
+    p += 1
+if n > 1:
+    print(n) @o
+=== js
+let n=+inp;const N=n,L=[],a=stl(s,{'~찾은 소수':L});s.vars={n};a('i',`${eul(n)} 소수들의 곱으로 쪼개요. 작은 수부터 나누어 봐요.`);for(let p=2;p*p<=n;p++)while(n%p===0){const o=n;n/=p;L.push(p);s.vars={p,n};s.print(p+' ');a('d',`${eun(o)} ${ro(p)} 나누어떨어져요. <b>${eul(p).replace(/(\D)$/,'</b>$1')} 적고</b> ${iga(n)} 남아요.`.replace('적고</b>','적고'),{'~찾은 소수':[L.length-1]})}if(n>1){L.push(n);s.vars={n};s.print(n);a('o',`더 나눌 수 없어요. 남은 ${n}도 소수예요. <b>${N} = ${L.join(' × ')}</b>`,{'~찾은 소수':[L.length-1]})}

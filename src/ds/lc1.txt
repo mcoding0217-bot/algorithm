@@ -1,0 +1,40 @@
+NAME: 함께 올라가서 만나기
+VIEW: box
+INP: 9 5
+ASK: 두 칸의 번호 (1부터 9까지)
+OK: ^[1-9] [1-9]$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int p[10] = {0, 0, 1, 1, 2, 2, 3, 3, 4, 4};
+    int dep[10] = {0};
+    for (int i = 2; i <= 9; i++) dep[i] = dep[p[i]] + 1;
+    int a, b;
+    cin >> a >> b; @i
+    while (dep[a] > dep[b]) a = p[a]; @a
+    while (dep[b] > dep[a]) b = p[b]; @b
+    while (a != b) {
+        a = p[a];
+        b = p[b]; @u
+    }
+    cout << a; @o
+    return 0;
+}
+=== py
+p = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]
+dep = [0] * 10
+for i in range(2, 10):
+    dep[i] = dep[p[i]] + 1
+a, b = map(int, input().split()) @i
+while dep[a] > dep[b]:
+    a = p[a] @a
+while dep[b] > dep[a]:
+    b = p[b] @b
+while a != b:
+    a = p[a]
+    b = p[b] @u
+print(a) @o
+=== js
+const p=[0,0,1,1,2,2,3,3,4,4],dep=p.map(()=>0);for(let i=2;i<10;i++)dep[i]=dep[p[i]]+1;let [x,y]=inp.trim().split(/\s+/).map(Number);const A=x,B=y,a=stl(s,{p,dep}),X=s.x,seen=[],pic=c=>{X.top=treesvg({n:9,cur:c,done:[x,y],stack:seen});s.vars={a:x,b:y}};pic();a('i',`${A}번과 ${B}번에서 위로 올라가면 <b>처음 만나는 곳</b>은 어디일까요? 초록색 두 칸이 지금 있는 곳이에요.`,{dep:[x,y]});while(dep[x]>dep[y]){seen.push(x);x=p[x];pic();a('a',`a가 더 아래에 있어요. <b>높이를 맞추려고</b> ${x}번으로 올라가요.`,{p:[seen[seen.length-1]],dep:[x,y]})}while(dep[y]>dep[x]){seen.push(y);y=p[y];pic();a('b',`b가 더 아래에 있어요. <b>높이를 맞추려고</b> ${y}번으로 올라가요.`,{p:[seen[seen.length-1]],dep:[x,y]})}while(x!==y){seen.push(x,y);x=p[x];y=p[y];pic();a('u',`높이가 같으니 <b>함께 한 칸씩</b> 올라가요. ${x}번과 ${y}번이에요.`,{dep:[x,y]})}pic(x);s.print(x);a('o',`<b>${x}번</b>에서 만났어요! 이곳이 최소 공통 조상이에요.`);

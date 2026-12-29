@@ -1,0 +1,40 @@
+NAME: 만들고 합 묻기
+VIEW: box
+INP: 7
+ASK: 몇 번째까지 더할까요? (1부터 8까지)
+OK: ^[1-8]$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[9] = {0, 3, 1, 4, 2, 6, 5, 2, 7};
+    int t[9] = {0}; @n
+    for (int i = 1; i <= 8; i++)
+        for (int x = i; x <= 8; x += x & -x)
+            t[x] += a[i]; @a
+    int k, total = 0;
+    cin >> k; @i
+    while (k > 0) {
+        total += t[k]; @q
+        k -= k & -k; @d
+    }
+    cout << total; @o
+    return 0;
+}
+=== py
+a = [0, 3, 1, 4, 2, 6, 5, 2, 7]
+t = [0] * 9 @n
+for i in range(1, 9):
+    x = i
+    while x <= 8:
+        t[x] += a[i] @a
+        x += x & -x
+k = int(input())
+total = 0 @i
+while k > 0:
+    total += t[k] @q
+    k -= k & -k @d
+print(total) @o
+=== js
+const v=[0,...SEGA],t=Array(9).fill(0),a=stl(s,{a:v,t}),X=s.x,on=[],pic=c=>X.top=fensvg(t,c,on);pic();a('n','t의 칸마다 맡은 구간이 달라요. 그림에서 막대가 <b>맡은 구간</b>이에요. 1번은 한 칸, 2번은 두 칸, 4번은 네 칸, 8번은 여덟 칸을 맡아요.');for(let i=1;i<9;i++)for(let x=i;x<9;x+=x&-x){t[x]+=v[i];pic(x);s.vars={i,x};a('a',`${i}번째 수 ${eul(v[i])} 맡은 칸 <b>t[${x}]</b>에 더해요.`,{a:[i],t:[x]})}let k=+inp,T=0;const K=k;pic();s.vars={k,total:T};a('i',`1번째부터 ${K}번째까지의 합을 구해요.`);while(k){T+=t[k];on.push(k);pic(k);s.vars={k,total:T};a('q',`t[${k}]의 ${eul(t[k])} 더해요. 합은 <b>${T}</b>.`,{t:[k]});const o=k;k-=k&-k;pic();s.vars={k,total:T};a('d',`t[${o}]${/[1378]/.test(o)?'이':'가'} 맡은 ${o-k}칸을 건너뛰어 <b>${k}번</b>으로 가요.${k?'':' 끝!'}`)}s.vars={total:T};s.print(T);a('o',`초록색 막대 <b>${on.length}개</b>만 더해서 ${eul(T)} 구했어요.`);

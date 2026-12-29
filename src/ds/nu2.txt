@@ -1,0 +1,33 @@
+NAME: 최대공약수와 최소공배수
+VIEW: box
+INP: 48 18
+ASK: 두 수 (1부터 99까지)
+OK: ^[1-9]\d? [1-9]\d?$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x, y;
+    cin >> x >> y;
+    int a = x, b = y; @i
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r; @r
+    }
+    cout << a << " "; @g
+    cout << x / a * y; @l
+    return 0;
+}
+=== py
+x, y = map(int, input().split())
+a, b = x, y @i
+while b != 0:
+    r = a % b
+    a = b
+    b = r @r
+print(a, end=" ") @g
+print(x // a * y) @l
+=== js
+const [x,y]=inp.trim().split(/\s+/).map(Number),L=[],a=stl(s,{'~나눗셈':L});let p=x,q=y;s.vars={a:p,b:q};a('i',`${J(x,'과','와')} ${y}를 모두 나누어떨어지게 하는 <b>가장 큰 수</b>를 찾아요.`.replace(/(\d+)를 모두/,(z,v)=>eul(v)+' 모두'));while(q){const r=p%q;L.push(`${p} ÷ ${q}의 나머지 ${r}`);p=q;q=r;s.vars={a:p,b:q};a('r',`나누고 <b>나머지</b>를 구했어요. 이제 ${J(p,'과','와')} ${eul(q)} 봐요.`,{'~나눗셈':[L.length-1]})}s.vars={a:p};s.print(p+' ');a('g',`나머지가 0이 되면 끝이에요. 최대공약수는 <b>${p}</b>.`);s.print(x/p*y);a('l',`두 수를 곱하고 최대공약수로 한 번 나누면 최소공배수예요. ${x} ÷ ${p} × ${y} = <b>${x/p*y}</b>.`);

@@ -1,0 +1,40 @@
+NAME: 한꺼번에 있던 사람은 몇 명?
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <utility>
+#include <vector>
+using namespace std;
+
+int main() {
+    int a[4] = {1, 2, 4, 5}, b[4] = {4, 6, 7, 8};
+    vector<pair<int, int> > v;
+    for (int i = 0; i < 4; i++) {
+        v.push_back(make_pair(a[i], 1));
+        v.push_back(make_pair(b[i], -1));
+    }
+    sort(v.begin(), v.end());
+    int now = 0, best = 0; @n
+    for (int i = 0; i < 8; i++) {
+        now += v[i].second;
+        best = max(best, now); @p
+    }
+    cout << best; @o
+    return 0;
+}
+=== py
+a = [1, 2, 4, 5]
+b = [4, 6, 7, 8]
+v = []
+for i in range(4):
+    v.append((a[i], 1))
+    v.append((b[i], -1))
+v.sort()
+now = best = 0 @n
+for i in range(8):
+    now += v[i][1]
+    best = max(best, now) @p
+print(best) @o
+=== js
+const sg=[[1,4],[2,6],[4,7],[5,8]],v=sg.flatMap(([p,q])=>[[p,1],[q,-1]]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]),a=stl(s,{v}),X=s.x;let now=0,best=0;X.top=segsvg(sg,{});s.vars={now,best};a('n','네 사람이 교실에 있던 시간이에요. 들어온 때는 <b>(시간, 1)</b>, 나간 때는 <b>(시간, -1)</b>로 적고 시간으로 정렬해요.');v.forEach(([t,x],i)=>{now+=x;best=Math.max(best,now);X.top=segsvg(sg,{at:t});s.vars={i,now,best};a('p',`${t}시에 한 명이 ${x>0?'<b>들어와요.</b>':'<b>나가요.</b>'} 지금 ${now}명, 가장 많을 때는 ${best}명.`,{v:[i]})});X.top=segsvg(sg,{});s.vars={best};s.print(best);a('o',`가장 많을 때는 <b>${best}명</b>이었어요. 같은 시간이면 -1이 앞에 오니 나간 사람을 먼저 빼요.`);

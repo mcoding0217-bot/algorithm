@@ -1,5 +1,6 @@
 """자료구조, STL 등 그림 단계가 있는 수업 점검: py src/ds/test.py [수업 이름...]  (g++와 Edge가 있어야 한다)
 C++, 파이썬, 그림의 출력이 같은지, 그림의 단계마다 상자 모습이 파이썬이 실제로 지나간 모습에 차례대로 나오는지 본다"""
+import math
 import concurrent.futures as C, http.server, itertools, json, os, pathlib, random, re, subprocess, sys, tempfile, threading
 sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
 from load import MORE, PAGES, load
@@ -17,7 +18,14 @@ WATCH = {"graph1": ("g", lambda v, n: [r[1:] for r in v[1:]], lambda x: x["mat"]
          "graph3": ("visited", lambda v, n: [i for i, b in enumerate(v) if b], lambda x: sorted(x["done"])), "graph5": ("dist", lambda v, n: v[1:], lambda x: [int(x["tag"][str(i)]) for i in range(1, x["n"] + 1)] if x["tag"] else [])}
 IN["queue4"] = [str(i) for i in range(1, 11)]; IN["stack3"] = ["CODE", "a", "LevelUpX"]
 IN["stack4"] = ["(())()", *("".join(x) for n in range(1, 5) for x in itertools.product("()", repeat=n)), "(((((())))))"[:12]]
-WANT = {"fw1": lambda t: "6 4", "fw2": lambda t: "2", "bf1": lambda t: "0 4 2 4", "bf2": lambda t: "-1" if int(t) < 4 else "2", "fl1": lambda t: "4", "fl2": lambda t: "9",
+SG = [3, 1, 4, 2, 6, 5, 2, 7]
+def lca(t):
+    a, b = map(int, t.split())
+    while a != b: a, b = (a // 2, b) if a > b else (a, b // 2)
+    return str(a)
+WANT = {"nu1": lambda t: "2 3 5 7 11 13 17 19 23 29", "nu2": lambda t: (lambda a, b: f"{math.gcd(a, b)} {a * b // math.gcd(a, b)}")(*map(int, t.split())), "co1": lambda t: "3 0 1 0 2", "co2": lambda t: "2", "sw1": lambda t: "9", "sw2": lambda t: "3",
+        "fe1": lambda t: str(sum(SG[:int(t)])), "fe2": lambda t: "6", "la1": lambda t: "42", "la2": lambda t: (lambda a, b: str(sum(v + 3 for v in SG[a - 1:b])))(*map(int, t.split())), "lc1": lca, "lc2": lca,
+        "fw1": lambda t: "6 4", "fw2": lambda t: "2", "bf1": lambda t: "0 4 2 4", "bf2": lambda t: "-1" if int(t) < 4 else "2", "fl1": lambda t: "4", "fl2": lambda t: "9",
         "pa1": lambda t: str(max(x for x in range(10) if sum(max(0, h - x) for h in (7, 3, 9, 5)) >= int(t))),
         "pa2": lambda t: str(min(max(sum((4, 2, 6, 3, 5)[a:b]) for a, b in zip((0, *c), (*c, 5))) for n in range(int(t)) for c in itertools.combinations(range(1, 5), n))),
         "mo1": lambda t: "5 6 4 4 6 -1", "mo2": lambda t: "10",
@@ -57,6 +65,7 @@ def jpic(k, x):
     return x["m"] if k in ("ms1", "ms2") else sorted(x["s"]) if k == "ms3" else x["b"] if k == "ms4" else 0
 IN["dq1"] = ["level", "abba", "abca", "a", "ab", "aa", "abcdcba", "abcdefgh", "noon"]
 for k in ("trie2", "trie3"): IN[k] = ["do", "car", "ca", "c", "d", "dog", "dogs", "care", "cared", "cat", "x", "card", "dg"]
+IN["nu2"] += ["48 18", "18 48", "17 5", "99 66", "36 36"]
 def moments(k, t, names=()):
     rows = iter(t.split("\n")); g = {"input": lambda: next(rows), "print": lambda *a, **b: None}; tr = []
     def f(fr, e, a):
