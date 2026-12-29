@@ -1,0 +1,41 @@
+NAME: 내 등수를 알 수 있을까?
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int g[5][5] = {{0}};
+    g[1][2] = g[2][3] = g[4][2] = 1; @n
+    for (int k = 1; k <= 4; k++)
+        for (int i = 1; i <= 4; i++)
+            for (int j = 1; j <= 4; j++)
+                if (g[i][k] && g[k][j]) g[i][j] = 1; @u
+    int ans = 0;
+    for (int i = 1; i <= 4; i++) {
+        int cnt = 0;
+        for (int j = 1; j <= 4; j++) cnt += g[i][j] + g[j][i];
+        if (cnt == 3) ans++; @c
+    }
+    cout << ans; @o
+    return 0;
+}
+=== py
+g = [[0] * 5 for i in range(5)]
+g[1][2] = g[2][3] = g[4][2] = 1
+ready = True @n
+for k in range(1, 5):
+    for i in range(1, 5):
+        for j in range(1, 5):
+            if g[i][k] and g[k][j]:
+                g[i][j] = 1 @u
+ans = 0
+for i in range(1, 5):
+    cnt = 0
+    for j in range(1, 5):
+        cnt += g[i][j] + g[j][i]
+    if cnt == 3:
+        ans += 1 @c
+print(ans) @o
+=== js
+const E=[[1,2],[2,3],[4,2]],g=Array.from({length:5},()=>Array(5).fill(0));E.forEach(([a,b])=>g[a][b]=1);const a=stl(s,{g},{g:'grid'}),X=s.x;X.hd={g:1};const pic=k=>X.graph={n:4,dir:1,cur:k,e:E};pic(0);a('n','화살표 1 → 2는 <b>1이 2를 이겼다</b>는 뜻이에요. 1이 2를, 2가 3을 이겼으면 1은 3보다 잘한다고 해요.');for(let k=1;k<5;k++)for(let i=1;i<5;i++)for(let j=1;j<5;j++)if(g[i][k]&&g[k][j]){g[i][j]=1;pic(k);X.hi={g:[i+','+k,k+','+j]};s.vars={k,i,j};a('u',`${iga(i)} ${eul(k)} 이기고 ${iga(k)} ${eul(j)} 이겼으니, <b>${iga(i)} ${j}보다 잘해요.</b>`,{g:[i+','+j]})}X.hi={};let ans=0;for(let i=1;i<5;i++){let cnt=0;for(let j=1;j<5;j++)cnt+=g[i][j]+g[j][i];if(cnt===3){ans++;pic(i);s.vars={i,cnt,ans};a('c',`${eun(i)} 다른 세 명과 모두 견줄 수 있어요. <b>등수를 알아요!</b>`,{g:[1,2,3,4].flatMap(j=>[g[i][j]&&i+','+j,g[j][i]&&j+','+i]).filter(Boolean)})}}pic(0);s.vars={ans};s.print(ans);a('o',`등수를 알 수 있는 사람은 <b>${ans}명</b>이에요. 1과 4는 누가 더 잘하는지 몰라요.`);

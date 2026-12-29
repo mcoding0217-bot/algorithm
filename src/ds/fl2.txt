@@ -1,0 +1,48 @@
+NAME: 미로에서 가장 짧은 길
+VIEW: box
+=== cpp
+#include <iostream>
+#include <queue>
+#include <utility>
+using namespace std;
+
+int main() {
+    int g[4][5] = {{0,1,0,0,0}, {0,0,0,1,0}, {1,1,0,1,0}, {0,0,0,1,0}};
+    int dy[4] = {0, 0, 1, -1}, dx[4] = {1, -1, 0, 0};
+    int d[4][5];
+    for (int i = 0; i < 20; i++) d[i / 5][i % 5] = -1;
+    queue<pair<int, int> > q;
+    d[0][0] = 0;
+    q.push(make_pair(0, 0)); @n
+    while (!q.empty()) {
+        int y = q.front().first, x = q.front().second;
+        q.pop(); @p
+        for (int k = 0; k < 4; k++) {
+            int a = y + dy[k], b = x + dx[k];
+            if (a < 0 || a > 3 || b < 0 || b > 4) continue;
+            if (g[a][b] == 1 || d[a][b] != -1) continue;
+            d[a][b] = d[y][x] + 1;
+            q.push(make_pair(a, b)); @a
+        }
+    }
+    cout << d[3][4]; @o
+    return 0;
+}
+=== py
+from collections import deque
+g = [[0,1,0,0,0], [0,0,0,1,0], [1,1,0,1,0], [0,0,0,1,0]]
+d = [[-1] * 5 for i in range(4)]
+d[0][0] = 0
+q = deque([(0, 0)]) @n
+while q:
+    y, x = q.popleft() @p
+    for a, b in ((y, x + 1), (y, x - 1), (y + 1, x), (y - 1, x)):
+        if a < 0 or a > 3 or b < 0 or b > 4:
+            continue
+        if g[a][b] == 1 or d[a][b] != -1:
+            continue
+        d[a][b] = d[y][x] + 1
+        q.append((a, b)) @a
+print(d[3][4]) @o
+=== js
+const g=[[0,1,0,0,0],[0,0,0,1,0],[1,1,0,1,0],[0,0,0,1,0]],d=g.map(r=>r.map(()=>-1)),q=[[0,0]],a=stl(s,{g,d,q},{g:'grid',d:'grid'}),X=s.x,hi=()=>X.hi={d:d.flatMap((r,y)=>r.map((v,x)=>v>=0?y+','+x:0)).filter(Boolean)};d[0][0]=0;hi();a('n','0은 길, 1은 벽이에요. d는 출발한 곳에서 <b>몇 칸 왔는지</b>예요. -1은 아직 안 간 곳이에요.',{d:['0,0'],q:[0]});while(q.length){const [y,x]=q.shift(),P=[y+','+x];s.vars={y,x};a('p',`큐에서 (${y}, ${x})를 꺼냈어요. 여기까지 <b>${d[y][x]}칸</b> 왔어요.`,{g:P,d:P});for(const [m,n] of [[y,x+1],[y,x-1],[y+1,x],[y-1,x]]){if(m<0||m>3||n<0||n>4||g[m][n]||d[m][n]>=0)continue;d[m][n]=d[y][x]+1;q.push([m,n]);hi();s.vars={y,x,a:m,b:n};a('a',`옆 칸 (${m}, ${n})은 처음 가는 길이에요. <b>${d[m][n]}</b>이라고 적고 큐에 넣어요.`.replace(/<b>(\d+)<\/b>이라고/,(z,v)=>`<b>${v}</b>${/[013678]$/.test(v)?'이라고':'라고'}`),{g:[m+','+n],d:[m+','+n],q:[q.length-1]})}}s.vars={};s.print(d[3][4]);a('o',`오른쪽 아래까지 가장 짧으면 <b>${d[3][4]}칸</b>이에요.`,{d:['3,4']});

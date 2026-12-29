@@ -1,0 +1,52 @@
+NAME: 이어진 땅은 몇 덩어리?
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int g[4][5] = {{1,1,0,0,1}, {0,1,0,1,1}, {0,0,0,0,0}, {1,0,1,1,0}};
+int seen[4][5];
+int dy[4] = {0, 0, 1, -1}, dx[4] = {1, -1, 0, 0};
+
+void fill(int y, int x) {
+    if (y < 0 || y > 3 || x < 0 || x > 4) return;
+    if (g[y][x] == 0 || seen[y][x]) return;
+    seen[y][x] = 1; @v
+    for (int k = 0; k < 4; k++) fill(y + dy[k], x + dx[k]);
+}
+
+int main() {
+    int cnt = 0; @n
+    for (int y = 0; y < 4; y++)
+        for (int x = 0; x < 5; x++)
+            if (g[y][x] == 1 && !seen[y][x]) {
+                cnt++; @c
+                fill(y, x);
+            }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+g = [[1,1,0,0,1], [0,1,0,1,1], [0,0,0,0,0], [1,0,1,1,0]]
+seen = [[0] * 5 for i in range(4)]
+
+def fill(y, x):
+    if y < 0 or y > 3 or x < 0 or x > 4:
+        return
+    if g[y][x] == 0 or seen[y][x]:
+        return
+    seen[y][x] = 1 @v
+    fill(y, x + 1)
+    fill(y, x - 1)
+    fill(y + 1, x)
+    fill(y - 1, x)
+
+cnt = 0 @n
+for y in range(4):
+    for x in range(5):
+        if g[y][x] == 1 and not seen[y][x]:
+            cnt += 1 @c
+            fill(y, x)
+print(cnt) @o
+=== js
+const g=[[1,1,0,0,1],[0,1,0,1,1],[0,0,0,0,0],[1,0,1,1,0]],seen=g.map(r=>r.map(()=>0)),a=stl(s,{g,seen},{g:'grid',seen:'grid'}),X=s.x,hi=()=>X.hi={g:seen.flatMap((r,y)=>r.map((v,x)=>v?y+','+x:0)).filter(Boolean)};let cnt=0;s.vars={cnt};a('n','1은 땅, 0은 물이에요. 위, 아래, 옆으로 이어진 땅은 한 덩어리예요. 모두 몇 덩어리일까요?');const f=(y,x)=>{if(y<0||y>3||x<0||x>4||!g[y][x]||seen[y][x])return;seen[y][x]=1;hi();s.vars={y,x,cnt};a('v',`(${y}, ${x}) 칸에 왔다고 표시해요. 이어서 <b>옆 칸</b>도 가 봐요.`,{g:[y+','+x],seen:[y+','+x]});f(y,x+1);f(y,x-1);f(y+1,x);f(y-1,x)};for(let y=0;y<4;y++)for(let x=0;x<5;x++)if(g[y][x]&&!seen[y][x]){cnt++;s.vars={y,x,cnt};a('c',`(${y}, ${x})에서 <b>새 땅</b>을 찾았어요! ${cnt}번째 덩어리예요.`,{g:[y+','+x]});f(y,x)}s.vars={cnt};s.print(cnt);a('o',`모두 <b>${cnt}덩어리</b>예요.`);

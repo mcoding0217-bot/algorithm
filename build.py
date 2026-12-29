@@ -51,7 +51,9 @@ STLMENU = (("stlvector", "vector"), ("stlpair", "pair"), ("stliter", "반복자"
            ("stlset", "set"), ("stlmap", "map"), ("stlsort", "sort"), ("stlalgo", "algorithm"), ("stlcheck3", "확인문제 3"))
 METHODMENU = (("brute", "완전 탐색"), ("greedy", "그리디"), ("methodcheck1", "확인문제 1"), ("backtrack", "백트래킹"), ("divide", "분할 정복"), ("methodcheck2", "확인문제 2"),
               ("dp", "동적 계획법"), ("prefix", "누적 합"), ("twoptr", "투 포인터"), ("methodcheck3", "확인문제 3"))
-CONTESTMENU = (("dq", "덱"), ("unionfind", "유니온 파인드"), ("contestcheck1", "확인문제 1"), ("mst", "최소 신장 트리"), ("contestcheck2", "확인문제 2"), ("topo", "위상 정렬"), ("contestcheck3", "확인문제 3"), ("dijkstra", "다익스트라"), ("segtree", "세그먼트 트리"), ("trie", "트라이"), ("contestcheck4", "확인문제 4"))
+CONTESTMENU = (("dq", "덱"), ("unionfind", "유니온 파인드"), ("contestcheck1", "확인문제 1"), ("mst", "최소 신장 트리"), ("contestcheck2", "확인문제 2"), ("topo", "위상 정렬"), ("contestcheck3", "확인문제 3"), ("dijkstra", "다익스트라"), ("segtree", "세그먼트 트리"), ("trie", "트라이"), ("contestcheck4", "확인문제 4"), ("floyd", "플로이드 워셜"), ("bellman", "벨만 포드"),
+               ("contestcheck5", "확인문제 5"), ("flood", "격자 탐색"), ("param", "매개 변수 탐색"), ("mono", "모노톤 스택"),
+               ("contestcheck6", "확인문제 6"))
 DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
@@ -268,7 +270,7 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("jb1", "jblog", "jbvar", "jbprompt", "jbif", "jbfor", "jbwhile"), ("jb2", "jbfor2"), ("jb3", "jbarray"), ("jb4", "jbarray2"), ("jb5", "jbstring"), ("jb6", "jbfunction"), ("jb7", "jbrecursion"), ("jb8", "jbobject"), ("jb9", "jbclass"),
           ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6"), ("sort1", "sort"), ("data1", "stack", "queue"), ("data2", "tree", "graph"), ("data3", "pq", "linked"), ("data4", "bsearch", "mapset"),
           ("stl1", "stlvector", "stlpair", "stliter"), ("stl2", "stlstack", "stldeque", "stlpq"), ("stl3", "stlset", "stlmap", "stlsort", "stlalgo"),
-          ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie")): check(*a)
+          ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono")): check(*a)
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
@@ -302,6 +304,7 @@ ABOUT = {"stack": "위로 쌓고, 나중에 넣은 것부터 꺼내요.", "queue
          "brute": "될 수 있는 것을 모두 해 봐요.", "greedy": "지금 가장 좋은 것을 골라요.", "backtrack": "막히면 되돌아가서 다른 길로 가요.", "divide": "반으로 나누어 풀고 답을 모아요.",
          "dp": "푼 답을 공책에 적어 두고 다시 써요.", "prefix": "뺄셈 한 번으로 구간의 합을 구해요.", "twoptr": "두 손가락으로 구간을 늘리고 줄여요.",
          "dq": "앞뒤로 넣고 빼며 창문 안의 가장 큰 수를 찾아요.", "unionfind": "대장을 찾아 같은 편인지 알아봐요.", "mst": "모든 마을을 가장 적은 돈으로 이어요.", "topo": "먼저 할 일과 나중에 할 일의 차례를 정해요.", "dijkstra": "가장 짧은 길을 찾아요.", "segtree": "숫자가 바뀌어도 구간의 합을 금방 구해요.", "trie": "글자를 따라가며 단어를 찾아요.",
+         "floyd": "모든 곳에서 모든 곳까지의 거리표를 만들어요.", "bellman": "0보다 작은 길이 있어도 가장 짧은 길을 찾아요.", "flood": "지도에서 이어진 땅을 세고 미로를 빠져나와요.", "param": "답을 정해 보고 되는지 확인하며 줄여 가요.", "mono": "나보다 큰 첫 번째 수를 빠르게 찾아요.",
          "sort": f"차례대로 줄을 세우는 방법 {len(SORTS)}가지를 움직이는 그림과 C++, 파이썬 코드로 배워요."}
 def dscards(items):
     out, since = "", []

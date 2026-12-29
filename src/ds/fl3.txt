@@ -1,0 +1,49 @@
+NAME: 여러 곳에서 한꺼번에 퍼지기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <queue>
+#include <utility>
+using namespace std;
+
+int main() {
+    int t[3][5] = {{1,0,0,-1,0}, {0,0,-1,0,0}, {0,0,0,0,1}};
+    int dy[4] = {0, 0, 1, -1}, dx[4] = {1, -1, 0, 0};
+    queue<pair<int, int> > q;
+    for (int i = 0; i < 15; i++)
+        if (t[i / 5][i % 5] == 1) q.push(make_pair(i / 5, i % 5)); @n
+    int last = 1;
+    while (!q.empty()) {
+        int y = q.front().first, x = q.front().second;
+        q.pop();
+        last = max(last, t[y][x]); @p
+        for (int k = 0; k < 4; k++) {
+            int a = y + dy[k], b = x + dx[k];
+            if (a < 0 || a > 2 || b < 0 || b > 4) continue;
+            if (t[a][b] != 0) continue;
+            t[a][b] = t[y][x] + 1;
+            q.push(make_pair(a, b)); @a
+        }
+    }
+    cout << last - 1; @o
+    return 0;
+}
+=== py
+from collections import deque
+t = [[1,0,0,-1,0], [0,0,-1,0,0], [0,0,0,0,1]]
+q = deque((y, x) for y in range(3) for x in range(5) if t[y][x] == 1) @n
+last = 1
+while q:
+    y, x = q.popleft()
+    last = max(last, t[y][x]) @p
+    for a, b in ((y, x + 1), (y, x - 1), (y + 1, x), (y - 1, x)):
+        if a < 0 or a > 2 or b < 0 or b > 4:
+            continue
+        if t[a][b] != 0:
+            continue
+        t[a][b] = t[y][x] + 1
+        q.append((a, b)) @a
+print(last - 1) @o
+=== js
+const t=[[1,0,0,-1,0],[0,0,-1,0,0],[0,0,0,0,1]],q=[[0,0],[2,4]],a=stl(s,{t,q},{t:'grid'}),X=s.x,hi=()=>X.hi={t:t.flatMap((r,y)=>r.map((v,x)=>v>0?y+','+x:0)).filter(Boolean)};hi();a('n','1은 익은 토마토, 0은 안 익은 토마토, -1은 빈칸이에요. 익은 토마토는 하루마다 <b>옆의 토마토를 익혀요.</b> 익은 것을 <b>처음부터 모두</b> 큐에 넣어요.',{t:['0,0','2,4'],q:[0,1]});let last=1;while(q.length){const [y,x]=q.shift();last=Math.max(last,t[y][x]);s.vars={y,x,last};a('p',`(${y}, ${x})는 ${t[y][x]===1?'처음부터 익어 있었어요.':`${t[y][x]-1}일째에 익었어요.`}`,{t:[y+','+x]});for(const [m,n] of [[y,x+1],[y,x-1],[y+1,x],[y-1,x]]){if(m<0||m>2||n<0||n>4||t[m][n])continue;t[m][n]=t[y][x]+1;q.push([m,n]);hi();s.vars={y,x,a:m,b:n,last};a('a',`옆의 (${m}, ${n})이 다음 날 익어요. ${eul(t[m][n])} 적어요.`.replace(/(\d)\)이 다음/,(z,v)=>`${v})가 다음`),{t:[m+','+n],q:[q.length-1]})}}s.vars={last};s.print(last-1);a('o',`가장 큰 수가 ${last}, 처음이 1이었으니 모두 익는 데 <b>${last-1}일</b> 걸려요.`);

@@ -11,6 +11,7 @@ PAGES.update({"stlvector": ["vec1", "vec2", "vec3", "vec4"], "stlpair": ["pair1"
 PAGES.update({"brute": ["brute1", "brute2", "brute3"], "greedy": ["greedy1", "greedy2", "greedy3"], "backtrack": ["back1", "back2", "back3"], "divide": ["div1", "div2", "div3"],
               "dp": ["dp1", "dp2", "dp3", "dp4", "dp5"], "prefix": ["pre1", "pre2", "pre3"], "twoptr": ["two1", "two2", "two3"]})
 PAGES.update({"dq": ["dq1", "dq2", "dq3"], "unionfind": ["uf1", "uf2", "uf3"], "mst": ["mst1", "mst2", "mst3", "mst4"], "topo": ["topo1", "topo2", "topo3", "topo4"], "dijkstra": ["dk1", "dk2", "dk3"], "segtree": ["seg1", "seg2", "seg3", "seg4"], "trie": ["trie1", "trie2", "trie3"]})
+PAGES.update({"floyd": ["fw1", "fw2", "fw3"], "bellman": ["bf1", "bf2"], "flood": ["fl1", "fl2", "fl3"], "param": ["pa1", "pa2"], "mono": ["mo1", "mo2"]})
 MORE = [k for k in PAGES if k not in ("stack", "queue", "tree", "graph")]      # 그림 도구 more.js도 쓰는 수업
 ONLY = [k for k in PAGES if k[:3] == "stl"]      # C++만 보여 주는 수업. 파이썬 코드는 점검할 때만 쓴다
 def tags(code):

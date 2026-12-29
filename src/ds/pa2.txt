@@ -1,0 +1,54 @@
+NAME: 똑같이 나누어 읽기
+VIEW: box
+INP: 3
+ASK: 며칠 동안 읽을까요? (1부터 5까지)
+OK: ^[1-5]$
+=== cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int a[5] = {4, 2, 6, 3, 5};
+    int k, lo = 6, hi = 20, ans = 20;
+    cin >> k; @i
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2, days = 1, sum = 0;
+        for (int i = 0; i < 5; i++) {
+            if (sum + a[i] > mid) {
+                days++;
+                sum = 0;
+            }
+            sum += a[i];
+        } @g
+        if (days <= k) {
+            ans = mid;
+            hi = mid - 1; @y
+        } else {
+            lo = mid + 1; @x
+        }
+    }
+    cout << ans; @o
+    return 0;
+}
+=== py
+a = [4, 2, 6, 3, 5]
+k = int(input())
+lo, hi, ans = 6, 20, 20 @i
+while lo <= hi:
+    mid = (lo + hi) // 2
+    days, total = 1, 0
+    for v in a:
+        if total + v > mid:
+            days += 1
+            total = 0
+        total += v
+    done = True @g
+    if days <= k:
+        ans = mid
+        hi = mid - 1 @y
+    else:
+        lo = mid + 1 @x
+print(ans) @o
+=== js
+const v=[4,2,6,3,5],k=+inp,c={a:v},a=stl(s,c);let lo=6,hi=20,ans=20;s.vars={k,lo,hi,ans};a('i',`책 5권을 <b>순서대로</b> ${k}일 동안 읽어요. a는 권마다 걸리는 시간이에요. 하루에 읽는 시간의 <b>가장 큰 값을 가장 작게</b> 하고 싶어요.`);while(lo<=hi){const mid=(lo+hi)>>1,D=[[]];let t=0;for(const x of v){if(t+x>mid){D.push([]);t=0}t+=x;D[D.length-1].push(x)}c['~나누기']=D.map(r=>r.join('+'));s.vars={k,lo,hi,mid,days:D.length,ans};a('g',`하루에 <b>${mid}시간까지만</b> 읽는다면 ${D.length}일 걸려요.`);if(D.length<=k){ans=mid;hi=mid-1;s.vars={k,lo,hi,ans};a('y',`<b>${k}일 안에 돼요!</b> ${eul(ans)} 적어 두고, 더 작게도 될지 봐요.`)}else{lo=mid+1;s.vars={k,lo,hi,ans};a('x',`${k}일을 넘어요. 하루에 읽는 시간을 <b>늘려야 해요.</b>`)}}delete c['~나누기'];s.vars={k,ans};s.print(ans);a('o',`하루에 많아야 <b>${ans}시간</b>이면 돼요.`);

@@ -1,0 +1,44 @@
+NAME: 끝없이 줄어드는 길 찾기
+VIEW: box
+INP: 3
+ASK: 3에서 2로 가는 길의 값 (1부터 9까지)
+OK: ^[1-9]$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int e[3][3] = {{1,2,6}, {2,3,-4}, {3,2,0}};
+    int d[4] = {99, 0, 99, 99};
+    bool loop = false;
+    cin >> e[2][2]; @n
+    for (int r = 1; r <= 3; r++) {
+        for (int i = 0; i < 3; i++) {
+            int a = e[i][0], b = e[i][1], w = e[i][2];
+            if (d[a] != 99 && d[a] + w < d[b]) {
+                d[b] = d[a] + w; @u
+                if (r == 3) loop = true; @c
+            }
+        }
+    }
+    if (loop) cout << -1; @x
+    else cout << d[3]; @o
+    return 0;
+}
+=== py
+e = [[1,2,6], [2,3,-4], [3,2,0]]
+d = [99, 0, 99, 99]
+loop = False
+e[2][2] = int(input()) @n
+for r in range(1, 4):
+    for a, b, w in e:
+        if d[a] != 99 and d[a] + w < d[b]:
+            d[b] = d[a] + w @u
+            if r == 3:
+                loop = True @c
+if loop:
+    print(-1) @x
+else:
+    print(d[3]) @o
+=== js
+const m=+inp,E=[[1,2,6],[2,3,-4],[3,2,m]],d=[99,0,99,99],a=stl(s,{d}),X=s.x,pic=(cur,to)=>X.top=duosvg(d,m,cur,to);pic(0);a('n',`2 → 3 → 2로 한 바퀴 돌면 -4 + ${m} = <b>${m-4}</b>예요. ${m<4?'돌 때마다 줄어드네요!':'돌아도 줄어들지 않아요.'} 점이 3개니까 <b>2번이면 충분</b>한데, 한 번 더 볼 거예요.`);let loop=false;for(let r=1;r<4;r++)for(const [x,y,w] of E)if(d[x]!==99&&d[x]+w<d[y]){d[y]=d[x]+w;pic(y,[x,y]);s.vars={r,a:x,b:y,w};a('u',`${r}번째 보기. ${x} → ${y}로 가면 <b>${d[y]}</b>. 더 짧아서 고쳐요.`,{d:[y]});if(r===3){loop=true;s.vars={r};a('c','<b>한 번 더 봤는데도 줄었어요!</b> 돌수록 줄어드는 길이 있어요.',{d:[y]})}}pic(0);s.vars={};s.print(loop?-1:d[3]);a(loop?'x':'o',loop?'끝없이 줄어드니 가장 짧은 길이 없어요. -1을 출력해요.':`줄어드는 바퀴가 없어요. 3번까지는 <b>${d[3]}</b>.`);

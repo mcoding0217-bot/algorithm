@@ -1,0 +1,42 @@
+NAME: 나무를 가장 높은 곳에서 자르기
+VIEW: box
+INP: 7
+ASK: 필요한 나무의 길이 (1부터 24까지)
+OK: ^([1-9]|1\d|2[0-4])$
+=== cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int h[4] = {7, 3, 9, 5};
+    int m, lo = 0, hi = 9, ans = 0;
+    cin >> m; @i
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2, got = 0;
+        for (int i = 0; i < 4; i++) got += max(0, h[i] - mid); @g
+        if (got >= m) {
+            ans = mid;
+            lo = mid + 1; @y
+        } else {
+            hi = mid - 1; @x
+        }
+    }
+    cout << ans; @o
+    return 0;
+}
+=== py
+h = [7, 3, 9, 5]
+m = int(input())
+lo, hi, ans = 0, 9, 0 @i
+while lo <= hi:
+    mid = (lo + hi) // 2
+    got = sum(max(0, v - mid) for v in h) @g
+    if got >= m:
+        ans = mid
+        lo = mid + 1 @y
+    else:
+        hi = mid - 1 @x
+print(ans) @o
+=== js
+const h=[7,3,9,5],m=+inp,c={h,'~남은 높이':Array.from({length:10},(_,i)=>i)},a=stl(s,c),X=s.x;let lo=0,hi=9,ans=0;const pic=cut=>{X.top=barsvg(h,{cut});X.off={'~남은 높이':c['~남은 높이'].filter(i=>i<lo||i>hi)}};pic();s.vars={m,lo,hi,ans};a('i',`톱의 높이를 정하면 그 위로 나온 부분만 잘려요. 나무가 ${m}만큼 필요해요. 톱을 <b>가장 높이</b> 두면 얼마일까요?`);while(lo<=hi){const mid=(lo+hi)>>1,got=h.reduce((t,v)=>t+Math.max(0,v-mid),0);pic(mid);s.vars={m,lo,hi,mid,got,ans};a('g',`높이 <b>${mid}</b>에서 자르면 ${h.filter(v=>v>mid).map(v=>v-mid).join(' + ')||0}${h.filter(v=>v>mid).length>1?` = <b>${got}</b>`:''}만큼 얻어요.`,{'~남은 높이':[mid]});if(got>=m){ans=mid;lo=mid+1;pic(mid);s.vars={m,lo,hi,ans};a('y',`<b>충분해요!</b> ${eul(ans)} 답으로 적어 두고, 더 높은 곳도 될지 봐요.`)}else{hi=mid-1;pic(mid);s.vars={m,lo,hi,ans};a('x','<b>모자라요.</b> 더 낮은 곳을 봐요.')}}pic(ans);s.vars={m,ans};s.print(ans);a('o',`가장 높은 톱의 높이는 <b>${ans}</b>.`);

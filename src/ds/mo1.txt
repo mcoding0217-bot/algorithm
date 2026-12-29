@@ -1,0 +1,33 @@
+NAME: 나보다 큰 첫 번째 수
+VIEW: box
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int a[6] = {3, 5, 2, 1, 4, 6};
+    int res[6] = {-1, -1, -1, -1, -1, -1};
+    vector<int> st; @n
+    for (int i = 0; i < 6; i++) {
+        while (!st.empty() && a[st.back()] < a[i]) {
+            res[st.back()] = a[i];
+            st.pop_back(); @b
+        }
+        st.push_back(i); @a
+    }
+    for (int i = 0; i < 6; i++) cout << res[i] << " "; @o
+    return 0;
+}
+=== py
+a = [3, 5, 2, 1, 4, 6]
+res = [-1] * 6
+st = [] @n
+for i in range(6):
+    while st and a[st[-1]] < a[i]:
+        res[st[-1]] = a[i]
+        st.pop() @b
+    st.append(i) @a
+print(*res) @o
+=== js
+const v=[3,5,2,1,4,6],res=Array(6).fill(-1),st=[],a=stl(s,{a:v,res,st}),X=s.x,pic=i=>X.top=barsvg(v,{now:i,on:st});pic(-1);a('n','오른쪽을 볼 때 <b>처음 만나는 나보다 큰 수</b>를 찾아요. st에는 아직 답을 못 찾은 <b>칸 번호</b>를 쌓아 둬요.');for(let i=0;i<6;i++){while(st.length&&v[st[st.length-1]]<v[i]){const k=st.pop();res[k]=v[i];pic(i);s.vars={i};a('b',`${i}번 칸의 ${iga(v[i])} ${k}번 칸의 ${v[k]}보다 커요. <b>${k}번의 답은 ${v[i]}!</b> 찾았으니 빼요.`,{a:[i,k],res:[k]})}st.push(i);pic(i);s.vars={i};a('a',`${i}번 칸을 쌓아요. 아래에는 언제나 더 큰 수가 있어요.`,{a:[i],st:[st.length-1]})}pic(-1);s.vars={};s.print(res.join(' '));a('o','끝까지 남은 6은 더 큰 수가 없어서 -1이에요.');

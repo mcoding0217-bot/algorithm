@@ -1,0 +1,59 @@
+NAME: 지나간 길까지 알아내기
+VIEW: box
+INP: 1 4
+ASK: 출발과 도착 (1부터 4까지)
+OK: ^[1-4] [1-4]$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int e[5][3] = {{1,2,2}, {2,3,3}, {3,4,1}, {1,3,9}, {2,4,7}};
+    int d[5][5], nxt[5][5];
+    for (int i = 0; i < 5; i++)
+        for (int j = 0; j < 5; j++) {
+            d[i][j] = (i == j ? 0 : 99);
+            nxt[i][j] = j;
+        }
+    for (int i = 0; i < 5; i++) {
+        int a = e[i][0], b = e[i][1];
+        d[a][b] = d[b][a] = e[i][2];
+    } @n
+    for (int k = 1; k <= 4; k++)
+        for (int i = 1; i <= 4; i++)
+            for (int j = 1; j <= 4; j++)
+                if (d[i][k] + d[k][j] < d[i][j]) {
+                    d[i][j] = d[i][k] + d[k][j];
+                    nxt[i][j] = nxt[i][k]; @u
+                }
+    int x, y;
+    cin >> x >> y;
+    cout << x << " "; @i
+    while (x != y) {
+        x = nxt[x][y];
+        cout << x << " "; @g
+    }
+    return 0;
+}
+=== py
+e = [[1,2,2], [2,3,3], [3,4,1], [1,3,9], [2,4,7]]
+d = [[99] * 5 for i in range(5)]
+nxt = [[0, 1, 2, 3, 4] for i in range(5)]
+for i in range(5):
+    d[i][i] = 0
+for a, b, w in e:
+    d[a][b] = d[b][a] = w
+ready = True @n
+for k in range(1, 5):
+    for i in range(1, 5):
+        for j in range(1, 5):
+            if d[i][k] + d[k][j] < d[i][j]:
+                d[i][j] = d[i][k] + d[k][j]
+                nxt[i][j] = nxt[i][k] @u
+x, y = map(int, input().split())
+print(x, end=" ") @i
+while x != y:
+    x = nxt[x][y]
+    print(x, end=" ") @g
+=== js
+const E=[[1,2,2],[2,3,3],[3,4,1],[1,3,9],[2,4,7]],d=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>i===j?0:99)),nxt=Array.from({length:5},()=>[0,1,2,3,4]);E.forEach(([a,b,w])=>d[a][b]=d[b][a]=w);const a=stl(s,{d,nxt},{d:'grid',nxt:'grid'}),X=s.x,on=[];X.hd={d:1,nxt:1};const pic=k=>X.graph={n:4,cur:k,on:[...on],e:E.map(e=>e.slice(0,2)),w:E.map(e=>e[2])};pic(0);a('n','nxt[i][j]에는 i에서 j로 갈 때 <b>바로 다음에 갈 곳</b>을 적어요. 처음에는 곧바로 j로 간다고 적어요.');for(let k=1;k<5;k++)for(let i=1;i<5;i++)for(let j=1;j<5;j++)if(d[i][k]+d[k][j]<d[i][j]){d[i][j]=d[i][k]+d[k][j];nxt[i][j]=nxt[i][k];pic(k);s.vars={k,i,j};a('u',`${i}번에서 ${j}번은 ${k}번을 거치는 것이 짧아요. 그러니 <b>먼저 ${nxt[i][j]}번으로</b> 가요.`,{d:[i+','+j],nxt:[i+','+j]})}let [x,y]=inp.trim().split(/\s+/).map(Number);const Y=y;pic(x);s.vars={x,y};s.print(x+' ');a('i',`${x}번에서 ${y}번까지 가 봐요.`);while(x!==y){const o=x;x=nxt[x][y];on.push([o,x]);pic(x);s.vars={x,y};s.print(x+' ');a('g',`표에 적힌 대로 <b>${x}번</b>으로 가요.${x===Y?' 도착했어요!':''}`,{nxt:[o+','+y]})}

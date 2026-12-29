@@ -1,0 +1,37 @@
+NAME: 가장 큰 네모 찾기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int main() {
+    int h[7] = {2, 1, 5, 6, 2, 3, 0};
+    vector<int> st;
+    int best = 0; @n
+    for (int i = 0; i < 7; i++) {
+        while (!st.empty() && h[st.back()] >= h[i]) {
+            int k = h[st.back()];
+            st.pop_back();
+            int l = st.empty() ? 0 : st.back() + 1;
+            best = max(best, k * (i - l)); @b
+        }
+        st.push_back(i); @a
+    }
+    cout << best; @o
+    return 0;
+}
+=== py
+h = [2, 1, 5, 6, 2, 3, 0]
+st = []
+best = 0 @n
+for i in range(7):
+    while st and h[st[-1]] >= h[i]:
+        k = h[st.pop()]
+        l = st[-1] + 1 if st else 0
+        best = max(best, k * (i - l)) @b
+    st.append(i) @a
+print(best) @o
+=== js
+const h=[2,1,5,6,2,3,0],st=[],a=stl(s,{h,st}),X=s.x,pic=(i,box)=>X.top=barsvg(h,{now:i,on:st,box});let best=0,B=null;pic(-1);s.vars={best};a('n','막대그래프 안에 들어가는 <b>가장 큰 네모</b>를 찾아요. 맨 뒤의 0은 남은 막대를 모두 꺼내려고 넣었어요.');for(let i=0;i<7;i++){while(st.length&&h[st[st.length-1]]>=h[i]){const k=h[st.pop()],l=st.length?st[st.length-1]+1:0,A=k*(i-l);if(A>best){best=A;B=[l,i-1,k]}pic(i,[l,i-1,k]);s.vars={i,k,l,best};a('b',`높이 ${k}짜리는 여기서 막혀요. ${l}번부터 ${i-1}번까지 뻗어서 ${k} × ${i-l} = <b>${A}</b>. 가장 큰 것은 ${best}.`,{h:[i]})}st.push(i);pic(i);s.vars={i,best};a('a',`${i}번 막대(높이 ${h[i]})를 쌓아요. 아직 더 뻗을 수 있어요.`,{h:[i],st:[st.length-1]})}pic(-1,B);s.vars={best};s.print(best);a('o',`가장 큰 네모의 넓이는 <b>${best}</b>!`);
