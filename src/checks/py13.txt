@@ -1,0 +1,214 @@
+f math 상자를 가져오세요.
+____ math
+print(math.gcd(6, 9))
+> out: 3
+> ans: import
+> why: import는 도구 상자를 가져와요.
+---
+o
+import math
+print(math.gcd(12, 20))
+> ans: 4
+> why: 12와 20을 모두 나누는 가장 큰 수예요.
+---
+o
+import math
+print(math.sqrt(16))
+> ans: 4.0
+> why: 4 × 4 = 16이고, sqrt의 결과는 실수예요.
+---
+o
+import math
+print(math.isqrt(20))
+> ans: 4
+> why: 4 × 4 = 16, 5 × 5 = 25라서 정수로는 4예요.
+---
+o
+import math
+print(math.ceil(2.1))
+> ans: 3
+> why: ceil은 올림이에요.
+---
+o
+import math
+print(math.floor(2.9))
+> ans: 2
+> why: floor는 내림이에요.
+---
+f math 상자에서 gcd만 꺼내 오세요.
+____ math import gcd
+print(gcd(10, 15))
+> out: 5
+> ans: from
+> why: from 상자 import 도구라고 써요.
+---
+e 틀린 줄을 찾으세요. 3이 나와야 해요.
+import math
+a = 9
+print(gcd(a, 6))
+> out: 3
+> ans: 3 ;; print(math.gcd(a, 6))
+> why: import math를 썼으면 앞에 math.을 붙여요.
+---
+e 틀린 줄을 찾으세요. 3이 나와야 해요.
+from math import floor
+x = 2.3
+print(ceil(x))
+> out: 3
+> ans: 1 ;; from math import ceil
+> why: 쓰려는 도구 ceil을 꺼내 와야 해요.
+---
+c random.randint(1, 6)에서 나올 수 있는 수는?
+import random
+print(random.randint(1, 6))
+> opt: 1부터 6까지 ;; 1부터 5까지 ;; 0부터 6까지
+> ans: 1
+> why: 1과 6도 들어가요. 0과 7은 나오지 않아요.
+---
+f 1부터 10까지에서 아무 수나 뽑으세요.
+import random
+n = random.____(1, 10)
+print(1 <= n <= 10)
+> out: True
+> ans: randint
+> why: randint는 정수 하나를 아무거나 뽑아요.
+---
+f 빠른 입력 도구를 넣으세요.
+import sys
+input = sys.____.readline
+print(int(input()) + 1)
+> in: 5
+> out: 6
+> ans: stdin
+> why: stdin은 입력이 들어오는 길이에요.
+---
+c 빠른 입력을 쓰는 까닭은?
+import sys
+input = sys.stdin.readline
+> opt: 출력이 틀려서 ;; 입력이 많을 때 느려서 ;; 글자를 못 받아서
+> ans: 2
+> why: 숫자가 아주 많이 들어올 때 시간을 아껴요.
+---
+e 틀린 줄을 찾으세요. 빠른 입력으로 두 수를 더해요.
+import sys
+input = sys.stdin.readline()
+a, b = map(int, input().split())
+print(a + b)
+> in: 3 4
+> out: 7
+> ans: 2 ;; input = sys.stdin.readline
+> why: 괄호를 쓰면 그 자리에서 읽어 버려요. 괄호 없이 넣어요.
+---
+c sys.stdin.readline이 함께 가져오는 것은?
+s = sys.stdin.readline()
+> opt: 앞줄의 글자 ;; 빈칸 두 개 ;; 줄 끝의 \n
+> ans: 3
+> why: 줄 끝의 엔터까지 가져와요.
+---
+f 줄 끝의 엔터를 떼어 내세요.
+import sys
+s = sys.stdin.readline().____()
+print(len(s))
+> in: cat
+> out: 3
+> ans: strip ;; rstrip
+> why: strip은 양쪽 끝의 빈칸과 엔터를 떼어 내요.
+---
+o
+from math import gcd
+a, b = 8, 12
+print(a // gcd(a, b), b // gcd(a, b))
+> ans: 2 3
+> why: 최대공약수 4로 나누면 2와 3이에요.
+---
+o
+from math import gcd
+print(4 * 6 // gcd(4, 6))
+> ans: 12
+> why: 두 수의 곱을 최대공약수로 나누면 최소공배수예요.
+---
+o
+import math
+n, m = 31, 10
+print(math.ceil(n / m))
+> ans: 4
+> why: 3.1을 올림하면 4예요. 31명이 10명씩 타면 4대가 필요해요.
+---
+c 만들면 안 되는 파일 이름은?
+import random
+> opt: dice.py ;; random.py ;; game1.py
+> ans: 2
+> why: 내 파일을 대신 가져와서 오류가 나요.
+---
+c math.gcd에서 점(.)의 뜻은?
+math.gcd(12, 18)
+> opt: 더하기 ;; 끝 ;; ~의
+> ans: 3
+> why: "math 상자의 gcd"라고 읽어요.
+---
+o
+import math
+r = math.isqrt(49)
+if r * r == 49:
+    print("yes")
+else:
+    print("no")
+> ans: yes
+> why: 7 × 7 = 49라서 딱 떨어져요.
+---
+o
+import math
+r = math.isqrt(50)
+print(50 - r * r)
+> ans: 1
+> why: isqrt(50)은 7이고 50 - 49 = 1이에요.
+---
+f 16의 제곱근을 구하세요.
+import math
+print(math.____(16))
+> out: 4.0
+> ans: sqrt
+> why: sqrt는 두 번 곱해서 그 수가 되는 수예요.
+---
+o
+import sys
+input = sys.stdin.readline
+n = int(input())
+a = list(map(int, input().split()))
+print(n, max(a))
+> in: 3\n4 9 2
+> ans: 3 9
+> why: 쓰는 방법은 원래 input과 똑같아요.
+---
+c import는 보통 어디에 쓸까요?
+import math
+> opt: 맨 위에 한 번 ;; 쓸 때마다 ;; 맨 아래에
+> ans: 1
+> why: 맨 위에 한 번만 쓰면 아래에서 계속 쓸 수 있어요.
+---
+o
+import math as m
+print(m.gcd(9, 6))
+> ans: 3
+> why: as를 쓰면 짧은 이름을 붙일 수 있어요. 그래서 m.gcd예요.
+---
+o
+from math import *
+print(floor(5.5) + ceil(5.5))
+> ans: 11
+> why: 별표(*)는 상자의 도구를 모두 꺼내요. 5 + 6 = 11이에요.
+---
+c import 없이 math.gcd를 쓰면?
+print(math.gcd(4, 6))
+> opt: 2가 나와요 ;; 0이 나와요 ;; 오류가 나요
+> ans: 3
+> why: math가 무엇인지 몰라서 NameError가 나요.
+---
+o
+import math
+g = 0
+for v in [12, 18, 30]:
+    g = math.gcd(g, v)
+print(g)
+> ans: 6
+> why: 하나씩 이어서 구하면 여러 수의 최대공약수를 알 수 있어요.

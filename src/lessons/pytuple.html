@@ -1,0 +1,51 @@
+TITLE: 파이썬 튜플과 집합
+DESC: 파이썬의 튜플로 값을 묶고, 집합(set)으로 같은 것을 하나만 남기는 과정을 보여 줘요.
+LEAD: 튜플은 <b>바꿀 수 없는 묶음</b>, 집합은 <b>같은 것이 하나씩만 있는 주머니</b>예요.
+<pre><code>s = {3, 5, 3, 3}
+print(len(s))</code></pre><p class="lb">화면에는</p><div class="out">2</div>
+<!--body-->
+<section><h2>튜플이 뭐예요?</h2><p>지도에서 자리를 말할 때 (3, 5)처럼 두 수를 <b>한 묶음</b>으로 써요. 파이썬의 튜플도 똑같이 생겼어요. 리스트와 비슷하지만 한 번 만들면 <b>안의 값을 바꿀 수 없어요.</b></p><!--t
+p = (3, 5) :: 소괄호로 묶어요.
+p[0] :: 0번 칸의 값 3이에요. 리스트처럼 번호로 꺼내요.
+x, y = p :: 묶음을 풀어서 x에 3, y에 5를 넣어요.
+a, b = b, a :: a와 b를 <b>서로 바꿔요.</b> 오른쪽에서 묶고 왼쪽에서 풀어요.
+q = [(1, 2), (3, 4)] :: 튜플을 리스트에 여러 개 담을 수 있어요.
+for x, y in q: :: 하나씩 꺼내면서 바로 풀어요.
+--></section>
+<section><h2>집합이 뭐예요?</h2><p>주머니에 스티커를 모으는데, 이미 있는 스티커는 다시 넣지 않아요. 그래서 <b>서로 다른 것이 몇 개</b>인지 바로 알 수 있어요.</p><!--t
+s = {3, 5} :: 중괄호 안에 값을 써요. 키와 값이 짝지어 있으면 딕셔너리, <b>값만</b> 있으면 집합이에요.
+s = set() :: <b>비어 있는</b> 집합이에요. <code>{}</code>는 비어 있는 딕셔너리라서 쓰면 안 돼요.
+s.add(7) :: 7을 넣어요. 벌써 있으면 아무 일도 없어요.
+s.remove(3) :: 3을 빼요. 없는 것을 빼면 오류가 나요.
+5 in s :: 5가 있으면 참이에요. 많이 들어 있어도 <b>아주 빨리</b> 찾아요.
+set(a) :: 리스트 a로 집합을 만들어요. 같은 것이 저절로 없어져요.
+sorted(s) :: 작은 것부터 차례대로 놓은 <b>리스트</b>를 만들어요.
+--></section>
+<section><h2>두 집합을 견주기</h2><p>명령을 골라 보세요. a는 축구를 하는 친구, b는 피아노를 치는 친구의 번호예요.</p>
+<div class="ctl"><label style="width:240px">명령<select id="yo"></select></label></div><pre><code id="yc"></code></pre><div class="st" id="yd" aria-live="polite" style="min-height:0"></div></section>
+<section><h2>담고 꺼내는 과정</h2><p>노란 칸은 방금 바뀐 칸이에요.</p><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>튜플의 값을 바꾸는 것</h3><p><code>p[0] = 9</code>는 오류예요. 바꾸어야 하면 리스트를 쓰거나 새 튜플을 만들어요.</p>
+<h3>집합에서 번호로 꺼내는 것</h3><p>집합에는 <b>순서가 없어요.</b> 그래서 <code>s[0]</code>은 오류예요. 차례대로 보려면 <code>sorted(s)</code>를 써요.</p>
+<h3>집합을 그냥 출력하는 것</h3><p>나오는 차례가 정해져 있지 않아요. 답을 낼 때는 꼭 <code>sorted</code>로 줄을 세워요.</p>
+<h3>값이 하나인 튜플</h3><p><code>(5)</code>는 그냥 5예요. 튜플로 만들려면 <code>(5,)</code>처럼 쉼표를 써요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const A=[1,2,3,5],B=[2,4,5],O={'a & b':['둘 다 있는 것 (교집합)',A.filter(x=>B.includes(x))],'a | b':['하나라도 있는 것 (합집합)',[1,2,3,4,5]],'a - b':['a에만 있는 것 (차집합)',A.filter(x=>!B.includes(x))],'b - a':['b에만 있는 것 (차집합)',B.filter(x=>!A.includes(x))]};
+$('yo').innerHTML=opts(Object.keys(O));const yw=()=>{const k=$('yo').value;$('yc').textContent=`a = {1, 2, 3, 5}\nb = {2, 4, 5}\nprint(sorted(${k}))`;$('yd').innerHTML=`<p>화면에 나오는 것: <b>[${O[k][1].join(', ')}]</b><br>${O[k][0]}예요.</p>`.replace(')예요',')이에요')};$('yo').oninput=yw;yw();
+const NL=t=>t.length>=1&&t.length<=8&&t.every(v=>/^\d{1,2}$/.test(v))?'':'0부터 99까지의 정수를 한 줄에 8개까지 써 주세요.',srt=a=>[...a].sort((x,y)=>x-y);
+tracer('t1',[
+{name:'묶고 풀기',kind:{p:'튜플'},code:'p = (3, 5)\nx, y = p\nprint(x + y)\nx, y = y, x\nprint(x, y)',run(s){
+ s.v.p=[3,5];s.at('p = (','3과 5를 <b>한 묶음</b>으로 만들어요.');s.v.x=3;s.v.y=5;s.at('x, y = p','묶음을 풀어서 앞의 것은 x에, 뒤의 것은 y에 넣어요.');s.out+='8\n';s.at('x + y','3 + 5 = <b>8</b>이에요.');s.v.x=5;s.v.y=3;s.at('x, y = y','오른쪽의 y와 x를 묶어서 왼쪽에 풀어요. <b>서로 바뀌었어요!</b> 다른 상자가 필요 없어요.');s.out+='5 3\n';s.at('print(x, y)','바뀐 값이 나와요. p는 그대로예요.')}},
+{name:'같은 수는 한 번만',kind:{s:'집합'},inp:'5 3 5 8 3',ask:'0부터 99까지의 정수를 한 줄에 8개까지',rows:t=>String(t.length),check:NL,code:'a = list(map(int, input().split()))\ns = set()\nfor v in a:\n    s.add(v)\nprint(len(s))\nprint(sorted(s))',run(s){
+ const a=s.v.a=s.ln().map(Number);s.at('a = list','한 줄에 있는 수를 리스트에 담아요.');s.v.s=[];s.at('s = set','비어 있는 집합을 만들어요.');a.forEach((v,i)=>{s.v.v=v;s.m={a:i};s.at('for v',`${i}번 칸의 <b>${eul(v)}</b> v에 넣어요.`);const h=s.v.s.includes(v);if(!h)s.v.s=srt([...s.v.s,v]);s.at('s.add',h?`${eun(v)} <b>벌써 있어요.</b> 넣어도 그대로예요.`:`${eun(v)} 처음이에요. 집합에 넣어요.`)});s.m={};s.out+=s.v.s.length+'\n';s.at('len(s)',`서로 다른 수는 <b>${s.v.s.length}개</b>예요.`);s.out+=`[${s.v.s.join(', ')}]\n`;s.at('sorted','작은 것부터 줄을 세워서 보여 줘요.')}},
+{name:'처음 다시 나온 수',kind:{seen:'집합'},inp:'4 7 2 7 4',ask:'0부터 99까지의 정수를 한 줄에 8개까지',rows:t=>String(t.length),check:NL,code:'a = list(map(int, input().split()))\nseen = set()\nans = -1\nfor v in a:\n    if v in seen:\n        ans = v\n        break\n    seen.add(v)\nprint(ans)',run(s){
+ const a=s.v.a=s.ln().map(Number);s.at('a = list','한 줄에 있는 수를 리스트에 담아요.');s.v.seen=[];s.at('seen = set','본 것을 적어 둘 집합을 만들어요.');s.v.ans=-1;s.at('ans = -1','다시 나온 수가 없으면 -1을 보여 줄 거예요.');for(let i=0;i<a.length;i++){const v=s.v.v=a[i];s.m={a:i};s.at('for v',`<b>${eul(v)}</b> v에 넣어요.`);const h=s.v.seen.includes(v);s.at('if v',h?`${eun(v)} 벌써 본 수예요! <b class="yes">참</b>`:`${eun(v)} 처음 보는 수예요. <b class="nope">거짓</b>`);if(h){s.v.ans=v;s.at('ans = v','답을 찾았어요.');s.at('break','더 볼 필요가 없으니 끝내요.');break}s.v.seen=srt([...s.v.seen,v]);s.at('seen.add','본 것에 적어 둬요.')}s.m={};s.out+=s.v.ans+'\n';s.at('print',`답은 <b>${s.v.ans}</b>`)}},
+{name:'자리를 여러 개 담기',code:'q = [(1, 5), (4, 2), (3, 3)]\nbest = 0\nfor x, y in q:\n    if x + y > best:\n        best = x + y\nprint(best)',run(s){
+ s.v.q=[[1,5],[4,2],[3,3]];s.at('q = [','튜플 세 개를 리스트에 담아요. 한 줄이 묶음 하나예요.');s.v.best=0;s.at('best = 0','가장 큰 합을 적을 상자를 0으로 시작해요.');for(const [x,y] of s.v.q.map(r=>[...r])){s.v.x=x;s.v.y=y;s.at('for x',`묶음을 꺼내면서 바로 풀어요. x는 <b>${x}</b>, y는 <b>${y}</b>`);const t=x+y,h=t>s.v.best;s.at('if x',`${x} + ${y} = ${t}. ${h?'지금까지 중에서 가장 커요.':'더 크지 않아요.'}`);if(h){s.v.best=t;s.at('best = x','적어 둬요.')}}s.out+=s.v.best+'\n';s.at('print',`가장 큰 합은 <b>${s.v.best}</b>`)}}]);
+quiz([
+['무엇이 출력될까요?','print(len({1, 1, 2, 2, 2}))',['5','2','3'],1,'같은 것은 하나만 남아서 1과 2, 두 개예요.',''],
+['무엇이 출력될까요?','a, b = 3, 8\na, b = b, a\nprint(a)',['3','11','8'],2,'a와 b가 서로 바뀌었어요.',''],
+['비어 있는 집합을 만드는 것은?','s = ____\ns.add(5)',['set()','{}','[]'],0,'{}는 비어 있는 딕셔너리예요.',null],
+['무엇이 출력될까요?','a = {1, 2, 3}\nb = {2, 3, 4}\nprint(sorted(a & b))',['[1, 2, 3, 4]','[2, 3]','[1]'],1,'&는 둘 다 있는 것만 남겨요.',''],
+['오류가 나는 줄은?','p = (4, 6)\nprint(p[1])\np[1] = 9',['1번 줄','2번 줄','3번 줄'],2,'튜플의 값은 바꿀 수 없어요. 꺼내 보는 것은 괜찮아요.',null]],'같은 것이 하나로 합쳐지는지 생각해 보세요.');

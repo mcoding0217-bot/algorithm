@@ -19,4 +19,4 @@ for part in re.split(r'^##### ',T,flags=re.M)[1:]:
     assert '@' not in re.sub(r'<code>.*?</code>','',t),name; assert t.count('<section>')==t.count('</section>'),name
     pathlib.Path(name+'.html').write_text(t+'\n<!--js-->\nquiz('+json.dumps(qs,ensure_ascii=False).replace('</','<\\/')+','+json.dumps(hint,ensure_ascii=False)+');\n',encoding='utf-8',newline='\n'); print(name,[q[3] for q in qs])
 import subprocess,os
-subprocess.run([sys.executable,os.path.join(os.environ['TEMP'],'shuf.py'),'l',*(p.split('\n')[0].strip()+'.html' for p in re.split(r'^##### ',T,flags=re.M)[1:])],check=True)
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'shuffle_answers.py'),'l',*(p.split('\n')[0].strip()+'.html' for p in re.split(r'^##### ',T,flags=re.M)[1:])],check=True)

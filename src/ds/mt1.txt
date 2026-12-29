@@ -1,0 +1,56 @@
+NAME: 일 나누어 주기
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int g[5][4] = {{0, 0, 0, 0}, {0, 1, 1, 0}, {0, 1, 0, 0}, {0, 0, 1, 1}, {0, 0, 0, 1}}; @n
+int m[4];
+bool seen[4];
+
+bool go(int x) {
+    for (int y = 1; y <= 3; y++) {
+        if (g[x][y] == 0 || seen[y]) continue;
+        seen[y] = true; @v
+        if (m[y] == 0 || go(m[y])) {
+            m[y] = x; @y
+            return true;
+        }
+    }
+    return false; @f
+}
+
+int main() {
+    int cnt = 0;
+    for (int x = 1; x <= 4; x++) {
+        for (int y = 1; y <= 3; y++) seen[y] = false; @c
+        if (go(x)) cnt++; @k
+    }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+g = [[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]] @n
+m = [0] * 4
+
+def go(x):
+    for y in range(1, 4):
+        if g[x][y] == 0 or seen[y]:
+            continue
+        seen[y] = True @v
+        if m[y] == 0 or go(m[y]):
+            m[y] = x @y
+            return True
+    return False @f
+
+cnt = 0
+for x in range(1, 5):
+    seen = [False] * 4 @c
+    if go(x):
+        cnt += 1 @k
+print(cnt) @o
+=== js
+const g=[[],[1,2],[1],[2,3],[3]],c={m:[0,0,0,0]},a=stl(s,c,{m:'none'}),X=s.x,m=c.m;let seen=[],cnt=0;const E=g.flatMap((r,x)=>r.map(y=>[x,y])),pic=(x,y)=>X.top=matchsvg(4,3,E,m,x,y,seen);
+pic();a('n','왼쪽은 <b>사람 4명</b>, 오른쪽은 <b>일 3개</b>예요. 선은 할 수 있는 일이에요. 표 g에서 1은 할 수 있다는 뜻이에요. 한 사람이 일 하나, 일 하나에 한 사람! 되도록 많이 짝지어요.');
+const go=x=>{for(const y of g[x]){if(seen[y])continue;seen[y]=1;const o=m[y];pic(x,y);s.vars={x,y};a('v',o?`${x}번 사람이 ${y}번 일을 보니 <b>${o}번 사람이 벌써</b> 하고 있어요. ${o}번 사람에게 다른 일로 옮길 수 있는지 물어봐요.`:`${x}번 사람이 ${y}번 일을 봐요. <b>비어 있어요!</b>`);if(!o||go(o)){m[y]=x;pic(x,y);s.vars={x,y};a('y',`${y}번 일을 <b>${x}번 사람</b>이 맡아요.${o?` ${o}번 사람이 옮겨 준 덕분이에요!`:''}`);return true}}pic(x);s.vars={x};a('f',`${x}번 사람은 볼 수 있는 일을 다 봤지만 <b>자리가 없어요.</b>`);return false};
+for(let x=1;x<5;x++){seen=[];pic(x);s.vars={x};a('c',`<b>${x}번 사람</b>의 차례예요. "물어본 일" 표시를 모두 지우고 새로 시작해요.`);if(go(x)){cnt++;pic();s.vars={x,cnt};a('k',`짝이 <b>${cnt}쌍</b>이 됐어요.`)}}pic();s.vars={cnt};s.print(cnt);a('o',`일이 3개뿐이라 한 사람은 쉬어요. 가장 많은 짝은 <b>${cnt}쌍</b>이에요.`);

@@ -1,0 +1,30 @@
+NAME: 1의 개수 세기
+VIEW: box
+INP: 13
+ASK: 1부터 63까지의 수
+OK: ^([1-9]|[1-5]\d|6[0-3])$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    int cnt = 0;
+    while (n > 0) {
+        if (n & 1) cnt++; @c
+        n = n >> 1; @s
+    }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+n = int(input()) @i
+cnt = 0
+while n > 0:
+    if n & 1: @c
+        cnt += 1
+    n = n >> 1 @s
+print(cnt) @o
+=== js
+let n=+inp,c=0;const a=stl(s,{}),X=s.x,pic=h=>X.top=rowsvg([['n',n]],6,-1,h);pic();s.vars={n};a('i',`${n}의 이진수에는 1이 몇 개 있을까요?`);while(n>0){s.vars={n,cnt:c};pic(0);const b=n&1;a('c',`<code>n &amp; 1</code>은 <b>맨 끝 자리</b>만 봐요. ${b?'1이에요. <b>하나 세요!</b>':'0이에요. 세지 않아요.'}`);c+=b;n>>=1;s.vars={n,cnt:c};pic();a('s','<code>&gt;&gt; 1</code>은 모두 오른쪽으로 <b>한 칸</b> 밀어요. 맨 끝 자리는 떨어져 나가요.')}s.print(c);a('o',`n이 0이 되어 끝났어요. 1은 모두 <b>${c}개</b>였어요.`);

@@ -1,0 +1,292 @@
+f 3만 건너뛰게 하세요.
+for (int i = 1; i <= 5; i++) {
+    if (i == 3) ____;
+    printf("%d ", i);
+}
+> out: 1 2 4 5
+> ans: continue
+> why: continue는 이번 차례만 건너뛰어요.
+---
+o
+for (int i = 1; i <= 6; i++) {
+    if (i % 2 == 0) continue;
+    printf("%d", i);
+}
+> ans: 135
+> why: 짝수는 건너뛰어서 홀수만 나와요.
+---
+o
+for (int i = 1; i <= 6; i++) {
+    if (i == 4) break;
+    printf("%d", i);
+}
+> ans: 123
+> why: i가 4가 되면 반복이 아예 끝나요.
+---
+c 반복을 아예 끝내는 명령은?
+for (int i = 1; i <= 10; i++) {
+    if (i == 5) ____;
+}
+> opt: break ;; default ;; continue
+> ans: 1
+> why: break는 반복 밖으로 나가고, continue는 이번만 건너뛰어요.
+---
+f n의 값을 보고 갈 곳을 고르는 명령을 쓰세요.
+int n = 2;
+____ (n) {
+    case 1: printf("A"); break;
+    case 2: printf("B"); break;
+}
+> out: B
+> ans: switch
+> why: switch는 값에 맞는 case로 바로 가요.
+---
+o
+int n = 3;
+switch (n) {
+    case 1: printf("one"); break;
+    case 3: printf("three"); break;
+    default: printf("no");
+}
+> ans: three
+> why: n이 3이라서 case 3으로 가요.
+---
+o
+int n = 8;
+switch (n) {
+    case 1: printf("one"); break;
+    case 3: printf("three"); break;
+    default: printf("no");
+}
+> ans: no
+> why: 맞는 case가 없으면 default로 가요.
+---
+f 맞는 case가 없을 때 가는 곳을 쓰세요.
+int n = 9;
+switch (n) {
+    case 1: printf("yes"); break;
+    ____: printf("none");
+}
+> out: none
+> ans: default
+> why: default는 if의 else와 같아요.
+---
+o
+int n = 1;
+switch (n) {
+    case 1: printf("A");
+    case 2: printf("B");
+    case 3: printf("C");
+}
+> ans: ABC
+> why: break가 없어서 아래로 계속 흘러가요.
+---
+o
+int n = 2;
+switch (n) {
+    case 1: printf("A");
+    case 2: printf("B");
+    case 3: printf("C"); break;
+    case 4: printf("D");
+}
+> ans: BC
+> why: case 2부터 시작해서 case 3의 break에서 멈춰요.
+---
+e 틀린 줄을 찾으세요. one만 나와야 해요.
+int n = 1;
+switch (n) {
+    case 1: printf("one");
+    case 2: printf("two"); break;
+}
+> out: one
+> ans: 3 ;; case 1: printf("one"); break;
+> why: case 1에 break가 없어서 two까지 나와요.
+---
+o
+int sum = 0;
+for (int i = 1; i <= 5; i++) {
+    if (i == 2) continue;
+    sum = sum + i;
+}
+printf("%d", sum);
+> ans: 13
+> why: 2를 빼고 1 + 3 + 4 + 5 = 13이에요.
+---
+o
+int sum = 0;
+for (int i = 1; i <= 5; i++) {
+    if (i == 4) break;
+    sum = sum + i;
+}
+printf("%d", sum);
+> ans: 6
+> why: 4가 되면 끝나서 1 + 2 + 3 = 6이에요.
+---
+f 0보다 작은 수는 더하지 않고 건너뛰세요.
+int x, sum = 0;
+for (int i = 0; i < 4; i++) {
+    scanf("%d", &x);
+    if (x < 0) ____;
+    sum = sum + x;
+}
+printf("%d", sum);
+> in: 5 -3 2 -1
+> out: 7
+> ans: continue
+> why: 더하는 줄에 가기 전에 continue로 건너뛰어요.
+---
+o
+int x;
+while (1) {
+    scanf("%d", &x);
+    if (x == 0) break;
+    if (x > 9) continue;
+    printf("%d", x);
+}
+> in: 4 15 8 20 0
+> ans: 48
+> why: 15와 20은 9보다 커서 건너뛰고, 0에서 끝나요.
+---
+c 이 코드는 어떻게 될까요?
+int i = 0;
+while (i < 5) {
+    if (i == 2) continue;
+    i++;
+}
+> opt: 2번 돌고 끝나요 ;; 끝나지 않아요 ;; 5번 돌고 끝나요
+> ans: 2
+> why: i가 2가 되면 i++를 하지 못해서 영원히 2예요.
+---
+c switch의 case에 쓸 수 있는 것은?
+switch (n) {
+    case ____: printf("ok");
+}
+> opt: n > 5 ;; 1부터 5 ;; 5
+> ans: 3
+> why: case에는 값 하나만 써요. 범위를 물을 때는 if를 써요.
+---
+o
+char g = 'B';
+switch (g) {
+    case 'A': printf("%d", 100); break;
+    case 'B': printf("%d", 80); break;
+    default: printf("%d", 0);
+}
+> ans: 80
+> why: 글자 하나도 switch로 고를 수 있어요.
+---
+e 틀린 줄을 찾으세요. 기호가 +이면 더해요.
+char op = '+';
+switch (op) {
+    case "+": printf("%d", 3 + 4); break;
+    default: printf("?");
+}
+> out: 7
+> ans: 3 ;; case '+': printf("%d", 3 + 4); break;
+> why: 글자 하나는 작은따옴표로 감싸요.
+---
+o
+int month = 1;
+switch (month) {
+    case 12:
+    case 1:
+    case 2: printf("winter"); break;
+    default: printf("no");
+}
+> ans: winter
+> why: case 1에는 할 일이 없어서 case 2까지 흘러가요.
+---
+f 5의 배수만 건너뛰게 하세요.
+for (int i = 3; i <= 7; i++) {
+    if (i % ____ == 0) continue;
+    printf("%d ", i);
+}
+> out: 3 4 6 7
+> ans: 5
+> why: 5로 나눈 나머지가 0이면 5의 배수예요.
+---
+o
+int cnt = 0;
+for (int i = 1; i <= 10; i++) {
+    if (i % 3 != 0) continue;
+    cnt++;
+}
+printf("%d", cnt);
+> ans: 3
+> why: 3의 배수가 아니면 건너뛰어요. 3, 6, 9로 세 번이에요.
+---
+c switch 안의 break는 무엇을 끝낼까요?
+for (int i = 1; i <= 3; i++) {
+    switch (i) {
+        case 1: break;
+    }
+}
+> opt: 둘 다 ;; switch만 ;; for만
+> ans: 2
+> why: 가장 가까운 switch만 끝내요. for는 계속 돌아요.
+---
+o
+for (int i = 1; i <= 3; i++) {
+    switch (i) {
+        case 2: printf("B"); break;
+        default: printf("x");
+    }
+}
+> ans: xBx
+> why: i가 1과 3일 때는 default, 2일 때는 case 2예요. for는 끝나지 않아요.
+---
+f 20 이하에서 7로 나누어떨어지는 첫 수를 찾으면 끝내세요.
+for (int i = 8; i <= 20; i++) {
+    if (i % 7 == 0) {
+        printf("%d", i);
+        ____;
+    }
+}
+> out: 14
+> ans: break
+> why: 찾았으면 더 볼 필요가 없으니 break로 끝내요.
+---
+o
+for (int i = 5; i >= 1; i--) {
+    if (i == 3) continue;
+    printf("%d", i);
+}
+> ans: 5421
+> why: 거꾸로 세면서 3만 건너뛰어요.
+---
+e 틀린 줄을 찾으세요. 1, 2, 4가 나와야 해요.
+for (int i = 1; i <= 4; i++) {
+    if (i == 3) break;
+    printf("%d", i);
+}
+> out: 124
+> ans: 2 ;; if (i == 3) continue;
+> why: break는 아예 끝내서 4가 나오지 않아요. 3만 건너뛰려면 continue예요.
+---
+c case 뒤에 쓰는 기호는?
+switch (n) {
+    case 1 ____ printf("A"); break;
+}
+> opt: , ;; ; ;; :
+> ans: 3
+> why: case 1: 처럼 콜론을 써요.
+---
+o
+int n = 7;
+switch (n % 3) {
+    case 0: printf("zero"); break;
+    case 1: printf("one"); break;
+    case 2: printf("two"); break;
+}
+> ans: one
+> why: 7을 3으로 나눈 나머지는 1이에요.
+---
+f 2를 골랐을 때 Tue만 나오게 하세요.
+int n = 2;
+switch (n) {
+    case 2: printf("Tue"); ____;
+    default: printf("?");
+}
+> out: Tue
+> ans: break
+> why: break로 switch 밖으로 나가요.

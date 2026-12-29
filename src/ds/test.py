@@ -25,7 +25,13 @@ def lca(t):
     return str(a)
 def pal(t):  # 끼워 넣을 글자 수 = 길이 - 거꾸로 읽어도 같은 가장 긴 부분
     return str(len(t) - max(len(c) for n in range(1, len(t) + 1) for c in itertools.combinations(t, n) if c == c[::-1]))
-WANT = {"bd1": lambda t: "5 yes 1", "bd2": lambda t: "9", "rd1": lambda t: "25", "rd2": pal, "td1": lambda t: "9 5", "td2": lambda t: "21", "km2": lambda t: "2", "cc2": lambda t: "5", "cc3": lambda t: "14.5",
+def pack(t, W, one):  # 가방에 담는 방법을 모두 해 본다
+    k = int(t); return str(max(sum(a * v for a, (w, v) in zip(c, W)) for c in itertools.product(range(2 if one else 5), repeat=len(W)) if sum(a * w for a, (w, v) in zip(c, W)) <= k))
+def lis(t): a = t.split()[1:]; return max(n for n in range(1, len(a) + 1) for c in itertools.combinations(map(int, a), n) if all(x < y for x, y in zip(c, c[1:])))
+def halves(t): return str(len(bin(int(t))) - 3)
+WANT = {"bo1": lambda t: t, "bo2": lambda t: str(int(t) ** 2), "bo3": halves, "kn1": lambda t: pack(t, ((2, 3), (3, 4), (4, 6)), 1), "kn2": lambda t: pack(t, ((3, 4), (4, 6)), 0), "li2": lambda t: str(lis(t)),
+        "bt1": lambda t: (lambda a, b: f"{a & b} {a | b} {a ^ b}")(*map(int, t.split())), "bt2": lambda t: str(bin(int(t)).count("1")), "bt3": lambda t: str(sum(sum(c) == int(t) for n in range(4) for c in itertools.combinations((3, 5, 8), n))), "bt4": lambda t: "6", "mt1": lambda t: "3", "mt2": lambda t: "3",
+        "bd1": lambda t: "5 yes 1", "bd2": lambda t: "9", "rd1": lambda t: "25", "rd2": pal, "td1": lambda t: "9 5", "td2": lambda t: "21", "km2": lambda t: "2", "cc2": lambda t: "5", "cc3": lambda t: "14.5",
         "km1": lambda t: " ".join(str(max(k for k in range(i) if t[:k] == t[i - k:i])) for i in range(1, len(t) + 1)),
         "cc1": lambda t: (lambda x, y: "left" if 2 * y > x + 1 else "right" if 2 * y < x + 1 else "line")(*map(int, t.split())),
         "nu1": lambda t: "2 3 5 7 11 13 17 19 23 29", "nu2": lambda t: (lambda a, b: f"{math.gcd(a, b)} {a * b // math.gcd(a, b)}")(*map(int, t.split())), "co1": lambda t: "3 0 1 0 2", "co2": lambda t: "2", "sw1": lambda t: "9", "sw2": lambda t: "3",

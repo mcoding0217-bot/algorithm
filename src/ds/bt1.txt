@@ -1,0 +1,24 @@
+NAME: 그리고, 또는, 다르면
+VIEW: box
+INP: 12 10
+ASK: 1부터 15까지의 수 두 개
+OK: ^([1-9]|1[0-5]) ([1-9]|1[0-5])$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cin >> a >> b; @i
+    cout << (a & b) << " "; @a
+    cout << (a | b) << " "; @r
+    cout << (a ^ b); @x
+    return 0;
+}
+=== py
+a, b = map(int, input().split()) @i
+print(a & b, end=" ") @a
+print(a | b, end=" ") @r
+print(a ^ b) @x
+=== js
+const [A,B]=inp.split(' ').map(Number),a=stl(s,{}),X=s.x,two=v=>v.toString(2).padStart(4,'0'),pic=(n,r)=>X.top=rowsvg([['a',A],['b',B],...(n?[[n,r]]:[])],4,n?2:-1);s.vars={a:A,b:B};pic();a('i',`두 수를 <b>이진수</b>로 적어 봐요. ${A}의 이진수는 ${two(A)}, ${B}의 이진수는 ${two(B)}.`);pic('&',A&B);s.print((A&B)+' ');a('a',`<code>&amp;</code>(그리고): <b>둘 다 1</b>인 자리만 1이 돼요. ${two(A&B)}, 숫자로는 <b>${A&B}</b>.`);pic('|',A|B);s.print((A|B)+' ');a('r',`<code>|</code>(또는): <b>하나라도 1</b>이면 1이 돼요. ${two(A|B)}, 숫자로는 <b>${A|B}</b>.`);pic('^',A^B);s.print(A^B);a('x',`<code>^</code>(다르면): <b>서로 다른</b> 자리만 1이 돼요. ${two(A^B)}, 숫자로는 <b>${A^B}</b>.`);

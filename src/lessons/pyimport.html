@@ -1,0 +1,49 @@
+TITLE: 파이썬 import와 빠른 입력
+DESC: 파이썬의 import로 math, random, sys 도구를 가져와 쓰고, 입력을 빨리 받는 방법을 알려 줘요.
+LEAD: import는 <b>도구 상자를 가져오는 명령</b>이에요. 다른 사람이 잘 만들어 둔 명령을 가져다 쓸 수 있어요.
+<pre><code>import math
+print(math.gcd(12, 18))</code></pre><p class="lb">화면에는</p><div class="out">6</div>
+<!--body-->
+<section><h2>import가 뭐예요?</h2><p>미술 시간에 가위가 필요하면 가위 상자를 가져와요. 파이썬도 자주 쓰지 않는 도구는 <b>상자에 넣어 두었다가</b>, 필요할 때 가져오게 해요. 이런 상자를 <b>모듈</b>이라고 해요.</p><!--t
+import math :: math 상자를 가져와요. 맨 위에 한 번만 써요.
+math.gcd(12, 18) :: "math 상자의 gcd"라는 뜻이에요. 점(.)은 <b>"~의"</b>라고 읽어요.
+from math import gcd :: gcd 하나만 꺼내 와요. 그다음에는 <code>gcd(12, 18)</code>이라고 짧게 써요.
+--></section>
+<section><h2>자주 쓰는 도구</h2><!--t
+math.gcd(a, b) :: a와 b의 <b>최대공약수</b>예요.
+math.sqrt(x) :: 두 번 곱해서 x가 되는 수(<b>제곱근</b>)예요. 9라면 3.0이에요.
+math.isqrt(n) :: 제곱근에서 소수점 아래를 버린 <b>정수</b>예요. 10이라면 3이에요.
+math.ceil(x) :: 소수를 <b>올림</b>해요. 3.2라면 4예요.
+math.floor(x) :: 소수를 <b>내림</b>해요. 3.8이라면 3이에요.
+random.randint(1, 6) :: 1부터 6까지에서 <b>아무 수나</b> 하나 뽑아요. 주사위예요! <code>import random</code>을 먼저 써요.
+--></section>
+<section><h2>주사위 굴려 보기</h2><p>단추를 누르면 random.randint가 수를 하나 뽑아요. 쓸 때마다 달라져요.</p><pre><code>import random
+print(random.randint(1, 6))</code></pre><div class="btns"><button class="btn" id="ro">실행하기</button></div><div class="out" id="rr"></div></section>
+<section><h2>입력을 빨리 받기</h2><p>대회문제에는 숫자가 10만 개 넘게 들어오기도 해요. <code>input()</code>으로 하나씩 받으면 느려서 <b>시간 초과</b>가 나요. 이럴 때 맨 위에 두 줄만 쓰면 돼요.</p>
+<pre><code>import sys
+input = sys.stdin.readline</code></pre>
+<div class="note"><b>뒤의 코드는 하나도 바꾸지 않아도 돼요.</b><br>input이라는 이름에 <b>더 빠른 도구</b>를 대신 넣은 거예요. <code>int(input())</code>도, <code>input().split()</code>도 그대로 써요.</div>
+<h3>딱 하나 조심할 것</h3><p>빠른 도구는 줄 끝의 <b>엔터(\n)</b>까지 가져와요. 숫자로 바꾸거나 split할 때는 저절로 사라지지만, <b>글자를 받을 때</b>는 <code>input().strip()</code>이라고 써서 떼어 내요.</p></section>
+<section><h2>도구를 쓰는 과정</h2><p>프로그램을 고르고 "다음"을 눌러 보세요.</p><div id="t1"></div></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>상자 이름을 빼먹는 것</h3><p><code>import math</code>를 썼으면 <code>gcd(12, 18)</code>이 아니라 <code>math.gcd(12, 18)</code>이에요.</p>
+<h3>import를 쓰지 않는 것</h3><p>가져오지 않고 쓰면 <b>NameError</b>라는 오류가 나요.</p>
+<h3>내 파일 이름을 math.py나 random.py로 짓는 것</h3><p>파이썬이 진짜 도구 대신 <b>내 파일</b>을 가져와서 오류가 나요. 파일 이름은 다르게 지어요.</p>
+<h3>readline 뒤에 괄호를 쓰는 것</h3><p><code>input = sys.stdin.readline()</code>은 틀려요. 괄호를 쓰면 그 자리에서 한 줄을 읽어 버려요. <b>괄호 없이</b> 도구만 넣어요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+$('ro').onclick=()=>{$('rr').textContent=String(1+Math.floor(Math.random()*6))};$('rr').textContent=' ';
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+tracer('t1',[
+{name:'똑같이 나누어 담기',inp:'12 18',ask:'1부터 999까지의 정수 2개, 한 줄에',check:ints(2,1,999),code:'import math\na, b = map(int, input().split())\ng = math.gcd(a, b)\nprint(g)\nprint(a // g, b // g)',run(s){
+ s.at('import','계산 도구가 든 math 상자를 가져와요.');const [a,b]=s.ln().map(Number);s.v.a=a;s.v.b=b;s.at('map',`사탕 ${a}개, 과자 ${b}개를 남김없이 똑같이 나누어 담을 거예요.`);const g=s.v.g=gcd(a,b);s.at('math.gcd',`봉지는 많아야 몇 개일까요? 최대공약수 <b>${g}</b>, 도구가 한 번에 알려 줘요.`);s.out+=g+'\n';s.at('print(g)',`봉지는 <b>${g}개</b>예요.`);s.out+=a/g+' '+b/g+'\n';s.at('a // g',`봉지마다 사탕 ${a/g}개, 과자 ${b/g}개씩 담아요.`)}},
+{name:'필요한 버스의 수',inp:'100 45',ask:'1부터 999까지의 정수 2개, 한 줄에',check:ints(2,1,999),code:'from math import ceil\nn, m = map(int, input().split())\nbus = ceil(n / m)\nprint(bus)',run(s){
+ s.at('from','math 상자에서 ceil <b>하나만</b> 꺼내 와요.');const [n,m]=s.ln().map(Number);s.v.n=n;s.v.m=m;s.at('map',`사람은 ${n}명, 버스 한 대에 ${m}명이 타요.`);const b=s.v.bus=Math.ceil(n/m);s.at('bus =',`${n} / ${m}${n%m?`의 답은 ${flo(+(n/m).toFixed(3))}${+(n/m).toFixed(3)===n/m?'':'…'}. 남는 사람도 타야 하니까 <b>올림</b>해서 ${b}`:`의 답은 ${flo(b)}. 딱 맞아서 올려도 ${b}`}`);s.out+=b+'\n';s.at('print',`버스는 <b>${b}대</b>가 필요해요.`)}},
+{name:'빠른 입력으로 더하기',inp:'3\n10\n20\n30',ask:'첫 줄에 개수(1부터 6까지), 그다음 줄부터 -999부터 999까지의 정수를 한 줄에 하나씩',rows:t=>t.map(()=>1).join(),check:t=>/^[1-6]$/.test(t[0])&&t.length===+t[0]+1&&t.every(v=>/^-?\d{1,3}$/.test(v))?'':'첫 줄에 개수(1부터 6까지)를 쓰고, 그 개수만큼 한 줄에 하나씩 정수를 써 주세요.',code:'import sys\ninput = sys.stdin.readline\nn = int(input())\ntotal = 0\nfor i in range(n):\n    total = total + int(input())\nprint(total)',run(s){
+ s.at('import sys','입력과 출력을 다루는 sys 상자를 가져와요.');s.at('input = sys','input이라는 이름에 <b>더 빠른 도구</b>를 넣어요. 괄호를 쓰지 않아요.');const n=s.v.n=+s.ln()[0];s.at('n = int',`쓰는 방법은 똑같아요. n은 <b>${n}</b>`);s.v.total=0;s.at('total = 0','더한 값을 넣을 상자를 만들어요.');for(let i=0;i<n;i++){s.v.i=i;s.at('for i',`${i+1}번째 차례예요.`);const x=+s.ln()[0];s.v.total+=x;s.at('total + int',`${eul(x)} 읽어서 더해요. 이제 <b>${s.v.total}</b>`)}s.out+=s.v.total+'\n';s.at('print',`모두 더한 값은 <b>${s.v.total}</b>. 숫자가 10만 개여도 금방 끝나요.`)}}]);
+quiz([
+['무엇이 출력될까요?','import math\nprint(math.gcd(8, 12))',['2','4','24'],1,'8과 12를 모두 나누는 가장 큰 수는 4예요.',''],
+['빈칸에 알맞은 것은?','import math\nprint(____(3.1))',['ceil','math-ceil','math.ceil'],2,'상자 이름과 점을 앞에 써요.',null],
+['무엇이 출력될까요?','from math import floor\nprint(floor(7.9))',['7','8','7.9'],0,'floor는 내림이에요.',''],
+['입력을 빨리 받는 바른 방법은?','import sys\ninput = ____',['sys.stdin.readline()','sys.stdin.readline','sys.input'],1,'괄호 없이 도구만 넣어요.',null],
+['이 코드에서 나올 수 없는 수는?','import random\nprint(random.randint(1, 3))',['1','3','4'],2,'1부터 3까지에서만 뽑아요. 3도 들어가요.',null]],'어느 상자에서 가져온 도구인지 살펴보세요.');

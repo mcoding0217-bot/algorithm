@@ -11,16 +11,21 @@ rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
 TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("algo", "대회문제(KOI)"))
+# 확인문제의 번호를 메뉴 차례대로 붙인다. 주소의 번호(check10)는 만든 차례라서 이름의 번호와 다를 수 있다
+def nums(M):
+    n = 0; out = []
+    for k, v in M: n += v == "확인문제"; out.append((k, f"확인문제 {n}" if v == "확인문제" else v))
+    return tuple(out)
 # C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
-MENU = (("cout", "cout"), ("notepad", "메모장으로 실행"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
-        ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
-        ("string", "string"), ("check5", "확인문제 5"), ("function", "함수"), ("check6", "확인문제 6"), ("recursion", "재귀함수"), ("check7", "확인문제 7"),
-        ("struct", "구조체"), ("check8", "확인문제 8"), ("pointer", "포인터"), ("check9", "확인문제 9"))
+MENU = nums((("cout", "cout"), ("notepad", "메모장으로 실행"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제"), ("type", "변수와 자료형"), ("check10", "확인문제"), ("skip", "continue와 switch"), ("check11", "확인문제"),
+        ("for2", "다중 for"), ("check2", "확인문제"), ("array", "1차원 배열"), ("check3", "확인문제"), ("array2", "2차원 배열"), ("check4", "확인문제"),
+        ("string", "string"), ("check5", "확인문제"), ("function", "함수"), ("check6", "확인문제"), ("recursion", "재귀함수"), ("check7", "확인문제"),
+        ("struct", "구조체"), ("check8", "확인문제"), ("pointer", "포인터"), ("check9", "확인문제")))
 # 파이썬 안의 메뉴. 주소는 C++와 겹치지 않게 py로 시작한다
-PYMENU = (("pyprint", "print"), ("pynotepad", "메모장으로 실행"), ("pyinput", "input"), ("pyif", "if"), ("pyfor", "for"), ("pywhile", "while"), ("pycheck1", "확인문제 1"),
-          ("pyfor2", "다중 for"), ("pycheck2", "확인문제 2"), ("pylist", "리스트"), ("pycheck3", "확인문제 3"), ("pylist2", "2차원 리스트"), ("pycheck4", "확인문제 4"),
-          ("pystring", "문자열"), ("pycheck5", "확인문제 5"), ("pyfunction", "함수"), ("pycheck6", "확인문제 6"), ("pyrecursion", "재귀함수"), ("pycheck7", "확인문제 7"),
-          ("pydict", "딕셔너리"), ("pycheck8", "확인문제 8"), ("pyclass", "클래스"), ("pycheck9", "확인문제 9"))
+PYMENU = nums((("pyprint", "print"), ("pynotepad", "메모장으로 실행"), ("pyinput", "input"), ("pyif", "if"), ("pyfor", "for"), ("pywhile", "while"), ("pycheck1", "확인문제"), ("pyfloat", "실수와 계산"), ("pycheck10", "확인문제"), ("pyskip", "break와 continue"), ("pycheck11", "확인문제"),
+          ("pyfor2", "다중 for"), ("pycheck2", "확인문제"), ("pylist", "리스트"), ("pycheck3", "확인문제"), ("pylist2", "2차원 리스트"), ("pycheck4", "확인문제"),
+          ("pystring", "문자열"), ("pycheck5", "확인문제"), ("pyfunction", "함수"), ("pycheck6", "확인문제"), ("pyrecursion", "재귀함수"), ("pycheck7", "확인문제"),
+          ("pydict", "딕셔너리"), ("pycheck8", "확인문제"), ("pytuple", "튜플과 집합"), ("pycheck12", "확인문제"), ("pyimport", "import와 빠른 입력"), ("pycheck13", "확인문제"), ("pyclass", "클래스"), ("pycheck9", "확인문제")))
 # C언어 안의 메뉴. C++와 순서가 같고, 주소는 c로 시작한다
 CMENU = tuple(("c" + {"cout": "printf", "cin": "scanf"}.get(k, k), {"cout": "printf", "cin": "scanf", "string": "문자열"}.get(k, n)) for k, n in MENU)
 # 파이게임 제로 안의 메뉴. 주소는 pz로 시작한다. 게임 코드는 src/pz/<이름>.txt, 실행기는 src/pz/engine.*
@@ -49,15 +54,15 @@ SORTMENU = (*(("sort" + k, s["NAME"]) for k, s in SORTS.items()), ("sortuse", "s
 # 그림 단계(src/ds)를 쓰는 다른 메뉴들: 주소 -> (메뉴, 이름). 배울 것마다 한 줄 소개는 아래의 ABOUT
 STLMENU = (("stlvector", "vector"), ("stlpair", "pair"), ("stliter", "반복자"), ("stlcheck1", "확인문제 1"), ("stlstack", "stack과 queue"), ("stldeque", "deque"), ("stlpq", "priority_queue"), ("stlcheck2", "확인문제 2"),
            ("stlset", "set"), ("stlmap", "map"), ("stlsort", "sort"), ("stlalgo", "algorithm"), ("stlcheck3", "확인문제 3"))
-METHODMENU = (("brute", "완전 탐색"), ("greedy", "그리디"), ("methodcheck1", "확인문제 1"), ("backtrack", "백트래킹"), ("divide", "분할 정복"), ("methodcheck2", "확인문제 2"),
-              ("dp", "동적 계획법"), ("prefix", "누적 합"), ("twoptr", "투 포인터"), ("methodcheck3", "확인문제 3"))
-CONTESTMENU = (("dq", "덱"), ("unionfind", "유니온 파인드"), ("contestcheck1", "확인문제 1"), ("mst", "최소 신장 트리"), ("contestcheck2", "확인문제 2"), ("topo", "위상 정렬"), ("contestcheck3", "확인문제 3"), ("dijkstra", "다익스트라"), ("segtree", "세그먼트 트리"), ("trie", "트라이"), ("contestcheck4", "확인문제 4"), ("floyd", "플로이드 워셜"), ("bellman", "벨만 포드"),
-               ("contestcheck5", "확인문제 5"), ("flood", "격자 탐색"), ("param", "매개 변수 탐색"), ("mono", "모노톤 스택"),
-               ("contestcheck6", "확인문제 6"), ("number", "소수와 약수"), ("compress", "좌표 압축"), ("sweep", "스위핑"),
-               ("contestcheck7", "확인문제 7"), ("fenwick", "펜윅 트리"), ("lazy", "느린 세그먼트 트리"), ("lca", "최소 공통 조상"),
-               ("contestcheck8", "확인문제 8"), ("bitdp", "비트마스크 DP"), ("rangedp", "구간 DP"), ("treedp", "트리 DP"),
-               ("contestcheck9", "확인문제 9"), ("kmp", "KMP"), ("ccw", "기하"),
-               ("contestcheck10", "확인문제 10"))
+METHODMENU = nums((("bigo", "시간 복잡도"), ("methodcheck4", "확인문제"), ("brute", "완전 탐색"), ("greedy", "그리디"), ("methodcheck1", "확인문제"), ("backtrack", "백트래킹"), ("divide", "분할 정복"), ("methodcheck2", "확인문제"),
+              ("dp", "동적 계획법"), ("prefix", "누적 합"), ("twoptr", "투 포인터"), ("methodcheck3", "확인문제"), ("dp2", "동적 계획법 2"), ("methodcheck5", "확인문제")))
+CONTESTMENU = nums((("dq", "덱"), ("unionfind", "유니온 파인드"), ("contestcheck1", "확인문제"), ("mst", "최소 신장 트리"), ("contestcheck2", "확인문제"), ("topo", "위상 정렬"), ("contestcheck3", "확인문제"), ("dijkstra", "다익스트라"), ("segtree", "세그먼트 트리"), ("trie", "트라이"), ("contestcheck4", "확인문제"), ("floyd", "플로이드 워셜"), ("bellman", "벨만 포드"),
+               ("contestcheck5", "확인문제"), ("flood", "격자 탐색"), ("param", "매개 변수 탐색"), ("mono", "모노톤 스택"),
+               ("contestcheck6", "확인문제"), ("number", "소수와 약수"), ("compress", "좌표 압축"), ("sweep", "스위핑"),
+               ("contestcheck7", "확인문제"), ("fenwick", "펜윅 트리"), ("lazy", "느린 세그먼트 트리"), ("lca", "최소 공통 조상"),
+               ("contestcheck8", "확인문제"), ("bit", "비트 연산"), ("contestcheck11", "확인문제"), ("bitdp", "비트마스크 DP"), ("rangedp", "구간 DP"), ("treedp", "트리 DP"),
+               ("contestcheck9", "확인문제"), ("matching", "이분 매칭"), ("contestcheck12", "확인문제"), ("kmp", "KMP"), ("ccw", "기하"),
+               ("contestcheck10", "확인문제")))
 # 이산수학: 코드 없이 놀이와 한 걸음씩 풀이로 배운다. 놀이와 풀이는 src/math/<이름>.js
 MATHMENU = (("mathpattern", "규칙과 수열"), ("mathlogic", "논리와 추리"), ("mathset", "집합"), ("mathcheck1", "확인문제 1"),
             ("mathcount", "경우의 수"), ("mathperm", "순열과 조합"), ("mathpigeon", "비둘기집 원리"), ("mathcheck2", "확인문제 2"),
@@ -214,10 +219,31 @@ def problems(name):
         L = [(n, t) for k, n, t in PROBLEMS[name] if k == s]
         if L: out += f'<h3>{site}</h3><ul class="pb">' + "".join(f'<li><a href="{url}{n}" target="_blank" rel="noopener"><b>{n}</b> {html.escape(t)}</a></li>' for n, t in L) + "</ul>"
     return out + '<p style="margin:14px 0 0">새 창으로 열려요. 답을 제출하려면 그 사이트에 로그인해요.</p></section>'
+# 대회문제와 수업 잇기: src/algo_lessons.txt. 문제 쪽에는 필요한 수업, 수업 쪽에는 풀 수 있는 대회문제를 보여 준다
+NEED = {int(l.split(" = ")[0]): l.split(" = ")[1].split() for l in rd("algo_lessons.txt").strip().split("\n") if l[0] != "#"}
+for no in NEED:
+    if "long long" in rd(f"{no}.cpp"): NEED[no].insert(sum(k in ("if", "for") for k in NEED[no]), "type")
+KOI = {int(n): (a, b) for n, a, b in re.findall(r'<li><a href="\.\./(\d+)/"><div><h2>(.*?)</h2><p>(.*?)</p>', rd("algo.html"))}
+assert set(NEED) == set(KOI), set(NEED) ^ set(KOI)
+def lessonname(k): return NAMES[k] + (" (C++)" if course(k) == "cpp" else " (파이썬)" if course(k) == "python" else "")
+def needbox(no):
+    chip = lambda k: f'<a href="../{k}/">{lessonname(k)}</a>'
+    return ('<style>.need ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.need a{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--cwbg);color:#0d4d98;text-decoration:none}</style><section class="need"><h2>이 문제에 필요한 수업</h2><p>아직 안 배운 것이 있으면 <b>앞에 있는 것부터</b> 배우고 와요.</p><ul>'
+            + "".join(f"<li>{chip(k)}{' ' + chip('py' + k) if course(k) == 'cpp' and 'py' + k in NAMES else ''}</li>" for k in NEED[no]) + "</ul></section>\n")
+def koi(name, body):
+    k = name[2:] if course(name) == "python" else name[1:] if course(name) == "c" else name
+    L = sorted((len(v), i, no) for i, no in enumerate(KOI) for v in [[x for x in NEED[no] if x != "type" or course(name) != "python"]] if k in v)
+    if not L or course(name) not in ("c", "cpp", "python", "data", "method", "contest") or re.search(r'href="\.\./\d+/"', body): return ""
+    out = '<section><h2>이제 풀 수 있는 대회문제</h2><p>정보올림피아드에 나온 진짜 문제예요. 그림으로 된 풀이가 있으니 막혀도 괜찮아요. <b>쉽게 닿는 것부터</b> 놓았어요.</p><ul style="padding-left:22px">'
+    for _, _, no in L[:8]:
+        more = [NAMES[x] for x in NEED[no] if x != k and (x != "type" or course(name) != "python")]
+        out += f'<li style="margin-bottom:8px"><a href="../{no}/"><b>{KOI[no][0]}</b> {KOI[no][1].split(". ", 1)[1]}</a><br><small>{"함께 필요한 수업: " + ", ".join(more) if more else "이 수업만 배우면 풀 수 있어요."}</small></li>'
+    return out + "</ul>" + (f'<p>모두 {len(L)}문제 가운데 8문제예요. <a href="../algo/">대회문제 모두 보기</a></p>' if len(L) > 8 else "") + "</section>"
 def lesson(name, text=None):
     head = (text or rd(f"lessons/{name}.html")).split("\n", 3)
     hero, rest = head[3].split("<!--body-->"); body, js = rest.split("<!--js-->")
     if name in PROBLEMS: body = body.rstrip() + "\n" + problems(name) + "\n"
+    body = body.rstrip() + "\n" + koi(name, body) + "\n"
     # <!--t 다음 줄부터 "코드 :: 뜻"을 쓰면 표가 된다
     tr = lambda l: "<tr><td class=l><code>%s</code></td><td class=l>%s</td></tr>" % tuple(l.split(" :: "))
     body = re.sub(r"<!--t\n(.*?)\n-->", lambda m: '<div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr>' + "".join(map(tr, m[1].split("\n"))) + "</table></div>", body, flags=re.S)
@@ -239,7 +265,7 @@ def lesson(name, text=None):
         v["JS"] = "runner('t1'," + json.dumps(programs(name), ensure_ascii=False).replace("</", "<\\/") + ");\n" + v["JS"]
     v.update(dict(l.split(": ", 1) for l in head[:3]))
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("lesson.html")), encoding="utf-8", newline="\n")
-for name in ("cout", "notepad", "cin", "if", "for", "while", "for2", "string", "function", "recursion", "struct", "pointer",
+for name in ("cout", "notepad", "cin", "if", "for", "while", "for2", "string", "function", "recursion", "struct", "pointer", "type", "skip", "ctype", "cskip", "pyfloat", "pyskip", "pytuple", "pyimport",
              "pyprint", "pynotepad", "pyinput", "pyif", "pyfor", "pywhile", "pyfor2", "pylist", "pylist2", "pystring", "pyfunction", "pyrecursion", "pydict", "pyclass",
              "cprintf", "cnotepad", "cscanf", "cif", "cfor", "cwhile", "cfor2", "cstring", "cfunction", "crecursion", "cstruct", "cpointer", *(k for k, _ in PZMENU + JSMENU + JBMENU if "check" not in k and k != "jsdict")): lesson(name)
 
@@ -294,16 +320,16 @@ def check(no, *topics):
          "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{t}/">{NAMES[t]}</a>' for t in topics)}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("check.html")), encoding="utf-8", newline="\n")
-for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (4, "array2"), (5, "string"), (6, "function"), (7, "recursion"), (8, "struct"), (9, "pointer"),
-          ("py1", "pyprint", "pyinput", "pyif", "pyfor", "pywhile"), ("py2", "pyfor2"), ("py3", "pylist"), ("py4", "pylist2"), ("py5", "pystring"), ("py6", "pyfunction"), ("py7", "pyrecursion"), ("py8", "pydict"), ("py9", "pyclass"),
-          ("c1", "cprintf", "cscanf", "cif", "cfor", "cwhile"), ("c2", "cfor2"), ("c3", "carray"), ("c4", "carray2"), ("c5", "cstring"), ("c6", "cfunction"), ("c7", "crecursion"), ("c8", "cstruct"), ("c9", "cpointer"),
+for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (4, "array2"), (5, "string"), (6, "function"), (7, "recursion"), (8, "struct"), (9, "pointer"), (10, "type"), (11, "skip"),
+          ("py1", "pyprint", "pyinput", "pyif", "pyfor", "pywhile"), ("py2", "pyfor2"), ("py3", "pylist"), ("py4", "pylist2"), ("py5", "pystring"), ("py6", "pyfunction"), ("py7", "pyrecursion"), ("py8", "pydict"), ("py9", "pyclass"), ("py10", "pyfloat"), ("py11", "pyskip"), ("py12", "pytuple"), ("py13", "pyimport"),
+          ("c1", "cprintf", "cscanf", "cif", "cfor", "cwhile"), ("c2", "cfor2"), ("c3", "carray"), ("c4", "carray2"), ("c5", "cstring"), ("c6", "cfunction"), ("c7", "crecursion"), ("c8", "cstruct"), ("c9", "cpointer"), ("c10", "ctype"), ("c11", "cskip"),
           ("pz1", "pzstart", "pzdraw", "pzactor", "pzupdate"), ("pz2", "pzkey", "pzmouse", "pzhit"), ("pz3", "pzclock", "pzlist", "pzanim", "pzstate"),
           ("pz4", "pzgame1", "pzgame2", "pzgame3", "pzgame4", "pzgame5", "pzgame6"),
           ("js1", "jsstart", "jsvar", "jsif", "jsfor"), ("js2", "jsfunc", "jsarray", "jsdraw"), ("js3", "jsactor", "jsmove", "jskey", "jsmouse", "jshit"), ("js4", "jsclock", "jsmany", "jsanim", "jsstate"),
           ("jb1", "jblog", "jbvar", "jbprompt", "jbif", "jbfor", "jbwhile"), ("jb2", "jbfor2"), ("jb3", "jbarray"), ("jb4", "jbarray2"), ("jb5", "jbstring"), ("jb6", "jbfunction"), ("jb7", "jbrecursion"), ("jb8", "jbobject"), ("jb9", "jbclass"),
           ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6"), ("sort1", "sort"), ("data1", "stack", "queue"), ("data2", "tree", "graph"), ("data3", "pq", "linked"), ("data4", "bsearch", "mapset"),
           ("stl1", "stlvector", "stlpair", "stliter"), ("stl2", "stlstack", "stldeque", "stlpq"), ("stl3", "stlset", "stlmap", "stlsort", "stlalgo"),
-          ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest9", "bitdp", "rangedp", "treedp"), ("contest10", "kmp", "ccw"), ("contest7", "number", "compress", "sweep"), ("contest8", "fenwick", "lazy", "lca"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono"),
+          ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("method4", "bigo"), ("method5", "dp2"), ("contest11", "bit"), ("contest12", "matching"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest9", "bitdp", "rangedp", "treedp"), ("contest10", "kmp", "ccw"), ("contest7", "number", "compress", "sweep"), ("contest8", "fenwick", "lazy", "lca"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono"),
           ("math1", "mathpattern", "mathlogic", "mathset"), ("math2", "mathcount", "mathperm", "mathpigeon"), ("math3", "mathmod", "mathbase", "mathxor"), ("math4", "mathrec", "mathprob"), ("math5", "mathgraph", "mathtree", "mathpath"), ("math6", "mathgame", "mathpuzzle", "mathcode", "mathflow"), ("math7", *MATHS), *((f"math{i}", *MATHS) for i in range(8, 13))): check(*a)
 
 THINKABOUT = {}
@@ -316,9 +342,10 @@ for i, (name, title) in enumerate(THINKMENU, 1):
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
          "for2": "반복 안에서 또 반복하기", "array": "한 줄로 놓인 상자에 저장하기", "array2": "표 모양 상자에 저장하기", "string": "단어와 문장 다루기", "function": "일을 맡아 하는 기계 만들기",
-         "recursion": "자기를 다시 부르는 함수", "struct": "여러 값을 카드 한 장에 묶기", "pointer": "주소를 적어 두고 찾아가기"}
+         "recursion": "자기를 다시 부르는 함수", "struct": "여러 값을 카드 한 장에 묶기", "pointer": "주소를 적어 두고 찾아가기", "type": "담을 것에 맞는 상자 고르기", "skip": "건너뛰기와 여러 갈래에서 고르기"}
 INTRO.update({p + k: v for k, v in INTRO.items() for p in ("py", "c")})
 INTRO.update(cprintf="화면에 출력하기", cscanf="숫자와 글자 입력받기", cstring="글자를 이어 단어와 문장 만들기")
+INTRO.update(pyfloat="소수점이 있는 수 다루기", pyskip="반복을 끝내기와 건너뛰기", pytuple="묶기와 같은 것 없애기", pyimport="도구를 가져와 쓰기")
 INTRO.update(pyprint="화면에 출력하기", pyinput="글자와 숫자 입력받기", pylist="여러 값을 한 줄로 저장하기", pylist2="표 모양으로 저장하기", pystring="단어와 문장 다루기", pydict="이름표를 붙여 저장하기", pyclass="값과 할 일을 하나로 묶기")
 INTRO.update(pzstart="창을 띄우고 위치 읽기", pzdraw="네모, 동그라미, 글자 그리기", pzactor="그림 캐릭터 세우기", pzupdate="저절로 움직이고 튕기기", pzkey="키를 눌러 움직이기", pzmouse="누르고 따라다니기",
              pzhit="닿으면 점수 얻기", pzclock="1초마다, 3초 뒤에 부르기", pzlist="리스트로 한꺼번에 다루기", pzanim="부드러운 움직임과 소리", pzstate="시작 화면과 다시 하기", pzgame1="떨어지는 사과 받기", pzgame2="마우스로 재빨리 잡기",
@@ -353,6 +380,7 @@ ABOUT = {"mathpattern": "되풀이되는 것과 커지는 것을 찾아요.", "m
          "bitdp": "켜고 끈 모습을 숫자 하나로 적어요.", "rangedp": "짧은 구간부터 답을 늘려 가요.", "treedp": "나무의 아래에서 위로 답을 올려요.", "kmp": "긴 글에서 말을 빨리 찾아요.", "ccw": "꺾이는 방향으로 점과 선 문제를 풀어요.",
          "sort": f"차례대로 줄을 세우는 방법 {len(SORTS)}가지를 움직이는 그림과 C++, 파이썬 코드로 배워요."}
 ABOUT.update(THINKABOUT)
+ABOUT.update(bigo="1초 안에 끝나는지 미리 어림해요.", dp2="배낭 문제와 점점 커지는 수를 더 빨리 풀어요.", bit="0과 1을 자리마다 한꺼번에 계산해요.", matching="사람과 일을 가장 많이 짝지어요.")
 def dscards(items):
     out, since = "", []
     for k, n in items:
@@ -373,6 +401,10 @@ for k, (m, n) in DSC.items():
     f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")
     for a, b in (("{{TITLE}}", n), ("{{RANGE}}", INTROS[k][0]), ("왼쪽 위부터 차례대로 배워요. 노란색은 배운 것을 확인하는 문제예요.", INTROS[k][1]), ("{{CARDS}}", dscards(m))): assert a in t, a; t = t.replace(a, b)
     f.write_text(t, encoding="utf-8", newline="\n")
+
+for no in NEED:
+    f = R / str(no) / "index.html"; t = f.read_text(encoding="utf-8"); assert t.count('<section id="s1">') == 1, no
+    f.write_text(t.replace('<section id="s1">', needbox(no) + '<section id="s1">'), encoding="utf-8", newline="\n")
 
 # 브라우저가 예전 페이지를 10분쯤 기억해서 메뉴가 옛날 모습으로 보이는 일을 막는다.
 # 사이트 안의 링크마다 판 번호를 붙이면, 내용을 고칠 때마다 번호가 바뀌어 새 페이지를 받아 온다.

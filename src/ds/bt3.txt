@@ -1,0 +1,36 @@
+NAME: 고르는 방법 모두 보기
+VIEW: box
+INP: 8
+ASK: 만들고 싶은 합 (0부터 16까지)
+OK: ^(\d|1[0-6])$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[3] = {3, 5, 8};
+    int k, cnt = 0;
+    cin >> k; @i
+    for (int s = 0; s < (1 << 3); s++) {
+        int sum = 0;
+        for (int j = 0; j < 3; j++)
+            if (s & (1 << j)) sum += a[j];
+        if (sum == k) cnt++; @c
+    }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+a = [3, 5, 8]
+cnt = 0
+k = int(input()) @i
+for s in range(1 << 3):
+    sum = 0
+    for j in range(3):
+        if s & (1 << j):
+            sum += a[j]
+    if sum == k: @c
+        cnt += 1
+print(cnt) @o
+=== js
+const v=[3,5,8],k=+inp,c={a:v},a=stl(s,c),X=s.x;let n=0;X.top=rowsvg([['s',0]],3);s.vars={k};a('i',`3, 5, 8에서 몇 개를 골라 합이 <b>${k}</b>인 방법은 몇 가지일까요? s의 0번 자리는 3, 1번 자리는 5, 2번 자리는 8을 골랐는지 나타내요.`);for(let t=0;t<8;t++){const on=[0,1,2].filter(j=>t>>j&1),m=on.reduce((q,j)=>q+v[j],0);X.top=rowsvg([['s',t]],3);s.vars={k,s:t,sum:m,cnt:n};a('c',`${on.length?`고른 것은 ${on.map(j=>v[j]).join(', ')}. 합은 <b>${m}</b>.`:'아무것도 고르지 않았어요. 합은 <b>0</b>.'} ${m===k?'<b>찾았어요!</b>':`${k}${/[2459]$/.test(k)?'가':'이'} 아니에요.`}`,{a:on});if(m===k)n++}s.vars={k,cnt:n};s.print(n);a('o',`0부터 7까지 세기만 했는데 고르는 방법 8가지를 모두 봤어요. 답은 <b>${n}가지</b>예요.`);

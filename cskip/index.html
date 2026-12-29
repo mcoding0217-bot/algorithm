@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C언어 continue와 switch - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="C언어의 continue로 이번 차례를 건너뛰고, switch로 여러 갈래를 고르는 과정을 한 단계씩 보여 줘요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bx{display:flex;gap:4px;margin:8px 0 4px;max-width:560px}
+.bx>*{flex:1 1 0;max-width:84px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center}
+.bx b{white-space:nowrap;overflow-wrap:normal;display:flex;align-items:center;justify-content:center;height:58px;border-radius:10px;background:var(--cwbg);font-size:clamp(16px,4.6vw,23px);line-height:1}
+.bx small{display:block;font-size:15px;line-height:1.7;color:var(--sub);white-space:nowrap}
+.bx .has b{background:#c9ecd4}.bx .now b{background:var(--goal)}.bx .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.bx .now small{color:var(--ink);font-weight:700}
+.bx button{cursor:pointer}.bx button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.nm{font-weight:700}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.tr h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}
+.tr .bl{margin-bottom:14px}
+.ln{display:block;min-height:1.6em;margin:0 -8px;padding:0 8px;border-radius:6px}.ln.on{background:var(--goal)}
+.in{font:700 20px/1.7 Consolas,"D2Coding",monospace}.in div+div{margin-top:6px}.in div{display:flex;flex-wrap:wrap;gap:5px}
+.in span{padding:0 9px;border-radius:8px;background:#eef4f8}.in .rd{background:#c9ecd4}.in .now{background:var(--goal)}
+.vars{display:flex;flex-wrap:wrap;gap:8px}.vars span{background:#eef4f8;border-radius:10px;padding:4px 14px}.vars .now{background:var(--goal)}
+.out{min-height:58px;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 20px/1.6 Consolas,"D2Coding",monospace}
+.st{min-height:5.6em;background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.st p{margin:0}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pk button[aria-pressed=true]{background:var(--cw);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}.own label{margin:0;flex:1 1 240px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ctl label{margin:0;width:110px}
+select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:18px 0 8px}.q:first-child{border:0;padding-top:4px}
+.q .btn.ok{background:#bfe6cb;color:var(--ink)}.q .btn.x{background:var(--ccwbg);color:#a32c10}
+.q pre{margin:8px 0}.ex{min-height:1.75em}
+.big{font-size:22px}
+@media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}
+.out{white-space:pre;overflow-x:auto;line-height:1.45}
+.own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
+.vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
+.vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.vb .tg b{box-shadow:0 0 0 4px var(--cw)}
+.lst .bx{margin:4px 0 0}.lst .tgb b{box-shadow:0 0 0 3px var(--cw)}
+.hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.yes{color:#17703a}.nope{color:#a32c10}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=f891c8d9">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=f891c8d9" aria-current="true">C언어</a><a href="../cpp/?v=f891c8d9">C++언어</a><a href="../python/?v=f891c8d9">파이썬</a><a href="../pgzero/?v=f891c8d9">파이게임 제로</a><a href="../javascript/?v=f891c8d9">자바스크립트</a><a href="../jsgame/?v=f891c8d9">자바스크립트 게임</a><a href="../data/?v=f891c8d9">자료구조</a><a href="../stl/?v=f891c8d9">STL</a><a href="../method/?v=f891c8d9">알고리즘</a><a href="../contest/?v=f891c8d9">대회준비반</a><a href="../math/?v=f891c8d9">이산수학</a><a href="../think/?v=f891c8d9">컴퓨터 사고력</a><a href="../algo/?v=f891c8d9">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="C언어 메뉴"><a href="../cprintf/?v=f891c8d9">printf</a><a href="../cnotepad/?v=f891c8d9">메모장으로 실행</a><a href="../cscanf/?v=f891c8d9">scanf</a><a href="../cif/?v=f891c8d9">if</a><a href="../cfor/?v=f891c8d9">for</a><a href="../cwhile/?v=f891c8d9">while</a><a href="../ccheck1/?v=f891c8d9" class=ck>확인문제 1</a><a href="../ctype/?v=f891c8d9">변수와 자료형</a><a href="../ccheck10/?v=f891c8d9" class=ck>확인문제 2</a><a href="../cskip/?v=f891c8d9" aria-current="true">continue와 switch</a><a href="../ccheck11/?v=f891c8d9" class=ck>확인문제 3</a><a href="../cfor2/?v=f891c8d9">다중 for</a><a href="../ccheck2/?v=f891c8d9" class=ck>확인문제 4</a><a href="../carray/?v=f891c8d9">1차원 배열</a><a href="../ccheck3/?v=f891c8d9" class=ck>확인문제 5</a><a href="../carray2/?v=f891c8d9">2차원 배열</a><a href="../ccheck4/?v=f891c8d9" class=ck>확인문제 6</a><a href="../cstring/?v=f891c8d9">문자열</a><a href="../ccheck5/?v=f891c8d9" class=ck>확인문제 7</a><a href="../cfunction/?v=f891c8d9">함수</a><a href="../ccheck6/?v=f891c8d9" class=ck>확인문제 8</a><a href="../crecursion/?v=f891c8d9">재귀함수</a><a href="../ccheck7/?v=f891c8d9" class=ck>확인문제 9</a><a href="../cstruct/?v=f891c8d9">구조체</a><a href="../ccheck8/?v=f891c8d9" class=ck>확인문제 10</a><a href="../cpointer/?v=f891c8d9">포인터</a><a href="../ccheck9/?v=f891c8d9" class=ck>확인문제 11</a></nav>
+<header class="hero"><div><h1>C언어 continue와 switch</h1><p style="margin-top:12px">continue는 <b>"이번은 건너뛰고 다음으로!"</b>, switch는 <b>"번호에 맞는 방으로!"</b>라는 뜻이에요.</p></div>
+<div class="hv"><pre><code>for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue;
+    printf("%d ", i);
+}</code></pre><p class="lb">화면에는</p><div class="out">1 2 4 5</div></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 continue가 뭐예요?</a><a href="#s2">2 break와 견주어 보기</a><a href="#s3">3 switch가 뭐예요?</a><a href="#s4">4 한 줄씩 따라가기</a><a href="#s5">5 break가 없으면 아래로 흘러요</a><a href="#s6">6 틀리기 쉬운 곳</a><a href="#s7">7 퀴즈로 확인해요</a></nav>
+<section id="s1"><h2>1. continue가 뭐예요?</h2><p>줄넘기를 하다가 한 번은 쉬고 다음 줄을 넘는 것과 같아요. <code>continue;</code>를 만나면 <b>아래에 남은 일을 하지 않고</b> 반복의 다음 차례로 가요.</p>
+<div class="note"><b>break와 헷갈리지 마세요.</b><br><code>break</code>는 반복을 <b>아예 끝내고</b> 밖으로 나가요. <code>continue</code>는 <b>이번 한 번만</b> 건너뛰어요.</div></section>
+<section id="s2"><h2>2. break와 견주어 보기</h2><p>명령과 숫자를 골라 보세요. 무엇이 다른가요?</p>
+<div class="ctl"><label style="width:170px">명령<select id="ua"></select></label><label>숫자<select id="ub"></select></label></div>
+<pre><code id="uc"></code></pre><p class="lb" style="margin-top:12px">출력 화면</p><div class="out" id="uo"></div><p id="ut" style="margin-top:12px" aria-live="polite"></p></section>
+<section id="s3"><h2>3. switch가 뭐예요?</h2><p>아파트 승강기에서 3을 누르면 3층으로 바로 가지요. <code>switch</code>도 값을 보고 <b>맞는 case로 바로</b> 가요. "n이 1이면, 2이면, 3이면…"처럼 갈래가 많을 때 깔끔해요.</p>
+<pre><code>switch (n) {
+    case 1: printf("one"); break;
+    case 2: printf("two"); break;
+    default: printf("many");
+}</code></pre><div class="scroll"><table style="margin-top:10px"><tr><th class="l">쓴 것</th><th class="l">뜻</th></tr><tr><td class=l><code>switch (n)</code></td><td class=l>n의 값을 보고 갈 곳을 정해요. n은 <b>정수나 글자 하나(char)</b>여야 해요.</td></tr><tr><td class=l><code>case 1:</code></td><td class=l>n이 1이면 여기로 와요. 끝에 <b>콜론(:)</b>을 써요.</td></tr><tr><td class=l><code>break;</code></td><td class=l>할 일을 마쳤으니 switch <b>밖으로</b> 나가요.</td></tr><tr><td class=l><code>default:</code></td><td class=l>맞는 case가 하나도 없으면 여기로 와요. if의 <code>else</code>와 같아요.</td></tr></table></div></section>
+<section id="s4"><h2>4. 한 줄씩 따라가기</h2><p>프로그램을 고르고 "다음"을 눌러 보세요. "break를 빼먹으면"도 꼭 확인해 봐요.</p><div id="t1"></div></section>
+<section id="s5"><h2>5. break가 없으면 아래로 흘러요</h2><p>case는 <b>들어가는 문</b>일 뿐이에요. break가 없으면 아래 case의 일까지 <b>계속</b> 해 버려요. 이것을 이용해서 여러 값을 한곳에 모으기도 해요.</p>
+<pre><code>switch (month) {
+    case 12:
+    case 1:
+    case 2: printf("winter"); break;
+    default: printf("no");
+}</code></pre><p style="margin-top:8px">12, 1, 2 중에서 무엇이 와도 winter가 나와요.</p></section>
+<section id="s6"><h2>6. 틀리기 쉬운 곳</h2>
+<h3>while에서 바꾸는 줄까지 건너뛰는 것</h3><p>while 안에서 <code>i++;</code>보다 먼저 continue를 만나면 i가 그대로예요. 그러면 <b>끝나지 않아요!</b> for는 괜찮아요. 건너뛰어도 i++를 꼭 하니까요.</p>
+<h3>case에 범위를 쓰는 것</h3><p><code>case n &gt; 10:</code>은 안 돼요. case에는 <b>값 하나</b>만 써요. 범위를 물을 때는 if를 써요.</p>
+<h3>반복 안의 switch에서 break를 쓰는 것</h3><p>switch 안의 break는 <b>switch만</b> 끝내요. 바깥의 반복은 계속 돌아요.</p>
+<h3>글자에 따옴표를 빼먹는 것</h3><p>char를 물어볼 때는 <code>case '+':</code>처럼 작은따옴표로 감싸요.</p></section>
+<section id="s7"><h2>7. 퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../ccheck11/?v=f891c8d9">확인문제 3 풀기</a></div></section>
+</div>
+<script>
+const PY=false,CL=true;
+const $=i=>document.getElementById(i);
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가'),ro=v=>v+(/[036]$/.test(v)?'으로':'로');
+const cp=v=>Array.isArray(v)?v.map(cp):v&&typeof v==='object'?{...v}:v;
+// 파이썬에서는 글자에 따옴표를 붙여 숫자와 구별해요
+const val=x=>PY==='js'?(typeof x==='string'||x&&typeof x==='object'?show(x,1):x):PY&&typeof x==='string'?(x[0]==='\x01'?x.slice(1):`'${x}'`):PY&&typeof x==='boolean'?(x?'True':'False'):x;
+// 파이썬의 실수: 3도 3.0으로 보여 줘요
+// 딱 가운데(0.125)는 파이썬과 C++처럼 짝수 쪽으로 반올림해요
+const fx=(v,n)=>{const m=10**n,x=v*m*2;return Number.isInteger(x)&&x%2?((r=>r%2?r-1:r)(Math.ceil(v*m))/m).toFixed(n):v.toFixed(n)};
+const flo=v=>Number.isInteger(v)?v+'.0':String(v),F=v=>'\x01'+flo(v);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOP=CL?'#include <stdio.h>\n\n':'#include <iostream>\nusing namespace std;\n\n',inMain=c=>TOP+'int main() {\n'+c.trim().split('\n').map(x=>x&&'    '+x).join('\n')+'\n\n    return 0;\n}';
+// 입력 검사: 정수 n개, 저마다 lo부터 hi까지
+const ints=(n,lo,hi)=>t=>t.length===n&&t.every(v=>/^-?\d{1,4}$/.test(v)&&+v>=lo&&+v<=hi)?'':`${lo}부터 ${hi}까지의 정수를 ${n}개 써 주세요.`;
+const PROGS=[];
+// 프로그램을 실행하며 단계를 모아요. p.run(s, 입력)에서 s.at(코드 조각, 설명)을 부르면 한 단계가 돼요
+function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:text.trim()?text.trim().split('\n').map(l=>l.trim().split(/\s+/)):[],t=lines.flat();
+ const s={frames:[{name:'main',v:{}}],out:'',rd:0,li:0,str:null,m:{},
+  // 파이썬의 input(): 한 줄을 통째로 읽어요
+  ln(){const l=lines[this.li++];this.rd+=l.length;return l},get v(){return this.frames[this.frames.length-1].v},
+  read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
+  at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},m:{...this.m},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,cp(v)]))}))})}};
+ p.run(s,t);st.lines=lines;return st}
+function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
+ el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>${PY==='js'?'자바스크립트':PY?'파이썬':CL?'C언어':'C++'} 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl bi"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl bv"><h4>변수 상자</h4><div class="vs"></div></div><div class="bl bs"><h4></h4><div class="bx"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label><span></span><textarea spellcheck="false" autocapitalize="off"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],o=st[k-1];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  // p.addr가 있으면 상자의 주소를 적고, 포인터가 가리키는 상자에 테두리를 그려요
+  const A=p.addr||{},ptr=x=>Object.keys(A).find(k=>A[k]===x),aim=s.frames.flatMap(f=>Object.values(f.v)).map(ptr);
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const p2=x=>ptr(x)?' → '+ptr(x):'',cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''&&!PY?'no':val(p[a])!==val(x)?'now':''}${!dot&&A[a]&&aim.includes(a)?' tg':''}"><b>${x==null?'?':x===''&&!PY?'빈칸':esc(val(x))}</b><small>${dot==='['?`['${esc(a)}']`:dot+a}${p2(x)}${!dot&&A[a]?'<br>'+A[a]:''}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   // 리스트는 번호가 붙은 칸으로 그려요. m은 지금 보고 있는 칸이에요
+   const list=(a,v,q0,m)=>{const kd=(p.kind||{})[a],row=(r,q,h)=>`<div class="bx">${r.map((x,i)=>`<div class="${val(q[i])!==val(x)?'now':'has'}${String(m)===h+i?' tgb':''}"><b>${esc(val(x))}</b>${kd==='집합'?'':`<small>${h?`[${h.slice(0,-1)}]`:''}[${i}]</small>`}</div>`).join('')}</div>`;
+    return `<div class="fr lst" style="margin-top:8px"><p>${a} ${kd||(PY==='js'?'배열':'리스트')}</p>${!v.length?kd==='집합'?'비어 있어요. set()':'비어 있어요. []':Array.isArray(v[0])?v.map((r,i)=>row(r,q0[i]||[],i+',')).join(''):row(v,q0,'')}</div>`};
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>Array.isArray(v)?list(a,v,old[a]||[],s.m[a]):`<div class="fr top" style="margin-top:8px"><p>${a}${p.dict?' 딕셔너리':PY==='js'&&a!=='this'?' 객체':''}</p>${cells(v,old[a]||{},p.dict?'[':'.')}</div>`).join('');
+   return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${PY&&f.name==='main'?'함수 밖':f.name+' 함수'}</p>${box}</div>`:box}).join('');
+  q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
+  q('.out').textContent=s.out||' '};
+ // 파이썬은 input()마다 한 줄을 읽으니 줄을 나눈 모양도 맞아야 해요
+ const rows=t=>{if(!PY||p.line)return '';const n=x=>x.trim().split('\n').map(l=>l.trim().split(/\s+/).length).join(),w=p.rows?p.rows(t.trim().split(/\s+/)):n(p.inp);return n(t)===w?'':'줄을 나눈 모양을 확인해 주세요. '+p.ask};
+ const load=()=>{st=trace(p,text);k=0;q('pre code').innerHTML=p.code.split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  q('.bi').hidden=q('.own').hidden=!p.inp;q('.bv').hidden=!st.some(s=>s.frames.some(f=>Object.keys(f.v).length));el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',progs[b.dataset.k]===p));draw()};
+ const pick=x=>{p=x;text=p.inp||'';q('.err').textContent='';q('.own textarea').value=text;q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');load()};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>pick(progs[b.dataset.k]));
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.replace(/\s+$/,''),er=p.check(p.line?[t]:t.trim()?t.trim().split(/\s+/):[])||rows(t);q('.err').textContent=er;if(er)return;text=t;load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=p.code+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ pick(p)}
+// 퀴즈: [질문, 코드, 보기, 정답 번호, 설명, 점검용 입력(null이면 자동 점검 안 함)]
+let QUIZ=[];
+function quiz(Q,hint){QUIZ=Q;let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+ Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${esc(x)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. '+hint}});$('quiz').append(d)});score()}
+const opts=(a,d)=>a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
+$('ua').innerHTML=opts(['continue;','break;']);$('ub').innerHTML=opts([1,2,3,4,5,6,9],3);
+const uw=()=>{const c=$('ua').value,k=+$('ub').value,l=[];for(let i=1;i<=6;i++){if(i===k){if(c==='break;')break;continue}l.push(i)}
+ $('uc').textContent=`for (int i = 1; i <= 6; i++) {\n    if (i == ${k}) ${c}\n    printf("%d ", i);\n}`;$('uo').textContent=l.join(' ')||' ';$('ut').innerHTML=k===9?'i가 9가 되는 일이 없어서 둘 다 똑같이 모두 나와요.':c==='break;'?`i가 ${iga(k)} 되면 반복이 <b class="nope">끝나요.</b> 뒤의 숫자도 나오지 않아요.`:`${k}만 <b class="yes">건너뛰고</b> 다음 숫자부터 다시 나와요.`};$('ua').onchange=$('ub').onchange=uw;uw();
+const rd=(s,x)=>{s.v[x]=s.read();s.at('scanf',`입력에서 <b>${eul(s.v[x])}</b> 읽어서 ${x}에 넣어요.`);return s.v[x]},T='<b class="yes">참</b>',N='<b class="nope">거짓</b>';
+const DAY=['','Mon','Tue','Wed'];
+tracer('t1',[
+{name:'3의 배수 건너뛰기',inp:'7',ask:'1부터 12까지의 정수 1개',check:ints(1,1,12),code:inMain('int n;\nscanf("%d", &n);\nfor (int i = 1; i <= n; i++) {\n    if (i % 3 == 0) continue;\n    printf("%d ", i);\n}\nprintf("end");'),run(s){
+ s.v.n=null;s.at('int n','정수 상자 n을 만들어요.');const n=rd(s,'n');let i=1;
+ for(;;){s.v.i=i;s.at('for',i<=n?`i는 ${i}. ${n} 이하라서 안으로 들어가요.`:`i가 ${iga(i)} 됐어요. ${n}보다 커서 반복을 끝내요.`);if(i>n)break;if(i%3===0)s.at('continue',`${eun(i)} 3의 배수예요. <b>continue!</b> 출력하지 않고 바로 다음 차례로 가요.`);else{s.at('continue',`${eun(i)} 3의 배수가 아니에요. 아래로 내려가요.`);s.out+=i+' ';s.at('", i)',`<b>${eul(i)}</b> 출력해요.`)}i++}
+ delete s.v.i;s.out+='end';s.at('end','반복이 끝난 다음 줄이에요.')}},
+{name:'빼고 더하기',inp:'5 -2 8 -1 0',ask:'0이 아닌 정수를 7개까지 쓰고 맨 끝에 0',check:t=>t.length>=1&&t.length<=8&&t.every(v=>/^-?\d{1,3}$/.test(v))&&t.findIndex(v=>+v===0)===t.length-1?'':'0이 아닌 정수를 7개까지 쓰고, 맨 끝에 0을 하나 써 주세요.',code:inMain('int x, sum = 0;\nwhile (1) {\n    scanf("%d", &x);\n    if (x == 0) break;\n    if (x < 0) continue;\n    sum = sum + x;\n}\nprintf("%d", sum);'),run(s){
+ s.v.x=null;s.v.sum=0;s.at('int x','0보다 큰 수만 골라서 더할 거예요.');let t=0;for(;;){s.at('while','1은 언제나 참이라서 안으로 들어가요.');const x=rd(s,'x');if(x===0){s.at('break','x가 0이에요. <b>break!</b> 반복을 아예 끝내요.');break}s.at('break','x가 0이 아니에요. 다음 줄로 가요.');if(x<0){s.at('continue',`${eun(x)} 0보다 작아요. <b>continue!</b> 더하지 않고 while로 돌아가요.`);continue}s.at('continue',`${eun(x)} 0보다 작지 않아요. 아래로 내려가요.`);t+=x;s.v.sum=t;s.at('sum + x',`sum에 더해요. 이제 <b>${t}</b>`)}
+ s.out+=t;s.at('printf',`모두 더한 <b>${eul(t)}</b> 출력해요.`)}},
+{name:'번호로 고르기',inp:'2',ask:'0부터 9까지의 정수 1개',check:ints(1,0,9),code:inMain('int n;\nscanf("%d", &n);\nswitch (n) {\n    case 1:\n        printf("Mon");\n        break;\n    case 2:\n        printf("Tue");\n        break;\n    case 3:\n        printf("Wed");\n        break;\n    default:\n        printf("?");\n}\nprintf(" end");'),run(s){
+ s.v.n=null;s.at('int n','정수 상자 n을 만들어요.');const n=rd(s,'n');s.at('switch',`n은 ${n}. 맞는 case를 찾아요.`);if(n>=1&&n<=3){s.at(`case ${n}:`,`<b>case ${n}</b>! 다른 case는 보지 않고 바로 왔어요.`);s.out+=DAY[n];s.at(`"${DAY[n]}"`,`${DAY[n]} 출력!`);s.at('break','<b>break</b>를 만나서 switch 밖으로 나가요.',n-1)}else{s.at('default',`${n}에 맞는 case가 없어요. <b>default</b>로 가요.`);s.out+='?';s.at('"?"','?를 출력해요.')}s.out+=' end';s.at('" end"','switch 밖의 다음 줄이에요.')}},
+{name:'break를 빼먹으면',inp:'1',ask:'0부터 9까지의 정수 1개',check:ints(1,0,9),code:inMain('int n;\nscanf("%d", &n);\nswitch (n) {\n    case 1: printf("one ");\n    case 2: printf("two ");\n    default: printf("many");\n}'),run(s){
+ s.v.n=null;s.at('int n','정수 상자 n을 만들어요.');const n=rd(s,'n');s.at('switch',`n은 ${n}. 맞는 case를 찾아요.`);if(n===1){s.out+='one ';s.at('case 1','case 1로 왔어요. one을 출력해요. 그런데 <b class="nope">break가 없어요!</b>')}if(n===1||n===2){s.out+='two ';s.at('case 2',n===1?'멈추지 못하고 <b>아래로 흘러</b> 내려왔어요. two까지 출력해요.':'case 2로 왔어요. two를 출력해요. 여기에도 break가 없어요.')}s.out+='many';s.at('default',n===1||n===2?'default까지 흘러왔어요. many도 출력해요.':'맞는 case가 없어서 default로 왔어요.')}},
+{name:'글자로 고르는 계산기',inp:'8 * 5',ask:'정수(0부터 99까지), 기호(+ - * 중 하나), 정수를 빈칸으로 나누기',check:t=>t.length===3&&/^\d{1,2}$/.test(t[0])&&/^[-+*\/]$/.test(t[1])&&/^\d{1,2}$/.test(t[2])?'':'8 * 5처럼 숫자, 기호, 숫자를 빈칸으로 나누어 써 주세요.',code:inMain('int a, b;\nchar op;\nscanf("%d %c %d", &a, &op, &b);\nswitch (op) {\n    case \'+\': printf("%d", a + b); break;\n    case \'-\': printf("%d", a - b); break;\n    case \'*\': printf("%d", a * b); break;\n    default: printf("?");\n}'),run(s){
+ s.v.a=null;s.v.b=null;s.at('int a','정수 상자 두 개를 만들어요.');s.v.op=null;s.at('char op','기호를 담을 글자 상자 op를 만들어요.');const a=s.v.a=s.read(),o=s.v.op=s.read(),b=s.v.b=s.read();s.at('scanf','숫자, 기호, 숫자를 차례대로 읽어요.');s.at('switch',`op에 든 글자는 <b>${o}</b>. 맞는 case를 찾아요.`);const r={'+':a+b,'-':a-b,'*':a*b}[o];if(r==null){s.out+='?';s.at('default','맞는 기호가 없어서 default로 왔어요.')}else{s.out+=r;s.at(`case '${o}'`,`${a} ${o==='*'?'×':o} ${b} = <b>${r}</b>. 출력하고 break로 나가요.`)}}}]);
+quiz([
+['무엇이 출력될까요?','for (int i = 1; i <= 4; i++) {\n    if (i == 2) continue;\n    printf("%d", i);\n}',['1','134','1234'],1,'2만 건너뛰고 3과 4는 나와요.',''],
+['무엇이 출력될까요?','for (int i = 1; i <= 4; i++) {\n    if (i == 2) break;\n    printf("%d", i);\n}',['1','134','12'],0,'break는 반복을 아예 끝내요.',''],
+['무엇이 출력될까요?','int n = 5;\nswitch (n) {\n    case 1: printf("A"); break;\n    default: printf("B");\n}',['A','AB','B'],2,'맞는 case가 없어서 default로 가요.',''],
+['무엇이 출력될까요?','int n = 1;\nswitch (n) {\n    case 1: printf("A");\n    case 2: printf("B"); break;\n    case 3: printf("C");\n}',['AB','A','ABC'],0,'case 1에 break가 없어서 case 2까지 흘러가요. 거기서 멈춰요.',''],
+['이 코드는 어떻게 될까요?','int i = 1;\nwhile (i <= 3) {\n    if (i == 2) continue;\n    printf("%d", i);\n    i++;\n}',['13을 출력하고 끝나요','123을 출력하고 끝나요','끝나지 않아요'],2,'i가 2일 때 i++를 하지 못하고 계속 건너뛰어요.',null]],'건너뛰는 것과 끝내는 것을 구별해 보세요.');
+</script></body></html>

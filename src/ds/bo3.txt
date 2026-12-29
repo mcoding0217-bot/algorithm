@@ -1,0 +1,29 @@
+NAME: 반씩 줄이기
+VIEW: box
+INP: 100
+ASK: n (1부터 999까지)
+OK: ^[1-9]\d{0,2}$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    int cnt = 0; @z
+    while (n > 1) {
+        n /= 2; @a
+        cnt++; @b
+    }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+n = int(input()) @i
+cnt = 0 @z
+while n > 1:
+    n //= 2 @a
+    cnt += 1 @b
+print(cnt) @o
+=== js
+let n=+inp;const N=n,L=[n],a=stl(s,{}),X=s.x;let c=0;const pic=()=>X.top=halfsvg(L);pic();s.vars={n};a('i',`${eul(n)} 1이 될 때까지 반씩 줄여요. 몇 번이면 될까요?`);s.vars={n,cnt:0};a('z','몇 번 했는지 cnt에 세요.');while(n>1){const o=n;n=Math.floor(n/2);L.push(n);pic();s.vars={n,cnt:c};a('a',`${eul(o)} 반으로 나누면 <b>${n}</b>.`);c++;s.vars={n,cnt:c};a('b',`<b>${c}번</b> 줄였어요.`)}s.print(c);a('o',`${eun(N)} <b>${c}번</b>이면 끝나요. 100만도 19번이면 돼요! 이것을 <b>O(log n)</b>이라고 쓰고 "로그 엔"이라고 읽어요.`);

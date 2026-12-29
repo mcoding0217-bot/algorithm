@@ -1,0 +1,38 @@
+NAME: 이진 탐색으로 빨리
+VIEW: box
+INP: 7\n3 7 1 5 2 8 4
+ASK: 첫 줄에 개수(1부터 7까지), 다음 줄에 숫자들
+CHECK: nums
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    vector<int> a(n), t;
+    for (int i = 0; i < n; i++) cin >> a[i]; @r
+    for (int i = 0; i < n; i++) {
+        int p = lower_bound(t.begin(), t.end(), a[i]) - t.begin(); @f
+        if (p == (int)t.size()) t.push_back(a[i]); @p
+        else t[p] = a[i]; @c
+    }
+    cout << t.size(); @o
+    return 0;
+}
+=== py
+from bisect import bisect_left
+n = int(input()) @i
+a = list(map(int, input().split())) @r
+t = []
+for i in range(n):
+    p = bisect_left(t, a[i]) @f
+    if p == len(t):
+        t.append(a[i]) @p
+    else:
+        t[p] = a[i] @c
+print(len(t)) @o
+=== js
+const v=innums(inp),n=v.length,c={},a=stl(s,c);s.vars={n};a('i','점점 커지게 고를 때 <b>가장 많은 개수</b>만 빨리 알아내요.');c.a=v;a('r','t를 만들 거예요. t[p]는 <b>p + 1개를 골랐을 때 가장 작은 마지막 수</b>예요. 마지막 수가 작을수록 뒤에 더 붙이기 좋아요.');const t=c.t=[];v.forEach((x,i)=>{const p=t.findIndex(y=>y>=x),e=p<0,q=e?t.length:p;s.vars={n,i,p:q};a('f',`t에서 ${x} 이상인 첫 자리를 <b>이진 탐색</b>으로 찾아요. ${e?`${t.length?'그런 수가 없어요.':'아직 비어 있어요.'} 맨 뒤 자리예요.`:`${q}번 자리의 ${t[q]}, 여기예요.`}`,{a:[i],t:e?[]:[q]});if(e){t.push(x);a('p',`맨 뒤에 붙여요. 이제 <b>${t.length}개</b>까지 고를 수 있어요!`,{a:[i],t:[q]})}else{const o=t[q];t[q]=x;a('c',o===x?`같은 수라서 바뀐 것이 없어요.`:`${eul(o)} 더 작은 <b>${ro(x)}</b> 바꿔요. 개수는 그대로지만 다음 수를 붙이기 쉬워졌어요.`,{a:[i],t:[q]})}});s.vars={n};s.print(t.length);a('o',`t의 길이가 답이에요. <b>${t.length}개</b>. t에 든 수가 진짜로 고른 수는 아닐 수도 있어요!`);

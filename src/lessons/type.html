@@ -1,0 +1,63 @@
+TITLE: 변수와 자료형
+DESC: C++의 자료형 int, long long, double, char, bool이 무엇을 담는지, int가 넘치면 어떻게 되는지 한 단계씩 보여 줘요.
+LEAD: 자료형은 <b>상자의 종류</b>예요. 담을 것에 맞는 상자를 골라야 값이 잘리거나 넘치지 않아요.
+<div class="vb"><div><b>11</b><small>int</small></div><div><b>3.5</b><small>double</small></div><div><b>'A'</b><small>char</small></div><div><b>true</b><small>bool</small></div><div class="now"><b>30억</b><small>long long</small></div></div>
+<!--body-->
+<section><h2>자료형이 뭐예요?</h2><p>필통에는 연필을, 물통에는 물을 담아요. 변수도 똑같아요. 상자를 만들 때 <b>무엇을 담을지</b> 먼저 정하는데, 이것을 <b>자료형</b>이라고 해요.</p><!--t
+int n = 7; :: <b>정수</b>를 담아요. 약 <b>-21억부터 21억</b>까지 담을 수 있어요.
+long long big = 3000000000; :: <b>아주 큰 정수</b>를 담아요. 0이 18개 붙은 수(100경)도 들어가요.
+double d = 3.5; :: <b>소수점이 있는 수</b>를 담아요.
+char c = 'A'; :: <b>글자 하나</b>를 담아요. <b>작은따옴표</b>로 감싸요.
+bool ok = true; :: <b>참</b>(true)과 <b>거짓</b>(false)만 담아요. 출력하면 1과 0으로 나와요.
+--></section>
+<section><h2>직접 담아 보기</h2><p>담을 값과 상자를 골라 보세요. 어떤 때에 값이 바뀌나요?</p>
+<div class="ctl"><label>담을 값<select id="ua"></select></label><label style="width:170px">상자<select id="ub"></select></label></div>
+<pre><code id="uc"></code></pre><p class="lb" style="margin-top:12px">상자에 들어간 것</p><div class="vb" id="ud"></div><p id="ut" style="margin-top:12px" aria-live="polite"></p></section>
+<section><h2>상자에 들어가는 과정</h2><p>프로그램을 고르고 "다음"을 눌러 보세요. "넘치는 int"를 꼭 확인해 봐요.</p><div id="t1"></div></section>
+<section><h2>나누기를 조심해요</h2><p>정수끼리 나누면 <b>소수점 아래를 버려요.</b> 7 / 2는 3.5가 아니라 3이에요. 둘 중 하나라도 소수면 소수로 나와요.</p><!--t
+7 / 2 :: 정수 ÷ 정수라서 <b>3</b>이에요.
+7.0 / 2 :: 소수가 하나 있어서 <b>3.5</b>예요.
+(double)a / b :: a를 소수로 바꾼 다음 나눠요. a와 b가 정수 상자일 때 써요.
+(int)3.7 :: 소수를 정수로 바꿔요. 반올림하지 않고 <b>버려서 3</b>이에요.
+--></section>
+<section><h2>int가 넘칠 때</h2><p>물통이 넘치듯 int도 넘쳐요. 21억보다 큰 수를 넣으면 <b>엉뚱한 수</b>가 돼요. 오류도 나지 않아서 찾기 어려워요.</p>
+<div class="note"><b>답이 21억을 넘을 수 있으면 long long을 써요.</b><br>50,000 × 50,000은 25억이에요. 곱하기와 많은 수의 합은 꼭 미리 어림해 봐요. 대회문제에 아주 자주 나와요!</div>
+<p><code>long long b = n * n;</code>도 틀려요. int끼리 곱할 때 <b>벌써 넘친 다음</b>에 옮겨 담기 때문이에요. <code>(long long)n * n</code>처럼 곱하기 전에 바꾸거나, 처음부터 n을 long long으로 만들어요.</p></section>
+<section><h2>소수점 자리 맞추기</h2><p>"소수 둘째 자리까지 출력하세요" 같은 문제에는 이렇게 써요. 맨 위에 <code>#include &lt;iomanip&gt;</code>가 필요해요.</p>
+<pre><code>cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; 10.0 / 3;</code></pre><p class="lb">화면에는</p><div class="out">3.33</div><p style="margin-top:10px">괄호 안의 2가 소수점 아래 자릿수예요. 그 아래는 <b>반올림</b>해요.</p></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>글자에 큰따옴표를 쓰는 것</h3><p>char는 <code>'A'</code>처럼 작은따옴표예요. <code>"A"</code>는 string에 담는 글이에요.</p>
+<h3>'5'와 5를 같다고 생각하는 것</h3><p><code>'5'</code>는 글자예요. 컴퓨터는 글자마다 번호를 붙여 두었는데 '5'의 번호는 53이에요. 숫자로 바꾸려면 <code>'5' - '0'</code>이라고 써요.</p>
+<h3>나눈 다음에 double에 담는 것</h3><p><code>double d = 7 / 2;</code>는 3이에요. 나눌 때 벌써 버렸으니까요. <code>7.0 / 2</code>라고 써요.</p>
+<h3>소수를 ==로 견주는 것</h3><p>컴퓨터는 소수를 아주 조금 어림해서 담아요. <code>0.1 + 0.2 == 0.3</code>이 거짓으로 나와요!</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+const UV={'7':[7,'7'],'3.7':[3.7,'3.7'],'3000000000':[3e9,'3000000000'],"'A'":[65,"'A'"],'0':[0,'0']},UT=['int','long long','double','char','bool'];
+$('ua').innerHTML=opts(Object.keys(UV),'3.7');$('ub').innerHTML=opts(UT);
+const uw=()=>{const k=$('ua').value,t=$('ub').value,[v,x]=UV[k],ch=k[0]==="'";let r,h;
+ if(t==='int'){r=v|0;h=ch?"글자 A의 <b>번호 65</b>가 들어가요.":v===3e9?'21억보다 커서 <b class="nope">넘쳤어요!</b> 엉뚱한 수가 됐어요. long long을 써야 해요.':v%1?'소수점 아래를 <b class="nope">버렸어요.</b> 반올림하지 않아요.':'정수라서 그대로 잘 들어가요.'}
+ if(t==='long long'){r=Math.trunc(v);h=ch?"글자 A의 <b>번호 65</b>가 들어가요.":v%1?'long long도 정수 상자라서 소수점 아래를 <b class="nope">버려요.</b>':v===3e9?'30억도 <b class="yes">넘치지 않고</b> 들어가요.':'잘 들어가요.'}
+ if(t==='double'){r=v;h=ch?'글자 A의 번호 65가 들어가요. 글자는 char에 담아요.':v===3e9?'들어가기는 하지만 큰 정수는 long long에 담는 것이 좋아요.':v%1?'소수도 <b class="yes">그대로</b> 들어가요.':'정수도 담을 수 있어요.'}
+ if(t==='char'){r=ch?"'A'":'?';h=ch?'글자 하나가 <b class="yes">잘</b> 들어가요.':'<b class="nope">엉뚱한 글자</b>가 돼요. char에는 글자 하나를 담아요.'}
+ if(t==='bool'){r=v?'true':'false';h=v?'0이 아니면 모두 <b>참</b>(1)이 돼요.':'0은 <b>거짓</b>이에요.'}
+ $('uc').textContent=`${t} x = ${x};`;$('ud').innerHTML=`<div class="now"><b>${r}</b><small>x</small></div>`;$('ut').innerHTML=h};$('ua').onchange=$('ub').onchange=uw;uw();
+const rd=(s,x)=>{s.v[x]=s.read();s.at('cin',`입력에서 <b>${eul(s.v[x])}</b> 읽어서 ${x}에 넣어요.`);return s.v[x]},IO=c=>TOP.replace('using','#include <iomanip>\nusing')+inMain(c).slice(TOP.length),g6=v=>+v.toPrecision(6);
+tracer('t1',[
+{name:'정수 나누기와 소수 나누기',inp:'7 2',ask:'1부터 99까지의 정수 2개',check:ints(2,1,99),code:inMain('int a, b;\ncin >> a >> b;\nint c = a / b;\ndouble d = (double)a / b;\ncout << c << "\\n";\ncout << d << "\\n";'),run(s){
+ s.v.a=null;s.v.b=null;s.at('int a','정수 상자 a와 b를 만들어요.');const a=s.v.a=s.read(),b=s.v.b=s.read();s.at('cin',`${eul(a)} a에, ${eul(b)} b에 넣어요.`);const c=s.v.c=Math.floor(a/b);s.at('int c',`정수끼리 나누면 소수점 아래를 버려요. ${a} / ${b} = <b>${c}</b>`);const d=s.v.d=g6(a/b);s.at('double d',`a를 소수로 바꾼 다음 나눠요. 이번에는 <b>${d}</b>${a%b?'. 버린 것이 없어요!':'. 나누어떨어져서 똑같아요.'}`);
+ s.out+=c+'\n';s.at('<< c','정수 상자 c를 출력해요.');s.out+=d+'\n';s.at('<< d','소수 상자 d를 출력해요.')}},
+{name:'넘치는 int',inp:'50000',ask:'1부터 99999까지의 정수 1개',check:t=>t.length===1&&/^[1-9]\d{0,4}$/.test(t[0])?'':'1부터 99999까지의 정수를 1개 써 주세요.',code:inMain('int n;\ncin >> n;\nint a = n * n;\nlong long b = (long long)n * n;\ncout << a << "\\n";\ncout << b << "\\n";'),run(s){
+ s.v.n=null;s.at('int n','정수 상자 n을 만들어요.');const n=rd(s,'n'),r=n*n,a=s.v.a=Math.imul(n,n),ov=a!==r;s.at('int a',ov?`${n} × ${n}은 ${r}인데 int는 2147483647까지만 담아요. <b class="nope">넘쳐서</b> ${iga(a)} 됐어요!`:`${n} × ${n} = ${r}. 21억보다 작아서 int에 잘 들어가요. 50000도 넣어 보세요.`);
+ s.v.b=r;s.at('long long b',`곱하기 전에 long long으로 바꿨어요. <b>${iga(r)}</b> 넘치지 않고 들어가요.`);s.out+=a+'\n';s.at('<< a',ov?'오류 없이 <b>틀린 답</b>이 나와서 더 무서워요.':'a를 출력해요.');s.out+=r+'\n';s.at('<< b','b를 출력해요. 언제나 맞는 답이에요.')}},
+{name:'글자와 글자 번호',inp:'A',ask:'영어 대문자 1개 (A부터 Y까지)',check:t=>t.length===1&&/^[A-Y]$/.test(t[0])?'':'A부터 Y까지의 대문자를 1개 써 주세요.',code:inMain('char c;\ncin >> c;\nint n = c;\nchar next = c + 1;\ncout << n << " " << next;'),run(s){
+ s.v.c=null;s.at('char c','글자 하나를 담을 상자 c를 만들어요.');const c=s.v.c=s.read(),n=c.charCodeAt(0);s.at('cin',`글자 <b>${c}</b>, 이 글자를 c에 넣어요.`);s.v.n=n;s.at('int n',`글자마다 번호가 있어요. ${c}의 번호는 <b>${n}</b>. 정수 상자에 담으면 번호가 들어가요.`);const x=s.v.next=String.fromCharCode(n+1);s.at('char next',`번호에 1을 더하면 ${n+1}. 다음 글자 <b>${x}</b>의 번호예요.`);s.out+=n+' '+x;s.at('cout','정수 상자는 숫자로, 글자 상자는 글자로 나와요.')}},
+{name:'참과 거짓 담기',inp:'12',ask:'0부터 99까지의 정수 1개',check:ints(1,0,99),code:inMain('int n;\ncin >> n;\nbool big = n > 10;\ncout << big << "\\n";\nif (big) cout << "yes";\nelse cout << "no";'),run(s){
+ s.v.n=null;s.at('int n','정수 상자 n을 만들어요.');const n=rd(s,'n'),b=n>10;s.v.big=String(b);s.at('bool big',`${n} &gt; 10은 ${b?'<b class="yes">참</b>':'<b class="nope">거짓</b>'}이에요. 그 대답을 bool 상자에 담아 둬요.`);s.out+=+b+'\n';s.at('<< big',`bool을 출력하면 참은 1, 거짓은 0이에요. <b>${iga(+b)}</b> 나와요.`);s.at('if (big)',b?'big이 참이에요. yes를 출력해요.':'big이 거짓이에요. else로 가요.');s.out+=b?'yes':'no';s.at(b?'"yes"':'"no"',b?'담아 둔 대답을 이렇게 다시 쓸 수 있어요.':'no를 출력해요.')}},
+{name:'소수 둘째 자리까지',inp:'10 3',ask:'1부터 99까지의 정수 2개',check:ints(2,1,99),code:IO('int a, b;\ncin >> a >> b;\ndouble d = (double)a / b;\ncout << fixed << setprecision(2) << d;'),run(s){
+ s.v.a=null;s.v.b=null;s.at('int a','정수 상자 a와 b를 만들어요.');const a=s.v.a=s.read(),b=s.v.b=s.read();s.at('cin',`${eul(a)} a에, ${eul(b)} b에 넣어요.`);const d=a/b;s.v.d=g6(d);s.at('double d',`소수로 나눈 값을 담아요. ${d===g6(d)?'':'끝없이 이어지는 소수라서 앞부분만 보여 줄게요. '}<b>${g6(d)}</b>`);s.out+=fx(d,2);s.at('setprecision','소수점 아래를 <b>두 자리</b>로 맞춰서 출력해요.')}}]);
+quiz([
+['무엇이 출력될까요?','int a = 9, b = 2;\ncout << a / b;',['4.5','4','5'],1,'정수끼리 나누면 소수점 아래를 버려요.',''],
+['3000000000(30억)을 담을 상자는?','____ n = 3000000000;',['int','char','long long'],2,'int는 약 21억까지예요. 30억은 long long에 담아요.',null],
+['무엇이 출력될까요?','double d = 5.0 / 2;\ncout << d;',['2.5','2','3'],0,'5.0은 소수라서 소수로 나눠요.',''],
+['무엇이 출력될까요?','bool ok = 3 > 5;\ncout << ok;',['false','1','0'],2,'3 > 5는 거짓이에요. 거짓을 출력하면 0이에요.',''],
+['글자 하나를 바르게 담은 것은?','char c = ____;',["\"B\"","'B'",'B'],1,"char는 작은따옴표로 감싸요.",null]],'담을 값이 정수인지, 소수인지, 글자인지, 아주 큰지 살펴보세요.');

@@ -1,0 +1,55 @@
+NAME: 고른 수 되짚기
+VIEW: box
+INP: 6\n3 1 5 2 8 6
+ASK: 첫 줄에 개수(1부터 7까지), 다음 줄에 숫자들
+CHECK: nums
+=== cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    vector<int> a(n), d(n, 1), p(n, -1);
+    for (int i = 0; i < n; i++) cin >> a[i]; @r
+    int best = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < i; j++)
+            if (a[j] < a[i] && d[j] + 1 > d[i]) {
+                d[i] = d[j] + 1;
+                p[i] = j; @u
+            }
+        if (d[i] > d[best]) best = i; @b
+    }
+    vector<int> ans;
+    int x = best; @s
+    while (x != -1) {
+        ans.push_back(a[x]); @g
+        x = p[x]; @m
+    }
+    for (int i = ans.size() - 1; i >= 0; i--) cout << ans[i] << " "; @o
+    return 0;
+}
+=== py
+n = int(input()) @i
+a = list(map(int, input().split())) @r
+d = [1] * n
+p = [-1] * n
+best = 0
+for i in range(n):
+    for j in range(i):
+        if a[j] < a[i] and d[j] + 1 > d[i]:
+            d[i] = d[j] + 1
+            p[i] = j @u
+    if d[i] > d[best]: @b
+        best = i
+ans = []
+x = best @s
+while x != -1:
+    ans.append(a[x]) @g
+    x = p[x] @m
+print(*reversed(ans)) @o
+=== js
+const v=innums(inp),n=v.length,c={},a=stl(s,c);s.vars={n};a('i',`점점 커지게 가장 많이 고를 거예요. 이번에는 <b>어떤 수를 골랐는지</b>도 알아내요.`);c.a=v;a('r','d는 여기까지 고른 개수, p는 <b>바로 앞에 고른 칸의 번호</b>를 적을 거예요. 앞이 없으면 -1이에요.');const d=c.d=Array(n).fill(1),p=c.p=Array(n).fill(-1);let b=0;for(let i=0;i<n;i++){for(let j=0;j<i;j++)if(v[j]<v[i]&&d[j]+1>d[i]){d[i]=d[j]+1;p[i]=j;s.vars={n,best:b,i,j};a('u',`${eul(v[i])} ${v[j]} 뒤에 붙이면 <b>${d[i]}개</b>. p[${i}]에 ${j}번 칸에서 왔다고 적어요.`,{a:[j,i],d:[i],p:[i]})}const g=d[i]>d[b];s.vars={n,i,best:b};a('b',`${v[i]}까지 고르면 ${d[i]}개. ${g?'<b>지금까지 가장 많아요!</b> best에 적어요.':'가장 많은 것은 그대로예요.'}`,{a:[i],d:[i]});if(g)b=i}
+const r=c.ans=[];let x=b;s.vars={best:b};a('s',`가장 많은 ${b}번 칸에서 출발해 <b>거꾸로 되짚어요.</b>`,{a:[b],p:[b]});while(x!==-1){r.push(v[x]);s.vars={x};a('g',`${eul(v[x])} 적어요.`,{a:[x],ans:[r.length-1]});const o=x;x=p[x];s.vars={x};a('m',x<0?`p[${o}]에는 -1이 적혀 있어요. 여기가 <b>처음</b>이에요.`:`p[${o}]에는 ${iga(x)} 적혀 있어요. ${x}번 칸으로 가요.`,{p:[o]})}s.vars={};s.print([...r].reverse().join(' '));a('o',`거꾸로 적었으니 뒤집어서 출력해요. <b>${[...r].reverse().join(', ')}</b>`);

@@ -1,0 +1,26 @@
+NAME: 한 번 훑기
+VIEW: box
+INP: 6
+ASK: n (1부터 10까지)
+OK: ^([1-9]|10)$
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n; @i
+    int cnt = 0; @z
+    for (int i = 0; i < n; i++)
+        cnt++; @a
+    cout << cnt; @o
+    return 0;
+}
+=== py
+n = int(input()) @i
+cnt = 0 @z
+for i in range(n):
+    cnt += 1 @a
+print(cnt) @o
+=== js
+const n=+inp,a=stl(s,{}),X=s.x;let c=0;const pic=()=>X.top=dotsvg(1,n,c);pic();s.vars={n};a('i',`점 하나가 <b>일 한 번</b>이에요. 숫자가 ${n}개면 일을 몇 번 할까요?`);s.vars={n,cnt:0};a('z','몇 번 했는지 cnt에 세요.');for(let i=0;i<n;i++){c++;pic();s.vars={n,cnt:c,i};a('a',`일을 <b>${c}번</b> 했어요.`)}s.vars={n,cnt:c};s.print(c);a('o',`n이 ${n}이면 <b>${n}번</b>이에요. n이 두 배가 되면 일도 두 배! 이것을 <b>O(n)</b>이라고 써요.`);

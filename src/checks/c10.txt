@@ -1,0 +1,198 @@
+f 소수점이 있는 수를 담는 상자를 만드세요.
+____ d = 3.5;
+printf("%.1f", d);
+> out: 3.5
+> ans: double
+> why: 소수점이 있는 수는 double에 담아요.
+---
+o
+printf("%d", 7 / 2);
+> ans: 3
+> why: 정수끼리 나누면 소수점 아래를 버려요.
+---
+o
+printf("%.1f", 7.0 / 2);
+> ans: 3.5
+> why: 7.0은 소수예요. 하나라도 소수면 소수로 나와요.
+---
+c 50억을 담을 수 있는 상자는?
+____ n = 5000000000;
+> opt: long long ;; char ;; int
+> ans: 1
+> why: int는 약 21억까지예요. 50억은 long long에 담아요.
+---
+f long long을 출력하는 표시를 쓰세요.
+long long n = 3000000000;
+printf("____", n);
+> out: 3000000000
+> ans: %lld
+> why: long long의 표시는 %lld예요.
+---
+o
+int ok = 5 > 3;
+printf("%d", ok);
+> ans: 1
+> why: 5 > 3은 참이에요. 참은 1이에요.
+---
+o
+int ok = 2 == 3;
+printf("%d", ok);
+> ans: 0
+> why: 2와 3은 달라요. 거짓은 0이에요.
+---
+e 틀린 줄을 찾으세요. 3.5가 나와야 해요.
+int a = 7, b = 2;
+double d = a / b;
+printf("%.1f", d);
+> out: 3.5
+> ans: 2 ;; double d = (double)a / b;
+> why: 정수끼리 나누면 3이 돼요. 나누기 전에 a를 소수로 바꿔요.
+---
+f a를 소수로 바꾸어 나누세요.
+int a = 5, b = 4;
+printf("%.2f", (____)a / b);
+> out: 1.25
+> ans: double
+> why: (double)a는 a를 소수로 바꾼 값이에요.
+---
+o
+int n = 3.9;
+printf("%d", n);
+> ans: 3
+> why: 정수 상자에 소수를 넣으면 소수점 아래를 버려요. 반올림하지 않아요.
+---
+o
+printf("%d", (int)8.7 + 1);
+> ans: 9
+> why: 8.7을 정수로 바꾸면 8이고, 1을 더하면 9예요.
+---
+c 글자 하나를 바르게 담은 것은?
+char c = ____;
+> opt: K ;; 'K' ;; "K"
+> ans: 2
+> why: char는 글자 하나를 작은따옴표로 감싸요.
+---
+f 글자 하나를 출력하는 표시를 쓰세요.
+char c = 'Z';
+printf("____", c);
+> out: Z
+> ans: %c
+> why: 글자 하나의 표시는 %c예요.
+---
+o
+char c = 'A';
+c = c + 2;
+printf("%c", c);
+> ans: C
+> why: A의 번호에 2를 더하면 C의 번호가 돼요.
+---
+o
+char c = 'A';
+printf("%d", c);
+> ans: 65
+> why: 글자를 %d로 출력하면 글자의 번호가 나와요. A는 65번이에요.
+---
+o
+char c = '7';
+printf("%d", c - '0');
+> ans: 7
+> why: 글자 '7'의 번호에서 글자 '0'의 번호를 빼면 숫자 7이 돼요.
+---
+c 이 코드는 왜 엉뚱한 수를 출력할까요?
+int n = 50000;
+int a = n * n;
+printf("%d", a);
+> opt: n을 두 번 써서 ;; printf가 틀려서 ;; int가 넘쳐서
+> ans: 3
+> why: 50000 × 50000은 25억이라 int에 담을 수 없어요.
+---
+e 틀린 줄을 찾으세요. 2500000000이 나와야 해요.
+int n = 50000;
+long long a = n * n;
+printf("%lld", a);
+> out: 2500000000
+> ans: 2 ;; long long a = (long long)n * n;
+> why: int끼리 곱할 때 벌써 넘쳐요. 곱하기 전에 long long으로 바꿔요.
+---
+c int에 담아도 되는 수는?
+int n = ____;
+> opt: 30억 ;; 20억 ;; 100억
+> ans: 2
+> why: int는 약 21억까지 담아요. 20억은 들어가요.
+---
+e 틀린 줄을 찾으세요. 키를 소수로 입력받아요.
+double h;
+scanf("%d", &h);
+printf("%.1f", h);
+> in: 152.5
+> out: 152.5
+> ans: 2 ;; scanf("%lf", &h);
+> why: double을 입력받는 표시는 %lf예요.
+---
+o
+int n = 9;
+int odd = n % 2 == 1;
+if (odd) printf("odd");
+else printf("even");
+> ans: odd
+> why: 9를 2로 나눈 나머지는 1이에요. odd에 1(참)이 들어 있어요.
+---
+o
+double a = 1.5, b = 2.5;
+printf("%.1f", a + b);
+> ans: 4.0
+> why: 1.5 + 2.5 = 4이고, 한 자리까지 보여 줘서 4.0이에요.
+---
+f 소수 둘째 자리까지 출력하세요.
+printf("%.____f", 10.0 / 4);
+> out: 2.50
+> ans: 2
+> why: 점 뒤에 소수점 아래 자릿수를 써요.
+---
+f double을 입력받는 표시를 쓰세요.
+double h;
+scanf("____", &h);
+printf("%.1f", h * 2);
+> in: 2.5
+> out: 5.0
+> ans: %lf
+> why: double은 %lf로 입력받고 %f로 출력해요.
+---
+o
+long long s = 1;
+for (int i = 1; i <= 10; i++) s = s * 10;
+printf("%lld", s);
+> ans: 10000000000
+> why: 10을 10번 곱하면 0이 10개 붙어요. long long이라 넘치지 않아요.
+---
+o
+int a = 90, b = 85;
+printf("%d", (a + b) / 2);
+> ans: 87
+> why: 175를 2로 나누면 87.5인데, 정수끼리라서 87이에요.
+---
+o
+int a = 90, b = 85;
+printf("%.1f", (a + b) / 2.0);
+> ans: 87.5
+> why: 2.0은 소수라서 소수로 나와요.
+---
+e 틀린 줄을 찾으세요. 글자 B를 담으려고 해요.
+char c;
+c = "B";
+printf("%c", c);
+> out: B
+> ans: 2 ;; c = 'B';
+> why: char에는 작은따옴표로 감싼 글자 하나를 담아요.
+---
+c 사람 100만 명이 저마다 10,000원씩 낸 돈의 합을 담을 상자는?
+// 1,000,000 × 10,000 = 100억
+____ total;
+> opt: int ;; char ;; long long
+> ans: 3
+> why: 100억은 21억보다 크니까 long long이 필요해요.
+---
+o
+for (char c = 'a'; c <= 'e'; c++) printf("%c", c);
+> ans: abcde
+> why: 글자도 번호라서 1씩 키울 수 있어요. a부터 e까지 나와요.

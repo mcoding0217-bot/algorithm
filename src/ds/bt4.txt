@@ -1,0 +1,21 @@
+NAME: 짝 없는 수 찾기
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[5] = {5, 3, 6, 3, 5}, x = 0; @n
+    for (int i = 0; i < 5; i++)
+        x = x ^ a[i]; @a
+    cout << x; @o
+    return 0;
+}
+=== py
+a = [5, 3, 6, 3, 5]
+x = 0 @n
+for i in range(5):
+    x = x ^ a[i] @a
+print(x) @o
+=== js
+const v=[5,3,6,3,5],a=stl(s,{a:v}),X=s.x;let x=0;const pic=()=>X.top=rowsvg([['x',x]],3);pic();s.vars={x};a('n','모두 두 번씩 나오는데 <b>하나만 한 번</b> 나와요. 그 수를 찾아볼까요?');v.forEach((y,i)=>{const o=x;x^=y;X.top=rowsvg([['x',o],['a',y],['^',x]],3,2);s.vars={i,x};a('a',`${o} ^ ${y} = <b>${x}</b>. ${i>2?'같은 수를 두 번 만나면 켰다가 다시 꺼져서 사라져요.':'다른 자리만 1이 돼요.'}`,{a:[i]})});pic();s.vars={x};s.print(x);a('o',`짝이 있는 5와 3은 모두 사라지고 <b>${x}</b>만 남았어요!`);

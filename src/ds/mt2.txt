@@ -1,0 +1,57 @@
+NAME: 룩 많이 놓기
+VIEW: box
+=== cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+string b[4] = {"..##", ".###", "#..#", "##.#"}; @n
+int m[4] = {-1, -1, -1, -1};
+bool seen[4];
+
+bool go(int r) {
+    for (int c = 0; c < 4; c++) {
+        if (b[r][c] == '#' || seen[c]) continue;
+        seen[c] = true; @v
+        if (m[c] == -1 || go(m[c])) {
+            m[c] = r; @y
+            return true;
+        }
+    }
+    return false; @f
+}
+
+int main() {
+    int cnt = 0;
+    for (int r = 0; r < 4; r++) {
+        for (int c = 0; c < 4; c++) seen[c] = false; @c
+        if (go(r)) cnt++; @k
+    }
+    cout << cnt; @o
+    return 0;
+}
+=== py
+b = ["..##", ".###", "#..#", "##.#"] @n
+m = [-1] * 4
+
+def go(r):
+    for c in range(4):
+        if b[r][c] == "#" or seen[c]:
+            continue
+        seen[c] = True @v
+        if m[c] == -1 or go(m[c]):
+            m[c] = r @y
+            return True
+    return False @f
+
+cnt = 0
+for r in range(4):
+    seen = [False] * 4 @c
+    if go(r):
+        cnt += 1 @k
+print(cnt) @o
+=== js
+const b=['..##','.###','#..#','##.#'],C={m:[-1,-1,-1,-1]},a=stl(s,C,{m:'none'}),X=s.x,m=C.m;let seen=[],cnt=0;const pic=(r,c)=>X.top=rooksvg(b,m,r,c);pic();
+a('n','룩은 가로와 세로로 몇 칸이든 가요. 흰 칸에만 놓을 수 있고, 서로 잡지 못하게 <b>많이</b> 놓아요. 그러면 <b>가로줄마다 하나, 세로줄마다 하나</b>까지만 놓을 수 있어요. 가로줄과 세로줄을 짝짓는 문제가 돼요!');
+const go=r=>{for(let c=0;c<4;c++){if(b[r][c]==='#'||seen[c])continue;seen[c]=1;const o=m[c];pic(r,c);s.vars={r,c};a('v',o<0?`${r}번 가로줄이 ${c}번 세로줄을 봐요. <b>비어 있어요!</b>`:`${r}번 가로줄이 ${c}번 세로줄을 보니 <b>${o}번 가로줄의 룩</b>이 있어요. 옮길 수 있는지 물어봐요.`);if(o<0||go(o)){m[c]=r;pic(r,c);s.vars={r,c};a('y',`${c}번 세로줄에는 <b>${r}번 가로줄</b>의 룩을 놓아요.${o<0?'':` ${o}번 가로줄의 룩이 옮겨 갔어요.`}`);return true}}pic(r);s.vars={r};a('f',`${r}번 가로줄에는 <b>놓을 곳이 없어요.</b>`);return false};
+for(let r=0;r<4;r++){seen=[];pic(r);s.vars={r};a('c',`<b>${r}번 가로줄</b>의 차례예요. 물어본 표시를 지워요.`);if(go(r)){cnt++;pic();s.vars={r,cnt};a('k',`룩이 <b>${cnt}개</b>가 됐어요.`)}}pic();s.vars={cnt};s.print(cnt);a('o',`가장 많이 놓으면 <b>${cnt}개</b>예요. 서로 잡지 못해요.`);

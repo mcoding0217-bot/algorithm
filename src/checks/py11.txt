@@ -1,0 +1,285 @@
+f 3만 건너뛰게 하세요.
+for i in range(1, 6):
+    if i == 3:
+        ____
+    print(i, end=" ")
+> out: 1 2 4 5
+> ans: continue
+> why: continue는 이번 차례만 건너뛰어요.
+---
+f 4가 되면 반복을 끝내세요.
+for i in range(1, 9):
+    if i == 4:
+        ____
+    print(i, end=" ")
+> out: 1 2 3
+> ans: break
+> why: break는 반복을 아예 끝내요.
+---
+o
+for i in range(1, 7):
+    if i % 2 == 0:
+        continue
+    print(i, end="")
+> ans: 135
+> why: 짝수는 건너뛰어요.
+---
+o
+for i in range(1, 7):
+    if i % 4 == 0:
+        break
+    print(i, end="")
+> ans: 123
+> why: 4에서 반복이 끝나요.
+---
+c 이번 차례만 건너뛰는 명령은?
+for i in range(5):
+    if i == 2:
+        ____
+> opt: continue ;; break ;; else
+> ans: 1
+> why: continue는 다음 차례로 가요.
+---
+o
+t = 0
+for i in range(1, 6):
+    if i == 2:
+        continue
+    t = t + i
+print(t)
+> ans: 13
+> why: 2를 빼고 1 + 3 + 4 + 5 = 13이에요.
+---
+o
+t = 0
+for i in range(1, 6):
+    if i == 4:
+        break
+    t = t + i
+print(t)
+> ans: 6
+> why: 1 + 2 + 3까지만 더해요.
+---
+e 틀린 줄을 찾으세요. 1, 2, 4가 나와야 해요.
+for i in range(1, 5):
+    if i == 3:
+        break
+    print(i)
+> out: 1\n2\n4
+> ans: 3 ;; continue
+> why: break를 쓰면 4가 나오지 않아요.
+---
+c 이 코드는 어떻게 될까요?
+i = 0
+while i < 5:
+    if i == 2:
+        continue
+    i = i + 1
+> opt: 5번 돌고 끝나요 ;; 끝나지 않아요 ;; 오류가 나요
+> ans: 2
+> why: i가 2일 때 1을 키우지 못해서 영원히 2예요.
+---
+o
+for i in range(5, 0, -1):
+    if i == 3:
+        continue
+    print(i, end="")
+> ans: 5421
+> why: 거꾸로 세면서 3만 건너뛰어요.
+---
+o
+while True:
+    n = int(input())
+    if n == 0:
+        break
+    print(n, end=" ")
+> in: 4\n7\n0\n9
+> ans: 4 7
+> why: 0이 나오면 끝나요. 뒤의 9는 읽지도 않아요.
+---
+f 0보다 작은 수는 더하지 않고 건너뛰세요.
+t = 0
+for i in range(3):
+    n = int(input())
+    if n < 0:
+        ____
+    t = t + n
+print(t)
+> in: 5\n-3\n2
+> out: 7
+> ans: continue
+> why: 더하는 줄에 가기 전에 건너뛰어요.
+---
+o
+for i in range(8, 20):
+    if i % 7 == 0:
+        print(i)
+        break
+> ans: 14
+> why: 8부터 보면서 처음 만나는 7의 배수는 14예요.
+---
+o
+cnt = 0
+for i in range(1, 11):
+    if i % 3 != 0:
+        continue
+    cnt = cnt + 1
+print(cnt)
+> ans: 3
+> why: 3, 6, 9로 세 번 세어요.
+---
+c 찾던 것을 찾은 다음에 쓰면 좋은 명령은?
+for i in range(2, 1000):
+    if n % i == 0:
+        print(i)
+        ____
+> opt: continue ;; print ;; break
+> ans: 3
+> why: 더 볼 필요가 없으니 break로 끝내요.
+---
+o
+for i in range(1, 4):
+    if i == 2:
+        continue
+    print("A", end="")
+print("B")
+> ans: AAB
+> why: 1과 3일 때 A가 나오고, 반복이 끝난 다음 B가 나와요.
+---
+o
+for i in range(1, 4):
+    if i == 1:
+        break
+    print("A")
+print("B")
+> ans: B
+> why: 처음에 바로 끝나서 A는 나오지 않아요.
+---
+f 5의 배수만 건너뛰세요.
+for i in range(3, 8):
+    if i % 5 ____ 0:
+        continue
+    print(i, end=" ")
+> out: 3 4 6 7
+> ans: ==
+> why: 나머지가 0과 같으면 5의 배수예요.
+---
+o
+i = 0
+while i < 5:
+    i = i + 1
+    if i == 2:
+        continue
+    print(i, end="")
+> ans: 1345
+> why: 먼저 1을 키우고 건너뛰니까 잘 끝나요.
+---
+e 틀린 줄을 찾으세요. 1부터 3까지 나오고 끝나야 해요.
+i = 1
+while True:
+    if i > 3:
+        continue
+    print(i)
+    i = i + 1
+> out: 1\n2\n3
+> ans: 4 ;; break
+> why: 끝내려면 break예요. continue를 쓰면 영원히 돌아요.
+---
+o
+for i in range(3):
+    if i == 1:
+        continue
+    print(i * 10)
+> ans: 0\n20
+> why: i가 1일 때만 건너뛰어요.
+---
+c 이 코드는 별을 몇 개 보여 줄까요?
+for i in range(10):
+    if i == 6:
+        break
+    print("*", end="")
+> opt: 10개 ;; 6개 ;; 7개
+> ans: 2
+> why: i가 0부터 5까지일 때 별이 나와요.
+---
+c 이 코드는 별을 몇 개 보여 줄까요?
+for i in range(10):
+    if i == 6:
+        continue
+    print("*", end="")
+> opt: 10개 ;; 6개 ;; 9개
+> ans: 3
+> why: 10번 중에서 한 번만 건너뛰어요.
+---
+o
+n = 28
+while True:
+    if n % 2 == 1:
+        break
+    n = n // 2
+print(n)
+> ans: 7
+> why: 28, 14, 7로 줄어들어요. 7은 홀수라 끝나요.
+---
+f 언제나 참인 조건을 써서 계속 반복하게 하세요.
+n = 1
+while ____:
+    n = n * 2
+    if n > 10:
+        break
+print(n)
+> out: 16
+> ans: True ;; 1
+> why: while True는 break를 만날 때까지 돌아요.
+---
+o
+t = 0
+n = 0
+while t < 10:
+    n = n + 1
+    if n % 2 == 1:
+        continue
+    t = t + n
+print(n)
+> ans: 6
+> why: 2 + 4 + 6 = 12가 되어 10을 넘어요.
+---
+o
+for i in range(1, 10):
+    if i % 2 == 0:
+        continue
+    if i > 6:
+        break
+    print(i, end="")
+> ans: 135
+> why: 짝수는 건너뛰고, 7에서 끝나요.
+---
+c continue를 if 밖에 쓰면 어떻게 될까요?
+for i in range(5):
+    continue
+    print(i)
+> opt: 아무것도 안 나와요 ;; 0만 나와요 ;; 모두 나와요
+> ans: 1
+> why: 언제나 건너뛰어서 print에는 갈 수 없어요.
+---
+o
+n = 13
+ok = 1
+for i in range(2, n):
+    if n % i == 0:
+        ok = 0
+        break
+print(ok)
+> ans: 1
+> why: 13은 2부터 12까지 어느 것으로도 나누어떨어지지 않아요.
+---
+o
+n = 15
+ok = 1
+for i in range(2, n):
+    if n % i == 0:
+        ok = 0
+        break
+print(ok, i)
+> ans: 0 3
+> why: 15는 3으로 나누어떨어져서 거기에서 끝나요.

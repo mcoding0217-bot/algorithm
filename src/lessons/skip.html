@@ -1,0 +1,64 @@
+TITLE: continue와 switch
+DESC: C++의 continue로 이번 차례를 건너뛰고, switch로 여러 갈래를 고르는 과정을 한 단계씩 보여 줘요.
+LEAD: continue는 <b>"이번은 건너뛰고 다음으로!"</b>, switch는 <b>"번호에 맞는 방으로!"</b>라는 뜻이에요.
+<pre><code>for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue;
+    cout << i << " ";
+}</code></pre><p class="lb">화면에는</p><div class="out">1 2 4 5</div>
+<!--body-->
+<section><h2>continue가 뭐예요?</h2><p>줄넘기를 하다가 한 번은 쉬고 다음 줄을 넘는 것과 같아요. <code>continue;</code>를 만나면 <b>아래에 남은 일을 하지 않고</b> 반복의 다음 차례로 가요.</p>
+<div class="note"><b>break와 헷갈리지 마세요.</b><br><code>break</code>는 반복을 <b>아예 끝내고</b> 밖으로 나가요. <code>continue</code>는 <b>이번 한 번만</b> 건너뛰어요.</div></section>
+<section><h2>break와 견주어 보기</h2><p>명령과 숫자를 골라 보세요. 무엇이 다른가요?</p>
+<div class="ctl"><label style="width:170px">명령<select id="ua"></select></label><label>숫자<select id="ub"></select></label></div>
+<pre><code id="uc"></code></pre><p class="lb" style="margin-top:12px">출력 화면</p><div class="out" id="uo"></div><p id="ut" style="margin-top:12px" aria-live="polite"></p></section>
+<section><h2>switch가 뭐예요?</h2><p>아파트 승강기에서 3을 누르면 3층으로 바로 가지요. <code>switch</code>도 값을 보고 <b>맞는 case로 바로</b> 가요. "n이 1이면, 2이면, 3이면…"처럼 갈래가 많을 때 깔끔해요.</p>
+<pre><code>switch (n) {
+    case 1: cout &lt;&lt; "one"; break;
+    case 2: cout &lt;&lt; "two"; break;
+    default: cout &lt;&lt; "many";
+}</code></pre><!--t
+switch (n) :: n의 값을 보고 갈 곳을 정해요. n은 <b>정수나 글자 하나(char)</b>여야 해요.
+case 1: :: n이 1이면 여기로 와요. 끝에 <b>콜론(:)</b>을 써요.
+break; :: 할 일을 마쳤으니 switch <b>밖으로</b> 나가요.
+default: :: 맞는 case가 하나도 없으면 여기로 와요. if의 <code>else</code>와 같아요.
+--></section>
+<section><h2>한 줄씩 따라가기</h2><p>프로그램을 고르고 "다음"을 눌러 보세요. "break를 빼먹으면"도 꼭 확인해 봐요.</p><div id="t1"></div></section>
+<section><h2>break가 없으면 아래로 흘러요</h2><p>case는 <b>들어가는 문</b>일 뿐이에요. break가 없으면 아래 case의 일까지 <b>계속</b> 해 버려요. 이것을 이용해서 여러 값을 한곳에 모으기도 해요.</p>
+<pre><code>switch (month) {
+    case 12:
+    case 1:
+    case 2: cout &lt;&lt; "winter"; break;
+    default: cout &lt;&lt; "no";
+}</code></pre><p style="margin-top:8px">12, 1, 2 중에서 무엇이 와도 winter가 나와요.</p></section>
+<section><h2>틀리기 쉬운 곳</h2>
+<h3>while에서 바꾸는 줄까지 건너뛰는 것</h3><p>while 안에서 <code>i++;</code>보다 먼저 continue를 만나면 i가 그대로예요. 그러면 <b>끝나지 않아요!</b> for는 괜찮아요. 건너뛰어도 i++를 꼭 하니까요.</p>
+<h3>case에 범위를 쓰는 것</h3><p><code>case n &gt; 10:</code>은 안 돼요. case에는 <b>값 하나</b>만 써요. 범위를 물을 때는 if를 써요.</p>
+<h3>반복 안의 switch에서 break를 쓰는 것</h3><p>switch 안의 break는 <b>switch만</b> 끝내요. 바깥의 반복은 계속 돌아요.</p>
+<h3>글자에 따옴표를 빼먹는 것</h3><p>char를 물어볼 때는 <code>case '+':</code>처럼 작은따옴표로 감싸요.</p></section>
+<section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
+<!--js-->
+$('ua').innerHTML=opts(['continue;','break;']);$('ub').innerHTML=opts([1,2,3,4,5,6,9],3);
+const uw=()=>{const c=$('ua').value,k=+$('ub').value,l=[];for(let i=1;i<=6;i++){if(i===k){if(c==='break;')break;continue}l.push(i)}
+ $('uc').textContent=`for (int i = 1; i <= 6; i++) {\n    if (i == ${k}) ${c}\n    cout << i << " ";\n}`;$('uo').textContent=l.join(' ')||' ';$('ut').innerHTML=k===9?'i가 9가 되는 일이 없어서 둘 다 똑같이 모두 나와요.':c==='break;'?`i가 ${iga(k)} 되면 반복이 <b class="nope">끝나요.</b> 뒤의 숫자도 나오지 않아요.`:`${k}만 <b class="yes">건너뛰고</b> 다음 숫자부터 다시 나와요.`};$('ua').onchange=$('ub').onchange=uw;uw();
+const rd=(s,x)=>{s.v[x]=s.read();s.at('cin',`입력에서 <b>${eul(s.v[x])}</b> 읽어서 ${x}에 넣어요.`);return s.v[x]},T='<b class="yes">참</b>',N='<b class="nope">거짓</b>';
+const DAY=['','Mon','Tue','Wed'];
+tracer('t1',[
+{name:'3의 배수 건너뛰기',inp:'7',ask:'1부터 12까지의 정수 1개',check:ints(1,1,12),code:inMain('int n;\ncin >> n;\nfor (int i = 1; i <= n; i++) {\n    if (i % 3 == 0) continue;\n    cout << i << " ";\n}\ncout << "end";'),run(s){
+ s.v.n=null;s.at('int n','정수 상자 n을 만들어요.');const n=rd(s,'n');let i=1;
+ for(;;){s.v.i=i;s.at('for',i<=n?`i는 ${i}. ${n} 이하라서 안으로 들어가요.`:`i가 ${iga(i)} 됐어요. ${n}보다 커서 반복을 끝내요.`);if(i>n)break;if(i%3===0)s.at('continue',`${eun(i)} 3의 배수예요. <b>continue!</b> 출력하지 않고 바로 다음 차례로 가요.`);else{s.at('continue',`${eun(i)} 3의 배수가 아니에요. 아래로 내려가요.`);s.out+=i+' ';s.at('<< i',`<b>${eul(i)}</b> 출력해요.`)}i++}
+ delete s.v.i;s.out+='end';s.at('"end"','반복이 끝난 다음 줄이에요.')}},
+{name:'빼고 더하기',inp:'5 -2 8 -1 0',ask:'0이 아닌 정수를 7개까지 쓰고 맨 끝에 0',check:t=>t.length>=1&&t.length<=8&&t.every(v=>/^-?\d{1,3}$/.test(v))&&t.findIndex(v=>+v===0)===t.length-1?'':'0이 아닌 정수를 7개까지 쓰고, 맨 끝에 0을 하나 써 주세요.',code:inMain('int x, sum = 0;\nwhile (true) {\n    cin >> x;\n    if (x == 0) break;\n    if (x < 0) continue;\n    sum = sum + x;\n}\ncout << sum;'),run(s){
+ s.v.x=null;s.v.sum=0;s.at('int x','0보다 큰 수만 골라서 더할 거예요.');let t=0;for(;;){s.at('while','언제나 참이라서 안으로 들어가요.');const x=rd(s,'x');if(x===0){s.at('break','x가 0이에요. <b>break!</b> 반복을 아예 끝내요.');break}s.at('break','x가 0이 아니에요. 다음 줄로 가요.');if(x<0){s.at('continue',`${eun(x)} 0보다 작아요. <b>continue!</b> 더하지 않고 while로 돌아가요.`);continue}s.at('continue',`${eun(x)} 0보다 작지 않아요. 아래로 내려가요.`);t+=x;s.v.sum=t;s.at('sum + x',`sum에 더해요. 이제 <b>${t}</b>`)}
+ s.out+=t;s.at('cout',`모두 더한 <b>${eul(t)}</b> 출력해요.`)}},
+{name:'번호로 고르기',inp:'2',ask:'0부터 9까지의 정수 1개',check:ints(1,0,9),code:inMain('int n;\ncin >> n;\nswitch (n) {\n    case 1:\n        cout << "Mon";\n        break;\n    case 2:\n        cout << "Tue";\n        break;\n    case 3:\n        cout << "Wed";\n        break;\n    default:\n        cout << "?";\n}\ncout << " end";'),run(s){
+ s.v.n=null;s.at('int n','정수 상자 n을 만들어요.');const n=rd(s,'n');s.at('switch',`n은 ${n}. 맞는 case를 찾아요.`);if(n>=1&&n<=3){s.at(`case ${n}:`,`<b>case ${n}</b>! 다른 case는 보지 않고 바로 왔어요.`);s.out+=DAY[n];s.at(`"${DAY[n]}"`,`${DAY[n]} 출력!`);s.at('break','<b>break</b>를 만나서 switch 밖으로 나가요.',n-1)}else{s.at('default',`${n}에 맞는 case가 없어요. <b>default</b>로 가요.`);s.out+='?';s.at('"?"','?를 출력해요.')}s.out+=' end';s.at('" end"','switch 밖의 다음 줄이에요.')}},
+{name:'break를 빼먹으면',inp:'1',ask:'0부터 9까지의 정수 1개',check:ints(1,0,9),code:inMain('int n;\ncin >> n;\nswitch (n) {\n    case 1: cout << "one ";\n    case 2: cout << "two ";\n    default: cout << "many";\n}'),run(s){
+ s.v.n=null;s.at('int n','정수 상자 n을 만들어요.');const n=rd(s,'n');s.at('switch',`n은 ${n}. 맞는 case를 찾아요.`);if(n===1){s.out+='one ';s.at('case 1','case 1로 왔어요. one을 출력해요. 그런데 <b class="nope">break가 없어요!</b>')}if(n===1||n===2){s.out+='two ';s.at('case 2',n===1?'멈추지 못하고 <b>아래로 흘러</b> 내려왔어요. two까지 출력해요.':'case 2로 왔어요. two를 출력해요. 여기에도 break가 없어요.')}s.out+='many';s.at('default',n===1||n===2?'default까지 흘러왔어요. many도 출력해요.':'맞는 case가 없어서 default로 왔어요.')}},
+{name:'글자로 고르는 계산기',inp:'8 * 5',ask:'정수(0부터 99까지), 기호(+ - * 중 하나), 정수를 빈칸으로 나누기',check:t=>t.length===3&&/^\d{1,2}$/.test(t[0])&&/^[-+*\/]$/.test(t[1])&&/^\d{1,2}$/.test(t[2])?'':'8 * 5처럼 숫자, 기호, 숫자를 빈칸으로 나누어 써 주세요.',code:inMain('int a, b;\nchar op;\ncin >> a >> op >> b;\nswitch (op) {\n    case \'+\': cout << a + b; break;\n    case \'-\': cout << a - b; break;\n    case \'*\': cout << a * b; break;\n    default: cout << "?";\n}'),run(s){
+ s.v.a=null;s.v.b=null;s.at('int a','정수 상자 두 개를 만들어요.');s.v.op=null;s.at('char op','기호를 담을 글자 상자 op를 만들어요.');const a=s.v.a=s.read(),o=s.v.op=s.read(),b=s.v.b=s.read();s.at('cin','숫자, 기호, 숫자를 차례대로 읽어요.');s.at('switch',`op에 든 글자는 <b>${o}</b>. 맞는 case를 찾아요.`);const r={'+':a+b,'-':a-b,'*':a*b}[o];if(r==null){s.out+='?';s.at('default','맞는 기호가 없어서 default로 왔어요.')}else{s.out+=r;s.at(`case '${o}'`,`${a} ${o==='*'?'×':o} ${b} = <b>${r}</b>. 출력하고 break로 나가요.`)}}}]);
+quiz([
+['무엇이 출력될까요?','for (int i = 1; i <= 4; i++) {\n    if (i == 2) continue;\n    cout << i;\n}',['1','134','1234'],1,'2만 건너뛰고 3과 4는 나와요.',''],
+['무엇이 출력될까요?','for (int i = 1; i <= 4; i++) {\n    if (i == 2) break;\n    cout << i;\n}',['1','134','12'],0,'break는 반복을 아예 끝내요.',''],
+['무엇이 출력될까요?','int n = 5;\nswitch (n) {\n    case 1: cout << "A"; break;\n    default: cout << "B";\n}',['A','AB','B'],2,'맞는 case가 없어서 default로 가요.',''],
+['무엇이 출력될까요?','int n = 1;\nswitch (n) {\n    case 1: cout << "A";\n    case 2: cout << "B"; break;\n    case 3: cout << "C";\n}',['AB','A','ABC'],0,'case 1에 break가 없어서 case 2까지 흘러가요. 거기서 멈춰요.',''],
+['이 코드는 어떻게 될까요?','int i = 1;\nwhile (i <= 3) {\n    if (i == 2) continue;\n    cout << i;\n    i++;\n}',['13을 출력하고 끝나요','123을 출력하고 끝나요','끝나지 않아요'],2,'i가 2일 때 i++를 하지 못하고 계속 건너뛰어요.',null]],'건너뛰는 것과 끝내는 것을 구별해 보세요.');

@@ -18,9 +18,12 @@
   - 정렬마다 글, C++, 파이썬, 그림의 단계가 `src/sort/<이름>.txt` 한 파일에 있다(형식은 `src/sort/load.py`). 그림 도구는 `src/sort/viz.js`, 묶음과 순서는 `build.py`의 `GROUPS`와 `load.py`의 `ORDER`
   - 고친 뒤에는 `py src/sort/test.py`로 점검한다: 두 코드가 바르게 정렬하는지, 그림의 단계가 코드가 실제로 지나간 모습과 같은지 본다. 화면 점검은 `src/sort/page.js`
 - `cout/` `cin/` `if/` `for/` `while/` `for2/` `string/` `function/` `recursion/` `struct/` `pointer/`: C++ 문법 배우기 (C++언어 메뉴)
-- `check1/`~`check9/`: 확인문제 30개씩 (내용은 `src/checks/`)
-- `cprintf/` `cscanf/` `cif/`…`cpointer/`, `ccheck1/`~`ccheck9/`: C언어 배우기 13개와 확인문제 9개 (내용은 `src/lessons/c*.html`, `src/carray*.html`, `src/checks/c*.txt`)
-- `pyprint/`~`pyclass/`, `pycheck1/`~`pycheck9/`: 파이썬 배우기 13개, 메모장으로 실행하는 방법(`pynotepad/`), 확인문제 9개 (내용은 `src/lessons/py*.html`, `src/checks/py*.txt`)
+- `type/` `skip/`(C는 `ctype/` `cskip/`), `pyfloat/` `pyskip/` `pytuple/` `pyimport/`: 자료형, continue와 switch, 파이썬 실수·튜플·집합·import
+- `check1/`~`check11/`: 확인문제 30개씩 (내용은 `src/checks/`). 이름의 번호는 `build.py`의 `nums`가 메뉴 차례대로 붙여서 주소의 번호와 다를 수 있다
+  - 점검: `py src/tools/check_code.py 10 c10 py10 ...`(문제를 진짜로 실행), `py src/tools/check_steps.py 9101 type pyfloat ...`(그림과 실행 결과 견주기), `bash src/tools/shot.sh 1000 2600 type`(화면 사진)
+- `src/algo_lessons.txt`: 대회문제마다 필요한 수업. 문제 쪽의 "이 문제에 필요한 수업"과 수업 쪽의 "이제 풀 수 있는 대회문제"를 여기에서 만든다. 대회문제를 새로 넣으면 여기에도 한 줄 적는다
+- `cprintf/` `cscanf/` `cif/`…`cpointer/`, `ccheck1/`~`ccheck11/`: C언어 배우기 15개와 확인문제 11개 (내용은 `src/lessons/c*.html`, `src/carray*.html`, `src/checks/c*.txt`)
+- `pyprint/`~`pyclass/`, `pycheck1/`~`pycheck13/`: 파이썬 배우기 17개, 메모장으로 실행하는 방법(`pynotepad/`), 확인문제 13개 (내용은 `src/lessons/py*.html`, `src/checks/py*.txt`)
 - `pzstart/`~`pzstate/`, `pzgame1/`~`pzgame6/`, `pzmake/`, `pzcheck1/`~`pzcheck4/`: 파이게임 제로 명령어 11개, 게임 6개, 나만의 게임, 확인문제 4개
 - `pznotepad/`: 메모장으로 파이게임 제로 게임을 실행하는 방법(파이썬 3.12 기준, 3.14부터는 pygame이 설치되지 않음)
   - 설명은 `src/lessons/pz*.html`, 실행되는 코드는 `src/pz/pz*.txt`(게임의 ` #@3`은 3단계부터 나오는 줄), 문제는 `src/checks/pz*.txt`
