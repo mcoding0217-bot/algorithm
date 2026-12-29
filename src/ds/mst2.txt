@@ -1,0 +1,43 @@
+NAME: 한 마을에서 넓혀 가기 (프림)
+VIEW: box
+=== cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int g[7][7] = {{0}, {0,0,4,0,0,0,2}, {0,4,0,6,0,9,5}, {0,0,6,0,3,0,7},
+                   {0,0,0,3,0,1,0}, {0,0,9,0,1,0,8}, {0,2,5,7,0,8,0}};
+    int d[7] = {99, 0, 99, 99, 99, 99, 99}, done[7] = {0};
+    int total = 0; @n
+    for (int k = 0; k < 6; k++) {
+        int x = 0;
+        for (int i = 1; i <= 6; i++)
+            if (!done[i] && d[i] < d[x]) x = i;
+        done[x] = 1;
+        total += d[x]; @v
+        for (int i = 1; i <= 6; i++)
+            if (g[x][i] && !done[i] && g[x][i] < d[i])
+                d[i] = g[x][i]; @u
+    }
+    cout << total; @o
+    return 0;
+}
+=== py
+g = [[0,0,0,0,0,0,0], [0,0,4,0,0,0,2], [0,4,0,6,0,9,5], [0,0,6,0,3,0,7],
+     [0,0,0,3,0,1,0], [0,0,9,0,1,0,8], [0,2,5,7,0,8,0]]
+d = [99, 0, 99, 99, 99, 99, 99]
+done = [0] * 7
+total = 0 @n
+for k in range(6):
+    x = 0
+    for i in range(1, 7):
+        if not done[i] and d[i] < d[x]:
+            x = i
+    done[x] = 1
+    total += d[x] @v
+    for i in range(1, 7):
+        if g[x][i] and not done[i] and g[x][i] < d[i]:
+            d[i] = g[x][i] @u
+print(total) @o
+=== js
+const g=Array.from({length:7},()=>Array(7).fill(0));MSTE.forEach(([w,a,b])=>g[a][b]=g[b][a]=w);const d=[99,0,99,99,99,99,99],done=Array(7).fill(0),fr=[],on=[],a=stl(s,{d,done}),X=s.x,pic=(cur,to)=>X.graph={n:6,cur,to,on:[...on],e:MSTE.map(e=>e.slice(1)),w:MSTE.map(e=>e[0]),done:[1,2,3,4,5,6].filter(i=>done[i]),tag:d.map((v,i)=>!i||done[i]?null:v===99?'?':v)};let total=0;pic(0);s.vars={total};a('n','1번 마을에서 시작해 한 마을씩 넓혀 가요. d는 <b>이어진 마을들에서 그 마을까지 놓을 가장 싼 길</b>이에요. 99는 아직 모름이에요.',{d:[1]});for(let k=0;k<6;k++){let x=0;for(let i=1;i<7;i++)if(!done[i]&&d[i]<d[x])x=i;done[x]=1;total+=d[x];if(fr[x])on.push([fr[x],x]);pic(x);s.vars={k,x,total};a('v',k?`가장 싸게 이을 수 있는 곳은 ${d[x]}원인 <b>${x}번</b>이에요. ${fr[x]}번과 이어요. 지금까지 <b>${total}원</b>.`:'1번 마을부터 시작해요. 처음이라 돈이 들지 않아요.',{d:[x],done:[x]});for(let i=1;i<7;i++)if(g[x][i]&&!done[i]&&g[x][i]<d[i]){const o=d[i];d[i]=g[x][i];fr[i]=x;pic(x,[x,i]);s.vars={k,x,i,total};a('u',`${x}번에서 ${i}번까지는 <b>${d[i]}원</b>이에요. ${o===99?'처음으로 길을 알았어요.':`${o}원보다 싸요!`}`,{d:[i]})}}pic(0);s.vars={total};s.print(total);a('o',`모두 이었어요. <b>${total}원</b>, 크루스칼과 답이 같아요!`);

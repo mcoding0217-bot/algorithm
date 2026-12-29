@@ -1,0 +1,58 @@
+NAME: 싼 길부터 놓기 (크루스칼)
+VIEW: box
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int p[7] = {0, 1, 2, 3, 4, 5, 6};
+
+int root(int x) {
+    if (p[x] == x) return x;
+    return p[x] = root(p[x]);
+}
+
+int main() {
+    int e[9][3] = {{4,1,2}, {2,1,6}, {5,2,6}, {3,3,4}, {1,4,5},
+                   {6,2,3}, {7,3,6}, {8,5,6}, {9,2,5}};
+    vector<vector<int> > v;
+    for (int i = 0; i < 9; i++)
+        v.push_back(vector<int>(e[i], e[i] + 3)); @n
+    sort(v.begin(), v.end()); @s
+    int total = 0, cnt = 0;
+    for (int i = 0; i < 9; i++) {
+        int x = root(v[i][1]), y = root(v[i][2]); @f
+        if (x == y) continue; @c
+        p[y] = x;
+        total += v[i][0];
+        cnt++; @a
+        if (cnt == 5) break; @b
+    }
+    cout << total; @o
+    return 0;
+}
+=== py
+p = [0, 1, 2, 3, 4, 5, 6]
+
+def root(x):
+    if p[x] != x:
+        p[x] = root(p[x])
+    return p[x]
+
+v = [[4,1,2], [2,1,6], [5,2,6], [3,3,4], [1,4,5],
+     [6,2,3], [7,3,6], [8,5,6], [9,2,5]] @n
+v.sort() @s
+total = cnt = 0
+for i in range(9):
+    x, y = root(v[i][1]), root(v[i][2]) @f
+    if x == y:
+        continue @c
+    p[y] = x
+    total += v[i][0]
+    cnt += 1 @a
+    if cnt == 5:
+        break @b
+print(total) @o
+=== js
+const p=[0,1,2,3,4,5,6],v=MSTE.map(e=>[...e]),a=stl(s,{v,p}),X=s.x,rt=x=>p[x]===x?x:p[x]=rt(p[x]);X.graph={n:6,cur:0,on:[]};const pic=()=>{X.graph.e=v.map(e=>e.slice(1));X.graph.w=v.map(e=>e[0])};pic();a('n','마을 6개를 길로 모두 이어요. 선의 숫자는 길을 놓는 돈이에요. v에는 (돈, 마을, 마을)을 적었어요.');v.sort((q,r)=>q[0]-r[0]);pic();a('s','<b>싼 길부터</b> 줄을 세웠어요.');let total=0,cnt=0;for(let i=0;i<9;i++){const [w,q,r]=v[i],x=rt(q),y=rt(r);X.graph.to=[q,r];s.vars={i,x,y,total,cnt};a('f',`${w}원짜리 ${q}-${r} 길이에요. 대장은 ${x}와 ${y}. ${x===y?'<b>벌써 이어져 있어요.</b>':'아직 이어지지 않았어요.'}`,{v:[i]});if(x===y){a('c','놓으면 빙 도는 길이 생겨요. <b>지나가요.</b>',{v:[i]});continue}p[y]=x;total+=w;cnt++;X.graph.on.push([q,r]);s.vars={i,x,y,total,cnt};a('a',`길을 놓아요! ${cnt}개째, 지금까지 <b>${total}원</b>.`,{v:[i],p:[y]});if(cnt===5){a('b','마을이 6개니까 길 <b>5개</b>면 끝이에요. 비싼 길은 볼 필요도 없어요.');break}}X.graph.to=null;s.vars={total,cnt};s.print(total);a('o',`가장 적은 돈은 <b>${total}원</b>이에요.`);

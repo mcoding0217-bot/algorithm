@@ -1,0 +1,58 @@
+NAME: 프림을 우선순위 큐로
+VIEW: box
+=== cpp
+#include <iostream>
+#include <functional>
+#include <queue>
+#include <utility>
+#include <vector>
+using namespace std;
+
+int main() {
+    int e[9][3] = {{4,1,2}, {2,1,6}, {5,2,6}, {3,3,4}, {1,4,5},
+                   {6,2,3}, {7,3,6}, {8,5,6}, {9,2,5}};
+    vector<pair<int, int> > g[7];
+    for (int i = 0; i < 9; i++) {
+        g[e[i][1]].push_back(make_pair(e[i][0], e[i][2]));
+        g[e[i][2]].push_back(make_pair(e[i][0], e[i][1]));
+    }
+    int done[7] = {0}, total = 0;
+    priority_queue<pair<int, int>, vector<pair<int, int> >,
+                   greater<pair<int, int> > > q;
+    q.push(make_pair(0, 1)); @n
+    while (!q.empty()) {
+        int w = q.top().first, x = q.top().second;
+        q.pop(); @p
+        if (done[x]) continue; @c
+        done[x] = 1;
+        total += w; @v
+        for (int j = 0; j < (int)g[x].size(); j++)
+            if (!done[g[x][j].second])
+                q.push(g[x][j]); @u
+    }
+    cout << total; @o
+    return 0;
+}
+=== py
+import heapq
+e = [[4,1,2], [2,1,6], [5,2,6], [3,3,4], [1,4,5],
+     [6,2,3], [7,3,6], [8,5,6], [9,2,5]]
+g = [[] for i in range(7)]
+for w, a, b in e:
+    g[a].append((w, b))
+    g[b].append((w, a))
+done = [0] * 7
+total = 0
+q = [(0, 1)] @n
+while q:
+    w, x = heapq.heappop(q) @p
+    if done[x]:
+        continue @c
+    done[x] = 1
+    total += w @v
+    for t, y in g[x]:
+        if not done[y]:
+            heapq.heappush(q, (t, y)) @u
+print(total) @o
+=== js
+const g=Array.from({length:7},()=>[]);MSTE.forEach(([w,a,b])=>{g[a].push([w,b]);g[b].push([w,a])});const done=Array(7).fill(0),q=[[0,1]],on=[],a=stl(s,{done,'sorted(q)':q}),X=s.x,pic=(cur,to)=>X.graph={n:6,cur,to,on:[...on],e:MSTE.map(e=>e.slice(1)),w:MSTE.map(e=>e[0]),done:[1,2,3,4,5,6].filter(i=>done[i])};let total=0;pic(0);s.vars={total};a('n','큐 q에 (돈, 마을)을 넣어요. <b>가장 싼 것부터</b> 나와요. 1번 마을에서 시작해요.');while(q.length){const [w,x]=q.shift();s.vars={w,x,total};pic(x);a('p',`가장 싼 (${w}, ${x})${iga(x).slice(1)} 나왔어요.`,{done:[x]});if(done[x]){a('c',`${x}번은 벌써 이어져 있어요. <b>버려요.</b>`,{done:[x]});continue}const f=g[x].find(([t,y])=>t===w&&done[y]);if(f)on.push([f[1],x]);done[x]=1;total+=w;pic(x);s.vars={w,x,total};a('v',`${x}번을 이었어요. 지금까지 <b>${total}원</b>.`,{done:[x]});for(const [t,y] of g[x])if(!done[y]){q.push([t,y]);q.sort((m,n)=>m[0]-n[0]||m[1]-n[1]);pic(x,[x,y]);s.vars={w,x,total};a('u',`${x}번에서 ${y}번까지 ${t}원짜리 길이 있어요. (${t}, ${y})${eul(y).slice(1)} 넣어요.`,{'sorted(q)':[q.findIndex(z=>z[0]===t&&z[1]===y)]})}}pic(0);s.vars={total};s.print(total);a('o',`이번에도 <b>${total}원</b>이에요. 마을이 많아도 빨라요.`);

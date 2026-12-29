@@ -1,0 +1,64 @@
+NAME: 모두 이을 수 없다면?
+VIEW: box
+INP: 5
+ASK: 길의 수 (1부터 9까지)
+OK: ^[1-9]$
+=== cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int p[7] = {0, 1, 2, 3, 4, 5, 6};
+
+int root(int x) {
+    if (p[x] == x) return x;
+    return p[x] = root(p[x]);
+}
+
+int main() {
+    int e[9][3] = {{4,1,2}, {2,1,6}, {5,2,6}, {3,3,4}, {1,4,5},
+                   {6,2,3}, {7,3,6}, {8,5,6}, {9,2,5}};
+    int m, total = 0, cnt = 0;
+    cin >> m;
+    vector<vector<int> > v;
+    for (int i = 0; i < m; i++)
+        v.push_back(vector<int>(e[i], e[i] + 3));
+    sort(v.begin(), v.end()); @n
+    for (int i = 0; i < m; i++) {
+        int x = root(v[i][1]), y = root(v[i][2]);
+        if (x == y) continue; @c
+        p[y] = x;
+        total += v[i][0];
+        cnt++; @a
+    }
+    if (cnt == 5) cout << total; @o
+    else cout << -1; @x
+    return 0;
+}
+=== py
+p = [0, 1, 2, 3, 4, 5, 6]
+
+def root(x):
+    if p[x] != x:
+        p[x] = root(p[x])
+    return p[x]
+
+e = [[4,1,2], [2,1,6], [5,2,6], [3,3,4], [1,4,5],
+     [6,2,3], [7,3,6], [8,5,6], [9,2,5]]
+m = int(input())
+total = cnt = 0
+v = sorted(e[:m]) @n
+for i in range(m):
+    x, y = root(v[i][1]), root(v[i][2])
+    if x == y:
+        continue @c
+    p[y] = x
+    total += v[i][0]
+    cnt += 1 @a
+if cnt == 5:
+    print(total) @o
+else:
+    print(-1) @x
+=== js
+const m=+inp,p=[0,1,2,3,4,5,6],v=MSTE.slice(0,m).map(e=>[...e]).sort((q,r)=>q[0]-r[0]),a=stl(s,{v,p}),X=s.x,rt=x=>p[x]===x?x:p[x]=rt(p[x]);X.graph={n:6,cur:0,on:[],e:v.map(e=>e.slice(1)),w:v.map(e=>e[0])};let total=0,cnt=0;s.vars={m,total,cnt};a('n',`놓을 수 있는 길이 <b>${m}개</b>뿐이에요. 마을 6개를 모두 이을 수 있을까요?`);v.forEach(([w,q,r],i)=>{const x=rt(q),y=rt(r);X.graph.to=[q,r];if(x===y){s.vars={m,i,x,y,total,cnt};a('c',`${q}-${r} 길은 벌써 이어진 마을이라 지나가요.`,{v:[i]});return}p[y]=x;total+=w;cnt++;X.graph.on.push([q,r]);s.vars={m,i,x,y,total,cnt};a('a',`${w}원짜리 ${q}-${r} 길을 놓아요. 놓은 길은 <b>${cnt}개</b>.`,{v:[i],p:[y]})});X.graph.to=null;s.vars={m,total,cnt};if(cnt===5){s.print(total);a('o',`길을 5개 놓았으니 모두 이어졌어요. <b>${total}원</b>!`)}else{s.print(-1);a('x',`길을 ${cnt}개밖에 못 놓았어요. 5개가 안 되니 <b>모두 이을 수 없어요.</b> -1을 출력해요.`)}
