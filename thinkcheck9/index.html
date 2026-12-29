@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴퓨터 사고력 모의고사 9회 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="코딩을 몰라도 풀 수 있는 컴퓨터 사고력 10문제. 그림을 보고 풀고, 힌트와 정답 풀이도 볼 수 있어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;margin:12px 0}.nums button{height:48px;border:0;border-radius:10px;background:#eef4f8;color:var(--ink);font:700 18px/1 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer}
+.nums .ok{background:#bfe6cb}.nums .see{background:#ffd9c9}.nums [aria-current]{box-shadow:inset 0 0 0 3px var(--cw)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;color:var(--sub)}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px}
+#card{font-size:19px}#card h2{margin:8px 0 8px;outline:0}#card h3{margin:0 0 2px}
+.tag{display:inline-block;background:var(--cwbg);color:#0d4d98;border-radius:99px;padding:2px 14px;font-size:16px;font-weight:700}
+#pic{margin:16px 0}.qt{font-size:21px;font-weight:700;margin:0 0 12px}
+.em{font:700 27px/1.2 "Gowun Dodum","Segoe UI Emoji",sans-serif}.sh{width:36px;height:36px;display:block}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl>span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:50px;min-height:50px;padding:4px;border-radius:12px;background:#f4f8fb;border:2px solid var(--line)}.tl .q,.bd .q{background:#fff3b8;border-color:#e0b400}.tl .now{background:#fff3b8}.tl small{font-size:15px;font-weight:700;color:var(--sub)}
+.mn{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}.mn .sh{width:32px;height:32px}
+.cm{display:flex;flex-wrap:wrap;gap:12px 8px;margin:14px 0;padding:0;list-style:none;counter-reset:c}.cm li{counter-increment:c;margin:0;min-width:48px;padding:16px 10px 8px;border-radius:12px;background:#dcebff;font-weight:700;font-size:20px;text-align:center;position:relative}.cm li::before{content:counter(c);position:absolute;top:-9px;left:6px;min-width:22px;border-radius:9px;background:#1668c7;color:#fff;font-size:14px;line-height:22px}
+.bd{display:grid;gap:3px;justify-content:start;margin:12px 0;--x:54px}.bd>span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #b9d3e2;border-radius:8px}.bd .dk{background:#2f7fd6}.bd .tr{background:#d9f3df}.bd i{font-style:normal;font-weight:700;font-size:16px;color:var(--sub);display:flex;align-items:center;justify-content:center;padding:0 6px}.bd .em{font-size:clamp(17px,6vw,29px)}
+.tb{width:auto;min-width:240px;margin:8px 0}.tb td{font-size:18px}.tb .em{font-size:19px;font-weight:400}.tb td:first-child .em{font-weight:700}.tb .sh{margin:0 auto}
+.bl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.bl span{width:44px;height:44px;border-radius:50%;background:#dfe7ec;border:3px solid #8aa0ae;display:flex;align-items:center;justify-content:center}.bl .on{background:#ffd84d;border-color:#b98600;box-shadow:0 0 0 4px #fff0a8}.bl small{font-weight:700;font-size:17px}
+#op .bl{margin:4px;gap:9px}#op .bl span{width:28px;height:28px}
+.px{display:block;max-width:100%;height:auto}.nt{display:block;width:100%;height:auto;margin:6px 0}
+.pl{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0;padding:0 14px 8px;border-bottom:6px solid #8aa0ae}.pl span{border:2.5px solid #1c2b3a;border-radius:10px;font-weight:700;text-align:center;line-height:32px}
+.two2{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}.two2 p{margin:0;font-weight:700}
+.an{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.an label{margin:0;font-weight:700}.ip{display:flex;align-items:center;gap:8px}.an input{width:130px;font-size:24px;font-weight:700}
+#op{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#op .btn{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;min-height:58px;font:700 19px/1.4 "Gowun Dodum","Malgun Gothic",sans-serif}#op i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:#fff;text-align:center;line-height:30px;font-size:17px}#op .btn>span{flex:1}
+#op .ok{background:#bfe6cb;color:var(--ink)}#op .x{background:var(--ccwbg);color:#a32c10}
+#fb{margin:14px 0 6px;padding:10px 16px;border-radius:14px;background:#f4f8fb}#fb.ok{background:#e3f5e8;font-weight:700}#fb.x{background:#fff0ea}
+.btn.h{background:#ffe07a}.btn.s{background:#a9e2ba}.btn.s:hover{background:#8fd6a4}
+#hint,#sol{border-radius:16px;padding:16px 20px;margin:10px 0}#hint{background:#fff7d6}#sol{background:#e3f5e8}#hint p:last-child,#sol p:last-child{margin:0}.rt{font-size:21px}
+.mv{border-top:2px solid var(--line);padding-top:14px;margin:18px 0 0}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=765658d7">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=765658d7">C언어</a><a href="../cpp/?v=765658d7">C++언어</a><a href="../python/?v=765658d7">파이썬</a><a href="../pgzero/?v=765658d7">파이게임 제로</a><a href="../javascript/?v=765658d7">자바스크립트</a><a href="../jsgame/?v=765658d7">자바스크립트 게임</a><a href="../data/?v=765658d7">자료구조</a><a href="../stl/?v=765658d7">STL</a><a href="../method/?v=765658d7">알고리즘</a><a href="../contest/?v=765658d7">대회준비반</a><a href="../math/?v=765658d7">이산수학</a><a href="../think/?v=765658d7" aria-current="true">컴퓨터 사고력</a><a href="../algo/?v=765658d7">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="컴퓨터 사고력 메뉴"><a href="../thinkcheck1/?v=765658d7" class=ck>모의고사 1회</a><a href="../thinkcheck2/?v=765658d7" class=ck>모의고사 2회</a><a href="../thinkcheck3/?v=765658d7" class=ck>모의고사 3회</a><a href="../thinkcheck4/?v=765658d7" class=ck>모의고사 4회</a><a href="../thinkcheck5/?v=765658d7" class=ck>모의고사 5회</a><a href="../thinkcheck6/?v=765658d7" class=ck>모의고사 6회</a><a href="../thinkcheck7/?v=765658d7" class=ck>모의고사 7회</a><a href="../thinkcheck8/?v=765658d7" class=ck>모의고사 8회</a><a href="../thinkcheck9/?v=765658d7" class=ck aria-current="true">모의고사 9회</a><a href="../thinkcheck10/?v=765658d7" class=ck>모의고사 10회</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">모의고사 9회</h1>
+<p style="margin:12px 0 18px">그림을 잘 보고 차근차근 생각해요. 막히면 <b>힌트 보기</b>를, 다 풀었으면 <b>정답 보기</b>를 눌러 풀이를 읽어요. 종이에 그려 보면 더 쉬워요.</p>
+<section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
+<div class="key"><span><i style="background:#bfe6cb"></i>맞힌 문제</span><span><i style="background:#ffd9c9"></i>정답을 본 문제</span><span><i style="background:#eef4f8"></i>아직 안 푼 문제</span></div>
+<div class="btns" style="margin-bottom:0"><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
+<section id="card"><span class="tag" id="tg"></span><h2 id="nm" tabindex="-1"></h2><div id="st"></div><div id="pic"></div><p class="qt" id="qt"></p>
+<form class="an" id="fm"><label for="in">답 <span class="ip"><input id="in" inputmode="numeric" autocomplete="off"><b id="un"></b></span></label><button class="btn">확인하기</button></form>
+<div id="op"></div><p id="fb" aria-live="polite"></p>
+<div class="btns hs"><button class="btn h" id="hb" aria-expanded="false" aria-controls="hint">힌트 보기</button><button class="btn s" id="sb" aria-expanded="false" aria-controls="sol">정답 보기</button></div>
+<div id="hint" hidden></div><div id="sol" hidden></div>
+<div class="btns mv"><button class="btn b" id="pv">이전 문제</button><button class="btn" id="nx">다음 문제</button></div></section>
+<section><h2>다음에 할 것</h2><div class="btns" style="margin:0"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../thinkcheck10/?v=765658d7">모의고사 10회 풀기</a></div></section>
+</div>
+<script>
+// 컴퓨터 사고력 그림 도구. 색은 r 빨강 b 파랑 y 노랑 g 초록 o 주황 p 보라 w 흰색 k 검정,
+// 뒤의 숫자는 모양(0이나 없음 동그라미, 3 세모, 4 네모), 화살표는 그 색의 화살표, ':글'은 동그라미 안의 글
+const CO={r:'#ff8a75',b:'#74b3ff',y:'#ffd84d',g:'#86d9a0',o:'#ffb35c',p:'#cda6ff',w:'#fff',k:'#4b5c69'},CN={r:'빨강',b:'파랑',y:'노랑',g:'초록',o:'주황',p:'보라',w:'흰색',k:'검정'},DN={'↑':0,'→':90,'↓':180,'←':270};
+const shape=t=>{const m=/^([rbygopwk])(?:([034↑→↓←])|:(.+))?$/.exec(t);if(!m)return null;const f=`fill="${CO[m[1]]}" stroke="#1c2b3a" stroke-width="2.5" stroke-linejoin="round"`,k=m[2]||'0';
+ return `<svg class="sh" viewBox="0 0 40 40" role="img" aria-label="${CN[m[1]]} ${m[3]||({0:'동그라미',3:'세모',4:'네모'}[k]||'화살표 '+k)}">${k==='0'?`<circle cx="20" cy="20" r="17" ${f}/>`:k==='3'?`<path d="M20 4L37 35H3z" ${f}/>`:k==='4'?`<rect x="4" y="4" width="32" height="32" rx="3" ${f}/>`:`<path transform="rotate(${DN[k]} 20 20)" d="M20 3L35 20H26V37H14V20H5z" ${f}/>`}${m[3]?`<text x="20" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2b3a">${m[3]}</text>`:''}</svg>`};
+const ic=t=>shape(t)||`<span class="em">${t}</span>`,sp=s=>s.split(' ');
+// 한 줄로 놓기. '?'는 물음표 칸, now는 노랗게 칠할 칸, lab은 칸 아래에 쓸 글
+const row=(s,x={})=>`<div class="tl">${sp(s).map((t,i)=>`<span class="${t==='?'?'q':(x.now||[]).includes(i)?'now':''}">${ic(t)}${x.lab?`<small>${sp(x.lab)[i]}</small>`:''}</span>`).join('')}</div>`;
+const mini=s=>`<span class="mn">${sp(s).map(ic).join('')}</span>`;
+// 번호를 붙인 명령
+const cmds=s=>`<ol class="cm">${sp(s).map(t=>`<li>${t}</li>`).join('')}</ol>`;
+// 바둑판. '.'은 빈칸. rl과 cl은 줄과 칸의 이름
+const board=(R,x={})=>`<div class="bd" style="grid-template-columns:${x.rl?'auto ':''}repeat(${sp(R[0]).length},minmax(0,54px))">${x.cl?(x.rl?'<i></i>':'')+sp(x.cl).map(c=>`<i>${c}</i>`).join(''):''}${R.map((r,i)=>(x.rl?`<i>${sp(x.rl)[i]}</i>`:'')+sp(r).map(t=>`<span${t==='?'?' class="q"':t==='k4'?' class="dk"':t==='🌲'?' class="tr"':''}>${t==='.'||t==='k4'?'':ic(t)}</span>`).join('')).join('')}</div>`;
+const tb=R=>`<div class="scroll"><table class="tb">${R.map((r,i)=>`<tr>${r.map(t=>i?`<td>${ic(String(t))}</td>`:`<th>${t}</th>`).join('')}</tr>`).join('')}</table></div>`;
+// 켜진 전구 1, 꺼진 전구 0
+const bulbs=(s,lab)=>`<div class="bl">${[...s].map((c,i)=>`<span class="${c==='1'?'on':''}" role="img" aria-label="${c==='1'?'켜짐':'꺼짐'}">${lab?`<small>${sp(lab)[i]}</small>`:''}</span>`).join('')}</div>`;
+// 0과 1로 그린 그림. 줄은 /로 나눈다
+const px=s=>{const R=s.split('/'),W=R[0].length;return `<svg class="px" style="width:${W*24+4}px" viewBox="-2 -2 ${W*24+4} ${R.length*24+4}" role="img" aria-label="칸 그림 ${s}">${R.map((r,i)=>[...r].map((c,j)=>`<rect x="${j*24}" y="${i*24}" width="24" height="24" fill="${c==='1'?'#2f7fd6':'#fff'}" stroke="#1c2b3a" stroke-width="1.5"/>`).join('')).join('')}</svg>`};
+// 점과 선. P: '이름 x y 보일글|...', E: 'A-B:3 A>B' (:뒤는 선에 쓸 수, >는 한쪽 길). 글이 길면 네모 상자
+const netP=s=>Object.fromEntries(s.split('|').map(t=>{const [k,x,y,...l]=sp(t);return [k,{x:+x,y:+y,l:l.join(' ')||k}]}));
+const netE=s=>sp(s).map(t=>{const m=/^(.+?)([->])(.+?)(?::(.+))?$/.exec(t);return {a:m[1],b:m[3],d:m[2]==='>',w:m[4]}});
+const net=(ps,es,x={})=>{const P=netP(ps),V=Object.values(P),em=t=>[...t].length<=2,hw=t=>em(t)?23:[...t].reduce((s,c)=>s+(/[가-힣]/.test(c)?17:9),0)/2+11,W=x.w||Math.max(...V.map(p=>p.x+hw(p.l)))+6,H=x.h||Math.max(...V.map(p=>p.y))+30;
+ let s='';for(const e of netE(es)){const p=P[e.a],q=P[e.b],L=Math.hypot(q.x-p.x,q.y-p.y),u=(q.x-p.x)/L,v=(q.y-p.y)/L;s+=`<path d="M${p.x} ${p.y}L${q.x} ${q.y}" stroke="#7f9fb3" stroke-width="4.5"/>`;if(e.d){const X=q.x-u*27,Y=q.y-v*27;s+=`<path d="M${X} ${Y}L${X-u*17-v*9} ${Y-v*17+u*9}L${X-u*17+v*9} ${Y-v*17-u*9}z" fill="#1668c7"/>`}
+  if(e.w){const X=p.x+(q.x-p.x)*(x.z||.5),Y=p.y+(q.y-p.y)*(x.z||.5),h=Math.max(14,[...e.w].length*8+4);s+=`<rect x="${X-h}" y="${Y-14}" width="${2*h}" height="28" rx="14" fill="#fff" stroke="#7f9fb3" stroke-width="2"/><text x="${X}" y="${Y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2b3a">${e.w}</text>`}}
+ for(const p of V){const h=hw(p.l);s+=(em(p.l)?`<circle cx="${p.x}" cy="${p.y}" r="23" fill="#fff7d6" stroke="#1c2b3a" stroke-width="2.5"/>`:`<rect x="${p.x-h}" y="${p.y-20}" width="${2*h}" height="40" rx="12" fill="#fff7d6" stroke="#1c2b3a" stroke-width="2.5"/>`)+`<text x="${p.x}" y="${p.y+(em(p.l)?8:6)}" text-anchor="middle" font-size="${em(p.l)?21:16}" font-weight="700" fill="#1c2b3a">${p.l}</text>`}
+ return `<svg class="nt" style="max-width:${Math.round(W*(x.s||1.25))}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${x.t||'점과 선으로 그린 그림. '+es}">${s}</svg>`};
+// 쌓기: 맨 위부터. n은 크기(1부터)
+const pile=(s,big)=>`<div class="pl">${sp(s).map(t=>{const m=/^([rbygop])(\d)?$/.exec(t);return `<span style="background:${CO[m[1]]};width:${big?60+46*m[2]:150}px">${big?m[2]:CN[m[1]]}</span>`}).join('')}</div>`;
+// 하는 시간을 막대로: [이름, 시작, 끝]
+const bars=(A,M)=>{const U=300/(M-1),y=i=>34+i*36;let s='';for(let t=1;t<=M;t++)s+=`<path d="M${70+(t-1)*U} 26V${y(A.length)}" stroke="#cfe3ef" stroke-width="2"/><text x="${70+(t-1)*U}" y="18" text-anchor="middle" font-size="15" font-weight="700" fill="#4a6072">${t}시</text>`;
+ A.forEach(([n,a,b],i)=>{s+=`<text x="4" y="${y(i)+22}" font-size="17" font-weight="700" fill="#1c2b3a">${n}</text><rect x="${70+(a-1)*U}" y="${y(i)+4}" width="${(b-a)*U}" height="26" rx="8" fill="${Object.values(CO)[i%6]}" stroke="#1c2b3a" stroke-width="2"/>`});return `<svg class="nt" style="max-width:520px" viewBox="0 0 392 ${y(A.length)+4}" role="img" aria-label="${A.map(a=>`${a[0]} ${a[1]}시부터 ${a[2]}시까지`).join(', ')}">${s}</svg>`};
+// 거북이가 그린 선: F 앞으로, R 오른쪽으로 돌기, L 왼쪽으로 돌기. 처음에는 위를 본다
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+const turtle=(s,x=0,y=0,d=0)=>{const P=[[x,y]];for(const c of s.replace(/ /g,'')){if(c==='R')d=(d+1)%4;else if(c==='L')d=(d+3)%4;else{x+=DX[d];y+=DY[d];P.push([x,y])}}return {P,x,y,d}};
+const trace=s=>{const P=turtle(s).P,a=Math.min(...P.map(p=>p[0])),b=Math.min(...P.map(p=>p[1])),U=34,Q=P.map(p=>[16+(p[0]-a)*U,16+(p[1]-b)*U]),W=Math.max(...Q.map(q=>q[0]))+16,H=Math.max(...Q.map(q=>q[1]))+16;return `<svg class="px" style="width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="선 그림"><polyline points="${Q.map(q=>q.join()).join(' ')}" fill="none" stroke="#1668c7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${Q[0][0]}" cy="${Q[0][1]}" r="9" fill="#ff8a75" stroke="#1c2b3a" stroke-width="2"/></svg>`};
+// 정답을 다시 풀어 확인할 때 쓰는 도구(점검용)
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p])),subs=a=>a.reduce((r,x)=>[...r,...r.map(s=>[...s,x])],[[]]),sum=a=>a.reduce((x,y)=>x+y,0),pick=(X,f)=>X.map((x,i)=>f(x,i)?i+1:0).filter(Boolean);
+const steps=(s,ok,nx)=>{let F=[s],n=0;const seen=new Set([JSON.stringify(s)]);while(F.length){if(F.some(ok))return n;n++;F=F.flatMap(nx).filter(y=>{const k=JSON.stringify(y);return !seen.has(k)&&seen.add(k)})}return null};
+const adj=(es,k)=>netE(es).flatMap(e=>e.a===k?[[e.b,+e.w||1]]:e.b===k&&!e.d?[[e.a,+e.w||1]]:[]),nodes=es=>[...new Set(netE(es).flatMap(e=>[e.a,e.b]))];
+const dists=(es,s)=>{const D={[s]:0};for(let i=0;i<30;i++)for(const k of Object.keys(D))for(const [b,w] of adj(es,k))if(D[b]==null||D[b]>D[k]+w)D[b]=D[k]+w;return D};
+const MV={'→':[0,1],'←':[0,-1],'↑':[-1,0],'↓':[1,0]},find=(B,t)=>{for(let r=0;r<B.length;r++){const c=sp(B[r]).indexOf(t);if(c>=0)return [r,c]}},at=(B,r,c)=>B[r]&&sp(B[r])[c];
+const walk=(B,s,m)=>{let [r,c]=find(B,s);for(const k of m.replace(/ /g,'')){r+=MV[k][0];c+=MV[k][1]}return at(B,r,c)};
+const B=['🐸 . 🍇 . .','. . . . .','. . . 🍎 .','. 🍌 . 🍓 .','. . . . 🍇'],FD='A-B A-C A-D D-E E-F E-G',HP=[['🐻',2],['🐰',5],['🦊',3],['🐱',5]],MD={기쁨:{'⭐':'놀람','🌙':'졸림'},졸림:{'⭐':'기쁨','🌙':'졸림'},놀람:{'⭐':'놀람','🌙':'기쁨'}};
+const Q=[
+{n:'지그재그 편지',lv:1,q:'<p>글자를 <b>위, 아래, 위, 아래</b>로 번갈아 적은 다음, 윗줄과 아랫줄을 따로 보냈어요.</p>',p:'<p>윗줄</p>'+row('나 가 에 았')+'<p>아랫줄</p>'+row('비 꽃 앉 다'),a:'원래 편지는 무엇일까요?',x:['꽃에 나비가 앉았다','나비가 앉았다 꽃에','나비가 꽃에 앉았다','꽃에 앉았다 나비가'],r:3,h:'윗줄 첫 글자, 아랫줄 첫 글자, 윗줄 둘째 글자 차례로 읽어 보세요.',w:'나, 비, 가, 꽃, 에, 앉, 았, 다 차례로 읽으면 "나비가 꽃에 앉았다"예요.',t:'글자는 그대로 두고 <b>자리만 바꾸는</b> 암호예요.',c:x=>pick(x,s=>{const a=[...s.replace(/ /g,'')];return a.filter((_,i)=>i%2===0).join('')==='나가에았'&&a.filter((_,i)=>i%2).join('')==='비꽃앉다'})},
+{n:'오늘 입을 옷',lv:1,q:'<p>규칙을 <b>위에서부터 하나씩</b> 보고, <b>처음으로 맞는 규칙</b>만 따라요.</p><ol><li>비가 오면 우비를 입어요.</li><li>10도보다 추우면 외투를 입어요.</li><li>해가 나면 모자를 써요.</li><li>아무것도 맞지 않으면 티셔츠만 입어요.</li></ol><p>오늘은 <b>5도이고 비가 와요</b>.</p>',a:'오늘은 무엇을 입거나 쓸까요?',x:['우비','외투','모자','티셔츠만'],r:1,h:'추운 것도 맞지만, 규칙을 보는 차례를 생각해 보세요.',w:'1번 규칙이 맞으니까 우비를 입고, 아래 규칙은 보지 않아요.|2번 규칙도 맞지만 차례가 뒤라서 쓰지 않아요.',t:'프로그램의 <b>만약, 아니고 만약, 아니면</b>도 위에서부터 보고 하나만 골라요. 차례가 중요해요.',c:()=>{const rain=true,deg=5,sun=false;return rain?'우비':deg<10?'외투':sun?'모자':'티셔츠만'}},
+{n:'급한 동물 먼저',lv:1,q:'<p>동물 병원에서는 <b>급한 점수가 높은 동물부터</b> 치료해요. 점수가 같으면 <b>먼저 온 동물</b>부터예요. 왼쪽 동물이 먼저 왔어요.</p>',p:row('🐻 🐰 🦊 🐱',{lab:'2점 5점 3점 5점'}),a:'치료하는 차례는?',x:['🐱 🐰 🦊 🐻','🐻 🐰 🦊 🐱','🐰 🦊 🐱 🐻','🐰 🐱 🦊 🐻'],m:mini,r:4,h:'5점인 동물이 둘이에요. 누가 먼저 왔나요?',w:'5점인 토끼와 고양이 가운데 토끼가 먼저 왔어요.|그다음 3점인 여우, 2점인 곰이에요.',t:'급한 것부터 꺼내는 줄을 <b>우선순위 큐</b>라고 해요.',c:()=>[...HP].sort((a,b)=>b[1]-a[1]).map(a=>a[0]).join(' ')},
+{n:'접은 종이의 구멍',lv:2,q:'<p>종이를 <b>반으로 접고, 또 반으로 접고, 또 반으로</b> 접었어요. 세 번 접은 종이에 구멍을 <b>한 번</b> 뚫었어요. 구멍은 접힌 자리에 닿지 않아요.</p>',a:'종이를 모두 펼치면 구멍은 몇 개일까요?',r:8,u:'개',h:'한 번 접으면 종이가 2겹이에요. 두 번 접으면 몇 겹일까요?',w:'한 번 접으면 2겹, 두 번 접으면 4겹, 세 번 접으면 8겹이에요.|구멍 하나가 8겹을 뚫으니까 펼치면 8개예요.',t:'<b>두 배씩</b> 늘면 금방 아주 커져요. 10번 접으면 1024겹이에요.',c:()=>2**3},
+{n:'이름 붙인 명령',lv:2,q:'<p>명령 여러 개를 묶어 이름을 붙였어요.</p>',p:tb([['이름','하는 일'],['꽃','→ → ↓'],['별','↓ ←']])+board(B)+'<p>개구리가 이 명령을 해요.</p>'+cmds('꽃 별 꽃'),a:'개구리가 도착한 칸에는 무엇이 있을까요?',x:sp('🍎 🍓 🍇 🍌'),m:ic,r:2,h:'꽃을 → → ↓ 로, 별을 ↓ ← 로 풀어서 한 줄로 써 보세요.',w:'풀어 쓰면 → → ↓ ↓ ← → → ↓ 예요.|오른쪽으로 3칸, 아래로 3칸 간 셈이라 딸기 칸이에요.',t:'명령을 묶어 이름을 붙인 것을 <b>함수</b>라고 해요. 한 번 만들면 여러 번 쓸 수 있어요.',c:()=>walk(B,'🐸','→→↓'+'↓←'+'→→↓')},
+{n:'신호등 두 개',lv:2,q:'<p>신호등 두 개를 나란히 놓고 신호를 보내요. 신호등마다 <b>빨강, 노랑, 초록 가운데 하나</b>만 켜져요. 두 신호등의 색이 같아도 돼요.</p>',p:row('r y')+row('y r'),a:'서로 다른 신호를 모두 몇 가지 보낼 수 있을까요?',r:9,u:'가지',h:'왼쪽이 빨강일 때 오른쪽이 될 수 있는 색을 먼저 세어 보세요.',w:'왼쪽 색 하나마다 오른쪽 색이 3가지예요. 3 × 3 = 9가지예요.|빨강·노랑과 노랑·빨강은 서로 다른 신호예요.',t:'자리와 색이 늘면 나타낼 수 있는 것이 <b>곱하기</b>로 늘어요. 비밀번호가 길수록 안전한 까닭이에요.',c:()=>new Set(['r','y','g'].flatMap(a=>['r','y','g'].map(b=>a+b))).size},
+{n:'빈자리로 옮기기',lv:2,q:'<p>주차 칸이 4개 있어요. 차를 <b>한 번에 한 대씩 빈 칸으로</b> 옮길 수 있어요. 멀리 있는 빈 칸으로도 갈 수 있어요.</p>',p:'<p>지금</p>'+row('r4 b4 g4 ·')+'<p>바라는 모습</p>'+row('g4 b4 r4 ·'),a:'적어도 몇 번 옮겨야 할까요?',r:3,u:'번',h:'빨강과 초록을 바꾸려면 하나는 잠깐 빈 칸에 가 있어야 해요.',w:'빨강을 빈 칸으로, 초록을 첫째 칸으로, 빨강을 셋째 칸으로 옮겨요. 세 번이에요.|두 번으로는 둘 가운데 하나가 제자리에 갈 수 없어요.',t:'두 값을 바꿀 때 컴퓨터도 <b>빈 상자 하나</b>를 써요.',c:()=>steps(['r','b','g','.'],a=>a.join('')==='gbr.',a=>range(0,3).filter(i=>a[i]!=='.').map(i=>{const b=[...a];b[b.indexOf('.')]=a[i];b[i]='.';return b}))},
+{n:'초콜릿 쪼개기',lv:2,q:'<p>초콜릿은 <b>세로 3칸, 가로 4칸</b>이에요. 한 번에 <b>조각 하나를 집어 곧은 선을 따라 둘로</b> 쪼개요. 여러 조각을 겹쳐서 쪼갤 수는 없어요.</p>',p:board(['o4 o4 o4 o4','o4 o4 o4 o4','o4 o4 o4 o4']),a:'한 칸짜리 12개로 모두 나누려면 몇 번 쪼개야 할까요?',r:11,u:'번',h:'한 번 쪼갤 때마다 조각의 수가 몇 개 늘어나는지 보세요.',w:'처음에는 조각이 1개예요. 한 번 쪼갤 때마다 꼭 1개씩 늘어요.|1개에서 12개가 되려면 11번 쪼개야 해요. 어떤 차례로 쪼개도 같아요.',t:'바뀌지 않는 규칙을 찾으면 하나하나 해 보지 않아도 답을 알 수 있어요.',c:()=>{const M={},f=(a,b)=>{const k=a+','+b;if(a*b===1)return 0;if(M[k]!=null)return M[k];let m=99;for(let i=1;i<a;i++)m=Math.min(m,1+f(i,b)+f(a-i,b));for(let i=1;i<b;i++)m=Math.min(m,1+f(a,i)+f(a,b-i));return M[k]=m};return f(3,4)}},
+{n:'장난감 로봇의 기분',lv:2,q:'<p>로봇은 지금 <b>기쁨</b>이에요. 단추를 누르면 <b>지금 기분에 따라</b> 다음 기분이 정해져요.</p>',p:tb([['지금 기분','⭐을 누르면','🌙을 누르면'],...Object.entries(MD).map(([k,v])=>[k,v['⭐'],v['🌙']])])+cmds('⭐ 🌙 🌙 ⭐ ⭐'),a:'단추를 모두 누른 뒤 로봇의 기분은?',x:['기쁨','졸림','놀람','알 수 없어요'],r:3,h:'기분이 바뀔 때마다 적어 두고, 그 기분의 줄에서 다음 칸을 읽으세요.',w:'기쁨 → 놀람 → 기쁨 → 졸림 → 기쁨 → 놀람으로 바뀌어요.',t:'지금 상태와 들어온 신호로 다음 상태를 정하는 것을 <b>상태 기계</b>라고 해요. 자판기도 이렇게 움직여요.',c:()=>sp('⭐ 🌙 🌙 ⭐ ⭐').reduce((s,k)=>MD[s][k],'기쁨')},
+{n:'아이스크림 가게',lv:3,q:'<p>모든 마을에서 <b>자기 마을이나 길 하나만 건넌 마을</b>에서 아이스크림을 살 수 있게 하려고 해요.</p>',p:net('A 110 110 가|B 30 36 나|C 30 184 다|D 215 110 라|E 320 110 마|F 400 36 바|G 400 184 사',FD),a:'가게를 적어도 몇 곳에 열어야 할까요?',r:2,u:'곳',h:'길이 많이 붙은 마을에 열면 여러 마을이 한꺼번에 좋아져요.',w:'가에 열면 가, 나, 다, 라가, 마에 열면 라, 마, 바, 사가 살 수 있어요. 두 곳이면 모두 돼요.|한 곳으로는 나와 바가 함께 갈 수 없어서 안 돼요.',t:'소방서나 와이파이를 어디에 둘지 정할 때도 이 문제를 풀어요.',c:()=>{const N=nodes(FD);return Math.min(...subs(N).filter(s=>N.every(n=>s.includes(n)||adj(FD,n).some(([b])=>s.includes(b)))).map(s=>s.length))}}
+];
+const $=i=>document.getElementById(i),KEY='thinkcheck9';Q.sort((a,b)=>a.lv-b.lv);
+// 푼 기록: 1은 맞힘, 2는 정답을 봄. 새로고침해도 남고, 창을 닫으면 지워져요
+let S=[],k=0;try{S=JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},face=(q,i)=>q.m?q.m(q.x[i]):q.x[i],right=q=>q.x?face(q,q.r-1):q.r+(q.u||'');
+function board0(){const n=S.filter(x=>x===1).length;$('sc').textContent=n===Q.length?`${Q.length}문제를 모두 맞혔어요! 정말 대단해요!`:`${Q.length}문제 중 ${n}문제를 맞혔어요.`;$('left').hidden=n===Q.length;
+ [...$('ns').children].forEach((b,i)=>{b.className=S[i]===1?'ok':S[i]===2?'see':'';b.setAttribute('aria-label',`${i+1}번 ${S[i]===1?'맞힘':S[i]===2?'정답을 봄':'안 풂'}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+const say=(c,t)=>{$('fb').className=c;$('fb').textContent=t},open=(b,p,on,t)=>{$(p).hidden=!on;$(b).setAttribute('aria-expanded',on);$(b).textContent=t+(on?' 닫기':' 보기')};
+const hint=on=>open('hb','hint',on,'힌트'),sol=on=>{open('sb','sol',on,'정답');if(on&&Q[k].x)$('op').children[Q[k].r-1].classList.add('ok')};
+function good(){S[k]=1;save();board0();say('ok','맞았어요! 풀이도 읽어 봐요.');sol(true)}
+function show(i,move){k=i;const q=Q[i];board0();$('tg').textContent=`${i+1}번 · ${['','쉬움','보통','어려움'][q.lv]}`;$('nm').textContent=q.n;$('st').innerHTML=q.q;$('pic').innerHTML=q.p||'';$('qt').innerHTML=q.a;
+ $('fm').hidden=!!q.x;$('in').value='';$('un').textContent=q.u||'';$('op').hidden=!q.x;$('op').className=q.m?'pc':'';$('op').innerHTML=q.x?q.x.map((_,j)=>`<button type="button" class="btn b"><i>${j+1}</i><span>${face(q,j)}</span></button>`).join(''):'';
+ [...$('op').children].forEach((b,j)=>b.onclick=()=>{if(j===q.r-1)good();else{b.classList.add('x');say('x','아쉬워요. 그림을 다시 보고 다른 것을 골라 봐요.')}});
+ $('hint').innerHTML=`<h3>힌트</h3><p>${q.h}</p>`;$('sol').innerHTML=`<h3>정답</h3><p class="rt">${q.x?`<b>${q.r}번</b> `:''}<b>${right(q)}</b></p><h3>풀이</h3>${q.w.split('|').map(t=>`<p>${t}</p>`).join('')}<h3>컴퓨터는 이렇게 써요</h3><p>${q.t}</p>`;
+ hint(false);sol(false);say('',S[i]===1?'맞힌 문제예요. 다시 풀어 봐도 돼요.':S[i]===2?'정답을 본 문제예요. 이제 스스로 풀어 봐요.':q.x?'알맞은 것을 눌러 보세요.':'숫자를 쓰고 "확인하기"를 눌러요.');
+ $('pv').disabled=!i;$('nx').disabled=i===Q.length-1;if(move){$('card').scrollIntoView({block:'start'});$('nm').focus({preventScroll:true})}}
+$('fm').onsubmit=e=>{e.preventDefault();const t=$('in').value.replace(/[^0-9]/g,'');if(!t)say('','답을 숫자로 써 주세요.');else if(+t===Q[k].r)good();else say('x','아쉬워요. 그림을 다시 보고 하나씩 세어 봐요.')};
+$('hb').onclick=()=>hint($('hint').hidden);$('sb').onclick=()=>{const on=$('sol').hidden;sol(on);if(on&&S[k]!==1){S[k]=2;save();board0()}};
+$('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);
+$('left').onclick=()=>{for(let d=1;d<=Q.length;d++){const j=(k+d)%Q.length;if(S[j]!==1)return show(j,true)}};
+$('again').onclick=()=>{if(!S.some(Boolean)||confirm('푼 기록을 지우고 처음부터 다시 풀까요?')){S=[];save();show(0,true)}};
+Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>show(i,true);$('ns').append(b)});
+show(Math.max(0,Q.findIndex((q,i)=>S[i]!==1)));
+</script></body></html>

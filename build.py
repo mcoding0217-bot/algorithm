@@ -10,7 +10,7 @@ esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("algo", "대회문제(KOI)"))
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("algo", "대회문제(KOI)"))
 # C++언어 안의 메뉴. C++ 페이지에서는 위쪽 메뉴 아래에 한 번 더 보여 준다
 MENU = (("cout", "cout"), ("notepad", "메모장으로 실행"), ("cin", "cin"), ("if", "if"), ("for", "for"), ("while", "while"), ("check1", "확인문제 1"),
         ("for2", "다중 for"), ("check2", "확인문제 2"), ("array", "1차원 배열"), ("check3", "확인문제 3"), ("array2", "2차원 배열"), ("check4", "확인문제 4"),
@@ -68,7 +68,9 @@ MATHMENU = (("mathpattern", "규칙과 수열"), ("mathlogic", "논리와 추리
             ("mathcheck7", "영재원 모의고사 1"), ("mathcheck9", "영재원 모의고사 2"), ("mathcheck11", "영재원 모의고사 3"),
             ("mathcheck8", "정보올림피아드 1차 모의고사 1"), ("mathcheck10", "정보올림피아드 1차 모의고사 2"), ("mathcheck12", "정보올림피아드 1차 모의고사 3"))
 MATHS = [k for k, _ in MATHMENU if "check" not in k]
-DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학")}
+# 컴퓨터 사고력: 모의고사 10회. 문제는 src/think/<회>.js, 그림 도구는 draw.js, 화면은 think.html과 play.js
+THINKMENU = tuple((f"thinkcheck{i}", f"모의고사 {i}회") for i in range(1, 11))
+DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
@@ -301,6 +303,13 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest9", "bitdp", "rangedp", "treedp"), ("contest10", "kmp", "ccw"), ("contest7", "number", "compress", "sweep"), ("contest8", "fenwick", "lazy", "lca"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono"),
           ("math1", "mathpattern", "mathlogic", "mathset"), ("math2", "mathcount", "mathperm", "mathpigeon"), ("math3", "mathmod", "mathbase", "mathxor"), ("math4", "mathrec", "mathprob"), ("math5", "mathgraph", "mathtree", "mathpath"), ("math6", "mathgame", "mathpuzzle", "mathcode", "mathflow"), ("math7", *MATHS), *((f"math{i}", *MATHS) for i in range(8, 13))): check(*a)
 
+THINKABOUT = {}
+for i, (name, title) in enumerate(THINKMENU, 1):
+    data = rd(f"think/{i}.js").strip(); names = re.findall(r"^\{n:'(.*?)'", data, re.M); assert len(names) == 10, (i, len(names))
+    THINKABOUT[name] = ", ".join(names[:3]) + "처럼 그림을 보고 푸는 10문제"
+    v = {"FONT": FONT, "CSS": rd("style.css"), "THINK": rd("think/think.css").rstrip(), "MENU": menu("../", name), "TITLE": title, "NEXT": nextlink(name), "DRAW": rd("think/draw.js").rstrip(), "DATA": data, "PLAY": rd("think/play.js").rstrip().replace("{{NAME}}", name)}
+    (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("think/think.html")), encoding="utf-8", newline="\n")
+
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
          "for2": "반복 안에서 또 반복하기", "array": "한 줄로 놓인 상자에 저장하기", "array2": "표 모양 상자에 저장하기", "string": "단어와 문장 다루기", "function": "일을 맡아 하는 기계 만들기",
@@ -340,6 +349,7 @@ ABOUT = {"mathpattern": "되풀이되는 것과 커지는 것을 찾아요.", "m
          "number": "소수를 한꺼번에 찾고 최대공약수를 구해요.", "compress": "큰 숫자를 작은 번호로 바꿔요.", "sweep": "정렬하고 왼쪽부터 한 번만 훑어요.", "fenwick": "짧은 코드로 구간의 합을 구해요.", "lazy": "쪽지를 붙여 구간에 한꺼번에 더해요.", "lca": "나무에서 두 칸이 처음 만나는 곳을 찾아요.",
          "bitdp": "켜고 끈 모습을 숫자 하나로 적어요.", "rangedp": "짧은 구간부터 답을 늘려 가요.", "treedp": "나무의 아래에서 위로 답을 올려요.", "kmp": "긴 글에서 말을 빨리 찾아요.", "ccw": "꺾이는 방향으로 점과 선 문제를 풀어요.",
          "sort": f"차례대로 줄을 세우는 방법 {len(SORTS)}가지를 움직이는 그림과 C++, 파이썬 코드로 배워요."}
+ABOUT.update(THINKABOUT)
 def dscards(items):
     out, since = "", []
     for k, n in items:
@@ -354,6 +364,7 @@ f.write_text(t, encoding="utf-8", newline="\n")
 INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들어져 있는 도구 상자</b>예요. 직접 만들지 않아도 한 줄로 쓸 수 있어서 문제를 빨리 풀 수 있어요."),
           "method": ("완전 탐색, 그리디, 동적 계획법을", "알고리즘은 <b>문제를 푸는 방법</b>이에요. 어떤 문제에 어떤 방법을 쓰면 좋을지 하나씩 알아봐요."),
           "math": ("규칙 찾기, 경우의 수, 이진수, 점과 선, 게임 전략을", "이산수학은 <b>셀 수 있는 것을 다루는 수학</b>이에요. 코딩을 몰라도 배울 수 있어요. 차례대로 배우고 모의고사까지 풀면 <b>영재원</b>과 <b>정보올림피아드 1차 대회</b>를 준비할 수 있어요."),
+          "think": ("그림으로 푸는 컴퓨터 사고력 모의고사 10회를", "컴퓨터 사고력은 <b>컴퓨터처럼 차근차근 생각하는 힘</b>이에요. 코딩을 몰라도 그림을 보고 풀 수 있어요. 모의고사마다 10문제가 있고, 문제마다 <b>힌트 보기</b>와 <b>정답 보기</b>가 있어요."),
           "contest": ("덱, 다익스트라, 세그먼트 트리를", "대회에 나오는 <b>조금 어려운 도구</b>들이에요. 자료구조와 알고리즘을 먼저 배우고 오면 훨씬 쉬워요.")}
 for k, (m, n) in DSC.items():
     f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")

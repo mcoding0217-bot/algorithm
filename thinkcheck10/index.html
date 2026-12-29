@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴퓨터 사고력 모의고사 10회 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="코딩을 몰라도 풀 수 있는 컴퓨터 사고력 10문제. 그림을 보고 풀고, 힌트와 정답 풀이도 볼 수 있어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;margin:12px 0}.nums button{height:48px;border:0;border-radius:10px;background:#eef4f8;color:var(--ink);font:700 18px/1 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer}
+.nums .ok{background:#bfe6cb}.nums .see{background:#ffd9c9}.nums [aria-current]{box-shadow:inset 0 0 0 3px var(--cw)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;color:var(--sub)}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px}
+#card{font-size:19px}#card h2{margin:8px 0 8px;outline:0}#card h3{margin:0 0 2px}
+.tag{display:inline-block;background:var(--cwbg);color:#0d4d98;border-radius:99px;padding:2px 14px;font-size:16px;font-weight:700}
+#pic{margin:16px 0}.qt{font-size:21px;font-weight:700;margin:0 0 12px}
+.em{font:700 27px/1.2 "Gowun Dodum","Segoe UI Emoji",sans-serif}.sh{width:36px;height:36px;display:block}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl>span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:50px;min-height:50px;padding:4px;border-radius:12px;background:#f4f8fb;border:2px solid var(--line)}.tl .q,.bd .q{background:#fff3b8;border-color:#e0b400}.tl .now{background:#fff3b8}.tl small{font-size:15px;font-weight:700;color:var(--sub)}
+.mn{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}.mn .sh{width:32px;height:32px}
+.cm{display:flex;flex-wrap:wrap;gap:12px 8px;margin:14px 0;padding:0;list-style:none;counter-reset:c}.cm li{counter-increment:c;margin:0;min-width:48px;padding:16px 10px 8px;border-radius:12px;background:#dcebff;font-weight:700;font-size:20px;text-align:center;position:relative}.cm li::before{content:counter(c);position:absolute;top:-9px;left:6px;min-width:22px;border-radius:9px;background:#1668c7;color:#fff;font-size:14px;line-height:22px}
+.bd{display:grid;gap:3px;justify-content:start;margin:12px 0;--x:54px}.bd>span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #b9d3e2;border-radius:8px}.bd .dk{background:#2f7fd6}.bd .tr{background:#d9f3df}.bd i{font-style:normal;font-weight:700;font-size:16px;color:var(--sub);display:flex;align-items:center;justify-content:center;padding:0 6px}.bd .em{font-size:clamp(17px,6vw,29px)}
+.tb{width:auto;min-width:240px;margin:8px 0}.tb td{font-size:18px}.tb .em{font-size:19px;font-weight:400}.tb td:first-child .em{font-weight:700}.tb .sh{margin:0 auto}
+.bl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.bl span{width:44px;height:44px;border-radius:50%;background:#dfe7ec;border:3px solid #8aa0ae;display:flex;align-items:center;justify-content:center}.bl .on{background:#ffd84d;border-color:#b98600;box-shadow:0 0 0 4px #fff0a8}.bl small{font-weight:700;font-size:17px}
+#op .bl{margin:4px;gap:9px}#op .bl span{width:28px;height:28px}
+.px{display:block;max-width:100%;height:auto}.nt{display:block;width:100%;height:auto;margin:6px 0}
+.pl{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0;padding:0 14px 8px;border-bottom:6px solid #8aa0ae}.pl span{border:2.5px solid #1c2b3a;border-radius:10px;font-weight:700;text-align:center;line-height:32px}
+.two2{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}.two2 p{margin:0;font-weight:700}
+.an{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.an label{margin:0;font-weight:700}.ip{display:flex;align-items:center;gap:8px}.an input{width:130px;font-size:24px;font-weight:700}
+#op{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#op .btn{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;min-height:58px;font:700 19px/1.4 "Gowun Dodum","Malgun Gothic",sans-serif}#op i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:#fff;text-align:center;line-height:30px;font-size:17px}#op .btn>span{flex:1}
+#op .ok{background:#bfe6cb;color:var(--ink)}#op .x{background:var(--ccwbg);color:#a32c10}
+#fb{margin:14px 0 6px;padding:10px 16px;border-radius:14px;background:#f4f8fb}#fb.ok{background:#e3f5e8;font-weight:700}#fb.x{background:#fff0ea}
+.btn.h{background:#ffe07a}.btn.s{background:#a9e2ba}.btn.s:hover{background:#8fd6a4}
+#hint,#sol{border-radius:16px;padding:16px 20px;margin:10px 0}#hint{background:#fff7d6}#sol{background:#e3f5e8}#hint p:last-child,#sol p:last-child{margin:0}.rt{font-size:21px}
+.mv{border-top:2px solid var(--line);padding-top:14px;margin:18px 0 0}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=765658d7">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=765658d7">C언어</a><a href="../cpp/?v=765658d7">C++언어</a><a href="../python/?v=765658d7">파이썬</a><a href="../pgzero/?v=765658d7">파이게임 제로</a><a href="../javascript/?v=765658d7">자바스크립트</a><a href="../jsgame/?v=765658d7">자바스크립트 게임</a><a href="../data/?v=765658d7">자료구조</a><a href="../stl/?v=765658d7">STL</a><a href="../method/?v=765658d7">알고리즘</a><a href="../contest/?v=765658d7">대회준비반</a><a href="../math/?v=765658d7">이산수학</a><a href="../think/?v=765658d7" aria-current="true">컴퓨터 사고력</a><a href="../algo/?v=765658d7">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="컴퓨터 사고력 메뉴"><a href="../thinkcheck1/?v=765658d7" class=ck>모의고사 1회</a><a href="../thinkcheck2/?v=765658d7" class=ck>모의고사 2회</a><a href="../thinkcheck3/?v=765658d7" class=ck>모의고사 3회</a><a href="../thinkcheck4/?v=765658d7" class=ck>모의고사 4회</a><a href="../thinkcheck5/?v=765658d7" class=ck>모의고사 5회</a><a href="../thinkcheck6/?v=765658d7" class=ck>모의고사 6회</a><a href="../thinkcheck7/?v=765658d7" class=ck>모의고사 7회</a><a href="../thinkcheck8/?v=765658d7" class=ck>모의고사 8회</a><a href="../thinkcheck9/?v=765658d7" class=ck>모의고사 9회</a><a href="../thinkcheck10/?v=765658d7" class=ck aria-current="true">모의고사 10회</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">모의고사 10회</h1>
+<p style="margin:12px 0 18px">그림을 잘 보고 차근차근 생각해요. 막히면 <b>힌트 보기</b>를, 다 풀었으면 <b>정답 보기</b>를 눌러 풀이를 읽어요. 종이에 그려 보면 더 쉬워요.</p>
+<section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
+<div class="key"><span><i style="background:#bfe6cb"></i>맞힌 문제</span><span><i style="background:#ffd9c9"></i>정답을 본 문제</span><span><i style="background:#eef4f8"></i>아직 안 푼 문제</span></div>
+<div class="btns" style="margin-bottom:0"><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
+<section id="card"><span class="tag" id="tg"></span><h2 id="nm" tabindex="-1"></h2><div id="st"></div><div id="pic"></div><p class="qt" id="qt"></p>
+<form class="an" id="fm"><label for="in">답 <span class="ip"><input id="in" inputmode="numeric" autocomplete="off"><b id="un"></b></span></label><button class="btn">확인하기</button></form>
+<div id="op"></div><p id="fb" aria-live="polite"></p>
+<div class="btns hs"><button class="btn h" id="hb" aria-expanded="false" aria-controls="hint">힌트 보기</button><button class="btn s" id="sb" aria-expanded="false" aria-controls="sol">정답 보기</button></div>
+<div id="hint" hidden></div><div id="sol" hidden></div>
+<div class="btns mv"><button class="btn b" id="pv">이전 문제</button><button class="btn" id="nx">다음 문제</button></div></section>
+<section><h2>다음에 할 것</h2><div class="btns" style="margin:0"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../algo/?v=765658d7">대회문제(KOI) 풀러 가기</a></div></section>
+</div>
+<script>
+// 컴퓨터 사고력 그림 도구. 색은 r 빨강 b 파랑 y 노랑 g 초록 o 주황 p 보라 w 흰색 k 검정,
+// 뒤의 숫자는 모양(0이나 없음 동그라미, 3 세모, 4 네모), 화살표는 그 색의 화살표, ':글'은 동그라미 안의 글
+const CO={r:'#ff8a75',b:'#74b3ff',y:'#ffd84d',g:'#86d9a0',o:'#ffb35c',p:'#cda6ff',w:'#fff',k:'#4b5c69'},CN={r:'빨강',b:'파랑',y:'노랑',g:'초록',o:'주황',p:'보라',w:'흰색',k:'검정'},DN={'↑':0,'→':90,'↓':180,'←':270};
+const shape=t=>{const m=/^([rbygopwk])(?:([034↑→↓←])|:(.+))?$/.exec(t);if(!m)return null;const f=`fill="${CO[m[1]]}" stroke="#1c2b3a" stroke-width="2.5" stroke-linejoin="round"`,k=m[2]||'0';
+ return `<svg class="sh" viewBox="0 0 40 40" role="img" aria-label="${CN[m[1]]} ${m[3]||({0:'동그라미',3:'세모',4:'네모'}[k]||'화살표 '+k)}">${k==='0'?`<circle cx="20" cy="20" r="17" ${f}/>`:k==='3'?`<path d="M20 4L37 35H3z" ${f}/>`:k==='4'?`<rect x="4" y="4" width="32" height="32" rx="3" ${f}/>`:`<path transform="rotate(${DN[k]} 20 20)" d="M20 3L35 20H26V37H14V20H5z" ${f}/>`}${m[3]?`<text x="20" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2b3a">${m[3]}</text>`:''}</svg>`};
+const ic=t=>shape(t)||`<span class="em">${t}</span>`,sp=s=>s.split(' ');
+// 한 줄로 놓기. '?'는 물음표 칸, now는 노랗게 칠할 칸, lab은 칸 아래에 쓸 글
+const row=(s,x={})=>`<div class="tl">${sp(s).map((t,i)=>`<span class="${t==='?'?'q':(x.now||[]).includes(i)?'now':''}">${ic(t)}${x.lab?`<small>${sp(x.lab)[i]}</small>`:''}</span>`).join('')}</div>`;
+const mini=s=>`<span class="mn">${sp(s).map(ic).join('')}</span>`;
+// 번호를 붙인 명령
+const cmds=s=>`<ol class="cm">${sp(s).map(t=>`<li>${t}</li>`).join('')}</ol>`;
+// 바둑판. '.'은 빈칸. rl과 cl은 줄과 칸의 이름
+const board=(R,x={})=>`<div class="bd" style="grid-template-columns:${x.rl?'auto ':''}repeat(${sp(R[0]).length},minmax(0,54px))">${x.cl?(x.rl?'<i></i>':'')+sp(x.cl).map(c=>`<i>${c}</i>`).join(''):''}${R.map((r,i)=>(x.rl?`<i>${sp(x.rl)[i]}</i>`:'')+sp(r).map(t=>`<span${t==='?'?' class="q"':t==='k4'?' class="dk"':t==='🌲'?' class="tr"':''}>${t==='.'||t==='k4'?'':ic(t)}</span>`).join('')).join('')}</div>`;
+const tb=R=>`<div class="scroll"><table class="tb">${R.map((r,i)=>`<tr>${r.map(t=>i?`<td>${ic(String(t))}</td>`:`<th>${t}</th>`).join('')}</tr>`).join('')}</table></div>`;
+// 켜진 전구 1, 꺼진 전구 0
+const bulbs=(s,lab)=>`<div class="bl">${[...s].map((c,i)=>`<span class="${c==='1'?'on':''}" role="img" aria-label="${c==='1'?'켜짐':'꺼짐'}">${lab?`<small>${sp(lab)[i]}</small>`:''}</span>`).join('')}</div>`;
+// 0과 1로 그린 그림. 줄은 /로 나눈다
+const px=s=>{const R=s.split('/'),W=R[0].length;return `<svg class="px" style="width:${W*24+4}px" viewBox="-2 -2 ${W*24+4} ${R.length*24+4}" role="img" aria-label="칸 그림 ${s}">${R.map((r,i)=>[...r].map((c,j)=>`<rect x="${j*24}" y="${i*24}" width="24" height="24" fill="${c==='1'?'#2f7fd6':'#fff'}" stroke="#1c2b3a" stroke-width="1.5"/>`).join('')).join('')}</svg>`};
+// 점과 선. P: '이름 x y 보일글|...', E: 'A-B:3 A>B' (:뒤는 선에 쓸 수, >는 한쪽 길). 글이 길면 네모 상자
+const netP=s=>Object.fromEntries(s.split('|').map(t=>{const [k,x,y,...l]=sp(t);return [k,{x:+x,y:+y,l:l.join(' ')||k}]}));
+const netE=s=>sp(s).map(t=>{const m=/^(.+?)([->])(.+?)(?::(.+))?$/.exec(t);return {a:m[1],b:m[3],d:m[2]==='>',w:m[4]}});
+const net=(ps,es,x={})=>{const P=netP(ps),V=Object.values(P),em=t=>[...t].length<=2,hw=t=>em(t)?23:[...t].reduce((s,c)=>s+(/[가-힣]/.test(c)?17:9),0)/2+11,W=x.w||Math.max(...V.map(p=>p.x+hw(p.l)))+6,H=x.h||Math.max(...V.map(p=>p.y))+30;
+ let s='';for(const e of netE(es)){const p=P[e.a],q=P[e.b],L=Math.hypot(q.x-p.x,q.y-p.y),u=(q.x-p.x)/L,v=(q.y-p.y)/L;s+=`<path d="M${p.x} ${p.y}L${q.x} ${q.y}" stroke="#7f9fb3" stroke-width="4.5"/>`;if(e.d){const X=q.x-u*27,Y=q.y-v*27;s+=`<path d="M${X} ${Y}L${X-u*17-v*9} ${Y-v*17+u*9}L${X-u*17+v*9} ${Y-v*17-u*9}z" fill="#1668c7"/>`}
+  if(e.w){const X=p.x+(q.x-p.x)*(x.z||.5),Y=p.y+(q.y-p.y)*(x.z||.5),h=Math.max(14,[...e.w].length*8+4);s+=`<rect x="${X-h}" y="${Y-14}" width="${2*h}" height="28" rx="14" fill="#fff" stroke="#7f9fb3" stroke-width="2"/><text x="${X}" y="${Y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2b3a">${e.w}</text>`}}
+ for(const p of V){const h=hw(p.l);s+=(em(p.l)?`<circle cx="${p.x}" cy="${p.y}" r="23" fill="#fff7d6" stroke="#1c2b3a" stroke-width="2.5"/>`:`<rect x="${p.x-h}" y="${p.y-20}" width="${2*h}" height="40" rx="12" fill="#fff7d6" stroke="#1c2b3a" stroke-width="2.5"/>`)+`<text x="${p.x}" y="${p.y+(em(p.l)?8:6)}" text-anchor="middle" font-size="${em(p.l)?21:16}" font-weight="700" fill="#1c2b3a">${p.l}</text>`}
+ return `<svg class="nt" style="max-width:${Math.round(W*(x.s||1.25))}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${x.t||'점과 선으로 그린 그림. '+es}">${s}</svg>`};
+// 쌓기: 맨 위부터. n은 크기(1부터)
+const pile=(s,big)=>`<div class="pl">${sp(s).map(t=>{const m=/^([rbygop])(\d)?$/.exec(t);return `<span style="background:${CO[m[1]]};width:${big?60+46*m[2]:150}px">${big?m[2]:CN[m[1]]}</span>`}).join('')}</div>`;
+// 하는 시간을 막대로: [이름, 시작, 끝]
+const bars=(A,M)=>{const U=300/(M-1),y=i=>34+i*36;let s='';for(let t=1;t<=M;t++)s+=`<path d="M${70+(t-1)*U} 26V${y(A.length)}" stroke="#cfe3ef" stroke-width="2"/><text x="${70+(t-1)*U}" y="18" text-anchor="middle" font-size="15" font-weight="700" fill="#4a6072">${t}시</text>`;
+ A.forEach(([n,a,b],i)=>{s+=`<text x="4" y="${y(i)+22}" font-size="17" font-weight="700" fill="#1c2b3a">${n}</text><rect x="${70+(a-1)*U}" y="${y(i)+4}" width="${(b-a)*U}" height="26" rx="8" fill="${Object.values(CO)[i%6]}" stroke="#1c2b3a" stroke-width="2"/>`});return `<svg class="nt" style="max-width:520px" viewBox="0 0 392 ${y(A.length)+4}" role="img" aria-label="${A.map(a=>`${a[0]} ${a[1]}시부터 ${a[2]}시까지`).join(', ')}">${s}</svg>`};
+// 거북이가 그린 선: F 앞으로, R 오른쪽으로 돌기, L 왼쪽으로 돌기. 처음에는 위를 본다
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+const turtle=(s,x=0,y=0,d=0)=>{const P=[[x,y]];for(const c of s.replace(/ /g,'')){if(c==='R')d=(d+1)%4;else if(c==='L')d=(d+3)%4;else{x+=DX[d];y+=DY[d];P.push([x,y])}}return {P,x,y,d}};
+const trace=s=>{const P=turtle(s).P,a=Math.min(...P.map(p=>p[0])),b=Math.min(...P.map(p=>p[1])),U=34,Q=P.map(p=>[16+(p[0]-a)*U,16+(p[1]-b)*U]),W=Math.max(...Q.map(q=>q[0]))+16,H=Math.max(...Q.map(q=>q[1]))+16;return `<svg class="px" style="width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="선 그림"><polyline points="${Q.map(q=>q.join()).join(' ')}" fill="none" stroke="#1668c7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${Q[0][0]}" cy="${Q[0][1]}" r="9" fill="#ff8a75" stroke="#1c2b3a" stroke-width="2"/></svg>`};
+// 정답을 다시 풀어 확인할 때 쓰는 도구(점검용)
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p])),subs=a=>a.reduce((r,x)=>[...r,...r.map(s=>[...s,x])],[[]]),sum=a=>a.reduce((x,y)=>x+y,0),pick=(X,f)=>X.map((x,i)=>f(x,i)?i+1:0).filter(Boolean);
+const steps=(s,ok,nx)=>{let F=[s],n=0;const seen=new Set([JSON.stringify(s)]);while(F.length){if(F.some(ok))return n;n++;F=F.flatMap(nx).filter(y=>{const k=JSON.stringify(y);return !seen.has(k)&&seen.add(k)})}return null};
+const adj=(es,k)=>netE(es).flatMap(e=>e.a===k?[[e.b,+e.w||1]]:e.b===k&&!e.d?[[e.a,+e.w||1]]:[]),nodes=es=>[...new Set(netE(es).flatMap(e=>[e.a,e.b]))];
+const dists=(es,s)=>{const D={[s]:0};for(let i=0;i<30;i++)for(const k of Object.keys(D))for(const [b,w] of adj(es,k))if(D[b]==null||D[b]>D[k]+w)D[b]=D[k]+w;return D};
+const MV={'→':[0,1],'←':[0,-1],'↑':[-1,0],'↓':[1,0]},find=(B,t)=>{for(let r=0;r<B.length;r++){const c=sp(B[r]).indexOf(t);if(c>=0)return [r,c]}},at=(B,r,c)=>B[r]&&sp(B[r])[c];
+const walk=(B,s,m)=>{let [r,c]=find(B,s);for(const k of m.replace(/ /g,'')){r+=MV[k][0];c+=MV[k][1]}return at(B,r,c)};
+const B=['🌲 . . . .','. . . . 🌲','. . . . .','. . . . .','🐧 . . 🏠 .'],TW='A-B:2 A-C:5 A-D:4 B-C:3 B-D:6 C-D:2',LK={'🐻':'🍎 🍌','🐰':'🍎','🦊':'🍌 🍇','🐱':'🍇 🍓'},HC=['0 10 11','10 0 11','11 10 0','00 01 10'],BT={1:'나',2:'무',3:'비',4:'바',5:'다',6:'사',7:'자'},TY=sp('🚗 🧸 ⚽ 🚗 🎈 🧸');
+const dot=s=>s.replace(/0/g,'○').replace(/1/g,'●'),OP={'× 2':v=>v*2,'+ 3':v=>v+3,'- 1':v=>v-1};
+const gate=()=>net('A 40 40 가|B 40 130 나|C 40 230 다|M 200 85 둘 다 켜지면 켜짐|N 330 190 하나만 켜지면 켜짐|L 480 190 💡','A-M B-M M-N C-N N-L',{w:520,s:1.1,t:'가와 나는 첫째 상자로, 첫째 상자와 다는 둘째 상자로, 둘째 상자는 전구로 이어져요'});
+const Q=[
+{n:'과일 나누기',lv:1,q:'<p>네 친구가 과일을 <b>하나씩, 서로 다르게</b> 가져요. 모두 자기가 좋아하는 과일을 받아야 해요.</p>',p:tb([['친구','좋아하는 과일'],...Object.entries(LK)]),a:'여우 🦊가 받는 과일은?',x:sp('🍎 🍌 🍓 🍇'),m:ic,r:4,h:'좋아하는 과일이 하나뿐인 친구부터 정하세요.',w:'토끼는 사과만 좋아하니까 사과예요. 그러면 곰은 바나나를 받아야 해요.|여우에게는 포도가 남고, 고양이는 딸기를 받아요.',t:'고를 것이 가장 적은 쪽부터 정하면 쉬워요. 짝을 지어 주는 문제를 <b>매칭</b>이라고 해요.',c:()=>[...new Set(perms(sp('🍎 🍌 🍇 🍓')).filter(p=>Object.values(LK).every((l,i)=>sp(l).includes(p[i]))).map(p=>p[2]))].join()},
+{n:'종과 분수',lv:2,q:'<p>공원의 종은 <b>4분마다</b> 울리고, 분수는 <b>6분마다</b> 솟아요. 지금 둘이 함께 시작했어요.</p>',p:tb([['','1째','2째','3째','4째~'],['종','4분','8분','12분','…'],['분수','6분','12분','18분','…']]),a:'지금부터 30분 동안 둘이 함께하는 때는 몇 번일까요? 지금은 세지 않아요.',r:2,u:'번',h:'처음으로 함께하는 때가 몇 분 뒤인지 찾으면, 그다음부터는 되풀이돼요.',w:'처음 함께하는 때는 12분 뒤예요. 그다음은 24분, 36분이에요.|30분 안에는 12분과 24분, 두 번이에요.',t:'서로 다른 되풀이가 겹치는 때를 찾는 데 <b>최소공배수</b>를 써요.',c:()=>range(1,30).filter(t=>t%4===0&&t%6===0).length},
+{n:'짧은 불빛 약속',lv:2,q:'<p>글자마다 불빛 약속을 정해 <b>"가가가가나나다"</b>를 보내요. 불빛을 적게 쓸수록 좋아요.</p>',a:'불빛을 가장 적게 쓰는 약속은 어느 것일까요?',x:HC,m:s=>sp(s).map((c,i)=>`<span style="white-space:nowrap;margin-right:14px">${'가나다'[i]} ${dot(c)}</span>`).join(' '),r:1,h:'가장 많이 나오는 글자가 가장 짧아야 좋아요.',w:'가는 4번, 나는 2번, 다는 1번 나와요.|1번 약속은 4 × 1 + 2 × 2 + 1 × 2 = 10개예요. 2번은 12개, 3번은 13개, 4번은 14개예요.',t:'자주 나오는 것에 짧은 약속을 주는 방법을 <b>허프만 부호</b>라고 해요. 사진을 줄일 때 써요.',c:x=>{const L=x.map(s=>sum(sp(s).map((c,i)=>c.length*[4,2,1][i])));return pick(x,(_,i)=>L[i]===Math.min(...L))}},
+{n:'전구로 쓴 낱말',lv:2,q:'<p>전구 세 개로 글자 하나를 나타내요. 왼쪽부터 <b>4, 2, 1</b>이고, 켜진 전구의 수를 더하면 글자 번호예요.</p>',p:tb([['번호',...Object.keys(BT)],['글자',...Object.values(BT)]])+`<div class="two2">${bulbs('100','4 2 1')}${bulbs('101','4 2 1')}</div>`,a:'어떤 낱말일까요?',x:['사자','바다','나무','나비'],r:2,h:'앞의 세 전구에서 켜진 것은 4뿐이에요.',w:'앞은 4라서 "바"예요. 뒤는 4 + 1 = 5라서 "다"예요.|그래서 "바다"예요.',t:'컴퓨터 속의 글자는 모두 이렇게 <b>0과 1</b>로 적혀 있어요.',c:()=>['100','101'].map(b=>BT[parseInt(b,2)]).join('')},
+{n:'업다운 게임',lv:2,q:'<p>친구가 <b>1부터 15까지</b>의 수 하나를 생각해요. 내가 수를 말하면 친구는 <b>"맞았어", "더 커", "더 작아"</b> 가운데 하나로 대답해요.</p>',p:row('1 2 3 4 5 6 7 8 9 10 11 12 13 14 15'),a:'가장 똑똑하게 물으면, 운이 아무리 나빠도 몇 번 안에 맞힐 수 있을까요?',r:4,u:'번',h:'가운데 수 8부터 말해 보세요. 틀려도 남는 수가 몇 개일까요?',w:'8을 말하면 틀려도 7개만 남아요. 그 가운데를 말하면 3개, 또 가운데를 말하면 1개가 남아요.|15 → 7 → 3 → 1이라서 네 번이면 꼭 맞혀요.',t:'반씩 줄이며 찾는 방법을 <b>이진 탐색</b>이라고 해요. 1000개에서도 10번이면 찾아요.',c:()=>{const M=[0],f=n=>M[n]!=null?M[n]:M[n]=1+Math.min(...range(1,n).map(k=>Math.max(f(k-1),f(n-k))));return f(15)}},
+{n:'기계 세 대의 차례',lv:2,q:'<p>수를 넣으면 바꾸어 내보내는 기계가 세 대 있어요. 세 대를 <b>한 번씩</b> 지나가요.</p>',p:row('×2 +3 -1'),a:'<b>4를 넣어 13이 나오려면</b> 기계를 어떤 차례로 놓아야 할까요?',x:['+ 3,× 2,- 1','× 2,+ 3,- 1','- 1,× 2,+ 3','+ 3,- 1,× 2'],m:s=>s.replace(/,/g,' → '),r:1,h:'보기마다 4를 넣고 차례대로 계산해 보세요.',w:'4 + 3 = 7, 7 × 2 = 14, 14 - 1 = 13이에요.|2번은 10, 3번은 9, 4번은 12가 나와요.',t:'같은 명령이라도 <b>차례가 다르면</b> 결과가 달라져요.',c:x=>pick(x,s=>s.split(',').reduce((v,k)=>OP[k](v),4)===13)},
+{n:'얼음판 펭귄',lv:3,q:'<p>펭귄은 얼음판에서 한쪽으로 밀면 <b>나무 🌲나 바둑판 끝에 막힐 때까지</b> 미끄러져요. 집 🏠을 지나치면 안 되고, <b>집 칸에서 멈춰야</b> 해요.</p>',p:board(B),a:'적어도 몇 번 밀어야 할까요?',r:3,u:'번',h:'오른쪽으로 바로 밀면 집을 지나쳐요. 위에서 내려와 집에 멈추는 길을 찾아보세요.',w:'위로 밀면 나무 아래에서 멈춰요. 오른쪽으로 밀면 나무 앞에서 멈춰요. 아래로 밀면 집에서 멈춰요.|한 번이나 두 번 밀어서는 집에 멈출 수 없어서 세 번이에요.',t:'한 번에 갈 수 있는 곳을 모두 적어 가며 찾으면 <b>가장 적은 횟수</b>를 알 수 있어요.',c:()=>steps(find(B,'🐧'),([r,c])=>at(B,r,c)==='🏠',([r,c])=>Object.values(MV).map(([a,b])=>{let y=r,x=c;while(at(B,y+a,x+b)&&at(B,y+a,x+b)!=='🌲'){y+=a;x+=b}return [y,x]}))},
+{n:'전구를 켜는 단추',lv:3,q:'<p>단추 가, 나, 다가 상자 두 개를 거쳐 전구로 이어져 있어요. 첫째 상자는 <b>들어온 것이 둘 다 켜져야</b> 켜지고, 둘째 상자는 <b>들어온 것 가운데 꼭 하나만 켜져야</b> 켜져요.</p>',p:gate(),a:'전구가 켜지는 것은 어느 때일까요?',x:['111','100','110','000'],m:s=>[...s].map((c,i)=>`${'가나다'[i]} ${c==='1'?'켬':'끔'}`).join(', '),r:3,h:'가와 나를 보고 첫째 상자가 켜지는지부터 정하세요.',w:'3번은 가와 나가 켜져서 첫째 상자가 켜지고, 다는 꺼져 있어요. 하나만 켜졌으니 전구가 켜져요.|1번은 둘째 상자에 켜진 것이 둘이고, 2번과 4번은 하나도 없어서 전구가 꺼져요.',t:'컴퓨터 속에는 이런 작은 상자가 아주 많아요. <b>논리 회로</b>라고 해요.',c:x=>pick(x,s=>((+s[0]&+s[1])^+s[2])===1)},
+{n:'한 바퀴 도는 배달',lv:3,q:'<p>배달 차가 집에서 출발해 가, 나, 다 마을에 <b>한 번씩 들르고 집으로 돌아와요</b>. 선 위의 수는 걸리는 시간(분)이에요.</p>',p:net('A 40 40 집|B 300 40 가|C 300 230 나|D 40 230 다',TW,{z:.36}),a:'가장 빨리 돌면 몇 분이 걸릴까요?',r:11,u:'분',h:'도는 차례는 거꾸로 도는 것을 같게 보면 세 가지뿐이에요. 모두 더해 보세요.',w:'집 → 가 → 나 → 다 → 집은 2 + 3 + 2 + 4 = 11분이에요.|집 → 가 → 다 → 나 → 집은 15분, 집 → 나 → 가 → 다 → 집은 18분이에요.',t:'<b>외판원 문제</b>라고 해요. 마을이 많아지면 컴퓨터에게도 아주 어려운 문제예요.',c:()=>{const w=(a,b)=>adj(TW,a).find(z=>z[0]===b)[1];return Math.min(...perms(['B','C','D']).map(p=>['A',...p].reduce((s,k,i,a)=>s+w(k,a[i+1]||'A'),0)))}},
+{n:'작은 장난감 가방',lv:3,q:'<p>가방에는 장난감이 <b>3개까지</b> 들어가요. 가지고 놀 장난감이 가방에 없으면 창고에서 가져와요. 가방이 꽉 찼으면 <b>가지고 논 지 가장 오래된 것</b>을 창고에 돌려놓고 가져와요. 처음에는 가방이 비어 있어요.</p>',p:row(TY.join(' '),{lab:'1 2 3 4 5 6'}),a:'이 차례대로 놀 때 창고에서 장난감을 몇 번 가져올까요?',r:5,u:'번',h:'가방에 든 것을 "오래된 것부터" 적어 가며 따라가 보세요. 4번에서 자동차를 다시 가지고 놀아요.',w:'자동차, 곰 인형, 공을 차례로 가져와요(3번). 넷째는 자동차가 가방에 있어서 그냥 놀아요.|다섯째 풍선을 가져올 때 가장 오래된 곰 인형을 돌려놓아요(4번). 그래서 여섯째에 곰 인형을 다시 가져와요(5번).',t:'컴퓨터도 자주 쓰는 것을 가까이 두어요. 이것을 <b>캐시</b>라고 해요.',c:()=>{const g=[];let n=0;for(const t of TY){const i=g.indexOf(t);if(i>=0)g.splice(i,1);else{n++;if(g.length===3)g.shift()}g.push(t)}return n}}
+];
+const $=i=>document.getElementById(i),KEY='thinkcheck10';Q.sort((a,b)=>a.lv-b.lv);
+// 푼 기록: 1은 맞힘, 2는 정답을 봄. 새로고침해도 남고, 창을 닫으면 지워져요
+let S=[],k=0;try{S=JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},face=(q,i)=>q.m?q.m(q.x[i]):q.x[i],right=q=>q.x?face(q,q.r-1):q.r+(q.u||'');
+function board0(){const n=S.filter(x=>x===1).length;$('sc').textContent=n===Q.length?`${Q.length}문제를 모두 맞혔어요! 정말 대단해요!`:`${Q.length}문제 중 ${n}문제를 맞혔어요.`;$('left').hidden=n===Q.length;
+ [...$('ns').children].forEach((b,i)=>{b.className=S[i]===1?'ok':S[i]===2?'see':'';b.setAttribute('aria-label',`${i+1}번 ${S[i]===1?'맞힘':S[i]===2?'정답을 봄':'안 풂'}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+const say=(c,t)=>{$('fb').className=c;$('fb').textContent=t},open=(b,p,on,t)=>{$(p).hidden=!on;$(b).setAttribute('aria-expanded',on);$(b).textContent=t+(on?' 닫기':' 보기')};
+const hint=on=>open('hb','hint',on,'힌트'),sol=on=>{open('sb','sol',on,'정답');if(on&&Q[k].x)$('op').children[Q[k].r-1].classList.add('ok')};
+function good(){S[k]=1;save();board0();say('ok','맞았어요! 풀이도 읽어 봐요.');sol(true)}
+function show(i,move){k=i;const q=Q[i];board0();$('tg').textContent=`${i+1}번 · ${['','쉬움','보통','어려움'][q.lv]}`;$('nm').textContent=q.n;$('st').innerHTML=q.q;$('pic').innerHTML=q.p||'';$('qt').innerHTML=q.a;
+ $('fm').hidden=!!q.x;$('in').value='';$('un').textContent=q.u||'';$('op').hidden=!q.x;$('op').className=q.m?'pc':'';$('op').innerHTML=q.x?q.x.map((_,j)=>`<button type="button" class="btn b"><i>${j+1}</i><span>${face(q,j)}</span></button>`).join(''):'';
+ [...$('op').children].forEach((b,j)=>b.onclick=()=>{if(j===q.r-1)good();else{b.classList.add('x');say('x','아쉬워요. 그림을 다시 보고 다른 것을 골라 봐요.')}});
+ $('hint').innerHTML=`<h3>힌트</h3><p>${q.h}</p>`;$('sol').innerHTML=`<h3>정답</h3><p class="rt">${q.x?`<b>${q.r}번</b> `:''}<b>${right(q)}</b></p><h3>풀이</h3>${q.w.split('|').map(t=>`<p>${t}</p>`).join('')}<h3>컴퓨터는 이렇게 써요</h3><p>${q.t}</p>`;
+ hint(false);sol(false);say('',S[i]===1?'맞힌 문제예요. 다시 풀어 봐도 돼요.':S[i]===2?'정답을 본 문제예요. 이제 스스로 풀어 봐요.':q.x?'알맞은 것을 눌러 보세요.':'숫자를 쓰고 "확인하기"를 눌러요.');
+ $('pv').disabled=!i;$('nx').disabled=i===Q.length-1;if(move){$('card').scrollIntoView({block:'start'});$('nm').focus({preventScroll:true})}}
+$('fm').onsubmit=e=>{e.preventDefault();const t=$('in').value.replace(/[^0-9]/g,'');if(!t)say('','답을 숫자로 써 주세요.');else if(+t===Q[k].r)good();else say('x','아쉬워요. 그림을 다시 보고 하나씩 세어 봐요.')};
+$('hb').onclick=()=>hint($('hint').hidden);$('sb').onclick=()=>{const on=$('sol').hidden;sol(on);if(on&&S[k]!==1){S[k]=2;save();board0()}};
+$('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);
+$('left').onclick=()=>{for(let d=1;d<=Q.length;d++){const j=(k+d)%Q.length;if(S[j]!==1)return show(j,true)}};
+$('again').onclick=()=>{if(!S.some(Boolean)||confirm('푼 기록을 지우고 처음부터 다시 풀까요?')){S=[];save();show(0,true)}};
+Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>show(i,true);$('ns').append(b)});
+show(Math.max(0,Q.findIndex((q,i)=>S[i]!==1)));
+</script></body></html>
