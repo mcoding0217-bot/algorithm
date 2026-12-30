@@ -1,0 +1,13 @@
+.pp{margin:12px 0;padding:14px;border-radius:16px;background:#f4f8fb}.hv .pp{margin:0;background:none;padding:0}
+.pr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.pr+.pr{margin-top:8px}.pr i{font-style:normal;font-weight:700}
+.bb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:6px 14px;border-radius:12px;background:#dcebff;font-weight:700;text-align:center;line-height:1.4}
+.bb.y{background:#ffe07a}.bb.g{background:#c9ecd4}.bb.n{background:#e6edf2;color:#536473;font-weight:400}.bb small{font-size:15px;font-weight:400}
+.sp{border:3px solid #cfe3fa;border-radius:18px;padding:14px 16px;margin:12px 0}.sf{display:grid}.s1{grid-area:1/1;visibility:hidden}.s1.on{visibility:visible}.s1 p{margin:0}.s1 .pp{margin:6px 0 8px}.sn{font-weight:700;color:var(--cw)}.sp .btns{margin-bottom:0}
+.wd th{width:32%;font-size:18px;color:var(--ink);vertical-align:top}.wd td{vertical-align:top}.tb th{background:#eef4f8;color:var(--ink)}.tb{width:auto;min-width:min(100%,280px)}.tb td{white-space:normal}.tb td:first-child{white-space:nowrap}
+.scroll{margin:10px 0 14px}.tn{margin:12px 0 4px;font-weight:700;color:var(--sub)}
+.wc{border-radius:18px;background:#fff7d6;padding:20px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center}.wc b.w{font:400 30px/1.3 Jua,"Malgun Gothic",sans-serif}.wc p{margin:10px 0 0;min-height:3.5em}
+.iq{border-top:1px solid var(--line);padding:18px 0 10px}.iq:first-child{border:0;padding-top:4px}.qt{font-size:20px;font-weight:700;margin:0 0 10px;outline:0}
+.op{display:grid;gap:8px;margin:12px 0;max-width:680px}.op button{display:flex;gap:12px;align-items:center;text-align:left;font:18px/1.5 "Gowun Dodum","Malgun Gothic",sans-serif;color:var(--ink);min-height:50px;padding:8px 14px;border:2px solid #b9cfde;border-radius:14px;background:#fff;cursor:pointer}
+.op button:hover:not(:disabled){border-color:var(--cw)}.op i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cwbg);color:#0d4d98;font:700 16px/30px "Gowun Dodum",sans-serif;text-align:center}.op button:disabled{cursor:default}
+.op .pk{border-color:var(--cw);background:#dcebff}.op .pk i{background:var(--cw);color:#fff}.op .ok{border-color:#2f9a57;background:#d9f3e1}.op .x{border-color:#d9694a;background:#ffe9e1}
+.why{border-radius:14px;padding:12px 18px;background:#e3f5e8;margin:0}.why.no{background:#fff0ea}.why:empty{display:none}

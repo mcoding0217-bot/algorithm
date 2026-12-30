@@ -2,7 +2,7 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
+위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), 정보처리기능사 필기(`ip/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
 
 - `notepad/` `cnotepad/`: 메모장으로 C++와 C언어를 실행하는 방법(두 쪽의 글이 거의 같으니 함께 고친다)
 - `data/`: 자료구조 메뉴. 그 안에 스택(`stack/`), 큐(`queue/`), 트리(`tree/`), 그래프(`graph/`), 우선순위 큐(`pq/`), 연결 리스트(`linked/`), 정렬(`sort/`), 이진 탐색(`bsearch/`), 맵과 셋(`mapset/`), 확인문제(`datacheck1/`~`datacheck4/`)가 있다
@@ -104,6 +104,11 @@
 - 모의고사 시간은 `build.py`의 `THINKMIN`(30분). 타이머는 이산수학과 같은 `src/math/timer.*`라서 고치면 두 메뉴를 함께 점검해요(`src/math/timertest.js`).
 - 문제마다 `c`에 답을 다시 계산하는 함수가 있어요. 고친 뒤 `py build.py`와 `bash src/think/test.sh`를 실행하면 답과 화면을 점검해요.
 - 비버챌린지는 어떤 생각을 묻는지만 참고하고, 이야기와 그림과 숫자는 모두 새로 만들어요. 원래 문제를 옮겨 적지 않아요.
+
+## 정보처리기능사(필기)
+- `ip/`: 수업 16개(`ipbasic/`~`ipbackup/`), 단원 문제 `ipcheck1`~`ipcheck7`(20문제씩), 모의고사 1~3회 `ipcheck8`~`ipcheck10`(60문제, 60분). 2026년부터 시험 이름이 프로그래밍기능사이고, 차례는 큐넷의 2027.1.1~2029.12.31 필기 출제기준 7개 항목을 따라요.
+- 수업은 `src/ip/ip*.txt`, 단원 문제는 `q1~q7.txt`, 모의고사는 `m1~m3.txt`. 쓰는 형식은 `src/ip/load.py` 맨 위. 화면은 `page.html`, `play.js`, `ip.js`, `ip.css`, 메뉴 안내는 `about.html`.
+- 기출문제는 유형만 참고하고 모두 새로 만들어요. 고친 뒤 `py build.py`, `py src/ip/test.py`(C, 파이썬, SQL 답을 실제로 돌려 확인), `bash src/ip/test.sh`(화면과 자바스크립트 답)를 실행해요. 자바는 손으로 확인해요.
 
 ## COS Pro 3급(C++)
 - `cospro3/`, `cos3check1`~`cos3check10`: 모의고사 10회(10문제씩: 완성형 5, 부분형 5), 50분. 문제는 `src/cospro3/<회>.txt`(형식은 `load.py` 맨 위), 메뉴 안내는 `src/cospro3/about.html`.

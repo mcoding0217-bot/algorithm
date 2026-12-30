@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네트워크 기초 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="정보처리기능사(프로그래밍기능사) 필기 네트워크 기초. 초등학생도 알 수 있는 쉬운 비유와 그림, 낱말 카드, 문제로 배워요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bx{display:flex;gap:4px;margin:8px 0 4px;max-width:560px}
+.bx>*{flex:1 1 0;max-width:84px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center}
+.bx b{white-space:nowrap;overflow-wrap:normal;display:flex;align-items:center;justify-content:center;height:58px;border-radius:10px;background:var(--cwbg);font-size:clamp(16px,4.6vw,23px);line-height:1}
+.bx small{display:block;font-size:15px;line-height:1.7;color:var(--sub);white-space:nowrap}
+.bx .has b{background:#c9ecd4}.bx .now b{background:var(--goal)}.bx .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.bx .now small{color:var(--ink);font-weight:700}
+.bx button{cursor:pointer}.bx button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.nm{font-weight:700}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.tr h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}
+.tr .bl{margin-bottom:14px}
+.ln{display:block;min-height:1.6em;margin:0 -8px;padding:0 8px;border-radius:6px}.ln.on{background:var(--goal)}
+.in{font:700 20px/1.7 Consolas,"D2Coding",monospace}.in div+div{margin-top:6px}.in div{display:flex;flex-wrap:wrap;gap:5px}
+.in span{padding:0 9px;border-radius:8px;background:#eef4f8}.in .rd{background:#c9ecd4}.in .now{background:var(--goal)}
+.vars{display:flex;flex-wrap:wrap;gap:8px}.vars span{background:#eef4f8;border-radius:10px;padding:4px 14px}.vars .now{background:var(--goal)}
+.out{min-height:58px;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 20px/1.6 Consolas,"D2Coding",monospace}
+.st{min-height:5.6em;background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.st p{margin:0}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pk button[aria-pressed=true]{background:var(--cw);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}.own label{margin:0;flex:1 1 240px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ctl label{margin:0;width:110px}
+select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:18px 0 8px}.q:first-child{border:0;padding-top:4px}
+.q .btn.ok{background:#bfe6cb;color:var(--ink)}.q .btn.x{background:var(--ccwbg);color:#a32c10}
+.q pre{margin:8px 0}.ex{min-height:1.75em}
+.big{font-size:22px}
+@media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}
+.bars{position:relative;height:236px;margin:12px 0 4px;border-bottom:3px solid #9fbccd}
+.bars div{position:absolute;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 2px;text-align:center;transition:left .4s ease,opacity .2s}
+.bars i{display:block;border-radius:8px 8px 0 0;background:#9ecbff;transition:background .2s}
+.bars b{font-size:clamp(15px,3.6vw,21px);line-height:1.3;white-space:nowrap}
+.bars .c i{background:#ffd84d}.bars .m i{background:#ff9d7a}.bars .p i{background:#c9a7ff}.bars .d i{background:#7fd19a}.bars .off{opacity:.35}
+.ix{position:relative;height:28px}.ix span{position:absolute;text-align:center;font-size:15px;color:var(--sub)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:16px}.key span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px;background:var(--k)}
+.ax{margin:10px 0 0}.ax p{margin:0 0 2px;font-size:16px;font-weight:700}.ax .rw{display:flex;flex-wrap:wrap;gap:4px;min-height:44px}
+.ax .rw>span{min-width:40px;padding:4px 8px;border-radius:9px;background:#c9ecd4;text-align:center;font-weight:700;font-size:18px;line-height:1.35}.ax .rw .now{background:var(--goal)}.ax .rw .no{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.ax .rw small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.boxes div{border:2px solid #9fbccd;border-top:0;border-radius:0 0 10px 10px;min-height:66px;padding:4px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.boxes div.now{border-color:#e0a100;background:#fff7d6}.boxes b{background:#c9ecd4;border-radius:7px;padding:0 9px;line-height:1.5}.boxes small{font-size:14px;color:var(--sub);white-space:nowrap}
+.tree{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 0}
+.sv pre{max-height:640px;overflow:auto}.sv .st{min-height:7.4em}
+.step{counter-reset:n;list-style:none;padding:0}.step li{counter-increment:n;position:relative;padding:6px 0 6px 46px;min-height:44px}.step li::before{content:counter(n);position:absolute;left:0;top:4px;width:34px;height:34px;border-radius:50%;background:var(--goal);text-align:center;font:400 20px/34px Jua,sans-serif}
+.hr{margin:0 0 10px}.hr p{margin:0;font-size:16px;font-weight:700}.hr .bx{margin:2px 0 0}.hr .bx b{height:42px;font-size:20px}
+.fact th{width:1%;white-space:nowrap;text-align:left;font-size:17px;color:var(--ink)}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;list-style:none;padding:0;margin:8px 0 18px}.sl li{margin:0}.sl a{display:block;height:100%;background:#eef6ff;border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none}.sl a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.sl b{font:400 21px/1.3 Jua,sans-serif}.sl span{display:block;font-size:16px;line-height:1.5;color:var(--sub)}
+.pb{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}.pb a{display:block;height:100%;padding:10px 16px;border-radius:12px;background:var(--cwbg);color:#0d4d98;text-decoration:none}.pb a:hover{text-decoration:underline}.pb b{display:inline-block;min-width:3.4em}
+.pp{margin:12px 0;padding:14px;border-radius:16px;background:#f4f8fb}.hv .pp{margin:0;background:none;padding:0}
+.pr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.pr+.pr{margin-top:8px}.pr i{font-style:normal;font-weight:700}
+.bb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:6px 14px;border-radius:12px;background:#dcebff;font-weight:700;text-align:center;line-height:1.4}
+.bb.y{background:#ffe07a}.bb.g{background:#c9ecd4}.bb.n{background:#e6edf2;color:#536473;font-weight:400}.bb small{font-size:15px;font-weight:400}
+.sp{border:3px solid #cfe3fa;border-radius:18px;padding:14px 16px;margin:12px 0}.sf{display:grid}.s1{grid-area:1/1;visibility:hidden}.s1.on{visibility:visible}.s1 p{margin:0}.s1 .pp{margin:6px 0 8px}.sn{font-weight:700;color:var(--cw)}.sp .btns{margin-bottom:0}
+.wd th{width:32%;font-size:18px;color:var(--ink);vertical-align:top}.wd td{vertical-align:top}.tb th{background:#eef4f8;color:var(--ink)}.tb{width:auto;min-width:min(100%,280px)}.tb td{white-space:normal}.tb td:first-child{white-space:nowrap}
+.scroll{margin:10px 0 14px}.tn{margin:12px 0 4px;font-weight:700;color:var(--sub)}
+.wc{border-radius:18px;background:#fff7d6;padding:20px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center}.wc b.w{font:400 30px/1.3 Jua,"Malgun Gothic",sans-serif}.wc p{margin:10px 0 0;min-height:3.5em}
+.iq{border-top:1px solid var(--line);padding:18px 0 10px}.iq:first-child{border:0;padding-top:4px}.qt{font-size:20px;font-weight:700;margin:0 0 10px;outline:0}
+.op{display:grid;gap:8px;margin:12px 0;max-width:680px}.op button{display:flex;gap:12px;align-items:center;text-align:left;font:18px/1.5 "Gowun Dodum","Malgun Gothic",sans-serif;color:var(--ink);min-height:50px;padding:8px 14px;border:2px solid #b9cfde;border-radius:14px;background:#fff;cursor:pointer}
+.op button:hover:not(:disabled){border-color:var(--cw)}.op i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cwbg);color:#0d4d98;font:700 16px/30px "Gowun Dodum",sans-serif;text-align:center}.op button:disabled{cursor:default}
+.op .pk{border-color:var(--cw);background:#dcebff}.op .pk i{background:var(--cw);color:#fff}.op .ok{border-color:#2f9a57;background:#d9f3e1}.op .x{border-color:#d9694a;background:#ffe9e1}
+.why{border-radius:14px;padding:12px 18px;background:#e3f5e8;margin:0}.why.no{background:#fff0ea}.why:empty{display:none}
+.out{white-space:pre;overflow-x:auto;line-height:1.45}
+.own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
+.vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
+.vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.vb .tg b{box-shadow:0 0 0 4px var(--cw)}
+.lst .bx{margin:4px 0 0}.lst .tgb b{box-shadow:0 0 0 3px var(--cw)}
+.hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.yes{color:#17703a}.nope{color:#a32c10}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=c9622717">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=c9622717">C언어</a><a href="../cpp/?v=c9622717">C++언어</a><a href="../python/?v=c9622717">파이썬</a><a href="../pgzero/?v=c9622717">파이게임 제로</a><a href="../javascript/?v=c9622717">자바스크립트</a><a href="../jsgame/?v=c9622717">자바스크립트 게임</a><a href="../data/?v=c9622717">자료구조</a><a href="../stl/?v=c9622717">STL</a><a href="../method/?v=c9622717">알고리즘</a><a href="../contest/?v=c9622717">대회준비반</a><a href="../math/?v=c9622717">이산수학</a><a href="../think/?v=c9622717">컴퓨터 사고력</a><a href="../cospro3/?v=c9622717">COS Pro 3급(C++)</a><a href="../cospro/?v=c9622717">COS Pro 2급(C++)</a><a href="../cospro3py/?v=c9622717">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=c9622717">COS Pro 2급(파이썬)</a><a href="../ip/?v=c9622717" aria-current="true">정보처리기능사(필기)</a><a href="../algo/?v=c9622717">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="정보처리기능사(필기) 메뉴"><a href="../ipbasic/?v=c9622717">기초 문법과 컴파일러</a><a href="../ipflow/?v=c9622717">순차·선택·반복</a><a href="../ipoop/?v=c9622717">객체지향 프로그래밍</a><a href="../ipcheck1/?v=c9622717" class=ck>단원 문제 1</a><a href="../ipnet/?v=c9622717" aria-current="true">네트워크 기초</a><a href="../ipdb/?v=c9622717">데이터베이스와 모델링</a><a href="../ipkey/?v=c9622717">표와 키, 무결성</a><a href="../ipds/?v=c9622717">자료구조 기본</a><a href="../ipcheck2/?v=c9622717" class=ck>단원 문제 2</a><a href="../ipui/?v=c9622717">UI와 UX, UI 테스트</a><a href="../ipweb/?v=c9622717">HTML·CSS·자바스크립트</a><a href="../ipcheck3/?v=c9622717" class=ck>단원 문제 3</a><a href="../ipselect/?v=c9622717">SELECT로 찾기</a><a href="../ipsql/?v=c9622717">DDL·DML·DCL과 트랜잭션</a><a href="../ipcheck4/?v=c9622717" class=ck>단원 문제 4</a><a href="../iptest/?v=c9622717">애플리케이션 테스트</a><a href="../ipdevops/?v=c9622717">배포와 DevOps, CI/CD</a><a href="../ipcheck5/?v=c9622717" class=ck>단원 문제 5</a><a href="../ipos/?v=c9622717">운영체제와 명령어</a><a href="../ipenv/?v=c9622717">개발 환경 만들기</a><a href="../ipcheck6/?v=c9622717" class=ck>단원 문제 6</a><a href="../ipbackup/?v=c9622717">백업과 형상 관리</a><a href="../ipcheck7/?v=c9622717" class=ck>단원 문제 7</a><a href="../ipcheck8/?v=c9622717" class=ck>모의고사 1회</a><a href="../ipcheck9/?v=c9622717" class=ck>모의고사 2회</a><a href="../ipcheck10/?v=c9622717" class=ck>모의고사 3회</a></nav>
+<header class="hero"><div><h1>네트워크 기초</h1><p style="margin-top:12px">네트워크는 컴퓨터들이 이야기하는 <b>길</b>이에요. 편지를 보내듯 <b>주소</b>를 쓰고 <b>약속</b>을 지켜야 잘 도착해요.</p></div>
+<div class="hv"><div class="pp"><div class="pr"><span class="bb">💻 나</span><i>→</i><span class="bb y">✉️ 주소와 약속</span><i>→</i><span class="bb g">🖥️ 친구</span></div></div></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 프로토콜: 대화의 약속</a><a href="#s2">2 OSI 7계층: 편지가 가는 일곱 층</a><a href="#s3">3 IP 주소: 컴퓨터의 집 주소</a><a href="#s4">4 TCP와 UDP: 등기 우편과 전단지</a><a href="#s5">5 자주 나오는 프로토콜과 포트</a><a href="#s6">6 낱말 카드로 외우기</a><a href="#s7">7 문제로 확인해요</a></nav>
+<section id="s1"><h2>1. 프로토콜: 대화의 약속</h2><p>무전기로 말할 때 "오버"라고 하면 상대 차례가 되지요? 컴퓨터끼리 이야기할 때 지키는 약속을 <b>프로토콜</b>이라고 해요.</p><h3>프로토콜의 세 가지 요소</h3><div class="scroll"><table class="wd"><tr><th class="l" scope="row">구문 (Syntax)</th><td class="l">어떤 <b>모양</b>으로 보낼까? 편지 쓰는 양식</td></tr><tr><th class="l" scope="row">의미 (Semantics)</th><td class="l">이 신호는 무슨 <b>뜻</b>일까? 잘못되면 어떻게 할까?</td></tr><tr><th class="l" scope="row">시간 (Timing)</th><td class="l"><b>언제, 얼마나 빨리</b> 보낼까?</td></tr></table></div><div class="note">외우기: <b>구·의·시</b>! "구의 시간"이라고 외워요.</div></section>
+<section id="s2"><h2>2. OSI 7계층: 편지가 가는 일곱 층</h2><p>네트워크가 하는 일을 <b>7층 건물</b>처럼 나눈 것이 OSI 모델이에요. 보낼 때는 7층에서 1층으로 내려오며 포장하고, 받을 때는 1층에서 7층으로 올라가며 포장을 풀어요.</p><div class="scroll"><table class="tb"><tr><th>층</th><th>이름</th><th>하는 일</th><th>기억할 낱말</th></tr><tr><td>7</td><td>응용 계층</td><td>사람이 쓰는 프로그램과 만나요</td><td>HTTP, FTP, 이메일</td></tr><tr><td>6</td><td>표현 계층</td><td>모양을 바꿔요. 암호로 바꾸기, 압축</td><td>번역, 암호화</td></tr><tr><td>5</td><td>세션 계층</td><td>대화를 시작하고 끝내요</td><td>대화 관리</td></tr><tr><td>4</td><td>전송 계층</td><td>끝에서 끝까지 잘 도착하게 해요</td><td>TCP, UDP, 포트</td></tr><tr><td>3</td><td>네트워크 계층</td><td>가장 좋은 길을 찾아요</td><td>IP, 라우터, 패킷</td></tr><tr><td>2</td><td>데이터 링크 계층</td><td>바로 옆 기계까지 틀리지 않게 보내요</td><td>MAC 주소, 스위치, 프레임</td></tr><tr><td>1</td><td>물리 계층</td><td>전기 신호로 보내요</td><td>케이블, 허브, 비트</td></tr></table></div><div class="note">외우기(1층부터): <b>물·데·네·전·세·표·응</b> → "물 데워 네 전세 표 응!"</div><h3>편지가 내려가는 모습</h3><div class="sp"><div class="sf"><div class="s1"><p class="sn">1 / 5</p><div class="pp"><div class="pr"><span class="bb y">7층 응용</span></div></div><p>"안녕"이라고 메시지를 썼어요.</p></div><div class="s1"><p class="sn">2 / 5</p><div class="pp"><div class="pr"><span class="bb g">7층 응용</span><i>⬇️</i><span class="bb y">4층 전송</span></div></div><p>큰 편지를 나누고 번호를 붙여요. 이 조각을 <b>세그먼트</b>라고 해요.</p></div><div class="s1"><p class="sn">3 / 5</p><div class="pp"><div class="pr"><span class="bb g">7층 응용</span><i>⬇️</i><span class="bb g">4층 전송</span><i>⬇️</i><span class="bb y">3층 네트워크</span></div></div><p>받는 곳의 <b>IP 주소</b>를 붙이고 길을 찾아요. 이제 <b>패킷</b>이에요.</p></div><div class="s1"><p class="sn">4 / 5</p><div class="pp"><div class="pr"><span class="bb g">4층 전송</span><i>⬇️</i><span class="bb g">3층 네트워크</span><i>⬇️</i><span class="bb y">2층 데이터 링크</span></div></div><p>바로 옆 기계의 <b>MAC 주소</b>를 붙여요. 이제 <b>프레임</b>이에요.</p></div><div class="s1"><p class="sn">5 / 5</p><div class="pp"><div class="pr"><span class="bb g">3층 네트워크</span><i>⬇️</i><span class="bb g">2층 데이터 링크</span><i>⬇️</i><span class="bb y">1층 물리</span></div></div><p>0과 1(<b>비트</b>)을 전기 신호로 바꿔 전선으로 보내요.</p></div></div><div class="btns"><button class="btn b">이전</button><button class="btn">다음</button></div></div></section>
+<section id="s3"><h2>3. IP 주소: 컴퓨터의 집 주소</h2><div class="scroll"><table class="wd"><tr><th class="l" scope="row">IPv4</th><td class="l"><b>32비트</b>. 8비트씩 네 묶음을 점으로 나눠요. 192.168.0.1 (묶음마다 0~255)</td></tr><tr><th class="l" scope="row">IPv6</th><td class="l"><b>128비트</b>. 16비트씩 여덟 묶음을 쌍점으로 나눠요. 주소가 모자라서 새로 만들었어요.</td></tr><tr><th class="l" scope="row">DNS</th><td class="l">이름을 IP 주소로 바꿔 주는 전화번호부</td></tr><tr><th class="l" scope="row">도메인 네임</th><td class="l">외우기 쉬운 이름. www.example.com</td></tr><tr><th class="l" scope="row">DHCP</th><td class="l">컴퓨터에 IP 주소를 저절로 나눠 줘요.</td></tr><tr><th class="l" scope="row">서브넷 마스크</th><td class="l">주소에서 어디까지가 동네(네트워크)이고 어디부터가 집(호스트)인지 알려 줘요.</td></tr></table></div><h3>IPv4 주소의 등급</h3><div class="scroll"><table class="wd"><tr><th class="l" scope="row">A 클래스</th><td class="l">첫 수가 0~127. 아주 큰 곳</td></tr><tr><th class="l" scope="row">B 클래스</th><td class="l">첫 수가 128~191. 큰 회사</td></tr><tr><th class="l" scope="row">C 클래스</th><td class="l">첫 수가 192~223. 작은 곳</td></tr></table></div></section>
+<section id="s4"><h2>4. TCP와 UDP: 등기 우편과 전단지</h2><div class="scroll"><table class="tb"><tr><th></th><th>TCP</th><th>UDP</th></tr><tr><td>비유</td><td>받았는지 확인하는 등기 우편</td><td>그냥 뿌리는 전단지</td></tr><tr><td>연결</td><td>먼저 연결해요(연결형)</td><td>연결하지 않아요(비연결형)</td></tr><tr><td>믿음직함</td><td>높아요. 빠지면 다시 보내요</td><td>낮아요. 빠져도 몰라요</td></tr><tr><td>빠르기</td><td>조금 느려요</td><td>빨라요</td></tr><tr><td>쓰는 곳</td><td>웹, 이메일, 파일 보내기</td><td>실시간 방송, 인터넷 전화</td></tr></table></div><h3>TCP의 3번 악수 (3-way handshake)</h3><div class="sp"><div class="sf"><div class="s1"><p class="sn">1 / 3</p><div class="pp"><div class="pr"><span class="bb y">💻 저기요?</span><i>→</i><span class="bb n">🖥️</span></div></div><p>내가 먼저 "연결해도 돼요?"(SYN) 하고 물어요.</p></div><div class="s1"><p class="sn">2 / 3</p><div class="pp"><div class="pr"><span class="bb">💻</span><i>←</i><span class="bb y">🖥️ 네, 돼요!</span></div></div><p>상대가 "들었어요, 나도 연결할게요"(SYN+ACK) 하고 답해요.</p></div><div class="s1"><p class="sn">3 / 3</p><div class="pp"><div class="pr"><span class="bb y">💻 알겠어요!</span><i>→</i><span class="bb g">🖥️</span></div></div><p>내가 "확인했어요"(ACK) 하면 연결 끝! 이제 이야기해요.</p></div></div><div class="btns"><button class="btn b">이전</button><button class="btn">다음</button></div></div></section>
+<section id="s5"><h2>5. 자주 나오는 프로토콜과 포트</h2><p>포트는 아파트의 <b>호수</b> 같아요. 같은 컴퓨터(건물) 안에서 어느 프로그램인지 알려 줘요.</p><div class="scroll"><table class="wd"><tr><th class="l" scope="row">HTTP</th><td class="l">웹 페이지를 주고받아요. 80번</td></tr><tr><th class="l" scope="row">HTTPS</th><td class="l">암호로 지키는 웹. 443번</td></tr><tr><th class="l" scope="row">FTP</th><td class="l">파일을 주고받아요. 21번(명령)</td></tr><tr><th class="l" scope="row">SMTP</th><td class="l">이메일을 <b>보내요.</b> 25번</td></tr><tr><th class="l" scope="row">POP3</th><td class="l">이메일을 <b>받아요.</b> 110번</td></tr><tr><th class="l" scope="row">Telnet</th><td class="l">멀리 있는 컴퓨터에 들어가요. 23번</td></tr><tr><th class="l" scope="row">SSH</th><td class="l">멀리 있는 컴퓨터에 <b>안전하게</b> 들어가요. 22번</td></tr><tr><th class="l" scope="row">ARP</th><td class="l">IP 주소로 MAC 주소를 알아내요.</td></tr><tr><th class="l" scope="row">ICMP</th><td class="l">길에 문제가 생기면 알려 줘요. ping이 써요.</td></tr></table></div></section>
+<section id="s6"><h2>6. 낱말 카드로 외우기</h2><div id="cards"></div></section>
+<section id="s7"><h2>7. 문제로 확인해요</h2><p id="is" aria-live="polite"></p><div id="iq"></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../ipdb/?v=c9622717">데이터베이스와 모델링 배우기</a></div></section>
+</div>
+<script>
+const PY=false,CL=false;
+const $=i=>document.getElementById(i);
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가'),ro=v=>v+(/[036]$/.test(v)?'으로':'로');
+const cp=v=>Array.isArray(v)?v.map(cp):v&&typeof v==='object'?{...v}:v;
+// 파이썬에서는 글자에 따옴표를 붙여 숫자와 구별해요
+const val=x=>PY==='js'?(typeof x==='string'||x&&typeof x==='object'?show(x,1):x):PY&&typeof x==='string'?(x[0]==='\x01'?x.slice(1):`'${x}'`):PY&&typeof x==='boolean'?(x?'True':'False'):x;
+// 파이썬의 실수: 3도 3.0으로 보여 줘요
+// 딱 가운데(0.125)는 파이썬과 C++처럼 짝수 쪽으로 반올림해요
+const fx=(v,n)=>{const m=10**n,x=v*m*2;return Number.isInteger(x)&&x%2?((r=>r%2?r-1:r)(Math.ceil(v*m))/m).toFixed(n):v.toFixed(n)};
+const flo=v=>Number.isInteger(v)?v+'.0':String(v),F=v=>'\x01'+flo(v);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOP=CL?'#include <stdio.h>\n\n':'#include <iostream>\nusing namespace std;\n\n',inMain=c=>TOP+'int main() {\n'+c.trim().split('\n').map(x=>x&&'    '+x).join('\n')+'\n\n    return 0;\n}';
+// 입력 검사: 정수 n개, 저마다 lo부터 hi까지
+const ints=(n,lo,hi)=>t=>t.length===n&&t.every(v=>/^-?\d{1,4}$/.test(v)&&+v>=lo&&+v<=hi)?'':`${lo}부터 ${hi}까지의 정수를 ${n}개 써 주세요.`;
+const PROGS=[];
+// 프로그램을 실행하며 단계를 모아요. p.run(s, 입력)에서 s.at(코드 조각, 설명)을 부르면 한 단계가 돼요
+function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:text.trim()?text.trim().split('\n').map(l=>l.trim().split(/\s+/)):[],t=lines.flat();
+ const s={frames:[{name:'main',v:{}}],out:'',rd:0,li:0,str:null,m:{},
+  // 파이썬의 input(): 한 줄을 통째로 읽어요
+  ln(){const l=lines[this.li++];this.rd+=l.length;return l},get v(){return this.frames[this.frames.length-1].v},
+  read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
+  at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},m:{...this.m},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,cp(v)]))}))})}};
+ p.run(s,t);st.lines=lines;return st}
+function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
+ el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>${PY==='js'?'자바스크립트':PY?'파이썬':CL?'C언어':'C++'} 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl bi"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl bv"><h4>변수 상자</h4><div class="vs"></div></div><div class="bl bs"><h4></h4><div class="bx"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label><span></span><textarea spellcheck="false" autocapitalize="off"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],o=st[k-1];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  // p.addr가 있으면 상자의 주소를 적고, 포인터가 가리키는 상자에 테두리를 그려요
+  const A=p.addr||{},ptr=x=>Object.keys(A).find(k=>A[k]===x),aim=s.frames.flatMap(f=>Object.values(f.v)).map(ptr);
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const p2=x=>ptr(x)?' → '+ptr(x):'',cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''&&!PY?'no':val(p[a])!==val(x)?'now':''}${!dot&&A[a]&&aim.includes(a)?' tg':''}"><b>${x==null?'?':x===''&&!PY?'빈칸':esc(val(x))}</b><small>${dot==='['?`['${esc(a)}']`:dot+a}${p2(x)}${!dot&&A[a]?'<br>'+A[a]:''}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   // 리스트는 번호가 붙은 칸으로 그려요. m은 지금 보고 있는 칸이에요
+   const list=(a,v,q0,m)=>{const kd=(p.kind||{})[a],row=(r,q,h)=>`<div class="bx">${r.map((x,i)=>`<div class="${val(q[i])!==val(x)?'now':'has'}${String(m)===h+i?' tgb':''}"><b>${esc(val(x))}</b>${kd==='집합'?'':`<small>${h?`[${h.slice(0,-1)}]`:''}[${i}]</small>`}</div>`).join('')}</div>`;
+    return `<div class="fr lst" style="margin-top:8px"><p>${a} ${kd||(PY==='js'?'배열':'리스트')}</p>${!v.length?kd==='집합'?'비어 있어요. set()':'비어 있어요. []':Array.isArray(v[0])?v.map((r,i)=>row(r,q0[i]||[],i+',')).join(''):row(v,q0,'')}</div>`};
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>Array.isArray(v)?list(a,v,old[a]||[],s.m[a]):`<div class="fr top" style="margin-top:8px"><p>${a}${p.dict?' 딕셔너리':PY==='js'&&a!=='this'?' 객체':''}</p>${cells(v,old[a]||{},p.dict?'[':'.')}</div>`).join('');
+   return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${PY&&f.name==='main'?'함수 밖':f.name+' 함수'}</p>${box}</div>`:box}).join('');
+  q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
+  q('.out').textContent=s.out||' '};
+ // 파이썬은 input()마다 한 줄을 읽으니 줄을 나눈 모양도 맞아야 해요
+ const rows=t=>{if(!PY||p.line)return '';const n=x=>x.trim().split('\n').map(l=>l.trim().split(/\s+/).length).join(),w=p.rows?p.rows(t.trim().split(/\s+/)):n(p.inp);return n(t)===w?'':'줄을 나눈 모양을 확인해 주세요. '+p.ask};
+ const load=()=>{st=trace(p,text);k=0;q('pre code').innerHTML=p.code.split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  q('.bi').hidden=q('.own').hidden=!p.inp;q('.bv').hidden=!st.some(s=>s.frames.some(f=>Object.keys(f.v).length));el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',progs[b.dataset.k]===p));draw()};
+ const pick=x=>{p=x;text=p.inp||'';q('.err').textContent='';q('.own textarea').value=text;q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');load()};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>pick(progs[b.dataset.k]));
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.replace(/\s+$/,''),er=p.check(p.line?[t]:t.trim()?t.trim().split(/\s+/):[])||rows(t);q('.err').textContent=er;if(er)return;text=t;load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=p.code+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ pick(p)}
+// 퀴즈: [질문, 코드, 보기, 정답 번호, 설명, 점검용 입력(null이면 자동 점검 안 함)]
+let QUIZ=[];
+function quiz(Q,hint){QUIZ=Q;let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+ Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${esc(x)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. '+hint}});$('quiz').append(d)});score()}
+const opts=(a,d)=>a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
+// 한 걸음씩 보기: 모든 걸음을 같은 자리에 겹쳐 두고 하나만 보여 줘요
+document.querySelectorAll('.sp').forEach(e=>{const S=[...e.querySelectorAll('.s1')],[p,n]=e.querySelectorAll('button');let k=0;
+ const draw=()=>{S.forEach((x,i)=>x.classList.toggle('on',i===k));p.disabled=!k;n.textContent=k===S.length-1?'처음부터':'다음'};
+ p.onclick=()=>{k--;draw()};n.onclick=()=>{k=(k+1)%S.length;draw()};e.querySelector('.sf').setAttribute('aria-live','polite');draw()});
+// 문제 하나. done(맞았는지)은 답을 고를 때마다 불러요
+const esq=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function one(q,no,done){const d=document.createElement('div');d.className='iq';d.innerHTML=`<p class="qt">${no}. ${q.q}</p>${q.b}<div class="op">${q.o.map((x,i)=>`<button type="button"><i>${i+1}</i><span>${esq(x)}</span></button>`).join('')}</div><p class="why" aria-live="polite"></p>`;
+ const B=[...d.querySelectorAll('.op button')],w=d.querySelector('.why');
+ B.forEach((b,i)=>b.onclick=()=>{const ok=i===q.a;b.classList.add(ok?'ok':'x');b.disabled=true;w.className=ok?'why':'why no';w.innerHTML=ok?`<b>맞았어요!</b> ${q.w}`:'<b>아쉬워요.</b> 다시 생각하고 다른 것을 골라 보세요.';if(ok)B.forEach(x=>x.disabled=true);done(ok)});return d}
+// 낱말 카드: "다시 볼래요"를 누른 낱말은 뒤에서 또 나와요
+function cards(W){const e=document.getElementById('cards');let L,open,know;
+ const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ const draw=()=>{if(!L.length){e.innerHTML=`<div class="wc" role="status"><b class="w">낱말 ${W.length}개를 모두 외웠어요!</b><p>정말 대단해요.</p></div><div class="btns"><button class="btn">처음부터 다시</button></div>`;e.querySelector('button').onclick=start;return}
+  const [w,m]=L[0];e.innerHTML=`<p><b>${W.length}개 중 ${know}개</b>를 외웠어요.</p><div class="wc" aria-live="polite"><b class="w">${w}</b><p>${open?m:'무슨 뜻일까요? 먼저 말해 보세요.'}</p></div><div class="btns">${open?'<button class="btn">알아요</button><button class="btn b">다시 볼래요</button>':'<button class="btn">뜻 보기</button>'}</div>`;
+  const B=e.querySelectorAll('button');if(!open)B[0].onclick=()=>{open=true;draw();e.querySelector('button').focus({preventScroll:true})};else{B[0].onclick=()=>{L.shift();know++;next()};B[1].onclick=()=>{L.push(L.shift());next()}}};
+ const next=()=>{open=false;draw();e.querySelector('button').focus({preventScroll:true})},start=()=>{L=mix([...W]);know=0;open=false;draw()};start()}
+function lessonquiz(Q){const e=document.getElementById('iq'),s=document.getElementById('is');let n=0;const say=()=>s.innerHTML=n===Q.length?`<b>${n}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${n}문제</b>를 맞혔어요.`;Q.forEach((q,i)=>e.append(one(q,i+1,ok=>{if(ok){n++;say()}})));say()}
+cards([["구문 (Syntax)","어떤 <b>모양<\/b>으로 보낼까? 편지 쓰는 양식"],["의미 (Semantics)","이 신호는 무슨 <b>뜻<\/b>일까? 잘못되면 어떻게 할까?"],["시간 (Timing)","<b>언제, 얼마나 빨리<\/b> 보낼까?"],["IPv4","<b>32비트<\/b>. 8비트씩 네 묶음을 점으로 나눠요. 192.168.0.1 (묶음마다 0~255)"],["IPv6","<b>128비트<\/b>. 16비트씩 여덟 묶음을 쌍점으로 나눠요. 주소가 모자라서 새로 만들었어요."],["DNS","이름을 IP 주소로 바꿔 주는 전화번호부"],["도메인 네임","외우기 쉬운 이름. www.example.com"],["DHCP","컴퓨터에 IP 주소를 저절로 나눠 줘요."],["서브넷 마스크","주소에서 어디까지가 동네(네트워크)이고 어디부터가 집(호스트)인지 알려 줘요."],["A 클래스","첫 수가 0~127. 아주 큰 곳"],["B 클래스","첫 수가 128~191. 큰 회사"],["C 클래스","첫 수가 192~223. 작은 곳"],["HTTP","웹 페이지를 주고받아요. 80번"],["HTTPS","암호로 지키는 웹. 443번"],["FTP","파일을 주고받아요. 21번(명령)"],["SMTP","이메일을 <b>보내요.<\/b> 25번"],["POP3","이메일을 <b>받아요.<\/b> 110번"],["Telnet","멀리 있는 컴퓨터에 들어가요. 23번"],["SSH","멀리 있는 컴퓨터에 <b>안전하게<\/b> 들어가요. 22번"],["ARP","IP 주소로 MAC 주소를 알아내요."],["ICMP","길에 문제가 생기면 알려 줘요. ping이 써요."]]);lessonquiz([{"q":"프로토콜의 기본 요소가 <b>아닌<\/b> 것은 무엇일까요?","b":"","o":["가격","시간","의미","구문"],"a":0,"w":"구·의·시! 구문, 의미, 시간이에요.","u":0},{"q":"OSI 7계층에서 가장 좋은 길을 찾는 층은 어디일까요?","b":"","o":["물리 계층","표현 계층","네트워크 계층","응용 계층"],"a":2,"w":"3층 네트워크 계층이 IP 주소를 보고 길을 찾아요.","u":0},{"q":"IPv6 주소는 몇 비트일까요?","b":"","o":["32비트","64비트","128비트","256비트"],"a":2,"w":"IPv4는 32비트, IPv6는 네 배인 128비트예요.","u":0},{"q":"받았는지 확인하지 않고 빠르게 보내는 프로토콜은 무엇일까요?","b":"","o":["HTTP","UDP","TCP","FTP"],"a":1,"w":"전단지처럼 뿌리는 UDP예요. 그래서 실시간 방송에 좋아요.","u":0}]);
+</script></body></html>

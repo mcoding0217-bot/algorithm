@@ -1,0 +1,84 @@
+TITLE: HTML·CSS·자바스크립트
+LEAD: 웹 페이지를 사람이라고 하면 <b>HTML은 뼈</b>, <b>CSS는 옷</b>, <b>자바스크립트는 움직임</b>이에요.
+% [🦴 HTML<small>내용과 뼈대</small>] + [*👕 CSS<small>꾸미기</small>] + [+🏃 JavaScript<small>움직이기</small>]
+== HTML: 뼈대 세우기
+HTML은 <b>태그</b>라는 꼬리표로 "여기는 제목, 여기는 그림"이라고 알려 줘요. 태그는 <code>&lt;p&gt;</code>로 열고 <code>&lt;/p&gt;</code>로 닫아요.
+```
+<!DOCTYPE html>
+<html>
+  <head><title>창 이름</title></head>
+  <body>
+    <h1>큰 제목</h1>
+    <p>안녕하세요!</p>
+  </body>
+</html>
+```
+* <head> :: 화면에 직접 보이지 않는 정보. 제목, 글자 종류
+* <body> :: 화면에 <b>보이는 내용</b>
+* <h1> ~ <h6> :: 제목. <b>h1이 가장 커요.</b>
+* <p> :: 문단 하나
+* <br> :: 줄 바꾸기. 닫는 태그가 없어요.
+* <a href="주소"> :: 다른 곳으로 가는 <b>링크</b>
+* <img src="그림"> :: 그림 넣기. alt에는 그림 설명을 써요.
+* <ul> :: <b>점</b>이 붙은 목록 (차례가 없음)
+* <ol> :: <b>번호</b>가 붙은 목록 (차례가 있음)
+* <li> :: 목록의 한 줄
+* <table> <tr> <td> :: 표, 표의 <b>가로줄</b>, 표의 <b>칸</b>
+* <form> <input> :: 값을 써서 보내는 칸
+* <div> :: 여러 가지를 담는 큰 상자
+! ul의 u는 unordered(차례 없음), ol의 o는 ordered(차례 있음)예요. 표에서 <b>r은 row(줄), d는 data(값)</b>예요.
+== CSS: 옷 입히기
+"<b>누구에게</b> { <b>무엇을</b>: <b>어떻게</b>; }" 모양으로 써요.
+```
+p     { color: blue; }        /* 모든 p 태그 */
+.red  { color: red; }         /* class="red"인 것 */
+#main { font-size: 20px; }    /* id="main"인 것 */
+```
+* .이름 :: <b>클래스</b> 선택자. 여러 곳에 붙일 수 있어요. 반 이름 같아요.
+* #이름 :: <b>아이디</b> 선택자. 한 페이지에 하나만. 학번 같아요.
+* color :: 글자 색
+* background-color :: 바탕 색
+* font-size :: 글자 크기
+* text-align :: 글자를 왼쪽, 가운데, 오른쪽으로 맞추기
+### 상자 모형: 택배 상자
+~ [*🎁 content] || <b>content</b>: 상자 안의 물건, 진짜 내용이에요.
+~ [*padding] [+🎁 content] [*padding] || <b>padding</b>: 물건과 상자 사이의 뽁뽁이예요. <b>안쪽</b> 여백이에요.
+~ [*border] [padding] [+🎁 content] [padding] [*border] || <b>border</b>: 상자의 테두리예요.
+~ [*margin] [border] [padding] [+🎁] [padding] [border] [*margin] || <b>margin</b>: 옆 상자와 떨어진 거리, <b>바깥쪽</b> 여백이에요.
+### CSS를 넣는 세 가지 방법
+* 인라인 :: 태그 안에 style="..."로 써요.
+* 내부 스타일 :: <head>의 <style> 안에 써요.
+* 외부 스타일 :: 따로 만든 .css 파일을 <link>로 이어요. 여러 페이지에 함께 쓸 수 있어요.
+== 자바스크립트: 움직이게 하기
+단추를 누르면 반응하게 만드는 언어예요. HTML 안에서는 <code>&lt;script&gt;</code>에 써요.
+```
+let name = "하늘";                 // 바꿀 수 있는 상자
+const PI = 3.14;                   // 바꿀 수 없는 상자
+console.log("안녕 " + name);       // 안녕 하늘
+document.getElementById("box");    // id가 box인 것 찾기
+```
+* let :: 값을 <b>바꿀 수 있는</b> 변수
+* const :: 값을 <b>바꿀 수 없는</b> 상수
+* var :: 옛날부터 쓰던 변수
+* console.log() :: 개발자 화면에 출력해요.
+* alert() :: 알림 창을 띄워요.
+* == :: 종류가 달라도 <b>값만</b> 견주어요. 1 == "1"은 참
+* === :: <b>값과 종류를 모두</b> 견주어요. 1 === "1"은 거짓
+* onclick :: 눌렀을 때 할 일을 정해요.
+! 글자와 숫자를 <code>+</code>로 더하면 <b>글자로 이어 붙여요.</b> <code>"3" + 4</code>는 7이 아니라 "34"예요.
+화면 속 HTML을 나무처럼 다루는 방법을 <b>DOM</b>이라고 해요. 더 배우려면 <a href="../javascript/">자바스크립트 메뉴</a>로 가요.
+== 퀴즈
+? 번호가 붙은 목록을 만드는 태그는 무엇일까요?
+> <ol> ;; <ul> ;; <td> ;; <br>
+= o는 ordered, 차례가 있다는 뜻이에요. 그래서 번호가 붙어요.
+? 웹 페이지를 꾸미는(옷 입히는) 언어는 무엇일까요?
+> CSS ;; HTML ;; SQL ;; HTTP
+= HTML은 뼈, CSS는 옷, 자바스크립트는 움직임이에요.
+? 자바스크립트에서 무엇이 출력될까요?
+`js!
+console.log("3" + 4);
+> 34 ;; 7 ;; 12 ;; 오류
+= "3"은 글자예요. 글자에 숫자를 더하면 이어 붙여 34가 돼요.
+? 테두리(border)의 <b>바깥쪽</b> 여백은 무엇일까요?
+> margin ;; padding ;; content ;; color
+= 뽁뽁이는 padding(안쪽), 옆 상자와의 거리는 margin(바깥쪽)이에요.

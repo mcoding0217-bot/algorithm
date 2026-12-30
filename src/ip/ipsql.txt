@@ -1,0 +1,89 @@
+TITLE: DDL·DML·DCL과 트랜잭션
+LEAD: SQL 명령은 세 모둠이에요. <b>책장을 만드는</b> DDL, <b>책을 넣고 빼는</b> DML, <b>누가 볼지 정하는</b> DCL!
+% [📚 DDL<small>만들기</small>] [*📖 DML<small>다루기</small>] [+🔐 DCL<small>지키기</small>]
+== 세 모둠 한눈에 보기
+* DDL (정의어) :: CREATE, ALTER, DROP, TRUNCATE. 책장(표)을 만들고 고치고 없애요.
+* DML (조작어) :: SELECT, INSERT, UPDATE, DELETE. 책(자료)을 찾고 넣고 고치고 빼요.
+* DCL (제어어) :: GRANT, REVOKE. 열쇠를 주고 빼앗아요. COMMIT, ROLLBACK을 여기에 넣기도 해요.
+* TCL (트랜잭션 제어어) :: COMMIT, ROLLBACK, SAVEPOINT. 이것만 따로 부르는 이름이에요.
+! 외우기: 가운데 글자를 봐요. <b>D</b>efinition(정의), <b>M</b>anipulation(조작), <b>C</b>ontrol(제어)!
+== DDL: 책장 만들기
+```
+CREATE TABLE 학생 (
+  학번 INT PRIMARY KEY,         -- 기본키
+  이름 VARCHAR(20) NOT NULL,    -- 비우면 안 돼요
+  반   INT DEFAULT 1            -- 안 쓰면 1
+);
+ALTER TABLE 학생 ADD 취미 VARCHAR(20);   -- 세로줄 더하기
+DROP TABLE 학생;                          -- 표를 통째로 없애기
+```
+* CREATE :: 새로 만들어요. 표, 뷰, 인덱스
+* ALTER :: 표의 <b>모양</b>을 고쳐요. 세로줄을 더하거나 빼요.
+* DROP :: 표를 <b>통째로</b> 없애요.
+* TRUNCATE :: 표는 남기고 내용만 <b>한꺼번에 비워요.</b>
+* CASCADE :: 이어진 것도 <b>함께</b> 지워요. 도미노!
+* RESTRICT :: 다른 곳에서 쓰고 있으면 지우지 <b>못하게</b> 막아요.
+### 표에 거는 약속(제약 조건)
+* PRIMARY KEY :: 기본키. 겹치면 안 되고 비어도 안 돼요.
+* FOREIGN KEY ~ REFERENCES :: 외래키. 다른 표를 가리켜요.
+* UNIQUE :: 겹치면 안 돼요.
+* NOT NULL :: 비우면 안 돼요.
+* CHECK :: 정한 범위의 값만 넣어요.
+* DEFAULT :: 안 쓰면 이 값이 들어가요.
+<b>뷰(VIEW)</b>는 진짜 표에서 필요한 것만 보이게 만든 <b>창문</b>이에요. 자료를 따로 저장하지 않는 가짜 표예요. <b>인덱스</b>는 책 뒤의 "찾아보기"처럼 빨리 찾게 해 줘요.
+== DML: 책 넣고 빼기
+```
+INSERT INTO 학생 (학번, 이름) VALUES (104, '지호');
+UPDATE 학생 SET 반 = 3 WHERE 학번 = 104;
+DELETE FROM 학생 WHERE 학번 = 104;
+```
+* INSERT INTO ~ VALUES :: 가로줄을 <b>넣어요.</b>
+* UPDATE ~ SET :: 값을 <b>고쳐요.</b>
+* DELETE FROM :: 가로줄을 <b>지워요.</b>
+* SELECT ~ FROM :: <b>찾아요.</b>
+! 큰일 나는 실수: <code>WHERE</code>를 빠뜨리면 <b>모든 가로줄</b>이 바뀌거나 지워져요!
+### DELETE, TRUNCATE, DROP의 차이
+| |DELETE|TRUNCATE|DROP|
+|비유|책을 한 권씩 빼기|책을 한꺼번에 비우기|책장까지 버리기|
+|표(책장)|남아요|남아요|<b>사라져요</b>|
+|골라 지우기(WHERE)|돼요|안 돼요|안 돼요|
+|모둠|DML|DDL|DDL|
+== DCL: 열쇠 주고 빼앗기
+```
+GRANT SELECT ON 학생 TO 민지;       -- 민지에게 보는 열쇠를 줘요
+REVOKE SELECT ON 학생 FROM 민지;    -- 민지에게서 열쇠를 빼앗아요
+```
+* GRANT ~ ON ~ TO :: 권한을 <b>줘요.</b>
+* REVOKE ~ ON ~ FROM :: 권한을 <b>빼앗아요.</b>
+* WITH GRANT OPTION :: 받은 사람이 <b>다른 사람에게도</b> 줄 수 있게 해요.
+== 트랜잭션: 모두 하거나, 아무것도 안 하거나
+내가 친구에게 1000원을 보내요. "내 돈 빼기"와 "친구 돈 더하기"는 <b>꼭 함께</b> 되어야 해요. 이렇게 <b>나눌 수 없는 한 묶음의 일</b>이 트랜잭션이에요.
+~ [나 5000원] [친구 2000원] || 시작! 1000원을 보내려고 해요.
+~ [*나 4000원] [친구 2000원] || 내 돈에서 1000원을 뺐어요. 그런데 갑자기 정전! 돈이 사라진 걸까요?
+~ [+나 5000원] [+친구 2000원] || <b>ROLLBACK</b>: 처음으로 <b>되돌려요.</b> 돈이 사라지지 않았어요.
+~ [*나 4000원] [*친구 3000원] || 다시 해서 둘 다 잘 끝났어요. <b>COMMIT</b>: "진짜로 <b>저장!</b>" 이제 정해졌어요.
+### 네 가지 성질: ACID
+* 원자성 (Atomicity) :: <b>모두 하거나 하나도 안 하거나</b> 둘 중 하나예요.
+* 일관성 (Consistency) :: 일이 끝난 뒤에도 <b>규칙이 맞아요.</b> 두 사람의 돈을 더하면 그대로 7000원
+* 독립성·격리성 (Isolation) :: 하는 동안 <b>다른 일이 끼어들지 못해요.</b>
+* 지속성·영속성 (Durability) :: 끝난 결과는 <b>계속 남아요.</b> 컴퓨터를 꺼도요.
+! 외우기: <b>원·일·독·지</b>! "원래 일요일은 독서 지도"
+### 트랜잭션의 상태
+* 활동 (Active) :: 하고 있는 중
+* 부분 완료 (Partially Committed) :: 마지막까지 했지만 아직 저장(COMMIT)하기 바로 전
+* 완료 (Committed) :: 저장까지 끝!
+* 실패 (Failed) :: 문제가 생겨 멈춤
+* 철회 (Aborted) :: 처음으로 되돌림(ROLLBACK)
+== 퀴즈
+? DDL이 <b>아닌</b> 것은 무엇일까요?
+> INSERT ;; CREATE ;; ALTER ;; DROP
+= INSERT는 책을 넣는 DML이에요. 책장을 만들고 고치고 없애는 것이 DDL이에요.
+? 권한(열쇠)을 빼앗는 명령은 무엇일까요?
+> REVOKE ;; GRANT ;; DELETE ;; ROLLBACK
+= GRANT는 주기, REVOKE는 빼앗기예요.
+? 일을 하다 문제가 생겨 처음으로 되돌리는 명령은 무엇일까요?
+> ROLLBACK ;; COMMIT ;; GRANT ;; UPDATE
+= 뒤로(back) 굴린다(roll)는 뜻이에요. COMMIT은 저장이에요.
+? "모두 하거나, 하나도 안 하거나"는 어떤 성질일까요?
+> 원자성 ;; 일관성 ;; 독립성 ;; 지속성
+= 더 쪼갤 수 없는 알갱이(원자)처럼 한 덩어리로 해요.

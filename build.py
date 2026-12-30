@@ -10,7 +10,7 @@ esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("algo", "대회문제(KOI)"))
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("ip", "정보처리기능사(필기)"), ("algo", "대회문제(KOI)"))
 # 확인문제의 번호를 메뉴 차례대로 붙인다. 주소의 번호(check10)는 만든 차례라서 이름의 번호와 다를 수 있다
 def nums(M):
     n = 0; out = []
@@ -85,7 +85,12 @@ COSMENU = tuple((f"coscheck{i}", f"모의고사 {i}회") for i in range(1, 11))
 COS3MENU = tuple((f"cos3check{i}", f"모의고사 {i}회") for i in range(1, 11))
 # COS Pro 파이썬: 문제는 src/cospy/3/<회>.txt와 src/cospy/2/<회>.txt, 화면은 C++와 같이 쓰고 실행기는 py.js(Pyodide)와 src/cospy/run.py
 COS3PYMENU, COS2PYMENU = (tuple((f"cos{g}pycheck{i}", f"모의고사 {i}회") for i in range(1, 11)) for g in (3, 2))
-DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
+# 정보처리기능사(필기): 수업은 src/ip/ip*.txt, 단원 문제는 q1~q7, 모의고사는 m1~m3(형식은 src/ip/load.py). 주소의 번호 8~10은 모의고사 1~3회
+_s = importlib.util.spec_from_file_location("ipload", S / "ip" / "load.py"); IL = importlib.util.module_from_spec(_s); _s.loader.exec_module(IL)
+IPUNITS = (("ipbasic", "ipflow", "ipoop"), ("ipnet", "ipdb", "ipkey", "ipds"), ("ipui", "ipweb"), ("ipselect", "ipsql"), ("iptest", "ipdevops"), ("ipos", "ipenv"), ("ipbackup",))
+IPDATA = {k: IL.lesson(k) for u in IPUNITS for k in u}
+IPMENU = sum((tuple((k, IPDATA[k][0]) for k in u) + ((f"ipcheck{i}", f"단원 문제 {i}"),) for i, u in enumerate(IPUNITS, 1)), ()) + tuple((f"ipcheck{i + 7}", f"모의고사 {i}회") for i in (1, 2, 3))
+DSC = {"ip": (IPMENU, "정보처리기능사(필기)"), "stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
@@ -265,7 +270,7 @@ def lesson(name, text=None):
         v["LESSON"] += "\n" + rd("js/js.css").rstrip() + "\n" + rd("jb/jb.css").rstrip()
         v["ENGINE"] += "\n" + rd("js/find.js").rstrip() + "\n" + rd("js/easy.js").rstrip() + rd("jb/auto.js").rstrip() + rd("jb/coder.js").rstrip()
         v["JS"] = jbprogs(name) + v["JS"]
-    if course(name) in ("data", *DSC): v["LESSON"] += "\n" + rd("sort/sort.css").rstrip() + ("\n" + rd("ds/ds.css").rstrip() if name in DL.PAGES or name in MATHS else "") + ("\n" + rd("math/math.css").rstrip() if name in MATHS else "")
+    if course(name) in ("data", *DSC): v["LESSON"] += "\n" + rd("sort/sort.css").rstrip() + ("\n" + rd("ds/ds.css").rstrip() if name in DL.PAGES or name in MATHS else "") + ("\n" + rd("math/math.css").rstrip() if name in MATHS else "") + ("\n" + rd("ip/ip.css").rstrip() if name in IPDATA else "")
     if course(name) in ("pgzero", "jsgame") and "notepad" not in name:      # 게임을 바로 실행하는 칸
         v["LESSON"] += "\n" + rd("pz/pz.css").rstrip() + ("\n" + rd("js/js.css").rstrip() if course(name) == "jsgame" else "")
         v["ENGINE"] += '\n</script><script src="../%s/engine.js?v={{VER}}"></script><script>' % course(name)
@@ -285,6 +290,11 @@ def dslesson(name):
     return rd(f"lessons/{name}.html").replace("<!--js-->", "<!--js-->\nconst ONLY=" + ("true" if name in DL.ONLY else "false") + ";\n" + rd("ds/viz.js") + (rd("ds/net.js") + (rd("ds/more.js") if name in DL.MORE else "") + f"if(typeof {name}play==='function')" + f"{name}play('p1');" if name in ("tree", "graph", *DL.MORE) else f"dsplay('p1','{name}');") + f"\ndssteps('t1',[" + ",\n".join(P) + "]);\ndslang.start();\n")
 for k in DL.PAGES: lesson(k, dslesson(k))
 for k in MATHS: lesson(k, rd(f"lessons/{k}.html").replace("<!--js-->", "<!--js-->\nconst ONLY=false;\n" + "".join(rd(f) for f in ("ds/viz.js", "ds/net.js", "ds/more.js", "math/math.js", f"math/{k}.js")) + f"{k}play('p1');\n"))
+def iplesson(k):
+    title, lead, hero, body, words, quiz = IPDATA[k]; js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    lesson(k, f"TITLE: {title}\nDESC: 정보처리기능사(프로그래밍기능사) 필기 {title}. 초등학생도 알 수 있는 쉬운 비유와 그림, 낱말 카드, 문제로 배워요.\nLEAD: {lead}\n{hero}<!--body-->\n{body}<section><h2>낱말 카드로 외우기</h2><div id=\"cards\"></div></section>\n<section><h2>문제로 확인해요</h2><p id=\"is\" aria-live=\"polite\"></p><div id=\"iq\"></div></section>\n<!--js-->\n"
+           + rd("ip/ip.js") + f"cards({js(words)});lessonquiz({js(IL.public(quiz))});")
+for k in IPDATA: iplesson(k)
 for k in SORTS: lesson("sort" + k, sortlesson(k))
 lesson("sortuse")
 GROUPS = (("처음 배우는 정렬", "쉽지만 숫자가 많으면 느려요.", "select bubble insert"), ("조금 바꾼 정렬", "버블 정렬과 삽입 정렬을 더 좋게, 또는 재미있게 바꿨어요.", "cocktail gnome oddeven comb shell"),
@@ -362,6 +372,17 @@ for i, (name, title) in enumerate(COSMENU, 1):
 for i, (name, title) in enumerate(COS3MENU, 1):
     qs = CL3.exam(i); COSABOUT[name] = ", ".join(q["n"] for q in qs[:3]) + " 등 10문제"
     cospage(name, title, "3급", CL3, [{**{k: q[k] for k in ("n", "k", "t", "q", "ps", "ex", "s", "m", "d")}, "ret": q["out"], "main": "", "v": CL3.want(q), "h": q["hint"], "w": q["sol"]} for q in qs])
+IPABOUT = dict(ipbasic="변수, 자료형, 연산자와 통역사 컴파일러", ipflow="차례대로, 골라서, 되풀이하는 코드 읽기", ipoop="붕어빵 틀로 배우는 클래스와 상속", ipnet="편지로 배우는 OSI 7계층, IP, TCP와 UDP", ipdb="도서관으로 배우는 DB와 E-R 그림", ipkey="기본키와 외래키, 세 가지 무결성", ipds="스택, 큐, 트리, 그래프와 찾기", ipui="좋은 화면의 원칙과 살펴보는 방법", ipweb="뼈대, 옷, 움직임으로 배우는 웹",
+               ipselect="원하는 자료를 찾는 주문서 쓰기", ipsql="만들기, 넣기, 권한 주기와 되돌리기", iptest="단위부터 인수까지, 블랙박스와 화이트박스", ipdevops="함께 만들고 저절로 내보내기", ipos="하는 일, 스케줄링, 유닉스 명령어", ipenv="서버와 개발 도구 차리기", ipbackup="전체·차등·증분 백업과 Git")
+for i in range(1, 11):
+    name, mock = f"ipcheck{i}", i > 7; back = [k for u in (IPUNITS if mock else (IPUNITS[i - 1],)) for k in u]
+    qs = IL.questions(rd(f"ip/m{i - 7}.txt" if mock else f"ip/q{i}.txt")); assert len(qs) == (60 if mock else 20), (i, len(qs))
+    IPABOUT[name] = "실제 시험처럼 60분 동안 60문제, 끝나면 결과표" if mock else ", ".join(IPDATA[k][0] for k in back) + " 20문제"
+    js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    v = {"FONT": FONT, "CSS": rd("style.css"), "IP": rd("ip/ip.css").rstrip(), "MENU": menu("../", name), "TITLE": NAMES[name], "RANGE": "전체 범위" if mock else ", ".join(IPDATA[k][0] for k in back), "COUNT": str(len(qs)), "INTRO": "문제를 실제 시험처럼 풀어요." if mock else "기출 유형 20문제예요. 답을 고르면 바로 풀이가 나와요.", "NEXT": nextlink(name), "DATA": js(IL.public(qs)), "NAME": name, "EXAM": js(mock), "UNITS": js(IL.UNITS),
+         "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{IPDATA[k][0]}</a>' for k in back), "PLAY": rd("ip/play.js").rstrip().replace("{{", "{ {")}
+    v["IPJS"] = "// 문제" + rd("ip/ip.js").split("// 문제")[1].split("function one(")[0]
+    (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("ip/page.html")), encoding="utf-8", newline="\n")
 CLPY = cosload("cospy")
 for lv, M in ((3, COS3PYMENU), (2, COS2PYMENU)):
     for i, (name, title) in enumerate(M, 1):
@@ -409,7 +430,7 @@ ABOUT = {"mathpattern": "되풀이되는 것과 커지는 것을 찾아요.", "m
          "number": "소수를 한꺼번에 찾고 최대공약수를 구해요.", "compress": "큰 숫자를 작은 번호로 바꿔요.", "sweep": "정렬하고 왼쪽부터 한 번만 훑어요.", "fenwick": "짧은 코드로 구간의 합을 구해요.", "lazy": "쪽지를 붙여 구간에 한꺼번에 더해요.", "lca": "나무에서 두 칸이 처음 만나는 곳을 찾아요.",
          "bitdp": "켜고 끈 모습을 숫자 하나로 적어요.", "rangedp": "짧은 구간부터 답을 늘려 가요.", "treedp": "나무의 아래에서 위로 답을 올려요.", "kmp": "긴 글에서 말을 빨리 찾아요.", "ccw": "꺾이는 방향으로 점과 선 문제를 풀어요.",
          "sort": f"차례대로 줄을 세우는 방법 {len(SORTS)}가지를 움직이는 그림과 C++, 파이썬 코드로 배워요."}
-ABOUT.update(THINKABOUT); ABOUT.update(COSABOUT)
+ABOUT.update(THINKABOUT); ABOUT.update(COSABOUT); ABOUT.update(IPABOUT)
 ABOUT.update(bigo="1초 안에 끝나는지 미리 어림해요.", dp2="배낭 문제와 점점 커지는 수를 더 빨리 풀어요.", bit="0과 1을 자리마다 한꺼번에 계산해요.", matching="사람과 일을 가장 많이 짝지어요.")
 def dscards(items):
     out, since = "", []
@@ -426,6 +447,7 @@ INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들�
           "method": ("완전 탐색, 그리디, 동적 계획법을", "알고리즘은 <b>문제를 푸는 방법</b>이에요. 어떤 문제에 어떤 방법을 쓰면 좋을지 하나씩 알아봐요."),
           "math": ("규칙 찾기, 경우의 수, 이진수, 점과 선, 게임 전략을", "이산수학은 <b>셀 수 있는 것을 다루는 수학</b>이에요. 코딩을 몰라도 배울 수 있어요. 차례대로 배우고 모의고사까지 풀면 <b>영재원</b>과 <b>정보올림피아드 1차 대회</b>를 준비할 수 있어요."),
           "think": ("그림으로 푸는 컴퓨터 사고력 모의고사 10회를", "컴퓨터 사고력은 <b>컴퓨터처럼 차근차근 생각하는 힘</b>이에요. 코딩을 몰라도 그림을 보고 풀 수 있어요. 모의고사마다 30분 동안 푸는 10문제가 있고, 문제마다 <b>힌트 보기</b>와 <b>정답 보기</b>가 있어요."),
+          "ip": ("정보처리기능사(프로그래밍기능사) 필기를 쉬운 말과", "정보처리기능사는 <b>프로그램을 만드는 기초를 아는지</b> 보는 나라 자격증이에요. 어려운 말도 붕어빵, 도서관, 편지 같은 <b>쉬운 비유</b>로 배우고 문제로 확인해요."),
           "cospro3": ("COS Pro 3급 C++ 시험처럼 푸는 모의고사 10회를", "COS Pro 3급은 <b>C++로 짧은 프로그램을 쓸 수 있는지</b> 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요."),
           "cospro": ("COS Pro 2급 C++ 시험처럼 푸는 모의고사 10회를", "COS Pro 2급은 <b>C++의 기초로 간단한 문제를 푸는 힘</b>을 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있어요."),
           "cospro3py": ("COS Pro 3급 파이썬 시험처럼 푸는 모의고사 10회를", "COS Pro 3급은 <b>파이썬으로 짧은 프로그램을 쓸 수 있는지</b> 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요."),
@@ -435,6 +457,7 @@ for k, (m, n) in DSC.items():
     f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")
     for a, b in (("{{TITLE}}", n), ("{{RANGE}}", INTROS[k][0]), ("왼쪽 위부터 차례대로 배워요. 노란색은 배운 것을 확인하는 문제예요.", INTROS[k][1]), ("{{CARDS}}", dscards(m))): assert a in t, a; t = t.replace(a, b)
     if k.startswith("cospro"): a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd({"cospro3py": "cospy/3", "cospro2py": "cospy/2"}.get(k, k) + "/about.html") + "</div></body>")
+    if k == "ip": a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd("ip/about.html") + "</div></body>")
     f.write_text(t, encoding="utf-8", newline="\n")
 
 for no in NEED:
