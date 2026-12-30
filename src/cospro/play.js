@@ -1,5 +1,5 @@
-const $=i=>document.getElementById(i),KEY='{{NAME}}',KIND={w:'함수 작성',b:'빈칸 채우기',f:'한 줄 고치기'};
-const HEAD='#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n';
+const $=i=>document.getElementById(i),KEY='{{NAME}}',KIND={{KIND}},IO={{IO}}; // IO는 3급. main 함수까지 쓰고, 입력을 받아 출력해요
+const HEAD={{HEAD}};
 // S는 푼 기록(1은 맞힘, 2는 정답을 봄), C는 쓰던 코드. 새로고침해도 남고, 창을 닫으면 지워져요
 // F는 틀린 적이 있는지, N은 제출한 횟수
 let S=[],C=[],F=[],N=[],k=0,busy=0;try{S=JSON.parse(sessionStorage.getItem(KEY))||[];[F,N]=JSON.parse(sessionStorage.getItem(KEY+'-try'))||[[],[]];C=JSON.parse(sessionStorage.getItem(KEY+'-code'))||[]}catch(e){}
@@ -14,11 +14,11 @@ const hint=on=>open('hb','hint',on,'힌트'),sol=on=>open('sb','sol',on,'정답'
 let bad=0;function lines(){const n=$('ta').value.split('\n').length;$('ln').innerHTML=Array.from({length:n},(_,i)=>i+1===bad?`<b>${i+1}</b>`:i+1).join('\n')+'\n\n';$('ln').scrollTop=$('ta').scrollTop}
 const put=t=>{$('ta').value=t;bad=0;lines()};
 function show(i,move){k=i;busy++;const q=Q[i];$('run').disabled=$('go').disabled=false;board0();$('tg').textContent=`${i+1}번 · ${KIND[q.k]} · ${q.t} · 100점`;$('nm').textContent=q.n;$('st').innerHTML=q.q.split('\n').map(t=>`<div>${t}</div>`).join('');
- $('pa').innerHTML=q.ps.map(([n,d])=>`<li><code>${n}</code>: ${esc(d)}</li>`).join('')+(q.lim?`<li>${esc(q.lim)}</li>`:'');$('rt').textContent=q.ret;
- $('ex').innerHTML=q.ex.map(([a,r,w],j)=>`<div class="exb"><b>예제 ${j+1}</b><pre>${esc(a)}\nreturn ${esc(r)}</pre><p>${esc(w)}</p></div>`).join('');
+ $('pa').innerHTML=IO?q.ps.map(t=>`<li>${esc(t)}</li>`).join(''):q.ps.map(([n,d])=>`<li><code>${n}</code>: ${esc(d)}</li>`).join('')+(q.lim?`<li>${esc(q.lim)}</li>`:'');$('rt').textContent=q.ret;
+ $('ex').innerHTML=q.ex.map(([a,r,w],j)=>`<div class="exb"><b>예제 ${j+1}</b>${IO?`<div class="io"><div>입력<pre>${esc(a)}</pre></div><div>출력<pre>${esc(r)}</pre></div></div>`:`<pre>${esc(a)}\nreturn ${esc(r)}</pre>`}<p>${esc(w)}</p></div>`).join('');
  $('hint').innerHTML=`<h3>힌트</h3><p>${q.h}</p>`;$('sol').innerHTML=`<h3>정답 코드</h3><pre tabindex="0" aria-label="정답 코드">${q.m}</pre><h3>풀이</h3>${q.w.split('|').map(t=>`<p>${t}</p>`).join('')}`;
  put(C[i]||first(q));$('ta').scrollTop=$('ta').scrollLeft=0;hint(false);sol(false);
- say('',S[i]===1?'맞힌 문제예요. 다시 풀어 봐도 돼요.':S[i]===2?'정답을 본 문제라서 맞혀도 점수는 없어요. 그래도 스스로 다시 풀어 봐요.':q.k==='b'?'코드에서 <code>@@@</code>를 모두 찾아 지우고, 그 자리에 알맞은 코드를 써요. 다른 곳은 고치지 않아요.':q.k==='f'?'solution 함수에서 잘못된 <b>한 줄만</b> 찾아 고쳐요. 줄을 더하거나 지우지 않아요.':'solution 함수 안쪽을 완성해요. 함수의 이름과 매개변수는 바꾸지 않아요.');
+ say('',S[i]===1?'맞힌 문제예요. 다시 풀어 봐도 돼요.':S[i]===2?'정답을 본 문제라서 맞혀도 점수는 없어요. 그래도 스스로 다시 풀어 봐요.':q.k==='b'?'코드에서 <code>@@@</code>를 모두 찾아 지우고, 그 자리에 알맞은 코드를 써요. 다른 곳은 고치지 않아요.':q.k==='f'?'solution 함수에서 잘못된 <b>한 줄만</b> 찾아 고쳐요. 줄을 더하거나 지우지 않아요.':IO?'<code>main</code> 함수 안쪽을 완성해요. <code>cin</code>으로 입력받고 <code>cout</code>으로 답만 출력해요. "입력하세요" 같은 말을 출력하면 틀려요.':'solution 함수 안쪽을 완성해요. 함수의 이름과 매개변수는 바꾸지 않아요.');
  $('pv').disabled=!i;$('nx').hidden=i===Q.length-1;$('fin2').hidden=i<Q.length-1;if(move){$('card').scrollIntoView({block:'start'});$('nm').focus({preventScroll:true})}}
 // 실행기: 4초 안에 끝나지 않으면 멈추고 새로 켜요
 let W=null;const exec=code=>new Promise(ok=>{W=W||new Worker('../cospro/engine.js?v={{VER}}');const end=r=>{clearTimeout(t);if(!r.o&&r.st==='slow'||r.st==='dead'){W.terminate();W=null}ok(r)},t=setTimeout(()=>end({st:'slow'}),4000);W.onmessage=e=>end(e.data);W.onerror=e=>{e.preventDefault();end({st:'dead'})};W.postMessage(code)});
@@ -33,16 +33,21 @@ const bare=s=>s.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*
 function nomain(s){const b=bare(s).replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g,t=>t[0]+' '.repeat(t.length-2)+t[0]),m=/\b(?:int|void)\s+main\s*\(/.exec(b);if(!m)return s;let i=b.indexOf('{',m.index),d=0;if(i<0)return s.slice(0,m.index);for(;i<b.length;i++){if(b[i]==='{')d++;if(b[i]==='}'&&!--d){i++;break}}return s.slice(0,m.index)+s.slice(m.index,i).replace(/[^\n]/g,' ')+s.slice(i)}
 const flat=s=>s.replace(/\s+/g,''),rows=s=>bare(s).split('\n').map(flat).filter(Boolean);
 // 시험의 규칙: 빈칸 문제는 빈칸만, 한 줄 고치기는 한 줄만 바꿨는지 봐요
-function rule(q,code){const mine=nomain(code);if(/@@@/.test(mine))return `<p>빈칸 <code>@@@</code>가 ${mine.split('@@@').length-1}개 남아 있어요. 모두 채운 다음 제출해요.</p>`;if(!/\bsolution\s*\(/.test(bare(mine)))return '<p><code>solution</code> 함수가 없어요. 함수의 이름을 바꾸거나 지웠는지 확인해 보세요.</p>';
+function rule(q,code){const mine=IO?code:nomain(code);if(/@@@/.test(mine))return `<p>빈칸 <code>@@@</code>가 ${mine.split('@@@').length-1}개 남아 있어요. 모두 채운 다음 제출해요.</p>`;if(IO){if(!/\bmain\s*\(/.test(bare(mine)))return '<p><code>main</code> 함수가 없어요. 지웠는지 확인해 보세요.</p>'}else if(!/\bsolution\s*\(/.test(bare(mine)))return '<p><code>solution</code> 함수가 없어요. 함수의 이름을 바꾸거나 지웠는지 확인해 보세요.</p>';
  if(q.k==='b'){const re=flat(bare(HEAD+q.s)).split('@@@').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[\\s\\S]*?');if(!new RegExp('^'+re+'$').test(flat(bare(mine))))return '<p>빈칸이 아닌 곳이 바뀌었어요. 빈칸 자리만 채워야 해요. 어디가 바뀌었는지 모르겠으면 <b>처음 코드로</b>를 눌러 다시 시작해요.</p>'}
  if(q.k==='f'){const a=rows(HEAD+q.s),b=rows(mine),n=a.filter((x,i)=>x!==b[i]).length;if(a.length!==b.length)return '<p>줄의 수가 달라졌어요. 줄을 더하거나 지우지 말고 한 줄의 내용만 고쳐야 해요.</p>';if(!n)return '<p>아직 고친 곳이 없어요. 잘못된 한 줄을 찾아 고쳐 보세요.</p>';if(n>1)return `<p>${n}줄이 바뀌었어요. 한 줄만 고쳐야 해요.</p>`}
  return ''}
-const test=(q,code,d)=>nomain(code)+'\nint main() { '+d+' '+q.show+' return 0; }\n';
+const trim=s=>IO?s.replace(/[ \t]+$/gm,'').trim():s.trim();
+const test=(q,code,d)=>IO?{c:code,i:d}:nomain(code)+'\nint main() { '+d+' '+q.show+' return 0; }\n';
 async function task(f){const id=++busy;$('run').disabled=$('go').disabled=true;bad=0;lines();try{await f(()=>id!==busy)}finally{if(id===busy)$('run').disabled=$('go').disabled=false}}
-$('run').onclick=()=>task(async gone=>{const code=$('ta').value,n=code.split('@@@').length-1;if(n)return say('x',`<h3>아직 실행할 수 없어요</h3><p>빈칸 <code>@@@</code>가 ${n}개 남아 있어요.</p>`);say('','실행하는 중이에요...');const r=await exec(code);if(gone())return;const o=r.o?`<pre>${esc(r.o.trimEnd())}</pre>`:'';
+$('run').onclick=()=>task(async gone=>{const code=$('ta').value,n=code.split('@@@').length-1;if(n)return say('x',`<h3>아직 실행할 수 없어요</h3><p>빈칸 <code>@@@</code>가 ${n}개 남아 있어요.</p>`);say('','실행하는 중이에요...');if(IO)return tryio(code,gone);const r=await exec(code);if(gone())return;const o=r.o?`<pre>${esc(r.o.trimEnd())}</pre>`:'';
  if(r.st==='done')say('',`<h3>실행 결과</h3>${o||'<p>화면에 나온 것이 없어요.</p>'}<p>예제의 return 값과 같은지 견주어 보고 제출해요.</p>`);else say('x','<h3>실행하다가 멈췄어요</h3>'+o+trouble(r))});
+// 3급: 예제의 입력을 하나씩 넣어 보고, 나와야 할 답과 나란히 보여 줘요
+async function tryio(code,gone){let h='',c='';for(const [i,[a,w]] of Q[k].ex.entries()){const r=await exec({c:code,i:a});if(gone())return;const o=r.o.trimEnd(),ok=r.st==='done'&&trim(r.o)===w;
+  if(r.st!=='done')c='x';h+=r.ph==='compile'||r.ph==='unsup'||r.st==='dead'?`<h3>실행하지 못했어요</h3>${trouble(r)}`:`<h3>예제 ${i+1} ${ok?'결과가 같아요':'결과가 달라요'}</h3><div class="io"><div>나와야 할 출력<pre>${esc(w)}</pre></div><div>내 출력<pre class="my">${esc(o||'(없음)')}</pre></div></div>${r.st==='done'?'':trouble(r)}`;if(r.st!=='done')break}
+ say(c,h+(c?'':'<p>예제의 결과가 같으면 제출해요.</p>'))}
 $('go').onclick=()=>task(async gone=>{const q=Q[k],code=$('ta').value,no=rule(q,code);if(no)return say('x','<h3>아직 채점할 수 없어요</h3>'+no);say('','채점하는 중이에요...');const R=[];
- for(let i=0;i<q.d.length;i++){const r=await exec(test(q,code,q.d[i]));if(gone())return;r.ok=r.st==='done'&&r.o.trim()===q.v[i];R.push(r);if(r.ph==='compile'||r.ph==='unsup'||r.st==='dead'||r.st==='slow')break}
+ for(let i=0;i<q.d.length;i++){const r=await exec(test(q,code,q.d[i]));if(gone())return;r.ok=r.st==='done'&&trim(r.o)===q.v[i];R.push(r);if(r.ph==='compile'||r.ph==='unsup'||r.st==='dead'||r.st==='slow')break}
  const f=R.find(r=>!r.ok);if(!f||f.ph!=='unsup'&&f.st!=='dead')N[k]=(N[k]||0)+1;if(f&&f.ph!=='unsup'&&f.st!=='dead'){F[k]=1;save();board0()}if(!f){if(!S[k])S[k]=1;save();board0();say('ok',`<h3>${S[k]===2?'모두 맞았어요!':'정답이에요! 100점'}</h3><p>채점 자료 ${R.length}개를 모두 통과했어요.${S[k]===2?' 정답을 본 문제라서 점수는 더하지 않아요.':''} 풀이도 읽어 봐요.</p>`);hint(false);sol(true);if(S.filter(x=>x===1).length===Q.length)finish();return}
  if(f.ph==='compile'||f.ph==='unsup'||f.st==='dead')return say('x','<h3>채점하지 못했어요</h3>'+trouble(f));
  const i=R.indexOf(f),li=R.map((r,j)=>`<li${r.ok?'':' class="n"'}>${j+1}번 ${r.ok?'통과':'실패'}</li>`).join('');

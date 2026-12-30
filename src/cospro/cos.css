@@ -20,3 +20,4 @@
 .rtb,.rtb th,.rtb td{min-width:0}@media(max-width:600px){.rtb .tr{display:none}.rtb small{display:block}.rtb th,.rtb td{padding:8px 3px}}.mk{display:inline-block;padding:2px 10px;border-radius:99px;background:#e8eff4;font-weight:700;white-space:nowrap}.mk.ok{background:#bfe6cb}.mk.no{background:#ffc3b0}.mk.see{background:#e3d6ff}
 .sv{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.sv label{margin:0;font-weight:700}.sv input{display:block;width:220px;max-width:100%;font-size:19px}#sm{margin:8px 0 0}#sm:empty{display:none}
 .done #tm{display:none}
+.io{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0}
