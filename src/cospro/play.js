@@ -1,12 +1,14 @@
 const $=i=>document.getElementById(i),KEY='{{NAME}}',KIND={w:'함수 작성',b:'빈칸 채우기',f:'한 줄 고치기'};
 const HEAD='#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n';
 // S는 푼 기록(1은 맞힘, 2는 정답을 봄), C는 쓰던 코드. 새로고침해도 남고, 창을 닫으면 지워져요
-let S=[],C=[],k=0,busy=0;try{S=JSON.parse(sessionStorage.getItem(KEY))||[];C=JSON.parse(sessionStorage.getItem(KEY+'-code'))||[]}catch(e){}
-const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S));sessionStorage.setItem(KEY+'-code',JSON.stringify(C))}catch(e){}};
+// F는 틀린 적이 있는지, N은 제출한 횟수
+let S=[],C=[],F=[],N=[],k=0,busy=0;try{S=JSON.parse(sessionStorage.getItem(KEY))||[];[F,N]=JSON.parse(sessionStorage.getItem(KEY+'-try'))||[[],[]];C=JSON.parse(sessionStorage.getItem(KEY+'-code'))||[]}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S));sessionStorage.setItem(KEY+'-code',JSON.stringify(C));sessionStorage.setItem(KEY+'-try',JSON.stringify([F,N]))}catch(e){}};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),tick=s=>esc(s).replace(/`(.*?)`/g,'<code>$1</code>'),first=q=>HEAD+q.s+q.main;
+const state=i=>S[i]===1?'ok':S[i]===2?'see':F[i]?'no':'',SAY={ok:'맞힘',see:'정답을 봄',no:'틀림','':'안 풂'};
 function board0(){const n=S.filter(x=>x===1).length*100;$('sc').textContent=n===1000?'1000점! 모든 문제를 맞혔어요. 정말 대단해요!':n>=600?`${n}점 / 1000점 · 합격 점수예요!`:`${n}점 / 1000점 · 합격까지 ${600-n}점 남았어요.`;
  $('left').hidden=Q.every((_,i)=>S[i]);
- [...$('ns').children].forEach((b,i)=>{b.className=S[i]===1?'ok':S[i]===2?'see':'';b.setAttribute('aria-label',`${i+1}번 ${S[i]===1?'맞힘':S[i]===2?'정답을 봄':'안 풂'}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+ [...$('ns').children].forEach((b,i)=>{b.className=state(i);b.setAttribute('aria-label',`${i+1}번 ${SAY[state(i)]}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 const say=(c,h)=>{$('fb').className=c;$('fb').innerHTML=h},open=(b,p,on,t)=>{$(p).hidden=!on;$(b).setAttribute('aria-expanded',on);$(b).textContent=t+(on?' 닫기':' 보기')};
 const hint=on=>open('hb','hint',on,'힌트'),sol=on=>open('sb','sol',on,'정답');
 let bad=0;function lines(){const n=$('ta').value.split('\n').length;$('ln').innerHTML=Array.from({length:n},(_,i)=>i+1===bad?`<b>${i+1}</b>`:i+1).join('\n')+'\n\n';$('ln').scrollTop=$('ta').scrollTop}
@@ -17,7 +19,7 @@ function show(i,move){k=i;busy++;const q=Q[i];$('run').disabled=$('go').disabled
  $('hint').innerHTML=`<h3>힌트</h3><p>${q.h}</p>`;$('sol').innerHTML=`<h3>정답 코드</h3><pre tabindex="0" aria-label="정답 코드">${q.m}</pre><h3>풀이</h3>${q.w.split('|').map(t=>`<p>${t}</p>`).join('')}`;
  put(C[i]||first(q));$('ta').scrollTop=$('ta').scrollLeft=0;hint(false);sol(false);
  say('',S[i]===1?'맞힌 문제예요. 다시 풀어 봐도 돼요.':S[i]===2?'정답을 본 문제라서 맞혀도 점수는 없어요. 그래도 스스로 다시 풀어 봐요.':q.k==='b'?'코드에서 <code>@@@</code>를 모두 찾아 지우고, 그 자리에 알맞은 코드를 써요. 다른 곳은 고치지 않아요.':q.k==='f'?'solution 함수에서 잘못된 <b>한 줄만</b> 찾아 고쳐요. 줄을 더하거나 지우지 않아요.':'solution 함수 안쪽을 완성해요. 함수의 이름과 매개변수는 바꾸지 않아요.');
- $('pv').disabled=!i;$('nx').disabled=i===Q.length-1;if(move){$('card').scrollIntoView({block:'start'});$('nm').focus({preventScroll:true})}}
+ $('pv').disabled=!i;$('nx').hidden=i===Q.length-1;$('fin2').hidden=i<Q.length-1;if(move){$('card').scrollIntoView({block:'start'});$('nm').focus({preventScroll:true})}}
 // 실행기: 4초 안에 끝나지 않으면 멈추고 새로 켜요
 let W=null;const exec=code=>new Promise(ok=>{W=W||new Worker('../cospro/engine.js?v={{VER}}');const end=r=>{clearTimeout(t);if(!r.o&&r.st==='slow'||r.st==='dead'){W.terminate();W=null}ok(r)},t=setTimeout(()=>end({st:'slow'}),4000);W.onmessage=e=>end(e.data);W.onerror=e=>{e.preventDefault();end({st:'dead'})};W.postMessage(code)});
 function trouble(r){if(r.line){bad=r.line;lines()}const at=r.line?`<b>${r.line}번째 줄</b> `:'';
@@ -41,7 +43,7 @@ $('run').onclick=()=>task(async gone=>{const code=$('ta').value,n=code.split('@@
  if(r.st==='done')say('',`<h3>실행 결과</h3>${o||'<p>화면에 나온 것이 없어요.</p>'}<p>예제의 return 값과 같은지 견주어 보고 제출해요.</p>`);else say('x','<h3>실행하다가 멈췄어요</h3>'+o+trouble(r))});
 $('go').onclick=()=>task(async gone=>{const q=Q[k],code=$('ta').value,no=rule(q,code);if(no)return say('x','<h3>아직 채점할 수 없어요</h3>'+no);say('','채점하는 중이에요...');const R=[];
  for(let i=0;i<q.d.length;i++){const r=await exec(test(q,code,q.d[i]));if(gone())return;r.ok=r.st==='done'&&r.o.trim()===q.v[i];R.push(r);if(r.ph==='compile'||r.ph==='unsup'||r.st==='dead'||r.st==='slow')break}
- const f=R.find(r=>!r.ok);if(!f){if(!S[k])S[k]=1;save();board0();say('ok',`<h3>${S[k]===2?'모두 맞았어요!':'정답이에요! 100점'}</h3><p>채점 자료 ${R.length}개를 모두 통과했어요.${S[k]===2?' 정답을 본 문제라서 점수는 더하지 않아요.':''} 풀이도 읽어 봐요.</p>`);hint(false);sol(true);return}
+ const f=R.find(r=>!r.ok);if(!f||f.ph!=='unsup'&&f.st!=='dead')N[k]=(N[k]||0)+1;if(f&&f.ph!=='unsup'&&f.st!=='dead'){F[k]=1;save();board0()}if(!f){if(!S[k])S[k]=1;save();board0();say('ok',`<h3>${S[k]===2?'모두 맞았어요!':'정답이에요! 100점'}</h3><p>채점 자료 ${R.length}개를 모두 통과했어요.${S[k]===2?' 정답을 본 문제라서 점수는 더하지 않아요.':''} 풀이도 읽어 봐요.</p>`);hint(false);sol(true);if(S.filter(x=>x===1).length===Q.length)finish();return}
  if(f.ph==='compile'||f.ph==='unsup'||f.st==='dead')return say('x','<h3>채점하지 못했어요</h3>'+trouble(f));
  const i=R.indexOf(f),li=R.map((r,j)=>`<li${r.ok?'':' class="n"'}>${j+1}번 ${r.ok?'통과':'실패'}</li>`).join('');
  say('x',`<h3>아쉬워요. 채점 자료 ${q.d.length}개 가운데 ${R.filter(r=>r.ok).length}개를 통과했어요</h3><ul class="tc">${li}</ul>`+(i<q.ex.length?`<p>예제 ${i+1}에서 틀렸어요.</p>`:'<p>예제에 없는 값에서 틀렸어요. 가장 작은 값이나 값이 하나뿐일 때도 생각해 보세요.</p>')+(f.st==='done'?i<q.ex.length?`<pre>바른 답: ${esc(q.v[i])}\n내 답: ${esc(f.o.trim()||'(없음)')}</pre>`:'':trouble(f)))});
@@ -56,6 +58,6 @@ ta.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Escape'){out=true;return}
 $('hb').onclick=()=>hint($('hint').hidden);$('sb').onclick=()=>{const on=$('sol').hidden;if(on&&!S[k]){if(!confirm('정답을 보면 이 문제는 점수를 받을 수 없어요. 정답을 볼까요?'))return;S[k]=2;save();board0()}sol(on)};
 $('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);
 $('left').onclick=()=>{for(let d=1;d<=Q.length;d++){const j=(k+d)%Q.length;if(!S[j])return show(j,true)}};
-$('again').onclick=()=>{if(!S.some(Boolean)&&!C.some(Boolean)||confirm('푼 기록과 쓴 코드를 지우고 처음부터 다시 풀까요?')){S=[];C=[];save();show(0,true)}};
+$('again').onclick=()=>{if(!S.some(Boolean)&&!C.some(Boolean)||confirm('푼 기록과 쓴 코드를 지우고 처음부터 다시 풀까요?')){S=[];C=[];F=[];N=[];save();show(0,true)}};
 Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>show(i,true);$('ns').append(b)});
 show(Math.max(0,Q.findIndex((q,i)=>!S[i])));

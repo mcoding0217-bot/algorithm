@@ -106,6 +106,6 @@
 - 비버챌린지는 어떤 생각을 묻는지만 참고하고, 이야기와 그림과 숫자는 모두 새로 만들어요. 원래 문제를 옮겨 적지 않아요.
 
 ## COS Pro 2급(C++)
-- `cospro/`, `coscheck1`~`coscheck10`: 모의고사 10회(10문제씩: 함수 작성 2, 빈칸 4, 한 줄 고치기 4), 50분. 문제는 `src/cospro/<회>.txt`(형식은 `load.py` 맨 위), 화면은 `page.html`, `play.js`, `cos.css`, 메뉴 안내는 `about.html`.
+- `cospro/`, `coscheck1`~`coscheck10`: 모의고사 10회(10문제씩: 함수 작성 2, 빈칸 4, 한 줄 고치기 4), 50분. 문제는 `src/cospro/<회>.txt`(형식은 `load.py` 맨 위), 화면은 `page.html`, `play.js`, `cos.css`, 결과표와 그림 저장은 `result.js`, 메뉴 안내는 `about.html`.
 - 코드 실행과 채점은 브라우저 안에서 해요. `src/cospro/engine.js`는 cpp-editor의 `src/engine.js`를 복사한 것이라, 그쪽 실행기를 고치면 다시 복사해요.
 - 기출문제는 유형과 난이도만 참고하고 문제는 새로 만들어요. 고친 뒤 `py build.py`와 `bash src/cospro/test.sh`로 점검해요.

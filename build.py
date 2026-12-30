@@ -348,7 +348,7 @@ for i, (name, title) in enumerate(COSMENU, 1):
     qs = CL.exam(i); COSABOUT[name] = ("기출문제와 비슷한 난이도예요. " if i in (1, 2, 3, 6, 7, 8) else "기출문제보다 조금 어려워요. ") + ", ".join(q["n"] for q in qs[:2]) + " 등 10문제"
     data = [{**{k: q[k] for k in ("n", "k", "t", "q", "ps", "lim", "ret", "ex", "s", "m", "main", "d")}, "v": CL.want(q), "h": q["hint"], "w": q["sol"], "show": CL.show(q["rt"], q["call"])} for q in qs]
     v = {**timer(COSMIN), "FONT": FONT, "CSS": rd("style.css"), "THINK": rd("think/think.css").rstrip(), "COS": rd("cospro/cos.css").rstrip(), "MENU": menu("../", name), "TITLE": title, "NEXT": nextlink(name),
-         "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "PLAY": rd("cospro/play.js").rstrip().replace("{{NAME}}", name)}
+         "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "PLAY": rd("cospro/play.js").rstrip().replace("{{NAME}}", name), "RESULT": rd("cospro/result.js").rstrip().replace("LIMIT", str(COSMIN * 60000))}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("cospro/page.html")), encoding="utf-8", newline="\n")
 (R / "cospro").mkdir(exist_ok=True); (R / "cospro" / "engine.js").write_text(rd("cospro/engine.js") + rd("cospro/worker.js"), encoding="utf-8", newline="\n")
 
