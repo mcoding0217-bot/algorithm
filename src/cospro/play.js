@@ -25,7 +25,9 @@ let P=null;const boot=()=>P=P||new Promise(ok=>{const w=new Worker('../cospro/py
 const pyexec=async code=>{const w=await boot();if(!w)return{st:'dead',o:''};return new Promise(ok=>{const end=r=>{clearTimeout(t);w.onmessage=w.onerror=null;if(r.st==='dead'||r.kill){w.terminate();P=null;boot()}ok(r)},t=setTimeout(()=>end({st:'slow',o:'',kill:1}),8000);w.onmessage=e=>end(e.data);w.onerror=e=>{e.preventDefault();end({st:'dead',o:''})};w.postMessage(typeof code==='string'?{c:code,i:null}:code)})};
 if(PY)boot();
 // C++ 실행기: 4초 안에 끝나지 않으면 멈추고 새로 켜요
-let W=null;const exec=code=>PY?pyexec(code):new Promise(ok=>{W=W||new Worker('../cospro/engine.js?v={{VER}}');const end=r=>{clearTimeout(t);if(!r.o&&r.st==='slow'||r.st==='dead'){W.terminate();W=null}ok(r)},t=setTimeout(()=>end({st:'slow'}),4000);W.onmessage=e=>end(e.data);W.onerror=e=>{e.preventDefault();end({st:'dead'})};W.postMessage(code)});
+let W=null;const cppexec=code=>new Promise(ok=>{W=W||new Worker('../cospro/engine.js?v={{VER}}');const end=r=>{clearTimeout(t);if(!r.o&&r.st==='slow'||r.st==='dead'){W.terminate();W=null}ok(r)},t=setTimeout(()=>end({st:'slow',o:''}),4000);W.onmessage=e=>end(e.data);W.onerror=e=>{e.preventDefault();end({st:'dead',o:''})};W.postMessage(code)});
+// 실행기는 하나라서 차례대로 돌려요. 문제를 옮긴 뒤에 바로 실행해도 앞의 결과와 섞이지 않아요
+let line=Promise.resolve();const exec=code=>{const f=()=>(PY?pyexec:cppexec)(code);return line=line.then(f,f)};
 function trouble(r){if(r.line){bad=r.line;lines()}const at=r.line?`<b>${r.line}번째 줄</b> `:'';
  if(PY&&r.st==='input')return IO?'<p><code>input()</code>을 주어진 입력의 줄 수보다 많이 썼어요. 한 줄에 여러 값이 있으면 <code>input().split()</code>으로 나누어요.</p>':'<p><code>input()</code>은 쓰지 않아요. 필요한 값은 매개변수로 들어와요.</p>';
  if(r.st==='slow')return `<p>${PY?3:4}초가 지나도 끝나지 않아서 멈췄어요. 반복문이 끝나는 조건을 살펴보세요.</p>`;if(r.st==='long')return '<p>출력이 너무 많아서 멈췄어요. 반복문이 끝나는 조건을 살펴보세요.</p>';

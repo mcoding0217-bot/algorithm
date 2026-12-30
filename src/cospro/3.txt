@@ -155,7 +155,7 @@ int solution(int a, int b) {
 @test {1}, 5
 @test {1, 2, 3}, 0
 @test {1, 2, 3}, 3
-@test {7, 8, 9, 10}, 1001
+@test {7, 8, 9, 10}, 997
 @test {5, 4, 3, 2, 1, 6}, 7
 @code
 vector<int> solution(vector<int> students, int k) {

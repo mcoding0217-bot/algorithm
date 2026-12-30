@@ -173,7 +173,7 @@ cout << ⟦high - low⟧ << endl;
 @out 안전하면 SAFE, 안전하지 않으면 WEAK를 출력해요.
 @ex codingking7 => SAFE :: 길이가 11이고 숫자 7이 있어요.
 @ex cat12 => WEAK :: 숫자는 있지만 길이가 5예요.
-@test abcdefgh ; abcdefg1 ; abcdef1 ; 12345678 ; 9 ; 0passwords
+@test abcdefgh ; abcdefg1 ; abcdef1 ; 12345678 ; 9 ; 0passwords ; password9
 @code
 string s;
 cin >> s;

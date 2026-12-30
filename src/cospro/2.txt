@@ -11,6 +11,8 @@
 @test "ABCDEFG9"
 @test "ABCDEF9"
 @test "aaaaaaaaaaaaZ"
+@test "a0"
+@test "bA"
 @code
 int solution(string password) {
     //<int answer = 0;

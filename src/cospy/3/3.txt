@@ -129,7 +129,7 @@ print(count)
 @sol 문제의 수만큼 되풀이하면서 `answer[i]`와 `mine[i]`가 같은지 봐요.
 @py lambda *a: sum(x == y for x, y in zip(a[:len(a) // 2], a[len(a) // 2:]))
 
-== 100에서 멈추기 | b | while 반복문
+== 목표까지 더하기 | b | while 반복문
 1부터 차례로 더하다가 합이 처음으로 n 이상이 되면 멈춰요. 그때의 합을 출력하려고 해요.
 @in 첫째 줄에 1 이상 10000 이하인 정수 n이 주어져요.
 @out 멈췄을 때의 합을 출력해요.

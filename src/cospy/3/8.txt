@@ -17,7 +17,7 @@ print(a * b * c)
 @out SAME 또는 DIFFERENT를 출력해요.
 @ex Python / pYTHON => SAME :: 모두 소문자로 바꾸면 같아요.
 @ex cat / cats => DIFFERENT :: 글자가 하나 더 있어요.
-@test a / A ; a / b ; Hello / hello ; go / GOO
+@test a / A ; a / b ; Hello / hello ; go / GOO ; dog / CAT
 @code
 a = input()
 b = input()

@@ -18,7 +18,8 @@ await Promise.all(EX.map(async m=>{const f=document.createElement('iframe');f.st
  $('who').value='김<b>코딩';const cv=await E('paper()');if(cv.width!==1200||cv.toDataURL().length<5e4)no('그림');wide();for(const e of d.querySelectorAll('#res *'))if(e.getBoundingClientRect().right>$('res').getBoundingClientRect().right-8){no('결과표 밖 '+e.tagName);break}
  $('rt1').querySelectorAll('button')[4].click();if($('nm').textContent!==Q[4].n)no('문제로 가기');
  if(m===1){t='막힌 코드';$('ns').children[1].click();const q=Q[1],S0=E('HEAD+Q[1].s+Q[1].main');for(const [c,w] of [['while (true) {}',/끝나지 않아서/],['answer = nope;',/번째 줄/],['cin >> answer;',/cin/]]){put(S0.replace('// 여기에 코드를 작성해 주세요.',c));await press('go');if(!w.test($('fb').textContent))no(c+' '+$('fb').textContent)}
-  put('int main() { return 0; }');await press('go');if(!/solution/.test($('fb').textContent))no('함수 없음')}
+  put('int main() { return 0; }');await press('go');if(!/solution/.test($('fb').textContent))no('함수 없음');
+  const fb=()=>$('fb').textContent;t='실행하다 옮기기';$('ns').children[1].click();put(S0.replace('// 여기에 코드를 작성해 주세요.','while (true) {}'));$('go').click();$('ns').children[0].click();put(ans(Q[0]));await press('go');if($('fb').className!=='ok')no('앞의 결과와 섞임 '+fb())}
  if([...d.querySelectorAll('.menu')].filter(x=>x.querySelector('[aria-current]')).length!==2)no('메뉴');
  $('again').click();if(!/^0점/.test($('sc').textContent)||$('ta').value!==E('first(Q[0])'))no('다시 풀기');$('tg1').click();if(!/50:00|49:5/.test($('tt').textContent))no('타이머 '+$('tt').textContent);
 

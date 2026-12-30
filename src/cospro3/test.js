@@ -22,7 +22,9 @@ await Promise.all(EX.map(async m=>{const f=document.createElement('iframe');f.st
   for(const [c,w] of [['while (true) {}',/끝나지 않아서/],['h = nope;',/번째 줄/],['cin >> h; cout << "키: " << "YES";',/바른 답/]]){put(p(c));await press('go');if(!w.test(fb()))no(c+' '+fb())}
   put(p('cin >> h; cout << "NO";'));await press('run');if(!/결과가 달라요/.test(fb()))no('다름 '+fb());put(p('h = nope;'));await press('run');if(!/실행하지 못했어요.*번째 줄/.test(fb()))no('실행 오류 '+fb());
   put(p('scanf("%d", &h); printf(h >= 120 && h <= 190 ? "YES\\n" : "NO\\n");'));await press('go');if($('fb').className!=='ok')no('scanf '+fb());
-  put(H);await press('go');if(!/main/.test(fb()))no('함수 없음')}
+  put(H);await press('go');if(!/main/.test(fb()))no('함수 없음');
+  t='실행기';put(p('while (true) {}'));await press('run');if(!/끝나지 않아서/.test(fb()))no('실행 멈춤 '+fb());E('W&&W.terminate();W={terminate(){},postMessage(){setTimeout(()=>this.onerror({preventDefault(){}}))}}');await press('run');if(!/실행기를 켜지 못했어요/.test(fb()))no('꺼진 실행기 '+fb());
+  t='실행하다 옮기기';$('ns').children[1].click();put(p('while (true) {}'));$('go').click();$('ns').children[0].click();put(ans(Q[0]));await press('go');if($('fb').className!=='ok')no('앞의 결과와 섞임 '+fb())}
  if([...d.querySelectorAll('.menu')].filter(x=>x.querySelector('[aria-current]')).length!==2)no('메뉴');
  $('again').click();if(!/^0점/.test($('sc').textContent)||$('ta').value!==E('first(Q[0])'))no('다시 풀기');$('tg1').click();if(!/50:00|49:5/.test($('tt').textContent))no('타이머 '+$('tt').textContent);
  if(!$('res').hidden||d.body.className)no('결과표가 남음');t='시간 끝';await press('go');if($('ns').children[0].className!=='no')no('틀린 표시');const now=W.Date.now.bind(W.Date);W.Date.now=()=>now()+51*6e4;await until(()=>!$('res').hidden);if($('rs1').textContent!=='0점'||$('rs2').textContent!=='불합격'||!/50분 0초/.test($('rs3').textContent)||!/^오답,미제출/.test(mk()))no('시간 끝 '+$('res').textContent.slice(0,120));

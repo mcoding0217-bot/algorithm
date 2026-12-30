@@ -271,6 +271,7 @@ int solution(vector<int> heights) {
 @test "ba"
 @test "hello"
 @test "ccbbaa"
+@test "abb"
 @test "mississippi"
 @code
 string solution(string text) {
