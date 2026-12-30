@@ -78,9 +78,9 @@ THINKMIN = 30      # 시험 시간(분)
 def timer(m):
     return {k: "\n" + rd("math/" + f).replace("MIN", str(m)) if m else "" for k, f in (("TIMER", "timer.html"), ("TIMERJS", "timer.js"))}
 THINKMENU = tuple((f"thinkcheck{i}", f"모의고사 {i}회") for i in range(1, 11))
-# COS Pro 2급(C++): 모의고사 5회. 문제는 src/cospro/<회>.txt(형식은 load.py), 화면은 page.html과 play.js, 실행기는 engine.js(cpp-editor와 같은 것)
+# COS Pro 2급(C++): 모의고사 10회. 문제는 src/cospro/<회>.txt(형식은 load.py), 화면은 page.html과 play.js, 실행기는 engine.js(cpp-editor와 같은 것)
 COSMIN = 50        # 시험 시간(분)
-COSMENU = tuple((f"coscheck{i}", f"모의고사 {i}회") for i in range(1, 6))
+COSMENU = tuple((f"coscheck{i}", f"모의고사 {i}회") for i in range(1, 11))
 DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro": (COSMENU, "COS Pro 2급(C++)")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
@@ -345,7 +345,7 @@ for i, (name, title) in enumerate(THINKMENU, 1):
 _s = importlib.util.spec_from_file_location("cosload", S / "cospro" / "load.py"); CL = importlib.util.module_from_spec(_s); _s.loader.exec_module(CL)
 COSABOUT = {}
 for i, (name, title) in enumerate(COSMENU, 1):
-    qs = CL.exam(i); COSABOUT[name] = ("기출문제와 비슷한 난이도예요. " if i < 4 else "기출문제보다 조금 어려워요. ") + ", ".join(q["n"] for q in qs[:2]) + " 등 10문제"
+    qs = CL.exam(i); COSABOUT[name] = ("기출문제와 비슷한 난이도예요. " if i in (1, 2, 3, 6, 7, 8) else "기출문제보다 조금 어려워요. ") + ", ".join(q["n"] for q in qs[:2]) + " 등 10문제"
     data = [{**{k: q[k] for k in ("n", "k", "t", "q", "ps", "lim", "ret", "ex", "s", "m", "main", "d")}, "v": CL.want(q), "h": q["hint"], "w": q["sol"], "show": CL.show(q["rt"], q["call"])} for q in qs]
     v = {**timer(COSMIN), "FONT": FONT, "CSS": rd("style.css"), "THINK": rd("think/think.css").rstrip(), "COS": rd("cospro/cos.css").rstrip(), "MENU": menu("../", name), "TITLE": title, "NEXT": nextlink(name),
          "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "PLAY": rd("cospro/play.js").rstrip().replace("{{NAME}}", name)}
@@ -409,7 +409,7 @@ INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들�
           "method": ("완전 탐색, 그리디, 동적 계획법을", "알고리즘은 <b>문제를 푸는 방법</b>이에요. 어떤 문제에 어떤 방법을 쓰면 좋을지 하나씩 알아봐요."),
           "math": ("규칙 찾기, 경우의 수, 이진수, 점과 선, 게임 전략을", "이산수학은 <b>셀 수 있는 것을 다루는 수학</b>이에요. 코딩을 몰라도 배울 수 있어요. 차례대로 배우고 모의고사까지 풀면 <b>영재원</b>과 <b>정보올림피아드 1차 대회</b>를 준비할 수 있어요."),
           "think": ("그림으로 푸는 컴퓨터 사고력 모의고사 10회를", "컴퓨터 사고력은 <b>컴퓨터처럼 차근차근 생각하는 힘</b>이에요. 코딩을 몰라도 그림을 보고 풀 수 있어요. 모의고사마다 30분 동안 푸는 10문제가 있고, 문제마다 <b>힌트 보기</b>와 <b>정답 보기</b>가 있어요."),
-          "cospro": ("COS Pro 2급 C++ 시험처럼 푸는 모의고사 5회를", "COS Pro 2급은 <b>C++의 기초로 간단한 문제를 푸는 힘</b>을 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있어요."),
+          "cospro": ("COS Pro 2급 C++ 시험처럼 푸는 모의고사 10회를", "COS Pro 2급은 <b>C++의 기초로 간단한 문제를 푸는 힘</b>을 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있어요."),
           "contest": ("덱, 다익스트라, 세그먼트 트리를", "대회에 나오는 <b>조금 어려운 도구</b>들이에요. 자료구조와 알고리즘을 먼저 배우고 오면 훨씬 쉬워요.")}
 for k, (m, n) in DSC.items():
     f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")

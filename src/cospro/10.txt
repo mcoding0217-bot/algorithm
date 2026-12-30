@@ -1,0 +1,316 @@
+== 뱀처럼 읽기 | w | 방향 바꾸며 읽기
+숫자판을 뱀처럼 구불구불 읽어요. 첫째 줄은 왼쪽에서 오른쪽으로, 둘째 줄은 오른쪽에서 왼쪽으로, 셋째 줄은 다시 왼쪽에서 오른쪽으로 읽어요. 읽은 차례대로 수를 담아 return 하도록 solution 함수를 작성해 주세요.
+@param board: 숫자판. 세로와 가로의 길이는 각각 1 이상 20 이하이고, 원소는 1 이상 100 이하인 정수예요.
+@ret 읽은 차례대로 수를 담은 vector
+@ex {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}} => [1, 2, 3, 6, 5, 4, 7, 8, 9] :: 둘째 줄만 거꾸로 읽어요.
+@test {{5}}
+@test {{1, 2, 3}}
+@test {{1}, {2}, {3}}
+@test {{1, 2}, {3, 4}, {5, 6}, {7, 8}}
+@test {{10, 20, 30, 40}, {50, 60, 70, 80}}
+@code
+vector<int> solution(vector<vector<int>> board) {
+    //<vector<int> answer;
+    vector<int> answer;
+    int w = board[0].size();
+    for (int i = 0; i < board.size(); i++) {
+        for (int j = 0; j < w; j++) {
+            if (i % 2 == 0)
+                answer.push_back(board[i][j]);
+            else
+                answer.push_back(board[i][w - 1 - j]);
+        }
+    }
+    return answer;
+    //>
+}
+@hint 줄 번호가 짝수인지 홀수인지에 따라 읽는 방향이 달라요. 거꾸로 읽을 때의 칸 번호를 생각해 보세요.
+@sol 첫째 줄의 칸 번호는 0이라서, 줄 번호가 짝수이면 그대로, 홀수이면 거꾸로 읽어요.|거꾸로 읽을 때는 <code>w - 1 - j</code>번 칸을 보면 맨 오른쪽부터 차례대로 나와요.
+@py lambda b: [x for i, r in enumerate(b) for x in (r[::-1] if i % 2 else r)]
+
+== 단어의 같은 앞부분 | w | 문자열 비교
+여러 단어가 주어질 때, 모든 단어에 <b>똑같이 들어 있는 앞부분</b> 가운데 가장 긴 것의 길이를 return 하도록 solution 함수를 작성해 주세요. 예를 들어 "star", "stand", "stay"는 모두 "sta"로 시작하니까 3이에요. 같은 앞부분이 없으면 0이에요.
+@param words: 영어 소문자로 된 단어들. 길이는 1 이상 50 이하이고, 단어의 길이는 1 이상 20 이하예요.
+@ret 모든 단어의 같은 앞부분 가운데 가장 긴 것의 길이
+@ex {"star", "stand", "stay"} => 3 :: 셋 다 sta로 시작해요. 넷째 글자는 r, n, y로 서로 달라요.
+@test {"hello"}
+@test {"a", "b"}
+@test {"book", "bookcase", "books"}
+@test {"abc", "abd", "xbc"}
+@test {"sun", "sun", "sun"}
+@test {"aab", "aaab", "aa"}
+@code
+int solution(vector<string> words) {
+    //<int answer = 0;
+    int answer = 0;
+    for (int k = 0; k < words[0].length(); k++) {
+        for (int i = 1; i < words.size(); i++) {
+            if (k >= words[i].length() || words[i][k] != words[0][k])
+                return answer;
+        }
+        answer++;
+    }
+    return answer;
+    //>
+}
+@hint 첫 단어의 글자를 하나씩 보면서 다른 단어들도 같은 자리에 같은 글자가 있는지 확인해요. 짧은 단어가 있을 수 있어요.
+@sol k번째 글자가 모든 단어에서 같으면 길이를 1 늘리고, 하나라도 다르면 바로 끝내요.|단어가 짧아서 k번째 글자가 없을 수도 있으니 <code>k &gt;= words[i].length()</code>를 <b>먼저</b> 확인해야 해요.
+@py lambda w: len(__import__("os").path.commonprefix(w))
+
+== 이진수끼리 더하기 | b | 함수 조립
+0과 1로 된 이진수 두 개를 글자로 받아 더한 값을 다시 이진수로 나타내려고 해요. 다음과 같이 프로그램을 짰어요.<ol><li>두 이진수를 각각 십진수로 바꿔요.</li><li>두 십진수를 더해요.</li><li>더한 값을 이진수로 바꿔요.</li></ol>빈칸을 채워 전체 코드를 완성해 주세요.
+@param a, b: 이진수. '0'과 '1'로만 되어 있고 길이는 1 이상 20 이하예요.
+@ret 두 수를 더한 값을 나타내는 이진수. 맨 앞에 쓸데없는 0은 붙이지 않아요.
+@ex "101", "11" => 1000 :: 5 + 3 = 8이고, 8은 이진수로 1000이에요.
+@test "0", "0"
+@test "1", "0"
+@test "1", "1"
+@test "11111111111111111111", "1"
+@test "1010", "0101"
+@test "0011", "0001"
+@code
+string func_a(int n) {
+    if (n == 0)
+        return "0";
+    string result = "";
+    while (n > 0) {
+        result = to_string(n % 2) + result;
+        n = n / 2;
+    }
+    return result;
+}
+
+int func_b(string s) {
+    int count = 0;
+    for (int i = 0; i < s.length(); i++)
+        if (s[i] == '1')
+            count++;
+    return count;
+}
+
+int func_c(string s) {
+    int value = 0;
+    for (int i = 0; i < s.length(); i++)
+        value = value * 2 + (s[i] - '0');
+    return value;
+}
+
+string solution(string a, string b) {
+    int total = func_⟦c⟧(⟦a⟧) + func_⟦c⟧(⟦b⟧);
+    string answer = func_⟦a⟧(⟦total⟧);
+    return answer;
+}
+@hint func_b와 func_c에 "101"을 넣으면 각각 무엇이 나오는지 계산해 보세요.
+@sol func_c는 이진수를 십진수로, func_a는 십진수를 이진수로 바꿔요.|func_b는 1의 개수만 세는 함수라서 쓰지 않아요. "101"을 넣으면 func_c는 5, func_b는 2가 나와요.
+@py lambda a, b: bin(int(a, 2) + int(b, 2))[2:]
+
+== 함께 놀 수 있는 시간 | b | 함수 조립
+두 친구가 놀이터에 있는 시간이 주어져요. 첫째 친구는 startA시부터 endA시까지, 둘째 친구는 startB시부터 endB시까지 있어요. 두 친구가 <b>함께 있는 시간</b>이 몇 시간인지 구하려고 다음과 같이 프로그램을 짰어요.<ol><li>둘 가운데 늦게 온 시각을 구해요.</li><li>둘 가운데 먼저 간 시각을 구해요.</li><li>두 시각 사이의 시간을 구해요. 함께 있는 시간이 없으면 0이에요.</li></ol>빈칸을 채워 전체 코드를 완성해 주세요.
+@param startA, endA: 첫째 친구가 온 시각과 간 시각
+@param startB, endB: 둘째 친구가 온 시각과 간 시각
+@lim 모든 시각은 0 이상 24 이하인 정수이고, 온 시각은 간 시각보다 빨라요.
+@ret 두 친구가 함께 있는 시간
+@ex 10, 15, 13, 18 => 2 :: 13시부터 15시까지 함께 있어요.
+@ex 9, 11, 14, 16 => 0 :: 첫째 친구가 간 뒤에 둘째 친구가 왔어요.
+@test 0, 24, 0, 24
+@test 9, 12, 12, 15
+@test 8, 20, 10, 12
+@test 14, 18, 9, 15
+@test 1, 2, 23, 24
+@code
+int func_a(int from, int to) {
+    if (to < from)
+        return 0;
+    return to - from;
+}
+
+int func_b(int p, int q) {
+    if (p < q)
+        return p;
+    return q;
+}
+
+int func_c(int p, int q) {
+    if (p > q)
+        return p;
+    return q;
+}
+
+int solution(int startA, int endA, int startB, int endB) {
+    int from = func_⟦c⟧(⟦startA, startB⟧);
+    int to = func_⟦b⟧(⟦endA, endB⟧);
+    int answer = func_⟦a⟧(⟦from, to⟧);
+    return answer;
+}
+@hint 시각은 늦을수록 큰 수예요. 늦게 온 시각은 두 시각 가운데 큰 쪽일까요, 작은 쪽일까요?
+@sol 두 사람이 다 와야 함께 있을 수 있으니 시작은 <b>온 시각 가운데 큰 값</b>이에요. 한 명이라도 가면 끝나니 끝은 <b>간 시각 가운데 작은 값</b>이에요.|func_a는 끝이 시작보다 빠르면 0을 돌려줘서, 함께 있지 못한 때도 바르게 계산해요.
+@py lambda a, b, c, d: len(set(range(a, b)) & set(range(c, d)))
+
+== 카드 끼워 넣기 | b | 삽입 정렬
+카드를 작은 수부터 놓으려고 해요. 둘째 카드부터 차례대로 뽑아서, <b>자기보다 큰 카드를 한 칸씩 오른쪽으로 밀고</b> 알맞은 자리에 끼워 넣어요. 카드를 한 칸 민 횟수가 모두 몇 번인지 return 하도록 빈칸을 채워 주세요.
+@param cards: 놓여 있는 카드의 수. 길이는 1 이상 100 이하이고, 원소는 1 이상 1000 이하인 정수예요.
+@ret 카드를 한 칸 민 횟수의 합
+@ex {3, 1, 2} => 2 :: 1을 끼울 때 3을 한 번 밀고, 2를 끼울 때 3을 한 번 더 밀어요.
+@test {1}
+@test {1, 2, 3, 4}
+@test {4, 3, 2, 1}
+@test {2, 2, 2}
+@test {5, 1, 4, 2, 3}
+@test {10, 1, 10, 1}
+@code
+int solution(vector<int> cards) {
+    int answer = 0;
+    for (int i = 1; i < cards.size(); i++) {
+        int pick = cards[i];
+        int j = i - 1;
+        while (j >= 0 && ⟦cards[j] > pick⟧) {
+            cards[j + 1] = ⟦cards[j]⟧;
+            j--;
+            answer++;
+        }
+        cards[⟦j + 1⟧] = pick;
+    }
+    return answer;
+}
+@hint 반복문이 끝났을 때 j번 칸에는 pick보다 크지 않은 카드가 있어요. 그렇다면 pick이 들어갈 칸은 어디일까요?
+@sol pick보다 큰 카드를 만나는 동안 한 칸씩 오른쪽으로 옮겨요.|멈춘 자리 j의 바로 오른쪽이 비어 있으니 <code>j + 1</code>번 칸에 pick을 넣어요. 이 방법을 <b>삽입 정렬</b>이라고 해요.
+@py lambda c: sum(c[i] > c[j] for j in range(len(c)) for i in range(j))
+
+== 카드 사고팔기 | b | 지금까지의 최솟값
+게임 카드의 값이 날마다 바뀌어요. 카드를 <b>한 번 사서, 산 날보다 뒤에 한 번</b> 팔 수 있어요. 가장 많이 남길 수 있는 돈을 구하려고 해요. 남길 수 없으면 사지 않고 0이에요. 빈칸을 채워 전체 코드를 완성해 주세요.
+@param prices: 날마다의 카드 값. 길이는 1 이상 1000 이하이고, 원소는 1 이상 10000 이하인 정수예요.
+@ret 가장 많이 남길 수 있는 돈
+@ex {700, 200, 500, 300, 600, 400} => 400 :: 200일 때 사서 600일 때 팔면 400이 남아요.
+@test {100}
+@test {5, 4, 3, 2, 1}
+@test {1, 2, 3, 4, 5}
+@test {10, 100, 1, 50}
+@test {3, 3, 3}
+@test {50, 90, 20, 70, 10, 55}
+@code
+int solution(vector<int> prices) {
+    int answer = 0;
+    int cheapest = ⟦prices[0]⟧;
+    for (int i = 1; i < prices.size(); i++) {
+        int profit = ⟦prices[i] - cheapest⟧;
+        if (profit > answer)
+            answer = profit;
+        if (⟦prices[i] < cheapest⟧)
+            cheapest = prices[i];
+    }
+    return answer;
+}
+@hint 오늘 판다면 언제 산 것이 가장 좋을까요? 오늘까지 본 값 가운데 가장 싼 값을 적어 두세요.
+@sol cheapest는 지금까지 본 가장 싼 값이에요. 날마다 오늘 판다고 생각하고 <code>오늘 값 - 가장 싼 값</code>을 구해요.|이렇게 하면 모든 짝을 비교하지 않고 한 번만 훑어도 답을 구할 수 있어요.
+@py lambda p: max([0] + [p[j] - p[i] for j in range(len(p)) for i in range(j)])
+
+== 막대로 만드는 삼각형 | f | 세 개 고르기
+길이가 다른 막대 가운데 세 개를 골라 삼각형을 만들어요. 가장 긴 막대가 <b>나머지 두 막대를 더한 길이보다 짧아야</b> 삼각형이 돼요. 삼각형을 만들 수 있는 방법의 수를 구하는 코드를 작성했어요. 그런데 납작해져서 삼각형이 안 되는 것도 세고 있어요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param sticks: 막대의 길이. 길이는 3 이상 30 이하이고, 원소는 1 이상 100 이하인 서로 다른 정수예요.
+@ret 삼각형을 만들 수 있는 방법의 수
+@ex {2, 3, 4, 5} => 3 :: (2, 3, 4), (2, 4, 5), (3, 4, 5)로 만들 수 있어요. (2, 3, 5)는 2 + 3이 5와 같아서 안 돼요.
+@test {1, 2, 3}
+@test {3, 4, 5}
+@test {10, 1, 5, 4}
+@test {9, 7, 5, 3, 2}
+@test {6, 5, 4, 3, 2, 1}
+@code
+int solution(vector<int> sticks) {
+    int answer = 0;
+    int n = sticks.size();
+    sort(sticks.begin(), sticks.end());
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            for (int k = j + 1; k < n; k++) {
+                if (sticks[i] + sticks[j] >= sticks[k]) //~ if (sticks[i] + sticks[j] > sticks[k])
+                    answer++;
+            }
+        }
+    }
+    return answer;
+}
+@hint 길이가 2, 3, 5인 막대로 삼각형을 그려 보세요. 두 막대가 눕지 않고 설 수 있을까요?
+@sol 두 막대를 더한 길이가 가장 긴 막대와 <b>같으면</b> 납작하게 겹쳐서 삼각형이 되지 않아요.|그래서 <code>&gt;=</code>가 아니라 <code>&gt;</code>여야 해요. 정렬했으니 k번 막대가 가장 길어요.
+@py lambda s: sum(a + b > c for a, b, c in __import__("itertools").combinations(sorted(s), 3))
+
+== 울타리 칸의 합 | f | 가장자리 찾기
+밭이 표로 주어져요. 밭의 <b>가장자리에 있는 칸</b>의 수를 모두 더하는 코드를 작성했어요. 가장자리는 첫 줄, 마지막 줄, 맨 왼쪽 열, 맨 오른쪽 열이에요. 그런데 코드 일부분이 잘못되어 왼쪽과 오른쪽 가장자리가 빠져요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param field: 밭의 수. 세로와 가로의 길이는 각각 2 이상 30 이하이고, 원소는 1 이상 100 이하인 정수예요.
+@ret 가장자리에 있는 칸의 수를 모두 더한 값
+@ex {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}} => 40 :: 가운데 5만 빼고 모두 더해요.
+@test {{1, 2}, {3, 4}}
+@test {{1, 1, 1, 1}, {1, 9, 9, 1}, {1, 9, 9, 1}, {1, 1, 1, 1}}
+@test {{5, 6}, {7, 8}, {9, 10}}
+@test {{1, 2, 3, 4, 5}, {6, 7, 8, 9, 10}}
+@test {{10, 20, 30, 40}, {50, 60, 70, 80}, {90, 100, 1, 2}}
+@code
+int solution(vector<vector<int>> field) {
+    int answer = 0;
+    int h = field.size();
+    int w = field[0].size();
+    for (int i = 0; i < h; i++) {
+        for (int j = 0; j < w; j++) {
+            if (i == 0 || i == h - 1 || (j == 0 && j == w - 1)) //~ if (i == 0 || i == h - 1 || j == 0 || j == w - 1)
+                answer += field[i][j];
+        }
+    }
+    return answer;
+}
+@hint j가 0이면서 동시에 w - 1일 수 있을까요?
+@sol 한 칸이 맨 왼쪽이면서 동시에 맨 오른쪽일 수는 없어서 <code>&amp;&amp;</code>로 이은 조건은 언제나 거짓이에요.|네 가지 가운데 <b>하나만</b> 맞아도 가장자리이니 모두 <code>||</code>로 이어야 해요.
+@py lambda f: sum(map(sum, f)) - sum(sum(r[1:-1]) for r in f[1:-1])
+
+== 사라진 번호 | f | 합의 공식
+1번부터 n번까지 적힌 공이 한 개씩 있었는데 <b>하나가 사라졌어요</b>. 남은 공의 번호가 주어질 때 사라진 번호를 구하는 코드를 작성했어요. 1부터 n까지의 합에서 남은 번호의 합을 빼면 돼요. 그런데 코드 일부분이 잘못되어 답이 틀려요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param balls: 남은 공의 번호. 길이는 1 이상 999 이하이고, 차례는 섞여 있을 수 있어요. n은 balls의 길이보다 1 큰 수예요.
+@ret 사라진 번호
+@ex {3, 1, 5, 2} => 4 :: 공은 1번부터 5번까지였고, 4번이 없어요.
+@test {1}
+@test {2}
+@test {2, 3, 4}
+@test {1, 2, 3, 4, 5, 6, 7, 8, 9}
+@test {7, 6, 4, 3, 2, 1}
+@code
+int solution(vector<int> balls) {
+    int n = balls.size() + 1;
+    int answer = n * (n - 1) / 2; //~ int answer = n * (n + 1) / 2;
+    for (int i = 0; i < balls.size(); i++)
+        answer -= balls[i];
+    return answer;
+}
+@hint n이 3일 때 1 + 2 + 3은 6이에요. 코드의 식에 3을 넣으면 얼마가 나오나요?
+@sol 1부터 n까지의 합은 <code>n * (n + 1) / 2</code>예요. 틀린 식은 1부터 n - 1까지의 합이라서 n만큼 모자라요.|전체 합에서 남은 번호를 모두 빼면 사라진 번호만 남아요.
+@py lambda b: next(x for x in range(1, len(b) + 2) if x not in b)
+
+== 함께 반짝이는 전구 | f | 최소공배수
+전구마다 반짝이는 간격이 달라요. 모든 전구가 지금 함께 반짝였을 때, <b>다음에 다시 함께 반짝이는 것은 몇 초 뒤</b>인지 구하는 코드를 작성했어요. 예를 들어 간격이 4초와 6초이면 12초 뒤예요. 그런데 코드 일부분이 잘못되어 너무 큰 수가 나와요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param times: 전구마다 반짝이는 간격(초). 길이는 1 이상 5 이하이고, 원소는 1 이상 20 이하인 정수예요.
+@ret 모든 전구가 다시 함께 반짝일 때까지 걸리는 시간(초)
+@ex {4, 6} => 12 :: 4의 배수와 6의 배수가 처음으로 만나는 수는 12예요.
+@ex {2, 3, 5} => 30 :: 세 전구는 30초 뒤에 함께 반짝여요.
+@test {7}
+@test {5, 5, 5}
+@test {2, 4, 8, 16}
+@test {20, 19, 18, 17, 16}
+@test {6, 10, 15}
+@code
+int gcdOf(int x, int y) {
+    while (y != 0) {
+        int r = x % y;
+        x = y;
+        y = r;
+    }
+    return x;
+}
+
+int solution(vector<int> times) {
+    int answer = 1;
+    for (int i = 0; i < times.size(); i++) {
+        int g = gcdOf(answer, times[i]);
+        answer = answer * times[i]; //~ answer = answer / g * times[i];
+    }
+    return answer;
+}
+@hint 구해 놓고 쓰지 않은 변수가 있어요. 최소공배수는 두 수의 곱을 무엇으로 나눈 값일까요?
+@sol 최소공배수는 두 수의 곱을 <b>최대공약수로 나눈 값</b>이에요. 틀린 코드는 g를 구해 놓고 나누지 않았어요.|먼저 나누고 나서 곱하면 중간에 수가 너무 커지는 것도 막을 수 있어요.
+@py lambda t: __import__("math").lcm(*t)

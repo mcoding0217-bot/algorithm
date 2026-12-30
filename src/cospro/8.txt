@@ -1,0 +1,291 @@
+== 영수증 확인하기 | w | 두 배열 함께 보기
+가게에서 산 물건의 가격 prices와 산 개수 counts가 차례대로 주어져요. 영수증에 적힌 금액 paid가 바르게 계산한 금액보다 얼마나 <b>더 많은지</b> return 하도록 solution 함수를 작성해 주세요. 영수증이 맞으면 0이고, 덜 냈으면 0보다 작은 수가 돼요.
+@param prices: 물건 한 개의 가격. 길이는 1 이상 50 이하이고, 원소는 100 이상 100000 이하인 정수예요.
+@param counts: 물건마다 산 개수. prices와 길이가 같고, 원소는 1 이상 20 이하인 정수예요.
+@param paid: 영수증에 적힌 금액. 0 이상 100000000 이하인 정수예요.
+@ret paid에서 바르게 계산한 금액을 뺀 값
+@ex {1000, 2500}, {3, 2}, 8500 => 500 :: 바른 금액은 3000 + 5000 = 8000원이라 500원을 더 냈어요.
+@ex {700}, {5}, 3000 => -500 :: 바른 금액은 3500원이라 500원을 덜 냈어요.
+@test {100}, {1}, 100
+@test {100, 200, 300}, {3, 2, 1}, 1000
+@test {100000, 100000}, {20, 20}, 0
+@test {1500, 900}, {1, 1}, 2401
+@code
+int solution(vector<int> prices, vector<int> counts, int paid) {
+    //<int answer = 0;
+    int total = 0;
+    for (int i = 0; i < prices.size(); i++)
+        total += prices[i] * counts[i];
+    int answer = paid - total;
+    return answer;
+    //>
+}
+@hint 같은 칸 번호에 있는 가격과 개수가 짝이에요. 짝끼리 곱해서 더해요.
+@sol 반복문 하나로 <code>prices[i] * counts[i]</code>를 모두 더하면 바른 금액이 나와요.|낸 금액에서 바른 금액을 빼면 더 냈을 때는 0보다 크고, 덜 냈을 때는 0보다 작아요.
+@py lambda p, c, m: m - sum(x * y for x, y in zip(p, c))
+
+== 숫자 야구 | w | 자리와 값 비교
+숫자 야구는 상대가 정한 숫자 세 개를 맞히는 놀이예요. 부른 숫자가 정한 숫자에 있고 <b>자리까지 같으면</b> 스트라이크, 숫자는 있지만 <b>자리가 다르면</b> 볼이에요. 정한 숫자 secret과 부른 숫자 guess가 주어질 때, 스트라이크와 볼의 수를 차례대로 담아 return 하도록 solution 함수를 작성해 주세요.
+@param secret, guess: 정한 숫자와 부른 숫자. 길이는 언제나 3이고, 원소는 1 이상 9 이하인 정수예요. 한 vector 안에 같은 숫자는 없어요.
+@ret 스트라이크의 수와 볼의 수를 차례대로 담은 길이가 2인 vector
+@ex {4, 2, 7}, {4, 7, 1} => [1, 1] :: 4는 자리까지 같아서 스트라이크, 7은 자리가 달라서 볼이에요.
+@test {1, 2, 3}, {1, 2, 3}
+@test {1, 2, 3}, {3, 1, 2}
+@test {1, 2, 3}, {4, 5, 6}
+@test {9, 8, 7}, {9, 7, 8}
+@test {5, 1, 6}, {2, 1, 3}
+@code
+vector<int> solution(vector<int> secret, vector<int> guess) {
+    //<vector<int> answer;
+    vector<int> answer(2, 0);
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (secret[i] == guess[j]) {
+                if (i == j)
+                    answer[0]++;
+                else
+                    answer[1]++;
+            }
+        }
+    }
+    return answer;
+    //>
+}
+@hint 정한 숫자와 부른 숫자를 모두 짝지어 비교해요. 숫자가 같을 때 자리도 같은지 한 번 더 봐요.
+@sol 이중 반복문으로 숫자가 같은 짝을 찾아요. 이때 i와 j가 같으면 스트라이크, 다르면 볼이에요.|한 vector 안에 같은 숫자가 없어서 같은 짝을 두 번 세는 일은 없어요.
+@py lambda s, g: (lambda k: [k, len(set(s) & set(g)) - k])(sum(a == b for a, b in zip(s, g)))
+
+== 태권도 심사 결과 | b | 함수 조립
+태권도 심사에서 심사 위원들이 준 점수의 평균으로 결과를 정해요. 다음과 같이 프로그램을 짰어요.<ol><li>점수의 평균을 구해요. 소수점 아래는 버려요.</li><li>평균이 90점 이상이면 "gold", 70점 이상이면 "silver", 그보다 낮으면 "retry"로 정해요.</li></ol>빈칸을 채워 전체 코드를 완성해 주세요.
+@param scores: 심사 위원들이 준 점수. 길이는 1 이상 20 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@ret "gold", "silver", "retry" 가운데 하나
+@ex {95, 88, 90} => gold :: 평균은 91점이에요.
+@ex {60, 75, 72} => retry :: 평균은 69점이에요. 가장 높은 점수가 70점을 넘어도 평균으로 정해요.
+@test {90}
+@test {89}
+@test {70, 70}
+@test {100, 0}
+@test {99, 80}
+@test {100, 100, 69}
+@code
+string func_a(int score) {
+    if (score >= 90)
+        return "gold";
+    else if (score >= 70)
+        return "silver";
+    return "retry";
+}
+
+int func_b(vector<int> arr) {
+    int best = arr[0];
+    for (int i = 1; i < arr.size(); i++)
+        if (arr[i] > best)
+            best = arr[i];
+    return best;
+}
+
+int func_c(vector<int> arr) {
+    int total = 0;
+    int n = arr.size();
+    for (int i = 0; i < n; i++)
+        total += arr[i];
+    return total / n;
+}
+
+string solution(vector<int> scores) {
+    int average = func_⟦c⟧(⟦scores⟧);
+    string answer = func_⟦a⟧(⟦average⟧);
+    return answer;
+}
+@hint 합을 개수로 나누는 함수를 찾아보세요.
+@sol func_c가 평균, func_a가 결과를 구해요. func_b는 가장 높은 점수를 구하는 함수라서 쓰지 않아요.|정수끼리 나누면 소수점 아래는 저절로 버려져요.
+@py lambda s: (lambda a: "gold" if a >= 90 else "silver" if a >= 70 else "retry")(sum(s) // len(s))
+
+== 가까운 편의점 | b | 함수 조립
+바둑판 모양 길에서 (x, y)에 서 있어요. 편의점은 (ax, ay)와 (bx, by) 두 곳에 있어요. 길을 따라 가로나 세로로만 걸을 수 있을 때, 더 가까운 편의점까지의 거리를 구하려고 다음과 같이 프로그램을 짰어요.<ol><li>첫째 편의점까지의 거리를 구해요.</li><li>둘째 편의점까지의 거리를 구해요.</li><li>두 거리 가운데 작은 값을 구해요.</li></ol>두 곳 사이의 거리는 가로 차이와 세로 차이를 더한 값이에요. 빈칸을 채워 전체 코드를 완성해 주세요.
+@param x, y: 지금 서 있는 자리
+@param ax, ay, bx, by: 두 편의점의 자리
+@lim 모든 값은 -1000 이상 1000 이하인 정수예요.
+@ret 더 가까운 편의점까지의 거리
+@ex 1, 1, 4, 5, 3, 0 => 3 :: 첫째까지는 3 + 4 = 7, 둘째까지는 2 + 1 = 3이에요.
+@test 0, 0, 0, 0, 5, 5
+@test 0, 0, -3, -4, 4, 4
+@test -1000, -1000, 1000, 1000, 1000, 999
+@test 2, 3, 2, 10, 9, 3
+@test 5, -5, 6, -7, 1, -5
+@code
+int func_a(int p, int q) {
+    if (p < q)
+        return p;
+    return q;
+}
+
+int func_b(int p, int q) {
+    if (p > q)
+        return p - q;
+    return q - p;
+}
+
+int func_c(int x1, int y1, int x2, int y2) {
+    return func_b(x1, x2) + func_b(y1, y2);
+}
+
+int solution(int x, int y, int ax, int ay, int bx, int by) {
+    int first = func_⟦c⟧(⟦x, y, ax, ay⟧);
+    int second = func_⟦c⟧(⟦x, y, bx, by⟧);
+    int answer = func_⟦a⟧(⟦first, second⟧);
+    return answer;
+}
+@hint 값을 네 개 받는 함수는 하나뿐이에요. 그 함수가 안에서 부르는 함수는 무엇을 구할까요?
+@sol func_b는 두 수의 차이, func_c는 func_b를 두 번 불러서 거리를 구해요. func_a는 작은 값을 골라요.|거리를 구할 때는 한 자리의 x와 y를 나란히 넣어야 해요.
+@py lambda x, y, a, b, c, d: min(abs(x - a) + abs(y - b), abs(x - c) + abs(y - d))
+
+== 꽃밭의 꽃 | b | 앞의 두 값 더하기
+신기한 꽃밭에서는 날마다 피는 꽃의 수에 규칙이 있어요. 첫째 날에는 a송이, 둘째 날에는 b송이가 피고, 셋째 날부터는 <b>바로 앞 이틀 동안 핀 꽃의 수를 더한 만큼</b> 피어요. n째 날에 피는 꽃의 수를 return 하도록 빈칸을 채워 주세요.
+@param a, b: 첫째 날과 둘째 날에 핀 꽃의 수. 1 이상 10 이하인 정수예요.
+@param n: 1 이상 30 이하인 정수예요.
+@ret n째 날에 피는 꽃의 수
+@ex 2, 3, 5 => 13 :: 2, 3, 5, 8, 13송이의 차례로 피어요.
+@test 4, 7, 1
+@test 4, 7, 2
+@test 4, 7, 3
+@test 1, 1, 30
+@test 10, 10, 30
+@code
+int solution(int a, int b, int n) {
+    vector<int> flowers(31, 0);
+    flowers[1] = a;
+    flowers[2] = b;
+    for (int i = ⟦3⟧; i <= n; i++)
+        flowers[i] = ⟦flowers[i - 1] + flowers[i - 2]⟧;
+    int answer = ⟦flowers[n]⟧;
+    return answer;
+}
+@hint i째 날의 바로 앞 이틀은 며칠째일까요? 첫째 날과 둘째 날은 이미 정해져 있어요.
+@sol 셋째 날부터 <code>flowers[i - 1] + flowers[i - 2]</code>로 채워요.|앞에서 구한 값을 적어 두고 다시 쓰는 방법이에요. 이런 수의 줄을 <b>피보나치 수열</b>과 닮았다고 해요.
+@py lambda a, b, n: __import__("functools").reduce(lambda p, _: (p[1], p[0] + p[1]), range(n - 1), (a, b))[0]
+
+== 거울 단어 만들기 | b | 양쪽에서 비교하기
+앞에서 읽어도 뒤에서 읽어도 같은 단어를 거울 단어라고 해요. 단어 word를 거울 단어로 만들려면 <b>적어도 몇 글자를 바꿔야 하는지</b> 구하려고 해요. 맨 앞과 맨 뒤에서 한 글자씩 안쪽으로 가며 비교해요. 빈칸을 채워 전체 코드를 완성해 주세요.
+@param word: 영어 소문자로 된 단어. 길이는 1 이상 100 이하예요.
+@ret 바꿔야 하는 가장 적은 글자의 수
+@ex "abcda" => 1 :: b와 d가 달라요. d를 b로 바꾸면 abcba가 돼요.
+@test "a"
+@test "ab"
+@test "aa"
+@test "level"
+@test "abcdef"
+@test "racecat"
+@code
+int solution(string word) {
+    int answer = 0;
+    int left = 0;
+    int right = ⟦word.length() - 1⟧;
+    while (left < right) {
+        if (⟦word[left] != word[right]⟧)
+            answer++;
+        left++;
+        ⟦right--;⟧
+    }
+    return answer;
+}
+@hint left는 오른쪽으로 가요. right는 어느 쪽으로 가야 두 칸이 가운데에서 만날까요?
+@sol 짝이 되는 두 글자가 다르면 둘 가운데 하나만 바꾸면 돼요. 그래서 다른 짝의 수가 답이에요.|left는 1 늘고 right는 1 줄어서 가운데에서 만나면 끝나요.
+@py lambda w: sum(w[i] != w[-1 - i] for i in range(len(w) // 2))
+
+== 3의 배수 건너뛰기 | f | break와 continue
+1부터 n까지의 수 가운데 <b>3의 배수를 뺀</b> 나머지를 모두 더하는 코드를 작성했어요. 그런데 n이 커져도 답이 3에서 더 커지지 않아요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param n: 1 이상 1000 이하인 정수예요.
+@ret 1부터 n까지의 수에서 3의 배수를 빼고 더한 값
+@ex 7 => 19 :: 1 + 2 + 4 + 5 + 7 = 19예요.
+@test 1
+@test 2
+@test 3
+@test 4
+@test 100
+@test 1000
+@code
+int solution(int n) {
+    int answer = 0;
+    for (int i = 1; i <= n; i++) {
+        if (i % 3 == 0)
+            break; //~ continue;
+        answer += i;
+    }
+    return answer;
+}
+@hint 3의 배수를 만났을 때 반복문을 아예 끝내야 할까요, 이번 한 번만 건너뛰어야 할까요?
+@sol <code>break</code>는 반복문을 끝내 버려요. 그래서 3을 만나자마자 멈춰요.|<code>continue</code>는 이번 차례만 건너뛰고 다음 수로 가요.
+@py lambda n: sum(i for i in range(1, n + 1) if i % 3)
+
+== 글자 속 숫자의 합 | f | 숫자 글자를 수로
+영어 소문자와 숫자가 섞인 글자에서 숫자를 한 자리씩 찾아 모두 더하는 코드를 작성했어요. 그런데 답이 너무 크게 나와요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param text: 영어 소문자와 숫자로 된 글자. 길이는 1 이상 100 이하예요.
+@ret text에 있는 숫자를 한 자리씩 더한 값
+@ex "a12b3" => 6 :: 1 + 2 + 3 = 6이에요. 12는 1과 2로 따로 봐요.
+@test "abc"
+@test "0"
+@test "9"
+@test "2027year"
+@test "x9y9z9"
+@code
+int solution(string text) {
+    int answer = 0;
+    for (int i = 0; i < text.length(); i++) {
+        if (text[i] >= '0' && text[i] <= '9')
+            answer += text[i]; //~ answer += text[i] - '0';
+    }
+    return answer;
+}
+@hint 글자 '1'은 컴퓨터 안에서 수 1이 아니라 49로 저장돼요. '0'은 48이에요.
+@sol 글자에는 저마다 번호가 있어서, 그대로 더하면 그 번호가 더해져요.|<code>'0'</code>을 빼면 '0'은 0, '9'는 9가 되어 진짜 수로 바뀌어요.
+@py lambda s: sum(int(c) for c in s if c.isdigit())
+
+== 가운데 키 | f | 정렬과 칸 번호
+학생들이 키가 작은 사람부터 한 줄로 섰을 때, <b>한가운데 선 학생의 키</b>를 구하는 코드를 작성했어요. 학생 수는 언제나 홀수예요. 그런데 한 칸 옆 학생의 키가 나와요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param heights: 학생들의 키(cm). 길이는 3 이상 99 이하인 홀수이고, 원소는 100 이상 200 이하인 정수예요.
+@ret 한가운데 선 학생의 키
+@ex {150, 142, 165, 138, 155} => 150 :: 작은 사람부터 서면 138, 142, 150, 155, 165예요.
+@test {100, 200, 150}
+@test {111, 111, 112}
+@test {190, 180, 170, 160, 150, 140, 130}
+@test {120, 121, 122, 123, 124}
+@test {199, 101, 102, 198, 103}
+@code
+int solution(vector<int> heights) {
+    int n = heights.size();
+    sort(heights.begin(), heights.end());
+    int answer = heights[n / 2 - 1]; //~ int answer = heights[n / 2];
+    return answer;
+}
+@hint 학생이 5명이면 가운데는 셋째 학생이에요. 칸 번호로는 몇 번일까요?
+@sol 5명이면 칸 번호는 0부터 4까지이고, 가운데는 2번이에요. <code>5 / 2</code>가 바로 2라서 1을 빼면 안 돼요.
+@py lambda h: sorted(h)[len(h) // 2]
+
+== 가장 많이 나온 글자 | f | 수를 글자로
+영어 소문자로 된 글자에서 가장 많이 나온 글자를 구하는 코드를 작성했어요. 나온 횟수가 같으면 알파벳 차례가 앞인 글자를 골라요. 그런데 대문자가 나와서 틀려요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param text: 영어 소문자로 된 글자. 길이는 1 이상 100 이하예요.
+@ret 가장 많이 나온 글자. 영어 소문자 한 글자로 된 string이에요.
+@ex "banana" => a :: a가 3번으로 가장 많이 나와요.
+@test "z"
+@test "ba"
+@test "hello"
+@test "ccbbaa"
+@test "mississippi"
+@code
+string solution(string text) {
+    vector<int> count(26, 0);
+    for (int i = 0; i < text.length(); i++)
+        count[text[i] - 'a']++;
+    int best = 0;
+    for (int i = 1; i < 26; i++) {
+        if (count[i] > count[best])
+            best = i;
+    }
+    string answer = "";
+    answer += (char)('A' + best); //~ answer += (char)('a' + best);
+    return answer;
+}
+@hint best는 0부터 25까지의 수예요. 0이 'a'가 되려면 무엇을 더해야 할까요?
+@sol 셀 때 <code>'a'</code>를 뺐으니, 글자로 되돌릴 때도 <code>'a'</code>를 더해야 해요.|<code>'A'</code>를 더하면 같은 차례의 대문자가 나와요.
+@py lambda s: min(set(s), key=lambda c: (-s.count(c), c))
