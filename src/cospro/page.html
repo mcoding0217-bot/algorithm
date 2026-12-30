@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COS Pro 2급(C++) {{TITLE}} - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="COS Pro 2급 C++ 시험처럼 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점하고, 정답 풀이도 볼 수 있어요.">
+{{FONT}}<style>{{CSS}}
+{{THINK}}
+{{COS}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+{{MENU}}
+<h1 style="font-size:clamp(34px,7vw,52px)">COS Pro 2급 {{TITLE}}</h1>
+<p style="margin:12px 0 18px"><b>시작하기</b>를 누르면 50분을 재요. 코드를 고치고 <b>실행하기</b>로 예제를 확인한 다음, <b>제출하고 채점하기</b>를 눌러요. 한 문제에 100점이고 600점부터 합격이에요.</p>{{TIMER}}
+<section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
+<div class="key"><span><i style="background:#bfe6cb"></i>맞힌 문제</span><span><i style="background:#ffd9c9"></i>정답을 본 문제(점수 없음)</span><span><i style="background:#eef4f8"></i>아직 안 푼 문제</span></div>
+<div class="btns" style="margin-bottom:0"><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
+<section id="card"><div class="cols"><div><span class="tag" id="tg"></span><h2 id="nm" tabindex="-1"></h2><div id="st"></div>
+<h3>매개변수</h3><ul id="pa"></ul><h3>return 값</h3><p id="rt"></p><h3>예제</h3><div id="ex"></div></div>
+<div><label for="ta" id="tl2">코드</label><div class="ed"><pre id="ln" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="eh"></textarea></div>
+<p id="eh">Tab을 누르면 네 칸 들어가요. 코드 칸에서 나가려면 Esc를 누른 다음 Tab을 눌러요.</p>
+<div class="btns"><button class="btn b" id="run">실행하기</button><button class="btn" id="go">제출하고 채점하기</button><button class="btn b" id="rs">처음 코드로</button></div>
+<div id="fb" aria-live="polite"></div></div></div>
+<div class="btns hs"><button class="btn h" id="hb" aria-expanded="false" aria-controls="hint">힌트 보기</button><button class="btn s" id="sb" aria-expanded="false" aria-controls="sol">정답 보기</button></div>
+<div id="hint" hidden></div><div id="sol" hidden></div>
+<div class="btns mv"><button class="btn b" id="pv">이전 문제</button><button class="btn" id="nx">다음 문제</button></div></section>
+<section><h2>다음에 할 것</h2><div class="btns" style="margin:0">{{NEXT}}</div></section>
+</div>
+<script>
+const Q={{DATA}};
+{{PLAY}}{{TIMERJS}}
+</script></body></html>

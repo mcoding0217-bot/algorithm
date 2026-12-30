@@ -1,0 +1,302 @@
+== 빈 병 바꾸기 | w | 몫과 나머지
+가게에 빈 병 trade개를 가져가면 새 음료수 1병을 줘요. 음료수 bottles병을 사서 마시고, 빈 병이 모일 때마다 새 음료수로 바꿔 마신다면 모두 몇 병을 마실 수 있는지 return 하도록 solution 함수를 작성해 주세요. 바꿔 마신 음료수의 빈 병도 다시 쓸 수 있어요.
+@param bottles: 처음에 산 음료수의 수. 1 이상 1000 이하인 정수예요.
+@param trade: 새 음료수 1병과 바꾸는 데 필요한 빈 병의 수. 2 이상 10 이하인 정수예요.
+@ret 마실 수 있는 음료수의 수
+@ex 10, 3 => 14 :: 10병을 마시고 빈 병 9개로 3병을 바꿔 마셔요. 남은 1개와 새로 생긴 3개, 모두 4개 가운데 3개로 1병을 더 마셔요. 10 + 3 + 1 = 14병이에요.
+@test 1, 2
+@test 2, 2
+@test 9, 3
+@test 9, 10
+@test 10, 10
+@test 1000, 2
+@test 100, 7
+@code
+int solution(int bottles, int trade) {
+    //<int answer = 0;
+    int answer = bottles;
+    int empty = bottles;
+    while (empty >= trade) {
+        int fresh = empty / trade;
+        answer += fresh;
+        empty = empty % trade + fresh;
+    }
+    return answer;
+    //>
+}
+@hint 빈 병의 수를 변수에 두고, trade보다 적어질 때까지 되풀이해요. 바꾸고 남은 빈 병을 잊지 마세요.
+@sol 빈 병을 trade로 나눈 몫이 새로 받는 음료수의 수예요.|다음 빈 병의 수는 <b>바꾸고 남은 것</b>(나머지)과 <b>새로 마신 것</b>(몫)을 더한 값이에요.
+@py lambda b, t: b + (b - 1) // (t - 1)
+
+== 빈자리가 많은 줄 | w | 2차원 배열
+극장의 자리가 표로 주어져요. 0은 빈자리, 1은 사람이 앉은 자리예요. 빈자리가 가장 많은 줄의 번호를 return 하도록 solution 함수를 작성해 주세요. 빈자리의 수가 같은 줄이 여러 개이면 <b>번호가 가장 작은 줄</b>을 골라요.
+@param seats: 극장의 자리. 세로와 가로의 길이는 각각 1 이상 30 이하이고, 원소는 0 또는 1이에요.
+@ret 빈자리가 가장 많은 줄의 번호. 맨 앞줄이 1이에요.
+@ex {{1, 0, 1}, {0, 0, 1}, {0, 1, 0}} => 2 :: 빈자리는 차례대로 1개, 2개, 2개예요. 2번 줄과 3번 줄이 같으니 번호가 작은 2번 줄을 골라요.
+@test {{1}}
+@test {{1, 1}, {1, 1}}
+@test {{1, 1}, {1, 0}}
+@test {{0, 0, 0, 0}, {0, 0, 0, 0}}
+@test {{1, 1, 1, 0}, {1, 0, 1, 0}, {0, 0, 1, 0}, {0, 0, 0, 0}}
+@test {{0}, {1}, {0}}
+@code
+int solution(vector<vector<int>> seats) {
+    //<int answer = 0;
+    int answer = 0;
+    int best = -1;
+    for (int i = 0; i < seats.size(); i++) {
+        int empty = 0;
+        for (int j = 0; j < seats[i].size(); j++)
+            if (seats[i][j] == 0)
+                empty++;
+        if (empty > best) {
+            best = empty;
+            answer = i + 1;
+        }
+    }
+    return answer;
+    //>
+}
+@hint 줄마다 빈자리를 새로 세야 해요. 세는 변수를 어디에서 0으로 만들지 생각해 보세요.
+@sol 바깥 반복문은 줄, 안쪽 반복문은 그 줄의 자리를 봐요. empty는 줄이 바뀔 때마다 0에서 시작해요.|best를 -1로 시작하면 빈자리가 하나도 없는 줄만 있어도 1번 줄이 골라져요. <code>&gt;</code>로 비교하니까 같을 때는 앞줄이 남아요.
+@py lambda s: max(range(len(s)), key=lambda i: (s[i].count(0), -i)) + 1
+
+== 비밀 쪽지 풀기 | b | 함수 조립
+비밀 쪽지는 원래 단어를 뒤집고 중간중간에 '-'를 넣은 다음 모두 소문자로 쓴 거예요. 쪽지를 풀어서 원래 단어를 <b>대문자</b>로 보여 주려고 다음과 같이 프로그램을 짰어요.<ol><li>쪽지에서 '-'를 모두 없애요.</li><li>글자를 뒤집어요.</li><li>모두 대문자로 바꿔요.</li></ol>빈칸을 채워 전체 코드를 완성해 주세요.
+@param memo: 영어 소문자와 '-'로 된 글자. 길이는 1 이상 100 이하이고, 영어 소문자가 하나 이상 있어요.
+@ret 쪽지를 푼 단어
+@ex "e-lpp-a" => APPLE :: '-'를 없애면 elppa, 뒤집으면 apple이에요.
+@test "a"
+@test "-z-"
+@test "ed-oc"
+@test "---c--b---a---"
+@test "level"
+@code
+string func_a(string s) {
+    string result = "";
+    for (int i = (int)s.length() - 1; i >= 0; i--)
+        result += s[i];
+    return result;
+}
+
+string func_b(string s) {
+    for (int i = 0; i < s.length(); i++)
+        s[i] = s[i] - 'a' + 'A';
+    return s;
+}
+
+string func_c(string s) {
+    string result = "";
+    for (int i = 0; i < s.length(); i++)
+        if (s[i] != '-')
+            result += s[i];
+    return result;
+}
+
+string solution(string memo) {
+    string letters = func_⟦c⟧(⟦memo⟧);
+    string word = func_⟦a⟧(⟦letters⟧);
+    string answer = func_⟦b⟧(⟦word⟧);
+    return answer;
+}
+@hint 앞에서 구한 값을 다음 함수에 넘겨야 해요. '-'가 남은 채로 대문자로 바꾸면 어떻게 될까요?
+@sol func_c가 '-'를 없애고, func_a가 뒤집고, func_b가 대문자로 바꿔요.|func_b는 소문자만 있다고 생각하고 계산하니까 '-'를 먼저 없애야 해요.
+@py lambda s: s.replace("-", "")[::-1].upper()
+
+== 약수 힘겨루기 | b | 함수 조립
+두 수가 힘을 겨뤄요. 어떤 수의 힘은 <b>자기 자신을 뺀 약수를 모두 더한 값</b>이에요. 두 수 가운데 더 센 쪽의 힘을 구하려고 다음과 같이 프로그램을 짰어요.<ol><li>두 수의 힘을 각각 구해요.</li><li>둘 가운데 큰 값을 구해요.</li></ol>빈칸을 채워 전체 코드를 완성해 주세요.
+@param a, b: 힘을 겨루는 두 수. 1 이상 10000 이하인 정수예요.
+@ret 두 수의 힘 가운데 큰 값
+@ex 12, 15 => 16 :: 12의 힘은 1 + 2 + 3 + 4 + 6 = 16, 15의 힘은 1 + 3 + 5 = 9예요.
+@test 1, 1
+@test 7, 1
+@test 6, 28
+@test 10000, 9999
+@test 13, 9
+@code
+int func_a(int x, int y) {
+    if (x > y)
+        return x;
+    return y;
+}
+
+int func_b(int n) {
+    int total = 0;
+    for (int i = 1; i <= n; i++)
+        if (n % i == 0)
+            total += i;
+    return total;
+}
+
+int func_c(int n) {
+    int total = 0;
+    for (int i = 1; i < n; i++)
+        if (n % i == 0)
+            total += i;
+    return total;
+}
+
+int solution(int a, int b) {
+    int powerA = func_⟦c⟧(⟦a⟧);
+    int powerB = func_⟦c⟧(⟦b⟧);
+    int answer = func_⟦a⟧(⟦powerA, powerB⟧);
+    return answer;
+}
+@hint func_b와 func_c는 거의 똑같이 생겼어요. 반복문의 조건에서 다른 곳을 찾아보세요.
+@sol func_b는 <code>i &lt;= n</code>이라 자기 자신도 더하고, func_c는 <code>i &lt; n</code>이라 자기 자신을 빼요. 힘을 구할 때는 func_c가 맞아요.|두 힘을 func_a에 넘기면 큰 값이 나와요.
+@py lambda a, b: max(sum(i for i in range(1, n) if n % i == 0) for n in (a, b))
+
+== 자리 옮기기 | b | 배열 밀기
+학생들이 원 모양으로 앉아 있어요. 모두가 <b>오른쪽으로 k칸씩</b> 옮겨 앉고, 맨 끝을 넘어가면 맨 앞으로 돌아와요. 처음에 앉은 학생 번호 students와 k가 주어질 때, 옮긴 뒤의 학생 번호를 앞자리부터 담아 return 하도록 빈칸을 채워 주세요.
+@param students: 앞자리부터 적은 학생 번호. 길이는 1 이상 100 이하이고, 원소는 1 이상 100 이하인 정수예요.
+@param k: 옮기는 칸 수. 0 이상 1000 이하인 정수예요.
+@ret 옮긴 뒤의 학생 번호를 앞자리부터 담은 vector
+@ex {1, 2, 3, 4, 5}, 2 => [4, 5, 1, 2, 3] :: 4번과 5번 학생은 맨 끝을 넘어가서 맨 앞으로 와요.
+@test {1}, 5
+@test {1, 2, 3}, 0
+@test {1, 2, 3}, 3
+@test {7, 8, 9, 10}, 1001
+@test {5, 4, 3, 2, 1, 6}, 7
+@code
+vector<int> solution(vector<int> students, int k) {
+    int n = students.size();
+    vector<int> answer(⟦n⟧);
+    for (int i = 0; i < n; i++)
+        answer[⟦(i + k) % n⟧] = ⟦students[i]⟧;
+    return answer;
+}
+@hint i번 자리 학생은 i + k번 자리로 가요. 이 번호가 n을 넘으면 어떻게 앞으로 되돌릴 수 있을까요?
+@sol n으로 나눈 나머지를 쓰면 번호가 언제나 0부터 n - 1 사이가 돼요. 그래서 새 자리는 <code>(i + k) % n</code>이에요.|k가 n보다 커도 나머지 덕분에 바르게 돌아가요.
+@py lambda s, k: (lambda r: s[len(s)-r:] + s[:len(s)-r])(k % len(s))
+
+== 정사각형 타일 | b | 최대공약수
+가로 width, 세로 height인 벽을 크기가 같은 정사각형 타일로 빈틈없이 덮으려고 해요. 타일은 자르지 않고, <b>되도록 큰 타일</b>을 써요. 이때 필요한 타일의 수를 return 하도록 빈칸을 채워 주세요.
+@param width, height: 벽의 가로와 세로 길이. 1 이상 10000 이하인 정수예요.
+@ret 필요한 타일의 수
+@ex 12, 8 => 6 :: 한 변이 4인 타일을 쓰면 가로로 3장, 세로로 2장이 들어가요.
+@test 1, 1
+@test 5, 5
+@test 7, 3
+@test 10000, 1
+@test 36, 60
+@test 60, 36
+@code
+int solution(int width, int height) {
+    int a = width;
+    int b = height;
+    while (⟦b != 0⟧) {
+        int r = ⟦a % b⟧;
+        a = b;
+        b = ⟦r⟧;
+    }
+    int answer = (width / a) * (height / a);
+    return answer;
+}
+@hint 가장 큰 타일의 한 변은 두 길이의 최대공약수예요. 큰 수를 작은 수로 나눈 나머지를 이용해 보세요.
+@sol 이 방법을 <b>유클리드 호제법</b>이라고 해요. a와 b를 b와 (a를 b로 나눈 나머지)로 계속 바꾸면, b가 0이 될 때 a가 최대공약수예요.|가로와 세로를 a로 나눈 수를 곱하면 타일의 수가 나와요.
+@py lambda w, h: (lambda g: (w // g) * (h // g))(max(i for i in range(1, min(w, h) + 1) if w % i == h % i == 0))
+
+== 전기 요금 | f | 구간 요금
+어느 마을의 전기 요금은 100킬로와트시까지는 1킬로와트시마다 100원, 100을 넘은 양은 1킬로와트시마다 200원이에요. 쓴 전기의 양 usage가 주어질 때 요금을 구하는 코드를 작성했어요. 그런데 100을 넘으면 요금이 너무 많이 나와요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param usage: 쓴 전기의 양(킬로와트시). 0 이상 1000 이하인 정수예요.
+@ret 전기 요금(원)
+@ex 150 => 20000 :: 100까지는 10000원, 넘은 50은 10000원이라서 모두 20000원이에요.
+@ex 80 => 8000 :: 80 × 100 = 8000원이에요.
+@test 0
+@test 100
+@test 101
+@test 1000
+@test 230
+@code
+int solution(int usage) {
+    int answer = 0;
+    if (usage <= 100)
+        answer = usage * 100;
+    else
+        answer = 100 * 100 + usage * 200; //~ answer = 100 * 100 + (usage - 100) * 200;
+    return answer;
+}
+@hint 처음 100만큼은 이미 10000원으로 계산했어요. 200원으로 계산할 양은 얼마일까요?
+@sol 틀린 코드는 전체 양에 200원을 곱해서 처음 100만큼을 두 번 계산해요.|넘은 양인 <code>usage - 100</code>에만 200원을 곱해야 해요.
+@py lambda u: min(u, 100) * 100 + max(0, u - 100) * 200
+
+== 이름표 상자 | f | 문자열의 첫 글자
+이름표를 첫 글자에 따라 상자에 나눠 담아요. 이름들과 글자 letter가 주어질 때, 이름의 <b>첫 글자</b>가 letter인 이름표의 수를 세는 코드를 작성했어요. 그런데 코드 일부분이 잘못되었어요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param names: 영어 소문자로 된 이름들. 길이는 1 이상 50 이하이고, 이름의 길이는 1 이상 20 이하예요.
+@param letter: 찾는 글자. 영어 소문자 한 글자로 된 string이에요.
+@ret 첫 글자가 letter인 이름표의 수
+@ex {"mina", "anna", "minho", "tom"}, "m" => 2 :: mina와 minho가 m으로 시작해요. tom은 m으로 끝나요.
+@test {"a"}, "a"
+@test {"a"}, "b"
+@test {"bob", "ab", "cab"}, "b"
+@test {"sora", "sia", "sun"}, "s"
+@test {"yuna", "any", "yes", "sky"}, "y"
+@code
+int solution(vector<string> names, string letter) {
+    int answer = 0;
+    for (int i = 0; i < names.size(); i++) {
+        if (names[i][names[i].length() - 1] == letter[0]) //~ if (names[i][0] == letter[0])
+            answer++;
+    }
+    return answer;
+}
+@hint names[i]의 어느 칸을 보고 있나요? 첫 글자는 몇 번 칸일까요?
+@sol <code>length() - 1</code>번 칸은 마지막 글자예요. 첫 글자는 0번 칸이니까 <code>names[i][0]</code>으로 고쳐요.
+@py lambda n, c: sum(x[0] == c for x in n)
+
+== k번째로 큰 수박 | f | 정렬
+수박의 무게가 주어질 때, 무거운 것부터 줄을 세워 k번째에 오는 수박의 무게를 구하는 코드를 작성했어요. 그런데 줄이 거꾸로 서서 답이 틀려요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param weights: 수박의 무게. 길이는 1 이상 100 이하이고, 원소는 1 이상 50 이하인 정수예요.
+@param k: 찾는 차례. 1 이상 weights의 길이 이하인 정수예요.
+@lim 무게가 같은 수박도 따로 세요.
+@ret 무거운 것부터 k번째에 오는 수박의 무게
+@ex {7, 12, 9, 12, 5}, 3 => 9 :: 무거운 것부터 줄을 세우면 12, 12, 9, 7, 5예요.
+@test {4}, 1
+@test {1, 2}, 1
+@test {1, 2}, 2
+@test {3, 3, 3, 8}, 2
+@test {10, 20, 30, 40, 50, 15}, 5
+@code
+int solution(vector<int> weights, int k) {
+    int n = weights.size();
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (weights[j] > weights[j + 1]) { //~ if (weights[j] < weights[j + 1]) {
+                int temp = weights[j];
+                weights[j] = weights[j + 1];
+                weights[j + 1] = temp;
+            }
+        }
+    }
+    int answer = weights[k - 1];
+    return answer;
+}
+@hint 옆에 있는 두 수박을 언제 바꾸고 있나요? 큰 것이 앞으로 가려면 언제 바꿔야 할까요?
+@sol 틀린 코드는 앞이 더 클 때 바꿔서 작은 것부터 줄을 세워요.|큰 것이 앞에 오려면 앞이 더 <b>작을</b> 때 바꿔야 하니까 <code>&lt;</code>로 고쳐요.
+@py lambda w, k: sorted(w, reverse=True)[k-1]
+
+== 생일 달이 같은 친구 | f | 개수 세기
+반 학생들이 태어난 달이 주어져요. 태어난 달이 같은 친구가 <b>반에 한 명이라도 있는 학생</b>이 모두 몇 명인지 구하는 코드를 작성했어요. 그런데 혼자 태어난 달도 함께 세고 있어요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param months: 학생들이 태어난 달. 길이는 1 이상 100 이하이고, 원소는 1 이상 12 이하인 정수예요.
+@ret 태어난 달이 같은 친구가 있는 학생의 수
+@ex {3, 5, 3, 12, 5, 3, 1} => 5 :: 3월에 태어난 학생이 3명, 5월에 태어난 학생이 2명이에요. 12월과 1월은 한 명뿐이에요.
+@test {1}
+@test {12, 12}
+@test {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}
+@test {7, 7, 7, 7}
+@test {1, 1, 2, 3, 3, 12}
+@code
+int solution(vector<int> months) {
+    int answer = 0;
+    vector<int> count(13, 0);
+    for (int i = 0; i < months.size(); i++)
+        count[months[i]]++;
+    for (int m = 1; m <= 12; m++) {
+        if (count[m] >= 1) //~ if (count[m] >= 2)
+            answer += count[m];
+    }
+    return answer;
+}
+@hint 태어난 달이 같은 친구가 있으려면 그 달에 태어난 학생은 적어도 몇 명일까요?
+@sol count[m]이 1이면 그 달에 태어난 학생이 자기뿐이에요.|친구가 있으려면 2명 이상이어야 하니까 <code>count[m] &gt;= 2</code>로 고쳐요.
+@py lambda m: sum(m.count(x) > 1 for x in m)

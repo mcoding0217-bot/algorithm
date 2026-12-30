@@ -1,0 +1,293 @@
+== 튼튼한 비밀번호 | w | 문자열 검사
+비밀번호가 얼마나 튼튼한지 점수를 매기려고 해요. 아래 조건을 하나 만족할 때마다 1점을 줘요.<ul><li>길이가 8 이상이에요.</li><li>숫자(0~9)가 하나 이상 들어 있어요.</li><li>영어 대문자(A~Z)가 하나 이상 들어 있어요.</li></ul>비밀번호 password가 주어질 때 점수를 return 하도록 solution 함수를 작성해 주세요.
+@param password: 영어 대문자, 소문자, 숫자로만 된 글자. 길이는 1 이상 30 이하예요.
+@ret 비밀번호의 점수 (0 이상 3 이하)
+@ex "Hello2027" => 3 :: 길이가 9이고, 숫자와 대문자가 모두 있어요.
+@ex "apple77" => 1 :: 숫자는 있지만, 길이가 7이고 대문자가 없어요.
+@test "a"
+@test "abcdefgh"
+@test "Z"
+@test "12345678"
+@test "ABCDEFG9"
+@test "ABCDEF9"
+@test "aaaaaaaaaaaaZ"
+@code
+int solution(string password) {
+    //<int answer = 0;
+    int answer = 0;
+    bool digit = false, upper = false;
+    for (int i = 0; i < password.length(); i++) {
+        if (password[i] >= '0' && password[i] <= '9')
+            digit = true;
+        if (password[i] >= 'A' && password[i] <= 'Z')
+            upper = true;
+    }
+    if (password.length() >= 8)
+        answer++;
+    if (digit)
+        answer++;
+    if (upper)
+        answer++;
+    return answer;
+    //>
+}
+@hint 숫자를 찾을 때마다 점수를 더하면 여러 번 더해져요. 찾았는지만 bool 변수에 적어 두세요.
+@sol 글자를 하나씩 보면서 숫자가 있었는지, 대문자가 있었는지를 bool 변수에 적어요.|다 본 뒤에 조건마다 한 번씩만 점수를 더해요.
+@py lambda s: (len(s) >= 8) + any(c.isdigit() for c in s) + any(c.isupper() for c in s)
+
+== 저금통 채우기 | w | 반복과 합
+민준이는 첫날에 first원을 저금하고, 다음 날부터는 전날보다 plus원씩 더 많이 저금해요. 저금통에 모인 돈이 처음으로 goal원 이상이 되는 것은 며칠째인지 return 하도록 solution 함수를 작성해 주세요.
+@param first: 첫날 저금한 돈. 1 이상 10000 이하인 정수예요.
+@param plus: 날마다 늘리는 돈. 0 이상 1000 이하인 정수예요.
+@param goal: 모으고 싶은 돈. 1 이상 1000000 이하인 정수예요.
+@ret 모인 돈이 처음으로 goal 이상이 되는 날 (첫날은 1)
+@ex 100, 50, 500 => 4 :: 100, 150, 200, 250원을 저금하면 모인 돈은 100, 250, 450, 700원이 돼요. 4일째에 500원을 넘어요.
+@test 100, 0, 1000
+@test 100, 0, 1001
+@test 500, 10, 500
+@test 500, 10, 1
+@test 1, 1, 1000000
+@test 10000, 1000, 999999
+@code
+int solution(int first, int plus, int goal) {
+    //<int answer = 0;
+    int answer = 0;
+    int total = 0;
+    int today = first;
+    while (total < goal) {
+        total += today;
+        today += plus;
+        answer++;
+    }
+    return answer;
+    //>
+}
+@hint 모인 돈과 오늘 저금할 돈을 서로 다른 변수에 넣어요. 모인 돈이 goal보다 작은 동안 되풀이해요.
+@sol while로 하루씩 지나가며 모인 돈에 오늘 저금할 돈을 더하고, 오늘 저금할 돈을 plus만큼 늘려요.|<code>total &lt; goal</code>인 동안만 돌기 때문에, 딱 goal원이 된 날에도 바르게 멈춰요.
+@py lambda f, p, g: next(d for d in range(1, 10**6 + 2) if d * f + p * d * (d - 1) // 2 >= g)
+
+== 가장 긴 단어는 몇 개 | b | 함수 조립
+학급 문집에 나온 단어들 가운데 길이가 가장 긴 단어가 몇 개인지 구하려고 해요. 다음과 같이 프로그램을 짰어요.<ol><li>가장 긴 단어의 길이를 구해요.</li><li>길이가 그 값과 같은 단어의 수를 세요.</li></ol>빈칸을 채워 전체 코드를 완성해 주세요.
+@param words: 영어 소문자로 된 단어들. 길이는 1 이상 50 이하이고, 단어의 길이는 1 이상 20 이하예요.
+@ret 가장 긴 단어의 개수
+@ex {"sun", "cloud", "rain", "storm"} => 2 :: 가장 긴 길이는 5이고, cloud와 storm이 여기에 해당해요.
+@test {"a"}
+@test {"aa", "bb", "cc"}
+@test {"abc", "ab", "a"}
+@test {"a", "ab", "abc", "abd", "b"}
+@test {"apple", "melon", "banana"}
+@code
+int func_a(vector<string> words, int len) {
+    int count = 0;
+    for (int i = 0; i < words.size(); i++)
+        if (words[i].length() == len)
+            count++;
+    return count;
+}
+
+int func_b(vector<string> words) {
+    int shortest = 100;
+    for (int i = 0; i < words.size(); i++)
+        if (words[i].length() < shortest)
+            shortest = words[i].length();
+    return shortest;
+}
+
+int func_c(vector<string> words) {
+    int longest = 0;
+    for (int i = 0; i < words.size(); i++)
+        if (words[i].length() > longest)
+            longest = words[i].length();
+    return longest;
+}
+
+int solution(vector<string> words) {
+    int len = func_⟦c⟧(⟦words⟧);
+    int answer = func_⟦a⟧(⟦words, len⟧);
+    return answer;
+}
+@hint func_b와 func_c는 부등호의 방향이 달라요. 어느 쪽이 가장 긴 길이를 구할까요?
+@sol func_c가 가장 긴 길이, func_b가 가장 짧은 길이, func_a가 길이가 len인 단어의 수를 구해요.|먼저 func_c로 길이를 구하고, 그 값을 func_a에 넘겨요.
+@py lambda w: sum(len(x) == max(map(len, w)) for x in w)
+
+== 텃밭 꾸미기 비용 | b | 함수 조립
+가로와 세로의 길이가 정해진 직사각형 텃밭을 꾸며요. 텃밭 안에는 1제곱미터마다 soil원인 흙을 깔고, 둘레에는 1미터마다 fence원인 울타리를 쳐요. 전체 비용을 구하려고 다음과 같이 프로그램을 짰어요.<ol><li>텃밭의 넓이를 구해요.</li><li>텃밭의 둘레를 구해요.</li><li>흙값과 울타리값을 더해요.</li></ol>빈칸을 채워 전체 코드를 완성해 주세요.
+@param width, height: 텃밭의 가로와 세로 길이(미터). 1 이상 100 이하인 정수예요.
+@param soil, fence: 흙과 울타리의 가격(원). 1 이상 1000 이하인 정수예요.
+@ret 전체 비용(원)
+@ex 4, 3, 100, 50 => 1900 :: 넓이는 12, 둘레는 14라서 12 × 100 + 14 × 50 = 1900원이에요.
+@test 1, 1, 1, 1
+@test 10, 1, 7, 3
+@test 100, 100, 1000, 1000
+@test 5, 8, 1, 1000
+@test 7, 7, 13, 1
+@code
+int func_a(int area, int length, int areaPrice, int lengthPrice) {
+    return area * areaPrice + length * lengthPrice;
+}
+
+int func_b(int w, int h) {
+    return 2 * (w + h);
+}
+
+int func_c(int w, int h) {
+    return w * h;
+}
+
+int solution(int width, int height, int soil, int fence) {
+    int area = func_⟦c⟧(width, height);
+    int around = func_⟦b⟧(width, height);
+    int answer = func_⟦a⟧(⟦area, around, soil, fence⟧);
+    return answer;
+}
+@hint 마지막 함수는 값을 네 개 받아요. 매개변수의 이름을 보고 차례를 맞춰 보세요.
+@sol 넓이는 func_c, 둘레는 func_b로 구해요.|func_a는 넓이, 둘레, 넓이 가격, 둘레 가격의 차례로 받으니까 <code>area, around, soil, fence</code>를 넣어요.
+@py lambda w, h, s, f: w * h * s + 2 * (w + h) * f
+
+== 산봉우리 세기 | b | 이웃과 비교
+등산로를 따라 일정한 간격으로 높이를 쟀어요. 바로 앞과 바로 뒤의 높이보다 <b>모두 더 높은 곳</b>을 봉우리라고 해요. 맨 처음과 맨 끝은 봉우리로 치지 않아요. 봉우리의 수를 return 하도록 빈칸을 채워 주세요.
+@param heights: 차례대로 잰 높이. 길이는 3 이상 100 이하이고, 원소는 0 이상 2000 이하인 정수예요.
+@ret 봉우리의 수
+@ex {1, 5, 2, 7, 7, 3, 4, 1} => 2 :: 높이 5와 4인 곳이 봉우리예요. 7은 옆에도 7이 있어서 봉우리가 아니에요.
+@test {1, 2, 3}
+@test {1, 3, 2}
+@test {3, 1, 3}
+@test {5, 5, 5, 5}
+@test {0, 9, 0, 9, 0, 9, 0}
+@test {9, 1, 2, 1, 9}
+@code
+int solution(vector<int> heights) {
+    int answer = 0;
+    for (int i = ⟦1⟧; i < ⟦(int)heights.size() - 1⟧; i++) {
+        if (heights[i] > heights[i - 1] ⟦&&⟧ heights[i] > ⟦heights[i + 1]⟧)
+            answer++;
+    }
+    return answer;
+}
+@hint 맨 처음과 맨 끝은 보지 않아요. i - 1과 i + 1이 항상 있는 칸이 되려면 i는 어디부터 어디까지일까요?
+@sol 맨 처음은 앞이 없고 맨 끝은 뒤가 없으니, i는 1부터 <code>길이 - 2</code>까지만 돌아요.|앞보다 높고 <b>그리고</b> 뒤보다도 높아야 하니까 <code>&amp;&amp;</code>로 이어요.
+@py lambda h: sum(h[i-1] < h[i] > h[i+1] for i in range(1, len(h) - 1))
+
+== 켜진 전구의 수 | b | 이진수
+전구가 한 줄로 있어요. 수 n을 이진수로 바꿔서 1인 자리의 전구는 켜고, 0인 자리의 전구는 꺼요. 예를 들어 n이 13이면 이진수로 1101이라서 전구 3개가 켜져요. 켜진 전구의 수를 return 하도록 빈칸을 채워 주세요.
+@param n: 0 이상 1000000 이하인 정수예요.
+@ret 켜진 전구의 수
+@ex 13 => 3 :: 13은 이진수로 1101이에요.
+@ex 8 => 1 :: 8은 이진수로 1000이에요.
+@test 0
+@test 1
+@test 255
+@test 256
+@test 1000000
+@test 699050
+@code
+int solution(int n) {
+    int answer = 0;
+    while (⟦n > 0⟧) {
+        if (⟦n % 2 == 1⟧)
+            answer++;
+        ⟦n = n / 2;⟧
+    }
+    return answer;
+}
+@hint 2로 나눈 나머지는 이진수의 마지막 자리예요. 마지막 자리를 봤으면 그 자리를 떼어 내야 해요.
+@sol <code>n % 2</code>가 1이면 마지막 자리의 전구가 켜진 거예요.|<code>n = n / 2</code>로 마지막 자리를 떼어 내고, n이 0이 될 때까지 되풀이해요.
+@py lambda n: bin(n).count("1")
+
+== 가장 붐빈 버스 | f | 더하고 빼기
+버스가 빈 채로 출발해서 정류장을 차례대로 지나가요. 정류장마다 탄 사람 수 on과 내린 사람 수 off가 주어질 때, 버스에 사람이 가장 많았을 때의 사람 수를 구하는 코드를 작성했어요. 그런데 코드 일부분이 잘못되어 답이 너무 크게 나와요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param on, off: 정류장마다 탄 사람 수와 내린 사람 수. 두 vector의 길이는 같고 1 이상 50 이하예요. 원소는 0 이상 50 이하인 정수예요.
+@lim 정류장에서는 내릴 사람이 모두 내린 뒤에 새 사람이 타요. 버스에 있는 사람보다 많이 내리는 일은 없어요. 사람 수는 버스가 정류장을 떠날 때 세요.
+@ret 버스에 사람이 가장 많았을 때의 사람 수
+@ex {5, 3, 4, 0}, {0, 2, 1, 9} => 9 :: 버스에 있는 사람 수는 5명, 6명, 9명, 0명으로 바뀌어요.
+@test {3}, {0}
+@test {10, 0, 0}, {0, 5, 5}
+@test {1, 1, 1, 1}, {0, 1, 1, 1}
+@test {2, 8, 1, 6}, {0, 1, 9, 0}
+@test {0, 0}, {0, 0}
+@code
+int solution(vector<int> on, vector<int> off) {
+    int answer = 0;
+    int people = 0;
+    for (int i = 0; i < on.size(); i++) {
+        people += on[i] + off[i]; //~ people += on[i] - off[i];
+        if (people > answer)
+            answer = people;
+    }
+    return answer;
+}
+@hint 내린 사람은 버스에서 어떻게 되어야 하는지 생각해 보세요.
+@sol 탄 사람은 더하고 내린 사람은 빼야 해요. 그래서 <code>on[i] - off[i]</code>를 더해요.
+@py lambda a, b: max([0] + [sum(a[:i]) - sum(b[:i]) for i in range(1, len(a) + 1)])
+
+== 대문자로 외치기 | f | 문자 코드
+영어 문장의 소문자를 모두 대문자로 바꾸는 코드를 작성했어요. 대문자와 빈칸은 그대로 두어야 해요. 그런데 코드 일부분이 잘못되어 이상한 글자가 나와요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param text: 영어 대문자, 소문자, 빈칸으로 된 문장. 길이는 1 이상 100 이하예요.
+@ret 소문자를 모두 대문자로 바꾼 문장
+@ex "Go team" => GO TEAM :: 소문자 o, t, e, a, m이 대문자로 바뀌어요.
+@test "a"
+@test "z"
+@test "ABC"
+@test "Never Give Up"
+@test "code pro"
+@code
+string solution(string text) {
+    string answer = text;
+    for (int i = 0; i < answer.length(); i++) {
+        if (answer[i] >= 'a' && answer[i] <= 'z')
+            answer[i] = answer[i] - 'A' + 'a'; //~ answer[i] = answer[i] - 'a' + 'A';
+    }
+    return answer;
+}
+@hint 'c' - 'a'는 2예요. 여기에 무엇을 더하면 'C'가 될까요?
+@sol 소문자에서 <code>'a'</code>를 빼면 몇 번째 글자인지 알 수 있어요. 여기에 <code>'A'</code>를 더하면 같은 차례의 대문자가 돼요.|틀린 코드는 뺄 것과 더할 것이 서로 바뀌어 있었어요.
+@py lambda s: s.upper()
+
+== 둘 다 좋아하는 노래 | f | 두 배열 비교
+수아와 도윤이가 좋아하는 노래의 번호를 적었어요. 두 사람이 모두 좋아하는 노래가 몇 곡인지 세는 코드를 작성했는데, 같은 자리에 적힌 번호만 비교하고 있어요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param a, b: 수아와 도윤이가 좋아하는 노래 번호. 두 vector의 길이는 같고 1 이상 100 이하예요. 원소는 1 이상 1000 이하인 정수예요.
+@lim 한 사람이 같은 번호를 두 번 적는 일은 없어요.
+@ret 두 사람이 모두 좋아하는 노래의 수
+@ex {3, 7, 10}, {10, 5, 3} => 2 :: 3번과 10번 노래를 둘 다 좋아해요.
+@test {1}, {1}
+@test {1}, {2}
+@test {1, 2, 3, 4}, {4, 3, 2, 1}
+@test {5, 6, 7}, {5, 6, 7}
+@test {100, 200, 300}, {200, 400, 600}
+@code
+int solution(vector<int> a, vector<int> b) {
+    int answer = 0;
+    for (int i = 0; i < a.size(); i++) {
+        for (int j = 0; j < b.size(); j++) {
+            if (a[i] == b[i]) //~ if (a[i] == b[j])
+                answer++;
+        }
+    }
+    return answer;
+}
+@hint 안쪽 반복문의 j가 어디에 쓰이는지 찾아보세요.
+@sol 안쪽 반복문은 b의 모든 칸을 하나씩 보려고 있는 거예요. 그런데 <code>b[i]</code>를 쓰면 j가 바뀌어도 늘 같은 칸만 봐요.|<code>b[j]</code>로 고치면 수아의 노래 하나마다 도윤이의 노래를 모두 비교해요.
+@py lambda a, b: len(set(a) & set(b))
+
+== 가장 싼 가게 | f | 처음 값 정하기
+같은 필통을 여러 가게에서 팔아요. 가장 싼 가격을 구하는 코드를 작성했는데 언제나 0이 나와요. <b>한 줄만</b> 고쳐서 바르게 동작하도록 해 주세요.
+@param prices: 가게마다 파는 가격. 길이는 1 이상 100 이하이고, 원소는 100 이상 1000000 이하인 정수예요.
+@ret 가장 싼 가격
+@ex {3500, 2900, 4100} => 2900 :: 둘째 가게가 가장 싸요.
+@test {100}
+@test {1000000, 1000000}
+@test {5000, 4000, 3000, 2000}
+@test {700, 800, 900}
+@test {999999, 1000000, 999998}
+@code
+int solution(vector<int> prices) {
+    int answer = 0; //~ int answer = prices[0];
+    for (int i = 0; i < prices.size(); i++) {
+        if (prices[i] < answer)
+            answer = prices[i];
+    }
+    return answer;
+}
+@hint 0보다 싼 가격이 있을 수 있을까요? answer는 어떤 값으로 시작해야 할까요?
+@sol answer가 0으로 시작하면 어떤 가격도 0보다 작지 않아서 끝까지 바뀌지 않아요.|첫 가게의 가격 <code>prices[0]</code>으로 시작하면 더 싼 가격을 만날 때마다 바뀌어요. 아주 큰 수로 시작해도 돼요.
+@py lambda p: min(p)
