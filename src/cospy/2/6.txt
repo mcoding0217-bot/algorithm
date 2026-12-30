@@ -1,0 +1,208 @@
+== 시험 등수 매기기 | w | 나보다 높은 사람 세기
+학생들의 점수 scores가 주어질 때, 학생마다의 등수를 같은 차례로 담은 리스트를 return 해요. 등수는 나보다 점수가 높은 학생의 수에 1을 더한 값이에요. 점수가 같으면 등수도 같아요.
+@param scores: 학생들의 점수. 길이는 1 이상 100 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@ret 학생마다의 등수가 든 리스트
+@ex [80, 95, 80, 60] => [2, 1, 2, 4] :: 80점보다 높은 학생은 한 명이고, 60점보다 높은 학생은 세 명이에요.
+@test [50] ; [1, 2, 3] ; [10, 10, 10] ; [100, 0, 50, 100, 0]
+@code
+def solution(scores):
+    answer = []
+    for s in scores:
+        rank = 1
+        for other in scores:
+            if other > s:
+                rank += 1
+        answer.append(rank)
+    return answer
+@hint 등수를 1로 정해 두고, 나보다 점수가 높은 학생을 만날 때마다 1씩 늘려요.
+@sol 학생마다 모든 학생의 점수와 비교해요. 점수가 같은 학생은 세지 않으니까 등수도 같아져요.
+@py lambda a: [sorted(a, reverse=True).index(x) + 1 for x in a]
+
+== 비밀번호 점수 | w | 조건마다 점수 더하기
+비밀번호 pw의 점수를 매겨요. 아래 조건을 하나 만족할 때마다 1점을 얻어요. 점수를 return 해요.<ul><li>길이가 8 이상이에요.</li><li>숫자가 하나라도 있어요.</li><li>대문자가 하나라도 있어요.</li><li>!, @, # 가운데 하나라도 있어요.</li></ul>
+@param pw: 알파벳, 숫자, !, @, #으로만 이루어진 문자열. 길이는 1 이상 50 이하예요.
+@ret 비밀번호의 점수(0부터 4까지)
+@ex "Python2026!" => 4 :: 네 조건을 모두 만족해요.
+@ex "abc" => 0 :: 만족하는 조건이 없어요.
+@test "abcdefgh" ; "7" ; "A" ; "#" ; "Aa1" ; "11111111" ; "@@@@@@@"
+@code
+def solution(pw):
+    digit = 0
+    upper = 0
+    special = 0
+    for c in pw:
+        if c.isdigit():
+            digit = 1
+        elif c.isupper():
+            upper = 1
+        elif c in "!@#":
+            special = 1
+    answer = digit + upper + special
+    if len(pw) >= 8:
+        answer += 1
+    return answer
+@hint 조건마다 변수를 하나씩 두고, 만족하면 1로 바꿔요.
+@sol 숫자가 여러 개여도 1점이니까 더하지 않고 1을 넣어요. 마지막에 모두 더해요.
+@py lambda p: sum([len(p) > 7, any(c.isdigit() for c in p), p != p.lower(), bool(set(p) & set("!@#"))])
+
+== 똑같이 자른 리본 | b | 함수 조립
+리본 세 개를 남김없이 모두 같은 길이로 자르려고 해요. 조각을 가장 길게 할 때 조각은 모두 몇 개인지 구해요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>두 리본의 길이의 최대공약수를 구해요.</li><li>그 값과 나머지 리본의 길이의 최대공약수를 구해요. 이 값이 조각의 길이예요.</li><li>길이의 합을 조각의 길이로 나누어요.</li></ol>
+@param a: 1 이상 1000 이하인 정수예요.
+@param b: 1 이상 1000 이하인 정수예요.
+@param c: 1 이상 1000 이하인 정수예요.
+@ret 조각의 수
+@ex 12, 18, 30 => 10 :: 6씩 자르면 2 + 3 + 5 = 10조각이에요.
+@test 1, 1, 1 ; 5, 7, 9 ; 100, 100, 100 ; 8, 12, 20 ; 1000, 500, 250
+@code
+def func_a(x, y):
+    while y > 0:
+        x, y = y, x % y
+    return x
+
+def func_b(total, size):
+    return total // size
+
+def func_c(x, y):
+    return x * y
+
+def solution(a, b, c):
+    size = func_⟦a⟧(⟦a, b⟧)
+    size = func_⟦a⟧(⟦size, c⟧)
+    answer = func_⟦b⟧(⟦a + b + c, size⟧)
+    return answer
+@hint 쓰지 않는 함수가 하나 있어요. 같은 함수를 두 번 쓸 수도 있어요.
+@sol func_a는 최대공약수를 구해요. 두 수의 최대공약수와 세 번째 수로 한 번 더 구하면 세 수의 최대공약수예요.|길이의 합을 조각의 길이로 나누면 조각의 수예요. func_c는 쓰지 않아요.
+@py lambda a, b, c: next((a + b + c) // g for g in range(1000, 0, -1) if a % g == b % g == c % g == 0)
+
+== 생일까지 남은 날 | b | 함수 조립
+"MM/DD" 모양의 오늘 날짜와 생일이 주어질 때, 생일까지 며칠이 남았는지 구해요. 생일은 오늘이거나 오늘보다 뒤이고, 같은 해예요. 2월은 28일까지 있어요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>날짜에서 월과 일을 수로 꺼내요.</li><li>1월 1일부터 세어 몇 번째 날인지 구해요.</li><li>두 날의 차이를 구해요.</li></ol>
+@param today: "MM/DD" 모양의 오늘 날짜
+@param birthday: "MM/DD" 모양의 생일
+@ret 남은 날의 수
+@ex "03/30", "04/02" => 3 :: 3월은 31일까지 있어요.
+@ex "05/05", "05/05" => 0 :: 오늘이 생일이에요.
+@test "01/01", "12/31" ; "02/28", "03/01" ; "07/10", "07/20" ; "01/31", "02/01"
+@code
+def func_a(month, day):
+    last = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    return sum(last[:month - 1]) + day
+
+def func_b(date):
+    return int(date[:2]), int(date[3:])
+
+def func_c(x, y):
+    return y - x
+
+def solution(today, birthday):
+    m1, d1 = func_⟦b⟧(⟦today⟧)
+    m2, d2 = func_⟦b⟧(⟦birthday⟧)
+    n1 = func_⟦a⟧(⟦m1, d1⟧)
+    n2 = func_⟦a⟧(⟦m2, d2⟧)
+    answer = func_⟦c⟧(⟦n1, n2⟧)
+    return answer
+@hint 값을 두 개 돌려주는 함수가 하나 있어요. func_c는 뒤의 값에서 앞의 값을 빼요.
+@sol func_b로 월과 일을 꺼내고, func_a로 몇 번째 날인지 구하고, func_c로 차이를 구해요.
+@py lambda a, b: (__import__("datetime").date(2027, int(b[:2]), int(b[3:])) - __import__("datetime").date(2027, int(a[:2]), int(a[3:]))).days
+
+== 한 번만 자리 바꾸기 | b | 이웃한 값 비교
+학생들이 한 줄로 서 있어요. 맨 앞부터 이웃한 두 사람을 차례로 비교해서, 앞사람이 더 크면 자리를 바꿔요. 줄의 끝까지 한 번만 했을 때의 줄을 구해요.
+@param heights: 앞에서부터의 키. 길이는 2 이상 100 이하이고, 원소는 100 이상 200 이하인 정수예요.
+@ret 자리를 바꾼 뒤의 키가 든 리스트
+@ex [150, 140, 160, 130] => [140, 150, 130, 160] :: 가장 큰 160이 맨 뒤로 갔어요.
+@test [100, 200] ; [200, 100] ; [150, 150, 140] ; [190, 180, 170, 160] ; [110, 120, 130]
+@code
+def solution(heights):
+    for i in range(⟦len(heights) - 1⟧):
+        if ⟦heights[i] > heights[i + 1]⟧:
+            heights[i], heights[i + 1] = ⟦heights[i + 1], heights[i]⟧
+    return heights
+@hint 마지막 사람에게는 뒷사람이 없어요. 두 값은 한 줄에서 서로 바꿀 수 있어요.
+@sol `a, b = b, a`처럼 쓰면 두 값이 서로 바뀌어요.|이 일을 여러 번 되풀이하면 키 순서로 정렬돼요. 이것을 버블 정렬이라고 해요.
+@py lambda a: (lambda h: [min(max(h[:i + 1]), h[i + 1]) for i in range(len(h) - 1)] + [max(h)])(list(a))
+
+== 가장 많은 성씨 | b | 딕셔너리로 세기
+이름의 첫 글자를 성으로 봐요. 같은 성을 가진 학생이 가장 많을 때 몇 명인지 구해요.
+@param names: 학생의 이름. 길이는 1 이상 100 이하이고, 이름은 한글 두 글자 이상이에요.
+@ret 같은 성을 가진 학생의 가장 큰 수
+@ex ["김하나", "이두리", "김세모", "박네모"] => 2 :: 김씨가 두 명이에요.
+@test ["최고"] ; ["이하나", "이둘", "이셋"] ; ["김가", "박나", "이다"] ; ["정일", "한이", "정삼", "한사", "정오"]
+@code
+def solution(names):
+    count = {}
+    for name in names:
+        first = ⟦name[0]⟧
+        if ⟦first in count⟧:
+            count[first] += 1
+        else:
+            count[first] = ⟦1⟧
+    return max(count.values())
+@hint 처음 나온 성이면 딕셔너리에 새로 넣고, 이미 있으면 1을 늘려요.
+@sol `first in count`는 딕셔너리에 그 키가 있는지 알려 줘요. 처음 나왔을 때의 수는 1이에요.
+@py lambda a: max([n[:1] for n in a].count(n[0]) for n in a)
+
+== 한 줄로 이어 붙이기 | f | 리스트 잇기
+여러 모둠의 번호가 든 2차원 리스트를 한 줄로 잇는 코드를 작성했어요. 그런데 리스트 안에 리스트가 그대로 들어 있어요.
+@param groups: 모둠마다의 번호가 든 2차원 리스트. 모둠은 1개 이상 20개 이하이고, 번호는 1 이상 100 이하인 정수예요.
+@ret 모든 번호를 차례대로 이은 리스트
+@ex [[1, 2], [3], [4, 5]] => [1, 2, 3, 4, 5] :: 한 줄로 이었어요.
+@test [[7]] ; [[1], [1]] ; [[3, 2, 1], [6, 5]] ; [[9, 9], [8], [7, 7, 7]]
+@code
+def solution(groups):
+    answer = []
+    for g in groups:
+        answer.append(g) #~ answer += g
+    return answer
+@hint `append(g)`는 리스트 g를 통째로 한 칸에 넣어요.
+@sol 리스트끼리 `+=`로 더하면 안의 값이 이어져요. `answer.extend(g)`로 써도 돼요.
+@py lambda g: sum(g, [])
+
+== 거꾸로 세는 신호등 | f | range의 끝
+신호등의 남은 시간을 n부터 1까지 거꾸로 담는 코드를 작성했어요. 그런데 마지막 1이 빠져요.
+@param n: 1 이상 100 이하인 정수예요.
+@ret n부터 1까지 줄어드는 수가 든 리스트
+@ex 4 => [4, 3, 2, 1] :: 1까지 들어 있어요.
+@test 1 ; 2 ; 3 ; 10
+@code
+def solution(n):
+    answer = []
+    for i in range(n, 1, -1): #~ for i in range(n, 0, -1):
+        answer.append(i)
+    return answer
+@hint range의 끝 수는 거꾸로 셀 때도 들어가지 않아요.
+@sol 1까지 담으려면 끝 수를 1보다 하나 작은 0으로 써야 해요.
+@py lambda n: list(range(1, n + 1))[::-1]
+
+== 가장 가까운 정류장 | f | 거리 구하기
+내 위치 me에서 가장 가까운 정류장의 위치를 찾는 코드를 작성했어요. 거리가 같으면 먼저 나온 정류장을 골라요. 그런데 왼쪽에 있는 먼 정류장이 나와요.
+@param stops: 정류장의 위치. 길이는 1 이상 100 이하이고, 원소는 0 이상 1000 이하인 정수예요.
+@param me: 내 위치. 0 이상 1000 이하인 정수예요.
+@ret 가장 가까운 정류장의 위치
+@ex [14, 2, 30], 12 => 14 :: 거리는 2, 10, 18이에요.
+@test [5], 100 ; [8, 12], 10 ; [0, 500, 1000], 700 ; [1, 2, 3], 3 ; [90, 10, 60], 50
+@code
+def solution(stops, me):
+    answer = stops[0]
+    for s in stops:
+        if s - me < abs(answer - me): #~ if abs(s - me) < abs(answer - me):
+            answer = s
+    return answer
+@hint 왼쪽에 있는 정류장은 `s - me`가 0보다 작아요.
+@sol 거리는 언제나 0 이상이어야 해요. `abs()`로 감싸면 왼쪽과 오른쪽의 거리를 바르게 비교해요.
+@py lambda a, m: min(a, key=lambda s: max(s, m) - min(s, m))
+
+== 롤러코스터 타기 | f | 그리고와 또는
+나이가 8살 이상이고 키가 120cm 이상인 사람만 롤러코스터를 탈 수 있어요. 탈 수 있는 사람의 수를 세는 코드를 작성했어요. 그런데 한 가지만 맞는 사람까지 세고 있어요.
+@param people: 사람마다 [나이, 키]가 든 2차원 리스트. 길이는 1 이상 100 이하예요.
+@ret 탈 수 있는 사람의 수
+@ex [[9, 130], [7, 125], [10, 115]] => 1 :: 첫 번째 사람만 두 조건이 모두 맞아요.
+@test [[8, 120]] ; [[7, 119]] ; [[8, 119], [7, 120]] ; [[30, 170], [40, 160], [5, 100]]
+@code
+def solution(people):
+    answer = 0
+    for age, height in people:
+        if age >= 8 or height >= 120: #~ if age >= 8 and height >= 120:
+            answer += 1
+    return answer
+@hint "둘 다"와 "하나라도"는 서로 다른 말이에요.
+@sol `or`은 하나만 맞아도 참이에요. 둘 다 맞아야 하니까 `and`를 써요.
+@py lambda p: len([1 for a, h in p if a > 7 and h > 119])

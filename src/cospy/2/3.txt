@@ -1,0 +1,209 @@
+== 물결 글자 | w | 칸 번호의 짝수와 홀수
+문자열 s의 글자를 첫 글자부터 대문자, 소문자, 대문자, 소문자로 번갈아 바꾼 문자열을 return 해요.
+@param s: 알파벳으로만 이루어진 문자열. 길이는 1 이상 100 이하예요.
+@ret 대문자와 소문자를 번갈아 쓴 문자열
+@ex "banana" => "BaNaNa" :: 첫 글자부터 대문자, 소문자 차례예요.
+@ex "OK" => "Ok" :: 두 번째 글자는 소문자가 돼요.
+@test "a" ; "ABCDE" ; "zz" ; "PyThOn" ; "hELLO"
+@code
+def solution(s):
+    answer = ""
+    for i in range(len(s)):
+        if i % 2 == 0:
+            answer += s[i].upper()
+        else:
+            answer += s[i].lower()
+    return answer
+@hint 칸 번호가 짝수이면 대문자, 홀수이면 소문자예요.
+@sol `upper()`는 대문자로, `lower()`는 소문자로 바꿔요. 원래 글자가 무엇이든 정해진 모양이 돼요.
+@py lambda s: "".join(b if i & 1 else a for i, (a, b) in enumerate(zip(s.upper(), s.lower())))
+
+== 카드 대결 | w | 두 리스트 비교
+두 사람이 카드를 한 장씩 차례로 내요. 더 큰 수를 낸 사람이 두 카드에 적힌 수의 합만큼 점수를 얻어요. 수가 같으면 아무도 점수를 얻지 않아요. 두 사람의 점수를 담은 리스트를 return 해요.
+@param a: 첫 번째 사람이 낸 카드. 길이는 1 이상 50 이하이고, 원소는 1 이상 10 이하인 정수예요.
+@param b: 두 번째 사람이 낸 카드. 길이는 a와 같고, 원소는 1 이상 10 이하인 정수예요.
+@ret [첫 번째 사람의 점수, 두 번째 사람의 점수]
+@ex [5, 3, 7], [2, 9, 7] => [7, 12] :: 첫 판은 5 + 2, 둘째 판은 3 + 9예요. 셋째 판은 비겼어요.
+@test [1], [1] ; [10], [1] ; [1, 2, 3], [3, 2, 1] ; [4, 4, 4], [5, 5, 5]
+@code
+def solution(a, b):
+    answer = [0, 0]
+    for i in range(len(a)):
+        if a[i] > b[i]:
+            answer[0] += a[i] + b[i]
+        elif a[i] < b[i]:
+            answer[1] += a[i] + b[i]
+    return answer
+@hint 같은 번호의 칸끼리 비교하고, 이긴 사람의 칸에 합을 더해요.
+@sol 비겼을 때는 아무 일도 하지 않으니까 `else`가 필요 없어요.
+@py lambda a, b: [sum(x + y for x, y in zip(a, b) if x > y), sum(x + y for x, y in zip(a, b) if y > x)]
+
+== 소수 두 개로 나누기 | b | 함수 조립
+수 n을 소수 두 개의 합으로 나타내는 방법이 몇 가지인지 구해요. 3 + 7과 7 + 3은 같은 방법이에요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>작은 쪽의 수 p를 2부터 n의 절반까지 차례로 정해요.</li><li>p와 n - p가 모두 소수이면 한 가지를 세요.</li></ol>
+@param n: 4 이상 500 이하인 정수예요.
+@ret 소수 두 개의 합으로 나타내는 방법의 수
+@ex 10 => 2 :: 3 + 7과 5 + 5예요.
+@ex 11 => 0 :: 2 + 9에서 9는 소수가 아니에요.
+@test 4 ; 5 ; 22 ; 100 ; 499
+@code
+def func_a(x):
+    for i in range(2, x):
+        if x % i == 0:
+            return False
+    return True
+
+def func_b(x, y):
+    return x and y
+
+def func_c(n):
+    return n // 2
+
+def solution(n):
+    answer = 0
+    for p in range(2, func_⟦c⟧(⟦n⟧) + 1):
+        if func_⟦b⟧(func_⟦a⟧(⟦p⟧), func_⟦a⟧(⟦n - p⟧)):
+            answer += 1
+    return answer
+@hint 소수인지 알아보는 함수를 p와 나머지 수에 각각 써요.
+@sol func_a는 소수인지, func_b는 둘 다 참인지, func_c는 절반을 알려 줘요.|p를 절반까지만 보면 같은 방법을 두 번 세지 않아요.
+@py lambda n: (lambda P: sum(p in P and n - p in P for p in range(2, n // 2 + 1)))({x for x in range(2, 501) if all(x % i for i in range(2, int(x ** .5) + 1))})
+
+== 긴 단어 짧은 단어 | b | 함수 조립
+단어 리스트에서 가장 짧은 단어와 가장 긴 단어를 찾아 짧은 것부터 이어 붙여요. 길이가 같으면 먼저 나온 단어를 골라요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>가장 짧은 단어를 찾아요.</li><li>가장 긴 단어를 찾아요.</li><li>두 단어를 이어요.</li></ol>
+@param words: 단어가 든 리스트. 길이는 1 이상 50 이하이고, 단어는 알파벳 소문자로만 이루어져요.
+@ret 가장 짧은 단어와 가장 긴 단어를 이은 문자열
+@ex ["apple", "fig", "banana"] => "figbanana" :: fig가 가장 짧고 banana가 가장 길어요.
+@test ["a"] ; ["ab", "cd"] ; ["one", "three", "seven", "two"] ; ["x", "yy", "zzz", "w"]
+@code
+def func_a(first, second):
+    return first + second
+
+def func_b(words):
+    result = words[0]
+    for w in words:
+        if len(w) > len(result):
+            result = w
+    return result
+
+def func_c(words):
+    result = words[0]
+    for w in words:
+        if len(w) < len(result):
+            result = w
+    return result
+
+def solution(words):
+    short = func_⟦c⟧(⟦words⟧)
+    long = func_⟦b⟧(⟦words⟧)
+    answer = func_⟦a⟧(⟦short, long⟧)
+    return answer
+@hint func_b와 func_c는 비교 기호만 달라요.
+@sol `>`로 비교하는 func_b는 가장 긴 단어를, `<`로 비교하는 func_c는 가장 짧은 단어를 찾아요.|짧은 단어가 앞에 오도록 넣는 차례도 중요해요.
+@py lambda a: min(a, key=len) + max(a, key=len)
+
+== 두 등대가 함께 켜질 때 | b | 최소공배수
+한 등대는 a초마다, 다른 등대는 b초마다 불을 켜요. 지금 두 등대가 함께 켜졌어요. 다음에 다시 함께 켜지는 것은 몇 초 뒤인지 구해요.
+@param a: 1 이상 200 이하인 정수예요.
+@param b: 1 이상 200 이하인 정수예요.
+@ret 다시 함께 켜질 때까지 걸리는 시간(초)
+@ex 4, 6 => 12 :: 12는 4의 배수이면서 6의 배수인 가장 작은 수예요.
+@test 1, 1 ; 5, 7 ; 10, 5 ; 200, 199 ; 12, 18
+@code
+def solution(a, b):
+    answer = ⟦a⟧
+    while ⟦answer % b != 0⟧:
+        ⟦answer += a⟧
+    return answer
+@hint a의 배수를 작은 것부터 보면서 b로 나누어떨어지는지 확인해요.
+@sol answer는 언제나 a의 배수예요. b로 나누어떨어지지 않는 동안 a를 더해요.
+@py lambda a, b: a * b // __import__("math").gcd(a, b)
+
+== 표 눕히기 | b | 가로줄과 세로줄 바꾸기
+수가 적힌 표의 가로줄을 세로줄로 바꾼 새 표를 만들어요. 원래 표의 i번 가로줄은 새 표의 i번 세로줄이 돼요.
+@param table: 2차원 리스트. 가로줄과 세로줄의 수는 1 이상 10 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@ret 가로줄과 세로줄을 바꾼 2차원 리스트
+@ex [[1, 2, 3], [4, 5, 6]] => [[1, 4], [2, 5], [3, 6]] :: 가로줄 1 2 3이 세로줄이 되었어요.
+@test [[7]] ; [[1, 2]] ; [[1], [2], [3]] ; [[1, 2], [3, 4]]
+@code
+def solution(table):
+    answer = []
+    for j in range(⟦len(table[0])⟧):
+        row = []
+        for i in range(⟦len(table)⟧):
+            row.append(⟦table[i][j]⟧)
+        answer.append(⟦row⟧)
+    return answer
+@hint 새 표의 가로줄 수는 원래 표의 세로줄 수와 같아요.
+@sol `len(table[0])`은 세로줄의 수, `len(table)`은 가로줄의 수예요. 세로줄 하나를 모아 새 가로줄로 넣어요.
+@py lambda t: [list(c) for c in zip(*t)]
+
+== 1부터 n까지의 곱 | f | 반복 범위 고치기
+1부터 n까지의 수를 모두 곱하는 코드를 작성했어요. 그런데 n이 곱해지지 않아요.
+@param n: 1 이상 15 이하인 정수예요.
+@ret 1부터 n까지 모두 곱한 값
+@ex 5 => 120 :: 1 × 2 × 3 × 4 × 5 = 120이에요.
+@test 1 ; 2 ; 3 ; 10 ; 15
+@code
+def solution(n):
+    answer = 1
+    for i in range(1, n): #~ for i in range(1, n + 1):
+        answer *= i
+    return answer
+@hint `range(1, 5)`에는 어떤 수가 들어 있을까요?
+@sol range의 끝 수는 들어가지 않아요. n까지 곱하려면 `n + 1`이라고 써야 해요.
+@py lambda n: __import__("math").factorial(n)
+
+== 글자 출석부 | f | 딕셔너리로 세기
+문자열에서 글자마다 몇 번 나오는지 딕셔너리로 세는 코드를 작성했어요. 그런데 모든 글자의 수가 1로 나와요.
+@param s: 알파벳 소문자로만 이루어진 문자열. 길이는 1 이상 100 이하예요.
+@ret 글자가 키이고 나온 횟수가 값인 딕셔너리
+@ex "noon" => {"n": 2, "o": 2} :: n과 o가 두 번씩 나와요.
+@test "aa" ; "abca" ; "zzzzz" ; "mississippi"
+@code
+def solution(s):
+    answer = {}
+    for c in s:
+        if c not in answer:
+            answer[c] = 0
+        answer[c] = 1 #~ answer[c] += 1
+    return answer
+@hint 이미 나온 글자가 또 나오면 값이 어떻게 되어야 할까요?
+@sol `= 1`은 언제나 1로 바꿔 버려요. `+= 1`로 지금 값에 1을 더해야 해요.
+@py lambda s: dict(__import__("collections").Counter(s))
+
+== 두 번째로 큰 수 | f | 칸 번호 고치기
+서로 다른 수 가운데 두 번째로 큰 수를 구하는 코드를 작성했어요. 같은 수가 여러 번 나오면 하나로 봐요. 그런데 두 번째로 작은 수가 나와요.
+@param arr: 길이는 2 이상 100 이하이고, 원소는 1 이상 1000 이하인 정수예요. 서로 다른 수가 두 개는 꼭 있어요.
+@ret 두 번째로 큰 수
+@ex [5, 9, 9, 3, 7] => 7 :: 9가 가장 크고 다음은 7이에요.
+@test [1, 2, 3, 4] ; [10, 10, 1] ; [8, 6, 4, 2] ; [100, 99, 1, 99, 100]
+@test [3, 1, 2, 5]
+@code
+def solution(arr):
+    nums = sorted(set(arr))
+    answer = nums[1] #~ answer = nums[-2]
+    return answer
+@hint 정렬하면 큰 수가 뒤에 있어요. 뒤에서 두 번째 칸의 번호는 몇일까요?
+@sol 작은 것부터 정렬되어 있으니 뒤에서 두 번째인 `nums[-2]`를 골라야 해요.
+@py lambda a: max(x for x in a if x != max(a))
+
+== 기온이 계속 오른 날 | f | 다시 세는 값 고치기
+기온이 전날보다 오른 날이 가장 길게 며칠 이어졌는지 구하는 코드를 작성했어요. 그런데 한 번 떨어진 다음부터 하루씩 많게 나와요.
+@param temps: 날마다의 기온. 길이는 2 이상 100 이하이고, 원소는 -50 이상 50 이하인 정수예요.
+@ret 기온이 오른 날이 가장 길게 이어진 날의 수
+@ex [1, 3, 2, 4, 6, 5] => 2 :: 2에서 4로, 4에서 6으로 이틀 이어서 올랐어요.
+@test [5, 4, 3] ; [1, 2] ; [2, 1, 2] ; [1, 2, 3, 4] ; [3, 3, 4, 4, 5]
+@code
+def solution(temps):
+    answer = 0
+    count = 0
+    for i in range(1, len(temps)):
+        if temps[i] > temps[i - 1]:
+            count += 1
+            answer = max(answer, count)
+        else:
+            count = 1 #~ count = 0
+    return answer
+@hint 기온이 오르지 않은 날에는 이어진 날의 수가 얼마여야 할까요?
+@sol 오르지 않았으면 이어진 날이 하나도 없는 거예요. 1이 아니라 0으로 되돌려야 해요.
+@py lambda a: max(len(x) for x in "".join("1" if y > x else "0" for x, y in zip(a, a[1:])).split("0"))

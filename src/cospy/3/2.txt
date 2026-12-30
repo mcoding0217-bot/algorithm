@@ -1,0 +1,155 @@
+== 피자 몇 판 | w | 나눗셈 올림
+한 사람이 피자를 2조각씩 먹어요. 피자 한 판은 8조각이에요. n명이 모두 먹으려면 피자를 적어도 몇 판 시켜야 하는지 출력해요.
+@in 첫째 줄에 사람의 수 n이 주어져요. 1 이상 1000 이하인 정수예요.
+@out 시켜야 하는 피자의 판 수를 출력해요.
+@ex 5 => 2 :: 10조각이 필요해서 두 판을 시켜야 해요.
+@ex 4 => 1 :: 딱 8조각이에요.
+@test 1 ; 8 ; 9 ; 1000 ; 3
+@code
+n = int(input())
+piece = n * 2
+pizza = piece // 8
+if piece % 8 > 0:
+    pizza += 1
+print(pizza)
+@hint 필요한 조각의 수를 먼저 구하고, 8로 나눈 몫과 나머지를 봐요.
+@sol 조각이 남거나 모자라지 않게 하려면, 나머지가 있을 때 한 판을 더 시켜요.
+@py lambda n: -(-n // 4)
+
+== 어느 가게가 쌀까 | w | 세 갈래 조건
+같은 장난감을 A 가게와 B 가게에서 팔아요. A 가게가 더 싸면 A, B 가게가 더 싸면 B, 값이 같으면 SAME을 출력해요.
+@in 첫째 줄에 A 가게의 값과 B 가게의 값이 공백으로 나뉘어 주어져요. 100 이상 100000 이하인 정수예요.
+@out A, B, SAME 가운데 하나를 출력해요.
+@ex 5000 4500 => B :: B 가게가 500원 더 싸요.
+@ex 3000 3000 => SAME :: 값이 같아요.
+@test 100 100000 ; 100000 100 ; 101 102 ; 777 777 ; 9000 10000
+@code
+a, b = map(int, input().split())
+if a < b:
+    print("A")
+elif a > b:
+    print("B")
+else:
+    print("SAME")
+@hint 한 줄에 있는 두 수는 `a, b = map(int, input().split())`으로 받아요.
+@sol 경우가 세 가지라서 if, elif, else를 써요.|수로 바꾸지 않고 글자끼리 비교하면 "9000"이 "10000"보다 크다고 나와서 틀려요.
+@py lambda a, b: "SAME" if a == b else "AB"[a > b]
+
+== 두 배씩 커지는 수 | w | 반복과 곱셈
+2에서 시작해 두 배씩 커지는 수를 n개 출력해요.
+@in 첫째 줄에 1 이상 20 이하인 정수 n이 주어져요.
+@out 수 n개를 공백으로 나누어 한 줄에 출력해요.
+@ex 5 => 2 4 8 16 32 :: 2부터 두 배씩 다섯 개예요.
+@test 1 ; 2 ; 10 ; 20
+@code
+n = int(input())
+x = 2
+for i in range(n):
+    print(x, end=" ")
+    x *= 2
+@hint `print(x, end=" ")`는 줄을 바꾸지 않고 공백을 붙여요.
+@sol x를 출력한 다음 두 배로 만드는 일을 n번 되풀이해요. 줄 끝에 공백이 남아도 괜찮아요.
+@py lambda n: " ".join(str(2 ** i) for i in range(1, n + 1))
+
+== 크게 외치기 | w | 대문자로 바꾸기
+문장을 입력받아 모두 대문자로 바꾸고 맨 뒤에 느낌표(!)를 하나 붙여 출력해요.
+@in 첫째 줄에 알파벳 소문자와 공백으로 이루어진 문장이 주어져요. 길이는 1 이상 100 이하예요.
+@out 대문자로 바꾼 문장과 느낌표를 붙여서 출력해요.
+@ex good morning => GOOD MORNING! :: 모두 대문자로 바꾸고 느낌표를 붙였어요.
+@test a ; run ; i love python ; a b c
+@code
+s = input()
+print(s.upper() + "!")
+@hint `upper()`는 문자열을 모두 대문자로 바꾸어 줘요.
+@sol `s.upper()`에 `"!"`를 `+`로 이어요. 쉼표로 쓰면 사이에 공백이 들어가서 틀려요.
+@py raw lambda s: "".join(chr(ord(c) - 32) if c != " " else c for c in s) + "!"
+
+== 가장 긴 이름 | w | 길이 비교
+이름 여러 개가 한 줄에 주어질 때 가장 긴 이름을 출력해요. 길이가 같으면 먼저 나온 이름을 골라요.
+@in 첫째 줄에 이름이 공백으로 나뉘어 주어져요. 이름은 1개 이상 50개 이하이고, 알파벳으로만 이루어져요.
+@out 가장 긴 이름을 출력해요.
+@ex Kim Sophia Leo Daniel => Sophia :: Sophia와 Daniel이 여섯 글자로 가장 길고, Sophia가 먼저 나왔어요.
+@test A ; Bo Al ; a bb ccc ; Tom Jerry Spike ; one three seven
+@code
+names = input().split()
+best = names[0]
+for name in names:
+    if len(name) > len(best):
+        best = name
+print(best)
+@hint 첫 이름을 가장 긴 이름으로 정해 두고, 더 긴 이름이 나오면 바꿔요.
+@sol 길이는 `len()`으로 구해요. `>`로 비교하면 길이가 같을 때 먼저 나온 이름이 남아요.
+@py lambda *a: max(a, key=len)
+
+== 우리 반 평균 키 | b | 평균과 소수점
+학생들의 키가 주어질 때 평균을 소수점 아래 첫째 자리까지 출력하려고 해요.
+@in 첫째 줄에 키가 공백으로 나뉘어 주어져요. 학생은 1명 이상 8명 이하이고, 키는 100 이상 200 이하인 정수예요.
+@out 평균 키를 소수점 아래 첫째 자리까지 출력해요.
+@ex 150 142 161 148 => 150.2 :: 합 601을 4로 나누면 150.25이고, 첫째 자리까지 쓰면 150.2예요.
+@ex 150 => 150.0 :: 딱 떨어져도 소수점 아래 첫째 자리까지 써요.
+@test 100 101 ; 200 200 200 ; 150 151 152 152 153 ; 130 140 150
+@code
+a = list(map(int, input().split()))
+avg = ⟦sum(a)⟧ / ⟦len(a)⟧
+print("%.1f" % avg)
+@hint 평균은 합을 개수로 나눈 값이에요.
+@sol 합은 `sum(a)`, 개수는 `len(a)`예요.|`"%.1f"`는 소수점 아래 첫째 자리까지 나타내요.
+@py lambda *a: f"{sum(a) / len(a):.1f}"
+
+== 약수 모두 찾기 | b | 나누어떨어지는 수
+정수 n의 약수를 작은 수부터 모두 출력하려고 해요.
+@in 첫째 줄에 1 이상 1000 이하인 정수 n이 주어져요.
+@out n의 약수를 공백으로 나누어 한 줄에 출력해요.
+@ex 10 => 1 2 5 10 :: 10을 나누어떨어지게 하는 수예요.
+@test 1 ; 7 ; 16 ; 100 ; 997
+@code
+n = int(input())
+for i in range(1, ⟦n + 1⟧):
+    if ⟦n % i == 0⟧:
+        print(i, end=" ")
+@hint `range`의 끝 수는 들어가지 않아요. n도 확인하려면 어디까지 써야 할까요?
+@sol `range(1, n + 1)`은 1부터 n까지예요. n을 i로 나눈 나머지가 0이면 약수예요.
+@py lambda n: " ".join(map(str, sorted({d for i in range(1, 32) if n % i == 0 for d in (i, n // i)})))
+
+== 전화번호 뒷자리 | b | 슬라이싱
+전화번호의 마지막 네 자리만 출력하려고 해요.
+@in 첫째 줄에 숫자로만 이루어진 전화번호가 주어져요. 길이는 9 이상 11 이하예요.
+@out 마지막 네 자리를 출력해요.
+@ex 01012340078 => 0078 :: 마지막 네 자리는 0078이에요.
+@test 021234567 ; 0311110000 ; 01099998888
+@test 01000000001
+@code
+phone = input()
+last = ⟦phone[-4:]⟧
+print(last)
+@hint 뒤에서 네 번째 글자의 번호는 -4예요.
+@sol `phone[-4:]`는 뒤에서 네 번째 글자부터 끝까지예요.|수로 바꾸면 앞의 0이 없어지니까 문자열 그대로 써요.
+@py raw lambda s: s[len(s) - 4:]
+
+== 고양이를 강아지로 | b | 문자열 바꾸기
+문장에 나오는 cat을 모두 dog로 바꾸어 출력하려고 해요.
+@in 첫째 줄에 알파벳 소문자와 공백으로 이루어진 문장이 주어져요. 길이는 1 이상 100 이하예요.
+@out cat을 모두 dog로 바꾼 문장을 출력해요.
+@ex my cat likes your cat => my dog likes your dog :: cat 두 개를 모두 바꿨어요.
+@test cat ; no animal ; catcat ; a cat ; c a t
+@code
+s = input()
+result = s.⟦replace("cat", "dog")⟧
+print(result)
+@hint `replace(찾을 글자, 바꿀 글자)`를 써요.
+@sol `s.replace("cat", "dog")`는 바꾼 새 문자열을 만들어요. s는 그대로라서 result에 담아요.
+@py raw lambda s: "dog".join(s.split("cat"))
+
+== 숫자 삼각형 | b | 반복과 문자열
+첫째 줄에는 1을 한 번, 둘째 줄에는 2를 두 번, n째 줄에는 n을 n번 붙여서 출력하려고 해요.
+@in 첫째 줄에 1 이상 9 이하인 정수 n이 주어져요.
+@out 숫자로 만든 삼각형을 n줄에 걸쳐 출력해요.
+@ex 4 => 1 / 22 / 333 / 4444 :: i째 줄에 i를 i번 썼어요.
+@test 1 ; 2 ; 6 ; 9
+@code
+n = int(input())
+for i in range(⟦1, n + 1⟧):
+    print(⟦str(i) * i⟧)
+@hint 수 3에 3을 곱하면 9지만, 글자 "3"에 3을 곱하면 "333"이에요.
+@sol `str(i)`로 글자로 바꾼 다음 i를 곱하면 i번 이어져요.
+@py lambda n: "\n".join("".join(str(i) for _ in range(i)) for i in range(1, n + 1))

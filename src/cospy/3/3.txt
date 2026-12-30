@@ -1,0 +1,162 @@
+== 분침이 돈 각도 | w | 곱셈
+시계의 분침은 1분에 6도씩 움직여요. n분 동안 분침이 움직인 각도를 출력해요.
+@in 첫째 줄에 1 이상 1000 이하인 정수 n이 주어져요.
+@out 분침이 움직인 각도를 출력해요.
+@ex 15 => 90 :: 15 × 6 = 90이에요.
+@test 1 ; 60 ; 1000 ; 7
+@code
+n = int(input())
+print(n * 6)
+@hint `input()`은 글자를 돌려줘요. 수로 바꾸지 않고 6을 곱하면 어떻게 될까요?
+@sol `int(input())`으로 수를 받아 6을 곱해요. 글자인 채로 곱하면 "151515151515"가 돼요.
+@py lambda n: 360 * n // 60
+
+== 키 순서대로 섰을까 | w | 이어진 비교
+세 사람의 키가 앞에서부터 주어져요. 뒤로 갈수록 키가 커지면 YES, 아니면 NO를 출력해요. 키가 같으면 커진 것이 아니에요.
+@in 첫째 줄에 키 세 개가 공백으로 나뉘어 주어져요. 50 이상 250 이하인 정수예요.
+@out YES 또는 NO를 출력해요.
+@ex 130 142 155 => YES :: 뒤로 갈수록 커져요.
+@ex 130 130 155 => NO :: 첫 번째와 두 번째 사람의 키가 같아요.
+@test 150 140 160 ; 120 150 149 ; 250 249 248 ; 50 51 52 ; 60 70 70
+@code
+a, b, c = map(int, input().split())
+if a < b < c:
+    print("YES")
+else:
+    print("NO")
+@hint 파이썬에서는 `a < b < c`처럼 비교를 이어 쓸 수 있어요.
+@sol `a < b < c`는 `a < b and b < c`와 같아요.
+@py lambda *a: "YES" if sorted(set(a)) == list(a) else "NO"
+
+== 덧셈식 쓰기 | w | 문자열 잇기
+1부터 n까지 더하는 식과 그 답을 예제처럼 출력해요.
+@in 첫째 줄에 2 이상 30 이하인 정수 n이 주어져요.
+@out 공백 없이 덧셈식과 등호, 답을 한 줄에 출력해요.
+@ex 4 => 1+2+3+4=10 :: 1부터 4까지 더하면 10이에요.
+@test 2 ; 3 ; 10 ; 30
+@code
+n = int(input())
+s = "1"
+total = 1
+for i in range(2, n + 1):
+    s += "+" + str(i)
+    total += i
+print(s + "=" + str(total))
+@hint 1은 먼저 써 두고, 2부터는 더하기 기호와 수를 함께 이어요.
+@sol 글자에 이으려면 수를 `str()`로 바꿔야 해요.|맨 앞에 더하기 기호가 붙지 않게 1에서 시작해요.
+@py lambda n: "+".join(map(str, range(1, n + 1))) + "=" + str(n * (n + 1) // 2)
+
+== 점과 별 | w | 문자열 곱하기
+n줄에 걸쳐 모양을 출력해요. i째 줄에는 점(.)을 n - i개 쓰고 이어서 별(*)을 i개 써요.
+@in 첫째 줄에 1 이상 30 이하인 정수 n이 주어져요.
+@out 점과 별로 만든 모양을 n줄 출력해요.
+@ex 3 => ..* / .** / *** :: 한 줄은 언제나 세 글자예요.
+@test 1 ; 2 ; 5 ; 30
+@code
+n = int(input())
+for i in range(1, n + 1):
+    print("." * (n - i) + "*" * i)
+@hint 점의 개수와 별의 개수를 더하면 언제나 n이에요.
+@sol `"." * (n - i)`와 `"*" * i`를 이어서 출력해요.
+@py lambda n: "\n".join(("*" * i).rjust(n, ".") for i in range(1, n + 1))
+
+== 모음 지우기 | w | 글자 골라내기
+단어에서 모음 a, e, i, o, u를 모두 지우고 남은 글자를 출력해요.
+@in 첫째 줄에 알파벳 소문자로만 이루어진 단어가 주어져요. 길이는 1 이상 100 이하이고, 모음이 아닌 글자가 하나는 꼭 있어요.
+@out 모음을 지운 단어를 출력해요.
+@ex computer => cmptr :: o, u, e를 지웠어요.
+@test b ; sky ; aeioux ; banana ; umbrella
+@code
+s = input()
+result = ""
+for c in s:
+    if c not in "aeiou":
+        result += c
+print(result)
+@hint `c in "aeiou"`는 c가 다섯 글자 가운데 하나인지 알려 줘요.
+@sol 빈 문자열에서 시작해, 모음이 아닌 글자만 뒤에 이어요.
+@py raw lambda s: s.translate({ord(c): None for c in "aeiou"})
+
+== 배터리 남은 비율 | b | 백분율
+배터리에 전기를 모두 total만큼 담을 수 있고, 지금 now만큼 남아 있어요. 몇 퍼센트가 남았는지 구하려고 해요.
+@in 첫째 줄에 now와 total이 공백으로 나뉘어 주어져요. 1 이상 10000 이하인 정수이고, now는 total보다 크지 않아요.
+@out 남은 비율을 소수점 아래 첫째 자리까지 출력해요. 퍼센트 기호는 쓰지 않아요.
+@ex 1300 4000 => 32.5 :: 1300을 4000으로 나누고 100을 곱하면 32.5예요.
+@test 1 1 ; 1 3 ; 10 80 ; 9999 10000 ; 2 3
+@code
+now, total = map(int, input().split())
+percent = ⟦now / total * 100⟧
+print("%.1f" % percent)
+@hint 전체 가운데 얼마인지 구한 다음 100을 곱해요.
+@sol 파이썬의 `/`는 소수점까지 나누어 줘요. `//`를 쓰면 0이 되어 버려요.
+@py lambda a, b: f"{a * 100 / b:.1f}"
+
+== 로그인 확인 | b | 그리고 조건
+아이디가 coding이고 비밀번호가 1234일 때만 로그인할 수 있어요. 로그인할 수 있으면 OK, 없으면 FAIL을 출력하려고 해요.
+@in 첫째 줄에 아이디가 주어져요.
+둘째 줄에 비밀번호가 주어져요. 아이디와 비밀번호는 알파벳과 숫자로만 이루어져요.
+@out OK 또는 FAIL을 출력해요.
+@ex coding / 1234 => OK :: 둘 다 맞아요.
+@ex coding / 1235 => FAIL :: 비밀번호가 달라요.
+@test Coding / 1234 ; game / 1234 ; game / 0000 ; coding / 01234
+@code
+user = input()
+pw = input()
+if user == "coding" ⟦and⟧ pw == ⟦"1234"⟧:
+    print("OK")
+else:
+    print("FAIL")
+@hint 두 조건이 모두 맞아야 해요. pw는 수로 바꾸지 않은 글자예요.
+@sol 둘 다 맞아야 하니까 `and`를 써요.|pw는 글자라서 `1234`가 아니라 `"1234"`와 비교해야 해요.
+@py raw lambda s: "OK" if s == "coding\n1234" else "FAIL"
+
+== 맞은 개수 세기 | b | 두 리스트 비교
+시험의 정답과 내가 쓴 답이 차례로 주어질 때, 맞은 문제의 수를 구하려고 해요.
+@in 첫째 줄에 정답이 공백으로 나뉘어 주어져요.
+둘째 줄에 내가 쓴 답이 공백으로 나뉘어 주어져요. 두 줄의 개수는 1개 이상 50개 이하로 같고, 모두 1 이상 5 이하인 정수예요.
+@out 맞은 문제의 수를 출력해요.
+@ex 1 3 5 2 / 1 4 5 2 => 3 :: 두 번째 문제만 틀렸어요.
+@test 1 / 1 ; 1 / 2 ; 1 2 3 / 3 2 1 ; 5 5 5 5 / 5 5 5 5
+@code
+answer = list(map(int, input().split()))
+mine = list(map(int, input().split()))
+count = 0
+for i in range(⟦len(answer)⟧):
+    if ⟦answer[i] == mine[i]⟧:
+        count += 1
+print(count)
+@hint 두 리스트에서 같은 번호의 칸을 비교해요.
+@sol 문제의 수만큼 되풀이하면서 `answer[i]`와 `mine[i]`가 같은지 봐요.
+@py lambda *a: sum(x == y for x, y in zip(a[:len(a) // 2], a[len(a) // 2:]))
+
+== 100에서 멈추기 | b | while 반복문
+1부터 차례로 더하다가 합이 처음으로 n 이상이 되면 멈춰요. 그때의 합을 출력하려고 해요.
+@in 첫째 줄에 1 이상 10000 이하인 정수 n이 주어져요.
+@out 멈췄을 때의 합을 출력해요.
+@ex 100 => 105 :: 1부터 13까지는 91이고, 14까지 더하면 105예요.
+@test 1 ; 2 ; 3 ; 6 ; 10000
+@code
+n = int(input())
+i = 0
+total = 0
+while ⟦total < n⟧:
+    i += 1
+    ⟦total += i⟧
+print(total)
+@hint while문의 조건은 멈출 때가 아니라 계속할 때의 조건이에요.
+@sol 합이 n보다 작은 동안 되풀이하면서 1, 2, 3을 차례로 더해요.
+@py lambda n: next(t for t in (k * (k + 1) // 2 for k in range(1, 200)) if t >= n)
+
+== 세 번째로 가벼운 가방 | b | 정렬
+가방의 무게가 주어질 때, 세 번째로 가벼운 가방의 무게를 구하려고 해요.
+@in 첫째 줄에 가방의 무게가 공백으로 나뉘어 주어져요. 가방은 3개 이상 100개 이하이고, 무게는 1 이상 1000 이하인 서로 다른 정수예요.
+@out 세 번째로 가벼운 가방의 무게를 출력해요.
+@ex 9 4 7 2 8 => 7 :: 가벼운 것부터 쓰면 2, 4, 7, 8, 9예요.
+@test 3 2 1 ; 1000 100 10 ; 5 6 7 8 9 ; 12 9 30 100
+@code
+a = list(map(int, input().split()))
+a.⟦sort()⟧
+print(a[⟦2⟧])
+@hint 정렬하면 가벼운 것부터 차례로 놓여요. 세 번째 칸의 번호는 몇일까요?
+@sol `a.sort()`로 정렬해요. 칸 번호는 0부터라서 세 번째는 2번이에요.
+@py lambda *a: [x for x in a if sum(y < x for y in a) == 2][0]

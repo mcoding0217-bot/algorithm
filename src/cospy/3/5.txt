@@ -1,0 +1,162 @@
+== 몇 세기일까 | w | 몫 이용하기
+1년부터 100년까지는 1세기, 101년부터 200년까지는 2세기예요. 연도를 입력받아 몇 세기인지 출력해요.
+@in 첫째 줄에 1 이상 3000 이하인 연도가 주어져요.
+@out 몇 세기인지 수로 출력해요.
+@ex 2026 => 21 :: 2001년부터 2100년까지는 21세기예요.
+@ex 1900 => 19 :: 1900년은 19세기의 마지막 해예요.
+@test 1 ; 100 ; 101 ; 2000 ; 3000
+@code
+y = int(input())
+print((y - 1) // 100 + 1)
+@hint 100년은 1세기, 101년은 2세기예요. 연도에서 1을 빼고 생각해 보세요.
+@sol 1을 빼면 0부터 99까지가 1세기가 돼요. 100으로 나눈 몫에 1을 더해요.
+@py lambda y: -(-y // 100)
+
+== 택배 상자의 크기 | w | 합으로 나누기
+택배 상자의 가로, 세로, 높이를 더한 값이 80 이하이면 S, 80보다 크고 120 이하이면 M, 120보다 크면 L이에요. 상자의 크기를 출력해요.
+@in 첫째 줄에 가로, 세로, 높이가 공백으로 나뉘어 주어져요. 1 이상 100 이하인 정수예요.
+@out S, M, L 가운데 하나를 출력해요.
+@ex 30 40 25 => M :: 합이 95예요.
+@ex 20 30 30 => S :: 합이 딱 80이에요.
+@test 40 40 40 ; 40 40 41 ; 1 1 1 ; 100 100 100 ; 27 27 27
+@code
+a, b, c = map(int, input().split())
+total = a + b + c
+if total <= 80:
+    print("S")
+elif total <= 120:
+    print("M")
+else:
+    print("L")
+@hint 합을 먼저 구하고, 작은 크기부터 확인해요.
+@sol 80 이하인지 보고, 아니면 120 이하인지 봐요. 둘 다 아니면 L이에요.
+@py lambda *a: "SML"[(sum(a) > 80) + (sum(a) > 120)]
+
+== 번호 붙여 쓰기 | w | 출력 모양
+단어와 정수 n을 입력받아 단어를 n번 출력해요. 줄마다 앞에 번호를 붙여 예제와 같은 모양으로 써요.
+@in 첫째 줄에 알파벳으로만 이루어진 단어가 주어져요.
+둘째 줄에 1 이상 30 이하인 정수 n이 주어져요.
+@out 번호, 쌍점(:), 공백, 단어를 차례로 이어 n줄 출력해요.
+@ex apple / 3 => 1: apple / 2: apple / 3: apple :: 번호가 1부터 3까지예요.
+@test a / 1 ; Hi / 2 ; code / 12
+@test Z / 30
+@code
+word = input()
+n = int(input())
+for i in range(1, n + 1):
+    print(str(i) + ": " + word)
+@hint 번호 바로 뒤에는 공백 없이 쌍점이 와요.
+@sol `print(i, ":", word)`로 쓰면 쌍점 앞에도 공백이 생겨요. `str(i) + ": " + word`나 `f"{i}: {word}"`로 써요.
+@py lambda w, n: "\n".join(f"{i}: {w}" for i in range(1, n + 1))
+
+== 초대 명단 | w | 들어 있는지 확인
+초대한 사람의 명단과 이름 하나가 주어져요. 이름이 명단에 있으면 IN, 없으면 OUT을 출력해요.
+@in 첫째 줄에 명단이 공백으로 나뉘어 주어져요. 이름은 1개 이상 50개 이하이고, 알파벳으로만 이루어져요.
+둘째 줄에 찾을 이름이 주어져요.
+@out IN 또는 OUT을 출력해요.
+@ex Jin Sora Min / Sora => IN :: Sora는 명단에 있어요.
+@ex Jin Sora Min / So => OUT :: So라는 이름은 없어요.
+@test A / A ; A / a ; Kim Lee Park / Choi ; Ann Anna / Anna
+@code
+names = input().split()
+name = input()
+if name in names:
+    print("IN")
+else:
+    print("OUT")
+@hint 명단을 리스트로 만들면 `in`으로 들어 있는지 알 수 있어요.
+@sol `split()`으로 리스트를 만들어야 해요. 문자열에 `in`을 쓰면 So처럼 이름의 일부만 같아도 맞다고 나와요.
+@py lambda *a: "IN" if a[:-1].count(a[-1]) else "OUT"
+
+== 두 단어 섞기 | w | 번갈아 잇기
+길이가 같은 두 단어의 글자를 하나씩 번갈아 이어서 출력해요.
+@in 첫째 줄과 둘째 줄에 단어가 하나씩 주어져요. 알파벳으로만 이루어지고, 두 단어의 길이는 1 이상 50 이하로 같아요.
+@out 첫 단어의 글자부터 번갈아 이은 결과를 출력해요.
+@ex cat / DOG => cDaOtG :: c, D, a, O, t, G 차례예요.
+@test a / b ; ab / cd ; same / same ; hello / WORLD
+@code
+a = input()
+b = input()
+result = ""
+for i in range(len(a)):
+    result += a[i] + b[i]
+print(result)
+@hint 두 단어에서 같은 번호의 글자를 차례로 이어요.
+@sol i번 글자를 a, b 차례로 이어 붙여요.
+@py lambda a, b: "".join(x + y for x, y in zip(a, b))
+
+== 할인된 값 | b | 퍼센트 계산
+값이 price원인 물건을 p퍼센트 할인해요. 할인한 값을 구하려고 해요.
+@in 첫째 줄에 price와 p가 공백으로 나뉘어 주어져요. price는 100 이상 100000 이하인 100의 배수이고, p는 0 이상 100 이하인 정수예요.
+@out 할인한 값을 정수로 출력해요.
+@ex 5000 20 => 4000 :: 1000원을 깎아서 4000원이에요.
+@test 100 0 ; 100 100 ; 12300 7 ; 100000 1 ; 700 15
+@code
+price, p = map(int, input().split())
+sale = ⟦price * p // 100⟧
+print(⟦price - sale⟧)
+@hint 깎는 돈을 먼저 구해요. 정수로 나오게 하려면 어떤 나눗셈을 쓸까요?
+@sol 깎는 돈은 `price * p // 100`이에요. 원래 값에서 빼면 돼요.
+@py lambda x, p: x // 100 * (100 - p)
+
+== 가운데 나이 | b | 가운데 값
+세 사람의 나이가 주어질 때, 두 번째로 많은 나이를 구하려고 해요.
+@in 첫째 줄에 나이 세 개가 공백으로 나뉘어 주어져요. 1 이상 100 이하인 정수예요.
+@out 두 번째로 많은 나이를 출력해요. 같은 나이가 있으면 차례로 줄을 세웠을 때 가운데에 오는 나이예요.
+@ex 12 45 30 => 30 :: 차례로 쓰면 12, 30, 45예요.
+@test 1 2 3 ; 3 2 1 ; 5 5 9 ; 7 7 7 ; 9 5 9
+@code
+a = list(map(int, input().split()))
+total = sum(a)
+middle = total - ⟦max(a)⟧ - ⟦min(a)⟧
+print(middle)
+@hint 세 수의 합에서 두 수를 빼면 하나가 남아요.
+@sol 합에서 가장 큰 수와 가장 작은 수를 빼면 가운데 수가 남아요.
+@py lambda *a: sorted(a)[1]
+
+== 짝수 번째 친구 | b | 간격이 있는 슬라이싱
+한 줄로 선 친구들 가운데 두 번째, 네 번째, 여섯 번째처럼 짝수 번째에 선 친구의 이름만 출력하려고 해요.
+@in 첫째 줄에 이름이 공백으로 나뉘어 주어져요. 2개 이상 50개 이하이고, 알파벳으로만 이루어져요.
+@out 짝수 번째 이름을 공백으로 나누어 한 줄에 출력해요.
+@ex Ari Bora Cho Dan Eun => Bora Dan :: 두 번째와 네 번째예요.
+@test A B ; A B C ; a b c d e f ; Kim Lee Park Choi
+@code
+names = input().split()
+result = names[⟦1::2⟧]
+print(*result)
+@hint 두 번째 친구의 칸 번호는 1이에요. 거기서부터 두 칸씩 가요.
+@sol `names[1::2]`는 1번 칸부터 끝까지 두 칸 간격으로 꺼내요.
+@py lambda *a: " ".join(x for i, x in enumerate(a, 1) if i % 2 == 0)
+
+== 이진수로 바꾸기 | b | 나머지 모으기
+정수 n을 0과 1로만 쓰는 이진수로 바꾸려고 해요. n을 2로 나눈 나머지를 앞에 이어 붙이고, n을 2로 나눈 몫으로 바꾸는 일을 0이 될 때까지 되풀이해요.
+@in 첫째 줄에 1 이상 1000 이하인 정수 n이 주어져요.
+@out n을 이진수로 출력해요.
+@ex 10 => 1010 :: 8 + 2 = 10이에요.
+@test 1 ; 2 ; 7 ; 512 ; 1000
+@code
+n = int(input())
+result = ""
+while n > 0:
+    result = ⟦str(n % 2)⟧ + result
+    n = ⟦n // 2⟧
+print(result)
+@hint 나머지는 수예요. 문자열에 이으려면 무엇으로 감싸야 할까요?
+@sol `str(n % 2)`를 result의 앞에 이어요.|`n / 2`를 쓰면 소수가 되니까 `n // 2`를 써요.
+@py lambda n: format(n, "b")
+
+== 첫 글자만 크게 | b | 문자열 자르기
+문장에 있는 단어마다 첫 글자만 대문자로 바꾸어 출력하려고 해요.
+@in 첫째 줄에 알파벳 소문자와 공백으로 이루어진 문장이 주어져요. 단어 사이에는 공백이 하나씩 있어요.
+@out 단어의 첫 글자를 대문자로 바꾼 문장을 출력해요.
+@ex my good friend => My Good Friend :: 세 단어의 첫 글자를 바꿨어요.
+@test a ; hi ; a b c ; the little prince
+@code
+words = input().split()
+result = []
+for w in words:
+    result.append(⟦w[0]⟧.upper() + ⟦w[1:]⟧)
+print(*result)
+@hint 첫 글자는 0번이고, 나머지 글자는 1번부터 끝까지예요.
+@sol `w[0].upper()`에 나머지 `w[1:]`을 이어요. 글자가 하나뿐이면 `w[1:]`은 빈 문자열이에요.
+@py raw lambda s: s.title()

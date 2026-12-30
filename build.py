@@ -10,7 +10,7 @@ esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("algo", "대회문제(KOI)"))
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("algo", "대회문제(KOI)"))
 # 확인문제의 번호를 메뉴 차례대로 붙인다. 주소의 번호(check10)는 만든 차례라서 이름의 번호와 다를 수 있다
 def nums(M):
     n = 0; out = []
@@ -83,7 +83,9 @@ COSMIN = 50        # 시험 시간(분)
 COSMENU = tuple((f"coscheck{i}", f"모의고사 {i}회") for i in range(1, 11))
 # COS Pro 3급(C++): 문제는 src/cospro3/<회>.txt, 화면과 실행기는 2급과 같이 쓴다
 COS3MENU = tuple((f"cos3check{i}", f"모의고사 {i}회") for i in range(1, 11))
-DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)")}
+# COS Pro 파이썬: 문제는 src/cospy/3/<회>.txt와 src/cospy/2/<회>.txt, 화면은 C++와 같이 쓰고 실행기는 py.js(Pyodide)와 src/cospy/run.py
+COS3PYMENU, COS2PYMENU = (tuple((f"cos{g}pycheck{i}", f"모의고사 {i}회") for i in range(1, 11)) for g in (3, 2))
+DSC = {"stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
@@ -347,11 +349,12 @@ for i, (name, title) in enumerate(THINKMENU, 1):
 def cosload(d):
     s = importlib.util.spec_from_file_location("load_" + d, S / d / "load.py"); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 CL, CL3 = cosload("cospro"), cosload("cospro3"); COSABOUT = {}
-def cospage(name, title, level, L, data):      # 2급은 solution 함수, 3급은 입력과 출력이 있는 프로그램
+def cospage(name, title, level, L, data, py=False):      # 2급은 solution 함수, 3급은 입력과 출력이 있는 프로그램
     io = level == "3급"; js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    fill = lambda s: s.replace("{{NAME}}", name).replace("{{KIND}}", js(L.KIND)).replace("{{IO}}", js(io)).replace("{{HEAD}}", js(L.HEAD)).replace("{{LEVEL}}", level)
+    lang, kind, head = ("파이썬", L.KIND[int(level[0])], "") if py else ("C++", L.KIND, L.HEAD)
+    fill = lambda s: s.replace("{{NAME}}", name).replace("{{KIND}}", js(kind)).replace("{{IO}}", js(io)).replace("{{PY}}", js(py)).replace("{{LANG}}", lang).replace("{{HEAD}}", js(head)).replace("{{LEVEL}}", level)
     v = {**timer(COSMIN), "FONT": FONT, "CSS": rd("style.css"), "THINK": rd("think/think.css").rstrip(), "COS": rd("cospro/cos.css").rstrip(), "MENU": menu("../", name), "TITLE": title, "NEXT": nextlink(name),
-         "LEVEL": level, "INPUT": "입력" if io else "매개변수", "OUTPUT": "출력" if io else "return 값", "DATA": js(data), "PLAY": fill(rd("cospro/play.js").rstrip()), "RESULT": fill(rd("cospro/result.js").rstrip()).replace("LIMIT", str(COSMIN * 60000))}
+         "LEVEL": level, "LANG": lang, "INPUT": "입력" if io else "매개변수", "OUTPUT": "출력" if io else "return 값", "DATA": js(data), "PLAY": fill(rd("cospro/play.js").rstrip()), "RESULT": fill(rd("cospro/result.js").rstrip()).replace("LIMIT", str(COSMIN * 60000))}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("cospro/page.html")), encoding="utf-8", newline="\n")
 for i, (name, title) in enumerate(COSMENU, 1):
     qs = CL.exam(i); COSABOUT[name] = ("기출문제와 비슷한 난이도예요. " if i in (1, 2, 3, 6, 7, 8) else "기출문제보다 조금 어려워요. ") + ", ".join(q["n"] for q in qs[:2]) + " 등 10문제"
@@ -359,7 +362,12 @@ for i, (name, title) in enumerate(COSMENU, 1):
 for i, (name, title) in enumerate(COS3MENU, 1):
     qs = CL3.exam(i); COSABOUT[name] = ", ".join(q["n"] for q in qs[:3]) + " 등 10문제"
     cospage(name, title, "3급", CL3, [{**{k: q[k] for k in ("n", "k", "t", "q", "ps", "ex", "s", "m", "d")}, "ret": q["out"], "main": "", "v": CL3.want(q), "h": q["hint"], "w": q["sol"]} for q in qs])
-(R / "cospro").mkdir(exist_ok=True); (R / "cospro" / "engine.js").write_text(rd("cospro/engine.js") + rd("cospro/worker.js"), encoding="utf-8", newline="\n")
+CLPY = cosload("cospy")
+for lv, M in ((3, COS3PYMENU), (2, COS2PYMENU)):
+    for i, (name, title) in enumerate(M, 1):
+        qs = CLPY.exam(lv, i); COSABOUT[name] = ", ".join(q["n"] for q in qs[:3 if lv == 3 else 2]) + " 등 10문제"
+        cospage(name, title, f"{lv}급", CLPY, [{**{k: q[k] for k in ("n", "k", "t", "q", "ps", "lim", "ret", "ex", "s", "m", "main", "d")}, "v": CLPY.want(q), "h": q["hint"], "w": q["sol"]} for q in qs], True)
+(R / "cospro").mkdir(exist_ok=True); (R / "cospro" / "py.js").write_text(rd("cospro/py.js").replace("{{RUN}}", json.dumps(rd("cospy/run.py"), ensure_ascii=False)), encoding="utf-8", newline="\n"); (R / "cospro" / "engine.js").write_text(rd("cospro/engine.js") + rd("cospro/worker.js"), encoding="utf-8", newline="\n")
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
@@ -420,11 +428,13 @@ INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들�
           "think": ("그림으로 푸는 컴퓨터 사고력 모의고사 10회를", "컴퓨터 사고력은 <b>컴퓨터처럼 차근차근 생각하는 힘</b>이에요. 코딩을 몰라도 그림을 보고 풀 수 있어요. 모의고사마다 30분 동안 푸는 10문제가 있고, 문제마다 <b>힌트 보기</b>와 <b>정답 보기</b>가 있어요."),
           "cospro3": ("COS Pro 3급 C++ 시험처럼 푸는 모의고사 10회를", "COS Pro 3급은 <b>C++로 짧은 프로그램을 쓸 수 있는지</b> 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요."),
           "cospro": ("COS Pro 2급 C++ 시험처럼 푸는 모의고사 10회를", "COS Pro 2급은 <b>C++의 기초로 간단한 문제를 푸는 힘</b>을 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있어요."),
+          "cospro3py": ("COS Pro 3급 파이썬 시험처럼 푸는 모의고사 10회를", "COS Pro 3급은 <b>파이썬으로 짧은 프로그램을 쓸 수 있는지</b> 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요."),
+          "cospro2py": ("COS Pro 2급 파이썬 시험처럼 푸는 모의고사 10회를", "COS Pro 2급은 <b>파이썬의 기초로 간단한 문제를 푸는 힘</b>을 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요."),
           "contest": ("덱, 다익스트라, 세그먼트 트리를", "대회에 나오는 <b>조금 어려운 도구</b>들이에요. 자료구조와 알고리즘을 먼저 배우고 오면 훨씬 쉬워요.")}
 for k, (m, n) in DSC.items():
     f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")
     for a, b in (("{{TITLE}}", n), ("{{RANGE}}", INTROS[k][0]), ("왼쪽 위부터 차례대로 배워요. 노란색은 배운 것을 확인하는 문제예요.", INTROS[k][1]), ("{{CARDS}}", dscards(m))): assert a in t, a; t = t.replace(a, b)
-    if k in ("cospro", "cospro3"): a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd(k + "/about.html") + "</div></body>")
+    if k.startswith("cospro"): a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd({"cospro3py": "cospy/3", "cospro2py": "cospy/2"}.get(k, k) + "/about.html") + "</div></body>")
     f.write_text(t, encoding="utf-8", newline="\n")
 
 for no in NEED:

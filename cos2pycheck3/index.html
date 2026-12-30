@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COS Pro 2급(파이썬) 모의고사 3회 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="COS Pro 2급 파이썬 시험처럼 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점하고, 정답 풀이도 볼 수 있어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;margin:12px 0}.nums button{height:48px;border:0;border-radius:10px;background:#eef4f8;color:var(--ink);font:700 18px/1 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer}
+.nums .ok{background:#bfe6cb}.nums .see{background:#ffd9c9}.nums [aria-current]{box-shadow:inset 0 0 0 3px var(--cw)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;color:var(--sub)}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px}
+#card{font-size:19px}#card h2{margin:8px 0 8px;outline:0}#card h3{margin:0 0 2px}
+.tag{display:inline-block;background:var(--cwbg);color:#0d4d98;border-radius:99px;padding:2px 14px;font-size:16px;font-weight:700}
+#pic{margin:16px 0}.qt{font-size:21px;font-weight:700;margin:0 0 12px}
+.em{font:700 27px/1.2 "Gowun Dodum","Segoe UI Emoji",sans-serif}.sh{width:36px;height:36px;display:block}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tl>span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:50px;min-height:50px;padding:4px;border-radius:12px;background:#f4f8fb;border:2px solid var(--line)}.tl .q,.bd .q{background:#fff3b8;border-color:#e0b400}.tl .now{background:#fff3b8}.tl small{font-size:15px;font-weight:700;color:var(--sub)}
+.mn{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}.mn .sh{width:32px;height:32px}
+.cm{display:flex;flex-wrap:wrap;gap:12px 8px;margin:14px 0;padding:0;list-style:none;counter-reset:c}.cm li{counter-increment:c;margin:0;min-width:48px;padding:16px 10px 8px;border-radius:12px;background:#dcebff;font-weight:700;font-size:20px;text-align:center;position:relative}.cm li::before{content:counter(c);position:absolute;top:-9px;left:6px;min-width:22px;border-radius:9px;background:#1668c7;color:#fff;font-size:14px;line-height:22px}
+.bd{display:grid;gap:3px;justify-content:start;margin:12px 0;--x:54px}.bd>span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #b9d3e2;border-radius:8px}.bd .dk{background:#2f7fd6}.bd .tr{background:#d9f3df}.bd i{font-style:normal;font-weight:700;font-size:16px;color:var(--sub);display:flex;align-items:center;justify-content:center;padding:0 6px}.bd .em{font-size:clamp(17px,6vw,29px)}
+.tb{width:auto;min-width:240px;margin:8px 0}.tb td{font-size:18px}.tb .em{font-size:19px;font-weight:400}.tb td:first-child .em{font-weight:700}.tb .sh{margin:0 auto}
+.bl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.bl span{width:44px;height:44px;border-radius:50%;background:#dfe7ec;border:3px solid #8aa0ae;display:flex;align-items:center;justify-content:center}.bl .on{background:#ffd84d;border-color:#b98600;box-shadow:0 0 0 4px #fff0a8}.bl small{font-weight:700;font-size:17px}
+#op .bl{margin:4px;gap:9px}#op .bl span{width:28px;height:28px}
+.px{display:block;max-width:100%;height:auto}.nt{display:block;width:100%;height:auto;margin:6px 0}
+.pl{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0;padding:0 14px 8px;border-bottom:6px solid #8aa0ae}.pl span{border:2.5px solid #1c2b3a;border-radius:10px;font-weight:700;text-align:center;line-height:32px}
+.two2{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}.two2 p{margin:0;font-weight:700}
+.an{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.an label{margin:0;font-weight:700}.ip{display:flex;align-items:center;gap:8px}.an input{width:130px;font-size:24px;font-weight:700}
+#op{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#op .btn{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;min-height:58px;font:700 19px/1.4 "Gowun Dodum","Malgun Gothic",sans-serif}#op i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:#fff;text-align:center;line-height:30px;font-size:17px}#op .btn>span{flex:1}
+#op .ok{background:#bfe6cb;color:var(--ink)}#op .x{background:var(--ccwbg);color:#a32c10}
+#fb{margin:14px 0 6px;padding:10px 16px;border-radius:14px;background:#f4f8fb}#fb.ok{background:#e3f5e8;font-weight:700}#fb.x{background:#fff0ea}
+.btn.h{background:#ffe07a}.btn.s{background:#a9e2ba}.btn.s:hover{background:#8fd6a4}
+#hint,#sol{border-radius:16px;padding:16px 20px;margin:10px 0}#hint{background:#fff7d6}#sol{background:#e3f5e8}#hint p:last-child,#sol p:last-child{margin:0}.rt{font-size:21px}
+.mv{border-top:2px solid var(--line);padding-top:14px;margin:18px 0 0}
+[hidden]{display:none!important}
+@media(min-width:1000px){.wrap{max-width:1240px}.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px}}
+#card{font-size:18px}#card ul{margin:0 0 12px;padding-left:22px}#card ol{margin:0 0 12px;padding-left:26px}#card h3{margin:16px 0 4px}
+#tl2{display:block;font:21px/1.4 Jua,"Malgun Gothic",sans-serif;margin:14px 0 6px}
+.ed{display:grid;grid-template-columns:46px minmax(0,1fr);border:2px solid #8db8e8;border-radius:14px;overflow:hidden;background:#fff}.ed:focus-within{border-color:var(--cw);box-shadow:0 0 0 3px var(--cwbg)}
+.ed pre,.ed textarea{margin:0;padding:12px 0;border:0;border-radius:0;font:16px/24px Consolas,"D2Coding",monospace;tab-size:4}
+#ln{height:0;min-height:100%;width:46px;padding-right:10px;text-align:right;background:#eef4f8;color:var(--sub);overflow:hidden;white-space:pre}#ln b{display:inline-block;width:46px;margin:0 -10px 0 0;padding-right:10px;background:#ffb9a3;color:#7a1c05}
+#ta{width:100%;height:min(560px,70vh);padding-left:12px;resize:vertical;white-space:pre;overflow:auto;outline:0;background:#fff;color:var(--ink);max-width:none}
+#eh{margin:6px 0 0;font-size:15px;color:var(--sub)}
+#fb h3{margin:0 0 4px}#fb p{margin:4px 0}#fb pre,.exb pre{margin:4px 0;padding:10px 14px;border-radius:10px;background:#fff;color:var(--ink);font:16px/1.5 Consolas,"D2Coding","Malgun Gothic",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.tc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;padding:0!important;list-style:none}.tc li{margin:0;padding:2px 12px;border-radius:99px;font-size:16px;font-weight:700;background:#bfe6cb}.tc .n{background:#ffd0bf}
+.exb{background:#f4f8fb;border-radius:14px;padding:12px 16px;margin:0 0 10px}.exb pre{border:1px solid var(--line)}.exb p{margin:6px 0 0}
+#sol pre{margin:6px 0 12px;padding:14px;border-radius:12px;background:#fff;color:var(--ink);font:16px/1.5 Consolas,"D2Coding",monospace;overflow-x:auto;white-space:pre}#sol mark{background:#ffe07a;color:inherit;border-radius:4px;padding:1px 3px}
+.nums .see{background:#e3d6ff}.nums .no{background:#ffc3b0}
+#res{scroll-margin-top:14px}#rh{outline:0}.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 34px;align-items:center;margin-bottom:14px}
+#rs1{font:clamp(54px,9vw,84px)/1.1 Jua,"Malgun Gothic",sans-serif;color:var(--cw)}#rs2{display:inline-block;font-size:24px;margin-right:6px;padding:3px 20px;border-radius:99px;font-weight:700}#rs2.ok{background:#bfe6cb}#rs2.no{background:#ffc3b0}#rs3{margin:8px 0 0;color:var(--sub)}
+#rk{margin:0;padding:0;list-style:none}#rk li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin:0 0 12px}#rk i{flex:0 0 100%;height:12px;border-radius:9px;background:#e3edf3;overflow:hidden}#rk u{display:block;height:100%;border-radius:9px;background:var(--cw)}
+#rs4{background:#fff3b8;border-radius:14px;padding:10px 18px;font-weight:700}
+.rtb{width:100%;border-collapse:collapse;margin:0 0 16px}.rtb th,.rtb td{border:0;border-top:2px solid var(--line);padding:8px 6px;text-align:center;background:none}.rtb th{border-top:0;color:var(--sub);font-size:16px}.rtb th:nth-child(2),.rtb td:nth-child(2){text-align:left}
+.rtb button{border:0;background:none;padding:6px 0;margin-right:10px;font:inherit;white-space:normal;color:#0b5cad;text-decoration:underline;text-align:left;cursor:pointer}.rtb small{color:var(--sub);font-size:15px}
+.rtb,.rtb th,.rtb td{min-width:0}@media(max-width:600px){.rtb .tr{display:none}.rtb small{display:block}.rtb th,.rtb td{padding:8px 3px}}.mk{display:inline-block;padding:2px 10px;border-radius:99px;background:#e8eff4;font-weight:700;white-space:nowrap}.mk.ok{background:#bfe6cb}.mk.no{background:#ffc3b0}.mk.see{background:#e3d6ff}
+.sv{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.sv label{margin:0;font-weight:700}.sv input{display:block;width:220px;max-width:100%;font-size:19px}#sm{margin:8px 0 0}#sm:empty{display:none}
+.done #tm{display:none}
+.io{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=f149c360">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=f149c360">C언어</a><a href="../cpp/?v=f149c360">C++언어</a><a href="../python/?v=f149c360">파이썬</a><a href="../pgzero/?v=f149c360">파이게임 제로</a><a href="../javascript/?v=f149c360">자바스크립트</a><a href="../jsgame/?v=f149c360">자바스크립트 게임</a><a href="../data/?v=f149c360">자료구조</a><a href="../stl/?v=f149c360">STL</a><a href="../method/?v=f149c360">알고리즘</a><a href="../contest/?v=f149c360">대회준비반</a><a href="../math/?v=f149c360">이산수학</a><a href="../think/?v=f149c360">컴퓨터 사고력</a><a href="../cospro3/?v=f149c360">COS Pro 3급(C++)</a><a href="../cospro/?v=f149c360">COS Pro 2급(C++)</a><a href="../cospro3py/?v=f149c360">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=f149c360" aria-current="true">COS Pro 2급(파이썬)</a><a href="../algo/?v=f149c360">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="COS Pro 2급(파이썬) 메뉴"><a href="../cos2pycheck1/?v=f149c360" class=ck>모의고사 1회</a><a href="../cos2pycheck2/?v=f149c360" class=ck>모의고사 2회</a><a href="../cos2pycheck3/?v=f149c360" class=ck aria-current="true">모의고사 3회</a><a href="../cos2pycheck4/?v=f149c360" class=ck>모의고사 4회</a><a href="../cos2pycheck5/?v=f149c360" class=ck>모의고사 5회</a><a href="../cos2pycheck6/?v=f149c360" class=ck>모의고사 6회</a><a href="../cos2pycheck7/?v=f149c360" class=ck>모의고사 7회</a><a href="../cos2pycheck8/?v=f149c360" class=ck>모의고사 8회</a><a href="../cos2pycheck9/?v=f149c360" class=ck>모의고사 9회</a><a href="../cos2pycheck10/?v=f149c360" class=ck>모의고사 10회</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">COS Pro 2급(파이썬) 모의고사 3회</h1>
+<p style="margin:12px 0 18px"><b>시작하기</b>를 누르면 50분을 재요. 코드를 고치고 <b>실행하기</b>로 예제를 확인한 다음, <b>제출하고 채점하기</b>를 눌러요. 다 풀면 <b>시험 끝내기</b>를 눌러 결과표를 봐요. 한 문제에 100점이고 600점부터 합격이에요.</p>
+<style>
+#tm{position:sticky;top:0;z-index:5;margin:0 0 18px;padding:10px 18px;border-radius:0 0 18px 18px;background:#fff3b8;box-shadow:0 3px 10px #2a5a7a26}
+#tm .r{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#tm .r b{font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}#tm .r .btn{padding:8px 18px}
+#tm .g{height:8px;margin-top:8px;border-radius:9px;background:#fff;overflow:hidden}#tm .g i{display:block;height:100%;border-radius:9px;background:var(--cw)}
+#tm p{margin:6px 0 0}#tm p:empty{display:none}#tm.hurry{background:#ffe0d3}#tm.fin{background:#d6f2df}
+@media(max-width:480px){#tm{padding:8px 14px}#tm .r{gap:6px 10px}#tm .r b{font-size:26px}#tm .r .btn{padding:6px 14px}}
+</style>
+<div id="tm"><div class="r"><span id="tl">시험 시간</span><b id="tt" role="timer">50:00</b><button class="btn" id="tg1">시작하기</button><button class="btn b" id="tr">다시 50분</button></div><div class="g"><i id="tb"></i></div><p id="ts" aria-live="polite"></p></div>
+
+<section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
+<div class="key"><span><i style="background:#bfe6cb"></i>맞힌 문제</span><span><i style="background:#e3d6ff"></i>정답을 본 문제(점수 없음)</span><span><i style="background:#ffc3b0"></i>틀린 문제</span><span><i style="background:#eef4f8"></i>아직 안 푼 문제</span></div>
+<div class="btns" style="margin-bottom:0"><button class="btn" id="fin">시험 끝내기</button><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
+<section id="res" hidden><h2 id="rh" tabindex="-1">모의고사 결과표</h2><div class="rs"><div><b>총점</b><div id="rs1"></div><span id="rs2"></span> <span id="rs5"></span><p id="rs3"></p></div><ul id="rk" aria-label="유형별 결과"></ul></div>
+<p id="rs4"></p><table class="rtb"><thead><tr><th>번호</th><th>문제</th><th>결과</th><th>점수</th><th class="tr">제출</th></tr></thead><tbody id="rt1"></tbody></table>
+<div class="sv"><label>이름<input id="who" maxlength="20" autocomplete="off"></label><button class="btn" id="sv">결과표 저장하기</button></div><p id="sm" role="status"></p>
+<p style="margin:12px 0 0;color:var(--sub)">문제 이름을 누르면 그 문제로 가서 풀이를 볼 수 있어요. 끝낸 뒤에 더 푼 것은 결과표에 들어가지 않아요. 이름은 저장하는 그림에만 들어가요.</p></section>
+<section id="card"><div class="cols"><div><span class="tag" id="tg"></span><h2 id="nm" tabindex="-1"></h2><div id="st"></div>
+<h3>매개변수</h3><ul id="pa"></ul><h3>return 값</h3><p id="rt"></p><h3>예제</h3><div id="ex"></div></div>
+<div><label for="ta" id="tl2">코드</label><div class="ed"><pre id="ln" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="eh"></textarea></div>
+<p id="eh">Tab을 누르면 네 칸 들어가요. 코드 칸에서 나가려면 Esc를 누른 다음 Tab을 눌러요.</p>
+<div class="btns"><button class="btn b" id="run">실행하기</button><button class="btn" id="go">제출하고 채점하기</button><button class="btn b" id="rs">처음 코드로</button></div>
+<div id="fb" aria-live="polite"></div></div></div>
+<div class="btns hs"><button class="btn h" id="hb" aria-expanded="false" aria-controls="hint">힌트 보기</button><button class="btn s" id="sb" aria-expanded="false" aria-controls="sol">정답 보기</button></div>
+<div id="hint" hidden></div><div id="sol" hidden></div>
+<div class="btns mv"><button class="btn b" id="pv">이전 문제</button><button class="btn" id="nx">다음 문제</button><button class="btn" id="fin2" hidden>시험 끝내기</button></div></section>
+<section><h2>다음에 할 것</h2><div class="btns" style="margin:0"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../cos2pycheck4/?v=f149c360">모의고사 4회 풀기</a></div></section>
+</div>
+<script>
+const Q=[{"n":"물결 글자","k":"w","t":"칸 번호의 짝수와 홀수","q":"문자열 s의 글자를 첫 글자부터 대문자, 소문자, 대문자, 소문자로 번갈아 바꾼 문자열을 return 해요. 이렇게 동작하는 <code>solution<\/code> 함수를 작성해 주세요.","ps":[["s","알파벳으로만 이루어진 문자열. 길이는 1 이상 100 이하예요."]],"lim":"","ret":"대문자와 소문자를 번갈아 쓴 문자열","ex":[["\"banana\"","\"BaNaNa\"","첫 글자부터 대문자, 소문자 차례예요."],["\"OK\"","\"Ok\"","두 번째 글자는 소문자가 돼요."]],"s":"def solution(s):\n    answer = \"\"\n    # 여기에 코드를 작성해 주세요.\n\n    return answer\n","m":"def solution(s):\n    answer = \"\"\n    for i in range(len(s)):\n        if i % 2 == 0:\n            answer += s[i].upper()\n        else:\n            answer += s[i].lower()\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution(\"banana\"))\nprint(\"예제 2의 결과:\", solution(\"OK\"))\n","d":["\"banana\"","\"OK\"","\"a\"","\"ABCDE\"","\"zz\"","\"PyThOn\"","\"hELLO\""],"v":["'BaNaNa'","'Ok'","'A'","'AbCdE'","'Zz'","'PyThOn'","'HeLlO'"],"h":"칸 번호가 짝수이면 대문자, 홀수이면 소문자예요.","w":"<code>upper()<\/code>는 대문자로, <code>lower()<\/code>는 소문자로 바꿔요. 원래 글자가 무엇이든 정해진 모양이 돼요."},{"n":"카드 대결","k":"w","t":"두 리스트 비교","q":"두 사람이 카드를 한 장씩 차례로 내요. 더 큰 수를 낸 사람이 두 카드에 적힌 수의 합만큼 점수를 얻어요. 수가 같으면 아무도 점수를 얻지 않아요. 두 사람의 점수를 담은 리스트를 return 해요. 이렇게 동작하는 <code>solution<\/code> 함수를 작성해 주세요.","ps":[["a","첫 번째 사람이 낸 카드. 길이는 1 이상 50 이하이고, 원소는 1 이상 10 이하인 정수예요."],["b","두 번째 사람이 낸 카드. 길이는 a와 같고, 원소는 1 이상 10 이하인 정수예요."]],"lim":"","ret":"[첫 번째 사람의 점수, 두 번째 사람의 점수]","ex":[["[5, 3, 7], [2, 9, 7]","[7, 12]","첫 판은 5 + 2, 둘째 판은 3 + 9예요. 셋째 판은 비겼어요."]],"s":"def solution(a, b):\n    answer = []\n    # 여기에 코드를 작성해 주세요.\n\n    return answer\n","m":"def solution(a, b):\n    answer = [0, 0]\n    for i in range(len(a)):\n        if a[i] &gt; b[i]:\n            answer[0] += a[i] + b[i]\n        elif a[i] &lt; b[i]:\n            answer[1] += a[i] + b[i]\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution([5, 3, 7], [2, 9, 7]))\n","d":["[5, 3, 7], [2, 9, 7]","[1], [1]","[10], [1]","[1, 2, 3], [3, 2, 1]","[4, 4, 4], [5, 5, 5]"],"v":["[7, 12]","[0, 0]","[11, 0]","[4, 4]","[0, 27]"],"h":"같은 번호의 칸끼리 비교하고, 이긴 사람의 칸에 합을 더해요.","w":"비겼을 때는 아무 일도 하지 않으니까 <code>else<\/code>가 필요 없어요."},{"n":"소수 두 개로 나누기","k":"b","t":"함수 조립","q":"수 n을 소수 두 개의 합으로 나타내는 방법이 몇 가지인지 구해요. 3 + 7과 7 + 3은 같은 방법이에요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>작은 쪽의 수 p를 2부터 n의 절반까지 차례로 정해요.<\/li><li>p와 n - p가 모두 소수이면 한 가지를 세요.<\/li><\/ol>\n프로그램이 올바르게 동작하도록 빈칸을 채워 주세요.","ps":[["n","4 이상 500 이하인 정수예요."]],"lim":"","ret":"소수 두 개의 합으로 나타내는 방법의 수","ex":[["10","2","3 + 7과 5 + 5예요."],["11","0","2 + 9에서 9는 소수가 아니에요."]],"s":"def func_a(x):\n    for i in range(2, x):\n        if x % i == 0:\n            return False\n    return True\n\ndef func_b(x, y):\n    return x and y\n\ndef func_c(n):\n    return n // 2\n\ndef solution(n):\n    answer = 0\n    for p in range(2, func_@@@(@@@) + 1):\n        if func_@@@(func_@@@(@@@), func_@@@(@@@)):\n            answer += 1\n    return answer\n","m":"def func_a(x):\n    for i in range(2, x):\n        if x % i == 0:\n            return False\n    return True\n\ndef func_b(x, y):\n    return x and y\n\ndef func_c(n):\n    return n // 2\n\ndef solution(n):\n    answer = 0\n    for p in range(2, func_<mark>c<\/mark>(<mark>n<\/mark>) + 1):\n        if func_<mark>b<\/mark>(func_<mark>a<\/mark>(<mark>p<\/mark>), func_<mark>a<\/mark>(<mark>n - p<\/mark>)):\n            answer += 1\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution(10))\nprint(\"예제 2의 결과:\", solution(11))\n","d":["10","11","4","5","22","100","499"],"v":["2","0","1","1","3","6","0"],"h":"소수인지 알아보는 함수를 p와 나머지 수에 각각 써요.","w":"func_a는 소수인지, func_b는 둘 다 참인지, func_c는 절반을 알려 줘요.|p를 절반까지만 보면 같은 방법을 두 번 세지 않아요."},{"n":"긴 단어 짧은 단어","k":"b","t":"함수 조립","q":"단어 리스트에서 가장 짧은 단어와 가장 긴 단어를 찾아 짧은 것부터 이어 붙여요. 길이가 같으면 먼저 나온 단어를 골라요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>가장 짧은 단어를 찾아요.<\/li><li>가장 긴 단어를 찾아요.<\/li><li>두 단어를 이어요.<\/li><\/ol>\n프로그램이 올바르게 동작하도록 빈칸을 채워 주세요.","ps":[["words","단어가 든 리스트. 길이는 1 이상 50 이하이고, 단어는 알파벳 소문자로만 이루어져요."]],"lim":"","ret":"가장 짧은 단어와 가장 긴 단어를 이은 문자열","ex":[["[\"apple\", \"fig\", \"banana\"]","\"figbanana\"","fig가 가장 짧고 banana가 가장 길어요."]],"s":"def func_a(first, second):\n    return first + second\n\ndef func_b(words):\n    result = words[0]\n    for w in words:\n        if len(w) > len(result):\n            result = w\n    return result\n\ndef func_c(words):\n    result = words[0]\n    for w in words:\n        if len(w) < len(result):\n            result = w\n    return result\n\ndef solution(words):\n    short = func_@@@(@@@)\n    long = func_@@@(@@@)\n    answer = func_@@@(@@@)\n    return answer\n","m":"def func_a(first, second):\n    return first + second\n\ndef func_b(words):\n    result = words[0]\n    for w in words:\n        if len(w) &gt; len(result):\n            result = w\n    return result\n\ndef func_c(words):\n    result = words[0]\n    for w in words:\n        if len(w) &lt; len(result):\n            result = w\n    return result\n\ndef solution(words):\n    short = func_<mark>c<\/mark>(<mark>words<\/mark>)\n    long = func_<mark>b<\/mark>(<mark>words<\/mark>)\n    answer = func_<mark>a<\/mark>(<mark>short, long<\/mark>)\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution([\"apple\", \"fig\", \"banana\"]))\n","d":["[\"apple\", \"fig\", \"banana\"]","[\"a\"]","[\"ab\", \"cd\"]","[\"one\", \"three\", \"seven\", \"two\"]","[\"x\", \"yy\", \"zzz\", \"w\"]"],"v":["'figbanana'","'aa'","'abab'","'onethree'","'xzzz'"],"h":"func_b와 func_c는 비교 기호만 달라요.","w":"<code>&gt;<\/code>로 비교하는 func_b는 가장 긴 단어를, <code>&lt;<\/code>로 비교하는 func_c는 가장 짧은 단어를 찾아요.|짧은 단어가 앞에 오도록 넣는 차례도 중요해요."},{"n":"두 등대가 함께 켜질 때","k":"b","t":"최소공배수","q":"한 등대는 a초마다, 다른 등대는 b초마다 불을 켜요. 지금 두 등대가 함께 켜졌어요. 다음에 다시 함께 켜지는 것은 몇 초 뒤인지 구해요. 프로그램이 올바르게 동작하도록 빈칸을 채워 주세요.","ps":[["a","1 이상 200 이하인 정수예요."],["b","1 이상 200 이하인 정수예요."]],"lim":"","ret":"다시 함께 켜질 때까지 걸리는 시간(초)","ex":[["4, 6","12","12는 4의 배수이면서 6의 배수인 가장 작은 수예요."]],"s":"def solution(a, b):\n    answer = @@@\n    while @@@:\n        @@@\n    return answer\n","m":"def solution(a, b):\n    answer = <mark>a<\/mark>\n    while <mark>answer % b != 0<\/mark>:\n        <mark>answer += a<\/mark>\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution(4, 6))\n","d":["4, 6","1, 1","5, 7","10, 5","200, 199","12, 18"],"v":["12","1","35","10","39800","36"],"h":"a의 배수를 작은 것부터 보면서 b로 나누어떨어지는지 확인해요.","w":"answer는 언제나 a의 배수예요. b로 나누어떨어지지 않는 동안 a를 더해요."},{"n":"표 눕히기","k":"b","t":"가로줄과 세로줄 바꾸기","q":"수가 적힌 표의 가로줄을 세로줄로 바꾼 새 표를 만들어요. 원래 표의 i번 가로줄은 새 표의 i번 세로줄이 돼요. 프로그램이 올바르게 동작하도록 빈칸을 채워 주세요.","ps":[["table","2차원 리스트. 가로줄과 세로줄의 수는 1 이상 10 이하이고, 원소는 0 이상 100 이하인 정수예요."]],"lim":"","ret":"가로줄과 세로줄을 바꾼 2차원 리스트","ex":[["[[1, 2, 3], [4, 5, 6]]","[[1, 4], [2, 5], [3, 6]]","가로줄 1 2 3이 세로줄이 되었어요."]],"s":"def solution(table):\n    answer = []\n    for j in range(@@@):\n        row = []\n        for i in range(@@@):\n            row.append(@@@)\n        answer.append(@@@)\n    return answer\n","m":"def solution(table):\n    answer = []\n    for j in range(<mark>len(table[0])<\/mark>):\n        row = []\n        for i in range(<mark>len(table)<\/mark>):\n            row.append(<mark>table[i][j]<\/mark>)\n        answer.append(<mark>row<\/mark>)\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution([[1, 2, 3], [4, 5, 6]]))\n","d":["[[1, 2, 3], [4, 5, 6]]","[[7]]","[[1, 2]]","[[1], [2], [3]]","[[1, 2], [3, 4]]"],"v":["[[1, 4], [2, 5], [3, 6]]","[[7]]","[[1], [2]]","[[1, 2, 3]]","[[1, 3], [2, 4]]"],"h":"새 표의 가로줄 수는 원래 표의 세로줄 수와 같아요.","w":"<code>len(table[0])<\/code>은 세로줄의 수, <code>len(table)<\/code>은 가로줄의 수예요. 세로줄 하나를 모아 새 가로줄로 넣어요."},{"n":"1부터 n까지의 곱","k":"f","t":"반복 범위 고치기","q":"1부터 n까지의 수를 모두 곱하는 코드를 작성했어요. 그런데 n이 곱해지지 않아요. <b>한 줄만<\/b> 고쳐서 코드가 바르게 동작하도록 해 주세요.","ps":[["n","1 이상 15 이하인 정수예요."]],"lim":"","ret":"1부터 n까지 모두 곱한 값","ex":[["5","120","1 × 2 × 3 × 4 × 5 = 120이에요."]],"s":"def solution(n):\n    answer = 1\n    for i in range(1, n):\n        answer *= i\n    return answer\n","m":"def solution(n):\n    answer = 1\n    <mark>for i in range(1, n + 1):<\/mark>\n        answer *= i\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution(5))\n","d":["5","1","2","3","10","15"],"v":["120","1","2","6","3628800","1307674368000"],"h":"<code>range(1, 5)<\/code>에는 어떤 수가 들어 있을까요?","w":"range의 끝 수는 들어가지 않아요. n까지 곱하려면 <code>n + 1<\/code>이라고 써야 해요."},{"n":"글자 출석부","k":"f","t":"딕셔너리로 세기","q":"문자열에서 글자마다 몇 번 나오는지 딕셔너리로 세는 코드를 작성했어요. 그런데 모든 글자의 수가 1로 나와요. <b>한 줄만<\/b> 고쳐서 코드가 바르게 동작하도록 해 주세요.","ps":[["s","알파벳 소문자로만 이루어진 문자열. 길이는 1 이상 100 이하예요."]],"lim":"","ret":"글자가 키이고 나온 횟수가 값인 딕셔너리","ex":[["\"noon\"","{\"n\": 2, \"o\": 2}","n과 o가 두 번씩 나와요."]],"s":"def solution(s):\n    answer = {}\n    for c in s:\n        if c not in answer:\n            answer[c] = 0\n        answer[c] = 1\n    return answer\n","m":"def solution(s):\n    answer = {}\n    for c in s:\n        if c not in answer:\n            answer[c] = 0\n        <mark>answer[c] += 1<\/mark>\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution(\"noon\"))\n","d":["\"noon\"","\"aa\"","\"abca\"","\"zzzzz\"","\"mississippi\""],"v":["{'n': 2, 'o': 2}","{'a': 2}","{'a': 2, 'b': 1, 'c': 1}","{'z': 5}","{'m': 1, 'i': 4, 's': 4, 'p': 2}"],"h":"이미 나온 글자가 또 나오면 값이 어떻게 되어야 할까요?","w":"<code>= 1<\/code>은 언제나 1로 바꿔 버려요. <code>+= 1<\/code>로 지금 값에 1을 더해야 해요."},{"n":"두 번째로 큰 수","k":"f","t":"칸 번호 고치기","q":"서로 다른 수 가운데 두 번째로 큰 수를 구하는 코드를 작성했어요. 같은 수가 여러 번 나오면 하나로 봐요. 그런데 두 번째로 작은 수가 나와요. <b>한 줄만<\/b> 고쳐서 코드가 바르게 동작하도록 해 주세요.","ps":[["arr","길이는 2 이상 100 이하이고, 원소는 1 이상 1000 이하인 정수예요. 서로 다른 수가 두 개는 꼭 있어요."]],"lim":"","ret":"두 번째로 큰 수","ex":[["[5, 9, 9, 3, 7]","7","9가 가장 크고 다음은 7이에요."]],"s":"def solution(arr):\n    nums = sorted(set(arr))\n    answer = nums[1]\n    return answer\n","m":"def solution(arr):\n    nums = sorted(set(arr))\n    <mark>answer = nums[-2]<\/mark>\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution([5, 9, 9, 3, 7]))\n","d":["[5, 9, 9, 3, 7]","[1, 2, 3, 4]","[10, 10, 1]","[8, 6, 4, 2]","[100, 99, 1, 99, 100]","[3, 1, 2, 5]"],"v":["7","3","1","6","99","3"],"h":"정렬하면 큰 수가 뒤에 있어요. 뒤에서 두 번째 칸의 번호는 몇일까요?","w":"작은 것부터 정렬되어 있으니 뒤에서 두 번째인 <code>nums[-2]<\/code>를 골라야 해요."},{"n":"기온이 계속 오른 날","k":"f","t":"다시 세는 값 고치기","q":"기온이 전날보다 오른 날이 가장 길게 며칠 이어졌는지 구하는 코드를 작성했어요. 그런데 한 번 떨어진 다음부터 하루씩 많게 나와요. <b>한 줄만<\/b> 고쳐서 코드가 바르게 동작하도록 해 주세요.","ps":[["temps","날마다의 기온. 길이는 2 이상 100 이하이고, 원소는 -50 이상 50 이하인 정수예요."]],"lim":"","ret":"기온이 오른 날이 가장 길게 이어진 날의 수","ex":[["[1, 3, 2, 4, 6, 5]","2","2에서 4로, 4에서 6으로 이틀 이어서 올랐어요."]],"s":"def solution(temps):\n    answer = 0\n    count = 0\n    for i in range(1, len(temps)):\n        if temps[i] > temps[i - 1]:\n            count += 1\n            answer = max(answer, count)\n        else:\n            count = 1\n    return answer\n","m":"def solution(temps):\n    answer = 0\n    count = 0\n    for i in range(1, len(temps)):\n        if temps[i] &gt; temps[i - 1]:\n            count += 1\n            answer = max(answer, count)\n        else:\n            <mark>count = 0<\/mark>\n    return answer\n","main":"\n# 예제를 실행해 보는 코드예요. 고쳐도 채점에는 상관없어요.\nprint(\"예제 1의 결과:\", solution([1, 3, 2, 4, 6, 5]))\n","d":["[1, 3, 2, 4, 6, 5]","[5, 4, 3]","[1, 2]","[2, 1, 2]","[1, 2, 3, 4]","[3, 3, 4, 4, 5]"],"v":["2","0","1","1","3","1"],"h":"기온이 오르지 않은 날에는 이어진 날의 수가 얼마여야 할까요?","w":"오르지 않았으면 이어진 날이 하나도 없는 거예요. 1이 아니라 0으로 되돌려야 해요."}];
+const $=i=>document.getElementById(i),KEY='cos2pycheck3',KIND={"w":"함수 작성","b":"빈칸 채우기","f":"한 줄 고치기"},IO=false,PY=true; // IO는 3급. main 함수까지 쓰고, 입력을 받아 출력해요. PY는 파이썬
+const HEAD="";
+// S는 푼 기록(1은 맞힘, 2는 정답을 봄), C는 쓰던 코드. 새로고침해도 남고, 창을 닫으면 지워져요
+// F는 틀린 적이 있는지, N은 제출한 횟수
+let S=[],C=[],F=[],N=[],k=0,busy=0;try{S=JSON.parse(sessionStorage.getItem(KEY))||[];[F,N]=JSON.parse(sessionStorage.getItem(KEY+'-try'))||[[],[]];C=JSON.parse(sessionStorage.getItem(KEY+'-code'))||[]}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S));sessionStorage.setItem(KEY+'-code',JSON.stringify(C));sessionStorage.setItem(KEY+'-try',JSON.stringify([F,N]))}catch(e){}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),tick=s=>esc(s).replace(/`(.*?)`/g,'<code>$1</code>'),first=q=>HEAD+q.s+q.main;
+const state=i=>S[i]===1?'ok':S[i]===2?'see':F[i]?'no':'',SAY={ok:'맞힘',see:'정답을 봄',no:'틀림','':'안 풂'};
+function board0(){const n=S.filter(x=>x===1).length*100;$('sc').textContent=n===1000?'1000점! 모든 문제를 맞혔어요. 정말 대단해요!':n>=600?`${n}점 / 1000점 · 합격 점수예요!`:`${n}점 / 1000점 · 합격까지 ${600-n}점 남았어요.`;
+ $('left').hidden=Q.every((_,i)=>S[i]);
+ [...$('ns').children].forEach((b,i)=>{b.className=state(i);b.setAttribute('aria-label',`${i+1}번 ${SAY[state(i)]}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+const say=(c,h)=>{$('fb').className=c;$('fb').innerHTML=h},open=(b,p,on,t)=>{$(p).hidden=!on;$(b).setAttribute('aria-expanded',on);$(b).textContent=t+(on?' 닫기':' 보기')};
+const hint=on=>open('hb','hint',on,'힌트'),sol=on=>open('sb','sol',on,'정답');
+let bad=0;function lines(){const n=$('ta').value.split('\n').length;$('ln').innerHTML=Array.from({length:n},(_,i)=>i+1===bad?`<b>${i+1}</b>`:i+1).join('\n')+'\n\n';$('ln').scrollTop=$('ta').scrollTop}
+const put=t=>{$('ta').value=t;bad=0;lines()};
+function show(i,move){k=i;busy++;const q=Q[i];$('run').disabled=$('go').disabled=false;board0();$('tg').textContent=`${i+1}번 · ${KIND[q.k]} · ${q.t} · 100점`;$('nm').textContent=q.n;$('st').innerHTML=q.q.split('\n').map(t=>`<div>${t}</div>`).join('');
+ $('pa').innerHTML=IO?q.ps.map(t=>`<li>${esc(t)}</li>`).join(''):q.ps.map(([n,d])=>`<li><code>${n}</code>: ${esc(d)}</li>`).join('')+(q.lim?`<li>${esc(q.lim)}</li>`:'');$('rt').textContent=q.ret;
+ $('ex').innerHTML=q.ex.map(([a,r,w],j)=>`<div class="exb"><b>예제 ${j+1}</b>${IO?`<div class="io"><div>입력<pre>${esc(a)}</pre></div><div>출력<pre>${esc(r)}</pre></div></div>`:`<pre>${esc(a)}\nreturn ${esc(r)}</pre>`}<p>${esc(w)}</p></div>`).join('');
+ $('hint').innerHTML=`<h3>힌트</h3><p>${q.h}</p>`;$('sol').innerHTML=`<h3>정답 코드</h3><pre tabindex="0" aria-label="정답 코드">${q.m}</pre><h3>풀이</h3>${q.w.split('|').map(t=>`<p>${t}</p>`).join('')}`;
+ put(C[i]||first(q));$('ta').scrollTop=$('ta').scrollLeft=0;hint(false);sol(false);
+ say('',S[i]===1?'맞힌 문제예요. 다시 풀어 봐도 돼요.':S[i]===2?'정답을 본 문제라서 맞혀도 점수는 없어요. 그래도 스스로 다시 풀어 봐요.':q.k==='b'?'코드에서 <code>@@@</code>를 모두 찾아 지우고, 그 자리에 알맞은 코드를 써요. 다른 곳은 고치지 않아요.':q.k==='f'?'solution 함수에서 잘못된 <b>한 줄만</b> 찾아 고쳐요. 줄을 더하거나 지우지 않아요.':IO&&PY?'프로그램을 처음부터 써요. <code>input()</code>으로 입력받고 <code>print()</code>로 답만 출력해요. <code>input("입력하세요")</code>처럼 괄호 안에 글을 넣으면 그 글도 출력되어 틀려요.':IO?'<code>main</code> 함수 안쪽을 완성해요. <code>cin</code>으로 입력받고 <code>cout</code>으로 답만 출력해요. "입력하세요" 같은 말을 출력하면 틀려요.':'solution 함수 안쪽을 완성해요. 함수의 이름과 매개변수는 바꾸지 않아요.');
+ $('pv').disabled=!i;$('nx').hidden=i===Q.length-1;$('fin2').hidden=i<Q.length-1;if(move){$('card').scrollIntoView({block:'start'});$('nm').focus({preventScroll:true})}}
+// 파이썬 실행기: 켜는 데 시간이 걸려서 페이지를 열 때 미리 켜요. 실행은 3초(py.js 안에서 재요), 대답이 없으면 8초에 멈추고 새로 켜요
+let P=null;const boot=()=>P=P||new Promise(ok=>{const w=new Worker('../cospro/py.js?v=f149c360'),no=()=>{w.terminate();P=null;ok(null)};w.onerror=e=>{e.preventDefault();no()};w.onmessage=({data:d})=>d.ready?ok(w):no();w.postMessage({init:['https://cdn.jsdelivr.net/pyodide/v0.26.4/full/',new URL('/classroom-ai-tools/pyodide/v0.26.4/',location.href).href]})});
+const pyexec=async code=>{const w=await boot();if(!w)return{st:'dead',o:''};return new Promise(ok=>{const end=r=>{clearTimeout(t);w.onmessage=w.onerror=null;if(r.st==='dead'||r.kill){w.terminate();P=null;boot()}ok(r)},t=setTimeout(()=>end({st:'slow',o:'',kill:1}),8000);w.onmessage=e=>end(e.data);w.onerror=e=>{e.preventDefault();end({st:'dead',o:''})};w.postMessage(typeof code==='string'?{c:code,i:null}:code)})};
+if(PY)boot();
+// C++ 실행기: 4초 안에 끝나지 않으면 멈추고 새로 켜요
+let W=null;const exec=code=>PY?pyexec(code):new Promise(ok=>{W=W||new Worker('../cospro/engine.js?v=f149c360');const end=r=>{clearTimeout(t);if(!r.o&&r.st==='slow'||r.st==='dead'){W.terminate();W=null}ok(r)},t=setTimeout(()=>end({st:'slow'}),4000);W.onmessage=e=>end(e.data);W.onerror=e=>{e.preventDefault();end({st:'dead'})};W.postMessage(code)});
+function trouble(r){if(r.line){bad=r.line;lines()}const at=r.line?`<b>${r.line}번째 줄</b> `:'';
+ if(PY&&r.st==='input')return IO?'<p><code>input()</code>을 주어진 입력의 줄 수보다 많이 썼어요. 한 줄에 여러 값이 있으면 <code>input().split()</code>으로 나누어요.</p>':'<p><code>input()</code>은 쓰지 않아요. 필요한 값은 매개변수로 들어와요.</p>';
+ if(r.st==='slow')return `<p>${PY?3:4}초가 지나도 끝나지 않아서 멈췄어요. 반복문이 끝나는 조건을 살펴보세요.</p>`;if(r.st==='long')return '<p>출력이 너무 많아서 멈췄어요. 반복문이 끝나는 조건을 살펴보세요.</p>';
+ if(r.st==='input')return '<p><code>cin</code>은 쓰지 않아요. 필요한 값은 매개변수로 들어와요.</p>';if(r.st==='dead')return '<p>실행기를 켜지 못했어요. 인터넷 연결을 확인하고 다시 눌러 보세요.</p>';
+ if(r.ph==='unsup')return `<p>${at}이 코드는 이 사이트의 연습용 실행기가 읽지 못해요. 틀렸다는 뜻은 아니에요. 다른 방법으로 써 보거나 Dev-C++에서 실행해 보세요.</p>`;
+ return `<p>${at}${r.html||tick(r.ko||'')}</p>`}
+// 주석과 글자를 건너뛰며 살펴봐요. 주석은 지우되 줄 번호는 그대로 둬요
+const bare=s=>PY?s.replace(/"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|#[^\n]*/g,t=>t[0]==='#'?'':t):s.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,t=>t[0]==='/'?t.replace(/[^\n]/g,' '):t);
+// main 함수를 빼요. 채점할 때는 채점용 main을 대신 붙여요
+// 파이썬은 예제를 실행하는 아래쪽 코드를 빼요. 그 아래에 함수를 더 만들었으면 남겨 둬요
+function notail(s){let on=false,keep=true;return s.split('\n').map(l=>{if(l.startsWith('# 예제를 실행해 보는'))on=true;if(/^\S/.test(l))keep=on?/^(def|class|import|from|@)/.test(l):!/^print\(.*\bsolution\(/.test(l);return keep?l:''}).join('\n')}
+function nomain(s){if(PY)return notail(s);const b=bare(s).replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g,t=>t[0]+' '.repeat(t.length-2)+t[0]),m=/\b(?:int|void)\s+main\s*\(/.exec(b);if(!m)return s;let i=b.indexOf('{',m.index),d=0;if(i<0)return s.slice(0,m.index);for(;i<b.length;i++){if(b[i]==='{')d++;if(b[i]==='}'&&!--d){i++;break}}return s.slice(0,m.index)+s.slice(m.index,i).replace(/[^\n]/g,' ')+s.slice(i)}
+const flat=s=>s.replace(/\s+/g,''),rows=s=>bare(s).split('\n').map(l=>flat(l)&&(PY?/^\s*/.exec(l)[0].replace(/\t/g,'    '):'')+flat(l)).filter(Boolean),all=s=>PY?rows(s).join('\n'):flat(bare(s));
+// 시험의 규칙: 빈칸 문제는 빈칸만, 한 줄 고치기는 한 줄만 바꿨는지 봐요
+function rule(q,code){const mine=IO?code:nomain(code);if(/@@@/.test(mine))return `<p>빈칸 <code>@@@</code>가 ${mine.split('@@@').length-1}개 남아 있어요. 모두 채운 다음 제출해요.</p>`;if(IO){if(!PY&&!/\bmain\s*\(/.test(bare(mine)))return '<p><code>main</code> 함수가 없어요. 지웠는지 확인해 보세요.</p>'}else if(!/\bsolution\s*\(/.test(bare(mine)))return '<p><code>solution</code> 함수가 없어요. 함수의 이름을 바꾸거나 지웠는지 확인해 보세요.</p>';
+ if(q.k==='b'){const re=all(HEAD+q.s).split('@@@').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join(PY?'[^\\n]*?':'[\\s\\S]*?');if(!new RegExp('^'+re+'$').test(all(mine)))return '<p>빈칸이 아닌 곳이 바뀌었어요. 빈칸 자리만 채워야 해요. 어디가 바뀌었는지 모르겠으면 <b>처음 코드로</b>를 눌러 다시 시작해요.</p>'}
+ if(q.k==='f'){const a=rows(HEAD+q.s),b=rows(mine),n=a.filter((x,i)=>x!==b[i]).length;if(a.length!==b.length)return '<p>줄의 수가 달라졌어요. 줄을 더하거나 지우지 말고 한 줄의 내용만 고쳐야 해요.</p>';if(!n)return '<p>아직 고친 곳이 없어요. 잘못된 한 줄을 찾아 고쳐 보세요.</p>';if(n>1)return `<p>${n}줄이 바뀌었어요. 한 줄만 고쳐야 해요.</p>`}
+ return ''}
+const trim=s=>IO?s.replace(/[ \t]+$/gm,'').trim():s.trim();
+const test=(q,code,d)=>IO?{c:code,i:d}:PY?{c:nomain(code),i:null,call:`solution(${d})`,w:q.v[q.d.indexOf(d)]}:nomain(code)+'\nint main() { '+d+' '+q.show+' return 0; }\n';
+const WAIT=PY?'처음 한 번은 파이썬을 준비하느라 조금 걸려요. ':'';async function task(f){const id=++busy;$('run').disabled=$('go').disabled=true;bad=0;lines();try{await f(()=>id!==busy)}finally{if(id===busy)$('run').disabled=$('go').disabled=false}}
+$('run').onclick=()=>task(async gone=>{const code=$('ta').value,n=code.split('@@@').length-1;if(n)return say('x',`<h3>아직 실행할 수 없어요</h3><p>빈칸 <code>@@@</code>가 ${n}개 남아 있어요.</p>`);say('',WAIT+'실행하는 중이에요...');if(IO)return tryio(code,gone);const r=await exec(code);if(gone())return;const o=r.o?`<pre>${esc(r.o.trimEnd())}</pre>`:'';
+ if(r.st==='done')say('',`<h3>실행 결과</h3>${o||'<p>화면에 나온 것이 없어요.</p>'}<p>예제의 return 값과 같은지 견주어 보고 제출해요.</p>`);else say('x','<h3>실행하다가 멈췄어요</h3>'+o+trouble(r))});
+// 3급: 예제의 입력을 하나씩 넣어 보고, 나와야 할 답과 나란히 보여 줘요
+async function tryio(code,gone){let h='',c='';for(const [i,[a,w]] of Q[k].ex.entries()){const r=await exec({c:code,i:a});if(gone())return;const o=r.o.trimEnd(),ok=r.st==='done'&&trim(r.o)===w;
+  if(r.st!=='done')c='x';h+=r.ph==='compile'||r.ph==='unsup'||r.st==='dead'?`<h3>실행하지 못했어요</h3>${trouble(r)}`:`<h3>예제 ${i+1} ${ok?'결과가 같아요':'결과가 달라요'}</h3><div class="io"><div>나와야 할 출력<pre>${esc(w)}</pre></div><div>내 출력<pre class="my">${esc(o||'(없음)')}</pre></div></div>${r.st==='done'?'':trouble(r)}`;if(r.st!=='done')break}
+ say(c,h+(c?'':'<p>예제의 결과가 같으면 제출해요.</p>'))}
+$('go').onclick=()=>task(async gone=>{const q=Q[k],code=$('ta').value,no=rule(q,code);if(no)return say('x','<h3>아직 채점할 수 없어요</h3>'+no);say('',WAIT+'채점하는 중이에요...');const R=[];
+ for(let i=0;i<q.d.length;i++){const r=await exec(test(q,code,q.d[i]));if(gone())return;r.ok=r.st==='done'&&trim(r.o)===q.v[i];R.push(r);if(r.ph==='compile'||r.ph==='unsup'||r.st==='dead'||r.st==='slow')break}
+ const f=R.find(r=>!r.ok);if(!f||f.ph!=='unsup'&&f.st!=='dead')N[k]=(N[k]||0)+1;if(f&&f.ph!=='unsup'&&f.st!=='dead'){F[k]=1;save();board0()}if(!f){if(!S[k])S[k]=1;save();board0();say('ok',`<h3>${S[k]===2?'모두 맞았어요!':'정답이에요! 100점'}</h3><p>채점 자료 ${R.length}개를 모두 통과했어요.${S[k]===2?' 정답을 본 문제라서 점수는 더하지 않아요.':''} 풀이도 읽어 봐요.</p>`);hint(false);sol(true);if(S.filter(x=>x===1).length===Q.length)finish();return}
+ if(f.ph==='compile'||f.ph==='unsup'||f.st==='dead')return say('x','<h3>채점하지 못했어요</h3>'+trouble(f));
+ const i=R.indexOf(f),li=R.map((r,j)=>`<li${r.ok?'':' class="n"'}>${j+1}번 ${r.ok?'통과':'실패'}</li>`).join('');
+ say('x',`<h3>아쉬워요. 채점 자료 ${q.d.length}개 가운데 ${R.filter(r=>r.ok).length}개를 통과했어요</h3><ul class="tc">${li}</ul>`+(i<q.ex.length?`<p>예제 ${i+1}에서 틀렸어요.</p>`:'<p>예제에 없는 값에서 틀렸어요. 가장 작은 값이나 값이 하나뿐일 때도 생각해 보세요.</p>')+(f.st==='done'?i<q.ex.length?`<pre>바른 답: ${esc(q.v[i])}\n내 답: ${esc(f.o.trim()||'(없음)')}</pre>${PY&&!IO&&f.o==='None'?'<p><code>None</code>은 돌려준 값이 없다는 뜻이에요. <code>return</code>을 썼는지 확인해 보세요.</p>':''}`:'':trouble(f)))});
+$('rs').onclick=()=>{if($('ta').value!==first(Q[k])&&!confirm('지금까지 쓴 코드를 지우고 처음 코드로 돌아갈까요?'))return;busy++;$('run').disabled=$('go').disabled=false;C[k]=null;save();put(first(Q[k]));say('','처음 코드로 돌아왔어요.')};
+const ta=$('ta');let out=false;ta.oninput=()=>{bad=0;C[k]=ta.value;save();lines()};ta.onscroll=()=>{$('ln').scrollTop=ta.scrollTop};ta.onblur=()=>{out=false};
+const type=t=>{if(!document.execCommand('insertText',false,t)){ta.setRangeText(t,ta.selectionStart,ta.selectionEnd,'end');ta.oninput()}};
+ta.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Escape'){out=true;return}
+ if(e.key==='Tab'&&!out&&!e.ctrlKey&&!e.altKey){e.preventDefault();const a=ta.selectionStart,s=ta.value,l=s.lastIndexOf('\n',a-1)+1;if(e.shiftKey){const n=/^ {0,4}/.exec(s.slice(l))[0].length;if(n){ta.setSelectionRange(l,l+n);document.execCommand('delete');ta.setSelectionRange(Math.max(l,a-n),Math.max(l,a-n))}}else type('    ')}
+ else if(e.key==='Enter'&&!e.ctrlKey){e.preventDefault();const a=ta.selectionStart,s=ta.value,l=s.lastIndexOf('\n',a-1)+1,b=s.slice(l,a);type('\n'+/^ */.exec(b)[0]+((PY?/:\s*(#.*)?$/:/\{\s*$/).test(b)?'    ':''))}
+ else if(PY&&e.key==='Backspace'&&!e.ctrlKey&&ta.selectionStart===ta.selectionEnd){const a=ta.selectionStart,b=ta.value.slice(ta.value.lastIndexOf('\n',a-1)+1,a);if(/^ {2,}$/.test(b)){e.preventDefault();ta.setSelectionRange(a-((b.length-1)%4+1),a);document.execCommand('delete')}}
+ else if(!PY&&e.key==='}'&&ta.selectionStart===ta.selectionEnd){const a=ta.selectionStart,l=ta.value.lastIndexOf('\n',a-1)+1;if(/^ {4,}$/.test(ta.value.slice(l,a))){e.preventDefault();ta.setSelectionRange(a-4,a);type('}')}}
+ if(e.key!=='Tab'&&e.key!=='Shift')out=false};
+$('hb').onclick=()=>hint($('hint').hidden);$('sb').onclick=()=>{const on=$('sol').hidden;if(on&&!S[k]){if(!confirm('정답을 보면 이 문제는 점수를 받을 수 없어요. 정답을 볼까요?'))return;S[k]=2;save();board0()}sol(on)};
+$('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);
+$('left').onclick=()=>{for(let d=1;d<=Q.length;d++){const j=(k+d)%Q.length;if(!S[j])return show(j,true)}};
+$('again').onclick=()=>{if(!S.some(Boolean)&&!C.some(Boolean)||confirm('푼 기록과 쓴 코드를 지우고 처음부터 다시 풀까요?')){S=[];C=[];F=[];N=[];save();show(0,true)}};
+Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>show(i,true);$('ns').append(b)});
+show(Math.max(0,Q.findIndex((q,i)=>!S[i])));
+// 모의고사 타이머. 50은 build.py의 timer()가 시험 시간(분)으로 바꿔요. 끝나는 시각을 적어 두어 새로고침하거나 다른 탭에 다녀와도 시간이 맞아요
+(()=>{const ALL=50*6e4,TK=KEY+'-timer',won=()=>S.filter(x=>x===1).length,ms=t=>{const s=Math.ceil(t/1000);return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+let T={st:'ready',left:ALL},said='';try{T=JSON.parse(sessionStorage.getItem(TK))||T}catch(e){}
+const keep=()=>{try{sessionStorage.setItem(TK,JSON.stringify(T))}catch(e){}},left=()=>T.st==='run'?Math.max(0,T.end-Date.now()):T.left;
+const tell=s=>{if(s!==said){said=s;$('ts').textContent=s}};
+function draw(){const t=left();
+ if(T.st==='run'){if(won()===Q.length)T={st:'all',left:t,n:Q.length};else if(!t)T={st:'over',left:0,n:won()};if(T.st!=='run')keep()}
+ const run=T.st==='run',end=T.st==='over'||T.st==='all',used=ALL-t,m=Math.ceil(t/6e4);
+ $('tm').className=end?'fin':run&&t<=6e5?'hurry':'';$('tl').textContent=T.st==='ready'?'시험 시간':T.st==='wait'?'멈춤':'남은 시간';$('tt').textContent=ms(t);$('tb').style.width=t/ALL*100+'%';
+ $('tg1').hidden=end;$('tg1').textContent=run?'잠깐 멈추기':T.st==='wait'?'이어서 하기':'시작하기';$('tr').hidden=run||T.st==='ready';
+ tell(T.st==='over'?`시간 끝! ${Q.length}문제 중 ${T.n}문제를 맞혔어요. 더 풀어도 돼요.`:T.st==='all'?`${used>=6e4?(used/6e4|0)+'분 ':''}${(used/1000|0)%60}초 만에 모두 맞혔어요! 정말 대단해요!`:!run?'':m<=5?'5분도 안 남았어요!':m<=10?'10분도 안 남았어요!':'');
+ $('card').style.scrollMarginTop=$('tm').offsetHeight+12+'px'}
+const reset=()=>{T={st:'ready',left:ALL};keep();draw()};
+$('tg1').onclick=()=>{const first=T.st==='ready';if(T.st!=='run'&&won()===Q.length){$('again').click();if(S.some(Boolean))return}T=T.st==='run'?{st:'wait',left:left()}:{st:'run',end:Date.now()+T.left};keep();draw();if(first&&T.st==='run'){if(S[k]===1)$('left').click();else show(k,true)}};
+$('tr').onclick=()=>{if(confirm('타이머를 50분으로 되돌릴까요? 푼 기록은 그대로 있어요.'))reset()};
+// '처음부터 다시 풀기'로 기록을 지우면 시간도 처음으로 돌아가요
+const again=$('again').onclick;$('again').onclick=()=>{if(!S.some(Boolean)&&T.st!=='ready'&&!confirm('타이머를 50분으로 되돌리고 처음부터 풀까요?'))return;again();if(!S.some(Boolean))reset()};
+draw();setInterval(draw,250)})();
+
+// 결과표: 시험을 끝낸 순간의 기록을 END에 담아 둬요. 끝낸 뒤에 더 푼 것은 들어가지 않아요
+let END=null;try{END=JSON.parse(sessionStorage.getItem(KEY+'-end'))}catch(e){}
+const NO=/\d+$/.exec(KEY)[0],LV='COS Pro 2급(파이썬)',MARK={ok:'정답',no:'오답',see:'정답 봄','':'미제출'},clock=()=>{let t=null;try{t=JSON.parse(sessionStorage.getItem(KEY+'-timer'))}catch(e){}return t};
+const span=ms=>ms===null?'재지 않음':ms>=6e4?`${ms/6e4|0}분 ${(ms/1000|0)%60}초`:`${ms/1000|0}초`;
+function sums(){const by=Object.keys(KIND).map(x=>{const L=END.r.filter((_,i)=>Q[i].k===x);return{n:KIND[x],all:L.length,ok:L.filter(r=>r[0]==='ok').length}}),ok=by.reduce((a,b)=>a+b.ok,0),low=Math.min(...by.map(b=>b.ok/b.all)),weak=by.filter(b=>b.ok/b.all===low).map(b=>b.n);
+ return{by,score:ok*100,tip:ok===10?'모든 문제를 맞혔어요. 정말 대단해요!':weak.length===by.length?'틀린 문제의 풀이를 읽고 다시 풀어 봐요.':`${weak.join(', ')} 문제를 더 연습하면 점수가 올라가요.`}}
+function result(){const on=!!END;$('res').hidden=!on;document.body.classList.toggle('done',on);$('fin').textContent=on?'결과표 보기':'시험 끝내기';$('fin2').textContent=$('fin').textContent;if(!on)return;const s=sums(),pass=s.score>=600;
+ $('rs1').textContent=`${s.score}점`;$('rs2').textContent=pass?'합격':'불합격';$('rs5').textContent=pass?'합격 점수 600점을 채웠어요!':`합격 점수 600점까지 ${600-s.score}점 남았어요.`;$('rs2').className=pass?'ok':'no';$('rs3').textContent=`걸린 시간 ${span(END.t)} · ${END.d}`;$('rs4').textContent=s.tip;
+ $('rk').innerHTML=s.by.map(b=>`<li><b>${b.n}</b><span>${b.all}문제 중 ${b.ok}문제</span><i><u style="width:${b.ok/b.all*100}%"></u></i></li>`).join('');
+ $('rt1').innerHTML=END.r.map(([c,n],i)=>`<tr><td>${i+1}</td><td><button type="button" data-i="${i}">${Q[i].n}</button><small>${KIND[Q[i].k]}</small></td><td><span class="mk ${c}">${MARK[c]}</span></td><td>${c==='ok'?100:0}점</td><td class="tr">${n?n+'번':'-'}</td></tr>`).join('')}
+const see=()=>{$('res').scrollIntoView({block:'start'});$('rh').focus({preventScroll:true})};
+function finish(){if(END)return;let c=clock();if(c&&c.st==='run'&&c.end>Date.now()){$('tg1').click();c=clock()}
+ const ms=!c||c.st==='ready'?null:c.st==='over'||c.st==='run'?3000000:3000000-c.left,d=new Date();
+ END={r:Q.map((_,i)=>[state(i),N[i]||0]),t:ms,d:`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`};try{sessionStorage.setItem(KEY+'-end',JSON.stringify(END))}catch(e){}result();see()}
+$('fin').onclick=$('fin2').onclick=()=>{if(END)return see();const n=Q.filter((_,i)=>!S[i]).length;if(!n||confirm(`아직 맞히지 못한 문제가 ${n}개 있어요. 시험을 끝내고 결과를 볼까요?`))finish()};
+$('rt1').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)};
+// 50분이 지나면 타이머가 fin이 돼요. 그때 결과표를 저절로 보여 줘요
+new MutationObserver(()=>{if($('tm').className==='fin'&&!END)finish()}).observe($('tm'),{attributes:true,attributeFilter:['class']});
+const who=$('who');try{who.value=sessionStorage.getItem('cos-name')||''}catch(e){}who.oninput=()=>{try{sessionStorage.setItem('cos-name',who.value)}catch(e){}};
+// 저장할 그림. 화면을 찍지 않고 캔버스에 직접 그려요
+async function paper(){try{const all=$('res').textContent+who.value+'명문코딩컴퓨터학원 알고리즘 교실 COS Pro 급(C++파이썬) 모의고사 회 결과표 이름: 유형 600점부터 합격 정답 오답 정답 봄 미제출 0123456789';await Promise.all([document.fonts.load('40px Jua',all),document.fonts.load('26px "Gowun Dodum"',all)])}catch(e){}
+ const c=document.createElement('canvas'),g=c.getContext('2d'),s=sums(),pass=s.score>=600,J='Jua,"Malgun Gothic",sans-serif',D='"Gowun Dodum","Malgun Gothic",sans-serif';c.width=1200;c.height=1560;
+ const box=(x,y,w,h,f,r=26)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()},put=(t,x,y,z,f=J,col='#1c2b3a',al='left',max)=>{g.font=`${z}px ${f}`;while(max&&z>16&&g.measureText(t).width>max)g.font=`${--z}px ${f}`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)};
+ box(0,0,1200,1560,'#eaf7ff',0);put('명문코딩컴퓨터학원 알고리즘 교실',60,62,28);put(`${LV} 모의고사 ${NO}회 결과표`,60,130,52);
+ const nm=who.value.trim();put(nm?`이름: ${nm}`:'이름:',60,206,32,D,'#1c2b3a','left',620);if(!nm){g.fillStyle='#8aa0ae';g.fillRect(150,226,330,2)}put(END.d,1140,206,28,D,'#4a6072','right');
+ box(60,250,520,270,'#fff');put('총점',100,300,32,J,'#4a6072');put(`${s.score}점`,320,358,96,J,'#1668c7','center');box(130,418,170,58,pass?'#bfe6cb':'#ffc3b0',29);put(pass?'합격':'불합격',215,448,34,J,pass?'#0c4a24':'#7a1c05','center');put('600점부터 합격',320,448,26,D,'#4a6072');put(`걸린 시간 ${span(END.t)}`,320,497,26,D,'#4a6072','center');
+ box(600,250,540,270,'#fff');s.by.forEach((b,i)=>{const y=(s.by.length<3?322:292)+i*(s.by.length<3?100:78);put(b.n,630,y,28);put(`${b.all}문제 중 ${b.ok}문제`,1110,y,26,D,'#4a6072','right');box(630,y+22,480,16,'#e3edf3',8);if(b.ok)box(630,y+22,480*b.ok/b.all,16,'#1668c7',8)});
+ box(60,540,1080,850,'#fff');put('번호',115,580,26,J,'#4a6072','center');put('문제',170,580,26,J,'#4a6072');put('유형',640,580,26,J,'#4a6072');put('결과',865,580,26,J,'#4a6072','center');put('점수',985,580,26,J,'#4a6072','center');put('제출',1085,580,26,J,'#4a6072','center');
+ const col={ok:['#bfe6cb','#0c4a24'],no:['#ffc3b0','#7a1c05'],see:['#e3d6ff','#43258f'],'':['#e8eff4','#4a6072']};
+ END.r.forEach(([k,n],i)=>{const y=642+i*76;g.fillStyle='#cfe3ef';g.fillRect(90,y-38,1020,2);put(i+1,115,y,28,D,'#1c2b3a','center');put(Q[i].n,170,y,28,D,'#1c2b3a','left',455);put(KIND[Q[i].k],640,y,26,D,'#4a6072');box(800,y-24,130,48,col[k][0],24);put(MARK[k],865,y+1,25,J,col[k][1],'center');put(k==='ok'?'100점':'0점',985,y,26,D,'#1c2b3a','center');put(n?n+'번':'-',1085,y,26,D,'#4a6072','center')});
+ box(60,1410,1080,90,'#fff3b8');put(s.tip,600,1456,30,J,'#1c2b3a','center',1020);return c}
+$('sv').onclick=async()=>{const b=$('sv');b.disabled=true;try{const c=await paper(),f=await new Promise(r=>c.toBlob(r,'image/png')),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=`${LV} 모의고사 ${NO}회 결과표${who.value.trim()?' '+who.value.trim().replace(/[\\/:*?"<>|]/g,''):''}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);$('sm').textContent='그림 파일로 저장했어요. 내려받은 파일을 확인해 보세요.'}catch(e){$('sm').textContent='저장하지 못했어요. 다시 눌러 보세요.'}b.disabled=false};
+const again0=$('again').onclick;$('again').onclick=()=>{const e=!!END;if(e&&!S.some(Boolean)&&!C.some(Boolean)&&!confirm('결과표를 지우고 처음부터 다시 풀까요?'))return;again0();if(e&&!S.some(Boolean)&&!C.some(Boolean)){END=null;try{sessionStorage.removeItem(KEY+'-end')}catch(x){}$('sm').textContent='';result()}};
+result();
+</script></body></html>

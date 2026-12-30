@@ -1,0 +1,204 @@
+== 가장 많이 고른 색 | w | 개수 비교
+학생들이 좋아하는 색을 하나씩 골랐어요. 고른 색이 차례로 들어 있는 colors가 주어질 때, 가장 많이 나온 색을 return 해요. 수가 같은 색이 여러 개이면 사전에 먼저 나오는 색을 골라요.
+@param colors: 색 이름이 든 리스트. 길이는 1 이상 100 이하이고, 이름은 알파벳 소문자로만 이루어져요.
+@ret 가장 많이 나온 색
+@ex ["red", "blue", "red", "green"] => "red" :: red가 두 번으로 가장 많아요.
+@ex ["pink", "blue"] => "blue" :: 한 번씩 나와서 사전에 먼저 나오는 blue를 골라요.
+@test ["a"] ; ["b", "a", "b", "a"] ; ["z", "z", "y", "y", "y"] ; ["gray", "gold", "gray", "gold", "aqua"]
+@code
+def solution(colors):
+    answer = ""
+    best = 0
+    for c in sorted(colors):
+        if colors.count(c) > best:
+            best = colors.count(c)
+            answer = c
+    return answer
+@hint 색을 사전 차례로 보면서, 개수가 지금까지의 최고보다 많을 때만 바꿔요.
+@sol 정렬해 두면 사전에 먼저 나오는 색부터 봐요.|`>`로 비교하면 수가 같을 때 먼저 본 색이 남아요.
+@py lambda a: min(set(a), key=lambda c: (-a.count(c), c))
+
+== 도서관 연체료 | w | 구간에 따라 계산
+책을 늦게 돌려주면 연체료를 내요. 늦은 날이 3일 이하이면 0원이에요. 4일째부터 10일째까지는 하루에 100원씩, 11일째부터는 하루에 200원씩 더해요. 늦은 날의 수 days가 주어질 때 연체료를 return 해요.
+@param days: 늦은 날의 수. 0 이상 365 이하인 정수예요.
+@ret 연체료(원)
+@ex 5 => 200 :: 4일째와 5일째에 100원씩이에요.
+@ex 12 => 1100 :: 4일째부터 10일째까지 700원, 11일째와 12일째에 400원이에요.
+@test 0 ; 3 ; 4 ; 10 ; 11 ; 365
+@code
+def solution(days):
+    answer = 0
+    for d in range(1, days + 1):
+        if d > 10:
+            answer += 200
+        elif d > 3:
+            answer += 100
+    return answer
+@hint 하루씩 보면서 그날에 더할 돈을 정해 보세요.
+@sol 1일째부터 하루씩 보며 11일째부터는 200원, 4일째부터 10일째까지는 100원을 더해요.
+@py lambda d: max(0, min(d, 10) - 3) * 100 + max(0, d - 10) * 200
+
+== 피겨 심사 점수 | b | 함수 조립
+심사위원들의 점수에서 가장 높은 점수 하나와 가장 낮은 점수 하나를 뺀 다음, 남은 점수의 평균을 구해요. 평균의 소수점 아래는 버려요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>점수의 합을 구해요.</li><li>가장 높은 점수와 가장 낮은 점수의 합을 구해요.</li><li>남은 점수의 합을 남은 사람 수로 나눈 몫을 구해요.</li></ol>
+@param scores: 심사위원의 점수. 길이는 3 이상 50 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@ret 남은 점수의 평균(소수점 아래는 버림)
+@ex [90, 70, 85, 100, 60] => 81 :: 100과 60을 빼면 245이고, 3으로 나눈 몫은 81이에요.
+@test [1, 2, 3] ; [50, 50, 50, 50] ; [0, 0, 100] ; [99, 98, 97, 96] ; [10, 20, 30, 40, 50, 61]
+@code
+def func_a(arr):
+    return max(arr) + min(arr)
+
+def func_b(total, count):
+    return total // count
+
+def func_c(arr):
+    total = 0
+    for x in arr:
+        total += x
+    return total
+
+def solution(scores):
+    total = func_⟦c⟧(⟦scores⟧)
+    edge = func_⟦a⟧(⟦scores⟧)
+    answer = func_⟦b⟧(⟦total - edge, len(scores) - 2⟧)
+    return answer
+@hint 두 명의 점수를 뺐으니 남은 사람은 몇 명일까요?
+@sol func_c는 합, func_a는 최댓값과 최솟값의 합, func_b는 나눈 몫을 구해요.|남은 합은 `total - edge`, 남은 사람은 `len(scores) - 2`명이에요.
+@py lambda a: sum(sorted(a)[1:-1]) // (len(a) - 2)
+
+== 거꾸로 말하는 앵무새 | b | 함수 조립
+앵무새는 문장에 있는 단어의 차례를 거꾸로 말해요. "I like you"를 들으면 "you like I"라고 해요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>문장을 단어로 나누어 리스트를 만들어요.</li><li>리스트의 차례를 뒤집어요.</li><li>단어를 공백으로 이어 문장을 만들어요.</li></ol>
+@param sentence: 알파벳과 공백으로 이루어진 문장. 길이는 1 이상 100 이하이고, 단어 사이에는 공백이 하나씩 있어요.
+@ret 단어의 차례를 뒤집은 문장
+@ex "I like you" => "you like I" :: 단어 세 개의 차례가 뒤집혔어요.
+@test "hi" ; "a b" ; "one two three four" ; "x x y"
+@code
+def func_a(words):
+    return " ".join(words)
+
+def func_b(sentence):
+    return sentence.split()
+
+def func_c(words):
+    result = []
+    for w in words:
+        result.insert(0, w)
+    return result
+
+def solution(sentence):
+    words = func_⟦b⟧(⟦sentence⟧)
+    turned = func_⟦c⟧(⟦words⟧)
+    answer = func_⟦a⟧(⟦turned⟧)
+    return answer
+@hint 문자열을 받는 함수는 하나뿐이에요. 문자열을 돌려주는 함수도 하나뿐이에요.
+@sol func_b로 나누고, func_c로 뒤집고, func_a로 이어요.|`insert(0, w)`는 맨 앞에 넣기 때문에 차례가 뒤집혀요.
+@py lambda s: " ".join(s.split()[::-1])
+
+== 가장 길게 이어진 글자 | b | 연속한 글자 세기
+글자가 같은 것끼리 이어져 있을 때, 가장 길게 이어진 길이를 구해요. "aabbbc"에서는 b가 3번 이어져서 답이 3이에요.
+@param s: 알파벳 소문자로만 이루어진 문자열. 길이는 1 이상 100 이하예요.
+@ret 같은 글자가 가장 길게 이어진 길이
+@ex "aabbbc" => 3 :: bbb가 가장 길어요.
+@test "a" ; "abc" ; "zzzz" ; "aabaaa" ; "abba"
+@code
+def solution(s):
+    answer = 1
+    count = 1
+    for i in range(1, len(s)):
+        if ⟦s[i] == s[i - 1]⟧:
+            count += 1
+        else:
+            count = ⟦1⟧
+        answer = max(⟦answer, count⟧)
+    return answer
+@hint 앞의 글자와 다르면 새로운 글자 하나부터 다시 세요.
+@sol 바로 앞의 글자와 같으면 count를 늘리고, 다르면 1로 되돌려요.|글자마다 answer와 count 가운데 큰 값을 남겨요.
+@py lambda s: max(len(list(g)) for _, g in __import__("itertools").groupby(s))
+
+== 손뼉은 모두 몇 번 | b | 자릿수 세기
+369 놀이에서는 수에 3, 6, 9가 들어 있는 개수만큼 손뼉을 쳐요. 36에서는 두 번 쳐요. 1부터 n까지 차례로 말할 때 손뼉을 모두 몇 번 치는지 구해요.
+@param n: 1 이상 1000 이하인 정수예요.
+@ret 손뼉을 치는 횟수의 합
+@ex 13 => 4 :: 3, 6, 9, 13에서 한 번씩 쳐요.
+@test 1 ; 3 ; 33 ; 100 ; 1000
+@code
+def solution(n):
+    answer = 0
+    for i in range(1, ⟦n + 1⟧):
+        for c in ⟦str(i)⟧:
+            if c in ⟦"369"⟧:
+                answer += 1
+    return answer
+@hint 수를 글자로 바꾸면 한 자리씩 볼 수 있어요. c는 글자예요.
+@sol `str(i)`의 글자를 하나씩 보며 3, 6, 9 가운데 하나이면 답을 늘려요.
+@py lambda n: sum(str(i).count(c) for i in range(n + 1) for c in "369")
+
+== 짝수 번째 상자 | f | 시작 칸 고치기
+상자가 한 줄로 놓여 있어요. 두 번째, 네 번째, 여섯 번째처럼 짝수 번째 상자의 무게를 모두 더하는 코드를 작성했어요. 그런데 홀수 번째 상자의 무게가 더해져요.
+@param boxes: 상자의 무게. 길이는 2 이상 100 이하이고, 원소는 1 이상 1000 이하인 정수예요.
+@ret 짝수 번째 상자의 무게의 합
+@ex [5, 10, 20, 7] => 17 :: 두 번째 10과 네 번째 7을 더해요.
+@test [1, 2] ; [1, 2, 3] ; [9, 1, 9, 1, 9] ; [100, 200, 300, 400, 500, 600]
+@code
+def solution(boxes):
+    answer = 0
+    for i in range(0, len(boxes), 2): #~ for i in range(1, len(boxes), 2):
+        answer += boxes[i]
+    return answer
+@hint 두 번째 상자의 칸 번호는 몇일까요?
+@sol 칸 번호는 0부터라서 두 번째 상자는 1번 칸에 있어요. 1에서 시작해 두 칸씩 가야 해요.
+@py lambda a: sum(a[1::2])
+
+== 띄어쓰기 없애기 | f | 조건 고치기
+문장에서 공백을 모두 없애는 코드를 작성했어요. 그런데 공백만 남아요.
+@param s: 알파벳과 공백으로 이루어진 문장. 길이는 1 이상 100 이하이고, 알파벳이 하나는 꼭 있어요.
+@ret 공백을 모두 없앤 문자열
+@ex "we are one" => "weareone" :: 공백 두 개를 없앴어요.
+@test "a" ; "a b c" ; "hello" ; "x  y"
+@code
+def solution(s):
+    answer = ""
+    for c in s:
+        if c == " ": #~ if c != " ":
+            answer += c
+    return answer
+@hint answer에는 어떤 글자를 이어야 할까요?
+@sol 공백이 아닌 글자만 이어야 하니까 `!=`로 바꿔요.
+@py lambda s: s.replace(" ", "")
+
+== 가장 가벼운 짐의 자리 | f | 최솟값의 위치
+가장 가벼운 짐이 몇 번 칸에 있는지 구하는 코드를 작성했어요. 가장 가벼운 짐이 여러 개이면 맨 앞의 칸 번호를 구해야 하는데, 맨 뒤의 칸 번호가 나와요.
+@param weights: 짐의 무게. 길이는 1 이상 100 이하이고, 원소는 1 이상 1000 이하인 정수예요.
+@ret 가장 가벼운 짐의 칸 번호. 첫 칸은 0번이에요.
+@ex [7, 3, 9, 3] => 1 :: 가장 가벼운 3은 1번과 3번 칸에 있고, 앞의 것은 1번이에요.
+@test [5] ; [2, 2, 2] ; [3, 2, 1] ; [1, 5, 1] ; [9, 4, 8, 4, 4]
+@code
+def solution(weights):
+    answer = 0
+    for i in range(len(weights)):
+        if weights[i] <= weights[answer]: #~ if weights[i] < weights[answer]:
+            answer = i
+    return answer
+@hint 무게가 같을 때에도 답을 바꾸고 있지 않나요?
+@sol `<=`이면 무게가 같을 때도 뒤의 칸으로 바뀌어요. 더 가벼울 때만 바꾸도록 `<`를 써요.
+@py lambda a: a.index(min(a))
+
+== 곱해서 k가 되는 카드 | f | 이중 반복문
+카드 두 장을 골라 곱한 값이 k가 되는 방법이 몇 가지인지 세는 코드를 작성했어요. 그런데 같은 카드를 두 번 고르는 경우까지 세고 있어요.
+@param cards: 카드에 적힌 수. 길이는 2 이상 50 이하이고, 원소는 1 이상 100 이하인 정수예요.
+@param k: 1 이상 10000 이하인 정수예요.
+@ret 두 장을 골라 곱이 k가 되는 방법의 수
+@ex [2, 3, 6, 4], 12 => 2 :: 2 × 6과 3 × 4, 두 가지예요.
+@ex [4, 5], 16 => 0 :: 4가 한 장뿐이라 4 × 4는 만들 수 없어요.
+@test [3, 4], 9 ; [3, 3], 9 ; [1, 1, 1], 1 ; [5, 2, 10], 50 ; [7, 8, 9], 5
+@code
+def solution(cards, k):
+    answer = 0
+    for i in range(len(cards)):
+        for j in range(i, len(cards)): #~ for j in range(i + 1, len(cards)):
+            if cards[i] * cards[j] == k:
+                answer += 1
+    return answer
+@hint j가 i와 같으면 한 장을 두 번 고른 거예요.
+@sol j를 `i + 1`부터 시작하면 서로 다른 두 장을 한 번씩만 봐요.
+@py lambda a, k: sum(x * y == k for x, y in __import__("itertools").combinations(a, 2))

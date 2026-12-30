@@ -1,0 +1,203 @@
+== 색종이 정사각형 | w | 큰 것부터 자르기
+가로 w, 세로 h인 직사각형 색종이에서 만들 수 있는 가장 큰 정사각형을 잘라 내요. 남은 색종이로 같은 일을 되풀이하면, 색종이를 다 쓸 때까지 정사각형이 모두 몇 개 나오는지 return 해요.
+@param w: 1 이상 1000 이하인 정수예요.
+@param h: 1 이상 1000 이하인 정수예요.
+@ret 정사각형의 수
+@ex 5, 3 => 4 :: 한 변이 3, 2, 1, 1인 정사각형이 나와요.
+@test 1, 1 ; 7, 7 ; 10, 1 ; 6, 4 ; 1000, 999 ; 3, 8
+@code
+def solution(w, h):
+    answer = 0
+    while w > 0 and h > 0:
+        if w > h:
+            w -= h
+        else:
+            h -= w
+        answer += 1
+    return answer
+@hint 가장 큰 정사각형의 한 변은 짧은 쪽의 길이예요. 자르고 나면 긴 쪽이 그만큼 줄어요.
+@sol 긴 쪽에서 짧은 쪽을 빼는 일을 되풀이해요. 어느 한쪽이 0이 되면 색종이를 다 쓴 거예요.
+@py lambda w, h: (lambda f: f(f, w, h))(lambda f, a, b: 0 if b == 0 else a // b + f(f, b, a % b))
+
+== 파일 종류별 개수 | w | 나누고 세기
+"photo.jpg"처럼 점 뒤의 글자는 파일의 종류예요. 종류마다 파일이 몇 개인지 "jpg:2" 모양으로 만들어, 종류의 사전 차례대로 담은 리스트를 return 해요.
+@param files: 파일 이름이 든 리스트. 길이는 1 이상 100 이하이고, 이름마다 점이 하나씩 있어요. 이름은 알파벳 소문자, 숫자, 점으로만 이루어져요.
+@ret "종류:개수" 문자열이 든 리스트
+@ex ["a.png", "b.jpg", "c.png"] => ["jpg:1", "png:2"] :: jpg가 png보다 사전에 먼저 나와요.
+@test ["x.py"] ; ["1.txt", "2.txt", "3.txt"] ; ["a.z", "b.y", "c.x"] ; ["g.py", "g.txt", "h.py", "k.md"]
+@code
+def solution(files):
+    count = {}
+    for f in files:
+        kind = f.split(".")[1]
+        count[kind] = count.get(kind, 0) + 1
+    answer = []
+    for kind in sorted(count):
+        answer.append(kind + ":" + str(count[kind]))
+    return answer
+@hint 딕셔너리로 종류마다 세고, 키를 정렬해서 차례로 문자열을 만들어요.
+@sol `count.get(kind, 0)`은 아직 없는 종류이면 0을 돌려줘요. `sorted(count)`는 키를 사전 차례로 정렬해요.
+@py lambda a: (lambda k: [f"{x}:{k.count(x)}" for x in sorted(set(k))])([f[f.index(".") + 1:] for f in a])
+
+== 음악 재생 목록 | b | 함수 조립
+"MM:SS" 모양으로 노래의 길이가 주어져요. 노래를 모두 듣는 데 걸리는 시간을 같은 모양으로 구해요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>노래마다 길이를 초로 바꿔요.</li><li>초를 모두 더해요.</li><li>합을 다시 "MM:SS" 모양으로 바꿔요.</li></ol>
+@param songs: "MM:SS" 모양의 노래 길이. 노래는 1곡 이상 9곡 이하이고, 한 곡은 10분보다 짧아요.
+@ret "MM:SS" 모양의 전체 시간
+@ex ["03:20", "04:50"] => "08:10" :: 200초와 290초를 더하면 490초예요.
+@test ["00:01"] ; ["00:30", "00:30"] ; ["09:59", "09:59", "09:59"] ; ["02:05", "03:00", "00:55"]
+@code
+def func_a(total):
+    return "%02d:%02d" % (total // 60, total % 60)
+
+def func_b(time):
+    m, s = time.split(":")
+    return int(m) * 60 + int(s)
+
+def solution(songs):
+    total = ⟦0⟧
+    for song in songs:
+        total += func_⟦b⟧(⟦song⟧)
+    answer = func_⟦a⟧(⟦total⟧)
+    return answer
+@hint 한 곡씩 초로 바꾸어 더하고, 모양은 마지막에 한 번만 바꿔요.
+@sol func_b는 시간을 초로, func_a는 초를 시간 모양으로 바꿔요.
+@py lambda a: (lambda t: f"{t//60:02d}:{t%60:02d}")(sum(60 * int(x[:2]) + int(x[3:]) for x in a))
+
+== 거북이 달리기 | b | 함수 조립
+거북이마다 [빠르기, 먼저 간 거리]가 주어져요. t초 동안 달렸을 때 가장 멀리 간 거북이의 번호를 구해요. 간 거리가 같으면 번호가 작은 거북이를 골라요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>거북이마다 t초 뒤의 위치를 구해요.</li><li>가장 먼 위치를 찾아요.</li><li>그 위치에 있는 거북이의 번호를 구해요.</li></ol>
+@param turtles: [빠르기, 먼저 간 거리]가 든 2차원 리스트. 길이는 1 이상 50 이하이고, 값은 0 이상 100 이하인 정수예요.
+@param t: 1 이상 100 이하인 정수예요.
+@ret 가장 멀리 간 거북이의 번호. 첫 거북이는 1번이에요.
+@ex [[2, 0], [1, 5], [3, 1]], 3 => 3 :: 위치는 6, 8, 10이에요.
+@ex [[1, 1], [2, 0]], 1 => 1 :: 위치가 같아서 번호가 작은 1번이에요.
+@test [[0, 0]], 5 ; [[5, 0], [0, 100]], 10 ; [[5, 0], [0, 100]], 20 ; [[5, 0], [0, 100]], 21
+@code
+def func_a(arr, x):
+    return arr.index(x) + 1
+
+def func_b(turtle, t):
+    return turtle[0] * t + turtle[1]
+
+def func_c(arr):
+    return max(arr)
+
+def solution(turtles, t):
+    places = []
+    for turtle in turtles:
+        places.append(func_⟦b⟧(⟦turtle, t⟧))
+    far = func_⟦c⟧(⟦places⟧)
+    answer = func_⟦a⟧(⟦places, far⟧)
+    return answer
+@hint `index()`는 그 값이 처음 나오는 칸 번호를 알려 줘요.
+@sol func_b로 위치를 모으고, func_c로 가장 먼 위치를 찾고, func_a로 번호를 구해요.|`index()`는 처음 나온 칸을 찾으니까 거리가 같으면 번호가 작은 거북이가 나와요.
+@py lambda a, t: max(range(1, len(a) + 1), key=lambda i: (a[i - 1][0] * t + a[i - 1][1], -i))
+
+== 계단 오르는 방법 | b | 앞의 답으로 다음 답 구하기
+계단을 한 번에 한 칸 또는 두 칸씩 올라요. n칸을 오르는 방법은 모두 몇 가지인지 구해요. 마지막에 한 칸을 오르는 방법과 두 칸을 오르는 방법을 더하면 돼요.
+@param n: 1 이상 40 이하인 정수예요.
+@ret n칸을 오르는 방법의 수
+@ex 4 => 5 :: 1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2예요.
+@test 1 ; 2 ; 3 ; 10 ; 40
+@code
+def solution(n):
+    ways = [0] * (n + 2)
+    ways[1] = ⟦1⟧
+    ways[2] = ⟦2⟧
+    for i in range(3, n + 1):
+        ways[i] = ⟦ways[i - 1] + ways[i - 2]⟧
+    return ⟦ways[n]⟧
+@hint 두 칸을 오르는 방법은 1+1과 2로 두 가지예요.
+@sol i칸을 오르려면 i - 1칸에서 한 칸, 또는 i - 2칸에서 두 칸을 올라요. 두 방법의 수를 더해요.|구한 답을 리스트에 적어 두고 다시 쓰는 방법을 동적 계획법이라고 해요.
+@py lambda n: sum(__import__("math").comb(n - k, k) for k in range(n // 2 + 1))
+
+== 가장 기분 좋은 기간 | b | 이어진 구간의 합
+날마다의 기분 점수가 주어져요. 이어진 날들을 골라 점수의 합을 가장 크게 할 때, 그 합을 구해요. 적어도 하루는 골라야 해요. 지금까지의 합이 0보다 작으면 버리고 새로 시작해요.
+@param moods: 기분 점수. 길이는 1 이상 100 이하이고, 원소는 -100 이상 100 이하인 정수예요.
+@ret 이어진 날들의 점수의 합 가운데 가장 큰 값
+@ex [2, -5, 4, -1, 3, -2] => 6 :: 4 - 1 + 3 = 6이에요.
+@ex [-3, -1, -2] => -1 :: 하루만 고른다면 -1이 가장 커요.
+@test [5] ; [1, 2, 3] ; [-1, 10, -1] ; [3, -4, 5] ; [-7, 0, -7]
+@code
+def solution(moods):
+    answer = moods[0]
+    total = 0
+    for m in moods:
+        if ⟦total < 0⟧:
+            total = ⟦0⟧
+        total += ⟦m⟧
+        if total > answer:
+            ⟦answer = total⟧
+    return answer
+@hint 앞에서 더해 온 합이 0보다 작으면 이어서 더하는 것이 손해예요.
+@sol 합이 0보다 작으면 0으로 되돌리고 오늘부터 새로 시작해요. 날마다 가장 큰 합을 남겨요.
+@py lambda a: max(sum(a[i:j]) for i in range(len(a)) for j in range(i + 1, len(a) + 1))
+
+== 반장 뽑기 | f | 절반보다 많은지 보기
+표가 전체의 절반보다 많은 사람만 바로 반장이 돼요. 이름이 든 투표 결과에서 반장을 찾고, 없으면 "none"을 return 하는 코드를 작성했어요. 그런데 딱 절반만 받은 사람도 반장이 돼요.
+@param votes: 표에 적힌 이름. 길이는 1 이상 100 이하이고, 알파벳으로만 이루어져요.
+@ret 반장이 된 사람의 이름. 없으면 "none"
+@ex ["Mia", "Leo", "Mia"] => "Mia" :: 세 표 가운데 두 표를 받았어요.
+@ex ["Mia", "Leo"] => "none" :: 딱 절반이라 반장이 되지 못해요.
+@test ["A"] ; ["A", "A", "B", "B"] ; ["A", "B", "C"] ; ["B", "A", "B", "B", "A"] ; ["C", "C", "A", "C", "B", "A"]
+@code
+def solution(votes):
+    answer = "none"
+    for name in votes:
+        if votes.count(name) * 2 >= len(votes): #~ if votes.count(name) * 2 > len(votes):
+            answer = name
+    return answer
+@hint "절반보다 많다"에는 딱 절반인 경우가 들어갈까요?
+@sol 표의 두 배가 전체보다 커야 절반보다 많은 거예요. 같을 때는 빼야 하니까 `>`를 써요.
+@py lambda v: next((x for x in v if v.count(x) > len(v) / 2), "none")
+
+== 낱말 기차 | f | 잇는 글자 고치기
+단어들을 "->"로 이어 낱말 기차를 만드는 코드를 작성했어요. 그런데 맨 뒤에도 "->"가 붙어요.
+@param words: 단어가 든 리스트. 길이는 1 이상 50 이하이고, 알파벳 소문자로만 이루어져요.
+@ret 단어를 "->"로 이은 문자열
+@ex ["apple", "egg", "gold"] => "apple->egg->gold" :: 단어 사이에만 화살표가 있어요.
+@ex ["one"] => "one" :: 단어가 하나이면 화살표가 없어요.
+@test ["a", "b"] ; ["x", "x", "x"] ; ["red", "dog", "gas", "sun"]
+@test ["zoo", "owl"]
+@code
+def solution(words):
+    answer = ""
+    for i in range(len(words)):
+        answer += words[i]
+        if i < len(words): #~ if i < len(words) - 1:
+            answer += "->"
+    return answer
+@hint 마지막 단어의 칸 번호는 몇일까요?
+@sol i는 언제나 길이보다 작아서 조건이 늘 참이에요. 마지막 칸 번호인 `len(words) - 1`보다 작을 때만 화살표를 붙여요.
+@py lambda a: "->".join(a)
+
+== 스스로 부르는 함수 | f | 재귀 함수
+1부터 n까지의 합을 재귀 함수로 구하는 코드를 작성했어요. 재귀 함수는 자기 자신을 다시 부르는 함수예요. 그런데 끝나지 않고 오류가 나요.
+@param n: 1 이상 100 이하인 정수예요.
+@ret 1부터 n까지의 합
+@ex 4 => 10 :: 4 + 3 + 2 + 1 = 10이에요.
+@test 1 ; 2 ; 3 ; 50 ; 100
+@code
+def solution(n):
+    if n == 1:
+        return 1
+    return n + solution(n) #~ return n + solution(n - 1)
+@hint 자기 자신을 부를 때마다 n이 1에 가까워져야 끝날 수 있어요.
+@sol 1부터 n까지의 합은 n에 1부터 n - 1까지의 합을 더한 값이에요. `solution(n - 1)`을 불러야 해요.
+@py lambda n: n * (n + 1) // 2
+
+== 이어진 k일의 평균 | f | 구간의 개수
+이어진 k일마다 평균 걸음 수를 구해 담는 코드를 작성했어요. 평균의 소수점 아래는 버려요. 그런데 마지막 구간이 빠져요.
+@param steps: 날마다의 걸음 수. 길이는 1 이상 100 이하이고, 원소는 0 이상 20000 이하인 정수예요.
+@param k: 1 이상 steps의 길이 이하인 정수예요.
+@ret 이어진 k일마다의 평균이 든 리스트
+@ex [10, 20, 30, 40], 2 => [15, 25, 35] :: 1~2일, 2~3일, 3~4일의 평균이에요.
+@test [7], 1 ; [1, 2, 3], 3 ; [5, 6, 7, 8], 1 ; [100, 0, 50, 25, 75], 3
+@code
+def solution(steps, k):
+    answer = []
+    for i in range(len(steps) - k): #~ for i in range(len(steps) - k + 1):
+        answer.append(sum(steps[i:i + k]) // k)
+    return answer
+@hint 4일에서 이어진 2일을 고르는 방법은 몇 가지일까요?
+@sol 시작할 수 있는 날은 `len(steps) - k + 1`개예요. 1을 더하지 않으면 마지막 구간을 보지 못해요.
+@py lambda a, k: [sum(a[j - k:j]) // k for j in range(k, len(a) + 1)]

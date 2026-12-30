@@ -1,0 +1,154 @@
+== 형과 동생의 나이 | w | 덧셈과 뺄셈
+형의 나이와 동생의 나이를 입력받아 첫째 줄에는 두 나이의 합을, 둘째 줄에는 나이의 차를 출력해요.
+@in 첫째 줄에 형의 나이가 주어져요.
+둘째 줄에 동생의 나이가 주어져요. 두 나이는 1 이상 100 이하인 정수이고, 형의 나이가 더 많아요.
+@out 첫째 줄에 두 나이의 합을, 둘째 줄에 나이의 차를 출력해요.
+@ex 15 / 11 => 26 / 4 :: 15 + 11 = 26, 15 - 11 = 4예요.
+@test 2 / 1 ; 100 / 1 ; 30 / 29 ; 47 / 20
+@code
+a = int(input())
+b = int(input())
+print(a + b)
+print(a - b)
+@hint `input()`으로 받은 값은 글자예요. `int()`로 감싸서 수로 바꿔요.
+@sol 한 줄에 하나씩 주어지니까 `input()`을 두 번 써요.|`int()`로 바꾸지 않고 더하면 "1511"처럼 글자가 이어져요.
+@py lambda a, b: f"{a+b}\n{a-b}"
+
+== 비밀 문 열기 | w | 문자열 비교
+비밀 문은 암호가 open일 때만 열려요. 암호를 입력받아 문이 열리면 WELCOME, 열리지 않으면 LOCKED를 출력해요.
+@in 첫째 줄에 알파벳으로만 이루어진 암호가 주어져요. 길이는 1 이상 20 이하예요.
+@out WELCOME 또는 LOCKED를 출력해요.
+@ex open => WELCOME :: 암호가 맞아요.
+@ex Open => LOCKED :: 대문자와 소문자는 서로 다른 글자예요.
+@test close ; opened ; ope ; OPEN
+@code
+s = input()
+if s == "open":
+    print("WELCOME")
+else:
+    print("LOCKED")
+@hint 글자가 같은지 볼 때는 `==`를 쓰고, 글자는 따옴표로 감싸요.
+@sol 입력받은 글자가 `"open"`과 똑같은지 비교해요.
+@py raw lambda s: {"open": "WELCOME"}.get(s, "LOCKED")
+
+== 방학 달력 | w | 반복 출력
+방학이 n일이에요. Day 1부터 Day n까지 한 줄에 하나씩 출력해요.
+@in 첫째 줄에 1 이상 50 이하인 정수 n이 주어져요.
+@out 예제와 같은 모양으로 n줄을 출력해요.
+@ex 3 => Day 1 / Day 2 / Day 3 :: 세 줄을 출력했어요.
+@test 1 ; 2 ; 10 ; 50
+@code
+n = int(input())
+for i in range(1, n + 1):
+    print("Day", i)
+@hint `range(1, n + 1)`은 1부터 n까지예요.
+@sol i가 1부터 n까지 바뀌는 동안 `print("Day", i)`를 해요. 쉼표를 쓰면 사이에 공백이 하나 들어가요.
+@py lambda n: "\n".join(f"Day {i+1}" for i in range(n))
+
+== 줄넘기 합계 | w | 리스트의 합
+n일 동안 줄넘기를 한 횟수가 주어져요. 모두 몇 번 했는지 출력해요.
+@in 첫째 줄에 날의 수 n이 주어져요. 1 이상 100 이하예요.
+둘째 줄에 횟수 n개가 공백으로 나뉘어 주어져요. 0 이상 1000 이하인 정수예요.
+@out 줄넘기 횟수의 합을 출력해요.
+@ex 4 / 30 50 0 45 => 125 :: 30 + 50 + 0 + 45 = 125예요.
+@test 1 / 0 ; 1 / 1000 ; 3 / 1 2 3 ; 5 / 10 20 30 40 50
+@code
+n = int(input())
+a = list(map(int, input().split()))
+print(sum(a))
+@hint 한 줄에 있는 여러 수는 `list(map(int, input().split()))`으로 받아요.
+@sol `split()`으로 나누고 `map(int, ...)`으로 모두 수로 바꿔요. `sum(a)`가 합이에요.
+@py lambda n, *a: sum(a)
+
+== 이름 세로로 쓰기 | w | 문자열 훑기
+단어를 입력받아 한 줄에 한 글자씩 출력해요.
+@in 첫째 줄에 알파벳으로만 이루어진 단어가 주어져요. 길이는 1 이상 50 이하예요.
+@out 단어의 글자를 한 줄에 하나씩 출력해요.
+@ex Mina => M / i / n / a :: 네 글자를 네 줄에 썼어요.
+@test A ; ok ; python ; HelloWorld
+@code
+s = input()
+for c in s:
+    print(c)
+@hint 문자열을 for문에 넣으면 글자가 하나씩 나와요.
+@sol `for c in s`는 s의 글자를 앞에서부터 하나씩 c에 담아요. `print`는 한 번 할 때마다 줄을 바꿔요.
+@py raw lambda s: "\n".join(s)
+
+== 색종이의 넓이 | b | 거듭제곱
+한 변의 길이가 a인 정사각형 색종이의 넓이를 구하려고 해요.
+@in 첫째 줄에 1 이상 1000 이하인 정수 a가 주어져요.
+@out 색종이의 넓이를 출력해요.
+@ex 7 => 49 :: 7 × 7 = 49예요.
+@test 1 ; 2 ; 10 ; 1000
+@code
+a = int(input())
+area = ⟦a ** 2⟧
+print(area)
+@hint 정사각형의 넓이는 한 변을 두 번 곱한 값이에요.
+@sol `a * a` 또는 `a ** 2`로 써요. 파이썬에서 `**`는 거듭제곱이에요.
+@py lambda a: a * a
+
+== 짝수면 절반 | b | 조건과 몫
+n이 짝수이면 2로 나눈 값을, 홀수이면 n을 그대로 출력하려고 해요.
+@in 첫째 줄에 1 이상 1000 이하인 정수 n이 주어져요.
+@out n이 짝수이면 2로 나눈 값을, 홀수이면 n을 출력해요.
+@ex 14 => 7 :: 14는 짝수라서 절반인 7이에요.
+@ex 9 => 9 :: 9는 홀수라서 그대로예요.
+@test 1 ; 2 ; 1000 ; 999 ; 6
+@code
+n = int(input())
+if ⟦n % 2 == 0⟧:
+    print(⟦n // 2⟧)
+else:
+    print(n)
+@hint `/`로 나누면 7.0처럼 소수가 나와요. 몫만 구하는 기호는 무엇일까요?
+@sol 짝수인지는 `n % 2 == 0`으로 알아봐요.|`//`는 나눈 몫을 정수로 구해요.
+@py lambda n: n if n & 1 else n >> 1
+
+== 메아리 | b | 문자열 반복
+단어 하나를 n번 이어서 출력하려고 해요.
+@in 첫째 줄에 단어가 주어져요. 알파벳 소문자로만 이루어지고 길이는 1 이상 20 이하예요.
+둘째 줄에 1 이상 10 이하인 정수 n이 주어져요.
+@out 단어를 n번 이어서 출력해요.
+@ex ho / 3 => hohoho :: ho를 세 번 이었어요.
+@test a / 1 ; ab / 2 ; yahoo / 5 ; z / 10
+@code
+word = input()
+n = int(input())
+print(⟦word * n⟧)
+@hint 파이썬에서는 문자열에 수를 곱할 수 있어요.
+@sol `word * n`은 word를 n번 이어 붙인 문자열이에요.
+@py lambda w, n: "".join(w for _ in range(n))
+
+== 거꾸로 부르는 노래 | b | 슬라이싱
+단어를 거꾸로 뒤집어서 출력하려고 해요.
+@in 첫째 줄에 알파벳 소문자로만 이루어진 단어가 주어져요. 길이는 1 이상 100 이하예요.
+@out 뒤집은 단어를 출력해요.
+@ex music => cisum :: 마지막 글자부터 차례로 썼어요.
+@test a ; ab ; noon ; python ; zzy
+@code
+s = input()
+result = ⟦s[::-1]⟧
+print(result)
+@hint `s[시작:끝:간격]`에서 간격을 -1로 하면 뒤에서부터 봐요.
+@sol `s[::-1]`은 처음부터 끝까지를 거꾸로 꺼낸 문자열이에요.
+@py raw lambda s: "".join(reversed(s))
+
+== 열 살 넘은 동물 | b | 리스트에 담기
+동물 n마리의 나이가 주어질 때, 10살보다 나이가 많은 동물의 나이만 모아 출력하려고 해요.
+@in 첫째 줄에 동물의 수 n이 주어져요. 1 이상 100 이하예요.
+둘째 줄에 나이 n개가 공백으로 나뉘어 주어져요. 1 이상 50 이하인 정수이고, 10보다 큰 수가 하나는 꼭 있어요.
+@out 10보다 큰 나이를 주어진 차례대로 공백으로 나누어 한 줄에 출력해요.
+@ex 5 / 3 12 10 25 7 => 12 25 :: 10은 10보다 크지 않아서 빠져요.
+@test 1 / 11 ; 3 / 10 11 12 ; 4 / 50 1 50 1 ; 2 / 9 40
+@code
+n = int(input())
+ages = list(map(int, input().split()))
+result = []
+for age in ages:
+    if ⟦age > 10⟧:
+        ⟦result.append(age)⟧
+print(*result)
+@hint 리스트의 맨 뒤에 값을 넣는 명령어는 `append`예요.
+@sol 10보다 크면 `result.append(age)`로 담아요.|`print(*result)`는 리스트의 값을 공백으로 나누어 출력해요.
+@py lambda n, *a: " ".join(str(x) for x in a if x > 10)

@@ -2,7 +2,7 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
+위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
 
 - `notepad/` `cnotepad/`: 메모장으로 C++와 C언어를 실행하는 방법(두 쪽의 글이 거의 같으니 함께 고친다)
 - `data/`: 자료구조 메뉴. 그 안에 스택(`stack/`), 큐(`queue/`), 트리(`tree/`), 그래프(`graph/`), 우선순위 큐(`pq/`), 연결 리스트(`linked/`), 정렬(`sort/`), 이진 탐색(`bsearch/`), 맵과 셋(`mapset/`), 확인문제(`datacheck1/`~`datacheck4/`)가 있다
@@ -109,6 +109,11 @@
 - `cospro3/`, `cos3check1`~`cos3check10`: 모의고사 10회(10문제씩: 완성형 5, 부분형 5), 50분. 문제는 `src/cospro3/<회>.txt`(형식은 `load.py` 맨 위), 메뉴 안내는 `src/cospro3/about.html`.
 - 3급은 `solution` 함수가 아니라 입력을 받아 출력하는 프로그램을 써요. 화면, 실행기, 결과표는 2급의 `src/cospro/` 파일을 같이 써요(`play.js`의 `IO`가 3급이라는 뜻). 이 파일들을 고치면 두 급을 모두 점검해요.
 - 고친 뒤 `py build.py`와 `bash src/cospro3/test.sh`로 점검해요.
+
+## COS Pro 3급·2급(파이썬)
+- `cospro3py/`와 `cos3pycheck1`~`cos3pycheck10`은 3급(완성형 5, 부분형 5), `cospro2py/`와 `cos2pycheck1`~`cos2pycheck10`은 2급(함수 작성 2, 빈칸 4, 한 줄 고치기 4), 각 50분. 문제는 `src/cospy/3/<회>.txt`, `src/cospy/2/<회>.txt`(형식은 `src/cospy/load.py` 맨 위), 메뉴 안내는 각 폴더의 `about.html`.
+- 화면과 결과표는 C++판의 `src/cospro/` 파일을 같이 써요(`play.js`의 `PY`가 파이썬이라는 뜻). 코드는 브라우저의 Pyodide로 돌려요: 워커와 오류 풀이는 `src/cospro/py.js`, 파이썬 쪽은 `src/cospy/run.py`.
+- 고친 뒤 `py build.py`와 `bash src/cospy/test.sh`로 점검해요. 화면 파일을 고치면 C++판 점검도 함께 해요.
 
 ## COS Pro 2급(C++)
 - `cospro/`, `coscheck1`~`coscheck10`: 모의고사 10회(10문제씩: 함수 작성 2, 빈칸 4, 한 줄 고치기 4), 50분. 문제는 `src/cospro/<회>.txt`(형식은 `load.py` 맨 위), 화면은 `page.html`, `play.js`, `cos.css`, 결과표와 그림 저장은 `result.js`, 메뉴 안내는 `about.html`.

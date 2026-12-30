@@ -1,0 +1,207 @@
+== 택배 무게 나누기 | w | 구간별 개수
+택배의 무게가 든 weights가 주어져요. 무게가 5 이하이면 가벼운 것, 5보다 크고 20 이하이면 보통, 20보다 크면 무거운 것이에요. 가벼운 것, 보통, 무거운 것의 수를 차례로 담은 리스트를 return 해요.
+@param weights: 택배의 무게. 길이는 1 이상 100 이하이고, 원소는 1 이상 50 이하인 정수예요.
+@ret [가벼운 것의 수, 보통의 수, 무거운 것의 수]
+@ex [3, 12, 5, 30, 20] => [2, 2, 1] :: 3과 5, 12와 20, 30으로 나뉘어요.
+@test [5] ; [6] ; [21] ; [20, 21, 5, 6] ; [50, 50, 50] ; [1, 2, 3, 4, 5, 6]
+@code
+def solution(weights):
+    answer = [0, 0, 0]
+    for w in weights:
+        if w <= 5:
+            answer[0] += 1
+        elif w <= 20:
+            answer[1] += 1
+        else:
+            answer[2] += 1
+    return answer
+@hint 0이 세 개 든 리스트를 만들고, 알맞은 칸을 1씩 늘려요.
+@sol 무게마다 어느 묶음인지 보고 그 칸을 늘려요. 5와 20이 어느 쪽인지 조심해요.
+@py lambda a: [sum(x < 6 for x in a), sum(5 < x < 21 for x in a), sum(x > 20 for x in a)]
+
+== 전화번호 가운데 가리기 | w | 문자열 나누기
+"010-1234-5678" 모양의 전화번호 phone이 주어져요. 가운데 부분의 숫자를 모두 *로 바꾼 전화번호를 return 해요.
+@param phone: 숫자 세 묶음이 줄표(-)로 이어진 전화번호. 가운데 묶음은 세 자리 또는 네 자리예요.
+@ret 가운데 묶음을 가린 전화번호
+@ex "010-1234-5678" => "010-****-5678" :: 가운데 네 자리를 가렸어요.
+@ex "031-555-0199" => "031-***-0199" :: 가운데가 세 자리이면 별도 세 개예요.
+@test "02-1234-1234" ; "010-0000-0000" ; "011-987-6543" ; "02-333-4444"
+@code
+def solution(phone):
+    parts = phone.split("-")
+    parts[1] = "*" * len(parts[1])
+    answer = "-".join(parts)
+    return answer
+@hint `split("-")`로 나누면 세 묶음이 든 리스트가 돼요.
+@sol 가운데 묶음 `parts[1]`을 길이만큼의 별로 바꾸고 `"-".join(parts)`로 다시 이어요.
+@py lambda s: s[:s.find("-") + 1] + "*" * (s.rfind("-") - s.find("-") - 1) + s[s.rfind("-"):]
+
+== 살 수 있는 장난감 | b | 함수 조립
+돈 money로 살 수 있는 장난감, 곧 값이 money 이하인 장난감 가운데 가장 비싼 것의 값을 구해요. 살 수 있는 것이 없으면 0이에요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>값이 money 이하인 장난감만 모아요.</li><li>모은 것이 없으면 0을 return 해요.</li><li>모은 것 가운데 가장 큰 값을 구해요.</li></ol>
+@param prices: 장난감의 값. 길이는 1 이상 100 이하이고, 원소는 100 이상 100000 이하인 정수예요.
+@param money: 가진 돈. 0 이상 100000 이하인 정수예요.
+@ret 살 수 있는 가장 비싼 장난감의 값. 없으면 0
+@ex [3000, 7000, 5000], 6000 => 5000 :: 3000원과 5000원 가운데 5000원이 비싸요.
+@ex [3000], 2999 => 0 :: 살 수 있는 장난감이 없어요.
+@test [100], 100 ; [500, 400, 300], 100000 ; [900, 800, 700], 750 ; [200, 200], 0
+@code
+def func_a(arr):
+    best = arr[0]
+    for x in arr:
+        if x > best:
+            best = x
+    return best
+
+def func_b(arr, limit):
+    result = []
+    for x in arr:
+        if x <= limit:
+            result.append(x)
+    return result
+
+def func_c(arr):
+    return len(arr) == 0
+
+def solution(prices, money):
+    can = func_⟦b⟧(⟦prices, money⟧)
+    if func_⟦c⟧(⟦can⟧):
+        return 0
+    answer = func_⟦a⟧(⟦can⟧)
+    return answer
+@hint 매개변수가 두 개인 함수는 하나예요. 참이나 거짓을 돌려주는 함수도 하나예요.
+@sol func_b는 살 수 있는 것을 모으고, func_c는 비었는지 보고, func_a는 가장 큰 값을 구해요.|빈 리스트에서 `arr[0]`을 꺼내면 오류가 나니까 먼저 비었는지 확인해요.
+@py lambda a, m: max([x for x in a if x <= m], default=0)
+
+== 약속 시각 구하기 | b | 함수 조립
+"HH:MM" 모양의 시각 now에서 minutes분이 지난 시각을 구해요. 24시가 되면 00시로 돌아가요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>시각을 0시부터 지난 분으로 바꿔요.</li><li>minutes를 더하고, 하루(1440분)로 나눈 나머지를 구해요.</li><li>분을 다시 "HH:MM" 모양으로 바꿔요.</li></ol>
+@param now: "HH:MM" 모양의 시각. 시는 00부터 23까지, 분은 00부터 59까지예요.
+@param minutes: 0 이상 10000 이하인 정수예요.
+@ret "HH:MM" 모양의 시각
+@ex "09:50", 25 => "10:15" :: 9시 50분에서 25분이 지났어요.
+@ex "23:30", 40 => "00:10" :: 자정을 넘겼어요.
+@test "00:00", 0 ; "12:00", 1440 ; "00:00", 9 ; "18:45", 10000 ; "05:05", 55
+@code
+def func_a(total):
+    return "%02d:%02d" % (total // 60, total % 60)
+
+def func_b(time):
+    return int(time[:2]) * 60 + int(time[3:])
+
+def func_c(total, add):
+    return (total + add) % 1440
+
+def solution(now, minutes):
+    start = func_⟦b⟧(⟦now⟧)
+    end = func_⟦c⟧(⟦start, minutes⟧)
+    answer = func_⟦a⟧(⟦end⟧)
+    return answer
+@hint 문자열을 받아 수를 돌려주는 함수와, 수를 받아 문자열을 돌려주는 함수를 찾아보세요.
+@sol func_b로 분으로 바꾸고, func_c로 더하고, func_a로 시각 모양을 만들어요.|`%02d`는 한 자리 수의 앞에 0을 붙여 두 자리로 써요.
+@py lambda t, m: (lambda x: f"{x//60%24:02d}:{x%60:02d}")(int(t.split(":")[0]) * 60 + int(t.split(":")[1]) + m)
+
+== 목표 거리를 채운 날 | b | 합이 넘는 순간
+날마다 달린 거리 runs가 주어져요. 첫날부터 달린 거리를 더해 처음으로 goal 이상이 되는 날이 며칠째인지 구해요. 끝까지 goal이 되지 않으면 -1이에요.
+@param runs: 날마다 달린 거리. 길이는 1 이상 100 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@param goal: 목표 거리. 1 이상 10000 이하인 정수예요.
+@ret 목표를 채운 날이 며칠째인지. 채우지 못하면 -1
+@ex [3, 5, 4, 6], 10 => 3 :: 3 + 5 + 4 = 12로 셋째 날에 10을 넘어요.
+@ex [1, 1], 5 => -1 :: 모두 더해도 2예요.
+@test [5], 5 ; [0, 0, 1], 1 ; [2, 2, 2], 6 ; [2, 2, 2], 7 ; [100, 1], 50
+@code
+def solution(runs, goal):
+    total = 0
+    for i in range(len(runs)):
+        ⟦total += runs[i]⟧
+        if ⟦total >= goal⟧:
+            return ⟦i + 1⟧
+    return ⟦-1⟧
+@hint 칸 번호는 0부터, 날은 1일째부터예요.
+@sol 목표를 채우는 순간 바로 return 하면 함수가 끝나요.|반복이 끝날 때까지 return 하지 못했으면 목표를 채우지 못한 거예요.
+@py lambda a, g: next((i for i in range(1, len(a) + 1) if sum(a[:i]) >= g), -1)
+
+== 세 손가락 나라의 수 | b | 진법 바꾸기
+세 손가락 나라에서는 0, 1, 2만으로 수를 써요. 우리가 쓰는 수 n을 3으로 나눈 나머지를 뒤에서부터 채워 이 나라의 수로 바꿔요.
+@param n: 1 이상 100000 이하인 정수예요.
+@ret 0, 1, 2로 쓴 수(문자열)
+@ex 11 => "102" :: 9 × 1 + 3 × 0 + 1 × 2 = 11이에요.
+@test 1 ; 2 ; 3 ; 26 ; 27 ; 100000
+@code
+def solution(n):
+    answer = ""
+    while ⟦n > 0⟧:
+        answer = ⟦str(n % 3) + answer⟧
+        n = ⟦n // 3⟧
+    return answer
+@hint 나중에 구한 나머지일수록 앞자리예요.
+@sol 나머지를 문자열로 바꾸어 answer의 앞에 붙이고, n을 3으로 나눈 몫으로 바꿔요.
+@py lambda n: (lambda f: f(f, n))(lambda f, x: (f(f, x // 3) if x > 2 else "") + "012"[x % 3])
+
+== 거꾸로 쌓기 | f | 넣는 자리 고치기
+리스트의 차례를 뒤집은 새 리스트를 만드는 코드를 작성했어요. 그런데 차례가 그대로예요.
+@param arr: 길이는 1 이상 100 이하이고, 원소는 0 이상 1000 이하인 정수예요.
+@ret 차례를 뒤집은 리스트
+@ex [1, 2, 3] => [3, 2, 1] :: 3이 맨 앞에 왔어요.
+@test [5] ; [1, 1, 2] ; [9, 8] ; [4, 0, 4, 1]
+@code
+def solution(arr):
+    answer = []
+    for x in arr:
+        answer.append(x) #~ answer.insert(0, x)
+    return answer
+@hint 나중에 나온 값이 앞에 와야 해요. 맨 앞에 넣는 명령어를 떠올려 보세요.
+@sol `append`는 맨 뒤에 넣어요. `insert(0, x)`는 0번 자리, 곧 맨 앞에 넣어요.
+@py lambda a: a[::-1]
+
+== 줄임말 만들기 | f | 첫 글자 모으기
+문장에 있는 단어의 첫 글자만 모아 줄임말을 만드는 코드를 작성했어요. 그런데 마지막 글자가 모여요.
+@param sentence: 알파벳과 공백으로 이루어진 문장. 길이는 1 이상 100 이하이고, 단어 사이에는 공백이 하나씩 있어요.
+@ret 단어의 첫 글자를 이은 문자열
+@ex "Be Right Back" => "BRB" :: B, R, B를 모았어요.
+@test "Hello" ; "a b" ; "Laugh Out Loud" ; "very important person"
+@code
+def solution(sentence):
+    answer = ""
+    for word in sentence.split():
+        answer += word[-1] #~ answer += word[0]
+    return answer
+@hint -1번 글자는 어느 글자일까요?
+@sol `word[-1]`은 마지막 글자, `word[0]`은 첫 글자예요.
+@py lambda s: "".join(w[:1] for w in s.split())
+
+== 가장 많이 남은 물건 | f | 딕셔너리 비교
+물건의 이름과 남은 수가 든 딕셔너리에서 가장 많이 남은 물건의 이름을 찾는 코드를 작성했어요. 그런데 가장 적게 남은 물건이 나와요.
+@param stock: 물건의 이름이 키이고 남은 수가 값인 딕셔너리. 물건은 1개 이상 20개 이하이고, 남은 수는 1 이상 1000 이하인 서로 다른 정수예요.
+@ret 가장 많이 남은 물건의 이름
+@ex {"pen": 12, "ruler": 30, "book": 7} => "ruler" :: ruler가 30개로 가장 많아요.
+@test {"a": 1} ; {"a": 1, "b": 2} ; {"x": 9, "y": 8, "z": 7} ; {"cup": 5, "hat": 100, "bag": 50}
+@code
+def solution(stock):
+    names = list(stock)
+    answer = names[0]
+    for name in names:
+        if stock[name] < stock[answer]: #~ if stock[name] > stock[answer]:
+            answer = name
+    return answer
+@hint answer에는 지금까지 가장 많이 남은 물건의 이름이 들어 있어야 해요.
+@sol 지금 물건이 더 많이 남았을 때 바꿔야 하니까 `>`로 고쳐요.
+@py lambda d: max(d, key=d.get)
+
+== 세로줄의 합 | f | 2차원 리스트의 칸
+수가 적힌 표에서 세로줄마다의 합을 왼쪽부터 담는 코드를 작성했어요. 그런데 가로줄의 합이 나와요. 표는 가로와 세로의 칸 수가 같아요.
+@param grid: n행 n열인 2차원 리스트. n은 1 이상 10 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@ret 세로줄마다의 합이 든 리스트
+@ex [[1, 2], [3, 4]] => [4, 6] :: 1 + 3 = 4, 2 + 4 = 6이에요.
+@test [[5]] ; [[0, 1], [0, 1]] ; [[1, 2, 3], [4, 5, 6], [7, 8, 9]] ; [[9, 0, 0], [9, 0, 0], [9, 0, 1]]
+@code
+def solution(grid):
+    n = len(grid)
+    answer = []
+    for j in range(n):
+        total = 0
+        for i in range(n):
+            total += grid[j][i] #~ total += grid[i][j]
+        answer.append(total)
+    return answer
+@hint 앞의 번호가 가로줄, 뒤의 번호가 세로줄이에요. 한 세로줄을 더할 때 바뀌어야 하는 번호는 무엇일까요?
+@sol j번 세로줄의 칸은 `grid[0][j]`, `grid[1][j]`처럼 앞의 번호가 바뀌어요. 그래서 `grid[i][j]`를 더해요.
+@py lambda g: [sum(c) for c in zip(*g)]

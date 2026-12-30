@@ -1,0 +1,165 @@
+== 시 분 초로 바꾸기 | w | 몫과 나머지
+초를 입력받아 몇 시간 몇 분 몇 초인지 출력해요.
+@in 첫째 줄에 1 이상 100000 이하인 정수가 주어져요.
+@out 시간, 분, 초를 공백으로 나누어 한 줄에 출력해요.
+@ex 3725 => 1 2 5 :: 1시간은 3600초예요. 남은 125초는 2분 5초예요.
+@test 1 ; 60 ; 3600 ; 3599 ; 100000
+@code
+t = int(input())
+h = t // 3600
+m = t % 3600 // 60
+s = t % 60
+print(h, m, s)
+@hint 3600으로 나눈 몫이 시간이에요. 나머지로 분과 초를 구해요.
+@sol 남은 초 `t % 3600`을 60으로 나눈 몫이 분이고, 나머지가 초예요.
+@py lambda t: f"{t//3600} {t//60%60} {t%60}"
+
+== 과속 단속 | w | 세 갈래 조건
+자동차의 빠르기가 50 이하이면 OK, 51부터 70까지는 SLOW, 71 이상이면 STOP을 출력해요.
+@in 첫째 줄에 0 이상 200 이하인 정수가 주어져요.
+@out OK, SLOW, STOP 가운데 하나를 출력해요.
+@ex 63 => SLOW :: 51부터 70까지예요.
+@test 50 ; 51 ; 70 ; 71 ; 0 ; 200
+@code
+v = int(input())
+if v <= 50:
+    print("OK")
+elif v <= 70:
+    print("SLOW")
+else:
+    print("STOP")
+@hint 작은 수부터 차례로 확인해요.
+@sol 50 이하가 아니면 이미 51 이상이니까, 다음에는 70 이하인지만 보면 돼요.
+@py lambda v: ("OK", "SLOW", "STOP")[(v > 50) + (v > 70)]
+
+== 3의 배수 빼고 쓰기 | w | 조건에 맞는 수
+두 정수 a와 b를 입력받아 a부터 b까지의 수 가운데 3의 배수가 아닌 수를 모두 출력해요.
+@in 첫째 줄에 a와 b가 공백으로 나뉘어 주어져요. 1 이상 100 이하인 정수이고, a는 b보다 작아요.
+@out 3의 배수가 아닌 수를 작은 수부터 공백으로 나누어 한 줄에 출력해요.
+@ex 4 10 => 4 5 7 8 10 :: 6과 9를 뺐어요.
+@test 1 2 ; 3 4 ; 1 100 ; 8 9
+@code
+a, b = map(int, input().split())
+for i in range(a, b + 1):
+    if i % 3 != 0:
+        print(i, end=" ")
+@hint 같지 않은지 볼 때는 `!=`를 써요.
+@sol `range(a, b + 1)`로 a부터 b까지 보면서 `i % 3 != 0`인 수만 출력해요.
+@py lambda a, b: " ".join(str(i) for i in range(a, b + 1) if i % 3)
+
+== 사전 순서로 줄 세우기 | w | 문자열 정렬
+단어들을 사전에 나오는 차례로 정렬해서 출력해요.
+@in 첫째 줄에 단어가 공백으로 나뉘어 주어져요. 1개 이상 50개 이하이고, 알파벳 소문자로만 이루어져요.
+@out 정렬한 단어를 한 줄에 하나씩 출력해요.
+@ex pear apple grape => apple / grape / pear :: a, g, p 차례예요.
+@test z ; b a ; car cat cap ; aa a aaa ; dog dog ant
+@code
+words = input().split()
+words.sort()
+for w in words:
+    print(w)
+@hint 문자열이 든 리스트에 `sort()`를 쓰면 사전 차례가 돼요.
+@sol `split()`으로 나눈 리스트를 정렬하고, 한 줄에 하나씩 출력해요.
+@py lambda *a: "\n".join(sorted(a))
+
+== 체스판 무늬 | w | 겹친 반복문
+가로와 세로가 n칸인 판을 #과 .으로 번갈아 칠한 모양을 출력해요. 왼쪽 위 칸은 #이고, 위아래와 양옆으로 이웃한 칸은 언제나 서로 달라요.
+@in 첫째 줄에 1 이상 30 이하인 정수 n이 주어져요.
+@out 판의 모양을 n줄에 걸쳐 출력해요.
+@ex 3 => #.# / .#. / #.# :: 이웃한 칸끼리 달라요.
+@test 1 ; 2 ; 4 ; 9
+@code
+n = int(input())
+for i in range(n):
+    line = ""
+    for j in range(n):
+        if (i + j) % 2 == 0:
+            line += "#"
+        else:
+            line += "."
+    print(line)
+@hint 줄 번호와 칸 번호를 더한 값이 짝수인지 홀수인지 살펴보세요.
+@sol 옆이나 아래로 한 칸 가면 `i + j`가 1 커져서 짝수와 홀수가 바뀌어요.
+@py lambda n: "\n".join(("#." * n)[i % 2:i % 2 + n] for i in range(n))
+
+== 양끝 글자 떼기 | b | 슬라이싱
+단어의 첫 글자와 마지막 글자를 떼고 남은 글자를 출력하려고 해요.
+@in 첫째 줄에 알파벳 소문자로만 이루어진 단어가 주어져요. 길이는 3 이상 100 이하예요.
+@out 남은 글자를 출력해요.
+@ex planet => lane :: p와 t를 뗐어요.
+@test abc ; aaaa ; python ; zebra
+@code
+s = input()
+print(⟦s[1:-1]⟧)
+@hint 1번 글자부터 마지막 글자 바로 앞까지 꺼내요.
+@sol `s[1:-1]`은 1번부터 -1번 바로 앞까지예요. 끝 번호의 글자는 들어가지 않아요.
+@py raw lambda s: "".join(s[i] for i in range(1, len(s) - 1))
+
+== 합격일까 | b | 평균과 과락
+세 과목의 평균이 70점 이상이고 모든 과목이 40점 이상이면 PASS, 아니면 FAIL을 출력하려고 해요.
+@in 첫째 줄에 세 과목의 점수가 공백으로 나뉘어 주어져요. 0 이상 100 이하인 정수예요.
+@out PASS 또는 FAIL을 출력해요.
+@ex 80 75 60 => PASS :: 평균은 약 71.7점이고 모두 40점 이상이에요.
+@ex 100 100 39 => FAIL :: 평균은 높지만 39점인 과목이 있어요.
+@test 70 70 70 ; 70 70 69 ; 100 100 40 ; 40 40 40 ; 30 95 95
+@code
+a = list(map(int, input().split()))
+avg = ⟦sum(a) / 3⟧
+if avg >= 70 and ⟦min(a) >= 40⟧:
+    print("PASS")
+else:
+    print("FAIL")
+@hint 가장 낮은 점수가 40점 이상이면 모든 과목이 40점 이상이에요.
+@sol 과목을 하나씩 확인하지 않아도 `min(a) >= 40`이면 돼요.
+@py lambda *a: "PASS" if sum(a) >= 210 and all(x > 39 for x in a) else "FAIL"
+
+== 같은 단어 세기 | b | 문장에서 찾기
+문장에 단어 target이 몇 번 나오는지 세려고 해요. 단어 전체가 똑같을 때만 세요.
+@in 첫째 줄에 알파벳 소문자와 공백으로 이루어진 문장이 주어져요.
+둘째 줄에 단어 target이 주어져요.
+@out target이 나오는 횟수를 출력해요.
+@ex the cat and the dog / the => 2 :: the가 두 번 나와요.
+@ex then the other / the => 1 :: then과 other는 the와 다른 단어예요.
+@test a / a ; a / b ; go go go / go ; one two / three
+@code
+words = input().split()
+target = input()
+count = 0
+for w in words:
+    if ⟦w == target⟧:
+        ⟦count += 1⟧
+print(count)
+@hint 단어를 하나씩 보면서 target과 똑같은지 비교해요.
+@sol 문장을 단어로 나누고 `==`로 비교해요. `words.count(target)`으로 구할 수도 있어요.
+@py raw lambda s: s.split("\n")[0].split().count(s.split("\n")[1])
+
+== 모두 곱하기 | b | 곱 모으기
+주어진 수를 모두 곱한 값을 구하려고 해요.
+@in 첫째 줄에 정수가 공백으로 나뉘어 주어져요. 1개 이상 10개 이하이고, -10 이상 10 이하예요.
+@out 모두 곱한 값을 출력해요.
+@ex 2 3 -4 => -24 :: 2 × 3 × (-4) = -24예요.
+@test 5 ; 0 9 9 ; -1 -1 ; 10 10 10 10 10 10 10 10 10 10
+@code
+a = list(map(int, input().split()))
+result = ⟦1⟧
+for x in a:
+    result ⟦*=⟧ x
+print(result)
+@hint 0에서 시작하면 무엇을 곱해도 0이에요.
+@sol result를 1에서 시작해서 차례로 곱해요. `*=`는 곱한 값을 다시 담아요.
+@py lambda *a: __import__("math").prod(a)
+
+== 며칠 뒤의 요일 | b | 리스트와 나머지
+오늘은 일요일(SUN)이에요. n일 뒤의 요일을 구하려고 해요.
+@in 첫째 줄에 0 이상 10000 이하인 정수 n이 주어져요.
+@out 요일을 SUN, MON, TUE, WED, THU, FRI, SAT 가운데 하나로 출력해요.
+@ex 3 => WED :: 월, 화, 수요일 차례예요.
+@ex 7 => SUN :: 7일이 지나면 같은 요일이에요.
+@test 0 ; 6 ; 8 ; 10000 ; 100
+@code
+days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+n = int(input())
+print(⟦days[n % 7]⟧)
+@hint 요일은 7일마다 되풀이돼요.
+@sol n을 7로 나눈 나머지는 0부터 6까지라서 리스트의 칸 번호로 쓸 수 있어요.
+@py lambda n: "SUNMONTUEWEDTHUFRISAT"[n % 7 * 3:n % 7 * 3 + 3]

@@ -1,0 +1,208 @@
+== 청소 당번 정하기 | w | 둥글게 이어지는 번호
+1번부터 n번까지의 학생이 하루에 k명씩 번호 차례대로 청소를 해요. n번 다음은 다시 1번이에요. day번째 날에 청소하는 학생의 번호를 차례대로 담은 리스트를 return 해요.
+@param n: 학생 수. 2 이상 40 이하인 정수예요.
+@param k: 하루에 청소하는 학생 수. 1 이상 n 이하인 정수예요.
+@param day: 1 이상 200 이하인 정수예요.
+@ret day번째 날에 청소하는 학생의 번호가 든 리스트
+@ex 5, 2, 3 => [5, 1] :: 1일째 1, 2번, 2일째 3, 4번, 3일째 5, 1번이에요.
+@test 2, 1, 1 ; 4, 4, 9 ; 7, 3, 3 ; 10, 3, 4 ; 40, 7, 200
+@code
+def solution(n, k, day):
+    answer = []
+    start = (day - 1) * k
+    for i in range(k):
+        answer.append((start + i) % n + 1)
+    return answer
+@hint 전날까지 몇 명이 청소했는지 구하면 오늘 처음 청소할 학생을 알 수 있어요.
+@sol 0부터 세어 `(start + i) % n`으로 돌린 다음 1을 더하면 1번부터 n번까지의 번호가 돼요.
+@py lambda n, k, d: (list(range(1, n + 1)) * (d * k // n + 1))[(d - 1) * k:d * k]
+
+== 두 이름의 같은 글자 | w | 공통으로 있는 글자
+두 문자열 a와 b에 모두 들어 있는 글자를 사전 차례로 이은 문자열을 return 해요. 같은 글자는 한 번만 쓰고, 모두 들어 있는 글자가 없으면 빈 문자열을 return 해요.
+@param a: 알파벳 소문자로만 이루어진 문자열. 길이는 1 이상 100 이하예요.
+@param b: 알파벳 소문자로만 이루어진 문자열. 길이는 1 이상 100 이하예요.
+@ret 모두 들어 있는 글자를 이은 문자열
+@ex "orange", "grape" => "aegr" :: a, e, g, r이 두 단어에 모두 있어요.
+@ex "sky", "moon" => "" :: 함께 있는 글자가 없어요.
+@test "a", "a" ; "aaa", "aa" ; "zyx", "xyz" ; "banana", "bandana" ; "hello", "yellow"
+@code
+def solution(a, b):
+    answer = ""
+    for c in sorted(set(a)):
+        if c in b:
+            answer += c
+    return answer
+@hint `set()`은 같은 글자를 하나로 만들고, `sorted()`는 사전 차례로 정렬해요.
+@sol a의 글자를 겹치지 않게 정렬해 두고, b에도 있는 글자만 이어요.
+@py lambda a, b: "".join(chr(i) for i in range(97, 123) if chr(i) in a and chr(i) in b)
+
+== 회원 할인 | b | 함수 조립
+회원 등급에 따라 할인해 줘요. "gold"는 20퍼센트, "silver"는 10퍼센트, 그 밖에는 할인이 없어요. 할인한 값이 30000원보다 적으면 배송비 3000원을 더해요. 내야 할 돈을 구해요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>등급에 맞는 할인율을 구해요.</li><li>할인한 값을 구해요.</li><li>필요하면 배송비를 더해요.</li></ol>
+@param price: 물건값. 1000 이상 100000 이하인 100의 배수예요.
+@param grade: 회원 등급
+@ret 내야 할 돈
+@ex 40000, "gold" => 32000 :: 20퍼센트를 할인하고, 30000원 이상이라 배송비가 없어요.
+@ex 20000, "silver" => 21000 :: 할인한 18000원에 배송비를 더해요.
+@test 30000, "basic" ; 30000, "gold" ; 1000, "basic" ; 100000, "silver" ; 33300, "silver"
+@code
+def func_a(price):
+    if price < 30000:
+        return price + 3000
+    return price
+
+def func_b(grade):
+    if grade == "gold":
+        return 20
+    if grade == "silver":
+        return 10
+    return 0
+
+def func_c(price, rate):
+    return price * (100 - rate) // 100
+
+def solution(price, grade):
+    rate = func_⟦b⟧(⟦grade⟧)
+    sale = func_⟦c⟧(⟦price, rate⟧)
+    answer = func_⟦a⟧(⟦sale⟧)
+    return answer
+@hint 배송비는 할인하기 전의 값이 아니라 할인한 값을 보고 정해요.
+@sol func_b로 할인율을, func_c로 할인한 값을 구하고, func_a로 배송비를 더해요.
+@py lambda p, g: (lambda s: s + 3000 * (s < 30000))(p // 100 * {"gold": 80, "silver": 90}.get(g, 100))
+
+== 불을 많이 켠 숫자 | b | 함수 조립
+수를 이진수로 쓰면 0과 1로 나타낼 수 있어요. 1의 개수가 가장 많은 수를 찾아요. 1의 개수가 같으면 더 큰 수를 골라요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>수마다 이진수로 쓸 때의 1의 개수를 구해요.</li><li>지금까지 고른 수보다 나은지 비교해요.</li><li>나으면 바꿔요.</li></ol>
+@param nums: 길이는 1 이상 100 이하이고, 원소는 1 이상 1000 이하인 정수예요.
+@ret 1의 개수가 가장 많은 수
+@ex [8, 7, 12] => 7 :: 1000, 111, 1100 가운데 111에 1이 가장 많아요.
+@ex [3, 5, 6] => 6 :: 모두 1이 두 개라서 가장 큰 6을 골라요.
+@test [1] ; [512, 256] ; [15, 16, 30] ; [1000, 999, 998] ; [2, 1, 4]
+@code
+def func_a(n):
+    count = 0
+    while n > 0:
+        count += n % 2
+        n //= 2
+    return count
+
+def func_b(c1, x1, c2, x2):
+    if c1 != c2:
+        return c1 > c2
+    return x1 > x2
+
+def solution(nums):
+    answer = nums[0]
+    for x in nums:
+        now = func_⟦a⟧(⟦x⟧)
+        best = func_⟦a⟧(⟦answer⟧)
+        if func_⟦b⟧(⟦now, x, best, answer⟧):
+            answer = ⟦x⟧
+    return answer
+@hint func_b는 앞의 두 값이 뒤의 두 값보다 나은지 알려 줘요. 어떤 차례로 넣어야 할까요?
+@sol func_a는 1의 개수를 세요. func_b에는 지금 수의 개수와 수, 그다음 고른 수의 개수와 수를 넣어요.
+@py lambda a: max(a, key=lambda x: (bin(x).count("1"), x))
+
+== 괄호 짝 맞추기 | b | 스택
+여는 괄호 "("와 닫는 괄호 ")"의 짝이 모두 맞는지 알아봐요. 여는 괄호는 쌓아 두고, 닫는 괄호가 나오면 하나를 꺼내요.
+@param s: "("와 ")"로만 이루어진 문자열. 길이는 1 이상 100 이하예요.
+@ret 짝이 모두 맞으면 True, 아니면 False
+@ex "(())()" => True :: 모든 괄호의 짝이 맞아요.
+@ex "())(" => False :: 세 번째 괄호의 짝이 없어요.
+@test "(" ; ")" ; "()" ; ")(" ; "((()" ; "()()()"
+@code
+def solution(s):
+    stack = []
+    for c in s:
+        if c == "(":
+            ⟦stack.append(c)⟧
+        else:
+            if ⟦len(stack) == 0⟧:
+                return False
+            ⟦stack.pop()⟧
+    return ⟦len(stack) == 0⟧
+@hint 꺼낼 괄호가 없거나, 끝났는데 괄호가 남아 있으면 짝이 맞지 않아요.
+@sol 닫는 괄호가 나왔는데 쌓인 것이 없으면 바로 False예요. 끝까지 본 뒤에는 쌓인 것이 없어야 True예요.
+@py lambda s: (lambda d: min(d) >= 0 and d[-1] == 0)(list(__import__("itertools").accumulate(1 if c == "(" else -1 for c in s)))
+
+== 징검다리 건너기 | b | 적힌 수만큼 뛰기
+돌마다 수가 적혀 있어요. 0번 돌에서 시작해, 밟은 돌에 적힌 수만큼 앞으로 뛰어요. 돌을 모두 벗어날 때까지 몇 번 뛰는지 구해요.
+@param stones: 돌에 적힌 수. 길이는 1 이상 100 이하이고, 원소는 1 이상 10 이하인 정수예요.
+@ret 뛰는 횟수
+@ex [2, 1, 3, 1, 1] => 2 :: 0번에서 2번으로, 2번에서 5번으로 뛰어 벗어나요.
+@test [1] ; [10] ; [1, 1, 1] ; [3, 1, 1, 2, 9, 1] ; [2, 9, 2, 9, 1, 1]
+@code
+def solution(stones):
+    answer = 0
+    now = ⟦0⟧
+    while ⟦now < len(stones)⟧:
+        now += ⟦stones[now]⟧
+        answer += 1
+    return answer
+@hint now는 지금 밟고 있는 돌의 번호예요. 언제까지 뛰어야 할까요?
+@sol 돌의 번호가 길이보다 작은 동안에는 아직 돌 위에 있어요. 밟은 돌에 적힌 수만큼 now를 늘려요.
+@py lambda a: (lambda f: f(f, 0))(lambda f, i: 0 if i >= len(a) else 1 + f(f, i + a[i]))
+
+== 둘 다 배운 악기 | f | 집합 연산
+두 학생이 모두 배운 악기를 사전 차례로 담는 코드를 작성했어요. 그런데 한 명만 배운 악기까지 들어 있어요.
+@param a: 첫 번째 학생이 배운 악기. 길이는 1 이상 20 이하예요.
+@param b: 두 번째 학생이 배운 악기. 길이는 1 이상 20 이하예요.
+@ret 두 학생이 모두 배운 악기가 사전 차례로 든 리스트
+@ex ["piano", "drum", "flute"], ["flute", "piano"] => ["flute", "piano"] :: drum은 한 명만 배웠어요.
+@test ["a"], ["b"] ; ["a", "b"], ["b", "c"] ; ["x"], ["x"] ; ["cello", "harp", "viola"], ["viola", "horn", "cello"]
+@code
+def solution(a, b):
+    both = set(a) | set(b) #~ both = set(a) & set(b)
+    answer = sorted(both)
+    return answer
+@hint 집합에서 `|`는 합치기예요. 둘 다 있는 것만 남기는 기호는 무엇일까요?
+@sol `&`는 두 집합에 모두 있는 것만 남겨요. 이것을 교집합이라고 해요.
+@py lambda a, b: sorted(x for x in a if x in b)
+
+== 세 칸마다 놓인 보물 | f | 반복 간격
+0번 칸, 3번 칸, 6번 칸처럼 세 칸마다 있는 보물의 값을 더하는 코드를 작성했어요. 그런데 앞의 세 칸만 더해져요.
+@param treasure: 칸마다의 보물의 값. 길이는 1 이상 100 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@ret 세 칸마다 있는 보물의 값의 합
+@ex [5, 1, 1, 7, 1, 1, 2] => 14 :: 0번, 3번, 6번 칸의 5 + 7 + 2예요.
+@test [9] ; [1, 2] ; [1, 2, 3, 4] ; [10, 0, 0, 10, 0, 0, 10, 0, 0, 10]
+@code
+def solution(treasure):
+    answer = 0
+    for i in range(0, min(3, len(treasure))): #~ for i in range(0, len(treasure), 3):
+        answer += treasure[i]
+    return answer
+@hint range의 세 번째 값은 한 번에 몇 칸씩 가는지를 정해요.
+@sol 끝은 리스트의 길이로, 간격은 3으로 써야 0, 3, 6번 칸을 봐요.
+@py lambda a: sum(a[::3])
+
+== 문장의 첫 글자만 크게 | f | 문자열 잇기
+문장의 맨 앞 글자만 대문자로 바꾸고 나머지는 그대로 두는 코드를 작성했어요. 그런데 첫 글자가 두 번 나와요.
+@param s: 알파벳 소문자와 공백으로 이루어진 문장. 길이는 1 이상 100 이하이고, 첫 글자는 알파벳이에요.
+@ret 첫 글자만 대문자로 바꾼 문장
+@ex "nice to meet you" => "Nice to meet you" :: n만 N으로 바뀌었어요.
+@test "a" ; "hi" ; "good job" ; "x y z"
+@code
+def solution(s):
+    first = s[0].upper()
+    answer = first + s #~ answer = first + s[1:]
+    return answer
+@hint s에는 첫 글자가 그대로 들어 있어요. 첫 글자를 뺀 나머지는 어떻게 꺼낼까요?
+@sol `s[1:]`은 1번 글자부터 끝까지예요. 대문자로 바꾼 첫 글자에 나머지만 이어야 해요.
+@py lambda s: chr(ord(s[0]) - 32) + s[1:]
+
+== 가장 많이 자란 키 | f | 빼는 차례
+학생마다 봄에 잰 키와 가을에 잰 키가 주어져요. 가장 많이 자란 학생이 몇 cm 자랐는지 구하는 코드를 작성했어요. 키는 줄어들지 않아요. 그런데 언제나 0이 나와요.
+@param spring: 봄에 잰 키. 길이는 1 이상 100 이하이고, 원소는 100 이상 200 이하인 정수예요.
+@param fall: 가을에 잰 키. 길이는 spring과 같고, 같은 학생의 봄 키보다 작지 않아요.
+@ret 가장 많이 자란 길이(cm)
+@ex [130, 142, 125], [133, 143, 131] => 6 :: 자란 길이는 3, 1, 6이에요.
+@test [100], [200] ; [150, 150], [150, 151] ; [120, 130, 140], [125, 134, 143] ; [160, 161], [162, 169]
+@code
+def solution(spring, fall):
+    answer = 0
+    for i in range(len(spring)):
+        grow = spring[i] - fall[i] #~ grow = fall[i] - spring[i]
+        if grow > answer:
+            answer = grow
+    return answer
+@hint 작은 수에서 큰 수를 빼면 0보다 작아져요.
+@sol 자란 길이는 가을 키에서 봄 키를 뺀 값이에요.
+@py lambda a, b: max(y - x for x, y in zip(a, b))

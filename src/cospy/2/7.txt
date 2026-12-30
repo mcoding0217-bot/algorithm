@@ -1,0 +1,207 @@
+== 접시 쌓기 | w | 맨 위에서 꺼내기
+접시를 쌓거나 치우는 일이 차례로 든 works가 주어져요. 양수이면 그만큼의 무게인 접시를 맨 위에 쌓고, 0이면 맨 위의 접시 하나를 치워요. 쌓인 접시가 없을 때 0이 나오면 아무 일도 하지 않아요. 마지막에 쌓여 있는 접시의 무게의 합을 return 해요.
+@param works: 길이는 1 이상 100 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@ret 남은 접시의 무게의 합
+@ex [5, 3, 0, 8] => 13 :: 3을 치우고 5와 8이 남았어요.
+@ex [0, 4, 0, 0] => 0 :: 쌓인 접시가 없으면 그냥 넘어가요.
+@test [7] ; [0] ; [1, 2, 3, 0, 0] ; [1, 0, 2, 0, 3] ; [10, 20, 0, 0, 0, 30]
+@code
+def solution(works):
+    stack = []
+    for w in works:
+        if w > 0:
+            stack.append(w)
+        elif len(stack) > 0:
+            stack.pop()
+    answer = sum(stack)
+    return answer
+@hint `append()`로 맨 뒤에 넣고 `pop()`으로 맨 뒤에서 꺼내요. 빈 리스트에서 꺼내면 오류가 나요.
+@sol 리스트의 맨 뒤를 접시 더미의 맨 위로 봐요. 접시가 있을 때만 `pop()`을 해요.
+@py lambda w: sum(__import__("functools").reduce(lambda s, x: s + [x] if x else s[:-1], w, []))
+
+== k글자씩 자르기 | w | 간격이 있는 반복
+문자열 s를 앞에서부터 k글자씩 잘라 담은 리스트를 return 해요. 마지막에 남은 글자가 k개보다 적으면 남은 만큼만 담아요.
+@param s: 알파벳으로만 이루어진 문자열. 길이는 1 이상 100 이하예요.
+@param k: 1 이상 100 이하인 정수예요.
+@ret k글자씩 자른 문자열이 든 리스트
+@ex "abcdefgh", 3 => ["abc", "def", "gh"] :: 마지막은 두 글자만 남았어요.
+@test "a", 1 ; "abc", 1 ; "abc", 5 ; "abcd", 2 ; "python", 4
+@code
+def solution(s, k):
+    answer = []
+    for i in range(0, len(s), k):
+        answer.append(s[i:i + k])
+    return answer
+@hint 0번, k번, 2k번 칸에서 시작해 k글자씩 꺼내요.
+@sol `s[i:i + k]`는 끝 번호가 길이보다 커도 오류가 나지 않고 남은 만큼만 꺼내요.
+@py lambda s, k: __import__("re").findall(".{1,%d}" % k, s)
+
+== 숫자 변신 놀이 | b | 함수 조립
+수의 각 자리 숫자를 제곱해서 더하면 새로운 수가 돼요. 12는 1 + 4 = 5가 돼요. 수 n을 times번 바꾼 수를 구해요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>수의 각 자리 숫자를 리스트에 담아요.</li><li>숫자를 제곱해서 모두 더해요.</li><li>이 일을 times번 되풀이해요.</li></ol>
+@param n: 1 이상 10000 이하인 정수예요.
+@param times: 1 이상 20 이하인 정수예요.
+@ret times번 바꾼 수
+@ex 12, 2 => 25 :: 12 → 5 → 25예요.
+@test 1, 1 ; 10, 1 ; 23, 3 ; 9999, 1 ; 4, 8
+@code
+def func_a(arr):
+    total = 0
+    for x in arr:
+        total += x * x
+    return total
+
+def func_b(n):
+    digits = []
+    for c in str(n):
+        digits.append(int(c))
+    return digits
+
+def solution(n, times):
+    answer = n
+    for i in range(⟦times⟧):
+        digits = func_⟦b⟧(⟦answer⟧)
+        answer = func_⟦a⟧(⟦digits⟧)
+    return answer
+@hint 두 번째부터는 처음의 n이 아니라 바뀐 수를 다시 바꿔야 해요.
+@sol func_b로 자리 숫자를 나누고 func_a로 제곱해서 더해요. 바뀐 수를 answer에 담아 다시 써요.
+@py lambda n, t: __import__("functools").reduce(lambda v, _: sum(int(c) ** 2 for c in str(v)), range(t), n)
+
+== 합격자 명단 | b | 함수 조립
+점수가 평균 이상인 학생의 이름을 쉼표로 이어 명단을 만들어요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>점수의 평균을 구해요.</li><li>평균 이상인 학생의 이름을 모아요.</li><li>이름을 쉼표로 이어요.</li></ol>
+@param names: 학생의 이름. 길이는 1 이상 50 이하이고, 알파벳으로만 이루어져요.
+@param scores: 학생의 점수. 길이는 names와 같고, 원소는 0 이상 100 이하인 정수예요.
+@ret 합격자의 이름을 쉼표로 이은 문자열
+@ex ["Ann", "Bo", "Cy"], [90, 60, 80] => "Ann,Cy" :: 평균은 약 76.7점이에요.
+@test ["A"], [0] ; ["A", "B"], [50, 50] ; ["A", "B", "C", "D"], [1, 2, 3, 4] ; ["Kim", "Lee"], [99, 100]
+@code
+def func_a(names, scores, line):
+    result = []
+    for i in range(len(names)):
+        if scores[i] >= line:
+            result.append(names[i])
+    return result
+
+def func_b(names):
+    return ",".join(names)
+
+def func_c(arr):
+    return sum(arr) / len(arr)
+
+def solution(names, scores):
+    avg = func_⟦c⟧(⟦scores⟧)
+    passed = func_⟦a⟧(⟦names, scores, avg⟧)
+    answer = func_⟦b⟧(⟦passed⟧)
+    return answer
+@hint 매개변수가 세 개인 함수에 무엇을 어떤 차례로 넣어야 할까요?
+@sol func_c로 평균을 구하고, func_a로 이름을 모으고, func_b로 이어요.
+@py lambda n, s: ",".join(x for x, y in zip(n, s) if y * len(s) >= sum(s))
+
+== 체스판 다시 칠하기 | b | 줄과 칸의 합
+"W"와 "B"로 칠한 판이 있어요. 왼쪽 위 칸이 W이고 이웃한 칸끼리 색이 다른 체스판으로 만들려면 몇 칸을 다시 칠해야 하는지 구해요.
+@param board: 가로줄마다 문자열 하나로 나타낸 판. 가로와 세로는 1칸 이상 10칸 이하예요.
+@ret 다시 칠해야 하는 칸의 수
+@ex ["WB", "WB"] => 2 :: 둘째 줄은 BW가 되어야 해요.
+@test ["W"] ; ["B"] ; ["WBW", "BWB"] ; ["BBB", "BBB", "BBB"] ; ["BW", "WB", "BW"]
+@code
+def solution(board):
+    answer = 0
+    for i in range(len(board)):
+        for j in range(⟦len(board[i])⟧):
+            if ⟦(i + j) % 2 == 0⟧:
+                color = "W"
+            else:
+                color = ⟦"B"⟧
+            if ⟦board[i][j] != color⟧:
+                answer += 1
+    return answer
+@hint 줄 번호와 칸 번호의 합이 짝수인 칸은 모두 같은 색이에요.
+@sol 왼쪽 위 칸은 합이 0이라서 W예요. 합이 짝수이면 W, 홀수이면 B여야 하고, 다르면 다시 칠해야 해요.
+@py lambda b: sum(c != "WB"[(i + j) & 1] for i, r in enumerate(b) for j, c in enumerate(r))
+
+== 숨은 단어 세기 | b | 부분 문자열
+긴 글 text에 단어 word가 몇 번 나오는지 세요. 글자가 겹쳐도 따로 세요. "aaa"에는 "aa"가 두 번 나와요.
+@param text: 알파벳 소문자로만 이루어진 문자열. 길이는 1 이상 100 이하예요.
+@param word: 알파벳 소문자로만 이루어진 문자열. 길이는 1 이상 text의 길이 이하예요.
+@ret word가 나오는 횟수
+@ex "aaa", "aa" => 2 :: 0번 칸과 1번 칸에서 시작해요.
+@test "a", "a" ; "abcabc", "abc" ; "banana", "ana" ; "hello", "world" ; "zzzzz", "z"
+@code
+def solution(text, word):
+    answer = 0
+    k = ⟦len(word)⟧
+    for i in range(⟦len(text) - k + 1⟧):
+        if ⟦text[i:i + k]⟧ == word:
+            answer += 1
+    return answer
+@hint 길이가 5인 글에서 2글자씩 보면 시작할 수 있는 칸은 네 곳이에요.
+@sol i번 칸부터 k글자를 잘라 word와 비교해요. 시작할 수 있는 칸은 `len(text) - k + 1`개예요.|`count()`는 겹치는 것을 세지 않아서 답이 달라요.
+@py lambda t, w: sum(t.startswith(w, i) for i in range(len(t)))
+
+== 모둠 점수 더하기 | f | 딕셔너리의 값
+모둠마다의 점수가 든 딕셔너리에서 점수를 모두 더하는 코드를 작성했어요. 그런데 오류가 나요.
+@param scores: 모둠의 이름이 키이고 점수가 값인 딕셔너리. 모둠은 1개 이상 20개 이하이고, 점수는 0 이상 100 이하인 정수예요.
+@ret 모든 점수의 합
+@ex {"A": 10, "B": 25} => 35 :: 10 + 25 = 35예요.
+@test {"A": 0} ; {"A": 1, "B": 1, "C": 1} ; {"red": 100, "blue": 99}
+@test {"x": 5} ; {"p": 3, "q": 4, "r": 5, "s": 6}
+@code
+def solution(scores):
+    answer = 0
+    for name in scores:
+        answer += name #~ answer += scores[name]
+    return answer
+@hint 딕셔너리를 for문에 넣으면 값이 아니라 키가 하나씩 나와요.
+@sol name은 모둠의 이름이에요. 점수는 `scores[name]`으로 꺼내야 해요.
+@py lambda d: sum(d.values())
+
+== 이웃한 글자 묶기 | f | 자르는 범위
+문자열에서 이웃한 두 글자를 한 묶음씩 차례로 담는 코드를 작성했어요. "cat"이면 "ca"와 "at"이에요. 그런데 한 글자씩만 담겨요.
+@param s: 알파벳 소문자로만 이루어진 문자열. 길이는 2 이상 100 이하예요.
+@ret 이웃한 두 글자의 묶음이 든 리스트
+@ex "cat" => ["ca", "at"] :: 묶음이 두 개예요.
+@test "ab" ; "zzz" ; "python" ; "abcd"
+@code
+def solution(s):
+    answer = []
+    for i in range(len(s) - 1):
+        answer.append(s[i:i + 1]) #~ answer.append(s[i:i + 2])
+    return answer
+@hint `s[0:1]`에는 몇 글자가 들어 있을까요?
+@sol 끝 번호의 글자는 들어가지 않으니까, 두 글자를 꺼내려면 `s[i:i + 2]`로 써야 해요.
+@py lambda s: [a + b for a, b in zip(s, s[1:])]
+
+== 날마다 모은 스티커 | f | 누적 합
+첫날부터 그날까지 모은 스티커의 수를 날마다 담는 코드를 작성했어요. 그런데 바로 전날과 그날의 것만 더해져요.
+@param stickers: 날마다 받은 스티커의 수. 길이는 1 이상 100 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@ret 그날까지 모은 스티커의 수가 든 리스트
+@ex [1, 2, 3, 4] => [1, 3, 6, 10] :: 넷째 날까지 모두 10개예요.
+@test [5] ; [1, 1, 1] ; [0, 0, 3, 0] ; [10, 20, 30, 40, 50]
+@code
+def solution(stickers):
+    answer = [stickers[0]]
+    for i in range(1, len(stickers)):
+        answer.append(stickers[i - 1] + stickers[i]) #~ answer.append(answer[i - 1] + stickers[i])
+    return answer
+@hint 전날까지 모은 수는 어느 리스트에 들어 있을까요?
+@sol 전날까지 모은 수는 `answer[i - 1]`이에요. 여기에 오늘 받은 수를 더해요.
+@py lambda a: list(__import__("itertools").accumulate(a))
+
+== 키 작은 사람부터 | f | 선택 정렬
+남은 사람 가운데 가장 작은 사람을 찾아 앞으로 보내는 일을 되풀이해서 키 순서로 세우는 코드를 작성했어요. 그런데 차례가 맞지 않아요.
+@param heights: 키가 든 리스트. 길이는 1 이상 100 이하이고, 원소는 100 이상 200 이하인 정수예요.
+@ret 작은 키부터 정렬한 리스트
+@ex [160, 140, 170, 150] => [140, 150, 160, 170] :: 작은 키부터 차례로 섰어요.
+@test [100] ; [120, 110] ; [130, 120, 110] ; [150, 150, 140, 150] ; [180, 110, 170, 120, 160]
+@code
+def solution(heights):
+    n = len(heights)
+    for i in range(n):
+        small = i
+        for j in range(i + 1, n):
+            if heights[j] < heights[i]: #~ if heights[j] < heights[small]:
+                small = j
+        heights[i], heights[small] = heights[small], heights[i]
+    return heights
+@hint small에는 지금까지 본 사람 가운데 가장 작은 사람의 칸 번호가 들어 있어야 해요.
+@sol i번 사람이 아니라 지금까지 가장 작은 `heights[small]`과 비교해야 가장 작은 사람을 찾아요.
+@py lambda a: sorted(a)

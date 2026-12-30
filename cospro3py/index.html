@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COS Pro 3급(파이썬) - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="COS Pro 3급 파이썬 시험처럼 푸는 모의고사 10회를 그림과 확인문제로 차근차근 배워요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.cards li{margin:0}.cards a{display:block;height:100%;background:#fff;border-radius:18px;padding:16px 20px;color:var(--ink);text-decoration:none}
+.cards a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.cards .ck{background:#fff0b3}
+.cards h2{font-size:23px;margin:0 0 2px}.cards p{margin:0;font-size:16px;line-height:1.55;color:var(--sub)}.cards .ck p{color:#4d4a2c}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=f149c360">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=f149c360">C언어</a><a href="../cpp/?v=f149c360">C++언어</a><a href="../python/?v=f149c360">파이썬</a><a href="../pgzero/?v=f149c360">파이게임 제로</a><a href="../javascript/?v=f149c360">자바스크립트</a><a href="../jsgame/?v=f149c360">자바스크립트 게임</a><a href="../data/?v=f149c360">자료구조</a><a href="../stl/?v=f149c360">STL</a><a href="../method/?v=f149c360">알고리즘</a><a href="../contest/?v=f149c360">대회준비반</a><a href="../math/?v=f149c360">이산수학</a><a href="../think/?v=f149c360">컴퓨터 사고력</a><a href="../cospro3/?v=f149c360">COS Pro 3급(C++)</a><a href="../cospro/?v=f149c360">COS Pro 2급(C++)</a><a href="../cospro3py/?v=f149c360" aria-current="true">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=f149c360">COS Pro 2급(파이썬)</a><a href="../algo/?v=f149c360">대회문제(KOI)</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">COS Pro 3급(파이썬)</h1>
+<p style="margin-top:12px">COS Pro 3급은 <b>파이썬으로 짧은 프로그램을 쓸 수 있는지</b> 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요.</p>
+<ul class="cards"><li><a href="../cos3pycheck1/?v=f149c360" class=ck><h2>모의고사 1회</h2><p>형과 동생의 나이, 비밀 문 열기, 방학 달력 등 10문제</p></a></li><li><a href="../cos3pycheck2/?v=f149c360" class=ck><h2>모의고사 2회</h2><p>피자 몇 판, 어느 가게가 쌀까, 두 배씩 커지는 수 등 10문제</p></a></li><li><a href="../cos3pycheck3/?v=f149c360" class=ck><h2>모의고사 3회</h2><p>분침이 돈 각도, 키 순서대로 섰을까, 덧셈식 쓰기 등 10문제</p></a></li><li><a href="../cos3pycheck4/?v=f149c360" class=ck><h2>모의고사 4회</h2><p>쿠키는 모두 몇 개, 세 자리 수일까, n까지의 제곱수 등 10문제</p></a></li><li><a href="../cos3pycheck5/?v=f149c360" class=ck><h2>모의고사 5회</h2><p>몇 세기일까, 택배 상자의 크기, 번호 붙여 쓰기 등 10문제</p></a></li><li><a href="../cos3pycheck6/?v=f149c360" class=ck><h2>모의고사 6회</h2><p>똑같이 나눈 주스, 단체 할인, 짝수 거꾸로 세기 등 10문제</p></a></li><li><a href="../cos3pycheck7/?v=f149c360" class=ck><h2>모의고사 7회</h2><p>시 분 초로 바꾸기, 과속 단속, 3의 배수 빼고 쓰기 등 10문제</p></a></li><li><a href="../cos3pycheck8/?v=f149c360" class=ck><h2>모의고사 8회</h2><p>수족관의 물, 대소문자는 상관없어, 행운의 숫자 7 등 10문제</p></a></li><li><a href="../cos3pycheck9/?v=f149c360" class=ck><h2>모의고사 9회</h2><p>자라는 화분, 아이디 길이 규칙, 홀수 번째 숫자의 합 등 10문제</p></a></li><li><a href="../cos3pycheck10/?v=f149c360" class=ck><h2>모의고사 10회</h2><p>거스름돈 받기, 직각삼각형 찾기, 토끼 가족 등 10문제</p></a></li></ul>
+<section style="margin-top:22px"><h2>시험은 이렇게 나와요</h2>
+<ul><li>10문제를 <b>50분</b> 동안 풀어요. 1000점 만점에 <b>600점 이상</b>이면 합격이에요.</li>
+<li><b>완성형</b> 5문제: 입력을 받아 답을 출력하는 짧은 프로그램을 직접 써요.</li>
+<li><b>부분형</b> 5문제: 이미 있는 프로그램의 빈칸을 채워요.</li>
+<li>2급과 달리 잘못된 줄을 찾아 고치는 문제는 나오지 않아요.</li></ul>
+<p>input과 print, 조건문, 반복문, 리스트, 문자열을 알면 풀 수 있어요. 아직 어려우면 <a href="../python/?v=f149c360">파이썬</a>을 먼저 배우고 오세요. 3급이 쉬워지면 <a href="../cospro2py/?v=f149c360">COS Pro 2급(파이썬)</a>에 도전해요.</p>
+<h2 style="margin-top:22px">모의고사 푸는 방법</h2>
+<ul><li><b>실행하기</b>는 예제의 입력을 넣어 결과를 보여 주고, <b>제출하고 채점하기</b>는 화면에 없는 입력까지 넣어 봐요.</li>
+<li>채점 자료를 모두 통과하면 100점이에요. 정답을 먼저 보면 그 문제는 점수가 없어요.</li>
+<li><b>시험 끝내기</b>를 누르거나 50분이 지나면 결과표가 나와요. 점수와 합격 여부, 문제마다의 결과를 보고 그림 파일로 저장할 수 있어요.</li>
+<li>처음 실행할 때는 파이썬을 준비하느라 조금 걸려요. 인터넷에 연결되어 있어야 해요.</li>
+<li>푼 기록과 쓴 코드, 결과표는 창을 닫으면 지워져요. 남겨 두려면 결과표를 저장해요.</li></ul>
+<p>공개된 3급 기출문제의 유형과 난이도를 참고해서 모두 새로 만든 문제예요. 진짜 시험은 문제의 차례와 점수 주는 방법이 조금 다를 수 있어요.</p></section>
+</div></body></html>

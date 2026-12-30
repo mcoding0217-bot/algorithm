@@ -15,7 +15,7 @@ await Promise.all(EX.map(async m=>{const f=document.createElement('iframe');f.st
  t='';if(!/900점.*합격/.test($('sc').textContent))no('점수 '+$('sc').textContent);if(!$('left').hidden)no('남은 문제');
  t='결과표';if(!$('res').hidden)no('미리 보임');$('fin').click();const mk=()=>[...$('rt1').querySelectorAll('.mk')].map(e=>e.textContent).join();
  if($('res').hidden||$('rs1').textContent!=='900점'||$('rs2').textContent!=='합격'||mk()!=='정답,'.repeat(9)+'정답 봄'||!/재지 않음/.test($('rs3').textContent)||!/부분형 문제를/.test($('rs4').textContent)||$('rk').children.length!==2||!/완성형5문제 중 5문제부분형5문제 중 4문제/.test($('rk').textContent))no('끝내기 '+$('res').textContent.slice(0,200));
- if(E('NO')!==String(m)||E('LV')!=='COS Pro 3급')no('회 번호');
+ if(E('NO')!==String(m)||E('LV')!=='COS Pro 3급(C++)')no('회 번호');
  $('who').value='김<b>코딩';const cv=await E('paper()');if(cv.width!==1200||cv.toDataURL().length<5e4)no('그림');wide();for(const e of d.querySelectorAll('#res *'))if(e.getBoundingClientRect().right>$('res').getBoundingClientRect().right-8){no('결과표 밖 '+e.tagName);break}
  $('rt1').querySelectorAll('button')[4].click();if($('nm').textContent!==Q[4].n)no('문제로 가기');
  if(m===1){t='막힌 코드';$('ns').children[1].click();const H=E('HEAD'),p=c=>H+'int main() {\n    int h;\n    '+c+'\n    return 0;\n}\n';

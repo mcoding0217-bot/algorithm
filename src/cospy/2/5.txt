@@ -1,0 +1,197 @@
+== 줄인 글자 풀기 | w | 글자와 숫자의 짝
+"a3b2"처럼 글자와 숫자가 번갈아 나오는 문자열 s가 주어져요. 글자를 바로 뒤의 숫자만큼 이어 써서 "aaabb"처럼 푼 문자열을 return 해요.
+@param s: 알파벳 소문자와 숫자가 번갈아 나오는 문자열. 길이는 2 이상 100 이하인 짝수이고, 숫자는 1부터 9까지예요.
+@ret 푼 문자열
+@ex "a3b2" => "aaabb" :: a를 세 번, b를 두 번 써요.
+@test "z1" ; "a9" ; "a1b1c1" ; "x2x3" ; "h1e1l2o1"
+@code
+def solution(s):
+    answer = ""
+    for i in range(0, len(s), 2):
+        answer += s[i] * int(s[i + 1])
+    return answer
+@hint 두 글자씩 묶어서 봐요. 문자열에 수를 곱하면 그만큼 이어져요.
+@sol 0, 2, 4번 칸은 글자이고, 바로 뒤 칸은 숫자예요. 숫자는 `int()`로 바꾸어 곱해요.
+@py lambda s: "".join(c * int(k) for c, k in zip(s[::2], s[1::2]))
+
+== 둥근 말판 놀이 | w | 나머지로 돌기
+칸이 n개인 둥근 말판이 있어요. 칸의 번호는 0번부터 n - 1번까지이고, 말은 0번에서 시작해요. 주사위의 눈만큼 앞으로 가고, 마지막 칸 다음은 다시 0번이에요. 주사위를 모두 던진 뒤 말이 있는 칸의 번호와, 0번 칸에 도착하거나 지나간 횟수를 담은 리스트를 return 해요.
+@param n: 칸의 수. 6 이상 50 이하인 정수예요.
+@param dice: 나온 눈. 길이는 1 이상 100 이하이고, 원소는 1 이상 6 이하인 정수예요.
+@ret [칸의 번호, 0번 칸에 도착하거나 지나간 횟수]
+@ex 10, [4, 5, 3] => [2, 1] :: 4, 9번 칸을 지나 12칸째인 2번 칸에 왔어요. 0번을 한 번 지났어요.
+@ex 6, [6] => [0, 1] :: 0번 칸에 딱 도착했어요.
+@test 6, [1] ; 50, [6, 6, 6] ; 7, [6, 6, 6, 6, 6, 6] ; 8, [3, 5, 1, 6, 2]
+@code
+def solution(n, dice):
+    total = sum(dice)
+    answer = [total % n, total // n]
+    return answer
+@hint 간 칸의 수를 모두 더한 다음 n으로 나누어 보세요.
+@sol 간 칸의 합을 n으로 나눈 나머지가 칸의 번호이고, 몫이 0번 칸을 만난 횟수예요. 한 번씩 움직여 보며 세도 돼요.
+@py lambda n, d: (lambda p: [p[-1] % n, sum(1 for x in range(1, p[-1] + 1) if x % n == 0)])([sum(d)])
+
+== 완전수 찾기 | b | 함수 조립
+자기 자신을 뺀 약수를 모두 더한 값이 자기 자신과 같은 수를 완전수라고 해요. 6은 1 + 2 + 3 = 6이라서 완전수예요. 1부터 n까지의 완전수를 모두 찾아요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>수마다 자기 자신을 뺀 약수를 구해요.</li><li>약수의 합이 그 수와 같은지 확인해요.</li><li>같으면 답에 담아요.</li></ol>
+@param n: 1 이상 1000 이하인 정수예요.
+@ret 1부터 n까지의 완전수가 작은 것부터 든 리스트
+@ex 30 => [6, 28] :: 28은 1 + 2 + 4 + 7 + 14예요.
+@test 1 ; 5 ; 6 ; 495 ; 496 ; 600
+@code
+def func_a(arr, x):
+    return sum(arr) == x
+
+def func_b(x):
+    result = []
+    for i in range(1, x):
+        if x % i == 0:
+            result.append(i)
+    return result
+
+def solution(n):
+    answer = []
+    for x in range(1, ⟦n + 1⟧):
+        divisors = func_⟦b⟧(⟦x⟧)
+        if func_⟦a⟧(⟦divisors, x⟧):
+            answer.append(⟦x⟧)
+    return answer
+@hint func_a의 첫 번째 매개변수는 리스트, 두 번째는 수예요.
+@sol func_b로 약수를 모으고, func_a로 합이 x와 같은지 봐요. 매개변수의 차례를 바꾸면 오류가 나요.
+@py lambda n: [x for x in (6, 28, 496) if x <= n]
+
+== 글자를 섞은 단어 | b | 함수 조립
+두 문장이 같은 글자들을 차례만 바꾸어 쓴 것인지 알아봐요. 공백은 보지 않고, 대문자와 소문자는 같은 글자로 봐요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>공백을 없애고 소문자로 바꿔요.</li><li>글자를 사전 차례로 정렬해요.</li><li>두 결과가 같은지 비교해요.</li></ol>
+@param a: 알파벳과 공백으로 이루어진 문장. 길이는 1 이상 50 이하예요.
+@param b: 알파벳과 공백으로 이루어진 문장. 길이는 1 이상 50 이하예요.
+@ret 글자의 차례만 바꾼 것이면 True, 아니면 False
+@ex "Listen", "Silent" => True :: e, i, l, n, s, t를 하나씩 썼어요.
+@ex "aab", "abb" => False :: a와 b의 개수가 달라요.
+@test "a", "A" ; "the eyes", "they see" ; "cat", "cats" ; "x y", "yx" ; "dog", "cat"
+@code
+def func_a(s):
+    return sorted(s)
+
+def func_b(x, y):
+    return x == y
+
+def func_c(s):
+    return s.replace(" ", "").lower()
+
+def solution(a, b):
+    first = func_⟦a⟧(func_⟦c⟧(⟦a⟧))
+    second = func_⟦a⟧(func_⟦c⟧(⟦b⟧))
+    answer = func_⟦b⟧(⟦first, second⟧)
+    return answer
+@hint 함수 안에 함수를 쓰면 안쪽의 함수를 먼저 실행해요.
+@sol 먼저 func_c로 공백을 없애고 소문자로 바꾼 다음, func_a로 정렬해요. 두 결과를 func_b로 비교해요.
+@py lambda a, b: all(a.lower().count(c) == b.lower().count(c) for c in "abcdefghijklmnopqrstuvwxyz")
+
+== 0은 뒤로 보내기 | b | 리스트 나누어 담기
+리스트에서 0을 모두 맨 뒤로 보내요. 0이 아닌 수의 차례는 그대로예요.
+@param arr: 길이는 1 이상 100 이하이고, 원소는 0 이상 100 이하인 정수예요.
+@ret 0을 뒤로 보낸 리스트
+@ex [0, 3, 0, 5, 1] => [3, 5, 1, 0, 0] :: 3, 5, 1의 차례는 바뀌지 않아요.
+@test [0] ; [1] ; [0, 0, 7] ; [4, 3, 2] ; [1, 0, 2, 0, 0, 3]
+@code
+def solution(arr):
+    answer = []
+    for x in arr:
+        if ⟦x != 0⟧:
+            answer.append(x)
+    zeros = ⟦len(arr) - len(answer)⟧
+    answer += ⟦[0] * zeros⟧
+    return answer
+@hint 0이 아닌 수를 모으고 나면, 0이 몇 개였는지 길이의 차이로 알 수 있어요.
+@sol 0이 아닌 수만 먼저 담고, 모자란 개수만큼 0을 뒤에 이어요. `[0] * zeros`는 0이 zeros개 든 리스트예요.
+@py lambda a: sorted(a, key=lambda x: x == 0)
+
+== 사진 돌리기 | b | 2차원 리스트 돌리기
+n행 n열인 사진을 오른쪽(시계 방향)으로 90도 돌려요. 원래 사진의 맨 윗줄은 돌린 사진의 맨 오른쪽 줄이 돼요.
+@param photo: n행 n열인 2차원 리스트. n은 1 이상 10 이하이고, 원소는 0 이상 255 이하인 정수예요.
+@ret 오른쪽으로 90도 돌린 2차원 리스트
+@ex [[1, 2], [3, 4]] => [[3, 1], [4, 2]] :: 윗줄 1 2가 오른쪽 줄이 되었어요.
+@test [[9]] ; [[1, 2, 3], [4, 5, 6], [7, 8, 9]] ; [[0, 1], [0, 1]] ; [[1, 0, 0], [0, 0, 0], [0, 0, 2]]
+@code
+def solution(photo):
+    n = len(photo)
+    answer = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            answer[⟦j⟧][⟦n - 1 - i⟧] = ⟦photo[i][j]⟧
+    return answer
+@hint 0번 줄은 맨 오른쪽인 n - 1번 세로줄로, 1번 줄은 n - 2번 세로줄로 가요.
+@sol i번 가로줄은 `n - 1 - i`번 세로줄이 되고, 그 안에서의 차례 j가 새 가로줄의 번호가 돼요.
+@py lambda p: [list(r) for r in zip(*p[::-1])]
+
+== 평균보다 가벼운 수박 | f | 나눗셈 고치기
+무게가 평균보다 가벼운 수박의 수를 세는 코드를 작성했어요. 그런데 평균에 소수점이 있을 때 답이 틀려요.
+@param weights: 수박의 무게. 길이는 1 이상 100 이하이고, 원소는 1 이상 100 이하인 정수예요.
+@ret 평균보다 가벼운 수박의 수
+@ex [5, 6, 6, 8] => 3 :: 평균은 6.25라서 5, 6, 6이 평균보다 가벼워요.
+@test [3] ; [3, 4] ; [1, 1, 2] ; [10, 10, 11, 12] ; [7, 8, 8]
+@code
+def solution(weights):
+    answer = 0
+    avg = sum(weights) // len(weights) #~ avg = sum(weights) / len(weights)
+    for w in weights:
+        if w < avg:
+            answer += 1
+    return answer
+@hint `//`는 소수점 아래를 버려요. 평균은 어떤 나눗셈으로 구해야 할까요?
+@sol 소수점까지 나누는 `/`를 써야 정확한 평균이 나와요. 평균이 6.25인데 6으로 보면 무게가 6인 수박을 세지 못해요.
+@py lambda a: sum(x * len(a) < sum(a) for x in a)
+
+== 이름 찾기 도우미 | f | 대소문자 맞추기
+명단에서 이름을 찾아 몇 명 있는지 세는 코드를 작성했어요. 대문자와 소문자는 같은 글자로 봐야 해요. 그런데 찾는 이름에 대문자가 있으면 한 명도 세지 못해요.
+@param names: 이름이 든 리스트. 길이는 1 이상 100 이하이고, 이름은 알파벳으로만 이루어져요.
+@param target: 찾는 이름
+@ret target과 같은 이름의 수
+@ex ["Mina", "MINA", "jun"], "Mina" => 2 :: Mina와 MINA는 같은 이름으로 봐요.
+@test ["a"], "A" ; ["Bo", "bo", "BO"], "bO" ; ["kim"], "lee" ; ["Leo", "Lee"], "LEE"
+@code
+def solution(names, target):
+    answer = 0
+    for name in names:
+        if name.lower() == target: #~ if name.lower() == target.lower():
+            answer += 1
+    return answer
+@hint 한쪽만 소문자로 바꾸면 어떻게 될까요?
+@sol 비교하는 두 이름을 모두 `lower()`로 바꿔야 해요.
+@py lambda a, t: [x.upper() for x in a].count(t.upper())
+
+== 첫 번째로 만난 친구 | f | 찾으면 끝내기
+줄에서 이름이 target인 친구가 처음 나오는 칸 번호를 구하는 코드를 작성했어요. 없으면 -1이에요. 그런데 이름이 여러 번 나오면 마지막 칸 번호가 나와요.
+@param line: 줄을 선 친구의 이름. 길이는 1 이상 100 이하예요.
+@param target: 찾는 이름
+@ret target이 처음 나오는 칸 번호. 첫 칸은 0번이고, 없으면 -1
+@ex ["Al", "Bo", "Cy", "Bo"], "Bo" => 1 :: 1번 칸에 처음 나와요.
+@ex ["Al"], "Bo" => -1 :: Bo가 없어요.
+@test ["A", "A", "A"], "A" ; ["B", "A"], "A" ; ["B", "A", "B", "A"], "B" ; ["x", "y", "z", "z"], "z"
+@code
+def solution(line, target):
+    answer = -1
+    for i in range(len(line)):
+        if line[i] == target:
+            answer = i #~ return i
+    return answer
+@hint 처음 찾았을 때 더 볼 필요가 있을까요?
+@sol 찾자마자 `return i`로 함수를 끝내면 처음 나온 칸 번호가 답이 돼요.
+@py lambda a, t: a.index(t) if t in a else -1
+
+== 선물 받는 손님 | f | 차례와 칸 번호
+가게에 온 손님 가운데 k번째마다 선물을 줘요. k가 3이면 세 번째, 여섯 번째, 아홉 번째 손님이 받아요. 선물을 받는 손님의 이름을 모으는 코드를 작성했어요. 그런데 첫 번째 손님부터 받고 있어요.
+@param guests: 손님의 이름. 길이는 1 이상 100 이하예요.
+@param k: 1 이상 10 이하인 정수예요.
+@ret 선물을 받는 손님의 이름이 든 리스트
+@ex ["Ann", "Ben", "Cho", "Dan", "Eve"], 2 => ["Ben", "Dan"] :: 두 번째와 네 번째 손님이에요.
+@test ["A"], 2 ; ["A", "B", "C"], 3 ; ["A", "B", "C", "D", "E", "F", "G"], 3 ; ["A", "B"], 1
+@code
+def solution(guests, k):
+    answer = []
+    for i in range(len(guests)):
+        if i % k == 0: #~ if (i + 1) % k == 0:
+            answer.append(guests[i])
+    return answer
+@hint 0번 칸의 손님은 몇 번째 손님일까요?
+@sol i번 칸의 손님은 i + 1번째 손님이에요. 그래서 `(i + 1) % k`를 봐야 해요.
+@py lambda g, k: g[k - 1::k]

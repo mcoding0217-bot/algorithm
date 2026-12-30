@@ -1,0 +1,224 @@
+== 빙고 줄 세기 | w | 2차원 리스트
+3행 3열인 빙고판 board가 주어져요. 지운 칸은 1, 지우지 않은 칸은 0이에요. 가로, 세로, 대각선 가운데 세 칸을 모두 지운 줄이 몇 개인지 return 해요.
+@param board: 0과 1로 이루어진 3행 3열의 2차원 리스트
+@ret 모두 지운 줄의 수
+@ex [[1, 1, 1], [0, 1, 0], [0, 0, 1]] => 2 :: 첫 가로줄과 대각선 하나를 모두 지웠어요.
+@ex [[1, 0, 0], [0, 0, 0], [0, 0, 0]] => 0 :: 모두 지운 줄이 없어요.
+@test [[1, 1, 1], [1, 1, 1], [1, 1, 1]] ; [[0, 0, 1], [0, 1, 0], [1, 0, 0]] ; [[1, 0, 1], [1, 0, 1], [1, 0, 1]] ; [[0, 0, 0], [1, 1, 1], [0, 0, 0]] ; [[1, 1, 0], [1, 1, 0], [1, 0, 1]]
+@code
+def solution(board):
+    answer = 0
+    for i in range(3):
+        if board[i][0] + board[i][1] + board[i][2] == 3:
+            answer += 1
+        if board[0][i] + board[1][i] + board[2][i] == 3:
+            answer += 1
+    if board[0][0] + board[1][1] + board[2][2] == 3:
+        answer += 1
+    if board[0][2] + board[1][1] + board[2][0] == 3:
+        answer += 1
+    return answer
+@hint 한 줄의 합이 3이면 모두 지운 거예요. 대각선 두 개도 잊지 마세요.
+@sol i를 0부터 2까지 바꾸면 가로줄 세 개와 세로줄 세 개를 함께 볼 수 있어요. 대각선은 따로 확인해요.
+@py lambda b: sum(all(sum(b, [])[k] for k in t) for t in ((0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)))
+
+== 무슨 요일일까 | w | 날짜 세기
+어느 해의 1월 1일은 월요일이고, 2월은 28일까지 있어요. 이 해의 month월 day일이 무슨 요일인지 return 해요. 요일은 "MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"으로 나타내요.
+@param month: 월. 1 이상 12 이하인 정수예요.
+@param day: 일. 그 달에 있는 날이에요.
+@ret 요일을 나타내는 문자열
+@ex 1, 9 => "TUE" :: 1월 8일이 월요일이니까 9일은 화요일이에요.
+@ex 2, 1 => "THU" :: 1월 31일이 수요일이에요.
+@test 1, 1 ; 1, 7 ; 3, 1 ; 12, 31 ; 8, 15 ; 12, 1
+@code
+def solution(month, day):
+    last = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    names = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+    days = sum(last[:month - 1]) + day - 1
+    answer = names[days % 7]
+    return answer
+@hint 1월 1일부터 며칠이 지났는지 구한 다음, 7로 나눈 나머지를 봐요.
+@sol 앞의 달들의 날수를 모두 더하고 day - 1을 더하면 지난 날의 수예요.|7로 나눈 나머지가 0이면 월요일이에요.
+@py lambda m, d: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"][__import__("datetime").date(2018, m, d).weekday()]
+
+== 행운권 추첨 | b | 함수 조립
+내 번호 가운데 당첨 번호와 같은 수의 개수로 상금을 정해요. 3개 이상 같으면 10000원, 2개면 3000원, 1개면 500원, 없으면 0원이에요. 참가비 500원을 뺀 금액을 구해요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>같은 번호의 수를 세요.</li><li>개수에 맞는 상금을 구해요.</li><li>참가비를 빼요.</li></ol>
+@param mine: 내 번호. 서로 다른 수 4개가 든 리스트예요.
+@param win: 당첨 번호. 서로 다른 수 4개가 든 리스트예요.
+@ret 상금에서 참가비를 뺀 금액
+@ex [1, 5, 9, 12], [5, 12, 20, 30] => 2500 :: 5와 12가 같아서 3000 - 500이에요.
+@ex [1, 2, 3, 4], [5, 6, 7, 8] => -500 :: 같은 번호가 없어요.
+@test [1, 2, 3, 4], [4, 3, 2, 1] ; [1, 2, 3, 4], [1, 9, 8, 7] ; [10, 20, 30, 40], [30, 10, 50, 40]
+@code
+def func_a(count):
+    if count >= 3:
+        return 10000
+    if count == 2:
+        return 3000
+    if count == 1:
+        return 500
+    return 0
+
+def func_b(money):
+    return money - 500
+
+def func_c(a, b):
+    count = 0
+    for x in a:
+        if x in b:
+            count += 1
+    return count
+
+def solution(mine, win):
+    same = func_⟦c⟧(⟦mine, win⟧)
+    prize = func_⟦a⟧(⟦same⟧)
+    answer = func_⟦b⟧(⟦prize⟧)
+    return answer
+@hint 리스트 두 개를 받는 함수부터 찾아보세요.
+@sol func_c로 같은 번호를 세고, func_a로 상금을 정하고, func_b로 참가비를 빼요.
+@py lambda a, b: [0, 500, 3000, 10000, 10000][len(set(a) & set(b))] - 500
+
+== 아이디 추천 | b | 함수 조립
+학생이 쓴 이름을 아이디로 바꿔 줘요. 이를 위해 다음과 같이 프로그램을 짰어요.<ol><li>모두 소문자로 바꿔요.</li><li>알파벳과 숫자가 아닌 글자를 모두 없애요.</li><li>앞의 다섯 글자만 남겨요.</li></ol>
+@param name: 길이가 1 이상 50 이하인 문자열. 알파벳, 숫자, 공백, 특수 문자로 이루어지고, 알파벳이나 숫자가 하나는 꼭 있어요.
+@ret 추천 아이디
+@ex "Star-Light 7" => "starl" :: 소문자로 바꾸고 -와 공백을 없앤 "starlight7"의 앞 다섯 글자예요.
+@test "A" ; "a b c" ; "HELLO" ; "!!Go!!" ; "J.K.Kim_2026"
+@code
+def func_a(s):
+    result = ""
+    for c in s:
+        if c.isalnum():
+            result += c
+    return result
+
+def func_b(s):
+    return s[:5]
+
+def func_c(s):
+    return s.lower()
+
+def solution(name):
+    step1 = func_⟦c⟧(⟦name⟧)
+    step2 = func_⟦a⟧(⟦step1⟧)
+    answer = func_⟦b⟧(⟦step2⟧)
+    return answer
+@hint `isalnum()`은 알파벳이나 숫자인지 알려 줘요.
+@sol 단계의 차례대로 func_c, func_a, func_b를 불러요.|먼저 다섯 글자로 자르면 없어질 글자까지 세게 되어 답이 달라져요.
+@py lambda s: __import__("re").sub("[^a-z0-9]", "", s.lower())[:5]
+
+== 무게가 맞는 두 짐 | b | 양쪽에서 좁히기
+가벼운 것부터 정렬된 짐에서 두 개를 골라 무게의 합이 딱 target이 되는 짝이 몇 쌍인지 구해요. 맨 앞과 맨 뒤에서 시작해 안쪽으로 좁혀 가요.
+@param weights: 작은 수부터 정렬된 서로 다른 정수. 길이는 2 이상 100 이하이고, 원소는 1 이상 1000 이하예요.
+@param target: 1 이상 2000 이하인 정수예요.
+@ret 합이 target이 되는 짝의 수
+@ex [1, 3, 4, 6, 9], 10 => 2 :: 1 + 9와 4 + 6이에요.
+@test [1, 2], 3 ; [1, 2], 4 ; [1, 2, 3, 4, 5, 6], 7 ; [5, 10, 15], 20 ; [2, 4, 6, 8], 9
+@code
+def solution(weights, target):
+    answer = 0
+    left = 0
+    right = ⟦len(weights) - 1⟧
+    while left < right:
+        total = weights[left] + weights[right]
+        if total == target:
+            answer += 1
+            left += 1
+            right -= 1
+        elif ⟦total < target⟧:
+            left += 1
+        else:
+            ⟦right -= 1⟧
+    return answer
+@hint 합이 모자라면 더 무거운 짐이 필요해요. left와 right 가운데 무엇을 움직일까요?
+@sol 합이 작으면 left를 오른쪽으로 옮겨 합을 키우고, 합이 크면 right를 왼쪽으로 옮겨 합을 줄여요.
+@py lambda a, t: sum(x + y == t for x, y in __import__("itertools").combinations(a, 2))
+
+== 짝수 토끼 | b | 앞의 두 수 더하기
+1, 2로 시작하고 다음 수는 바로 앞 두 수를 더한 수예요. 1, 2, 3, 5, 8처럼 이어져요. 이 수들 가운데 limit 이하이면서 짝수인 수의 합을 구해요.
+@param limit: 1 이상 1000000 이하인 정수예요.
+@ret limit 이하인 짝수의 합
+@ex 10 => 10 :: 2와 8이 짝수예요.
+@test 1 ; 2 ; 8 ; 34 ; 1000000
+@code
+def solution(limit):
+    answer = 0
+    a = 1
+    b = 2
+    while ⟦a <= limit⟧:
+        if ⟦a % 2 == 0⟧:
+            answer += a
+        a, b = ⟦b, a + b⟧
+    return answer
+@hint a에는 지금 수, b에는 다음 수가 들어 있어요. 한 칸 옮기면 각각 무엇이 될까요?
+@sol `a, b = b, a + b`는 두 값을 한꺼번에 바꿔요. a에는 다음 수가, b에는 두 수의 합이 들어가요.
+@py lambda n: (lambda f: sum(x for x in f if x <= n and x % 2 == 0))([round((((1 + 5 ** .5) / 2) ** i) / 5 ** .5) for i in range(2, 40)])
+
+== 모두 더했을까 | f | 마지막 칸까지 보기
+영수증에 적힌 값을 모두 더하는 코드를 작성했어요. 그런데 마지막 물건의 값이 더해지지 않아요.
+@param prices: 물건의 값. 길이는 1 이상 100 이하이고, 원소는 1 이상 10000 이하인 정수예요.
+@ret 모든 값의 합
+@ex [500, 300, 200] => 1000 :: 500 + 300 + 200 = 1000이에요.
+@test [7] ; [1, 1] ; [10000, 1, 10000] ; [5, 4, 3, 2, 1]
+@code
+def solution(prices):
+    answer = 0
+    for i in range(len(prices) - 1): #~ for i in range(len(prices)):
+        answer += prices[i]
+    return answer
+@hint 길이가 3이면 `range(3)`은 0, 1, 2예요.
+@sol range의 끝 수는 이미 빠지니까 1을 더 빼면 마지막 칸을 보지 못해요.
+@py lambda a: sum(a)
+
+== 비밀번호 속 숫자 더하기 | f | 글자를 수로
+문자열에 있는 숫자를 한 자리씩 모두 더하는 코드를 작성했어요. 그런데 숫자가 있으면 오류가 나요.
+@param s: 알파벳과 숫자로만 이루어진 문자열. 길이는 1 이상 100 이하예요.
+@ret 숫자를 한 자리씩 더한 값
+@ex "ab12c7" => 10 :: 1 + 2 + 7 = 10이에요.
+@test "abc" ; "0" ; "99" ; "a1b1c1" ; "2026year"
+@code
+def solution(s):
+    answer = 0
+    for c in s:
+        if c.isdigit():
+            answer += c #~ answer += int(c)
+    return answer
+@hint c는 숫자처럼 보이지만 글자예요. 수와 글자는 바로 더할 수 없어요.
+@sol `int(c)`로 수로 바꾼 다음 더해야 해요.
+@py lambda s: sum("0123456789".index(c) for c in s if c in "0123456789")
+
+== 동전의 수 줄이기 | f | 정렬 차례
+가진 동전의 종류로 money를 낼 때 큰 동전부터 써서 동전의 수를 줄이는 코드를 작성했어요. 그런데 작은 동전만 쓰고 있어요. 큰 동전은 언제나 바로 작은 동전의 배수이고, 가장 작은 동전으로 money를 딱 맞게 낼 수 있어요.
+@param coins: 동전의 종류. 길이는 1 이상 6 이하이고, 차례는 섞여 있어요.
+@param money: 낼 돈. 0 이상 100000 이하인 정수예요.
+@ret 사용한 동전의 수
+@ex [100, 10, 500, 50], 660 => 4 :: 500, 100, 50, 10을 하나씩 써요.
+@test [10], 100 ; [1, 5, 10], 27 ; [50, 100], 0 ; [10, 50, 100, 500], 99990 ; [500, 100], 1300
+@code
+def solution(coins, money):
+    answer = 0
+    coins.sort() #~ coins.sort(reverse=True)
+    for c in coins:
+        answer += money // c
+        money %= c
+    return answer
+@hint `sort()`는 작은 것부터 정렬해요. 어느 동전부터 봐야 할까요?
+@sol `sort(reverse=True)`로 큰 동전부터 차례로 봐야 해요.
+@py lambda c, m: (lambda s: sum(m % ([10 ** 9] + s)[i] // s[i] for i in range(len(s))))(sorted(c, reverse=True))
+
+== 지뢰가 많은 줄 | f | 2차원 리스트 세기
+지도에서 지뢰는 "*", 빈칸은 "."이에요. 지뢰가 두 개 이상 있는 가로줄의 수를 세는 코드를 작성했어요. 그런데 지뢰가 한 개인 줄까지 세고 있어요.
+@param field: 가로줄마다 문자열 하나로 나타낸 지도. 길이는 1 이상 20 이하이고, 문자열은 "*"와 "."로만 이루어져요.
+@ret 지뢰가 두 개 이상 있는 가로줄의 수
+@ex ["*..*", "..*.", "****"] => 2 :: 첫 번째와 세 번째 줄이에요.
+@test ["*"] ; ["**"] ; ["...", "..."] ; ["*.*", "*..", ".**"] ; ["*.", ".*", "**", ".."]
+@code
+def solution(field):
+    answer = 0
+    for row in field:
+        if row.count("*") >= 1: #~ if row.count("*") >= 2:
+            answer += 1
+    return answer
+@hint "두 개 이상"을 비교 기호로 어떻게 쓸까요?
+@sol 두 개 이상이어야 하니까 `>= 2`예요. `> 1`로 써도 돼요.
+@py lambda f: len([r for r in f if len(r.split("*")) > 2])
