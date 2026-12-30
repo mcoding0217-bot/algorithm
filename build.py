@@ -85,12 +85,13 @@ COSMENU = tuple((f"coscheck{i}", f"모의고사 {i}회") for i in range(1, 11))
 COS3MENU = tuple((f"cos3check{i}", f"모의고사 {i}회") for i in range(1, 11))
 # COS Pro 파이썬: 문제는 src/cospy/3/<회>.txt와 src/cospy/2/<회>.txt, 화면은 C++와 같이 쓰고 실행기는 py.js(Pyodide)와 src/cospy/run.py
 COS3PYMENU, COS2PYMENU = (tuple((f"cos{g}pycheck{i}", f"모의고사 {i}회") for i in range(1, 11)) for g in (3, 2))
-# 정보처리기능사(필기): 수업은 src/ip/ip*.txt, 단원 문제는 q1~q7, 집중 문제는 q8~q10, 모의고사는 m1~m3(형식은 src/ip/load.py). 주소의 번호 8~10은 모의고사 1~3회, 11~13은 집중 문제
+# 정보처리기능사(필기): 수업은 src/ip/ip*.txt, 단원 문제는 q1~q7, 집중 문제는 q8~q10, 모의고사는 m1~m8(형식은 src/ip/load.py). 주소의 번호 8~10은 모의고사 1~3회, 11~13은 집중 문제, 14~18은 모의고사 4~8회(쉬운 개념 문제)
 _s = importlib.util.spec_from_file_location("ipload", S / "ip" / "load.py"); IL = importlib.util.module_from_spec(_s); _s.loader.exec_module(IL)
 IPUNITS = (("ipbasic", "ipflow", "ipcread", "ipoop", "ipjava"), ("ipnet", "ipdb", "ipkey", "ipds"), ("ipui", "ipweb"), ("ipselect", "ipjoin", "ipsql"), ("iptest", "ipdevops"), ("ipos", "ipenv"), ("ipbackup",))
 IPFOCUS = {11: ("집중 문제: C·파이썬", 8, ("ipflow", "ipcread")), 12: ("집중 문제: 자바", 9, ("ipoop", "ipjava")), 13: ("집중 문제: SQL", 10, ("ipselect", "ipjoin", "ipsql"))}
+IPMOCK = {8: 1, 9: 2, 10: 3, 14: 4, 15: 5, 16: 6, 17: 7, 18: 8}
 IPDATA = {k: IL.lesson(k) for u in IPUNITS for k in u}
-IPMENU = sum((tuple((k, IPDATA[k][0]) for k in u) + ((f"ipcheck{i}", f"단원 문제 {i}"),) for i, u in enumerate(IPUNITS, 1)), ()) + tuple((f"ipcheck{i}", x[0]) for i, x in IPFOCUS.items()) + tuple((f"ipcheck{i + 7}", f"모의고사 {i}회") for i in (1, 2, 3))
+IPMENU = sum((tuple((k, IPDATA[k][0]) for k in u) + ((f"ipcheck{i}", f"단원 문제 {i}"),) for i, u in enumerate(IPUNITS, 1)), ()) + tuple((f"ipcheck{i}", x[0]) for i, x in IPFOCUS.items()) + tuple((f"ipcheck{i}", f"모의고사 {n}회") for i, n in IPMOCK.items())
 DSC = {"ip": (IPMENU, "정보처리기능사(필기)"), "stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
@@ -375,12 +376,12 @@ for i, (name, title) in enumerate(COS3MENU, 1):
     cospage(name, title, "3급", CL3, [{**{k: q[k] for k in ("n", "k", "t", "q", "ps", "ex", "s", "m", "d")}, "ret": q["out"], "main": "", "v": CL3.want(q), "h": q["hint"], "w": q["sol"]} for q in qs])
 IPABOUT = dict(ipbasic="변수, 자료형, 연산자와 통역사 컴파일러", ipflow="차례대로, 골라서, 되풀이하는 코드 읽기", ipcread="값 따라가기, 함수와 포인터", ipjava="C와 다른 점, 객체와 상속 코드 읽기", ipjoin="짝꿍 찾기 조인과 괄호 속 심부름", ipoop="붕어빵 틀로 배우는 클래스와 상속", ipnet="편지로 배우는 OSI 7계층, IP, TCP와 UDP", ipdb="도서관으로 배우는 DB와 E-R 그림", ipkey="기본키와 외래키, 세 가지 무결성", ipds="스택, 큐, 트리, 그래프와 찾기", ipui="좋은 화면의 원칙과 살펴보는 방법", ipweb="뼈대, 옷, 움직임으로 배우는 웹",
                ipselect="원하는 자료를 찾는 주문서 쓰기", ipsql="만들기, 넣기, 권한 주기와 되돌리기", iptest="단위부터 인수까지, 블랙박스와 화이트박스", ipdevops="함께 만들고 저절로 내보내기", ipos="하는 일, 스케줄링, 유닉스 명령어", ipenv="서버와 개발 도구 차리기", ipbackup="전체·차등·증분 백업과 Git")
-for i in range(1, 14):
-    name, mock, focus = f"ipcheck{i}", 7 < i < 11, IPFOCUS.get(i); back = focus[2] if focus else [k for u in (IPUNITS if mock else (IPUNITS[i - 1],)) for k in u]
-    qs = IL.questions(rd(f"ip/m{i - 7}.txt" if mock else f"ip/q{focus[1] if focus else i}.txt")); assert len(qs) == (60 if mock else 20), (i, len(qs))
-    IPABOUT[name] = "실제 시험처럼 60분 동안 60문제, 끝나면 결과표" if mock else {11: "코드를 따라가며 값을 찾는 20문제", 12: "생성자, 상속, 배열 코드 읽기 20문제", 13: "조인, 서브쿼리, 묶기 20문제"}[i] if focus else ", ".join(IPDATA[k][0] for k in back) + " 20문제"
+for i in range(1, 19):
+    name, mock, focus = f"ipcheck{i}", IPMOCK.get(i, 0), IPFOCUS.get(i); back = focus[2] if focus else [k for u in (IPUNITS if mock else (IPUNITS[i - 1],)) for k in u]
+    qs = IL.questions(rd(f"ip/m{mock}.txt" if mock else f"ip/q{focus[1] if focus else i}.txt")); assert len(qs) == (60 if mock else 20), (i, len(qs))
+    IPABOUT[name] = ("쉬운 비유와 생활 이야기로 개념을 묻는 60문제" if mock > 3 else "실제 시험처럼 60분 동안 60문제, 끝나면 결과표") if mock else {11: "코드를 따라가며 값을 찾는 20문제", 12: "생성자, 상속, 배열 코드 읽기 20문제", 13: "조인, 서브쿼리, 묶기 20문제"}[i] if focus else ", ".join(IPDATA[k][0] for k in back) + " 20문제"
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    v = {"FONT": FONT, "CSS": rd("style.css"), "IP": rd("ip/ip.css").rstrip(), "MENU": menu("../", name), "TITLE": NAMES[name], "RANGE": "전체 범위" if mock else ", ".join(IPDATA[k][0] for k in back), "COUNT": str(len(qs)), "INTRO": "문제를 실제 시험처럼 풀어요." if mock else "기출 유형 20문제예요. 답을 고르면 바로 풀이가 나와요.", "NEXT": nextlink(name), "DATA": js(IL.public(qs)), "NAME": name, "EXAM": js(mock), "UNITS": js(IL.UNITS),
+    v = {"FONT": FONT, "CSS": rd("style.css"), "IP": rd("ip/ip.css").rstrip(), "MENU": menu("../", name), "TITLE": NAMES[name], "RANGE": "전체 범위" if mock else ", ".join(IPDATA[k][0] for k in back), "COUNT": str(len(qs)), "INTRO": ("문제예요. 쉬운 비유와 생활 이야기로 개념을 잘 이해했는지 확인해요." if mock > 3 else "문제를 실제 시험처럼 풀어요.") if mock else "기출 유형 20문제예요. 답을 고르면 바로 풀이가 나와요.", "NEXT": nextlink(name), "DATA": js(IL.public(qs)), "NAME": name, "EXAM": js(bool(mock)), "UNITS": js(IL.UNITS),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{IPDATA[k][0]}</a>' for k in back), "PLAY": rd("ip/play.js").rstrip().replace("{{", "{ {")}
     v["IPJS"] = "// 문제" + rd("ip/ip.js").split("// 문제")[1].split("function one(")[0]
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("ip/page.html")), encoding="utf-8", newline="\n")

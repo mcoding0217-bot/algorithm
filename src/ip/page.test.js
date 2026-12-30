@@ -1,5 +1,5 @@
 // 화면 점검(src/ip/test.sh): 모든 페이지를 넓은 폭과 휴대폰 폭으로 함께 열어 단추를 눌러 본다
-const L='ipbasic ipflow ipcread ipjava ipjoin ipoop ipnet ipdb ipkey ipds ipui ipweb ipselect ipsql iptest ipdevops ipos ipenv ipbackup'.split(' '),C=[...Array(13)].map((_,i)=>'ipcheck'+(i+1)),bad=[];let js=0,done=0;
+const L='ipbasic ipflow ipcread ipjava ipjoin ipoop ipnet ipdb ipkey ipds ipui ipweb ipselect ipsql iptest ipdevops ipos ipenv ipbackup'.split(' '),C=[...Array(18)].map((_,i)=>'ipcheck'+(i+1)),bad=[];let js=0,done=0;
 sessionStorage.clear();
 async function open(p,w){const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:900px;border:0`;f.src=`/${p}/index.html?t=${w}`;await new Promise(r=>{f.onload=r;document.body.append(f)});return f}
 async function test(p,w){const no=(ok,m)=>{if(!ok)bad.push(`${p} ${w}: ${m}`)};sessionStorage.removeItem(p);

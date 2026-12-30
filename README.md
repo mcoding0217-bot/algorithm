@@ -106,8 +106,8 @@
 - 비버챌린지는 어떤 생각을 묻는지만 참고하고, 이야기와 그림과 숫자는 모두 새로 만들어요. 원래 문제를 옮겨 적지 않아요.
 
 ## 정보처리기능사(필기)
-- `ip/`: 수업 19개(`ipbasic/`~`ipbackup/`, 목록은 build.py의 IPUNITS), 단원 문제 `ipcheck1`~`ipcheck7`(20문제씩), 집중 문제 `ipcheck11`~`ipcheck13`(C·파이썬, 자바, SQL 20문제씩), 모의고사 1~3회 `ipcheck8`~`ipcheck10`(60문제, 60분). 2026년부터 시험 이름이 프로그래밍기능사이고, 차례는 큐넷의 2027.1.1~2029.12.31 필기 출제기준 7개 항목을 따라요.
-- 수업은 `src/ip/ip*.txt`, 단원 문제는 `q1~q7.txt`, 집중 문제는 `q8~q10.txt`, 모의고사는 `m1~m3.txt`. 쓰는 형식은 `src/ip/load.py` 맨 위. 화면은 `page.html`, `play.js`, `ip.js`, `ip.css`, 메뉴 안내는 `about.html`.
+- `ip/`: 수업 19개(`ipbasic/`~`ipbackup/`, 목록은 build.py의 IPUNITS), 단원 문제 `ipcheck1`~`ipcheck7`(20문제씩), 집중 문제 `ipcheck11`~`ipcheck13`(C·파이썬, 자바, SQL 20문제씩), 모의고사 1~3회 `ipcheck8`~`ipcheck10`, 쉬운 개념 문제로 된 4~8회 `ipcheck14`~`ipcheck18`(60문제, 60분). 2026년부터 시험 이름이 프로그래밍기능사이고, 차례는 큐넷의 2027.1.1~2029.12.31 필기 출제기준 7개 항목을 따라요.
+- 수업은 `src/ip/ip*.txt`, 단원 문제는 `q1~q7.txt`, 집중 문제는 `q8~q10.txt`, 모의고사는 `m1~m8.txt`. 쓰는 형식은 `src/ip/load.py` 맨 위. 화면은 `page.html`, `play.js`, `ip.js`, `ip.css`, 메뉴 안내는 `about.html`.
 - 기출문제는 유형만 참고하고 모두 새로 만들어요. 고친 뒤 `py build.py`, `py src/ip/test.py`(C, 파이썬, SQL 답을 실제로 돌려 확인), `bash src/ip/test.sh`(화면과 자바스크립트 답)를 실행해요. 자바는 test.py가 같은 뜻의 C#으로 옮겨 돌려요.
 
 ## COS Pro 3급(C++)
