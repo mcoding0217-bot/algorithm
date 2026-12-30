@@ -84,7 +84,7 @@ print(a[1:4])
 > 동적 바인딩 ;; 정적 바인딩 ;; 캡슐화 ;; 컴파일
 = 선물 상자를 열어 진짜 객체를 보고 정하는 것이 동적 바인딩이에요.
 ? 다음 자바 프로그램의 출력 결과는?
-`java
+`java!
 class A {
   int add(int x) { return x + 1; }
   int add(int x, int y) { return x + y; }

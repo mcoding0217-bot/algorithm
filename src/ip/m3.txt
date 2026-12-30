@@ -91,7 +91,7 @@ print(7 // 2, 7 % 2, 2 ** 3)
 > implements ;; extends ;; import ;; package
 = 약속을 진짜로 해내는(구현하는) 것이 implements예요. 클래스 상속은 extends예요.
 ? 다음 자바 프로그램의 출력 결과는?
-`java
+`java!
 class Parent { int getNum() { return 10; } }
 class Child extends Parent {
   int getNum() { return super.getNum() + 5; }

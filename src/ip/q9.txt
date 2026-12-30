@@ -1,0 +1,219 @@
+? 자바에서 상속을 나타내는 예약어는?
+> extends ;; import ;; package ;; static
+= extends는 "늘린다"는 뜻이에요. 부모 클래스를 물려받아 기능을 늘려요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+public class Main {
+  public static void main(String[] args) {
+    int a = 3, b = 4;
+    System.out.print(a + b + "점" + a + b);
+  }
+}
+> 7점34 ;; 34점34 ;; 7점7 ;; 34점7
+= 글자를 만나기 전에는 계산해서 7, "점"을 만난 다음부터는 이어 붙여 34예요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+public class Main {
+  public static void main(String[] args) {
+    int[] a = {4, 7, 2, 9};
+    int s = 0;
+    for (int i = 0; i < a.length; i += 2) s += a[i];
+    System.out.print(s);
+  }
+}
+> 6 ;; 22 ;; 16 ;; 11
+= i는 0, 2로 두 칸씩 뛰어요. a[0] + a[2] = 4 + 2 = 6이에요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+class Parent {
+  Parent() { System.out.print("P"); }
+}
+class Child extends Parent {
+  Child() { System.out.print("C"); }
+}
+public class Main {
+  public static void main(String[] args) {
+    new Child();
+    new Parent();
+  }
+}
+> PCP ;; CP ;; CPP ;; PC
+= 자식을 만들면 부모 생성자가 먼저라 PC, 그다음 부모를 하나 더 만들어 P예요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+class Shape {
+  int area() { return 0; }
+}
+class Square extends Shape {
+  int side;
+  Square(int s) { side = s; }
+  int area() { return side * side; }
+}
+public class Main {
+  public static void main(String[] args) {
+    Shape s = new Square(5);
+    System.out.print(s.area());
+  }
+}
+> 25 ;; 0 ;; 5 ;; 10
+= 이름표는 Shape여도 진짜 객체는 Square예요. 다시 만든 area가 불려 5 × 5 = 25예요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+class Counter {
+  static int total = 0;
+  int mine = 0;
+  void up() { total++; mine++; }
+}
+public class Main {
+  public static void main(String[] args) {
+    Counter a = new Counter();
+    Counter b = new Counter();
+    a.up();
+    a.up();
+    b.up();
+    System.out.print(Counter.total + " " + a.mine + " " + b.mine);
+  }
+}
+> 3 2 1 ;; 1 2 1 ;; 3 3 3 ;; 2 2 1
+= static인 total은 모두 함께 쓰는 칠판이라 3, mine은 저마다의 공책이라 2와 1이에요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+public class Main {
+  public static void main(String[] args) {
+    int[] a = new int[2];
+    try {
+      a[2] = 5;
+      System.out.print("가");
+    } catch (ArrayIndexOutOfBoundsException e) {
+      System.out.print("나");
+    } finally {
+      System.out.print("다");
+    }
+  }
+}
+> 나다 ;; 가다 ;; 가나다 ;; 나
+= 칸은 0번과 1번뿐이에요. 2번을 열어 문제가 생기니 "가"는 건너뛰고 catch의 "나", finally의 "다"예요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+public class Main {
+  static int add(int a, int b) { return a + b; }
+  static int add(int a, int b, int c) { return a * b * c; }
+  public static void main(String[] args) {
+    System.out.print(add(2, 3) + add(2, 3, 4));
+  }
+}
+> 29 ;; 14 ;; 54 ;; 524
+= 이름은 같아도 넣는 값의 수로 골라요(오버로딩). 2 + 3 = 5, 2 × 3 × 4 = 24, 더하면 29예요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+public class Main {
+  public static void main(String[] args) {
+    int n = 2;
+    switch (n) {
+      case 1: System.out.print("봄"); break;
+      case 2: System.out.print("여름"); break;
+      case 3: System.out.print("가을"); break;
+      default: System.out.print("겨울"); break;
+    }
+  }
+}
+> 여름 ;; 봄여름 ;; 여름가을겨울 ;; 겨울
+= 2층(case 2)에 가서 "여름"을 출력하고 break로 바로 내려요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+class A {
+  int x = 1;
+  void show() { System.out.print("A" + x); }
+}
+class B extends A {
+  void show() {
+    super.show();
+    System.out.print("B" + (x + 1));
+  }
+}
+public class Main {
+  public static void main(String[] args) {
+    A a = new B();
+    a.show();
+  }
+}
+> A1B2 ;; B2 ;; A1 ;; B2A1
+= 진짜 객체 B의 show가 불려요. 그 안에서 super.show()로 부모 것을 먼저 하니 A1, 그다음 B2예요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+public class Main {
+  public static void main(String[] args) {
+    int i = 0;
+    do {
+      System.out.print(i);
+      i += 3;
+    } while (i < 8);
+  }
+}
+> 036 ;; 0369 ;; 36 ;; 03
+= do ~ while은 먼저 하고 물어봐요. 0, 3, 6을 출력하고 9가 되면 8보다 작지 않아 멈춰요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+public class Main {
+  public static void main(String[] args) {
+    int score = 75;
+    String r = score >= 80 ? "우수" : score >= 60 ? "합격" : "노력";
+    System.out.print(r);
+  }
+}
+> 합격 ;; 우수 ;; 노력 ;; 75
+= 물음표는 "맞으면 앞, 틀리면 뒤"예요. 80 이상이 아니니 뒤로 가고, 60 이상이라 합격이에요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+public class Main {
+  static int f(int n) {
+    if (n == 0) return 0;
+    return n % 10 + f(n / 10);
+  }
+  public static void main(String[] args) {
+    System.out.print(f(352));
+  }
+}
+> 10 ;; 253 ;; 352 ;; 30
+= 맨 끝 숫자를 떼어 더하고 나머지를 다시 불러요. 2 + 5 + 3 = 10이에요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+public class Main {
+  public static void main(String[] args) {
+    int[][] a = {{1, 2, 3}, {4, 5, 6}};
+    System.out.print(a[1][0] + a[0][2]);
+  }
+}
+> 7 ;; 5 ;; 9 ;; 43
+= a[1][0]은 둘째 줄 첫 칸인 4, a[0][2]는 첫 줄 셋째 칸인 3이에요. 더하면 7이에요.
+? 자바에서 <code>String s = "HELLO";</code>일 때 <code>s.charAt(1)</code>의 값은?
+> E ;; H ;; L ;; O
+= 글자 번호는 0부터 세요. 0번이 H, 1번이 E예요.
+? 자바에서 클래스 앞에 <code>final</code>을 붙이면 어떻게 되는가?
+> 그 클래스를 상속받을 수 없다 ;; 객체를 만들 수 없다 ;; 메서드를 쓸 수 없다 ;; 프로그램이 바로 끝난다
+= final은 "마지막"이라는 뜻이에요. 더 물려줄 수 없는 마지막 클래스가 돼요.
+? 자바에서 인터페이스를 물려받아 메서드를 채울 때 쓰는 예약어는?
+> implements ;; interface ;; instanceof ;; throws
+= implements는 "실제로 만든다"는 뜻이에요. 약속만 적힌 인터페이스의 내용을 채워요.
+? 자바 가상 머신(JVM)에 대한 설명으로 옳은 것은?
+> 바이트 코드를 컴퓨터에 맞게 실행해 준다 ;; 자바 코드를 바이트 코드로 바꾼다 ;; 자바 코드를 쓰는 편집기이다 ;; 데이터베이스를 관리한다
+= JVM 덕분에 같은 바이트 코드가 윈도우에서도 리눅스에서도 돌아가요. 바이트 코드로 바꾸는 것은 컴파일러(javac)예요.
+? 자바에서 더 쓰지 않는 객체를 저절로 치워 메모리를 비워 주는 것은?
+> 가비지 컬렉터 ;; 생성자 ;; 디버거 ;; 링커
+= 가비지는 쓰레기라는 뜻이에요. 아무도 쓰지 않는 객체를 알아서 청소해 줘요.
+? 다음 자바 프로그램의 출력 결과는?
+`java!
+class Node {
+  int v;
+  Node(int v) { this.v = v; }
+}
+public class Main {
+  static void change(Node n) { n.v = n.v * 2; }
+  public static void main(String[] args) {
+    Node a = new Node(6);
+    change(a);
+    System.out.print(a.v);
+  }
+}
+> 12 ;; 6 ;; 0 ;; 36
+= 객체는 어디 있는지를 알려 줘요. 메서드가 같은 객체를 찾아가 바꾸니 6 × 2 = 12가 돼요.

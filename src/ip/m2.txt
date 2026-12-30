@@ -85,7 +85,7 @@ print(d["사과"])
 > 생성자 ;; 소멸자 ;; 인터페이스 ;; 패키지
 = 태어날 때 이름을 지어 주듯, 만들어질 때 불려서 처음 값을 정해요.
 ? 다음 자바 프로그램의 출력 결과는?
-`java
+`java!
 class P { P() { System.out.print("1"); } }
 class C extends P { C() { System.out.print("2"); } }
 public class Main {

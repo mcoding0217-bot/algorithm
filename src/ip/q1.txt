@@ -94,7 +94,7 @@ int main() {
 > extends ;; import ;; new ;; static
 = extends는 "넓히다"예요. 부모 클래스를 물려받아 더 넓혀요. new는 객체를 만들 때 써요.
 ? 다음 자바 프로그램의 출력 결과는?
-`java
+`java!
 class Animal { void cry() { System.out.print("..."); } }
 class Cat extends Animal { void cry() { System.out.print("야옹"); } }
 public class Main {
