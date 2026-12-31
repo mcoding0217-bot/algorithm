@@ -1,4 +1,4 @@
-"""2차 문제 검산: py src/koi2/code_test.py  → ① 제약과 부분문제 조건 ② f와 따로 쓴 느린 풀이 b를 작은 입력 400개로 ③ 화면에 싣는 C++와 파이썬 정답을 모든 채점 자료로 견준다"""
+"""2차 문제 검산: py src/koi2/code_test.py [회 ...]  → ① 제약과 부분문제 조건 ② f와 따로 쓴 느린 풀이 b를 작은 입력 400개로 ③ 화면에 싣는 C++와 파이썬 정답을 모든 채점 자료로 견준다"""
 import importlib.util, os, pathlib, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 D = pathlib.Path(__file__).resolve().parent; s = importlib.util.spec_from_file_location("koi2code", D / "code.py"); C = importlib.util.module_from_spec(s); s.loader.exec_module(C)
@@ -29,7 +29,7 @@ def one(a):
             t = time.time(); o = subprocess.run(cmd, input=x + "\n", capture_output=True, text=True, env=env); slow = max(slow, time.time() - t)
             if o.stdout.strip() != w: bad.append((cmd[-1][-6:], x[:60], w[:40], o.stdout[:40], o.stderr[-200:]))
     return f"{i}회 {j}번 {q['n']}: 자료 {len(D)}개, 답의 가짓수 {len({w for _, w in D})}, 예제 {[w for _, w, _ in q['ex']]}, 부분문제 답 {[[w[:9] for _, w in s['d']] for s in q['sub']]}, 가장 느린 {slow:.2f}초, 자료 크기 {sum(len(x) for x, _ in D)//1000}KB", bad
-n = 0; A = [(i, j, q) for i in range(1, 6) for j, q in enumerate(C.exam(i), 1)]; R = [rules(*a) for a in A]
+n = 0; A = [(i, j, q) for i in map(int, sys.argv[1:] or range(1, 11)) for j, q in enumerate(C.exam(i), 1)]; R = [rules(*a) for a in A]
 with ThreadPoolExecutor(8) as E:
     for (m, b), r in zip(E.map(one, A), R): b = r + b; print(m, *b[:4], sep="\n  "); n += len(b)
 print("틀린 곳", n)

@@ -1167,6 +1167,1087 @@ for length in range(1, n + 1):
         d[l][r] = s[r] - s[l] - other
 print(d[0][n])""")
 
+# ---- 6회
+prob((6, 1), n="화살표 팻말", t="누적 개수 세기", f=lambda s: (lambda t: min(t[:i].count("R") + t[i:].count("L") for i in range(len(t) + 1)) if len(t) <= 300 else _sg(t))(s.split()[1]),
+ b=lambda s: (lambda t: min(sum(x != y for x, y in zip(t, "L" * i + "R" * (len(t) - i))) for i in range(len(t) + 1)))(s.split()[1]), g=lambda: _lr(ri(1, 9), .5),
+ v=lambda s: (lambda n, t: (1 <= int(n) <= 10000 and len(t) == int(n) and set(t) <= set("LR"), int(n) <= 3, t.count("L") == 1, True))(*s.split()),
+ q="<p>복도에 팻말 N개가 한 줄로 서 있어요. 팻말마다 왼쪽 화살표 <code>L</code>이나 오른쪽 화살표 <code>R</code>이 그려져 있어요.</p><p>복도의 어느 한 곳을 정해 <b>그 왼쪽의 팻말은 모두 L, 그 오른쪽의 팻말은 모두 R</b>이 되게 하려고 해요. 정하는 곳은 맨 왼쪽 끝이나 맨 오른쪽 끝이어도 돼요. 그러면 모든 팻말이 L이거나 모든 팻말이 R이에요.</p><p>화살표를 바꾸어야 하는 팻말의 수의 최솟값을 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 팻말의 수 N이 주어져요.", "둘째 줄에 팻말의 화살표 N개가 왼쪽부터 공백 없이 주어져요."], o="바꾸어야 하는 팻말의 수의 최솟값을 출력해요.", lim=["1 ≤ N ≤ 10000"],
+ sub=[(20, "N ≤ 3", lambda: ["1\nR", "2\nRL", "3\nLRL", "3\nRLL", "3\nLLR", "3\nRRL"]), (30, "L인 팻말은 하나뿐이에요.", lambda: ["1\nL", "6\nRRRLRR", "5\nLRRRR", "10000\n" + "R" * 9999 + "L"]), (50, "추가 조건이 없어요.", lambda: [_lr(12, .5), _lr(200, .4), _lr(10000, .5), _lr(10000, .97), "10000\n" + "R" * 5000 + "L" * 5000, "9000\n" + "".join(R.choices("LR", (4, 1), k=5000) + R.choices("LR", (1, 4), k=4000))])],
+ ex=[("7\nLRLLRLR", "넷째 팻말 뒤를 정하면 둘째와 여섯째 팻말만 바꾸면 돼요."), ("3\nRRR", "맨 왼쪽 끝을 정하면 바꿀 것이 없어요.")],
+ hint="정하는 곳을 하나 고르면, 왼쪽에 있는 R의 수와 오른쪽에 있는 L의 수를 더한 것이 답의 후보예요.", sol="정하는 곳은 N + 1군데예요. 곳마다 팻말을 모두 다시 세면 오래 걸려요.|처음에는 맨 왼쪽 끝을 정한 것으로 보고 <b>L의 수</b>를 모두 세요. 정하는 곳을 오른쪽으로 한 칸 옮길 때, 지나간 팻말이 L이면 이제 바꾸지 않아도 되니 1을 빼고, R이면 바꾸어야 하니 1을 더해요.|이렇게 한 번 훑으며 가장 작은 값을 기억하면 끝나요. 맨 왼쪽 끝의 값도 후보에 넣는 것을 잊지 마세요.",
+ cpp="""int n, now = 0;
+string s;
+cin >> n >> s;
+for (int i = 0; i < n; i++)
+    if (s[i] == 'L') now++;
+int best = now;
+for (int i = 0; i < n; i++) {
+    if (s[i] == 'L') now--;
+    else now++;
+    best = min(best, now);
+}
+cout << best << endl;""",
+ py="""n = int(input())
+s = input()
+now = s.count("L")
+best = now
+for x in s:
+    if x == "L":
+        now -= 1
+    else:
+        now += 1
+    best = min(best, now)
+print(best)""")
+_lr = lambda n, p: f"{n}\n" + "".join("L" if R.random() < p else "R" for _ in range(n))
+_sg = lambda t: min(itertools.accumulate((-1 if x == "L" else 1 for x in t), initial=t.count("L")))
+def _b(s):
+    n, m, *a = ints(s); a.sort(); best = 10 ** 9
+    for p in itertools.product(range(m), repeat=n):
+        c = [0] * m; t = 0
+        for x, y in zip(a, p): c[y] += x; t += c[y]
+        best = min(best, t)
+    return best
+prob((6, 2), n="계산대 여러 개", t="그리디와 정렬", f=lambda s: (lambda n, m, *a: sum(x * (i // m + 1) for i, x in enumerate(sorted(a, reverse=True))))(*ints(s)), b=_b, g=lambda: _fl(ri(1, 5), ri(1, 3), 9),
+ v=lambda s: (lambda n, m, *a: (1 <= n <= 5000 and 1 <= m <= 5000 and len(a) == n and 1 <= min(a) <= max(a) <= 100, m == 1, len(set(a)) == 1, True))(*ints(s)),
+ q="<p>가게에 손님 N명과 계산대 M개가 있어요. 손님마다 계산하는 데 걸리는 시간이 정해져 있어요. 계산대 하나는 <b>한 번에 한 명</b>만 계산하고, 한 명이 끝나면 바로 다음 손님을 계산해요.</p><p>어느 손님을 어느 계산대에 몇 번째로 세울지는 마음대로 정해요. 손님마다 <b>자기 계산이 끝나는 시각</b>을 적었을 때, 그 시각을 모두 더한 값의 최솟값을 구하는 프로그램을 작성해 주세요. 처음 시각은 0이에요.</p>",
+ i=["첫째 줄에 손님의 수 N과 계산대의 수 M이 공백으로 나뉘어 주어져요.", "둘째 줄에 손님마다 계산하는 데 걸리는 시간 N개가 공백으로 나뉘어 주어져요."], o="계산이 끝나는 시각의 합의 최솟값을 출력해요.", lim=["1 ≤ N, M ≤ 5000", "1 ≤ 걸리는 시간 ≤ 100", "주어지는 수는 모두 정수예요."],
+ sub=[(30, "M = 1", lambda: [_fl(1, 1, 9), _fl(3, 1, 20), _fl(500, 1, 100), _fl(5000, 1, 100)]), (20, "걸리는 시간이 모두 같아요.", lambda: [f"{n} {m}\n{J([t] * n)}" for n, m, t in ((5, 2, 3), (6, 3, 1), (5000, 7, 100), (10, 20, 9))]), (50, "추가 조건이 없어요.", lambda: [_fl(7, 3, 20), _fl(10, 4, 100), _fl(5000, 2, 100), _fl(4999, 13, 100), _fl(300, 5000, 100), "4 3\n1 1 1 9"])],
+ ex=[("5 2\n4 1 3 2 5", "한 계산대에 1, 3, 5를 세우면 1 + 4 + 9 = 14, 다른 계산대에 2, 4를 세우면 2 + 6 = 8이에요."), ("3 5\n7 2 9", "모두 기다리지 않고 바로 계산해요.")],
+ hint="한 계산대에서 맨 앞에 선 손님의 시간은 뒤에 선 모든 손님의 시각에도 더해져요.", sol="계산대에서 맨 뒤에 선 손님의 시간은 합에 1번만 들어가요. 뒤에서 두 번째는 2번, 뒤에서 세 번째는 3번 들어가요.|그러니 <b>오래 걸리는 손님일수록 뒤에</b> 세워야 해요. 1번만 들어가는 자리는 계산대마다 하나씩 M개, 2번 들어가는 자리도 M개예요.|시간을 큰 수부터 정렬하고, i번째(0부터 셈)에 `i / M + 1`을 곱해 모두 더해요.",
+ cpp="""int n, m;
+cin >> n >> m;
+vector<int> a(n);
+for (int i = 0; i < n; i++) cin >> a[i];
+sort(a.begin(), a.end());
+reverse(a.begin(), a.end());
+int ans = 0;
+for (int i = 0; i < n; i++) ans += a[i] * (i / m + 1);
+cout << ans << endl;""",
+ py="""n, m = map(int, input().split())
+a = list(map(int, input().split()))
+a.sort(reverse=True)
+ans = 0
+for i in range(n):
+    ans += a[i] * (i // m + 1)
+print(ans)""")
+_rev = lambda x: int(str(x)[::-1])
+def _f(s):
+    a, b, k, *x = ints(s); d = {a: 0}; x = set(x); q = [a]
+    for u in q:
+        if u == b: return d[u]
+        for w in (u + 1, u * 2, _rev(u)):
+            if w <= 9999 and w not in d and w not in x: d[w] = d[u] + 1; q.append(w)
+    return -1
+def _b(s):      # 누른 횟수마다 나올 수 있는 수를 모두 모은다
+    a, b, k, *x = ints(s); now = {a}; seen = {a}; t = 0
+    while now:
+        if b in now: return t
+        now = {w for u in now for w in (u + 1, u + u, _rev(u)) if w < 10000} - set(x) - seen; seen |= now; t += 1
+    return -1
+_nb = lambda a, b, x: f"{a} {b} {len(x)}\n{J(x)}"
+def _nr(lo, hi, k, ok, m=9999):      # 답이 ok에 맞는 입력을 찾는다
+    while 1:
+        a, b = arr(2, 1, m); x = R.sample([i for i in range(1, 10000) if i not in (a, b)], k); s = _nb(a, b, x)
+        if lo <= _f0(s) <= hi and ok(a, b): return s
+_f0 = _f
+prob((6, 3), n="숫자 변신 버튼", t="너비 우선 탐색", f=_f, b=_b, g=lambda: (lambda a, b: _nb(a, b, R.sample([i for i in range(1, 60) if i not in (a, b)], ri(1, 25))))(ri(1, 30), ri(1, 60)),
+ v=lambda s: (lambda a, b, k, *x: (1 <= a <= 9999 and 1 <= b <= 9999 and 1 <= k <= 100 and len(x) == k == len(set(x)) and all(1 <= i <= 9999 for i in x) and a not in x and b not in x, _f0(s) in (0, 1), 0 <= _f0(s) <= 7, True))(*ints(s)),
+ q="<p>화면에 수 A가 적혀 있고 버튼이 세 개 있어요.</p><ul><li><b>더하기</b>: 수에 1을 더해요.</li><li><b>두 배</b>: 수에 2를 곱해요.</li><li><b>뒤집기</b>: 숫자를 거꾸로 읽은 수로 바꿔요. 123은 321이 되고, 120은 021이니까 21이 돼요.</li></ul><p>화면의 수는 <b>9999를 넘을 수 없어요</b>. 또 화면에 나오면 안 되는 <b>금지된 수</b>가 K개 있어요. 9999를 넘거나 금지된 수가 되는 버튼은 누를 수 없어요.</p><p>화면의 수를 B로 만들려면 버튼을 적어도 몇 번 눌러야 하는지 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 A, B, K가 공백으로 나뉘어 주어져요.", "둘째 줄에 금지된 수 K개가 공백으로 나뉘어 주어져요. A와 B는 금지된 수가 아니고, 같은 수는 한 번만 나와요."], o="버튼을 누르는 횟수의 최솟값을 출력해요. B를 만들 수 없으면 -1을 출력해요.", lim=["1 ≤ A, B ≤ 9999", "1 ≤ K ≤ 100", "1 ≤ 금지된 수 ≤ 9999", "주어지는 수는 모두 정수예요."],
+ sub=[(20, "답은 0 또는 1이에요.", lambda: ["7 7 1\n8", "45 54 2\n46 90", "9 10 1\n18", "600 1200 3\n6 601 700", "120 21 1\n121", "4999 9998 1\n5000"]), (30, "B를 만들 수 있고, 답은 7 이하예요.", lambda: [_nr(3, 5, 20, lambda a, b: 1, 300), _nr(6, 7, 100, lambda a, b: a > b, 2000), _nr(5, 7, 100, lambda a, b: a < b), _nr(7, 7, 50, lambda a, b: 1)]), (50, "추가 조건이 없어요.", lambda: [_nr(11, 14, 100, lambda a, b: 1), _nr(13, 99, 100, lambda a, b: 1), _nr(10, 99, 100, lambda a, b: a > b), _nr(12, 99, 1, lambda a, b: 1), "5 100 2\n6 10", "1 9999 3\n2 5 7", "1 9999 3\n9998 4 3"])],
+ ex=[("12 43 2\n13 44", "12를 뒤집으면 21, 두 배 하면 42, 1을 더하면 43이에요."), ("3 5 2\n4 6", "3에서 더하기나 두 배를 누르면 금지된 수가 되고, 뒤집어도 3이에요.")],
+ hint="수 하나를 점이라고 생각하고, 버튼을 누르면 다른 점으로 간다고 생각해 보세요.", sol="칸을 돌아다니는 미로처럼, 수 1부터 9999까지를 점으로 보고 너비 우선 탐색(BFS)을 해요. 버튼 한 번이 한 걸음이에요.|`d[x]`에 x를 만드는 가장 적은 횟수를 적어요. 수를 하나 꺼내 세 버튼을 눌러 보고, 9999 이하이고 금지되지 않았고 처음 나온 수이면 횟수를 적고 큐에 넣어요.|뒤집기는 10으로 나눈 나머지를 차례로 이어 붙이면 돼요. 한 번 나온 수를 다시 넣지 않아야 끝없이 돌지 않아요.",
+ cpp="""int a, b, k;
+cin >> a >> b >> k;
+vector<int> d(10000, -1);
+for (int i = 0; i < k; i++) {
+    int x;
+    cin >> x;
+    d[x] = -2;
+}
+queue<int> q;
+d[a] = 0;
+q.push(a);
+while (!q.empty()) {
+    int x = q.front();
+    q.pop();
+    int rev = 0;
+    for (int t = x; t > 0; t /= 10) rev = rev * 10 + t % 10;
+    int to[3] = {x + 1, x * 2, rev};
+    for (int i = 0; i < 3; i++)
+        if (to[i] <= 9999 && d[to[i]] == -1) {
+            d[to[i]] = d[x] + 1;
+            q.push(to[i]);
+        }
+}
+cout << d[b] << endl;""",
+ py="""from collections import deque
+
+a, b, k = map(int, input().split())
+d = [-1] * 10000
+for x in map(int, input().split()):
+    d[x] = -2
+d[a] = 0
+q = deque([a])
+while q:
+    x = q.popleft()
+    for y in (x + 1, x * 2, int(str(x)[::-1])):
+        if y <= 9999 and d[y] == -1:
+            d[y] = d[x] + 1
+            q.append(y)
+print(d[b])""")
+def _kg(s): n, m, k, *a = ints(s); return n, m, k, [a[i * m:i * m + m] for i in range(n)]
+def _f(s):      # (칸, 온 방향, 꺾은 수)마다 가장 큰 합을 앞으로 밀어 준다
+    n, m, k, g = _kg(s); d = {(0, 0, w, 0): g[0][0] for w in (0, 1)}
+    for r in range(n):
+        for c in range(m):
+            for w in (0, 1):
+                for t in range(min(k, r + c) + 1):
+                    x = d.get((r, c, w, t))
+                    if x is None: continue
+                    for w2, y, z in ((0, r, c + 1), (1, r + 1, c)):
+                        p = y, z, w2, t + (w2 != w)
+                        if y < n and z < m and p[3] <= k: d[p] = max(d.get(p, 0), x + g[y][z])
+    return max(x for p, x in d.items() if p[:2] == (n - 1, m - 1))
+def _b(s):
+    n, m, k, g = _kg(s); best = 0
+    for D in itertools.combinations(range(n + m - 2), n - 1):
+        w = [i in D for i in range(n + m - 2)]; r = c = 0; t = g[0][0]
+        for x in w: r += x; c += not x; t += g[r][c]
+        if sum(x != y for x, y in zip(w, w[1:])) <= k: best = max(best, t)
+    return best
+_ck = lambda n, m, k, h=100: f"{n} {m} {k}\n{rows(arr(m, 0, h) for _ in range(n))}"
+prob((6, 4), n="조금만 꺾는 길", t="동적 계획법", f=_f, b=_b, g=lambda: _ck(ri(2, 5), ri(2, 5), ri(1, 5), 9),
+ v=lambda s: (lambda n, m, k, g: (2 <= n <= 30 and 2 <= m <= 30 and 1 <= k <= 60 and all(len(r) == m and all(0 <= x <= 100 for x in r) for r in g), k == 1, k >= n + m, n <= 7 and m <= 7, True))(*_kg(s)),
+ q="<p>세로 N칸, 가로 M칸인 밭의 칸마다 딸기가 있어요. 로봇이 <b>왼쪽 위 칸</b>에서 출발해 <b>오른쪽 아래 칸</b>까지 가며, 지나간 칸의 딸기를 모두 따요. 처음 칸과 마지막 칸의 딸기도 따요.</p><p>로봇은 한 번에 <b>오른쪽이나 아래</b>로 한 칸씩만 움직여요. 오른쪽으로 가다가 아래로 가거나, 아래로 가다가 오른쪽으로 가면 <b>한 번 꺾은 것</b>이에요. 처음에 어느 쪽으로 출발하든 그것은 꺾은 것이 아니에요.</p><p>로봇은 <b>K번까지만</b> 꺾을 수 있어요. 딸 수 있는 딸기 수의 최댓값을 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 N, M, K가 공백으로 나뉘어 주어져요.", "다음 N줄에 칸마다 있는 딸기의 수가 M개씩 공백으로 나뉘어 주어져요."], o="딸 수 있는 딸기 수의 최댓값을 출력해요.", lim=["2 ≤ N, M ≤ 30", "1 ≤ K ≤ 60", "0 ≤ 칸 하나의 딸기 수 ≤ 100", "주어지는 수는 모두 정수예요."],
+ sub=[(15, "K = 1", lambda: [_ck(2, 2, 1), _ck(3, 5, 1), _ck(30, 30, 1), _ck(2, 30, 1)]), (25, "K ≥ N + M", lambda: [_ck(2, 3, 5), _ck(6, 5, 20), _ck(30, 30, 60), _ck(25, 30, 55)]), (20, "N, M ≤ 7", lambda: [_ck(4, 4, 2), _ck(7, 7, 3), _ck(7, 6, 5), _ck(7, 7, 2)]), (40, "추가 조건이 없어요.", lambda: [_ck(30, 30, 2), _ck(30, 30, 9), _ck(30, 29, 25), _ck(20, 30, 4), _ck(30, 30, 15, 3)])],
+ ex=[("3 4 2\n1 1 9 1\n1 1 9 1\n1 1 9 1", "오른쪽으로 두 칸, 아래로 두 칸, 오른쪽으로 한 칸 가면 두 번 꺾고 1 + 1 + 9 + 9 + 9 + 1개를 따요."), ("2 2 1\n5 3\n8 5", "아래로 갔다가 오른쪽으로 가면 18개예요.")],
+ hint="같은 칸에 왔더라도 어느 쪽에서 왔는지, 지금까지 몇 번 꺾었는지에 따라 앞으로 할 수 있는 일이 달라요.", sol="칸마다 답을 하나만 적으면 부족해요. `d[r][c][w][t]`를 (r, c) 칸에 <b>w 방향으로 들어왔고 t번 꺾었을 때</b>의 가장 많은 딸기 수라고 해요. w가 0이면 오른쪽, 1이면 아래예요.|오른쪽으로 들어왔다면 바로 왼쪽 칸에서 온 거예요. 왼쪽 칸에도 오른쪽으로 들어왔으면 꺾은 수가 같고, 아래로 들어왔으면 하나 적어요. 그래서 `d[r][c][0][t] = max(d[r][c-1][0][t], d[r][c-1][1][t-1]) + 딸기`예요. 아래로 들어온 때도 똑같이 생각해요.|올 수 없는 곳에는 아주 작은 수를 적어 두고, 마지막 칸의 값 가운데 가장 큰 것을 골라요.",
+ top="""int d[31][31][2][62];
+""",
+ cpp="""int n, m, k, best = 0;
+cin >> n >> m >> k;
+for (int r = 0; r < n; r++)
+    for (int c = 0; c < m; c++) {
+        int x;
+        cin >> x;
+        for (int t = 0; t <= k; t++) {
+            int a = -1000000, b = -1000000;
+            if (r == 0 && c == 0 && t == 0) a = b = 0;
+            if (c > 0) a = max(a, d[r][c - 1][0][t]);
+            if (c > 0 && t > 0) a = max(a, d[r][c - 1][1][t - 1]);
+            if (r > 0) b = max(b, d[r - 1][c][1][t]);
+            if (r > 0 && t > 0) b = max(b, d[r - 1][c][0][t - 1]);
+            d[r][c][0][t] = a + x;
+            d[r][c][1][t] = b + x;
+            if (r == n - 1 && c == m - 1) best = max(best, max(a, b) + x);
+        }
+    }
+cout << best << endl;""",
+ py="""n, m, k = map(int, input().split())
+g = [list(map(int, input().split())) for _ in range(n)]
+no = [-10 ** 6] * (k + 2)
+right = [[no] * (m + 1) for _ in range(n + 1)]
+down = [[no] * (m + 1) for _ in range(n + 1)]
+# 꺾은 수 t의 값은 t + 1번 칸에 적어요. 맨 앞 칸은 언제나 아주 작은 수예요
+for r in range(n):
+    for c in range(m):
+        x = g[r][c]
+        if r == 0 and c == 0:
+            right[0][0] = down[0][0] = [-10 ** 6, x] + [-10 ** 6] * k
+            continue
+        a, b = right[r][c - 1], down[r][c - 1]
+        if c > 0:
+            right[r][c] = [-10 ** 6] + [max(a[t], b[t - 1]) + x for t in range(1, k + 2)]
+        a, b = right[r - 1][c], down[r - 1][c]
+        if r > 0:
+            down[r][c] = [-10 ** 6] + [max(b[t], a[t - 1]) + x for t in range(1, k + 2)]
+print(max(max(right[n - 1][m - 1]), max(down[n - 1][m - 1])))""")
+
+# ---- 7회
+from math import gcd
+prob((7, 1), n="두 종소리", t="최대공약수와 최소공배수", f=lambda s: (lambda a, b, t: t // a + t // b - t // (a * b // gcd(a, b)))(*ints(s)), b=lambda s: (lambda a, b, t: sum(x % a == 0 or x % b == 0 for x in range(1, t + 1)))(*ints(s)), g=lambda: J((ri(1, 12), ri(1, 12), ri(1, 90))),
+ v=lambda s: (lambda a, b, t: (1 <= a <= 10000 and 1 <= b <= 10000 and 1 <= t <= 10 ** 9, t <= 1000, b % a == 0, True))(*ints(s)),
+ q="<p>학교에 종이 두 개 있어요. 파란 종은 <b>A분마다</b>, 노란 종은 <b>B분마다</b> 울려요. 그러니까 파란 종은 A분, 2 × A분, 3 × A분…에 울려요. 0분에는 울리지 않아요.</p><p>1분부터 T분까지 <b>종소리가 들리는 때</b>는 모두 몇 번인지 구하는 프로그램을 작성해 주세요. 두 종이 같은 때에 울리면 한 번으로 세요.</p>",
+ i=["첫째 줄에 A, B, T가 공백으로 나뉘어 주어져요."], o="종소리가 들리는 때의 수를 출력해요.", lim=["1 ≤ A, B ≤ 10000", "1 ≤ T ≤ 1000000000", "주어지는 수는 모두 정수예요."],
+ sub=[(25, "T ≤ 1000", lambda: ["1 1 1", "7 5 3", "6 4 1000", "9 9 100", "10 15 999", "100 30 1000"]), (25, "B는 A의 배수예요.", lambda: ["1 10000 1000000000", "3 12 1000000", "250 10000 999999999", "17 17 1000000000", "1 1 1000000000"]), (50, "추가 조건이 없어요.", lambda: ["6 4 1000000000", "9999 10000 1000000000", "7500 10000 999999999", "9973 9967 987654321", "10000 2 1000000000", "12 18 35", "8 12 1000000000"])],
+ ex=[("4 6 20", "4, 6, 8, 12, 16, 18, 20분에 들려요. 12분에는 두 종이 함께 울려요."), ("3 9 10", "3, 6, 9분에 들려요.")],
+ hint="파란 종이 울리는 횟수와 노란 종이 울리는 횟수를 더하면, 무엇을 두 번 세게 될까요?", sol="파란 종은 `T / A`번, 노란 종은 `T / B`번 울려요. 더하면 함께 울린 때를 두 번 센 것이니 한 번씩 빼야 해요.|함께 울리는 때는 A와 B의 <b>최소공배수</b>마다 와요. A × B마다가 아니에요. 4와 6은 24분이 아니라 12분에 처음 함께 울려요.|최소공배수는 A ÷ (최대공약수) × B예요. 최대공약수는 큰 수를 작은 수로 나눈 나머지를 되풀이해 구하는 유클리드 호제법으로 구해요. T가 10억이라 1분씩 세면 시간이 모자라요.",
+ cpp="""int a, b, t;
+cin >> a >> b >> t;
+int x = a, y = b;
+while (y > 0) {
+    int r = x % y;
+    x = y;
+    y = r;
+}
+int both = a / x * b;
+cout << t / a + t / b - t / both << endl;""",
+ py="""a, b, t = map(int, input().split())
+x, y = a, b
+while y > 0:
+    x, y = y, x % y
+both = a // x * b
+print(t // a + t // b - t // both)""")
+def _f(s):      # 종류마다 마지막으로 나온 곳만 기억한다
+    n, k, *a = ints(s); last = {}; st = best = 0
+    for i, x in enumerate(a):
+        last.pop(x, None); last[x] = i
+        if len(last) > k: y = next(iter(last)); st = last.pop(y) + 1
+        best = max(best, i - st + 1)
+    return best
+prob((7, 2), n="사탕 띠 자르기", t="투 포인터", f=_f, b=lambda s: (lambda n, k, *a: max(j - i for i in range(n) for j in range(i + 1, n + 1) if len(set(a[i:j])) <= k))(*ints(s)), g=lambda: f"{(n := ri(1, 10))} {ri(1, 4)}\n{J(arr(n, 1, 5))}",
+ v=lambda s: (lambda n, k, *a: (1 <= n <= 20000 and 1 <= k <= 1000 and len(a) == n and 1 <= min(a) <= max(a) <= 1000, k == 1, n <= 200, True))(*ints(s)),
+ q="<p>사탕 N개가 한 줄로 이어진 띠가 있어요. 사탕마다 맛을 나타내는 번호가 있어요. 띠에서 <b>이어진 한 부분</b>을 잘라 선물하려고 해요.</p><p>잘라 낸 부분에 든 맛이 <b>K가지 이하</b>여야 해요. 잘라 낼 수 있는 가장 긴 부분의 사탕 수를 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 사탕의 수 N과 K가 공백으로 나뉘어 주어져요.", "둘째 줄에 사탕의 맛 번호 N개가 왼쪽부터 공백으로 나뉘어 주어져요."], o="가장 긴 부분의 사탕 수를 출력해요.", lim=["1 ≤ N ≤ 20000", "1 ≤ K ≤ 1000", "1 ≤ 맛 번호 ≤ 1000", "주어지는 수는 모두 정수예요."],
+ sub=[(20, "K = 1", lambda: ["1 1\n5", "6 1\n2 2 7 7 7 2", f"300 1\n{J(arr(300, 1, 2))}", f"20000 1\n{J([3] * 9000 + [4] * 11000)}"]), (30, "N ≤ 200", lambda: [f"{n} {k}\n{J(arr(n, 1, m))}" for n, k, m in ((8, 2, 4), (50, 3, 6), (200, 10, 20), (200, 30, 1000), (200, 1000, 1000))]), (50, "추가 조건이 없어요.", lambda: [f"{n} {k}\n{J(arr(n, 1, m))}" for n, k, m in ((20000, 5, 6), (20000, 300, 1000), (20000, 990, 1000), (19999, 40, 50))] + [f"20000 2\n{J([1, 2] * 5000 + arr(10000, 1, 9))}"])],
+ ex=[("8 2\n1 2 1 3 3 1 2 2", "셋째부터 여섯째까지 1, 3, 3, 1을 자르면 두 가지 맛이에요."), ("4 3\n5 5 5 5", "모두 같은 맛이라 전부 자를 수 있어요.")],
+ hint="오른쪽 끝을 한 칸 늘렸더니 맛이 너무 많아졌다면, 왼쪽 끝을 어디까지 줄이면 될까요?", sol="두 손가락으로 지금 자를 부분의 왼쪽 끝과 오른쪽 끝을 가리켜요. 맛마다 이 부분에 몇 개 있는지 `cnt`에 적고, 몇 가지 맛인지 `kind`에 적어요.|오른쪽 끝을 한 칸씩 늘려요. 새 맛이면 `kind`를 1 늘려요. `kind`가 K보다 커지면 K 이하가 될 때까지 <b>왼쪽 끝을 줄여요</b>. 어떤 맛이 0개가 되면 `kind`를 1 줄여요.|두 손가락은 모두 오른쪽으로만 가니 많아야 2 × N번 움직여요. 시작하는 곳마다 처음부터 다시 세면 N이 20000일 때 너무 느려요.",
+ cpp="""int n, k;
+cin >> n >> k;
+vector<int> a(n), cnt(1001, 0);
+for (int i = 0; i < n; i++) cin >> a[i];
+int left = 0, kind = 0, best = 0;
+for (int i = 0; i < n; i++) {
+    if (cnt[a[i]] == 0) kind++;
+    cnt[a[i]]++;
+    while (kind > k) {
+        cnt[a[left]]--;
+        if (cnt[a[left]] == 0) kind--;
+        left++;
+    }
+    best = max(best, i - left + 1);
+}
+cout << best << endl;""",
+ py="""n, k = map(int, input().split())
+a = list(map(int, input().split()))
+cnt = [0] * 1001
+left = kind = best = 0
+for i in range(n):
+    if cnt[a[i]] == 0:
+        kind += 1
+    cnt[a[i]] += 1
+    while kind > k:
+        cnt[a[left]] -= 1
+        if cnt[a[left]] == 0:
+            kind -= 1
+        left += 1
+    best = max(best, i - left + 1)
+print(best)""")
+def _f(s):      # 작은 무리를 큰 무리에 옮겨 적는다
+    n, m, *a = ints(s); w = list(range(n + 1)); T = [[i] for i in range(n + 1)]
+    for d, (x, y) in enumerate(_two(a), 1):
+        x, y = w[x], w[y]
+        if x == y: continue
+        if len(T[x]) < len(T[y]): x, y = y, x
+        for z in T[y]: w[z] = x
+        T[x] += T[y]
+        if len(T[x]) == n: return d
+    return -1
+def _b(s):
+    n, m, *a = ints(s); e = _two(a)
+    for d in range(1, m + 1):
+        seen = {1}
+        for _ in range(n): seen |= {y for x, y in e[:d] if x in seen} | {x for x, y in e[:d] if y in seen}
+        if len(seen) == n: return d
+    return -1
+def _br(n, m, tree=True, near=0):      # 나무 모양 다리에 다른 다리를 섞는다
+    e = [(ri(max(1, i - near) if near else 1, i - 1), i) for i in range(2, n + 1)] if tree else []
+    while len(e) < m: e.append(tuple(R.sample(range(1, n + 1), 2)))
+    e = [p if R.random() < .5 else p[::-1] for p in e]; R.shuffle(e); return f"{n} {len(e)}\n{rows(e)}"
+prob((7, 3), n="섬을 잇는 다리", t="유니온 파인드", f=_f, b=_b, g=lambda: _br((n := ri(2, 6)), ri(1, 10), R.random() < .5),
+ v=lambda s: (lambda n, m, *a: (2 <= n <= 3000 and 1 <= m <= 10000 and len(a) == 2 * m and all(1 <= x <= n and 1 <= y <= n and x != y for x, y in _two(a)), n <= 3, n <= 200 and m <= 200, True))(*ints(s)),
+ q="<p>바다에 섬 N개가 있어요. 처음에는 섬을 잇는 다리가 하나도 없어요. 첫째 날부터 <b>하루에 하나씩</b> 두 섬을 잇는 다리를 놓아요. 다리는 양쪽으로 건널 수 있어요.</p><p><b>어느 섬에서 출발하든 다리만 건너 모든 섬에 갈 수 있게 되는 첫날</b>은 며칠째인지 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 섬의 수 N과 다리의 수 M이 공백으로 나뉘어 주어져요.", "다음 M줄에 다리를 놓는 차례대로 다리가 잇는 두 섬의 번호가 공백으로 나뉘어 주어져요. 같은 두 섬을 잇는 다리가 여러 번 나올 수 있어요."], o="모든 섬이 이어지는 첫날이 며칠째인지 출력해요. 다리를 모두 놓아도 이어지지 않으면 -1을 출력해요.", lim=["2 ≤ N ≤ 3000", "1 ≤ M ≤ 10000"],
+ sub=[(15, "N ≤ 3", lambda: ["2 1\n2 1", "3 1\n1 3", "3 4\n1 2\n2 1\n1 2\n3 2", "3 2\n3 1\n2 3", "3 3\n2 3\n3 2\n2 3"]), (35, "N, M ≤ 200", lambda: [_br(6, 12), _br(100, 200), _br(200, 200), _br(60, 200, False), _br(200, 199, True, 2)]), (50, "추가 조건이 없어요.", lambda: [_br(3000, 10000), _br(3000, 9000, True, 3), _br(2000, 10000, False), _br(900, 10000, False), _br(3000, 2999, True, 1)])],
+ ex=[("4 5\n1 2\n3 4\n2 1\n1 3\n2 4", "셋째 날까지는 (1, 2)와 (3, 4)가 따로 있어요. 넷째 날에 모두 이어져요."), ("3 1\n1 2", "3번 섬에는 갈 수 없어요.")],
+ hint="처음에는 섬마다 따로 한 무리예요. 다리를 놓으면 무리의 수가 어떻게 바뀔까요?", sol="섬의 무리가 처음에는 N개예요. <b>서로 다른 무리</b>를 잇는 다리를 놓으면 무리가 하나 줄고, 같은 무리 안에 놓으면 그대로예요. 무리가 1개가 되는 날이 답이에요.|두 섬이 같은 무리인지 빨리 알려면 유니온 파인드를 써요. 섬마다 '위의 섬'을 적어 두고, 끝까지 따라가면 그 무리의 대장이 나와요. 대장이 다르면 한 대장 위에 다른 대장을 적어 두 무리를 합쳐요.|대장을 찾으면서 지나온 섬의 위를 바로잡아 두면 다음에 더 빨라요. 날마다 처음부터 탐색하면 다리가 많을 때 느려요.",
+ top="""int up[3001];
+
+int boss(int x) {
+    while (up[x] != x) {
+        up[x] = up[up[x]];
+        x = up[x];
+    }
+    return x;
+}
+""",
+ cpp="""int n, m, ans = -1;
+cin >> n >> m;
+for (int i = 1; i <= n; i++) up[i] = i;
+int group = n;
+for (int day = 1; day <= m; day++) {
+    int a, b;
+    cin >> a >> b;
+    a = boss(a);
+    b = boss(b);
+    if (a != b) {
+        up[a] = b;
+        group--;
+        if (group == 1) ans = day;
+    }
+}
+cout << ans << endl;""",
+ py="""n, m = map(int, input().split())
+up = list(range(n + 1))
+
+def boss(x):
+    while up[x] != x:
+        up[x] = up[up[x]]
+        x = up[x]
+    return x
+
+group = n
+ans = -1
+for day in range(1, m + 1):
+    a, b = map(int, input().split())
+    a = boss(a)
+    b = boss(b)
+    if a != b:
+        up[a] = b
+        group -= 1
+        if group == 1:
+            ans = day
+print(ans)""")
+_nt = lambda s: (lambda n, m, *a: (a[:n], a[n:]))(*ints(s))
+_sc = lambda x, y: 2 if x == y else 1 if abs(x - y) == 1 else 0
+def _f(s):      # 뒤에서부터 채운다
+    a, b = _nt(s); d = [0] * (len(b) + 1)
+    for x in reversed(a):
+        e = [0] * (len(b) + 1)
+        for j in range(len(b) - 1, -1, -1): e[j] = max(e[j + 1], d[j], d[j + 1] + _sc(x, b[j]))
+        d = e
+    return d[0]
+def _b(s):
+    a, b = _nt(s); return max(sum(map(_sc, x, y)) for k in range(min(len(a), len(b)) + 1) for x in itertools.combinations(a, k) for y in itertools.combinations(b, k))
+_sn = lambda n, m, c=(1, 2, 3, 4, 5, 6, 7): f"{n} {m}\n{J(R.choices(c, k=n))}\n{J(R.choices(c, k=m))}"
+prob((7, 4), n="두 노래 닮은 점수", t="동적 계획법", f=_f, b=_b, g=lambda: _sn(ri(1, 5), ri(1, 5)),
+ v=lambda s: (lambda a, b: (1 <= len(a) <= 300 and 1 <= len(b) <= 300 and len(a) == int(s.split()[0]) and len(b) == int(s.split()[1]) and set(a + b) <= set(range(1, 8)), len(a) == 1, set(a + b) <= {1, 7}, len(a) <= 8 and len(b) <= 8, True))(*_nt(s)),
+ q="<p>노래 두 곡이 있어요. 첫째 곡은 음 N개, 둘째 곡은 음 M개로 되어 있고, 음은 1부터 7까지의 수예요.</p><p>첫째 곡의 음과 둘째 곡의 음을 하나씩 골라 <b>짝</b>을 지어요. 한 음은 한 번만 짝이 될 수 있고, <b>짝을 이은 선이 서로 엇갈리면 안 돼요</b>. 즉, 첫째 곡에서 더 뒤에 있는 음은 둘째 곡에서도 더 뒤에 있는 음과 짝이 되어야 해요. 짝이 없는 음이 있어도 돼요.</p><p>짝마다 두 음이 <b>같으면 2점</b>, <b>1만큼 다르면 1점</b>, 더 많이 다르면 0점이에요. 점수의 합의 최댓값을 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 N과 M이 공백으로 나뉘어 주어져요.", "둘째 줄에 첫째 곡의 음 N개가 공백으로 나뉘어 주어져요.", "셋째 줄에 둘째 곡의 음 M개가 공백으로 나뉘어 주어져요."], o="점수의 합의 최댓값을 출력해요.", lim=["1 ≤ N, M ≤ 300", "1 ≤ 음 ≤ 7", "주어지는 수는 모두 정수예요."],
+ sub=[(10, "N = 1", lambda: ["1 1\n3\n3", "1 3\n4\n1 7 6", "1 5\n4\n1 5 7 3 2", _sn(1, 300)]), (25, "음은 모두 1 또는 7이에요.", lambda: [_sn(6, 5, (1, 7)), _sn(100, 80, (1, 7)), _sn(300, 300, (1, 7)), "3 3\n1 1 1\n7 7 7"]), (25, "N, M ≤ 8", lambda: [_sn(5, 6), _sn(8, 8), _sn(8, 7), _sn(8, 3)]), (40, "추가 조건이 없어요.", lambda: [_sn(40, 50), _sn(300, 300), _sn(300, 299), _sn(120, 300), _sn(300, 300, (1, 3, 5, 7))])],
+ ex=[("4 3\n1 5 3 3\n1 3 4", "1과 1, 3과 3, 마지막 3과 4를 짝지으면 2 + 2 + 1 = 5점이에요."), ("2 2\n1 2\n6 7", "비슷한 음이 없어요.")],
+ hint="두 곡의 마지막 음을 보세요. 두 음을 짝짓거나, 둘 중 하나를 쓰지 않거나 해요.", sol="`d[i][j]`를 첫째 곡의 앞 i개와 둘째 곡의 앞 j개만으로 얻는 가장 큰 점수라고 해요.|세 가지 방법이 있어요. 첫째 곡의 i번째 음을 쓰지 않으면 `d[i-1][j]`, 둘째 곡의 j번째 음을 쓰지 않으면 `d[i][j-1]`, 두 음을 짝지으면 `d[i-1][j-1]` + 두 음의 점수예요. 가장 큰 값을 적어요.|앞에서부터 비슷한 음이 나오는 대로 짝짓는 방법은 틀려요. 1점짜리 짝 때문에 뒤의 2점짜리 짝을 놓칠 수 있어요.",
+ top="""int d[301][301];
+""",
+ cpp="""int n, m, a[301], b[301];
+cin >> n >> m;
+for (int i = 1; i <= n; i++) cin >> a[i];
+for (int i = 1; i <= m; i++) cin >> b[i];
+for (int i = 1; i <= n; i++)
+    for (int j = 1; j <= m; j++) {
+        int p = 0;
+        if (a[i] == b[j]) p = 2;
+        else if (abs(a[i] - b[j]) == 1) p = 1;
+        d[i][j] = max(d[i - 1][j - 1] + p, max(d[i - 1][j], d[i][j - 1]));
+    }
+cout << d[n][m] << endl;""",
+ py="""n, m = map(int, input().split())
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+point = [2, 1, 0, 0, 0, 0, 0]
+d = [[0] * (m + 1) for _ in range(n + 1)]
+for i in range(1, n + 1):
+    for j in range(1, m + 1):
+        p = point[abs(a[i - 1] - b[j - 1])]
+        d[i][j] = max(d[i - 1][j - 1] + p, d[i - 1][j], d[i][j - 1])
+print(d[n][m])""")
+
+# ---- 8회
+def _f(s):
+    k, a, b = ints(s); p = [((x - 1) // k, (x - 1) % k if (x - 1) // k % 2 == 0 else k - 1 - (x - 1) % k) for x in (a, b)]; return abs(p[0][0] - p[1][0]) + abs(p[0][1] - p[1][1])
+def _b(s):      # 한 칸씩 번호를 붙이며 간다
+    k, a, b = ints(s); r = c = 0; w = 1; P_ = {}
+    for x in range(1, max(a, b) + 1):
+        P_[x] = r, c
+        if 0 <= c + w < k: c += w
+        else: r += 1; w = -w
+    return abs(P_[a][0] - P_[b][0]) + abs(P_[a][1] - P_[b][1])
+prob((8, 1), n="지그재그 사물함", t="몫과 나머지", f=_f, b=_b, g=lambda: J((ri(1, 7), ri(1, 40), ri(1, 40))),
+ v=lambda s: (lambda k, a, b: (1 <= k <= 10000 and 1 <= a <= 10 ** 9 and 1 <= b <= 10 ** 9, a <= k and b <= k, a <= 1000 and b <= 1000, True))(*ints(s)),
+ q="<p>사물함이 <b>한 줄에 K개씩</b> 놓여 있어요. 번호는 지그재그로 붙어 있어요. 첫째 줄은 왼쪽에서 오른쪽으로, 둘째 줄은 오른쪽에서 왼쪽으로, 셋째 줄은 다시 왼쪽에서 오른쪽으로 번호가 커져요. K가 4이면 이렇게 돼요.</p><table class=\"tb\"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>8</td><td>7</td><td>6</td><td>5</td></tr><tr><td>9</td><td>10</td><td>11</td><td>12</td></tr></table><p>한 번에 위, 아래, 왼쪽, 오른쪽으로 이웃한 사물함으로 한 칸씩 움직여요. A번 사물함에서 B번 사물함까지 가려면 적어도 몇 칸을 움직여야 하는지 구하는 프로그램을 작성해 주세요. 사물함은 끝없이 많아요.</p>",
+ i=["첫째 줄에 K, A, B가 공백으로 나뉘어 주어져요."], o="움직이는 칸 수의 최솟값을 출력해요.", lim=["1 ≤ K ≤ 10000", "1 ≤ A, B ≤ 1000000000", "주어지는 수는 모두 정수예요."],
+ sub=[(20, "A, B ≤ K", lambda: ["5 1 5", "10 7 3", "1 1 1", "10000 9999 2"]), (30, "A, B ≤ 1000", lambda: ["4 3 8", "7 100 23", "1 5 900", "13 1000 1", "10 500 501", "30 60 61", "999 1000 999"]), (50, "추가 조건이 없어요.", lambda: ["10000 1000000000 1", "9999 123456789 987654321", "1 1 1000000000", "2 999999999 1000000000", "777 500000000 500000777", "10000 10000 10001", "8 88888888 11111111"])],
+ ex=[("4 3 8", "3번은 첫째 줄의 셋째 칸, 8번은 둘째 줄의 첫째 칸이에요. 아래로 1칸, 왼쪽으로 2칸 가요."), ("5 5 6", "6번은 5번 바로 아래에 있어요.")],
+ hint="번호를 알면 몇째 줄의 몇째 칸인지 계산할 수 있어요. 번호에서 1을 빼고 K로 나누어 보세요.", sol="번호 x에서 1을 뺀 수를 K로 나눈 몫이 줄(0부터 셈)이고, 나머지가 그 줄에서 번호가 붙은 차례예요.|줄이 짝수이면 왼쪽부터 붙었으니 나머지가 그대로 칸이에요. 줄이 홀수이면 오른쪽부터 붙었으니 칸은 `K - 1 - 나머지`예요.|두 사물함의 줄과 칸을 구해 <b>줄의 차이와 칸의 차이</b>를 더해요. 1을 빼지 않으면 K의 배수인 번호에서 줄이 하나 밀려요.",
+ cpp="""int k, a, b;
+cin >> k >> a >> b;
+a--;
+b--;
+int ra = a / k, rb = b / k, ca = a % k, cb = b % k;
+if (ra % 2 == 1) ca = k - 1 - ca;
+if (rb % 2 == 1) cb = k - 1 - cb;
+cout << abs(ra - rb) + abs(ca - cb) << endl;""",
+ py="""k, a, b = map(int, input().split())
+
+def place(x):
+    r = (x - 1) // k
+    c = (x - 1) % k
+    if r % 2 == 1:
+        c = k - 1 - c
+    return r, c
+
+ra, ca = place(a)
+rb, cb = place(b)
+print(abs(ra - rb) + abs(ca - cb))""")
+def _f(s):      # 뒤에서부터 건너뛰며 찾는다
+    n, *a = ints(s); to = [n] * n; t = c = 0
+    for i in range(n - 1, -1, -1):
+        j = i + 1
+        while j < n and a[j] <= a[i]: j = to[j]
+        to[i] = j
+        if j < n: t += j - i
+        else: c += 1
+    return f"{t} {c}"
+def _b(s):
+    n, *a = ints(s); d = [next((j - i for j in range(i + 1, n) if a[j] > a[i]), 0) for i in range(n)]; return f"{sum(d)} {d.count(0)}"
+prob((8, 2), n="더 큰 나무 바라보기", t="스택", f=_f, b=_b, g=lambda: _ar(ri(1, 9), 1, 7),
+ v=lambda s: (lambda n, *a: (1 <= n <= 20000 and len(a) == n and 1 <= min(a) <= max(a) <= 100000, n <= 3, n <= 500, True))(*ints(s)),
+ q="<p>나무 N그루가 1미터 간격으로 한 줄로 서 있어요. 나무마다 <b>오른쪽</b>을 바라보며 자기보다 <b>키가 큰 첫 번째 나무</b>를 찾아요. 키가 같은 나무는 큰 나무가 아니에요.</p><p>찾은 나무까지의 거리를 모두 더한 값과, 더 큰 나무를 찾지 못한 나무의 수를 구하는 프로그램을 작성해 주세요. 바로 옆 나무까지의 거리는 1이에요.</p>",
+ i=["첫째 줄에 나무의 수 N이 주어져요.", "둘째 줄에 나무의 키 N개가 왼쪽부터 공백으로 나뉘어 주어져요."], o="거리의 합과 찾지 못한 나무의 수를 공백으로 나누어 한 줄에 출력해요.", lim=["1 ≤ N ≤ 20000", "1 ≤ 나무의 키 ≤ 100000", "주어지는 수는 모두 정수예요."],
+ sub=[(20, "N ≤ 3", lambda: ["1\n9", "2\n3 8", "3\n5 5 6", "3\n4 2 9", "3\n9 2 4"]), (30, "N ≤ 500", lambda: [_ar(7, 1, 10), _ar(100, 1, 1000), _ar(500, 1, 100000), _ar(500, 1, 3)]), (50, "추가 조건이 없어요.", lambda: [_ar(20000, 1, 100000), _ar(20000, 1, 40), f"20000\n{J(range(20000, 0, -1))}", f"20000\n{J(list(range(19999, 0, -1)) + [100000])}"])],
+ ex=[("5\n3 1 2 5 4", "첫째 나무는 3미터, 둘째와 셋째 나무는 1미터 앞에서 찾아요. 5와 4는 찾지 못해요."), ("3\n7 7 7", "키가 같은 나무뿐이에요.")],
+ hint="아직 더 큰 나무를 찾지 못한 나무들을 모아 두세요. 새 나무가 나타나면 누구의 답이 정해질까요?", sol="왼쪽부터 보면서 <b>아직 더 큰 나무를 찾지 못한 나무</b>를 스택에 쌓아요.|새 나무가 나오면 스택의 맨 위와 견줘요. 맨 위의 나무가 더 작으면 새 나무가 바로 그 나무의 답이에요. 거리를 더하고 꺼내요. 맨 위의 나무가 작지 않을 때까지 되풀이한 다음 새 나무를 쌓아요.|스택에는 아래에서 위로 키가 커지지 않게 쌓여 있어서 맨 위만 봐도 돼요. 나무마다 한 번 쌓고 한 번 꺼내니 빨라요. 끝까지 남은 나무는 찾지 못한 나무예요.",
+ cpp="""int n;
+cin >> n;
+vector<int> a(n), st;
+int sum = 0;
+for (int i = 0; i < n; i++) {
+    cin >> a[i];
+    while (!st.empty() && a[st.back()] < a[i]) {
+        sum += i - st.back();
+        st.pop_back();
+    }
+    st.push_back(i);
+}
+cout << sum << " " << st.size() << endl;""",
+ py="""n = int(input())
+a = list(map(int, input().split()))
+st = []
+total = 0
+for i in range(n):
+    while st and a[st[-1]] < a[i]:
+        total += i - st.pop()
+    st.append(i)
+print(total, len(st))""")
+def _f(s):
+    n, m, g = grid(s); w = bfs(g, at(g, "W"), lambda c: c not in "#E"); (a,), (e,) = at(g, "S"), at(g, "E"); d = {a: 0}; q = [a]
+    for r, c in q:
+        if (r, c) == e: return d[e]
+        for x, y in D4:
+            p = r + x, c + y
+            if 0 <= p[0] < n and 0 <= p[1] < m and p not in d and g[p[0]][p[1]] != "#" and w.get(p, 10 ** 9) > d[r, c] + 1: d[p] = d[r, c] + 1; q.append(p)
+    return -1
+def _b(s):      # 1분씩 정말로 흘려 본다
+    n, m, g = grid(s); near = lambda S_: {(r + x, c + y) for r, c in S_ for x, y in D4 if 0 <= r + x < n and 0 <= c + y < m and g[r + x][c + y] != "#"}; e = at(g, "E")[0]; w = set(at(g, "W")); me = set(at(g, "S")); t = 0
+    while me and t <= n * m:
+        if e in me: return t
+        w |= near(w) - {e}; me = (me | near(me)) - w; t += 1
+    return -1
+def _tide(n, m, far):      # 구불구불한 길. 물은 far만큼 떨어진 곳에서 따라온다
+    g = snake(n, m, ".", "E"); p = [(r, c) for r in range(n) for c in (range(m) if r % 4 == 0 else range(m - 1, -1, -1)) if g[r][c] != "#"]; g[0][0] = "W"; g[p[far][0]][p[far][1]] = "S"; return G(g)
+prob((8, 3), n="밀물이 오기 전에", t="너비 우선 탐색", f=_f, b=_b, g=lambda: put(ri(1, 4), ri(3, 5), ".#W", "SEW", (7, 2, 1)),
+ v=lambda s: (lambda n, m, g: (1 <= n <= 100 and 1 <= m <= 100 and len(g) == n and all(len(r) == m for r in g) and "".join(g).count("S") == 1 == "".join(g).count("E") and "W" in "".join(g) and set("".join(g)) <= set("SEW.#"), n == 1, "#" not in "".join(g), True))(*grid(s)),
+ q="<p>세로 N칸, 가로 M칸인 갯벌에 게가 있어요. 밀물이 들어오기 전에 언덕으로 가야 해요.</p><ul><li><code>S</code>는 게가 처음 있는 칸, <code>E</code>는 언덕, <code>W</code>는 처음부터 물이 있는 칸이에요.</li><li><code>.</code>은 갯벌이고, <code>#</code>은 바위예요. 게도 물도 바위에는 갈 수 없어요.</li></ul><p>1분마다 이런 일이 차례대로 일어나요.</p><ul><li>먼저 물이 위, 아래, 왼쪽, 오른쪽의 이웃한 칸으로 <b>모두 번져요</b>. 언덕에는 물이 들어오지 않아요.</li><li>그다음 게가 위, 아래, 왼쪽, 오른쪽으로 한 칸 움직여요. <b>물이 있는 칸으로는 갈 수 없어요</b>. 물이 게가 있는 칸에 들어왔더라도, 그 1분 안에 물이 없는 칸으로 옮기면 괜찮아요.</li></ul><p>게가 언덕에 가는 데 걸리는 시간의 최솟값을 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 N과 M이 공백으로 나뉘어 주어져요.", "다음 N줄에 갯벌의 모습이 M글자씩 공백 없이 주어져요. S와 E는 하나씩 있고, W는 하나 이상 있어요."], o="걸리는 시간의 최솟값을 분 단위로 출력해요. 언덕에 갈 수 없으면 -1을 출력해요.", lim=["1 ≤ N, M ≤ 100"],
+ sub=[(15, "N = 1", lambda: ["1 3\nSEW", "1 5\nWS..E", "1 5\nS.W.E", "1 6\nS...EW", "1 6\nW#S.#E", "1 100\n" + "W." + "S" + "." * 96 + "E", "1 5\nES#W."]), (25, "바위가 없어요.", lambda: [put(4, 5, ".", "SEW"), put(100, 100, ".", "SEW"), "3 5\nS...E\n.....\n..W..", "4 4\nS...\n....\n....\nW..E", put(100, 90, ".", "SEWWW")]), (60, "추가 조건이 없어요.", lambda: [put(6, 6, ".#", "SEW", (4, 1)), put(100, 100, ".#", "SEW", (4, 1)), put(100, 100, ".#", "SEW", (7, 2)), _tide(99, 100, 1), _tide(97, 60, 40), "3 5\nS....\n###..\nW...E", "4 5\nS.#.E\n..#..\n.....\nW...."])],
+ ex=[("3 4\nS..E\n....\nW...", "물보다 먼저 윗줄을 지나 3분에 도착해요."), ("1 5\nS.W.E", "1분에 물이 양옆으로 번져 길이 막혀요.")],
+ hint="칸마다 물이 들어오는 시각을 먼저 모두 구해 두면, 게를 움직일 때 견주기만 하면 돼요.", sol="너비 우선 탐색(BFS)을 두 번 해요. 첫 번째는 물이에요. 모든 W를 한꺼번에 큐에 넣고 칸마다 <b>물이 들어오는 시각</b>을 적어요.|두 번째는 게예요. 게가 어떤 칸에 t분에 가려면 그 칸에 물이 들어오는 시각이 <b>t보다 커야</b> 해요. 같은 시각이면 물이 먼저 들어오니 갈 수 없어요. 물이 아예 오지 않는 칸은 언제든 갈 수 있어요.|언덕에는 물이 들어오지 않으니, 물을 탐색할 때 E를 바위처럼 막아 둬요. 게가 제자리에서 기다리는 것은 도움이 되지 않아요.",
+ cpp="""int n, m;
+cin >> n >> m;
+vector<string> g(n);
+for (int i = 0; i < n; i++) cin >> g[i];
+vector<vector<int> > w(n, vector<int>(m, 1000000)), d(n, vector<int>(m, -1));
+queue<pair<int, int> > water, crab;
+int er = 0, ec = 0;
+for (int i = 0; i < n; i++)
+    for (int j = 0; j < m; j++) {
+        if (g[i][j] == 'W') {
+            w[i][j] = 0;
+            water.push(make_pair(i, j));
+        }
+        if (g[i][j] == 'S') {
+            d[i][j] = 0;
+            crab.push(make_pair(i, j));
+        }
+        if (g[i][j] == 'E') {
+            er = i;
+            ec = j;
+        }
+    }
+int dr[4] = {1, -1, 0, 0}, dc[4] = {0, 0, 1, -1};
+while (!water.empty()) {
+    int r = water.front().first, c = water.front().second;
+    water.pop();
+    for (int k = 0; k < 4; k++) {
+        int nr = r + dr[k], nc = c + dc[k];
+        if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;
+        if (g[nr][nc] == '#' || g[nr][nc] == 'E' || w[nr][nc] != 1000000) continue;
+        w[nr][nc] = w[r][c] + 1;
+        water.push(make_pair(nr, nc));
+    }
+}
+while (!crab.empty()) {
+    int r = crab.front().first, c = crab.front().second;
+    crab.pop();
+    for (int k = 0; k < 4; k++) {
+        int nr = r + dr[k], nc = c + dc[k];
+        if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;
+        if (g[nr][nc] == '#' || d[nr][nc] != -1) continue;
+        if (w[nr][nc] <= d[r][c] + 1) continue;
+        d[nr][nc] = d[r][c] + 1;
+        crab.push(make_pair(nr, nc));
+    }
+}
+cout << d[er][ec] << endl;""",
+ py="""from collections import deque
+
+n, m = map(int, input().split())
+g = [input() for _ in range(n)]
+w = [[10 ** 6] * m for _ in range(n)]
+d = [[-1] * m for _ in range(n)]
+water = deque()
+crab = deque()
+for i in range(n):
+    for j in range(m):
+        if g[i][j] == "W":
+            w[i][j] = 0
+            water.append((i, j))
+        if g[i][j] == "S":
+            d[i][j] = 0
+            crab.append((i, j))
+        if g[i][j] == "E":
+            er, ec = i, j
+while water:
+    r, c = water.popleft()
+    for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+        if 0 <= y < n and 0 <= x < m and g[y][x] not in "#E" and w[y][x] == 10 ** 6:
+            w[y][x] = w[r][c] + 1
+            water.append((y, x))
+while crab:
+    r, c = crab.popleft()
+    for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+        if 0 <= y < n and 0 <= x < m and g[y][x] != "#" and d[y][x] == -1 and w[y][x] > d[r][c] + 1:
+            d[y][x] = d[r][c] + 1
+            crab.append((y, x))
+print(d[er][ec])""")
+def _f(s):      # 고른 사람 수마다 만들 수 있는 합을 집합으로
+    n, *a = ints(s); d = [{0}] + [set() for _ in range(n // 2)]
+    for x in a:
+        for k in range(n // 2, 0, -1): d[k] |= {y + x for y in d[k - 1]}
+    return min(abs(sum(a) - 2 * y) for y in d[n // 2])
+prob((8, 4), n="공평한 줄다리기", t="동적 계획법", f=_f, b=lambda s: (lambda n, *a: min(abs(sum(a) - 2 * sum(c)) for c in itertools.combinations(a, n // 2)))(*ints(s)), g=lambda: _ar(2 * ri(1, 5), 1, 20),
+ v=lambda s: (lambda n, *a: (2 <= n <= 40 and n % 2 == 0 and len(a) == n and 1 <= min(a) <= max(a) <= 100, n == 2, max(a) <= 2, n <= 14, True))(*ints(s)),
+ q="<p>N명이 두 편으로 나뉘어 줄다리기를 해요. N은 짝수이고, <b>두 편의 사람 수는 똑같아야</b> 해요. 사람마다 힘을 나타내는 수가 있어요.</p><p>한 편의 힘을 모두 더한 값과 다른 편의 힘을 모두 더한 값의 차이가 가장 작게 나누려고 해요. 그때의 차이를 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 사람의 수 N이 주어져요.", "둘째 줄에 사람마다의 힘 N개가 공백으로 나뉘어 주어져요."], o="두 편의 힘의 합의 차이의 최솟값을 출력해요.", lim=["2 ≤ N ≤ 40이고 N은 짝수예요.", "1 ≤ 힘 ≤ 100", "주어지는 수는 모두 정수예요."],
+ sub=[(10, "N = 2", lambda: ["2\n5 9", "2\n7 7", "2\n100 1"]), (20, "힘은 모두 1 또는 2예요.", lambda: ["4\n1 2 2 2", "6\n1 1 1 1 2 2", _ar(40, 1, 2), _ar(38, 1, 2), f"40\n{J([1] * 39 + [2])}"]), (30, "N ≤ 14", lambda: [_ar(4, 1, 30), _ar(10, 1, 100), _ar(14, 1, 100), "14\n" + J([100, 90, 80] + [1] * 11), "6\n1 2 4 8 16 32"]), (40, "추가 조건이 없어요.", lambda: [_ar(40, 1, 100), f"40\n{J([2 * x for x in arr(39, 1, 50)] + [77])}", f"40\n{J([100] * 12 + arr(28, 1, 4))}", f"30\n{J([90, 95, 99, 100, 97, 96, 91] + [1] * 23)}", f"40\n{J([50] * 21 + [53] * 19)}"])],
+ ex=[("4\n1 9 4 6", "1과 9, 4와 6으로 나누면 힘의 합이 10으로 같아요."), ("4\n1 1 1 9", "9가 있는 편에도 한 명이 더 있어야 해서 10과 2가 돼요.")],
+ hint="한 편을 고르면 다른 편은 저절로 정해져요. '몇 명을 골라 힘의 합을 얼마로 만들 수 있는지'를 표에 적어 보세요.", sol="`can[k][s]`를 <b>k명을 골라 힘의 합을 s로</b> 만들 수 있는지라고 해요. 처음에는 `can[0][0]`만 참이에요.|사람을 한 명씩 보면서, 힘이 x인 사람을 넣으면 `can[k-1][s-x]`가 참일 때 `can[k][s]`도 참이 돼요. 같은 사람을 두 번 넣지 않으려면 k를 큰 수부터 봐요.|마지막에 `can[N/2][s]`가 참인 모든 s로 `전체 합 - 2 × s`의 절댓값을 구해 가장 작은 것을 골라요. 센 사람부터 번갈아 나누는 방법은 공평해 보이지만 늘 가장 좋지는 않아요. 파이썬에서는 표의 한 줄을 이진수 하나로 나타내면 아주 빨라요.",
+ cpp="""int n, a[40], total = 0;
+cin >> n;
+for (int i = 0; i < n; i++) {
+    cin >> a[i];
+    total += a[i];
+}
+vector<vector<bool> > can(n / 2 + 1, vector<bool>(total + 1, false));
+can[0][0] = true;
+for (int i = 0; i < n; i++)
+    for (int k = n / 2; k >= 1; k--)
+        for (int s = a[i]; s <= total; s++)
+            if (can[k - 1][s - a[i]]) can[k][s] = true;
+int best = total;
+for (int s = 0; s <= total; s++)
+    if (can[n / 2][s]) best = min(best, abs(total - 2 * s));
+cout << best << endl;""",
+ py="""n = int(input())
+a = list(map(int, input().split()))
+total = sum(a)
+# can[k]의 오른쪽에서 s번째 비트가 1이면 k명으로 합 s를 만들 수 있어요
+can = [1] + [0] * (n // 2)
+for x in a:
+    for k in range(n // 2, 0, -1):
+        can[k] |= can[k - 1] << x
+best = total
+for s in range(total + 1):
+    if can[n // 2] >> s & 1:
+        best = min(best, abs(total - 2 * s))
+print(best)""")
+
+# ---- 9회
+def _f(s):      # 카드를 한 장씩 보며 1장, 2장, 3장 곱의 가장 큰 값과 작은 값을 고친다
+    n, *a = ints(s); H, L = [1, None, None, None], [1, None, None, None]
+    for x in a:
+        for k in (3, 2, 1):
+            if H[k - 1] is not None:
+                p = H[k - 1] * x, L[k - 1] * x; H[k] = max(p if H[k] is None else (*p, H[k])); L[k] = min(p if L[k] is None else (*p, L[k]))
+    return H[3]
+prob((9, 1), n="카드 세 장의 곱", t="정렬과 경우 나누기", f=_f, b=lambda s: max(x * y * z for x, y, z in itertools.combinations(ints(s)[1:], 3)), g=lambda: _ar(ri(3, 8), -9, 9),
+ v=lambda s: (lambda n, *a: (3 <= n <= 10000 and len(a) == n and -1000 <= min(a) <= max(a) <= 1000, n == 3, min(a) >= 0, True))(*ints(s)),
+ q="<p>정수가 하나씩 적힌 카드가 N장 있어요. 0보다 작은 수가 적힌 카드도 있어요. 이 가운데 <b>서로 다른 카드 세 장</b>을 골라 적힌 수를 모두 곱해요.</p><p>곱의 최댓값을 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 카드의 수 N이 주어져요.", "둘째 줄에 카드에 적힌 수 N개가 공백으로 나뉘어 주어져요."], o="세 장의 곱의 최댓값을 출력해요.", lim=["3 ≤ N ≤ 10000", "−1000 ≤ 적힌 수 ≤ 1000", "주어지는 수는 모두 정수예요."],
+ sub=[(20, "N = 3", lambda: ["3\n2 5 3", "3\n-2 5 3", "3\n-2 -5 3", "3\n-1000 -1000 -1000", "3\n0 -5 8"]), (30, "적힌 수는 모두 0 이상이에요.", lambda: [_ar(5, 0, 20), _ar(100, 0, 1000), _ar(10000, 0, 1000), "4\n0 0 9 9"]), (50, "추가 조건이 없어요.", lambda: ["4\n-10 -9 1 8", "5\n-5 -4 -3 -2 -1", "6\n-8 -7 5 6 7 1", "4\n-3 0 -2 -9", _ar(10000, -1000, 1000), _ar(10000, -1000, -5), _ar(200, -100, 60), _ar(200, -60, 100)])],
+ ex=[("5\n-7 2 3 -4 1", "−7과 −4를 곱하면 28이고, 여기에 3을 곱하면 84예요."), ("3\n-1 5 2", "세 장뿐이라 모두 골라야 해요.")],
+ hint="0보다 작은 수 두 개를 곱하면 0보다 큰 수가 돼요.", sol="카드를 정렬하면 후보는 두 가지뿐이에요. <b>가장 큰 세 장</b>을 고르거나, <b>가장 작은 두 장과 가장 큰 한 장</b>을 골라요.|0보다 작은 수는 두 장을 함께 골라야 곱이 커져요. 그때는 0에서 가장 먼 두 장, 곧 가장 작은 두 장이 좋아요.|모두 0보다 작을 때는 가장 큰 세 장이 답이에요. 두 후보 가운데 큰 쪽을 고르면 이런 때도 저절로 맞아요.",
+ cpp="""int n;
+cin >> n;
+vector<int> a(n);
+for (int i = 0; i < n; i++) cin >> a[i];
+sort(a.begin(), a.end());
+int x = a[n - 1] * a[n - 2] * a[n - 3];
+int y = a[0] * a[1] * a[n - 1];
+cout << max(x, y) << endl;""",
+ py="""n = int(input())
+a = sorted(map(int, input().split()))
+x = a[-1] * a[-2] * a[-3]
+y = a[0] * a[1] * a[-1]
+print(max(x, y))""")
+def _f(s):      # 시작이면 +1, 끝이면 -1. 0보다 큰 동안이 칠한 곳
+    n, *a = ints(s); c = t = k = p = 0
+    for x, w in sorted([(x, -1) for x in a[::2]] + [(y, 1) for y in a[1::2]]):
+        if c: t += x - p
+        elif w == -1: k += 1
+        c -= w; p = x
+    return f"{t} {k}"
+def _b(s): n, *a = ints(s); c = sorted({i for x, y in _two(a) for i in range(x, y)}); return f"{len(c)} {sum(i - 1 not in c for i in c)}"
+prob((9, 2), n="벽에 칠한 물감", t="정렬과 구간 합치기", f=_f, b=_b, g=lambda: _tb(ri(1, 6), 25, 6),
+ v=lambda s: (lambda n, *a: (1 <= n <= 5000 and len(a) == 2 * n and all(0 <= x < y <= 10 ** 9 for x, y in _two(a)), n <= 2, max(a) <= 1000, True))(*ints(s)),
+ q="<p>긴 벽에 물감을 N번 칠했어요. 한 번 칠할 때마다 왼쪽 끝에서 S인 곳부터 E인 곳까지 빈틈없이 칠했어요. 같은 곳을 여러 번 칠했을 수도 있어요.</p><p><b>물감이 칠해진 곳의 길이</b>를 모두 더한 값과, 칠해진 곳이 <b>몇 덩어리</b>인지 구하는 프로그램을 작성해 주세요. 겹친 곳의 길이는 한 번만 세고, 끝과 끝이 딱 맞닿은 곳은 이어진 한 덩어리로 봐요.</p>",
+ i=["첫째 줄에 칠한 횟수 N이 주어져요.", "다음 N줄에 한 번 칠한 곳의 S와 E가 공백으로 나뉘어 주어져요."], o="칠해진 길이와 덩어리의 수를 공백으로 나누어 한 줄에 출력해요.", lim=["1 ≤ N ≤ 5000", "0 ≤ S < E ≤ 1000000000", "주어지는 수는 모두 정수예요."],
+ sub=[(20, "N ≤ 2", lambda: ["1\n3 9", "2\n1 5\n5 8", "2\n4 9\n1 6", "2\n0 10\n3 4", "2\n7 9\n0 3"]), (30, "모든 수가 1000 이하예요.", lambda: [_tb(6, 60, 12), _tb(100, 1000, 8), _tb(5000, 1000, 2), _tb(150, 1000, 9)]), (50, "추가 조건이 없어요.", lambda: [_tb(50, 10 ** 9, 10 ** 7), _tb(5000, 10 ** 9, 10 ** 5), _tb(5000, 10 ** 9, 4 * 10 ** 5), _tb(5000, 20000, 5), "4\n0 1000000000\n5 7\n7 9\n8 10", "3\n0 100\n1 5\n50 120"])],
+ ex=[("4\n1 4\n3 6\n8 9\n6 7", "1부터 7까지 이어진 한 덩어리와 8부터 9까지 한 덩어리예요. 길이는 6 + 1이에요."), ("2\n0 10\n2 5", "두 번째로 칠한 곳은 첫 번째 안에 들어 있어요.")],
+ hint="왼쪽 끝이 작은 것부터 차례로 보면, 새로 칠한 곳은 지금 덩어리에 이어지거나 새 덩어리를 시작해요.", sol="칠한 곳을 S가 작은 것부터 정렬해요. 지금 덩어리가 어디까지 칠해졌는지 `end`에 기억해요.|다음 S가 `end`보다 크면 빈틈이 있으니 <b>새 덩어리</b>예요. 덩어리 수를 1 늘리고 길이에 E − S를 더해요. 그렇지 않으면 이어져 있으니, E가 `end`보다 클 때만 늘어난 만큼 E − `end`를 더해요.|E를 무조건 `end`로 바꾸면 안 돼요. 안쪽에 들어 있는 작은 것이 나오면 `end`가 오히려 줄어들어요.",
+ cpp="""int n;
+cin >> n;
+vector<pair<int, int> > a(n);
+for (int i = 0; i < n; i++) cin >> a[i].first >> a[i].second;
+sort(a.begin(), a.end());
+int end = -1, len = 0, cnt = 0;
+for (int i = 0; i < n; i++) {
+    int s = a[i].first, e = a[i].second;
+    if (s > end) {
+        cnt++;
+        len += e - s;
+        end = e;
+    }
+    else if (e > end) {
+        len += e - end;
+        end = e;
+    }
+}
+cout << len << " " << cnt << endl;""",
+ py="""n = int(input())
+a = []
+for _ in range(n):
+    s, e = map(int, input().split())
+    a.append((s, e))
+a.sort()
+end = -1
+length = cnt = 0
+for s, e in a:
+    if s > end:
+        cnt += 1
+        length += e - s
+        end = e
+    elif e > end:
+        length += e - end
+        end = e
+print(length, cnt)""")
+def _lg(s): n, m, k, *g = s.split(); return int(n), int(m), int(k), g
+def _f(s):      # 쓴 사다리 수가 적은 것부터가 아니라, 걸음마다 (칸, 사다리)를 모은다
+    n, m, k, g = _lg(s); a, e = at(g, "S")[0], at(g, "E")[0]; now = {(*a, 0)}; seen = set(now); t = 0
+    while now:
+        if any(p[:2] == e for p in now): return t
+        now = {(r + x, c + y, u + (g[r + x][c + y] == "#")) for r, c, u in now for x, y in D4 if 0 <= r + x < n and 0 <= c + y < m}; now = {p for p in now if p[2] <= k} - seen; seen |= now; t += 1
+    return -1
+def _b(s):      # 넘을 담을 미리 골라 빈칸으로 바꾼다
+    n, m, k, g = _lg(s); W_ = at(g, "#"); best = []
+    for c in itertools.combinations(W_, min(k, len(W_))):
+        d = bfs([["." if (r, i) in c else x for i, x in enumerate(l)] for r, l in enumerate(g)], at(g, "S"), lambda x: x != "#").get(at(g, "E")[0])
+        if d is not None: best.append(d)
+    return min(best, default=-1)
+def _wl(n, m, k, base=".#", w=(3, 1)): x = put(n, m, base, "SE", w).split("\n"); return "\n".join([x[0] + f" {k}"] + x[1:])
+def _sk(n, m, k): x = G(snake(n, m, "S", "E")).split("\n"); return "\n".join([x[0] + f" {k}"] + x[1:])
+prob((9, 3), n="사다리로 담 넘기", t="너비 우선 탐색", f=_f, b=_b, g=lambda: _wl(ri(1, 4), ri(2, 4), ri(0, 2), ".#", (3, 2)),
+ v=lambda s: (lambda n, m, k, g: (1 <= n <= 50 and 1 <= m <= 50 and 0 <= k <= 5 and len(g) == n and all(len(r) == m for r in g) and "".join(g).count("S") == 1 == "".join(g).count("E") and set("".join(g)) <= set("SE.#"), n == 1, k == 0, True))(*_lg(s)),
+ q="<p>세로 N칸, 가로 M칸인 마을에서 심부름을 가요. 한 번에 위, 아래, 왼쪽, 오른쪽으로 한 칸씩 움직여요.</p><ul><li><code>S</code>는 우리 집, <code>E</code>는 가게, <code>.</code>은 길이에요.</li><li><code>#</code>은 담이에요. 그냥은 갈 수 없지만, <b>사다리를 하나 쓰면</b> 담이 있는 칸으로 올라갈 수 있어요. 쓴 사다리는 다시 쓸 수 없어요.</li></ul><p>담이 있는 칸에서 이웃한 다른 담으로 가려면 사다리를 <b>또 하나</b> 써야 해요. 담에서 길로 내려올 때는 사다리가 필요 없어요. 사다리가 K개 있을 때, 가게까지 움직이는 횟수의 최솟값을 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 N, M, K가 공백으로 나뉘어 주어져요.", "다음 N줄에 마을의 모습이 M글자씩 공백 없이 주어져요."], o="움직이는 횟수의 최솟값을 출력해요. 가게에 갈 수 없으면 -1을 출력해요.", lim=["1 ≤ N, M ≤ 50", "0 ≤ K ≤ 5"],
+ sub=[(15, "N = 1", lambda: ["1 2 0\nSE", "1 6 1\nS.##.E", "1 6 2\nE.##.S", "1 7 3\n#S#.#E#", "1 50 5\nS" + ".#" * 4 + "." * 40 + "E"]), (30, "K = 0", lambda: [_wl(4, 5, 0), _wl(50, 50, 0), _wl(50, 50, 0, ".#", (9, 5)), _sk(49, 50, 0), _wl(30, 50, 0, ".#", (5, 1))]), (55, "추가 조건이 없어요.", lambda: [_wl(5, 5, 1, ".#", (1, 1)), _wl(50, 50, 5, ".#", (1, 1)), _wl(50, 50, 3, ".#", (4, 5)), _sk(49, 50, 1), _sk(49, 50, 5), _wl(50, 50, 5, ".#", (1, 9)), "3 6 1\nS.#..E\n###.##\n....#."])],
+ ex=[("3 4 1\nS#.E\n.#..\n.#..", "사다리를 써서 첫째 줄의 담을 바로 넘으면 3번이에요."), ("1 5 1\nS##.E", "담이 두 칸이라 사다리가 두 개 필요해요.")],
+ hint="같은 칸에 왔더라도 남은 사다리의 수가 다르면 앞으로 갈 수 있는 곳이 달라요.", sol="너비 우선 탐색(BFS)을 하되, 다녀간 곳을 칸만으로 적지 않고 <b>(칸, 지금까지 쓴 사다리 수)</b>로 적어요. 사다리를 쓴 수마다 지도가 한 장씩 있다고 생각하면 돼요.|이웃한 칸이 길이면 같은 지도에서 움직이고, 담이면 쓴 수가 하나 많은 지도로 옮겨 가요. 쓴 수가 K를 넘으면 갈 수 없어요.|칸만으로 적으면, 사다리를 일찍 써서 빨리 온 길 때문에 사다리를 아껴서 온 길이 버려져요. 그러면 뒤에 있는 담을 넘지 못해 틀려요.",
+ top="""int d[50][50][6];
+""",
+ cpp="""int n, m, k;
+cin >> n >> m >> k;
+vector<string> g(n);
+queue<int> q;
+for (int i = 0; i < n; i++) {
+    cin >> g[i];
+    for (int j = 0; j < m; j++) {
+        for (int u = 0; u <= k; u++) d[i][j][u] = -1;
+        if (g[i][j] == 'S') {
+            d[i][j][0] = 0;
+            q.push(i);
+            q.push(j);
+            q.push(0);
+        }
+    }
+}
+int dr[4] = {1, -1, 0, 0}, dc[4] = {0, 0, 1, -1}, ans = -1;
+while (!q.empty()) {
+    int r = q.front();
+    q.pop();
+    int c = q.front();
+    q.pop();
+    int u = q.front();
+    q.pop();
+    if (g[r][c] == 'E') {
+        ans = d[r][c][u];
+        break;
+    }
+    for (int i = 0; i < 4; i++) {
+        int nr = r + dr[i], nc = c + dc[i], nu = u;
+        if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;
+        if (g[nr][nc] == '#') nu++;
+        if (nu > k || d[nr][nc][nu] != -1) continue;
+        d[nr][nc][nu] = d[r][c][u] + 1;
+        q.push(nr);
+        q.push(nc);
+        q.push(nu);
+    }
+}
+cout << ans << endl;""",
+ py="""from collections import deque
+
+n, m, k = map(int, input().split())
+g = [input() for _ in range(n)]
+d = [[[-1] * (k + 1) for _ in range(m)] for _ in range(n)]
+q = deque()
+for i in range(n):
+    if "S" in g[i]:
+        j = g[i].index("S")
+        d[i][j][0] = 0
+        q.append((i, j, 0))
+ans = -1
+while q:
+    r, c, u = q.popleft()
+    if g[r][c] == "E":
+        ans = d[r][c][u]
+        break
+    for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+        if 0 <= y < n and 0 <= x < m:
+            w = u + (g[y][x] == "#")
+            if w <= k and d[y][x][w] == -1:
+                d[y][x][w] = d[r][c][u] + 1
+                q.append((y, x, w))
+print(ans)""")
+def _vg(s): n, m, *a = ints(s); return n, a[:n], [tuple(a[i:i + 3]) for i in range(n, n + 3 * m, 3)]
+def _f(s):      # 더 줄어들지 않을 때까지 모든 길로 고친다
+    n, w, e = _vg(s); d = [10 ** 9] * (n + 1); d[1] = 0; w = [0, 0] + w[1:]; ch = True
+    while ch:
+        ch = False
+        for a, b, t in e:
+            for x, y in ((a, b), (b, a)):
+                if d[x] + w[x] + t < d[y]: d[y] = d[x] + w[x] + t; ch = True
+    return d[n]
+def _b(s):
+    n, w, e = _vg(s); best = [10 ** 9]
+    def go(x, seen, t):
+        if x == n: best[0] = min(best[0], t); return
+        for a, b, c in e:
+            for p, y in ((a, b), (b, a)):
+                if p == x and y not in seen: go(y, seen | {y}, t + c + (w[x - 1] if x != 1 else 0))
+    go(1, {1}, 0); return best[0]
+def _vl(n, m, w, t, near=6):
+    e = {(ri(max(1, i - near), i - 1), i) for i in range(2, n + 1)}
+    while len(e) < min(m, n * (n - 1) // 2): a = ri(1, n - 1); e.add((a, ri(a + 1, min(n, a + near)) if n > 12 else ri(a + 1, n)))
+    e = [(*(p if R.random() < .5 else p[::-1]), ri(1, t)) for p in sorted(e)]; R.shuffle(e); return f"{n} {len(e)}\n{J(arr(n, 0, w))}\n{rows(e)}"
+prob((9, 4), n="쉬어 가는 마을", t="다익스트라", f=_f, b=_b, g=lambda: _vl(ri(2, 6), ri(1, 9), 9, 9),
+ v=lambda s: (lambda n, w, e: (2 <= n <= 1000 and 1 <= len(e) <= 5000 and len(w) == n and all(0 <= x <= 1000 for x in w) and all(1 <= a <= n and 1 <= b <= n and a != b and 1 <= t <= 1000 for a, b, t in e) and len({tuple(sorted(p[:2])) for p in e}) == len(e) and _f0v(s) < 10 ** 9, n == 3, max(w) == 0 and all(t == 1 for _, _, t in e), True))(*_vg(s)),
+ q="<p>마을 N개와 두 마을을 잇는 길 M개가 있어요. 길은 양쪽으로 다닐 수 있고, 길마다 지나는 데 걸리는 시간이 있어요. 할머니가 <b>1번 마을에서 N번 마을까지</b> 걸어가요.</p><p>할머니는 가는 도중에 지나는 마을마다 <b>반드시 쉬어요</b>. i번 마을에서는 R<sub>i</sub>분 동안 쉬어요. 출발하는 1번 마을과 도착하는 N번 마을에서는 쉬지 않아요.</p><p>N번 마을에 도착할 때까지 걸리는 시간의 최솟값을 구하는 프로그램을 작성해 주세요. 언제나 갈 수 있는 길이 있어요.</p>",
+ i=["첫째 줄에 마을의 수 N과 길의 수 M이 공백으로 나뉘어 주어져요.", "둘째 줄에 R₁부터 Rₙ까지 N개의 수가 공백으로 나뉘어 주어져요.", "다음 M줄에 길 하나가 잇는 두 마을의 번호와 걸리는 시간 T가 공백으로 나뉘어 주어져요. 같은 두 마을을 잇는 길은 하나뿐이에요."], o="걸리는 시간의 최솟값을 분 단위로 출력해요.", lim=["2 ≤ N ≤ 1000", "1 ≤ M ≤ 5000", "0 ≤ R ≤ 1000", "1 ≤ T ≤ 1000", "주어지는 수는 모두 정수예요."],
+ sub=[(15, "N = 3", lambda: ["3 3\n9 4 9\n1 2 3\n2 3 3\n1 3 11", "3 2\n1 1 1\n2 1 5\n3 2 6", "3 3\n0 100 0\n1 2 1\n2 3 1\n3 1 90", "3 3\n5 0 5\n1 2 4\n3 2 4\n1 3 8"]), (30, "R은 모두 0이고 T는 모두 1이에요.", lambda: [_vl(6, 8, 0, 1), _vl(1000, 5000, 0, 1), _vl(1000, 1500, 0, 1, 3), _vl(800, 799, 0, 1)]), (55, "추가 조건이 없어요.", lambda: [_vl(7, 12, 20, 20), _vl(300, 900, 1000, 1000), _vl(1000, 5000, 1000, 1000), _vl(1000, 5000, 1000, 20, 40), _vl(1000, 5000, 5, 1000, 300)])],
+ ex=[("4 4\n0 5 1 0\n1 2 1\n2 4 1\n1 3 3\n3 4 2", "2번 마을로 가면 1 + 5 + 1 = 7분, 3번 마을로 가면 3 + 1 + 2 = 6분이에요."), ("3 3\n9 4 9\n1 2 1\n2 3 1\n1 3 8", "바로 가면 8분이지만, 2번 마을에서 쉬어 가도 1 + 4 + 1 = 6분이에요.")],
+ hint="어떤 마을에서 다음 마을로 떠날 때, 쉬는 시간을 길의 시간에 미리 더해서 생각해 보세요.", sol="x번 마을에서 y번 마을로 가는 데 드는 시간을 <b>R<sub>x</sub> + T</b>라고 보면, 쉬는 시간이 없는 가장 짧은 길 문제가 돼요. 1번 마을에서는 쉬지 않으니 R₁을 0으로 바꿔요.|길마다 시간이 달라서 너비 우선 탐색으로는 안 되고, 다익스트라를 써요. 아직 정해지지 않은 마을 가운데 가장 빨리 도착하는 마을을 골라 시간을 정하고, 그 마을에서 갈 수 있는 이웃의 시간을 고쳐요.|N이 1000이라서 가장 빠른 마을을 매번 훑어서 찾아도 되고, 우선순위 큐를 쓰면 더 빨라요. N번 마을에서는 다시 떠나지 않으니 Rₙ은 저절로 들어가지 않아요.",
+ cpp="""int n, m;
+cin >> n >> m;
+vector<int> rest(n + 1), d(n + 1, 1000000000);
+vector<bool> done(n + 1, false);
+vector<vector<pair<int, int> > > f(n + 1);
+for (int i = 1; i <= n; i++) cin >> rest[i];
+rest[1] = 0;
+for (int i = 0; i < m; i++) {
+    int a, b, t;
+    cin >> a >> b >> t;
+    f[a].push_back(make_pair(b, t));
+    f[b].push_back(make_pair(a, t));
+}
+d[1] = 0;
+for (int step = 0; step < n; step++) {
+    int x = 0;
+    for (int i = 1; i <= n; i++)
+        if (!done[i] && (x == 0 || d[i] < d[x])) x = i;
+    if (d[x] == 1000000000) break;
+    done[x] = true;
+    for (int i = 0; i < (int)f[x].size(); i++) {
+        int y = f[x][i].first, t = f[x][i].second;
+        d[y] = min(d[y], d[x] + rest[x] + t);
+    }
+}
+cout << d[n] << endl;""",
+ py="""import heapq
+
+n, m = map(int, input().split())
+rest = [0] + list(map(int, input().split()))
+rest[1] = 0
+f = [[] for _ in range(n + 1)]
+for _ in range(m):
+    a, b, t = map(int, input().split())
+    f[a].append((b, t))
+    f[b].append((a, t))
+d = [10 ** 9] * (n + 1)
+d[1] = 0
+q = [(0, 1)]
+while q:
+    now, x = heapq.heappop(q)
+    if now > d[x]:
+        continue
+    for y, t in f[x]:
+        if now + rest[x] + t < d[y]:
+            d[y] = now + rest[x] + t
+            heapq.heappush(q, (d[y], y))
+print(d[n])""")
+_f0v = _f
+
+# ---- 10회
+def _f(s):      # 가장 긴 막대를 정하면 그다음으로 긴 두 개가 가장 좋다
+    n, *a = ints(s); a.sort(); return max((sum(a[i - 2:i + 1]) for i in range(2, n) if a[i - 2] + a[i - 1] > a[i]), default=-1)
+def _fib(n, m):
+    a = [1, 1]
+    while len(a) < n and a[-1] + a[-2] <= m: a.append(a[-1] + a[-2])
+    R.shuffle(a); return f"{len(a)}\n{J(a)}"
+prob((10, 1), n="가장 큰 삼각형", t="정렬", f=_f, b=lambda s: max((x + y + z for x, y, z in map(sorted, itertools.combinations(ints(s)[1:], 3)) if x + y > z), default=-1), g=lambda: _ar(ri(3, 7), 1, 30),
+ v=lambda s: (lambda n, *a: (3 <= n <= 10000 and len(a) == n and 1 <= min(a) <= max(a) <= 100000, n == 3, n <= 50, True))(*ints(s)),
+ q="<p>길이가 여러 가지인 막대가 N개 있어요. 이 가운데 <b>막대 세 개</b>를 골라 끝과 끝을 이어 삼각형을 만들어요. 막대를 자르거나 이어 붙일 수는 없어요.</p><p>세 막대로 삼각형을 만들려면 <b>가장 긴 막대가 나머지 두 막대의 길이의 합보다 짧아야</b> 해요. 만들 수 있는 삼각형의 둘레의 최댓값을 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 막대의 수 N이 주어져요.", "둘째 줄에 막대의 길이 N개가 공백으로 나뉘어 주어져요."], o="둘레의 최댓값을 출력해요. 삼각형을 하나도 만들 수 없으면 -1을 출력해요.", lim=["3 ≤ N ≤ 10000", "1 ≤ 막대의 길이 ≤ 100000", "주어지는 수는 모두 정수예요."],
+ sub=[(20, "N = 3", lambda: ["3\n3 4 5", "3\n9 2 3", "3\n7 7 7", "3\n10 4 6", "3\n1 100000 100000"]), (30, "N ≤ 50", lambda: [_ar(5, 1, 60), _ar(50, 1, 1000), _fib(24, 100000), "6\n1 2 4 8 16 31", "7\n50000 2 2 3 100000 700 20000"]), (50, "추가 조건이 없어요.", lambda: [_ar(10000, 1, 100000), f"10000\n{J([100000, 60000, 30000, 14000] + arr(9996, 1, 6000))}", f"9999\n{J([90000, 40000] + [1] * 9997)}", _ar(300, 1, 100000)])],
+ ex=[("5\n2 3 9 4 5", "9는 4 + 5와 같아서 삼각형이 되지 않아요. 5, 4, 3으로 만들면 둘레가 12예요."), ("3\n1 2 3", "1 + 2가 3보다 길지 않아요.")],
+ hint="가장 긴 막대를 하나 정했다면, 나머지 두 막대는 어떤 것을 고르는 것이 가장 좋을까요?", sol="막대를 긴 것부터 정렬해요. 가장 긴 막대를 정했으면 나머지 두 개는 <b>바로 다음으로 긴 두 개</b>가 가장 좋아요. 두 막대가 길수록 삼각형이 되기도 쉽고 둘레도 길어요.|그래서 정렬한 줄에서 이웃한 세 개만 보면 돼요. 긴 쪽부터 보다가 삼각형이 되는 세 개를 처음 만나면 그것이 답이에요.|세 개를 고르는 모든 방법을 보면 N이 50일 때까지는 괜찮지만, 10000이면 너무 많아요.",
+ cpp="""int n, ans = -1;
+cin >> n;
+vector<int> a(n);
+for (int i = 0; i < n; i++) cin >> a[i];
+sort(a.begin(), a.end());
+for (int i = n - 1; i >= 2; i--)
+    if (a[i - 2] + a[i - 1] > a[i]) {
+        ans = a[i - 2] + a[i - 1] + a[i];
+        break;
+    }
+cout << ans << endl;""",
+ py="""n = int(input())
+a = sorted(map(int, input().split()))
+ans = -1
+for i in range(n - 1, 1, -1):
+    if a[i - 2] + a[i - 1] > a[i]:
+        ans = a[i - 2] + a[i - 1] + a[i]
+        break
+print(ans)""")
+_mvs = {"U": (0, 1), "D": (0, -1), "L": (-1, 0), "R": (1, 0)}
+def _f(s):      # 가로와 세로를 돌려 본 두 방향(x + y, x - y)에서 가장 먼 값을 구한다
+    n, k, t = s.split(); k = int(k); best = 0; end = []
+    for u, w in ((1, 1), (1, -1)):
+        p = list(itertools.accumulate(_mvs[c][0] * u + _mvs[c][1] * w for c in t)); D_ = p[-1]; end.append(abs(D_ * k)); hi, lo = max(p), min(p); best = max(best, hi + max(0, D_ * (k - 1)), -(lo + min(0, D_ * (k - 1))))
+    return f"{max(end)} {best}"
+def _b(s):
+    n, k, t = s.split(); x = y = best = 0
+    for c in t * int(k): x += _mvs[c][0]; y += _mvs[c][1]; best = max(best, abs(x) + abs(y))
+    return f"{abs(x) + abs(y)} {best}"
+_cm = lambda n, k, c="UDLR": f"{n} {k}\n{''.join(R.choices(c, k=n))}"
+def _loop(n, k): a = R.choices("UDLR", k=n // 2); a += ["UDLR"["DURL".index(c)] for c in a]; R.shuffle(a); return f"{len(a)} {k}\n{''.join(a)}"
+prob((10, 2), n="되풀이하는 로봇", t="규칙 찾기", f=_f, b=_b, g=lambda: _cm(ri(1, 6), ri(1, 5)),
+ v=lambda s: (lambda n, k, t: (1 <= int(n) <= 1000 and 1 <= int(k) <= 10 ** 6 and len(t) == int(n) and set(t) <= set("UDLR"), k == "1", t.count("U") == t.count("D") and t.count("L") == t.count("R"), int(n) * int(k) <= 100000, True))(*s.split()),
+ q="<p>끝없이 넓은 모눈 바닥에 로봇이 있어요. 로봇은 명령 N개를 차례대로 따라 한 칸씩 움직여요. <code>U</code>는 위, <code>D</code>는 아래, <code>L</code>은 왼쪽, <code>R</code>은 오른쪽이에요.</p><p>명령을 끝까지 따라 하면 다시 첫 명령부터 시작해, 모두 <b>K번 되풀이</b>해요. 어떤 칸까지의 <b>거리</b>는 출발한 칸에서 가로로 떨어진 칸 수와 세로로 떨어진 칸 수를 더한 값이에요.</p><p>모든 명령이 끝났을 때 로봇이 있는 칸까지의 거리와, 움직이는 동안 <b>가장 멀리 갔을 때</b>의 거리를 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 명령의 수 N과 되풀이하는 횟수 K가 공백으로 나뉘어 주어져요.", "둘째 줄에 명령 N개가 공백 없이 주어져요."], o="마지막 거리와 가장 멀리 갔을 때의 거리를 공백으로 나누어 한 줄에 출력해요.", lim=["1 ≤ N ≤ 1000", "1 ≤ K ≤ 1000000"],
+ sub=[(20, "K = 1", lambda: ["1 1\nU", "6 1\nRRULLD", _cm(100, 1), _cm(1000, 1), _cm(1000, 1, "UURL")]), (20, "명령을 한 번 끝까지 따라 하면 출발한 칸으로 돌아와요.", lambda: ["4 1000000\nURDL", _loop(20, 1000), _loop(1000, 1000000), "8 77\nUUURDDDL"]), (20, "N × K ≤ 100000", lambda: [_cm(5, 9), _cm(1000, 100), _cm(10, 10000, "UUDR"), "6 30\nLLLRRU"]), (40, "추가 조건이 없어요.", lambda: [_cm(1000, 1000000), _cm(999, 999999, "LLDR"), "1 1000000\nD", "1000 1000000\n" + "R" * 1000, "9 1000000\nUUUUDDDDL", _cm(37, 987654), "1000 1000000\n" + "L" * 499 + "R" * 500 + "U"])],
+ ex=[("3 2\nRUL", "한 번 따라 하면 위로 한 칸 간 셈이에요. 두 번째에 오른쪽, 위로 갔을 때가 3으로 가장 멀어요."), ("4 5\nRRLL", "늘 출발한 칸으로 돌아와요. 가장 멀 때는 2예요.")],
+ hint="한 번 되풀이할 때마다 로봇은 똑같은 만큼 옮겨져요. 가장 멀리 가는 것은 몇 번째 되풀이 때일까요?", sol="명령을 한 번 끝까지 따라 하면 (dx, dy)만큼 옮겨진다고 해요. 그러면 마지막 자리는 (dx × K, dy × K)예요.|i번째 명령까지 따라 한 자리는 되풀이할 때마다 (dx, dy)씩 <b>한쪽으로만</b> 밀려요. 한쪽으로 곧게 가는 점은 처음이나 마지막에 가장 멀어요. 그러니 가장 먼 때는 <b>첫 번째 되풀이나 마지막 되풀이</b> 안에 있어요.|첫 번째는 그대로 따라가고, 마지막은 (dx × (K − 1), dy × (K − 1))에서 시작해 따라가면 돼요. 마지막 되풀이만 보면 K가 작을 때 첫 번째에서 더 멀리 간 것을 놓칠 수 있어요.",
+ cpp="""int n, k;
+string s;
+cin >> n >> k >> s;
+int x = 0, y = 0, best = 0;
+for (int turn = 0; turn < 2; turn++) {
+    for (int i = 0; i < n; i++) {
+        if (s[i] == 'U') y++;
+        if (s[i] == 'D') y--;
+        if (s[i] == 'L') x--;
+        if (s[i] == 'R') x++;
+        best = max(best, abs(x) + abs(y));
+    }
+    if (turn == 0) {
+        x *= k - 1;
+        y *= k - 1;
+    }
+}
+int last = abs(x) + abs(y);
+cout << last << " " << best << endl;""",
+ py="""n, k = map(int, input().split())
+s = input()
+x = y = best = 0
+for turn in range(2):
+    for c in s:
+        if c == "U":
+            y += 1
+        elif c == "D":
+            y -= 1
+        elif c == "L":
+            x -= 1
+        else:
+            x += 1
+        best = max(best, abs(x) + abs(y))
+    if turn == 0:
+        x *= k - 1
+        y *= k - 1
+print(abs(x) + abs(y), best)""")
+def _f(s):      # 사람마다 두 자리를 만들어 합친다
+    n, m, *a = ints(s); p = list(range(2 * n + 2))
+    def find(x):
+        while p[x] != x: p[x] = p[p[x]]; x = p[x]
+        return x
+    for x, y in _two(a): p[find(2 * x)] = find(2 * y + 1); p[find(2 * x + 1)] = find(2 * y)
+    if any(find(2 * i) == find(2 * i + 1) for i in range(1, n + 1)): return -1
+    c = {}
+    for i in range(1, n + 1):
+        u, v = find(2 * i), find(2 * i + 1); k = min(u, v), max(u, v); c.setdefault(k, [0, 0])[u > v] += 1
+    return sum(map(max, c.values()))
+def _b(s): n, m, *a = ints(s); return max((sum(t) for t in itertools.product((0, 1), repeat=n) if all(t[x - 1] != t[y - 1] for x, y in _two(a))), default=-1)
+def _an(n, m, parts=1, odd=0):      # 무리마다 두 편으로 갈라 다른 편끼리만 잇는다
+    e = set(); p = list(range(1, n + 1)); R.shuffle(p); side = [R.random() < .35 for _ in p]; t = 0
+    while len(e) < m and t < 50 * m:
+        t += 1; i, j = R.sample(range(n), 2)
+        if i % parts == j % parts and side[i] != side[j]: e.add((min(p[i], p[j]), max(p[i], p[j])))
+    if odd:
+        i, j, k = [x for x in range(n) if x % parts == 0][:3]
+        for x, y in ((i, j), (j, k), (i, k)): e.add((min(p[x], p[y]), max(p[x], p[y])))
+    e = [x if R.random() < .5 else x[::-1] for x in sorted(e)]; R.shuffle(e); return f"{n} {len(e)}\n{rows(e)}"
+prob((10, 3), n="사이좋은 우리 나누기", t="그래프 탐색", f=_f, b=_b, g=lambda: (lambda n: (lambda e: f"{n} {len(e)}\n{rows(e)}")(_ed(n, ri(1, 6), False)))(ri(2, 7)),
+ v=lambda s: (lambda n, m, *a: (2 <= n <= 2000 and 1 <= m <= 10000 and len(a) == 2 * m and all(1 <= x <= n and 1 <= y <= n and x != y for x, y in _two(a)) and len({tuple(sorted(p)) for p in _two(a)}) == m, m == 1, n <= 15, True))(*ints(s)),
+ q="<p>동물원에 동물 N마리가 있고, 사이가 나쁜 두 마리가 M쌍 있어요. 동물들을 <b>햇살 우리</b>와 <b>그늘 우리</b>에 나누어 넣어요. <b>사이가 나쁜 두 마리를 같은 우리에 넣으면 안 돼요</b>.</p><p>햇살 우리가 더 넓어서, 햇살 우리에 되도록 많은 동물을 넣으려고 해요. 한 우리가 비어 있어도 돼요. 햇살 우리에 넣을 수 있는 동물 수의 최댓값을 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 동물의 수 N과 사이가 나쁜 쌍의 수 M이 공백으로 나뉘어 주어져요.", "다음 M줄에 사이가 나쁜 두 동물의 번호가 공백으로 나뉘어 주어져요. 같은 쌍은 한 번만 나와요."], o="햇살 우리에 넣을 수 있는 동물 수의 최댓값을 출력해요. 약속을 지켜 나눌 수 없으면 -1을 출력해요.", lim=["2 ≤ N ≤ 2000", "1 ≤ M ≤ 10000"],
+ sub=[(10, "M = 1", lambda: ["2 1\n1 2", "7 1\n3 6", "2000 1\n1999 4"]), (35, "N ≤ 15", lambda: [_an(6, 5), _an(15, 12, 2), _an(15, 14, 1), _an(12, 9, 2, 1), "5 5\n1 2\n2 3\n3 4\n4 5\n5 1", "6 6\n1 2\n2 3\n3 4\n4 5\n5 6\n6 1"]), (55, "추가 조건이 없어요.", lambda: [_an(2000, 10000), _an(2000, 5000, 40), _an(2000, 1500, 7), _an(2000, 9000, 5, 1), f"2000 1999\n{rows((i, i + 1) for i in range(1, 2000))}"])],
+ ex=[("5 3\n1 2\n2 3\n4 5", "햇살 우리에 1, 3과 4를 넣고 그늘 우리에 2와 5를 넣어요."), ("3 3\n1 2\n2 3\n1 3", "세 마리가 모두 서로 사이가 나빠서 두 우리로 나눌 수 없어요.")],
+ hint="한 마리의 우리를 정하면, 사이가 나쁜 동물들의 우리도 차례로 모두 정해져요.", sol="동물을 점으로, 사이가 나쁜 쌍을 선으로 그려요. 한 마리를 0번 편으로 정하면 이웃은 1번 편, 그 이웃은 다시 0번 편이에요. 너비 우선 탐색(BFS)으로 퍼져 나가며 정해요. 이웃이 벌써 <b>같은 편</b>이면 나눌 수 없으니 −1이에요.|선으로 이어지지 않은 무리는 서로 아무 상관이 없어요. 그러니 <b>무리마다 따로</b> 0번 편과 1번 편 가운데 많은 쪽을 햇살 우리에 넣어요.|모든 동물을 한꺼번에 세어 많은 편을 고르면 틀려요. 무리마다 많은 쪽을 더해야 해요. 싸우지 않는 동물은 혼자서 한 무리예요.",
+ cpp="""int n, m, ans = 0;
+cin >> n >> m;
+vector<vector<int> > f(n + 1);
+vector<int> side(n + 1, -1);
+for (int i = 0; i < m; i++) {
+    int a, b;
+    cin >> a >> b;
+    f[a].push_back(b);
+    f[b].push_back(a);
+}
+bool ok = true;
+for (int s = 1; s <= n; s++) {
+    if (side[s] != -1) continue;
+    int cnt[2] = {0, 0};
+    queue<int> q;
+    side[s] = 0;
+    q.push(s);
+    while (!q.empty()) {
+        int x = q.front();
+        q.pop();
+        cnt[side[x]]++;
+        for (int i = 0; i < (int)f[x].size(); i++) {
+            int y = f[x][i];
+            if (side[y] == -1) {
+                side[y] = 1 - side[x];
+                q.push(y);
+            }
+            else if (side[y] == side[x]) ok = false;
+        }
+    }
+    ans += max(cnt[0], cnt[1]);
+}
+if (ok) cout << ans << endl;
+else cout << -1 << endl;""",
+ py="""from collections import deque
+
+n, m = map(int, input().split())
+f = [[] for _ in range(n + 1)]
+for _ in range(m):
+    a, b = map(int, input().split())
+    f[a].append(b)
+    f[b].append(a)
+side = [-1] * (n + 1)
+ok = True
+ans = 0
+for s in range(1, n + 1):
+    if side[s] != -1:
+        continue
+    cnt = [0, 0]
+    side[s] = 0
+    q = deque([s])
+    while q:
+        x = q.popleft()
+        cnt[side[x]] += 1
+        for y in f[x]:
+            if side[y] == -1:
+                side[y] = 1 - side[x]
+                q.append(y)
+            elif side[y] == side[x]:
+                ok = False
+    ans += max(cnt)
+print(ans if ok else -1)""")
+def _f(s):      # 상자마다 그 위에 쌓을 수 있는 가장 높은 탑을 기억하며 찾는다
+    n, *a = ints(s); T = sorted(_tri(a)); d = []
+    for i, (w, h, g) in enumerate(T): d.append(h + max((d[j] for j in range(i) if T[j][0] < w and T[j][2] < g), default=0))
+    return max(d)
+def _b(s):
+    n, *a = ints(s); T = _tri(a); best = 0
+    for m in range(1, 1 << n):
+        t = sorted(T[i] for i in range(n) if m >> i & 1)
+        if all(x[0] < y[0] and x[2] < y[2] for x, y in zip(t, t[1:])): best = max(best, sum(x[1] for x in t))
+    return best
+def _bx(n, m, h=1000, same=0):
+    o = []
+    for _ in range(n): w = ri(1, m); o.append((w, ri(1, h), w if same else ri(1, m)))
+    return f"{n}\n{rows(o)}"
+prob((10, 4), n="상자 탑 쌓기", t="동적 계획법과 정렬", f=_f, b=_b, g=lambda: _bx(ri(1, 7), 7, 9),
+ v=lambda s: (lambda n, *a: (1 <= n <= 500 and len(a) == 3 * n and 1 <= min(a) <= max(a) <= 1000, n <= 2, a[::3] == a[2::3], n <= 12, True))(*ints(s)),
+ q="<p>상자 N개가 있어요. 상자마다 너비, 높이, 무게가 있어요. 상자를 한 줄로 쌓아 탑을 만들려고 해요.</p><p>어떤 상자 위에 다른 상자를 바로 올리려면, 위에 올리는 상자가 아래 상자보다 <b>너비도 좁고 무게도 가벼워야</b> 해요. 너비나 무게가 같으면 올릴 수 없어요. 상자를 눕히거나 돌릴 수 없고, 쓰지 않는 상자가 있어도 돼요.</p><p>탑의 높이는 쌓은 상자의 높이를 모두 더한 값이에요. 탑의 높이의 최댓값을 구하는 프로그램을 작성해 주세요.</p>",
+ i=["첫째 줄에 상자의 수 N이 주어져요.", "다음 N줄에 상자 하나의 너비, 높이, 무게가 공백으로 나뉘어 주어져요."], o="탑의 높이의 최댓값을 출력해요.", lim=["1 ≤ N ≤ 500", "1 ≤ 너비, 높이, 무게 ≤ 1000", "주어지는 수는 모두 정수예요."],
+ sub=[(10, "N ≤ 2", lambda: ["1\n5 9 2", "2\n3 4 3\n5 6 7", "2\n3 4 9\n5 6 7", "2\n5 8 1\n5 3 9", "2\n9 1 9\n2 5 1"]), (25, "모든 상자는 너비와 무게가 같은 수예요.", lambda: [_bx(6, 5, 20, 1), _bx(100, 30, 1000, 1), _bx(500, 1000, 1000, 1), _bx(500, 200, 50, 1)]), (25, "N ≤ 12", lambda: [_bx(5, 9, 9), _bx(12, 30, 100), _bx(12, 1000, 1000), _bx(12, 5, 30)]), (40, "추가 조건이 없어요.", lambda: [_bx(500, 1000), _bx(500, 40), _bx(499, 1000, 5), _bx(200, 100), f"500\n{rows((i, ri(1, 1000), i + ri(0, 60)) for i in R.sample(range(1, 901), 500))}"])],
+ ex=[("4\n5 3 5\n4 4 4\n3 2 6\n1 2 1", "아래부터 첫째, 둘째, 넷째 상자를 쌓으면 3 + 4 + 2 = 9예요. 셋째 상자는 첫째 상자보다 무거워요."), ("2\n3 5 3\n3 7 2", "너비가 같아서 하나만 쓸 수 있어요.")],
+ hint="상자를 너비 순서로 세워 두면, 위에 올 수 있는 상자는 모두 앞쪽에 있어요.", sol="상자를 너비가 좁은 것부터 정렬해요. `d[i]`를 i번 상자를 <b>맨 아래</b>에 놓았을 때 가장 높은 탑의 높이라고 해요.|i번 상자 바로 위에는 i보다 앞에 있으면서 너비도 좁고 무게도 가벼운 상자 j가 올 수 있어요. 그런 j 가운데 `d[j]`가 가장 큰 것을 골라 `d[i] = d[j] + (i번 상자의 높이)`예요. 올릴 것이 없으면 자기 높이만이에요.|답은 `d[N]`이 아니라 <b>모든 d 가운데 가장 큰 값</b>이에요. 너비 순서로 세워도 너비가 같은 상자가 이웃해 있을 수 있으니, 너비가 정말로 좁은지도 꼭 확인해요.",
+ cpp="""int n;
+cin >> n;
+vector<vector<int> > a(n, vector<int>(3));
+for (int i = 0; i < n; i++) cin >> a[i][0] >> a[i][1] >> a[i][2];
+sort(a.begin(), a.end());
+vector<int> d(n);
+int best = 0;
+for (int i = 0; i < n; i++) {
+    int top = 0;
+    for (int j = 0; j < i; j++)
+        if (a[j][0] < a[i][0] && a[j][2] < a[i][2]) top = max(top, d[j]);
+    d[i] = top + a[i][1];
+    best = max(best, d[i]);
+}
+cout << best << endl;""",
+ py="""n = int(input())
+a = [list(map(int, input().split())) for _ in range(n)]
+a.sort()
+d = []
+for i in range(n):
+    w, h, g = a[i]
+    top = 0
+    for j in range(i):
+        if a[j][0] < w and a[j][2] < g and d[j] > top:
+            top = d[j]
+    d.append(top + h)
+print(max(d))""")
+
 HEAD = "#include <iostream>\n#include <string>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <cstdlib>\nusing namespace std;\n\n"
 wrap = lambda s, top="": HEAD + (top + "\n" if top else "") + "int main() {\n" + "".join("    " + l + "\n" for l in s.split("\n")) + "    return 0;\n}\n"
 N = 4

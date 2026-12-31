@@ -102,7 +102,7 @@ SQLMENU = tuple((k, SQLDATA[k][0]) for k in SL.NAMES) + (("sqlcheck1", "필기 �
 # 정보올림피아드 1차 모의고사: 1교시(koifirst)는 src/koi/<회>.js와 widgets.js, 2교시(koicode)는 src/koi/code.py
 KOIMENU = sum(((((f"koifirst{i}", f"{i}회 1교시"), (f"koicode{i}", f"{i}회 2교시"))) for i in range(1, 6)), ())
 # 정보올림피아드 2차 모의고사: 문제는 src/koi2/code.py, 화면은 1차 2교시와 같이 쓴다
-KOI2MENU = tuple((f"koisecond{i}", f"모의고사 {i}회") for i in range(1, 6))
+KOI2MENU = tuple((f"koisecond{i}", f"모의고사 {i}회") for i in range(1, 11))
 DSC = {"koi": (KOIMENU, "정보올림피아드 1차"), "koi2": (KOI2MENU, "정보올림피아드 2차"), "sql": (SQLMENU, "SQL"), "ip": (IPMENU, "정보처리기능사(필기)"), "ipw": (IPWMENU, "정보처리기능사(실기)"), "stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
@@ -448,7 +448,7 @@ for i in range(1, 6):
             rd("koi/code.html"), "const Q=" + json.dumps(qs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ",HEAD=" + json.dumps(KC.HEAD) + ";\n" + rd("koi/code.js").replace("{{EXEC}}", KOIEXEC).replace("{{KEYS}}", KOIKEYS))
 
 _s = importlib.util.spec_from_file_location("koi2code", S / "koi2" / "code.py"); KC2 = importlib.util.module_from_spec(_s); _s.loader.exec_module(KC2)
-for i in range(1, 6):
+for i in range(1, 11):
     qs = KC2.exam(i); KOIABOUT[f"koisecond{i}"] = ", ".join(q["n"] for q in qs) + " · 270분 · 400점"
     koipage(f"koisecond{i}", f"모의고사 {i}회", 270, "정보올림피아드 2차 대회처럼 270분 동안 코딩 4문제를 C++나 파이썬으로 풀어요. 부분점수가 있어요.", "270분 동안 코딩 4문제를 풀어요. C++와 파이썬 가운데 골라 쓰고, <b>부분문제</b>를 통과할 때마다 점수를 받아요. 여러 번 제출해도 점수가 깎이지 않아요. 네 문제를 모두 읽어 보고 시작해요.",
             rd("koi/code.html"), "const Q=" + json.dumps(qs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ",HEAD=" + json.dumps(KC2.HEAD) + ";\n" + rd("koi/code.js").replace("{{EXEC}}", KOIEXEC).replace("{{KEYS}}", KOIKEYS), "2차")
@@ -511,7 +511,7 @@ INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들�
           "math": ("규칙 찾기, 경우의 수, 이진수, 점과 선, 게임 전략을", "이산수학은 <b>셀 수 있는 것을 다루는 수학</b>이에요. 코딩을 몰라도 배울 수 있어요. 차례대로 배우고 모의고사까지 풀면 <b>영재원</b>과 <b>정보올림피아드 1차 대회</b>를 준비할 수 있어요."),
           "think": ("그림으로 푸는 컴퓨터 사고력 모의고사 10회를", "컴퓨터 사고력은 <b>컴퓨터처럼 차근차근 생각하는 힘</b>이에요. 코딩을 몰라도 그림을 보고 풀 수 있어요. 모의고사마다 30분 동안 푸는 10문제가 있고, 문제마다 <b>힌트 보기</b>와 <b>정답 보기</b>가 있어요."),
           "koi": ("정보올림피아드 1차 대회처럼 푸는 모의고사 5회를", "1차 대회는 <b>생각해서 푸는 1교시</b>와 <b>코딩으로 푸는 2교시</b>로 되어 있어요. 회마다 두 교시를 모두 풀어 볼 수 있어요. 코딩을 아직 배우지 않았으면 1교시부터 도전해요."),
-          "koi2": ("정보올림피아드 2차 대회처럼 푸는 모의고사 5회를", "2차 대회는 <b>코딩 문제만 4개</b> 나와요. 1차보다 오래 생각해야 하지만, <b>부분문제</b>마다 점수가 있어서 조금씩 점수를 모을 수 있어요. 1차 모의고사의 2교시를 먼저 풀어 보고 오면 좋아요."),
+          "koi2": ("정보올림피아드 2차 대회처럼 푸는 모의고사 10회를", "2차 대회는 <b>코딩 문제만 4개</b> 나와요. 1차보다 오래 생각해야 하지만, <b>부분문제</b>마다 점수가 있어서 조금씩 점수를 모을 수 있어요. 1차 모의고사의 2교시를 먼저 풀어 보고 오면 좋아요."),
           "sql": ("그림으로 배우고 바로 실행해 보는 SQL을", "SQL은 <b>자료 창고(데이터베이스)에게 부탁하는 말</b>이에요. 처음부터 쉽게 배우고 직접 실행해 보면서 <b>정보처리기능사 필기와 실기</b>까지 준비해요."),
           "ipw": ("2027년부터 바뀐 정보처리기능사(프로그래밍기능사) 실기를", "2027년부터 실기는 <b>답을 직접 써 넣는 필답형</b>이에요. C언어, 자바, 파이썬 코드 읽기와 SQL 쓰기를 <b>실제 시험처럼 90분</b> 동안 풀어 봐요."),
           "ip": ("정보처리기능사(프로그래밍기능사) 필기를 쉬운 말과", "정보처리기능사는 <b>프로그램을 만드는 기초를 아는지</b> 보는 나라 자격증이에요. 어려운 말도 붕어빵, 도서관, 편지 같은 <b>쉬운 비유</b>로 배우고 문제로 확인해요."),
