@@ -1,0 +1,255 @@
+# 1
+? 다음 C 프로그램의 출력 결과를 쓰시오.
+`c
+#include <stdio.h>
+int main() {
+  int a = 48, b = 18, t;
+  while (b != 0) {
+    t = a % b;
+    a = b;
+    b = t;
+  }
+  printf("%d", a);
+  return 0;
+}
+> o: 6
+= (48, 18) → (18, 12) → (12, 6) → (6, 0)으로 바뀌어요. 두 수의 최대공약수를 구하는 유클리드 호제법이에요.
+? 다음 C 프로그램의 출력 결과를 쓰시오.
+`c
+#include <stdio.h>
+void f(int x, int *y) {
+  x = x + 10;
+  *y = *y + 10;
+}
+int main() {
+  int a = 1, b = 2;
+  f(a, &b);
+  printf("%d %d", a, b);
+  return 0;
+}
+> o: 1 12
+= a는 값만 복사해서 넘겼으니 그대로 1이에요. b는 주소를 넘겼으니 진짜 b가 12로 바뀌어요.
+? 다음 C 프로그램의 출력 결과를 쓰시오.
+`c
+#include <stdio.h>
+int next() {
+  static int n = 1;
+  n = n * 2;
+  return n;
+}
+int main() {
+  int i, sum = 0;
+  for (i = 0; i < 4; i++)
+    sum += next();
+  printf("%d", sum);
+  return 0;
+}
+> o: 30
+= static 변수는 함수가 끝나도 값을 기억해요. 2, 4, 8, 16이 차례로 나와서 합은 30이에요.
+? 다음은 설계서에 맞춰 만든 C 프로그램이다. 빈칸 ①, ②에 들어갈 알맞은 내용을 쓰시오.
+- 2부터 20까지의 수 중에서 소수의 개수를 출력한다.
+- 1과 자기 자신 말고 나누어떨어지는 수를 하나라도 찾으면 안쪽 반복을 바로 끝낸다.
+`c
+#include <stdio.h>
+int main() {
+  int i, j, prime, cnt = 0;
+  for (i = 2; i <= 20; i++) {
+    prime = 1;
+    for (j = 2; j < i; j++) {
+      if (i ① j == 0) {
+        prime = 0;
+        ②;
+      }
+    }
+    if (prime == 1) cnt++;
+  }
+  printf("%d", cnt);
+  return 0;
+}
+& 8
+> c ①: %
+> c ②: break
+= 나머지(%)가 0이면 나누어떨어져요. 그러면 소수가 아니니 break로 안쪽 반복을 끝내요. 소수는 2, 3, 5, 7, 11, 13, 17, 19로 8개예요.
+? 다음 C 프로그램은 n이 10이 아니므로 NO를 출력해야 하지만 YES가 나온다. 잘못된 줄의 번호와 바르게 고친 줄을 쓰시오. (한 줄만 고친다.)
+`c#
+#include <stdio.h>
+int main() {
+  int n = 7;
+  if (n = 10)
+    printf("YES");
+  else
+    printf("NO");
+  return 0;
+}
+& NO
+> n 줄 번호: 4
+> c 고친 줄: if (n == 10) ;; if (10 == n)
+= =는 "넣어라", ==는 "같니?"예요. n = 10이라고 쓰면 n에 10이 들어가고, 0이 아니니 참이 돼요.
+# 2
+? 다음 Java 프로그램의 출력 결과를 쓰시오.
+`java
+class A {
+  A() { System.out.print("A"); }
+  void show() { System.out.print("1"); }
+}
+class B extends A {
+  B() { super(); System.out.print("B"); }
+  void show() { System.out.print("2"); }
+}
+public class Main {
+  public static void main(String[] args) {
+    A x = new A();
+    A y = new B();
+    y.show();
+    x.show();
+  }
+}
+> o: AAB21
+= new A()에서 A, new B()에서 부모 생성자의 A와 자기 B가 나와요. 그다음 y는 진짜 객체가 B라서 2, x는 1이에요.
+? 다음 Java 프로그램의 출력 결과를 쓰시오.
+`java
+public class Main {
+  static int fib(int n) {
+    if (n <= 2) return 1;
+    return fib(n - 1) + fib(n - 2);
+  }
+  public static void main(String[] args) {
+    System.out.print(fib(7));
+  }
+}
+> o: 13
+= 앞의 두 수를 더해 다음 수를 만들어요. 1, 1, 2, 3, 5, 8, 13이라 일곱 번째는 13이에요.
+? 다음 Java 프로그램에서 balance는 다른 클래스가 직접 건드릴 수 없고, 메서드로만 읽을 수 있다. 빈칸 ①, ②에 들어갈 알맞은 예약어를 쓰시오.
+`java
+class Account {
+  ① int balance = 500;
+  void deposit(int m) { balance += m; }
+  int getBalance() { ② balance; }
+}
+public class Main {
+  public static void main(String[] args) {
+    Account a = new Account();
+    a.deposit(300);
+    System.out.print(a.getBalance());
+  }
+}
+& 800
+> c ①: private
+> c ②: return
+= private을 붙이면 그 클래스 안에서만 쓸 수 있어요. 메서드가 값을 돌려줄 때는 return을 써요.
+? 다음 Java 프로그램의 출력 결과를 쓰시오.
+`java
+public class Main {
+  public static void main(String[] args) {
+    int a = 3, b = 4;
+    System.out.print("S" + a + b + " ");
+    System.out.print(a + b + "S");
+  }
+}
+> o: S34 7S
+= 왼쪽부터 차례대로 계산해요. 글자를 먼저 만나면 그 뒤로는 이어 붙어서 S34가 돼요. 수끼리 먼저 만나면 3 + 4 = 7을 한 다음 S가 붙어요.
+# 3
+? 다음 Python 프로그램의 출력 결과를 쓰시오.
+`py
+m = [[1, 2, 3], [4, 5, 6]]
+m.append([7, 8])
+print(len(m), m[1][0] + m[2][1])
+> o: 3 12
+= append로 줄이 하나 늘어서 m의 길이는 3이에요. m[1][0]은 4, m[2][1]은 8이라 합은 12예요.
+? 다음 Python 프로그램의 출력 결과를 쓰시오.
+`py
+a = [1, 2, 3, 4]
+b = list(map(lambda x: x * 10, a))
+c = [x for x in b if x > 15]
+print(sum(c))
+> o: 90
+= map은 리스트의 모든 값에 같은 일을 해 줘요. b는 [10, 20, 30, 40]이고, 15보다 큰 20 + 30 + 40 = 90이에요.
+? 다음 Python 프로그램은 '합계: 60'을 출력해야 하지만 오류가 난다. 잘못된 줄의 번호와 바르게 고친 줄을 쓰시오. (한 줄만 고친다.)
+`py#
+total = 0
+for x in [10, 20, 30]:
+    total += x
+print("합계: " + total)
+& 합계: 60
+> n 줄 번호: 4
+> p 고친 줄: print("합계: " + str(total)) ;; print("합계:", total) ;; print(f"합계: {total}") ;; print("합계: {}".format(total)) ;; print("합계: %d" % total)
+= 파이썬은 글자와 수를 +로 바로 이을 수 없어요. str(total)로 수를 글자로 바꾸면 돼요.
+# 4
+? 다음 설명의 빈칸 ①, ②에 들어갈 알맞은 말을 쓰시오.
+- ( ① ) : 한 클래스 안에 이름은 같지만 매개변수의 개수나 자료형이 다른 메서드를 여러 개 만드는 것
+- ( ② ) : 부모 클래스에게 물려받은 메서드를 자식 클래스에서 같은 모양으로 다시 만드는 것
+> w ①: 오버로딩 ;; overloading ;; 메서드 오버로딩 ;; 중복 정의
+> w ②: 오버라이딩 ;; overriding ;; 메서드 오버라이딩 ;; 재정의
+= 오버로딩은 같은 이름을 여러 개 싣는(load) 것, 오버라이딩은 부모 것 위에 덮어 타는(ride) 것으로 기억해요.
+? 다음은 Python에서 외부 라이브러리 numpy를 설치하고 불러오는 과정이다. 빈칸 ①, ②에 들어갈 알맞은 말을 쓰시오.
+- 명령 창에서 라이브러리를 설치한다. → ( ① ) install numpy
+- 프로그램에서 np라는 짧은 별명으로 불러온다. → import numpy ( ② ) np
+> w ①: pip ;; pip3
+> w ②: as
+= pip은 파이썬 라이브러리를 내려받아 설치하는 도구예요. as는 "~라고 부르겠다"는 뜻이라 별명을 붙일 때 써요.
+# 5
+? 두 동아리에 모두 가입한 학생만 조회하려고 한다. 빈칸 ①에 들어갈 알맞은 집합 연산자를 쓰시오.
+@독서부
+|이름|
+|민수|
+|지우|
+|하린|
+@코딩부
+|이름|
+|하린|
+|도윤|
+|민수|
+`sql
+SELECT 이름 FROM 독서부
+①
+SELECT 이름 FROM 코딩부;
+& 민수\n하린
+> q ①: INTERSECT
+= 두 결과에 모두 있는 것(교집합)은 INTERSECT예요. 합집합은 UNION, 차집합은 EXCEPT(오라클은 MINUS)예요.
+? 사용자 LEE에게 주었던 &lt;급여&gt; 테이블의 수정(UPDATE) 권한을 빼앗는 SQL 문을 쓰시오.
+> q: REVOKE UPDATE ON 급여 FROM LEE; ;; REVOKE UPDATE ON TABLE 급여 FROM LEE;
+% -
+= "REVOKE 권한 ON 테이블 FROM 사용자"예요. 줄 때는 TO(~에게), 빼앗을 때는 FROM(~에게서)이에요.
+? &lt;사원&gt; 테이블에서 급여가 300 이상인 사원의 모든 열을 가져와 새 테이블 &lt;우수사원&gt;을 만드는 SQL 문을 쓰시오. (CREATE TABLE 문을 쓴다.)
+@사원
+|사번|이름|급여|
+|1|가온|250|
+|2|나래|320|
+|3|다솜|300|
+> q: CREATE TABLE 우수사원 AS SELECT * FROM 사원 WHERE 급여 >= 300; ;; CREATE TABLE 우수사원 AS SELECT 사번, 이름, 급여 FROM 사원 WHERE 급여 >= 300;
+% SELECT * FROM 우수사원 => 2 나래 320\n3 다솜 300
+= "CREATE TABLE 새이름 AS SELECT 문"을 쓰면 조회한 결과가 그대로 새 테이블이 돼요. VIEW와 달리 자료가 진짜로 복사돼요.
+? 다음 테이블에 SQL 문을 실행한 결과를 쓰시오. (NULL은 값이 없음을 뜻한다.)
+@시험
+|이름|점수|
+|민수|80|
+|지우|NULL|
+|하린|100|
+`sql
+SELECT COUNT(*), COUNT(점수), AVG(점수)
+FROM 시험;
+> o: 3 2 90
+= COUNT(*)은 줄을 모두 세어 3이에요. COUNT(점수)와 AVG(점수)는 NULL을 빼고 계산해요. 그래서 2명이고 평균은 180 ÷ 2 = 90이에요.
+# 6
+? &lt;사원&gt;과 &lt;부서&gt; 테이블을 부서번호로 조인하여 사원의 이름과 부서명을 조회하는 SQL 문을 쓰시오.
+@사원
+|이름|부서번호|
+|가온|10|
+|나래|20|
+|다솜|10|
+@부서
+|부서번호|부서명|
+|10|개발|
+|20|홍보|
+& 가온 개발\n나래 홍보\n다솜 개발
+> q: SELECT 이름, 부서명 FROM 사원 JOIN 부서 ON 사원.부서번호 = 부서.부서번호; ;; SELECT 이름, 부서명 FROM 사원, 부서 WHERE 사원.부서번호 = 부서.부서번호; ;; SELECT 이름, 부서명 FROM 사원 NATURAL JOIN 부서; ;; SELECT 이름, 부서명 FROM 사원 JOIN 부서 USING (부서번호); ;; SELECT 사원.이름, 부서.부서명 FROM 사원 JOIN 부서 ON 사원.부서번호 = 부서.부서번호; ;; SELECT 사원.이름, 부서.부서명 FROM 사원, 부서 WHERE 사원.부서번호 = 부서.부서번호; ;; SELECT 이름, 부서명 FROM 사원 JOIN 부서 ON 부서.부서번호 = 사원.부서번호; ;; SELECT 이름, 부서명 FROM 사원, 부서 WHERE 부서.부서번호 = 사원.부서번호;
+= 두 테이블에 모두 있는 부서번호가 이어 주는 끈이에요. 양쪽에 같은 이름의 열이 있으니 "사원.부서번호"처럼 테이블 이름을 붙여요.
+? &lt;상품&gt; 테이블에서 분류가 '문구'인 상품의 가격을 모두 100씩 올리는 SQL 문을 쓰시오.
+@상품
+|상품명|분류|가격|
+|연필|문구|500|
+|우유|식품|900|
+|공책|문구|1200|
+> q: UPDATE 상품 SET 가격 = 가격 + 100 WHERE 분류 = '문구'; ;; UPDATE 상품 SET 가격 = 100 + 가격 WHERE 분류 = '문구';
+% SELECT 가격 FROM 상품 => 600\n900\n1300
+= "가격 = 가격 + 100"은 지금 가격에 100을 더해 다시 넣으라는 뜻이에요. 문구만 바꾸도록 WHERE를 꼭 써요.

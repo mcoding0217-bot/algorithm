@@ -2,7 +2,7 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), 정보올림피아드 1차(`koi/`), 정보올림피아드 2차(`koi2/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), 정보처리기능사 필기(`ip/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
+위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), 정보올림피아드 1차(`koi/`), 정보올림피아드 2차(`koi2/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), 정보처리기능사 필기(`ip/`), 정보처리기능사 실기(`ipw/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
 
 - `notepad/` `cnotepad/`: 메모장으로 C++와 C언어를 실행하는 방법(두 쪽의 글이 거의 같으니 함께 고친다)
 - `data/`: 자료구조 메뉴. 그 안에 스택(`stack/`), 큐(`queue/`), 트리(`tree/`), 그래프(`graph/`), 우선순위 큐(`pq/`), 연결 리스트(`linked/`), 정렬(`sort/`), 이진 탐색(`bsearch/`), 맵과 셋(`mapset/`), 확인문제(`datacheck1/`~`datacheck4/`)가 있다
@@ -115,6 +115,11 @@
 - `koi2/`, `koisecond1`~`koisecond5`: 모의고사 5회(코딩 4문제씩, 270분, 문제마다 100점, 부분문제 점수). 문항 수와 시간은 2026년 2차 대회 응시자 안내사항을 따르고, 문제마다 100점은 여기서 정한 것이에요. 메뉴 안내는 `src/koi2/about.html`.
 - 문제와 채점 자료는 `src/koi2/code.py`. 화면은 1차 2교시와 같은 `src/koi/`의 `head.html`, `code.html`, `code.js`, `end.js`라서 고치면 두 메뉴를 함께 점검해요.
 - 고친 뒤 `py src/koi2/code_test.py`(제약 조건, 느린 풀이와 견주기, C++와 파이썬 정답), `py build.py`, `bash src/koi2/test.sh`를 실행해요. 기출문제는 유형과 난이도만 참고하고 모두 새로 만들어요.
+
+## 정보처리기능사(실기)
+- `ipw/`: 2027년부터 바뀐 필답형 모의고사 5회 `ipwcheck1`~`ipwcheck5`(20문제, 5점씩, 90분). 큐넷의 2027.1.1~2029.12.31 실기 출제기준(과목 "기초프로그래밍 실무", 필답형 1시간 30분)을 따랐고, 문제 수와 배점은 출제기준에 없어서 우리가 정했어요.
+- 문제는 `src/ipw/<회>.txt`(형식은 `load.py` 맨 위), 화면은 `page.html`, `play.js`(답 견주기는 `norm()`), 메뉴 안내는 `about.html`.
+- 고친 뒤 `py src/ipw/test.py`(코드와 SQL을 돌려 다른 답까지 확인), `py build.py`, `bash src/ipw/test.sh`(화면)를 실행해요. test.py가 "손으로 볼 문제"라고 알려 주는 낱말·권한 문제는 직접 읽어 봐요.
 
 ## 정보처리기능사(필기)
 - `ip/`: 수업 19개(`ipbasic/`~`ipbackup/`, 목록은 build.py의 IPUNITS), 단원 문제 `ipcheck1`~`ipcheck7`(20문제씩), 집중 문제 `ipcheck11`~`ipcheck13`(C·파이썬, 자바, SQL 20문제씩), 모의고사 1~3회 `ipcheck8`~`ipcheck10`, 쉬운 개념 문제로 된 4~8회 `ipcheck14`~`ipcheck18`(60문제, 60분). 2026년부터 시험 이름이 프로그래밍기능사이고, 차례는 큐넷의 2027.1.1~2029.12.31 필기 출제기준 7개 항목을 따라요.
