@@ -109,6 +109,7 @@
 - `koi/`: 모의고사 5회. `koifirst1`~`koifirst5`는 1교시(20문제, 80분, 200점: 고르거나 쓰기 12, 직접 조작 8), `koicode1`~`koicode5`는 2교시(코딩 3문제, 100분, 400점, 부분문제 점수). 형식은 2026년 응시자 안내사항을 따라요. 메뉴 안내는 `src/koi/about.html`.
 - 1교시 문제는 `src/koi/<회>.js`, 조작 문제의 도구는 `widgets.js`, 화면은 `exam.html`, `play.js`. 문제를 고치면 `py src/koi/solve.py`로 답과 가장 좋은 답(`sol.json`)을 다시 계산해요.
 - 2교시 문제와 채점 자료는 `src/koi/code.py`, 화면은 `code.html`, `code.js`. 고치면 `py src/koi/code_test.py`로 C++와 파이썬 정답을 실제로 돌려 확인해요. 실행기는 `src/cospro/`의 `engine.js`, `py.js`를 같이 써요.
+- 끝낸 뒤의 "틀린 문제만 다시 풀기"는 `end.js`의 `REDO`(1차만)예요. 다시 푸는 문제 번호는 `RE`에 담고, 총점은 처음 점수 그대로 두어요.
 - 그다음 `py build.py`와 `bash src/koi/test.sh`로 화면을 점검해요. 기출문제는 유형과 난이도만 참고하고 모두 새로 만들어요.
 
 ## 정보올림피아드 2차
