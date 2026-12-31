@@ -26,18 +26,20 @@ def run(lang, s, n):
     open(f, "w", encoding="utf-8-sig").write(java(s)); r = subprocess.run([CSC, "/nologo", "/utf8output", "/warn:0", "/out:" + f[:-3] + "j.exe", f], capture_output=True)
     return "오류 " + r.stdout.decode("utf-8", "replace") + java(s) if r.returncode else subprocess.run([f[:-3] + "j.exe"], capture_output=True, timeout=10).stdout.decode("cp949")
 def sql(q, text, check=None):
-    d = sqlite3.connect(":memory:", isolation_level=None); val = lambda x: None if x == "NULL" else int(x) if x.isdigit() else x
+    d = sqlite3.connect(":memory:", isolation_level=None); val = lambda x: None if x == "NULL" else int(x) if re.fullmatch(r"-?\d+", x) else x
     for t, rows in q["tabs"].items():
         h, *R = [r.strip("|").split("|") for r in rows]; d.execute(f"create table {t} ({','.join(h)})"); d.executemany(f"insert into {t} values ({','.join('?' * len(h))})", [[val(c) for c in r] for r in R])
     R = []
-    for st in filter(str.strip, text.split(";")): R = d.execute(st).fetchall()
+    for st in filter(str.strip, text.replace("\nMINUS\n", "\nEXCEPT\n").split(";")):      # MINUS는 오라클에서 EXCEPT와 같다
+        R = d.execute(st).fetchall()
     if check: R = d.execute(check).fetchall()
     return "\n".join(" ".join(str(int(c) if isinstance(c, float) and c == int(c) else c) for c in r) for r in R)
 tidy = lambda s: "\n".join(" ".join(l.split()) for l in s.strip().split("\n"))
 jobs, hand, cnt = [], [], 0
 def job(name, want, fn, *a, same=True): jobs.append((name, want, same, fn, a))
 seen = {}
-for e in range(1, 6):
+if "sql" in sys.argv: W.D = H.parent / "sql"
+for e in ("p1", "p2") if "sql" in sys.argv else range(1, 6):
     for i, q in enumerate(W.exam(e), 1):
         name = f"{e}회 {i}번"; A = q["a"]; key = re.sub(r"\s", "", q["src"] or q["q"] + q["b"])
         if key in seen: print("같은 문제", seen[key], name)

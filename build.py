@@ -10,7 +10,7 @@ esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("sql", "SQL"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
 # 확인문제의 번호를 메뉴 차례대로 붙인다. 주소의 번호(check10)는 만든 차례라서 이름의 번호와 다를 수 있다
 def nums(M):
     n = 0; out = []
@@ -95,11 +95,15 @@ IPMENU = sum((tuple((k, IPDATA[k][0]) for k in u) + ((f"ipcheck{i}", f"단원 �
 # 정보처리기능사(실기): 답을 직접 쓰는 필답형 모의고사 5회. 문제는 src/ipw/<회>.txt(형식은 src/ipw/load.py)
 _s = importlib.util.spec_from_file_location("ipwload", S / "ipw" / "load.py"); IW = importlib.util.module_from_spec(_s); _s.loader.exec_module(IW)
 IPWMENU = tuple((f"ipwcheck{i}", f"모의고사 {i}회") for i in range(1, 6))
+# SQL: 수업과 바로 실행하는 실습, 정보처리기능사 필기(a1·a2)와 실기(p1·p2) 대비. 형식은 src/sql/load.py, 실행기는 run.js(sql.js)
+_s = importlib.util.spec_from_file_location("sqlload", S / "sql" / "load.py"); SL = importlib.util.module_from_spec(_s); _s.loader.exec_module(SL)
+SQLDATA = {k: SL.lesson(k) for k in SL.NAMES}
+SQLMENU = tuple((k, SQLDATA[k][0]) for k in SL.NAMES) + (("sqlcheck1", "필기 대비 1"), ("sqlcheck2", "필기 대비 2"), ("sqlcheck3", "실기 대비 1"), ("sqlcheck4", "실기 대비 2"))
 # 정보올림피아드 1차 모의고사: 1교시(koifirst)는 src/koi/<회>.js와 widgets.js, 2교시(koicode)는 src/koi/code.py
 KOIMENU = sum(((((f"koifirst{i}", f"{i}회 1교시"), (f"koicode{i}", f"{i}회 2교시"))) for i in range(1, 6)), ())
 # 정보올림피아드 2차 모의고사: 문제는 src/koi2/code.py, 화면은 1차 2교시와 같이 쓴다
 KOI2MENU = tuple((f"koisecond{i}", f"모의고사 {i}회") for i in range(1, 6))
-DSC = {"koi": (KOIMENU, "정보올림피아드 1차"), "koi2": (KOI2MENU, "정보올림피아드 2차"), "ip": (IPMENU, "정보처리기능사(필기)"), "ipw": (IPWMENU, "정보처리기능사(실기)"), "stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
+DSC = {"koi": (KOIMENU, "정보올림피아드 1차"), "koi2": (KOI2MENU, "정보올림피아드 2차"), "sql": (SQLMENU, "SQL"), "ip": (IPMENU, "정보처리기능사(필기)"), "ipw": (IPWMENU, "정보처리기능사(실기)"), "stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
@@ -279,7 +283,7 @@ def lesson(name, text=None):
         v["LESSON"] += "\n" + rd("js/js.css").rstrip() + "\n" + rd("jb/jb.css").rstrip()
         v["ENGINE"] += "\n" + rd("js/find.js").rstrip() + "\n" + rd("js/easy.js").rstrip() + rd("jb/auto.js").rstrip() + rd("jb/coder.js").rstrip()
         v["JS"] = jbprogs(name) + v["JS"]
-    if course(name) in ("data", *DSC): v["LESSON"] += "\n" + rd("sort/sort.css").rstrip() + ("\n" + rd("ds/ds.css").rstrip() if name in DL.PAGES or name in MATHS else "") + ("\n" + rd("math/math.css").rstrip() if name in MATHS else "") + ("\n" + rd("ip/ip.css").rstrip() if name in IPDATA else "")
+    if course(name) in ("data", *DSC): v["LESSON"] += "\n" + rd("sort/sort.css").rstrip() + ("\n" + rd("ds/ds.css").rstrip() if name in DL.PAGES or name in MATHS else "") + ("\n" + rd("math/math.css").rstrip() if name in MATHS else "") + ("\n" + rd("ip/ip.css").rstrip() if name in IPDATA or name in SQLDATA else "") + ("\n" + rd("sql/sql.css").rstrip() if name in SQLDATA else "")
     if course(name) in ("pgzero", "jsgame") and "notepad" not in name:      # 게임을 바로 실행하는 칸
         v["LESSON"] += "\n" + rd("pz/pz.css").rstrip() + ("\n" + rd("js/js.css").rstrip() if course(name) == "jsgame" else "")
         v["ENGINE"] += '\n</script><script src="../%s/engine.js?v={{VER}}"></script><script>' % course(name)
@@ -398,6 +402,26 @@ for i, (name, title) in enumerate(IPWMENU, 1):
     v = {"FONT": FONT, "CSS": rd("style.css"), "IP": rd("ip/ip.css").rstrip(), "MENU": menu("../", name), "TITLE": title, "NEXT": nextlink(name), "DATA": js(IW.public(IW.exam(i))), "NAME": name, "UNITS": js(IW.UNITS), "PLAY": rd("ipw/play.js").rstrip(),
          "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{t}</a>' for k, t in (("ipcread", "C 코드 읽기"), ("ipjava", "자바 기초"), ("python", "파이썬"), ("ipselect", IPDATA["ipselect"][0]), ("ipjoin", IPDATA["ipjoin"][0]), ("ipsql", IPDATA["ipsql"][0]), ("ipcheck11", "집중 문제: C·파이썬"), ("ipcheck12", "집중 문제: 자바"), ("ipcheck13", "집중 문제: SQL")))}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], rd("ipw/page.html")), encoding="utf-8", newline="\n")
+def sqlpages():
+    js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    IPABOUT.update(sqlwhat="표, 가로줄, 세로줄과 첫 SQL", sqlselect="보고 싶은 것만 골라 보기", sqlwhere="조건, LIKE, NULL로 걸러 내기", sqlorder="작은 것부터, 큰 것부터", sqlfunc="COUNT, SUM, AVG, MAX, MIN", sqlgroup="모둠마다 세고 HAVING으로 거르기", sqljoin="두 표의 짝꿍 찾기", sqlsub="먼저 다녀오는 작은 SQL", sqlset="UNION, INTERSECT, EXCEPT", sqldml="INSERT, UPDATE, DELETE",
+                   sqlddl="표와 약속(제약 조건) 만들기", sqlview="창문, 찾아보기, 안내판", sqldcl="GRANT, REVOKE, COMMIT, ROLLBACK", sqlpad="배운 SQL을 마음대로 써 보는 곳", sqlcheck1="보기에서 고르는 20문제, 바로 풀이", sqlcheck2="조금 더 어려운 20문제, 바로 풀이", sqlcheck3="답을 직접 쓰는 20문제, 45분", sqlcheck4="새로운 필답형 20문제, 45분")
+    for k, (title, lead, hero, body, words, quiz, M) in SQLDATA.items():
+        end = '<section><h2>낱말 카드로 외우기</h2><div id="cards"></div></section>\n<section><h2>문제로 확인해요</h2><p id="is" aria-live="polite"></p><div id="iq"></div></section>\n' if quiz else ""
+        run = "const SEED=" + js(SL.SEED) + ";\n" + rd("sql/run.js") + (f"missions({js(M)});\n" if M else "") + (rd("ip/ip.js") + f"cards({js(words)});lessonquiz({js(IL.public(quiz))});" if quiz else "")
+        lesson(k, f"TITLE: {title}\nDESC: SQL {title}. 초등학생도 알 수 있는 쉬운 그림과 설명으로 배우고 바로 실행해 봐요. 정보처리기능사 필기와 실기 준비.\nLEAD: {lead}\n{hero}<!--body-->\n{body}{end}<!--js-->\n" + run)
+    for i in range(1, 5):
+        name = f"sqlcheck{i}"; mc = i < 3; ks = [k for k in SL.NAMES if k != "sqlwhat"]
+        v = {"FONT": FONT, "CSS": rd("style.css"), "IP": rd("ip/ip.css").rstrip(), "MENU": menu("../", name), "TITLE": "SQL " + NAMES[name], "RANGE": "SQL 전체", "COUNT": "20", "INTRO": "기출 유형 20문제예요. 답을 고르면 바로 풀이가 나와요.", "NEXT": nextlink(name), "NAME": name, "EXAM": "false",
+             "BACK": "".join(f'<a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{NAMES[k]}</a>' for k in ks)}
+        if mc:
+            qs = IL.questions(rd(f"sql/a{i}.txt")); assert len(qs) == 20
+            v.update(DATA=js(IL.public(qs)), UNITS=js(IL.UNITS), PLAY=rd("ip/play.js").rstrip().replace("{{", "{ {"), IPJS="// 문제" + rd("ip/ip.js").split("// 문제")[1].split("function one(")[0]); t = rd("ip/page.html")
+        else:
+            v.update(DATA=js(SL.IW.public(SL.IW.exam(f"p{i - 2}"))), UNITS=js(SL.IW.UNITS), PLAY=rd("ipw/play.js").rstrip().replace("ALL=90*6e4", "ALL=45*6e4")); t = rd("ipw/page.html").replace("20문제를 <b>90분</b>", "SQL 20문제를 <b>45분</b>").replace("<b>2027년부터 바뀐 필답형</b> 실기 시험이에요.", "<b>SQL만 모은 필답형</b> 20문제예요.").replace("종이에 변수의 값을 적으며 풀면 좋아요.", "표를 보며 한 줄씩 따져 봐요.")
+            assert "90" not in v["PLAY"].split("EACH")[0] and "45분" in t
+        (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], t), encoding="utf-8", newline="\n")
+sqlpages()
 CLPY = cosload("cospy")
 for lv, M in ((3, COS3PYMENU), (2, COS2PYMENU)):
     for i, (name, title) in enumerate(M, 1):
@@ -488,6 +512,7 @@ INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들�
           "think": ("그림으로 푸는 컴퓨터 사고력 모의고사 10회를", "컴퓨터 사고력은 <b>컴퓨터처럼 차근차근 생각하는 힘</b>이에요. 코딩을 몰라도 그림을 보고 풀 수 있어요. 모의고사마다 30분 동안 푸는 10문제가 있고, 문제마다 <b>힌트 보기</b>와 <b>정답 보기</b>가 있어요."),
           "koi": ("정보올림피아드 1차 대회처럼 푸는 모의고사 5회를", "1차 대회는 <b>생각해서 푸는 1교시</b>와 <b>코딩으로 푸는 2교시</b>로 되어 있어요. 회마다 두 교시를 모두 풀어 볼 수 있어요. 코딩을 아직 배우지 않았으면 1교시부터 도전해요."),
           "koi2": ("정보올림피아드 2차 대회처럼 푸는 모의고사 5회를", "2차 대회는 <b>코딩 문제만 4개</b> 나와요. 1차보다 오래 생각해야 하지만, <b>부분문제</b>마다 점수가 있어서 조금씩 점수를 모을 수 있어요. 1차 모의고사의 2교시를 먼저 풀어 보고 오면 좋아요."),
+          "sql": ("그림으로 배우고 바로 실행해 보는 SQL을", "SQL은 <b>자료 창고(데이터베이스)에게 부탁하는 말</b>이에요. 처음부터 쉽게 배우고 직접 실행해 보면서 <b>정보처리기능사 필기와 실기</b>까지 준비해요."),
           "ipw": ("2027년부터 바뀐 정보처리기능사(프로그래밍기능사) 실기를", "2027년부터 실기는 <b>답을 직접 써 넣는 필답형</b>이에요. C언어, 자바, 파이썬 코드 읽기와 SQL 쓰기를 <b>실제 시험처럼 90분</b> 동안 풀어 봐요."),
           "ip": ("정보처리기능사(프로그래밍기능사) 필기를 쉬운 말과", "정보처리기능사는 <b>프로그램을 만드는 기초를 아는지</b> 보는 나라 자격증이에요. 어려운 말도 붕어빵, 도서관, 편지 같은 <b>쉬운 비유</b>로 배우고 문제로 확인해요."),
           "cospro3": ("COS Pro 3급 C++ 시험처럼 푸는 모의고사 10회를", "COS Pro 3급은 <b>C++로 짧은 프로그램을 쓸 수 있는지</b> 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요."),
@@ -501,7 +526,7 @@ for k, (m, n) in DSC.items():
     if k.startswith("cospro"): a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd({"cospro3py": "cospy/3", "cospro2py": "cospy/2"}.get(k, k) + "/about.html") + "</div></body>")
     if k == "koi2": a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd("koi2/about.html") + "</div></body>")
     if k == "koi": a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd("koi/about.html") + "</div></body>")
-    if k in ("ip", "ipw"): a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd(k + "/about.html") + "</div></body>")
+    if k in ("ip", "ipw", "sql"): a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd(k + "/about.html") + "</div></body>")
     f.write_text(t, encoding="utf-8", newline="\n")
 
 for no in NEED:

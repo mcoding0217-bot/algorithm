@@ -1,0 +1,60 @@
+TITLE: CREATE·ALTER·DROP: 표 만들기
+LEAD: 자료를 담으려면 먼저 <b>책장(표)</b>이 있어야 해요. 책장을 짜고, 칸을 더하고, 버리는 명령을 배워요.
+% [+🔨 CREATE<small>만들기</small>] [*🔧 ALTER<small>고치기</small>] [🗑️ DROP<small>버리기</small>]
+== CREATE TABLE: 표 만들기
+세로줄마다 <b>이름</b>과 <b>자료형</b>, 지켜야 할 <b>약속</b>을 적어요.
+▶ CREATE TABLE 동아리 (\n  번호 INT PRIMARY KEY,\n  이름 VARCHAR(20) NOT NULL,\n  인원 INT DEFAULT 0\n);\nINSERT INTO 동아리 (번호, 이름) VALUES (1, '코딩부');\nSELECT * FROM 동아리;
+인원을 안 적었는데 0이 들어갔지요? DEFAULT 덕분이에요.
+* INT :: 정수. 소수점이 없는 수
+* VARCHAR(20) :: 글자. 길이에 맞춰 <b>늘었다 줄었다</b> 하고 20글자까지 담아요.
+* CHAR(20) :: 글자. 짧아도 <b>늘 20칸</b>을 차지해요.
+* DATE :: 날짜
+== 표가 지켜야 할 약속(제약 조건)
+* PRIMARY KEY :: 기본키. 겹쳐도 안 되고 비어도 안 돼요. 학생마다 다른 <b>학번</b> 같은 것!
+* FOREIGN KEY ~ REFERENCES :: 외래키. <b>다른 표의 기본키</b>를 가리켜요.
+* UNIQUE :: 겹치면 안 돼요. 비어 있는 것은 괜찮아요.
+* NOT NULL :: 비우면 안 돼요.
+* CHECK :: 정해진 조건에 맞는 값만 들어가요.
+* DEFAULT :: 안 적으면 넣어 줄 값이에요.
+약속을 어기면 어떻게 될까요? 번호가 겹치게 넣어 봤어요. 실행해서 오류를 구경해 봐요.
+▶ CREATE TABLE 사물함 (\n  번호 INT PRIMARY KEY,\n  주인 VARCHAR(10)\n);\nINSERT INTO 사물함 VALUES (1, '민지');\nINSERT INTO 사물함 VALUES (1, '서연');
+== ALTER와 DROP
+▶ ALTER TABLE 학생 ADD 전화번호 VARCHAR(20);\nSELECT * FROM 학생;
+* ALTER TABLE ~ ADD :: 세로줄을 <b>더해요.</b>
+* ALTER TABLE ~ DROP COLUMN :: 세로줄을 <b>없애요.</b>
+* ALTER TABLE ~ MODIFY :: 세로줄의 자료형을 <b>바꿔요</b>(오라클, MySQL). SQL 표준은 ALTER COLUMN이에요.
+* DROP TABLE :: 표를 <b>통째로</b> 없애요.
+* TRUNCATE TABLE :: 표는 남기고 줄을 <b>한꺼번에</b> 비워요.
+* CASCADE :: 이 표를 쓰는 다른 것까지 <b>함께</b> 없애요.
+* RESTRICT :: 다른 곳에서 쓰고 있으면 <b>못 없애게</b> 해요.
+! DELETE는 책 빼기, TRUNCATE는 책장 비우기, DROP은 책장 버리기예요.
+== 실습
+? <b>반려동물</b> 표를 만들어 주세요. 세로줄은 <b>번호</b>(INT, 기본키)와 <b>이름</b>(VARCHAR(10))이에요.
+> CREATE TABLE 반려동물 (번호 INT PRIMARY KEY, 이름 VARCHAR(10)); ;; CREATE TABLE 반려동물 (번호 INT, 이름 VARCHAR(10), PRIMARY KEY (번호));
+% SELECT name, UPPER(REPLACE(type, ' ', '')), pk FROM pragma_table_info('반려동물')
+~ 세로줄 두 개를 쉼표로 이어요. 기본키는 PRIMARY KEY예요.
+? 책 표에 <b>지은이</b>(VARCHAR(20)) 세로줄을 더해 주세요.
+> ALTER TABLE 책 ADD 지은이 VARCHAR(20); ;; ALTER TABLE 책 ADD COLUMN 지은이 VARCHAR(20);
+% SELECT name, UPPER(REPLACE(type, ' ', '')) FROM pragma_table_info('책')
+~ ALTER TABLE 표 ADD 세로줄 자료형이에요.
+? 학생 표에서 <b>취미</b> 세로줄을 없애 주세요.
+> ALTER TABLE 학생 DROP COLUMN 취미;
+% SELECT * FROM 학생
+~ ALTER TABLE 표 DROP COLUMN 세로줄이에요.
+? <b>대출</b> 표를 통째로 없애 주세요.
+> DROP TABLE 대출;
+% SELECT name FROM sqlite_master WHERE type = 'table'
+~ 책장까지 버리는 명령이에요.
+== 퀴즈
+? 표에 세로줄을 더할 때 쓰는 명령은 무엇일까요?
+> ALTER TABLE ;; UPDATE TABLE ;; INSERT TABLE ;; CREATE TABLE
+= 이미 있는 표의 모양을 고치는 것은 ALTER예요. UPDATE는 안에 든 값을 고쳐요.
+? 겹쳐도 안 되고 비어 있어도 안 되는 약속은 무엇일까요?
+> PRIMARY KEY ;; UNIQUE ;; NOT NULL ;; DEFAULT
+= 기본키는 UNIQUE와 NOT NULL을 합친 것과 같아요.
+? 외래키를 만들 때 다른 표를 가리키는 말은 무엇일까요?
+> REFERENCES ;; CASCADE ;; RESTRICT ;; CHECK
+= FOREIGN KEY (열) REFERENCES 표(열) 모양이에요.
+? 표의 구조는 남기고 내용만 한꺼번에 비우는 명령은 무엇일까요?
+> TRUNCATE ;; DROP ;; ALTER ;; REVOKE
+= TRUNCATE는 책장은 두고 책만 싹 비워요.

@@ -1,0 +1,122 @@
+? 관계형 데이터베이스에서 테이블의 가로줄을 부르는 말이 아닌 것은?
+> 속성(Attribute) ;; 튜플(Tuple) ;; 행(Row) ;; 레코드(Record)
+= 속성은 세로줄(열)이에요. 가로줄은 행, 튜플, 레코드라고 불러요.
+? 학생 50명의 학번, 이름, 학년, 전화번호를 담은 테이블의 차수(Degree)와 카디널리티(Cardinality)를 차례대로 쓴 것은?
+> 4, 50 ;; 50, 4 ;; 4, 200 ;; 54, 50
+= 차수는 세로줄의 수 4, 카디널리티는 가로줄의 수 50이에요.
+? SQL 명령을 DDL, DML, DCL 차례로 하나씩 바르게 짝지은 것은?
+> ALTER, UPDATE, GRANT ;; UPDATE, ALTER, REVOKE ;; INSERT, SELECT, GRANT ;; CREATE, DROP, DELETE
+= ALTER는 표의 모양(DDL), UPDATE는 안의 자료(DML), GRANT는 권한(DCL)을 다뤄요.
+? 다음 SQL 문의 실행 결과로 나오는 행의 수는?
+@과일
+|이름|색|값|
+|사과|빨강|1000|
+|딸기|빨강|5000|
+|바나나|노랑|3000|
+|레몬|노랑|800|
+|포도|보라|4000|
+`sql#
+SELECT * FROM 과일
+WHERE 색 = '빨강' OR 값 >= 3000;
+> 4 ;; 3 ;; 2 ;; 5
+= 빨강은 사과와 딸기, 3000 이상은 딸기, 바나나, 포도예요. 겹치는 딸기는 한 줄이니 모두 4줄이에요.
+? 이름의 두 번째 글자가 '나'인 자료를 찾는 조건으로 옳은 것은?
+> 이름 LIKE '_나%' ;; 이름 LIKE '%나_' ;; 이름 = '_나%' ;; 이름 LIKE '나_%'
+= _는 딱 한 글자, %는 몇 글자든 괜찮아요. 앞에 한 글자가 있고 그다음이 '나'예요.
+? 다음 중 WHERE 나이 BETWEEN 8 AND 13과 뜻이 같은 조건은?
+> 나이 >= 8 AND 나이 <= 13 ;; 나이 > 8 AND 나이 < 13 ;; 나이 >= 8 OR 나이 <= 13 ;; 나이 IN (8, 13)
+= BETWEEN은 양 끝을 모두 넣어요. IN (8, 13)은 8과 13 두 가지만 찾아요.
+? 다음 SQL 문의 실행 결과는?
+@점수표
+|이름|점수|
+|가온|60|
+|나래|90|
+|다솜|80|
+`sql!
+SELECT 이름 FROM 점수표
+ORDER BY 점수 DESC;
+> 나래, 다솜, 가온 ;; 가온, 다솜, 나래 ;; 가온, 나래, 다솜 ;; 다솜, 나래, 가온
+= DESC는 큰 것부터예요. 90, 80, 60 차례로 나와요.
+? 다음 SQL 문의 실행 결과는?
+@설문
+|번호|답|
+|1|좋아요|
+|2|NULL|
+|3|싫어요|
+|4|좋아요|
+|5|NULL|
+`sql!
+SELECT COUNT(답) FROM 설문;
+> 3 ;; 5 ;; 2 ;; 0
+= COUNT(세로줄)은 NULL을 빼고 세요. COUNT(*)이면 5예요.
+? 그룹마다 구한 합계가 100 이상인 그룹만 보려고 할 때 조건을 쓰는 절은?
+> HAVING ;; WHERE ;; ORDER BY ;; FROM
+= 묶은 다음의 조건은 HAVING이에요. WHERE에는 집계 함수를 쓸 수 없어요.
+? 다음 SQL 문의 실행 결과는?
+@판매
+|가게|개수|
+|문구점|3|
+|빵집|5|
+|문구점|4|
+|빵집|1|
+|꽃집|9|
+`sql!
+SELECT SUM(개수) FROM 판매
+GROUP BY 가게
+HAVING COUNT(*) >= 2
+ORDER BY SUM(개수);
+> 6, 7 ;; 6, 7, 9 ;; 7, 6 ;; 13
+= 두 줄 이상인 가게는 문구점(7)과 빵집(6)이에요. 작은 것부터라 6, 7이에요.
+? SELECT 문의 절을 바른 차례로 쓴 것은?
+> FROM → WHERE → GROUP BY → HAVING → ORDER BY ;; FROM → GROUP BY → WHERE → HAVING → ORDER BY ;; WHERE → FROM → GROUP BY → ORDER BY → HAVING ;; FROM → WHERE → ORDER BY → GROUP BY → HAVING
+= S-F-W-G-H-O로 외워요. ORDER BY는 늘 맨 끝이에요.
+? 다음 두 테이블을 조인한 결과의 행 수는?
+@동아리원
+|이름|동아리번호|
+|민지|1|
+|서연|2|
+|도윤|1|
+|하준|5|
+@동아리
+|번호|이름표|
+|1|코딩|
+|2|축구|
+|3|노래|
+`sql#
+SELECT * FROM 동아리원 JOIN 동아리
+ON 동아리원.동아리번호 = 동아리.번호;
+> 3 ;; 4 ;; 12 ;; 5
+= 짝이 있는 민지, 서연, 도윤만 나와요. 하준이의 5번과 노래부의 3번은 짝이 없어요.
+? 왼쪽 테이블의 모든 행을 보여 주고, 오른쪽에 짝이 없으면 NULL로 채우는 조인은?
+> LEFT OUTER JOIN ;; INNER JOIN ;; RIGHT OUTER JOIN ;; NATURAL JOIN
+= LEFT는 왼쪽을 모두 지켜 줘요.
+? 다음 SQL 문의 실행 결과는?
+@간식
+|이름|값|
+|젤리|700|
+|과자|1500|
+|빵|2300|
+|우유|900|
+`sql!
+SELECT 이름 FROM 간식
+WHERE 값 = (SELECT MIN(값) FROM 간식);
+> 젤리 ;; 빵 ;; 우유 ;; 700
+= 괄호 안에서 가장 싼 값 700을 찾고, 값이 700인 간식의 이름을 보여 줘요.
+? 두 SELECT의 결과를 합치면서 겹치는 행도 모두 보여 주는 연산자는?
+> UNION ALL ;; UNION ;; INTERSECT ;; EXCEPT
+= ALL이 붙으면 겹쳐도 빼지 않고 모두 보여 줘요.
+? 테이블에 새 가로줄을 넣는 문장으로 옳은 것은?
+> INSERT INTO 학생 VALUES (5, '유나'); ;; INSERT 학생 SET (5, '유나'); ;; UPDATE INTO 학생 VALUES (5, '유나'); ;; ADD INTO 학생 VALUES (5, '유나');
+= INSERT INTO 표 VALUES (값들) 모양이에요.
+? DROP, TRUNCATE, DELETE에 대한 설명으로 옳은 것은?
+> DROP을 하면 테이블의 구조까지 사라진다 ;; TRUNCATE를 하면 테이블의 구조까지 사라진다 ;; DELETE에는 WHERE를 쓸 수 없다 ;; 셋 다 DCL이다
+= DROP은 책장까지 버려요. TRUNCATE와 DELETE는 책장(구조)을 남겨요.
+? 뷰(View)를 쓰는 좋은 점으로 거리가 먼 것은?
+> 저장 공간을 원본만큼 더 차지해 자료를 하나 더 보관해 준다 ;; 보여 주고 싶지 않은 열을 감출 수 있다 ;; 복잡한 SELECT를 이름 하나로 쓸 수 있다 ;; 사람마다 필요한 모습으로 보여 줄 수 있다
+= 뷰는 자료를 따로 저장하지 않아요. 보관을 위한 복사본이 아니에요.
+? 사용자 KIM이 받은 권한을 다른 사용자에게도 줄 수 있게 하려고 GRANT 문의 끝에 붙이는 것은?
+> WITH GRANT OPTION ;; WITH CHECK OPTION ;; CASCADE ;; ON DELETE CASCADE
+= GRANT를 할 수 있는 선택권까지 준다는 뜻이에요. WITH CHECK OPTION은 뷰에 쓰는 말이에요.
+? 트랜잭션이 끝난 결과가 고장이 나도 사라지지 않고 계속 남는 성질은?
+> 지속성(Durability) ;; 원자성(Atomicity) ;; 일관성(Consistency) ;; 독립성(Isolation)
+= 지속은 계속된다는 뜻이에요. 영속성이라고도 해요.

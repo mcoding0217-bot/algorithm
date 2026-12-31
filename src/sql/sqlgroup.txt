@@ -1,0 +1,51 @@
+TITLE: GROUP BY: 끼리끼리 묶기
+LEAD: GROUP BY는 <b>"같은 반끼리 모여!"</b>예요. 모둠을 만든 다음 모둠마다 세거나 더해요.
+% [🔴🔵🔴🔵🔴] → [*GROUP BY 색] → [🔴 3개] [🔵 2개]
+== 모둠마다 세어 봐요
+▶ SELECT 반, COUNT(*) AS 인원\nFROM 학생\nGROUP BY 반;
+~ [*1 민지] [+2 서연] [+2 도윤] [*1 하준] [3 지우] [3 김하늘] [*1 김별] [3 유나] || 반 번호를 보고 같은 반끼리 모여요.
+~ [*1반: 민지, 하준, 김별] [+2반: 서연, 도윤] [3반: 지우, 김하늘, 유나] || 모둠이 세 개 생겼어요.
+~ [*1반 3명] [+2반 2명] [3반 3명] || 모둠마다 COUNT로 세요. 결과는 <b>모둠마다 한 줄</b>이에요.
+* GROUP BY 반 :: 반이 같은 줄끼리 묶어요.
+! SELECT에는 <b>묶은 기준</b>(반)과 <b>집계 함수</b>만 써요. 한 모둠에 이름이 여러 개라서 이름은 쓸 수 없어요.
+== HAVING: 모둠을 걸러 내기
+3명 이상인 반만 보고 싶어요. 모둠에 거는 조건은 WHERE가 아니라 <b>HAVING</b>이에요.
+▶ SELECT 반, COUNT(*) AS 인원\nFROM 학생\nGROUP BY 반\nHAVING COUNT(*) >= 3;
+| |WHERE|HAVING|
+|언제|묶기 <b>전</b>|묶은 <b>뒤</b>|
+|무엇을 거르나|가로줄 하나하나|모둠|
+|집계 함수|쓸 수 없어요|쓸 수 있어요|
+* HAVING :: 묶은 다음에 조건에 맞는 <b>모둠만</b> 남겨요.
+== 모두 함께 쓰기
+▶ SELECT 종류, SUM(값) AS 합계\nFROM 책\nWHERE 값 >= 9000\nGROUP BY 종류\nHAVING SUM(값) >= 15000\nORDER BY 합계 DESC;
+쓰는 차례는 <b>S F W G H O</b>예요. 빈칸을 채우듯이 외워요.
+```
+SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY
+```
+! 컴퓨터가 일하는 차례는 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY예요.
+== 실습
+? <b>종류별</b>로 책이 몇 권인지 보여 주세요. 종류와 권수를 차례대로 써요.
+> SELECT 종류, COUNT(*) FROM 책 GROUP BY 종류;
+& GROUP BY
+~ 종류로 묶고 COUNT(*)로 세요.
+? <b>반별 평균 키</b>를 보여 주세요. 반과 평균을 차례대로 써요.
+> SELECT 반, AVG(키) FROM 학생 GROUP BY 반;
+& GROUP BY
+~ 묶는 기준은 반, 함수는 AVG(키)예요.
+? 대출 표에서 <b>2번 이상 빌린</b> 학생번호와 빌린 횟수를 보여 주세요.
+> SELECT 학생번호, COUNT(*) FROM 대출 GROUP BY 학생번호 HAVING COUNT(*) >= 2;
+& HAVING
+~ 학생번호로 묶은 다음 HAVING COUNT(*) >= 2예요.
+== 퀴즈
+? 반별로 묶을 때 쓰는 말은 무엇일까요?
+> GROUP BY 반 ;; ORDER BY 반 ;; WHERE 반 ;; UNION 반
+= GROUP은 모둠이라는 뜻이에요.
+? 평균이 80점 이상인 반만 남기려면 어디에 조건을 써야 할까요?
+> HAVING ;; WHERE ;; FROM ;; ORDER BY
+= 평균은 묶은 다음에 나와요. 묶은 뒤의 조건은 HAVING이에요.
+? 바르게 쓴 차례는 무엇일까요?
+> WHERE → GROUP BY → HAVING ;; HAVING → GROUP BY → WHERE ;; GROUP BY → WHERE → HAVING ;; HAVING → WHERE → GROUP BY
+= 거르고(WHERE), 묶고(GROUP BY), 모둠을 걸러요(HAVING).
+? 과일이 사과, 배, 사과, 귤, 배일 때 GROUP BY 과일의 결과는 몇 줄일까요?
+> 3 ;; 5 ;; 2 ;; 1
+= 사과, 배, 귤 세 모둠이라 세 줄이에요.

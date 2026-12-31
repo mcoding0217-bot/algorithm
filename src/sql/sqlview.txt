@@ -1,0 +1,62 @@
+TITLE: 뷰·인덱스·데이터 사전
+LEAD: 필요한 것만 보이는 <b>창문(뷰)</b>, 빨리 찾는 <b>찾아보기(인덱스)</b>, 무엇이 있는지 적힌 <b>안내판(데이터 사전)</b>을 배워요.
+% [🪟 뷰] [*🔖 인덱스] [+🗺️ 데이터 사전]
+== 뷰(VIEW): 자주 보는 것을 창문으로
+자주 쓰는 SELECT에 이름을 붙여 두면, 다음부터는 표처럼 쓸 수 있어요. 그게 뷰예요.
+▶ CREATE VIEW 이반 AS\nSELECT 번호, 이름, 키\nFROM 학생\nWHERE 반 = 2;\nSELECT * FROM 이반;
+* CREATE VIEW 이름 AS SELECT ~ :: 뷰를 만들어요.
+* DROP VIEW 이름 :: 뷰를 없애요. 진짜 표는 그대로예요.
+- 뷰는 자료를 <b>따로 저장하지 않는</b> 가짜 표(가상 테이블)예요.
+- 보여 주고 싶지 않은 세로줄을 감출 수 있어서 <b>안전해요.</b>
+- 뷰는 ALTER로 고칠 수 없어요. <b>없애고 다시 만들어요.</b>
+== 인덱스(INDEX): 책 뒤의 찾아보기
+두꺼운 책에서 '공룡'을 찾을 때 처음부터 넘기면 오래 걸려요. 책 뒤의 <b>찾아보기</b>를 보면 바로 몇 쪽인지 알 수 있지요.
+▶ CREATE INDEX 제목찾기\nON 책(제목);\nSELECT * FROM 책 WHERE 제목 = '우주 탐험';
+* CREATE INDEX 이름 ON 표(열) :: 인덱스를 만들어요.
+* CREATE UNIQUE INDEX :: 겹치는 값이 없는 인덱스를 만들어요.
+* DROP INDEX 이름 :: 인덱스를 없애요.
+! 인덱스가 많으면 찾기는 빨라지지만, 넣고 고치고 지울 때마다 찾아보기도 고쳐야 해서 <b>그 일은 느려져요.</b>
+== CREATE TABLE AS: 찾은 결과로 새 표 만들기
+▶ CREATE TABLE 과학책 AS\nSELECT * FROM 책 WHERE 종류 = '과학';\nSELECT * FROM 과학책;
+뷰와 닮았지만 자료를 <b>진짜로 복사</b>해요. 나중에 책 표가 바뀌어도 과학책 표는 그대로예요.
+== 데이터 사전: 창고의 안내판
+어떤 표가 있는지, 표에 어떤 세로줄이 있는지 적어 둔 곳이에요. <b>시스템 카탈로그</b>라고도 해요. DBMS가 스스로 고치고, 우리는 SELECT로 보기만 해요.
+▶ SELECT TABLE_NAME\nFROM INFORMATION_SCHEMA.TABLES;
+▶ SELECT COLUMN_NAME, DATA_TYPE\nFROM INFORMATION_SCHEMA.COLUMNS\nWHERE TABLE_NAME = '학생';
+* INFORMATION_SCHEMA.TABLES :: 표의 목록(MySQL 등)
+* INFORMATION_SCHEMA.COLUMNS :: 세로줄의 목록
+* USER_TABLES :: 오라클에서 내 표의 목록을 볼 때 써요.
+* DESC 학생 :: 학생 표의 구조를 보여 줘요. 줄 세우기의 DESC와 다른 뜻이에요.
+* 메타 데이터 :: 데이터에 대한 데이터. 데이터 사전에 든 내용이에요.
+== 실습
+? <b>키가 145 이상</b>인 학생의 이름과 키를 보여 주는 뷰 <b>큰친구</b>를 만들어 주세요.
+> CREATE VIEW 큰친구 AS SELECT 이름, 키 FROM 학생 WHERE 키 >= 145;
+& VIEW
+% SELECT * FROM 큰친구
+~ CREATE VIEW 큰친구 AS 뒤에 SELECT 문을 써요.
+? 학생 표의 <b>이름</b> 세로줄에 <b>이름찾기</b>라는 인덱스를 만들어 주세요.
+> CREATE INDEX 이름찾기 ON 학생(이름);
+% SELECT m.name, m.tbl_name, i.name FROM sqlite_master m JOIN pragma_index_info('이름찾기') i WHERE m.name = '이름찾기'
+~ CREATE INDEX 이름 ON 표(열)이에요.
+? <b>동화</b>책만 담은 새 표 <b>동화책</b>을 CREATE TABLE로 만들어 주세요. 세로줄은 모두 담아요.
+> CREATE TABLE 동화책 AS SELECT * FROM 책 WHERE 종류 = '동화';
+& TABLE
+% SELECT * FROM 동화책
+~ CREATE TABLE 동화책 AS SELECT ~ 모양이에요.
+? 데이터 사전에서 <b>책</b> 표의 <b>세로줄 이름</b>을 모두 찾아 주세요.
+> SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = '책';
+& INFORMATION_SCHEMA
+~ COLUMNS에서 TABLE_NAME = '책'인 줄을 찾아요.
+== 퀴즈
+? 뷰에 대한 설명으로 옳은 것은 무엇일까요?
+> 자료를 따로 저장하지 않는 가상 테이블이다 ;; 자료를 진짜로 복사해 둔다 ;; ALTER로 고친다 ;; 없애면 진짜 표도 사라진다
+= 뷰는 진짜 표를 비춰 보는 창문이에요.
+? 인덱스를 만드는 가장 큰 까닭은 무엇일까요?
+> 빨리 찾으려고 ;; 자료를 지우려고 ;; 권한을 주려고 ;; 표의 이름을 바꾸려고
+= 찾아보기처럼 원하는 곳으로 바로 갈 수 있어요.
+? 데이터 사전에 대한 설명으로 틀린 것은 무엇일까요?
+> 사용자가 INSERT로 직접 고친다 ;; 시스템 카탈로그라고도 한다 ;; 메타 데이터가 들어 있다 ;; SELECT로 볼 수 있다
+= 데이터 사전은 DBMS가 스스로 고쳐요. 우리는 볼 수만 있어요.
+? 인덱스가 너무 많으면 느려지는 일은 무엇일까요?
+> 새 줄 넣기 ;; 번호로 찾기 ;; 이름으로 찾기 ;; 컴퓨터 켜기
+= 새 줄을 넣을 때마다 찾아보기도 모두 고쳐야 해요.

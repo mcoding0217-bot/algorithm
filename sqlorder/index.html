@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORDER BY: 줄 세우기 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="SQL ORDER BY: 줄 세우기. 초등학생도 알 수 있는 쉬운 그림과 설명으로 배우고 바로 실행해 봐요. 정보처리기능사 필기와 실기 준비.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.bx{display:flex;gap:4px;margin:8px 0 4px;max-width:560px}
+.bx>*{flex:1 1 0;max-width:84px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center}
+.bx b{white-space:nowrap;overflow-wrap:normal;display:flex;align-items:center;justify-content:center;height:58px;border-radius:10px;background:var(--cwbg);font-size:clamp(16px,4.6vw,23px);line-height:1}
+.bx small{display:block;font-size:15px;line-height:1.7;color:var(--sub);white-space:nowrap}
+.bx .has b{background:#c9ecd4}.bx .now b{background:var(--goal)}.bx .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.bx .now small{color:var(--ink);font-weight:700}
+.bx button{cursor:pointer}.bx button:hover b{box-shadow:inset 0 0 0 3px var(--cw)}
+.nm{font-weight:700}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.tr h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}
+.tr .bl{margin-bottom:14px}
+.ln{display:block;min-height:1.6em;margin:0 -8px;padding:0 8px;border-radius:6px}.ln.on{background:var(--goal)}
+.in{font:700 20px/1.7 Consolas,"D2Coding",monospace}.in div+div{margin-top:6px}.in div{display:flex;flex-wrap:wrap;gap:5px}
+.in span{padding:0 9px;border-radius:8px;background:#eef4f8}.in .rd{background:#c9ecd4}.in .now{background:var(--goal)}
+.vars{display:flex;flex-wrap:wrap;gap:8px}.vars span{background:#eef4f8;border-radius:10px;padding:4px 14px}.vars .now{background:var(--goal)}
+.out{min-height:58px;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 20px/1.6 Consolas,"D2Coding",monospace}
+.st{min-height:5.6em;background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.st p{margin:0}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pk button[aria-pressed=true]{background:var(--cw);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}.own label{margin:0;flex:1 1 240px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ctl label{margin:0;width:110px}
+select{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:18px 0 8px}.q:first-child{border:0;padding-top:4px}
+.q .btn.ok{background:#bfe6cb;color:var(--ink)}.q .btn.x{background:var(--ccwbg);color:#a32c10}
+.q pre{margin:8px 0}.ex{min-height:1.75em}
+.big{font-size:22px}
+@media(max-width:760px){.tr,.two2{grid-template-columns:minmax(0,1fr)}.tr .code{order:2}}
+.tr pre code{display:inline-block;min-width:100%}
+.bars{position:relative;height:236px;margin:12px 0 4px;border-bottom:3px solid #9fbccd}
+.bars div{position:absolute;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 2px;text-align:center;transition:left .4s ease,opacity .2s}
+.bars i{display:block;border-radius:8px 8px 0 0;background:#9ecbff;transition:background .2s}
+.bars b{font-size:clamp(15px,3.6vw,21px);line-height:1.3;white-space:nowrap}
+.bars .c i{background:#ffd84d}.bars .m i{background:#ff9d7a}.bars .p i{background:#c9a7ff}.bars .d i{background:#7fd19a}.bars .off{opacity:.35}
+.ix{position:relative;height:28px}.ix span{position:absolute;text-align:center;font-size:15px;color:var(--sub)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:16px}.key span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px;background:var(--k)}
+.ax{margin:10px 0 0}.ax p{margin:0 0 2px;font-size:16px;font-weight:700}.ax .rw{display:flex;flex-wrap:wrap;gap:4px;min-height:44px}
+.ax .rw>span{min-width:40px;padding:4px 8px;border-radius:9px;background:#c9ecd4;text-align:center;font-weight:700;font-size:18px;line-height:1.35}.ax .rw .now{background:var(--goal)}.ax .rw .no{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.ax .rw small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.boxes div{border:2px solid #9fbccd;border-top:0;border-radius:0 0 10px 10px;min-height:66px;padding:4px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.boxes div.now{border-color:#e0a100;background:#fff7d6}.boxes b{background:#c9ecd4;border-radius:7px;padding:0 9px;line-height:1.5}.boxes small{font-size:14px;color:var(--sub);white-space:nowrap}
+.tree{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 0}
+.sv pre{max-height:640px;overflow:auto}.sv .st{min-height:7.4em}
+.step{counter-reset:n;list-style:none;padding:0}.step li{counter-increment:n;position:relative;padding:6px 0 6px 46px;min-height:44px}.step li::before{content:counter(n);position:absolute;left:0;top:4px;width:34px;height:34px;border-radius:50%;background:var(--goal);text-align:center;font:400 20px/34px Jua,sans-serif}
+.hr{margin:0 0 10px}.hr p{margin:0;font-size:16px;font-weight:700}.hr .bx{margin:2px 0 0}.hr .bx b{height:42px;font-size:20px}
+.fact th{width:1%;white-space:nowrap;text-align:left;font-size:17px;color:var(--ink)}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;list-style:none;padding:0;margin:8px 0 18px}.sl li{margin:0}.sl a{display:block;height:100%;background:#eef6ff;border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none}.sl a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.sl b{font:400 21px/1.3 Jua,sans-serif}.sl span{display:block;font-size:16px;line-height:1.5;color:var(--sub)}
+.pb{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}.pb a{display:block;height:100%;padding:10px 16px;border-radius:12px;background:var(--cwbg);color:#0d4d98;text-decoration:none}.pb a:hover{text-decoration:underline}.pb b{display:inline-block;min-width:3.4em}
+.pp{margin:12px 0;padding:14px;border-radius:16px;background:#f4f8fb}.hv .pp{margin:0;background:none;padding:0}
+.pr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.pr+.pr{margin-top:8px}.pr i{font-style:normal;font-weight:700}
+.bb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:6px 14px;border-radius:12px;background:#dcebff;font-weight:700;text-align:center;line-height:1.4}
+.bb.y{background:#ffe07a}.bb.g{background:#c9ecd4}.bb.n{background:#e6edf2;color:#536473;font-weight:400}.bb small{font-size:15px;font-weight:400}
+.sp{border:3px solid #cfe3fa;border-radius:18px;padding:14px 16px;margin:12px 0}.sf{display:grid}.s1{grid-area:1/1;visibility:hidden}.s1.on{visibility:visible}.s1 p{margin:0}.s1 .pp{margin:6px 0 8px}.sn{font-weight:700;color:var(--cw)}.sp .btns{margin-bottom:0}
+.wd th{width:32%;font-size:18px;color:var(--ink);vertical-align:top}.wd td{vertical-align:top}.tb th{background:#eef4f8;color:var(--ink)}.tb{width:auto;min-width:min(100%,280px)}.tb td{white-space:normal}.tb td:first-child{white-space:nowrap}
+.scroll{margin:10px 0 14px}.tn{margin:12px 0 4px;font-weight:700;color:var(--sub)}
+.wc{border-radius:18px;background:#fff7d6;padding:20px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center}.wc b.w{font:400 30px/1.3 Jua,"Malgun Gothic",sans-serif}.wc p{margin:10px 0 0;min-height:3.5em}
+.iq{border-top:1px solid var(--line);padding:18px 0 10px}.iq:first-child{border:0;padding-top:4px}.qt{font-size:20px;font-weight:700;margin:0 0 10px;outline:0}
+.op{display:grid;gap:8px;margin:12px 0;max-width:680px}.op button{display:flex;gap:12px;align-items:center;text-align:left;font:18px/1.5 "Gowun Dodum","Malgun Gothic",sans-serif;color:var(--ink);min-height:50px;padding:8px 14px;border:2px solid #b9cfde;border-radius:14px;background:#fff;cursor:pointer}
+.op button:hover:not(:disabled){border-color:var(--cw)}.op i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cwbg);color:#0d4d98;font:700 16px/30px "Gowun Dodum",sans-serif;text-align:center}.op button:disabled{cursor:default}
+.op .pk{border-color:var(--cw);background:#dcebff}.op .pk i{background:var(--cw);color:#fff}.op .ok{border-color:#2f9a57;background:#d9f3e1}.op .x{border-color:#d9694a;background:#ffe9e1}
+.why{border-radius:14px;padding:12px 18px;background:#e3f5e8;margin:0}.why.no{background:#fff0ea}.why:empty{display:none}
+.try,.mi{border:3px solid #cfe3fa;border-radius:18px;padding:16px;margin:14px 0;background:#fafdff}.mi h3{margin:0 0 6px}.dn{font-size:17px;color:#1a7a43}
+.sql span{display:block;font-weight:700;margin-bottom:6px}.sql textarea{width:100%;box-sizing:border-box;font:18px/1.6 Consolas,"D2Coding","Malgun Gothic",monospace;color:var(--ink);background:#fff;border:2px solid #9fbdd1;border-radius:12px;padding:12px 14px;resize:vertical}.sql textarea:focus{outline:3px solid #9cc7f7;border-color:var(--cw)}
+.ou .sm{margin:10px 0 4px;font-weight:700}.ou .er,.vd.no{background:#fff0ea;border-radius:14px;padding:12px 16px;margin:10px 0}.vd{background:#e3f5e8;border-radius:14px;padding:12px 16px;margin:10px 0}.cnt{margin:-8px 0 8px;color:var(--sub);font-size:16px}.nul{color:#5b7183;font-style:italic}
+.ht{background:#fff7d6;border-radius:14px;padding:12px 16px;margin:10px 0 0}.ht code{overflow-wrap:anywhere;white-space:pre-wrap}
+.dbv{border-radius:16px;background:#f4f8fb;padding:4px 16px;margin:12px 0}.dbv summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:28px}.dbt{display:flex;flex-wrap:wrap;gap:0 28px}.dbt>div{min-width:0;max-width:100%}.dbt td,.dbt th{padding:6px 12px}
+.out{white-space:pre;overflow-x:auto;line-height:1.45}
+.own textarea{display:block;width:100%;min-height:3.8em;font:700 20px/1.6 Consolas,"D2Coding",monospace;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.fr{border:3px solid #cfe3fa;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}.fr.top{border-color:var(--cw)}.fr p{margin:0 0 4px;font-weight:700;font-size:16px}
+.vb{display:flex;flex-wrap:wrap;gap:10px}.vb div{text-align:center}.vb b{display:flex;align-items:center;justify-content:center;min-width:62px;min-height:48px;padding:0 12px;border-radius:10px;background:#c9ecd4;font-size:20px;overflow-wrap:anywhere}
+.vb small{display:block;font:15px/1.6 Consolas,monospace;color:var(--sub)}.vb .now b{background:var(--goal)}.vb .no b{background:#e6edf2;color:#5d6f7d;font-weight:400}
+.vb .tg b{box-shadow:0 0 0 4px var(--cw)}
+.lst .bx{margin:4px 0 0}.lst .tgb b{box-shadow:0 0 0 3px var(--cw)}
+.hv{background:#fff;border-radius:18px;padding:18px}.hv pre{margin-bottom:10px}.hv .out{min-height:0}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.yes{color:#17703a}.nope{color:#a32c10}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=d85e54a3">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=d85e54a3">C언어</a><a href="../cpp/?v=d85e54a3">C++언어</a><a href="../python/?v=d85e54a3">파이썬</a><a href="../pgzero/?v=d85e54a3">파이게임 제로</a><a href="../javascript/?v=d85e54a3">자바스크립트</a><a href="../jsgame/?v=d85e54a3">자바스크립트 게임</a><a href="../data/?v=d85e54a3">자료구조</a><a href="../stl/?v=d85e54a3">STL</a><a href="../method/?v=d85e54a3">알고리즘</a><a href="../contest/?v=d85e54a3">대회준비반</a><a href="../math/?v=d85e54a3">이산수학</a><a href="../think/?v=d85e54a3">컴퓨터 사고력</a><a href="../koi/?v=d85e54a3">정보올림피아드 1차</a><a href="../koi2/?v=d85e54a3">정보올림피아드 2차</a><a href="../cospro3/?v=d85e54a3">COS Pro 3급(C++)</a><a href="../cospro/?v=d85e54a3">COS Pro 2급(C++)</a><a href="../cospro3py/?v=d85e54a3">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=d85e54a3">COS Pro 2급(파이썬)</a><a href="../sql/?v=d85e54a3" aria-current="true">SQL</a><a href="../ip/?v=d85e54a3">정보처리기능사(필기)</a><a href="../ipw/?v=d85e54a3">정보처리기능사(실기)</a><a href="../algo/?v=d85e54a3">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="SQL 메뉴"><a href="../sqlwhat/?v=d85e54a3">SQL이 뭐예요?</a><a href="../sqlselect/?v=d85e54a3">SELECT: 골라 보기</a><a href="../sqlwhere/?v=d85e54a3">WHERE: 조건에 맞는 것만</a><a href="../sqlorder/?v=d85e54a3" aria-current="true">ORDER BY: 줄 세우기</a><a href="../sqlfunc/?v=d85e54a3">집계 함수: 세고 더하기</a><a href="../sqlgroup/?v=d85e54a3">GROUP BY: 끼리끼리 묶기</a><a href="../sqljoin/?v=d85e54a3">JOIN: 표 이어 붙이기</a><a href="../sqlsub/?v=d85e54a3">서브쿼리: 괄호 속 심부름</a><a href="../sqlset/?v=d85e54a3">집합 연산자: 결과 합치기</a><a href="../sqldml/?v=d85e54a3">자료 넣기, 고치기, 지우기</a><a href="../sqlddl/?v=d85e54a3">CREATE·ALTER·DROP: 표 만들기</a><a href="../sqlview/?v=d85e54a3">뷰·인덱스·데이터 사전</a><a href="../sqldcl/?v=d85e54a3">권한과 트랜잭션</a><a href="../sqlpad/?v=d85e54a3">SQL 자유 연습장</a><a href="../sqlcheck1/?v=d85e54a3" class=ck>필기 대비 1</a><a href="../sqlcheck2/?v=d85e54a3" class=ck>필기 대비 2</a><a href="../sqlcheck3/?v=d85e54a3" class=ck>실기 대비 1</a><a href="../sqlcheck4/?v=d85e54a3" class=ck>실기 대비 2</a></nav>
+<header class="hero"><div><h1>ORDER BY: 줄 세우기</h1><p style="margin-top:12px">ORDER BY는 <b>체육 시간의 "키 순서대로 서!"</b>와 같아요. 무엇을 기준으로 어떤 차례로 설지 정해요.</p></div>
+<div class="hv"><div class="pp"><div class="pr"><span class="bb">🧒👦👧 뒤죽박죽</span><i>→</i><span class="bb y">ORDER BY 키</span><i>→</i><span class="bb g">👧🧒👦 키 순서</span></div></div></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 작은 것부터, 큰 것부터</a><a href="#s2">2 같으면 다음 기준으로</a><a href="#s3">3 쓰는 차례가 있어요</a><a href="#s4">4 실습: 직접 써 봐요</a><a href="#s5">5 낱말 카드로 외우기</a><a href="#s6">6 문제로 확인해요</a></nav>
+<section id="s1"><h2>1. 작은 것부터, 큰 것부터</h2><div class="try" data-s="SELECT 이름, 키&#10;FROM 학생&#10;ORDER BY 키 DESC;"></div><div><details class="dbv"><summary>실습에 쓰는 표 보기 (학생, 책, 대출)</summary><div class="dbt"><div><p class="tn">&lt;학생&gt; 테이블</p><div class="scroll"><table class="tb"><tr><th>번호</th><th>이름</th><th>반</th><th>키</th><th>취미</th></tr><tr><td>1</td><td>민지</td><td>1</td><td>142</td><td>독서</td></tr><tr><td>2</td><td>서연</td><td>2</td><td>138</td><td>축구</td></tr><tr><td>3</td><td>도윤</td><td>2</td><td>151</td><td>게임</td></tr><tr><td>4</td><td>하준</td><td>1</td><td>145</td><td>NULL</td></tr><tr><td>5</td><td>지우</td><td>3</td><td>138</td><td>독서</td></tr><tr><td>6</td><td>김하늘</td><td>3</td><td>149</td><td>축구</td></tr><tr><td>7</td><td>김별</td><td>1</td><td>135</td><td>그림</td></tr><tr><td>8</td><td>유나</td><td>3</td><td>155</td><td>NULL</td></tr></table></div></div><div><p class="tn">&lt;책&gt; 테이블</p><div class="scroll"><table class="tb"><tr><th>번호</th><th>제목</th><th>종류</th><th>값</th></tr><tr><td>1</td><td>별나라 여행</td><td>동화</td><td>9000</td></tr><tr><td>2</td><td>공룡 대백과</td><td>과학</td><td>15000</td></tr><tr><td>3</td><td>김치의 비밀</td><td>요리</td><td>12000</td></tr><tr><td>4</td><td>로봇 친구</td><td>동화</td><td>11000</td></tr><tr><td>5</td><td>우주 탐험</td><td>과학</td><td>18000</td></tr><tr><td>6</td><td>수학 놀이</td><td>학습</td><td>8000</td></tr></table></div></div><div><p class="tn">&lt;대출&gt; 테이블</p><div class="scroll"><table class="tb"><tr><th>번호</th><th>학생번호</th><th>책번호</th><th>날수</th></tr><tr><td>1</td><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>1</td><td>4</td><td>7</td></tr><tr><td>3</td><td>2</td><td>2</td><td>5</td></tr><tr><td>4</td><td>3</td><td>5</td><td>10</td></tr><tr><td>5</td><td>5</td><td>1</td><td>2</td></tr><tr><td>6</td><td>6</td><td>2</td><td>4</td></tr><tr><td>7</td><td>3</td><td>4</td><td>1</td></tr></table></div></div></div></details></div><p>DESC를 지우거나 ASC로 바꾸고 실행해 봐요. 차례가 거꾸로 돼요.</p><div class="scroll"><table class="wd"><tr><th class="l" scope="row">ORDER BY 키 ASC</th><td class="l"><b>오름차순</b>. 작은 것부터 큰 것으로. ASC는 안 써도 돼요.</td></tr><tr><th class="l" scope="row">ORDER BY 키 DESC</th><td class="l"><b>내림차순</b>. 큰 것부터 작은 것으로.</td></tr></table></div><div class="note">계단을 떠올려요. 오름은 올라가며 점점 커지고, 내림은 내려가며 점점 작아져요.</div></section>
+<section id="s2"><h2>2. 같으면 다음 기준으로</h2><p>반이 같은 친구끼리는 누가 먼저일까요? 쉼표로 <b>두 번째 기준</b>을 적어요.</p><div class="try" data-s="SELECT 이름, 반, 키&#10;FROM 학생&#10;ORDER BY 반 ASC, 키 DESC;"></div><div class="sp"><div class="sf"><div class="s1"><p class="sn">1 / 3</p><div class="pp"><div class="pr"><span class="bb y">1반</span><span class="bb y">1반</span><span class="bb y">1반</span><span class="bb">2반</span><span class="bb">2반</span><span class="bb g">3반</span><span class="bb g">3반</span><span class="bb g">3반</span></div></div><p>먼저 반이 작은 것부터 줄을 서요.</p></div><div class="s1"><p class="sn">2 / 3</p><div class="pp"><div class="pr"><span class="bb y">하준 145</span><span class="bb y">민지 142</span><span class="bb y">김별 135</span></div></div><p>1반끼리는 키가 큰 사람부터 다시 서요.</p></div><div class="s1"><p class="sn">3 / 3</p><div class="pp"><div class="pr"><span class="bb">도윤 151</span><span class="bb">서연 138</span></div></div><p>2반도 똑같이 키가 큰 사람부터예요.</p></div></div><div class="btns"><button class="btn b">이전</button><button class="btn">다음</button></div></div><div class="scroll"><table class="wd"><tr><th class="l" scope="row">ORDER BY 반, 키 DESC</th><td class="l">반은 작은 것부터, 반이 같으면 키가 큰 것부터. <b>DESC는 바로 앞의 키에만</b> 붙어요.</td></tr></table></div></section>
+<section id="s3"><h2>3. 쓰는 차례가 있어요</h2><p>WHERE로 거른 다음에 줄을 세워요. 그래서 ORDER BY는 <b>맨 마지막</b>에 써요.</p><pre tabindex="0"><code>SELECT 세로줄
+FROM 표
+WHERE 조건
+ORDER BY 기준;</code></pre></section>
+<section id="s4"><h2>4. 실습: 직접 써 봐요</h2><p>SQL을 쓰고 <b>실행하기</b>를 누르면 바로 채점해 줘요. 답이 여러 가지일 수 있어요. 결과가 같으면 맞아요!</p><div><details class="dbv"><summary>실습에 쓰는 표 보기 (학생, 책, 대출)</summary><div class="dbt"><div><p class="tn">&lt;학생&gt; 테이블</p><div class="scroll"><table class="tb"><tr><th>번호</th><th>이름</th><th>반</th><th>키</th><th>취미</th></tr><tr><td>1</td><td>민지</td><td>1</td><td>142</td><td>독서</td></tr><tr><td>2</td><td>서연</td><td>2</td><td>138</td><td>축구</td></tr><tr><td>3</td><td>도윤</td><td>2</td><td>151</td><td>게임</td></tr><tr><td>4</td><td>하준</td><td>1</td><td>145</td><td>NULL</td></tr><tr><td>5</td><td>지우</td><td>3</td><td>138</td><td>독서</td></tr><tr><td>6</td><td>김하늘</td><td>3</td><td>149</td><td>축구</td></tr><tr><td>7</td><td>김별</td><td>1</td><td>135</td><td>그림</td></tr><tr><td>8</td><td>유나</td><td>3</td><td>155</td><td>NULL</td></tr></table></div></div><div><p class="tn">&lt;책&gt; 테이블</p><div class="scroll"><table class="tb"><tr><th>번호</th><th>제목</th><th>종류</th><th>값</th></tr><tr><td>1</td><td>별나라 여행</td><td>동화</td><td>9000</td></tr><tr><td>2</td><td>공룡 대백과</td><td>과학</td><td>15000</td></tr><tr><td>3</td><td>김치의 비밀</td><td>요리</td><td>12000</td></tr><tr><td>4</td><td>로봇 친구</td><td>동화</td><td>11000</td></tr><tr><td>5</td><td>우주 탐험</td><td>과학</td><td>18000</td></tr><tr><td>6</td><td>수학 놀이</td><td>학습</td><td>8000</td></tr></table></div></div><div><p class="tn">&lt;대출&gt; 테이블</p><div class="scroll"><table class="tb"><tr><th>번호</th><th>학생번호</th><th>책번호</th><th>날수</th></tr><tr><td>1</td><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>1</td><td>4</td><td>7</td></tr><tr><td>3</td><td>2</td><td>2</td><td>5</td></tr><tr><td>4</td><td>3</td><td>5</td><td>10</td></tr><tr><td>5</td><td>5</td><td>1</td><td>2</td></tr><tr><td>6</td><td>6</td><td>2</td><td>4</td></tr><tr><td>7</td><td>3</td><td>4</td><td>1</td></tr></table></div></div></div></details></div><div id="ms"></div></section>
+<section id="s5"><h2>5. 낱말 카드로 외우기</h2><div id="cards"></div></section>
+<section id="s6"><h2>6. 문제로 확인해요</h2><p id="is" aria-live="polite"></p><div id="iq"></div></section>
+<section><h2>다음에 배울 것</h2><div class="nx2"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../sqlfunc/?v=d85e54a3">집계 함수: 세고 더하기 배우기</a></div></section>
+</div>
+<script>
+const PY=false,CL=false;
+const $=i=>document.getElementById(i);
+// 숫자를 읽었을 때 받침에 맞는 말을 붙여요
+const J=(v,a,b)=>v+('013678'.includes(String(v).slice(-1))?a:b),eul=v=>J(v,'을','를'),eun=v=>J(v,'은','는'),iga=v=>J(v,'이','가'),ro=v=>v+(/[036]$/.test(v)?'으로':'로');
+const cp=v=>Array.isArray(v)?v.map(cp):v&&typeof v==='object'?{...v}:v;
+// 파이썬에서는 글자에 따옴표를 붙여 숫자와 구별해요
+const val=x=>PY==='js'?(typeof x==='string'||x&&typeof x==='object'?show(x,1):x):PY&&typeof x==='string'?(x[0]==='\x01'?x.slice(1):`'${x}'`):PY&&typeof x==='boolean'?(x?'True':'False'):x;
+// 파이썬의 실수: 3도 3.0으로 보여 줘요
+// 딱 가운데(0.125)는 파이썬과 C++처럼 짝수 쪽으로 반올림해요
+const fx=(v,n)=>{const m=10**n,x=v*m*2;return Number.isInteger(x)&&x%2?((r=>r%2?r-1:r)(Math.ceil(v*m))/m).toFixed(n):v.toFixed(n)};
+const flo=v=>Number.isInteger(v)?v+'.0':String(v),F=v=>'\x01'+flo(v);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOP=CL?'#include <stdio.h>\n\n':'#include <iostream>\nusing namespace std;\n\n',inMain=c=>TOP+'int main() {\n'+c.trim().split('\n').map(x=>x&&'    '+x).join('\n')+'\n\n    return 0;\n}';
+// 입력 검사: 정수 n개, 저마다 lo부터 hi까지
+const ints=(n,lo,hi)=>t=>t.length===n&&t.every(v=>/^-?\d{1,4}$/.test(v)&&+v>=lo&&+v<=hi)?'':`${lo}부터 ${hi}까지의 정수를 ${n}개 써 주세요.`;
+const PROGS=[];
+// 프로그램을 실행하며 단계를 모아요. p.run(s, 입력)에서 s.at(코드 조각, 설명)을 부르면 한 단계가 돼요
+function trace(p,text){const L=p.code.split('\n'),st=[],lines=p.line?[[text]]:text.trim()?text.trim().split('\n').map(l=>l.trim().split(/\s+/)):[],t=lines.flat();
+ const s={frames:[{name:'main',v:{}}],out:'',rd:0,li:0,str:null,m:{},
+  // 파이썬의 input(): 한 줄을 통째로 읽어요
+  ln(){const l=lines[this.li++];this.rd+=l.length;return l},get v(){return this.frames[this.frames.length-1].v},
+  read(){return p.line?t[this.rd++]:/^-?\d+$/.test(t[this.rd])?+t[this.rd++]:t[this.rd++]},call(name,v){this.frames.push({name,v})},ret(){this.frames.pop()},
+  at(c,h,nth=0){const f=L.map((x,i)=>x.includes(c)?i:-1).filter(i=>i>=0);if(f[nth]==null)throw Error('없는 줄: '+c);
+   st.push({line:f[nth],h,rd:this.rd,out:this.out,str:this.str&&{...this.str},m:{...this.m},frames:this.frames.map(f=>({name:f.name,v:Object.fromEntries(Object.entries(f.v).map(([a,v])=>[a,cp(v)]))}))})}};
+ p.run(s,t);st.lines=lines;return st}
+function tracer(id,progs){PROGS.push(...progs);const el=$(id);let p=progs[0],text=p.inp||'',k=0,st;
+ el.innerHTML=(progs.length>1?`<div class="pk" role="group" aria-label="프로그램 고르기">${progs.map((x,i)=>`<button class="btn b" data-k="${i}">${x.name}</button>`).join('')}</div>`:'')+
+ `<div class="st" aria-live="polite"></div><div class="btns"><button class="btn pv">이전</button><button class="btn nx">다음</button><button class="btn b fs">처음부터</button></div>
+ <div class="tr"><div class="code"><h4>${PY==='js'?'자바스크립트':PY?'파이썬':CL?'C언어':'C++'} 코드</h4><pre tabindex="0"><code></code></pre><div class="btns"><button class="btn b cp">코드 복사하기</button></div></div>
+ <div><div class="bl bi"><h4>입력 데이터</h4><div class="in"></div></div><div class="bl bv"><h4>변수 상자</h4><div class="vs"></div></div><div class="bl bs"><h4></h4><div class="bx"></div></div><div class="bl"><h4>출력 화면</h4><div class="out"></div></div></div></div>
+ <form class="own"><label><span></span><textarea spellcheck="false" autocapitalize="off"></textarea></label><button class="btn">이 입력으로 보기</button></form><p class="err" role="alert"></p>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{const s=st[k],o=st[k-1];q('.st').innerHTML=`<p><b>${k+1} / ${st.length}</b></p><p>${s.h}</p>`;
+  q('.pv').disabled=q('.fs').disabled=!k;q('.nx').disabled=k===st.length-1;
+  el.querySelectorAll('.ln').forEach((x,i)=>x.classList.toggle('on',i===s.line));
+  let n=0;q('.in').innerHTML=st.lines.map(l=>`<div>${l.map(v=>{const i=n++;return `<span class="${i<s.rd?(i>=(o?o.rd:0)?'now':'rd'):''}">${esc(v)}</span>`}).join('')}</div>`).join('');
+  // p.addr가 있으면 상자의 주소를 적고, 포인터가 가리키는 상자에 테두리를 그려요
+  const A=p.addr||{},ptr=x=>Object.keys(A).find(k=>A[k]===x),aim=s.frames.flatMap(f=>Object.values(f.v)).map(ptr);
+  q('.vs').innerHTML=s.frames.map((f,i)=>{const pf=o&&o.frames[i],old=pf&&pf.name===f.name?pf.v:{},ob=v=>v&&typeof v==='object';
+   // 값이 {멤버: 값}이면 구조체 카드로 그려요
+   const p2=x=>ptr(x)?' → '+ptr(x):'',cells=(v,p,dot)=>`<div class="vb">${Object.entries(v).map(([a,x])=>`<div class="${x==null||x===''&&!PY?'no':val(p[a])!==val(x)?'now':''}${!dot&&A[a]&&aim.includes(a)?' tg':''}"><b>${x==null?'?':x===''&&!PY?'빈칸':esc(val(x))}</b><small>${dot==='['?`['${esc(a)}']`:dot+a}${p2(x)}${!dot&&A[a]?'<br>'+A[a]:''}</small></div>`).join('')||'아직 없어요.'}</div>`;
+   // 리스트는 번호가 붙은 칸으로 그려요. m은 지금 보고 있는 칸이에요
+   const list=(a,v,q0,m)=>{const kd=(p.kind||{})[a],row=(r,q,h)=>`<div class="bx">${r.map((x,i)=>`<div class="${val(q[i])!==val(x)?'now':'has'}${String(m)===h+i?' tgb':''}"><b>${esc(val(x))}</b>${kd==='집합'?'':`<small>${h?`[${h.slice(0,-1)}]`:''}[${i}]</small>`}</div>`).join('')}</div>`;
+    return `<div class="fr lst" style="margin-top:8px"><p>${a} ${kd||(PY==='js'?'배열':'리스트')}</p>${!v.length?kd==='집합'?'비어 있어요. set()':'비어 있어요. []':Array.isArray(v[0])?v.map((r,i)=>row(r,q0[i]||[],i+',')).join(''):row(v,q0,'')}</div>`};
+   const all=Object.entries(f.v),one=Object.fromEntries(all.filter(([,v])=>!ob(v))),card=all.filter(([,v])=>ob(v)),box=(card.length&&!Object.keys(one).length?'':cells(one,old,''))+card.map(([a,v])=>Array.isArray(v)?list(a,v,old[a]||[],s.m[a]):`<div class="fr top" style="margin-top:8px"><p>${a}${p.dict?' 딕셔너리':PY==='js'&&a!=='this'?' 객체':''}</p>${cells(v,old[a]||{},p.dict?'[':'.')}</div>`).join('');
+   return p.fn?`<div class="fr ${i===s.frames.length-1?'top':''}"><p>${PY&&f.name==='main'?'함수 밖':f.name+' 함수'}</p>${box}</div>`:box}).join('');
+  q('.bs').hidden=!s.str;if(s.str){q('.bs h4').textContent=`글자 칸 ${s.str.n}`;q('.bs .bx').innerHTML=[...s.str.t].map((c,i)=>`<div class="${i===s.str.i?'now':'has'}"><b>${c===' '?'빈칸':esc(c)}</b><small>[${i}]</small></div>`).join('')}
+  q('.out').textContent=s.out||' '};
+ // 파이썬은 input()마다 한 줄을 읽으니 줄을 나눈 모양도 맞아야 해요
+ const rows=t=>{if(!PY||p.line)return '';const n=x=>x.trim().split('\n').map(l=>l.trim().split(/\s+/).length).join(),w=p.rows?p.rows(t.trim().split(/\s+/)):n(p.inp);return n(t)===w?'':'줄을 나눈 모양을 확인해 주세요. '+p.ask};
+ const load=()=>{st=trace(p,text);k=0;q('pre code').innerHTML=p.code.split('\n').map(x=>`<span class="ln">${esc(x)}</span>`).join('');
+  q('.bi').hidden=q('.own').hidden=!p.inp;q('.bv').hidden=!st.some(s=>s.frames.some(f=>Object.keys(f.v).length));el.querySelectorAll('.pk button').forEach(b=>b.setAttribute('aria-pressed',progs[b.dataset.k]===p));draw()};
+ const pick=x=>{p=x;text=p.inp||'';q('.err').textContent='';q('.own textarea').value=text;q('.own span').textContent='내 입력으로 해 보기: '+(p.ask||'');load()};
+ el.querySelectorAll('.pk button').forEach(b=>b.onclick=()=>pick(progs[b.dataset.k]));
+ q('.pv').onclick=()=>{k--;draw()};q('.nx').onclick=()=>{k++;draw()};q('.fs').onclick=()=>{k=0;draw()};
+ q('.own').onsubmit=e=>{e.preventDefault();const t=q('.own textarea').value.replace(/\s+$/,''),er=p.check(p.line?[t]:t.trim()?t.trim().split(/\s+/):[])||rows(t);q('.err').textContent=er;if(er)return;text=t;load();q('.st').scrollIntoView({block:'center'})};
+ q('.cp').onclick=async()=>{const b=q('.cp'),t=p.code+'\n';let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'복사했어요!':'복사가 안 돼요. 직접 선택해 주세요';setTimeout(()=>b.textContent='코드 복사하기',2000)};
+ pick(p)}
+// 퀴즈: [질문, 코드, 보기, 정답 번호, 설명, 점검용 입력(null이면 자동 점검 안 함)]
+let QUIZ=[];
+function quiz(Q,hint){QUIZ=Q;let right=0;const done=new Set(),score=()=>$('score').innerHTML=right===Q.length?`<b>${Q.length}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${right}문제</b>를 맞혔어요.`;
+ Q.forEach(([t,c,o,r,w],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}. ${t}</b></p><pre tabindex="0"><code>${esc(c)}</code></pre><div class="btns">${o.map(x=>`<button class="btn b">${esc(x)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{if(done.has(i))return;if(j===r){b.classList.add('ok');done.add(i);right++;score();d.querySelector('.ex').innerHTML=`<b>맞았어요!</b> ${w}`}else{b.classList.add('x');d.querySelector('.ex').textContent='아쉬워요. '+hint}});$('quiz').append(d)});score()}
+const opts=(a,d)=>a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
+const SEED="CREATE TABLE 학생 (번호 INT PRIMARY KEY, 이름 VARCHAR(10), 반 INT, 키 INT, 취미 VARCHAR(10));INSERT INTO 학생 VALUES (1,'민지',1,142,'독서'),(2,'서연',2,138,'축구'),(3,'도윤',2,151,'게임'),(4,'하준',1,145,NULL),(5,'지우',3,138,'독서'),(6,'김하늘',3,149,'축구'),(7,'김별',1,135,'그림'),(8,'유나',3,155,NULL);CREATE TABLE 책 (번호 INT PRIMARY KEY, 제목 VARCHAR(20), 종류 VARCHAR(10), 값 INT);INSERT INTO 책 VALUES (1,'별나라 여행','동화',9000),(2,'공룡 대백과','과학',15000),(3,'김치의 비밀','요리',12000),(4,'로봇 친구','동화',11000),(5,'우주 탐험','과학',18000),(6,'수학 놀이','학습',8000);CREATE TABLE 대출 (번호 INT PRIMARY KEY, 학생번호 INT, 책번호 INT, 날수 INT);INSERT INTO 대출 VALUES (1,1,2,3),(2,1,4,7),(3,2,2,5),(4,3,5,10),(5,5,1,2),(6,6,2,4),(7,3,4,1);";
+// SQL 실행기: 브라우저 안에서 SQLite(sql.js)를 돌려요. 실행할 때마다 표를 처음 모습으로 새로 만들어요
+const SQLCDN='https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/';let SQLP;
+const boot=()=>SQLP=SQLP||new Promise((ok,no)=>{const s=document.createElement('script');s.src=SQLCDN+'sql-wasm.js';s.onload=()=>initSqlJs({locateFile:f=>SQLCDN+f}).then(ok,no);s.onerror=()=>no(Error('net'));document.head.append(s)}).catch(e=>{SQLP=null;throw Error('SQL 실행기를 불러오지 못했어요. 인터넷이 연결되어 있는지 보고 다시 눌러 주세요.')});
+// 따옴표와 설명(--, /* */)을 지키며 세미콜론에서 문장을 나눠요
+const parts=t=>{const o=[];let s='';for(const m of t.matchAll(/'(?:[^']|'')*'|"[^"]*"|--[^\n]*|\/\*[\s\S]*?\*\/|;|[\s\S]/g)){const x=m[0];if(x===';'){o.push(s);s=''}else s+=/^(--|\/\*)/.test(x)?' ':x}o.push(s);return o.map(x=>x.trim()).filter(Boolean)};
+const KO=[[/no such table: (?:main\.)?(.+)/,(_,a)=>`'${a}'라는 표가 없어요. 표 이름을 다시 봐요.`],[/no such column: (.+)/,(_,a)=>`'${a}'라는 세로줄이 없어요. 이름을 다시 보고, 글자 값이면 작은따옴표로 감쌌는지 봐요.`],[/near "(.+?)": syntax error/,(_,a)=>`'${a}' 근처의 모양이 이상해요. 빠진 낱말이나 쉼표, 쓰는 차례를 살펴봐요.`],[/incomplete input/,()=>'문장이 덜 끝났어요. 괄호와 따옴표를 잘 닫았는지 봐요.'],[/unrecognized token/,()=>'알 수 없는 글자가 있어요. 따옴표를 잘 닫았는지 봐요.'],
+ [/UNIQUE constraint failed: (.+)/,(_,a)=>`${a}에 같은 값이 이미 있어요. 겹치면 안 되는 약속(기본키, UNIQUE)을 어겼어요.`],[/NOT NULL constraint failed: (.+)/,(_,a)=>`${a}은(는) 비워 둘 수 없어요. NOT NULL 약속을 어겼어요.`],[/CHECK constraint failed/,()=>'정해진 조건(CHECK)에 맞지 않는 값이에요.'],[/FOREIGN KEY constraint failed/,()=>'다른 표에 짝이 없는 값이거나, 다른 표가 쓰고 있어서 지울 수 없어요(외래키).'],
+ [/no such function: (.+)/,(_,a)=>`'${a}'라는 함수가 없어요. 철자를 다시 봐요.`],[/wrong number of arguments/,()=>'함수 괄호 안에 쓴 것의 개수가 맞지 않아요.'],
+ [/misuse of aggregate/,()=>'WHERE에는 COUNT, AVG 같은 집계 함수를 바로 쓸 수 없어요. HAVING이나 서브쿼리를 써요.'],[/ambiguous column name: (.+)/,(_,a)=>`'${a}'이(가) 두 표에 모두 있어요. 표이름.${a}처럼 앞에 표 이름을 붙여요.`],[/already exists/,()=>'같은 이름이 이미 있어요. 다른 이름을 써요.'],[/SELECTs to the left and right.*same number/,()=>'위아래 SELECT의 세로줄 개수가 달라요. 개수를 똑같이 맞춰요.'],[/no transaction is active/,()=>'시작한 트랜잭션이 없어요. 먼저 BEGIN;을 써요.'],[/no such savepoint/,()=>'그런 이름의 저장 지점(SAVEPOINT)이 없어요.'],[/table (\S+) has (\d+) columns? but (\d+) values/,(_,a,b,c)=>`${a} 표의 세로줄은 ${b}개인데 값은 ${c}개를 썼어요.`],[/(\d+) values for (\d+) columns/,(_,a,b)=>`세로줄은 ${b}개인데 값은 ${a}개를 썼어요.`]];
+const say=e=>{const m=String(e.message||e);for(const[r,f]of KO){const x=m.match(r);if(x)return f(...x)}return m};
+function query(db,s){const st=db.prepare(s),R={cols:st.getColumnNames(),rows:[]};try{while(st.step())R.rows.push(st.get())}finally{st.free()}return R}
+const ID='([^\\s(),;]+)',PRIV="CREATE TABLE IF NOT EXISTS 권한 (사용자 TEXT, 표 TEXT, 할수있는일 TEXT, 나눠주기 TEXT)";
+const tidyname=s=>s.replace(/^["'`]|["'`]$/g,'');
+// 문장 하나를 실행해요. SQLite에 없는 권한, 데이터 사전, TRUNCATE는 비슷하게 흉내 내요
+function one1(db,s){let m;const has=t=>{if(!db.exec(`SELECT 1 FROM sqlite_master WHERE type IN ('table','view') AND name='${t.replace(/'/g,"''")}'`).length)throw Error('no such table: '+t)};
+ if(m=s.match(RegExp(`^(GRANT|REVOKE)\\s+(GRANT\\s+OPTION\\s+FOR\\s+)?([\\s\\S]+?)\\s+ON\\s+(?:TABLE\\s+)?${ID}\\s+(TO|FROM)\\s+${ID}([\\s\\S]*)$`,'i'))){const give=/^g/i.test(m[1]),t=tidyname(m[4]),u=tidyname(m[6]),rest=m[7].trim().toUpperCase().replace(/\s+/g,' '),P=m[3].toUpperCase().replace(/ALL PRIVILEGES|^ALL$/,'SELECT, INSERT, UPDATE, DELETE').split(',').map(x=>x.trim());
+  if(give!==(m[5].toUpperCase()==='TO'))throw Error(give?'권한을 줄 때는 TO를 써요.':'권한을 빼앗을 때는 FROM을 써요.');if(rest&&!(give?rest==='WITH GRANT OPTION':/^(CASCADE|RESTRICT)$/.test(rest)))throw Error(`near "${rest.split(' ')[0]}": syntax error`);
+  for(const p of P)if(!['SELECT','INSERT','UPDATE','DELETE','REFERENCES','ALTER','INDEX'].includes(p))throw Error(`'${p}'라는 권한은 없어요. SELECT, INSERT, UPDATE, DELETE 같은 권한을 써요.`);
+  has(t);db.run(PRIV);for(const p of P){if(!m[2])db.run('DELETE FROM 권한 WHERE 사용자=? AND 표=? AND 할수있는일=?',[u,t,p]);else db.run("UPDATE 권한 SET 나눠주기='안 돼요' WHERE 사용자=? AND 표=? AND 할수있는일=?",[u,t,p]);if(give)db.run('INSERT INTO 권한 VALUES (?,?,?,?)',[u,t,p,rest?'돼요':'안 돼요'])}
+  return{msg:give?`${u}에게 ${t} 표의 ${P.join(', ')} 권한을 줬어요.`:`${u}에게서 ${t} 표의 ${P.join(', ')} 권한을 빼앗았어요.`}}
+ if(/^(GRANT|REVOKE)\b/i.test(s))throw Error(/^G/i.test(s)?'GRANT 권한 ON 표 TO 사용자 모양으로 써요.':'REVOKE 권한 ON 표 FROM 사용자 모양으로 써요.');
+ if(m=s.match(RegExp(`^TRUNCATE\\s+(?:TABLE\\s+)?${ID}$`,'i'))){db.run('DELETE FROM '+m[1]);return{msg:`${m[1]} 표를 비웠어요. 표는 남아 있어요.`,show:m[1]}}
+ if(m=s.match(RegExp(`^(?:DESC|DESCRIBE)\\s+${ID}$`,'i'))){has(m[1]);s=`SELECT name AS 열, type AS 자료형, CASE pk WHEN 0 THEN '' ELSE 'PRI' END AS 기본키 FROM pragma_table_info('${m[1]}')`}
+ if(/^ALTER\s+TABLE[\s\S]+\b(MODIFY|ALTER\s+COLUMN)\b/i.test(s))throw Error('자료형 바꾸기(MODIFY, ALTER COLUMN)는 이 연습장(SQLite)에서 할 수 없어요. 오라클과 MySQL에서는 MODIFY를 써요.');
+ if(/[<>=]\s*(ALL|ANY|SOME)\s*\(/i.test(s))throw Error('ALL과 ANY는 이 연습장(SQLite)에서 쓸 수 없어요. > ALL은 MAX로, > ANY는 MIN으로 바꿔서 연습해요.');
+ if(/^DROP\s+(TABLE|VIEW)/i.test(s))s=s.replace(/\s+(CASCADE|RESTRICT)(\s+CONSTRAINTS)?$/i,'');
+ s=s.replace(/^START\s+TRANSACTION$/i,'BEGIN').replace(/^(ALTER\s+TABLE\s+\S+\s+ADD)\s*\(([\s\S]+)\)$/i,'$1 $2').replace(/^CREATE\s+OR\s+REPLACE\s+VIEW/i,'CREATE VIEW');
+ if(/\b권한\b|(^|[^가-힣])권한([^가-힣]|$)/.test(s))db.run(PRIV);
+ if(/INFORMATION_SCHEMA\s*\./i.test(s)){try{db.run("ATTACH ':memory:' AS INFORMATION_SCHEMA")}catch(e){}
+  db.run("DROP TABLE IF EXISTS INFORMATION_SCHEMA.TABLES;DROP TABLE IF EXISTS INFORMATION_SCHEMA.COLUMNS;CREATE TABLE INFORMATION_SCHEMA.TABLES AS SELECT name AS TABLE_NAME, CASE type WHEN 'view' THEN 'VIEW' ELSE 'BASE TABLE' END AS TABLE_TYPE FROM main.sqlite_master WHERE type IN ('table','view') AND name<>'권한';CREATE TABLE INFORMATION_SCHEMA.COLUMNS AS SELECT m.name AS TABLE_NAME, p.name AS COLUMN_NAME, p.type AS DATA_TYPE FROM main.sqlite_master m JOIN pragma_table_info(m.name) p WHERE m.type IN ('table','view') AND m.name<>'권한'")}
+ const R=query(db,s);if(R.cols.length)return R;const n=db.getRowsModified();
+ if(m=s.match(RegExp(`^INSERT\\s+INTO\\s+${ID}`,'i')))return{msg:`${m[1]} 표에 ${n}줄을 넣었어요.`,show:m[1]};
+ if(m=s.match(RegExp(`^UPDATE\\s+${ID}`,'i')))return{msg:`${m[1]} 표에서 ${n}줄을 고쳤어요.`,show:m[1]};
+ if(m=s.match(RegExp(`^DELETE\\s+FROM\\s+${ID}`,'i')))return{msg:`${m[1]} 표에서 ${n}줄을 지웠어요.`,show:m[1]};
+ if(m=s.match(RegExp(`^CREATE\\s+(?:UNIQUE\\s+)?(TABLE|VIEW|INDEX)\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?${ID}`,'i')))return{msg:`${m[2]} ${{TABLE:'표를',VIEW:'뷰를',INDEX:'인덱스를'}[m[1].toUpperCase()]} 만들었어요.`,show:/index/i.test(m[1])?'':m[2]};
+ if(m=s.match(RegExp(`^ALTER\\s+TABLE\\s+${ID}(?:\\s+RENAME\\s+TO\\s+${ID})?`,'i')))return{msg:`${m[1]} 표의 모양을 고쳤어요.`,show:m[2]||m[1]};
+ if(m=s.match(/^DROP\s+(TABLE|VIEW|INDEX)/i))return{msg:{TABLE:'표를 통째로 없앴어요.',VIEW:'뷰를 없앴어요. 진짜 표는 그대로예요.',INDEX:'인덱스를 없앴어요.'}[m[1].toUpperCase()]};
+ if(/^BEGIN/i.test(s))return{msg:'트랜잭션을 시작했어요.'};if(/^COMMIT/i.test(s))return{msg:'완전히 저장했어요.'};if(/^ROLLBACK\s+TO/i.test(s))return{msg:'저장 지점까지 되돌렸어요.'};if(/^ROLLBACK/i.test(s))return{msg:'처음으로 되돌렸어요.'};if(/^SAVEPOINT/i.test(s))return{msg:'저장 지점을 만들었어요.'};
+ return{msg:'실행했어요.'}}
+// 글 전체를 새 창고에서 실행해요. check가 있으면 끝난 뒤에 그 SELECT의 결과도 가져와요
+async function runsql(text,check){const S=await boot(),db=new S.Database(),out=[];let err='',got=null;try{db.run('PRAGMA foreign_keys=ON;'+SEED);const L=parts(text);if(!L.length)throw Error('SQL을 먼저 써 봐요.');
+  for(const s of L){const r=one1(db,s);if(r.show&&!L.slice(L.indexOf(s)+1).some(x=>/^(SELECT|INSERT|UPDATE|DELETE|ROLLBACK|COMMIT|SAVEPOINT|DROP)/i.test(x)))try{r.after=query(db,'SELECT * FROM '+r.show)}catch(e){}out.push(r)}
+  if(check)got=query(db,/권한/.test(check)?(db.run(PRIV),check):check);else got=out.filter(r=>r.cols).pop()||null}catch(e){err=say(e)}finally{db.close()}return{out,err,got}}
+const hx=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const tbl=R=>`<div class="scroll"><table class="tb"><tr>${R.cols.map(c=>`<th>${hx(c)}</th>`).join('')}</tr>${R.rows.slice(0,100).map(r=>`<tr>${r.map(v=>`<td>${v===null?'<span class="nul">NULL</span>':hx(typeof v==='number'&&!Number.isInteger(v)?Math.round(v*1e4)/1e4:v)}</td>`).join('')}</tr>`).join('')}</table></div><p class="cnt">${R.rows.length?R.rows.length+'줄':'조건에 맞는 줄이 없어요. (0줄)'}</p>`;
+const view=r=>r.out.map(x=>x.cols?tbl(x):`<p class="sm">${hx(x.msg)}</p>${x.after?tbl(x.after):''}`).join('')+(r.err?`<p class="er"><b>오류가 났어요.</b> ${hx(r.err)}</p>`:'');
+// 실행 칸 하나를 만들어요. after는 실행이 끝난 뒤에 할 일(채점)
+function pad(e,start,label,after){e.innerHTML=`<label class="sql"><span>${label}</span><textarea spellcheck="false" autocapitalize="off" autocomplete="off" rows="${Math.max(3,start.split('\n').length+1)}"></textarea></label><div class="btns"><button type="button" class="btn go">▶ 실행하기</button><button type="button" class="btn b rs">처음 글로</button></div><div class="ou" aria-live="polite"></div>`;
+ const t=e.querySelector('textarea'),g=e.querySelector('.go'),o=e.querySelector('.ou');t.value=start;e.querySelector('.rs').onclick=()=>{t.value=start;o.innerHTML='';t.focus()};
+ g.onclick=async()=>{g.disabled=true;o.innerHTML=SQLP?'':'<p class="sm">데이터베이스를 준비하고 있어요…</p>';try{const r=await runsql(t.value,after&&after.check);o.innerHTML=view(r);if(after)await after.done(r,t.value,o)}catch(x){o.innerHTML=`<p class="er">${hx(x.message)}</p>`}g.disabled=false};
+ t.onkeydown=v=>{if((v.ctrlKey||v.metaKey)&&v.key==='Enter'){v.preventDefault();g.click()}};return t}
+document.querySelectorAll('.try').forEach(e=>pad(e,e.dataset.s,'직접 고쳐 보고 실행해요'));
+const flat=(R,sorted)=>{const L=R.rows.map(r=>JSON.stringify(r.map(v=>typeof v==='number'?Math.round(v*1e6)/1e6:v)));return JSON.stringify(sorted?L:L.sort())};
+// 채점: 정답을 실행한 결과와 견줘요. 정답에 ORDER BY가 있으면 차례도 봐요. ''는 맞음, 아니면 알려 줄 말
+async function judge(m,r,text){if(r.err)return'오류를 고치고 다시 실행해 봐요.';const w=await runsql(m.a[0],m.c);if(w.err)return'정답 오류: '+w.err;if(!r.got)return'SELECT로 결과를 보여 줘야 해요.';
+ if(r.got.cols.length!==w.got.cols.length)return`세로줄이 ${w.got.cols.length}개 나와야 하는데 ${r.got.cols.length}개가 나왔어요.`;if(r.got.rows.length!==w.got.rows.length)return m.c?'표의 모습이 아직 달라요. 문제를 다시 읽어 봐요.':`${w.got.rows.length}줄이 나와야 하는데 ${r.got.rows.length}줄이 나왔어요.`;
+ if(flat(r.got)!==flat(w.got))return'줄 수는 맞지만 내용이 달라요. 문제를 다시 읽어 봐요.';if(!m.c&&/ORDER BY/i.test(m.a[0])&&flat(r.got,1)!==flat(w.got,1))return'내용은 맞지만 차례가 달라요. ORDER BY를 살펴봐요.';
+ const u=parts(text).join(' ; ').replace(/'(?:[^']|'')*'/g,"''").replace(/\s+/g,' ').toUpperCase(),no=m.need.filter(x=>!u.includes(x));return no.length?`결과는 맞아요! 이번에는 ${no.join(', ')}을(를) 써서 풀어 봐요.`:''}
+function missions(M){const e=document.getElementById('ms'),K='sql-'+location.pathname.split('/').filter(Boolean).pop();let W={};try{W=JSON.parse(localStorage.getItem(K))||{}}catch(x){}
+ e.innerHTML=`<p class="mc" aria-live="polite"></p>`+M.map((m,i)=>`<div class="mi"><h3>미션 ${i+1} <span class="dn"></span></h3><p>${m.q}</p><div class="pd"></div><div class="btns"><button type="button" class="btn b hb">힌트 보기</button><button type="button" class="btn b ab">정답 보기</button></div><p class="ht" hidden></p></div>`).join('');
+ const tell=()=>{const n=M.filter((_,i)=>W[i]).length;e.querySelector('.mc').innerHTML=n===M.length?`<b>미션 ${n}개를 모두 해냈어요! 정말 멋져요!</b>`:`미션 ${M.length}개 중 <b>${n}개</b>를 해냈어요.`;e.querySelectorAll('.dn').forEach((d,i)=>d.textContent=W[i]?'해냈어요!':'')};
+ e.querySelectorAll('.mi').forEach((d,i)=>{const m=M[i],h=d.querySelector('.ht');pad(d.querySelector('.pd'),'','SQL을 써 봐요',{check:m.c,done:async(r,t,o)=>{const x=await judge(m,r,t);o.insertAdjacentHTML('afterbegin',x?`<p class="vd no">${hx(x)}</p>`:'<p class="vd"><b>맞았어요!</b> 참 잘했어요.</p>');if(!x){W[i]=1;try{localStorage.setItem(K,JSON.stringify(W))}catch(y){}tell()}}});
+  d.querySelector('.hb').onclick=()=>{h.hidden=false;h.textContent='힌트: '+m.h};d.querySelector('.ab').onclick=()=>{h.hidden=false;h.innerHTML='정답: '+m.a.map(a=>`<code>${hx(a)}</code>`).join('<br>또는 ')}});tell()}
+missions([{"q":"책의 제목과 값을 <b>싼 것부터<\/b> 보여 주세요.","need":["ORDER BY"],"a":["SELECT 제목, 값 FROM 책 ORDER BY 값;"],"h":"작은 것부터는 ASC예요. 안 써도 돼요."},{"q":"<b>3반<\/b> 학생의 이름과 키를 <b>키가 큰 사람부터<\/b> 보여 주세요.","need":["ORDER BY"],"a":["SELECT 이름, 키 FROM 학생 WHERE 반 = 3 ORDER BY 키 DESC;"],"h":"WHERE를 먼저, ORDER BY를 나중에 써요."},{"q":"책의 종류, 제목, 값을 <b>종류의 가나다 순서<\/b>로, 종류가 같으면 <b>비싼 것부터<\/b> 보여 주세요.","need":["ORDER BY"],"a":["SELECT 종류, 제목, 값 FROM 책 ORDER BY 종류, 값 DESC;"],"h":"ORDER BY 종류, 값 DESC처럼 기준 두 개를 쉼표로 이어요."}]);
+// 한 걸음씩 보기: 모든 걸음을 같은 자리에 겹쳐 두고 하나만 보여 줘요
+document.querySelectorAll('.sp').forEach(e=>{const S=[...e.querySelectorAll('.s1')],[p,n]=e.querySelectorAll('button');let k=0;
+ const draw=()=>{S.forEach((x,i)=>x.classList.toggle('on',i===k));p.disabled=!k;n.textContent=k===S.length-1?'처음부터':'다음'};
+ p.onclick=()=>{k--;draw()};n.onclick=()=>{k=(k+1)%S.length;draw()};e.querySelector('.sf').setAttribute('aria-live','polite');draw()});
+// 문제 하나. done(맞았는지)은 답을 고를 때마다 불러요
+const esq=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function one(q,no,done){const d=document.createElement('div');d.className='iq';d.innerHTML=`<p class="qt">${no}. ${q.q}</p>${q.b}<div class="op">${q.o.map((x,i)=>`<button type="button"><i>${i+1}</i><span>${esq(x)}</span></button>`).join('')}</div><p class="why" aria-live="polite"></p>`;
+ const B=[...d.querySelectorAll('.op button')],w=d.querySelector('.why');
+ B.forEach((b,i)=>b.onclick=()=>{const ok=i===q.a;b.classList.add(ok?'ok':'x');b.disabled=true;w.className=ok?'why':'why no';w.innerHTML=ok?`<b>맞았어요!</b> ${q.w}`:'<b>아쉬워요.</b> 다시 생각하고 다른 것을 골라 보세요.';if(ok)B.forEach(x=>x.disabled=true);done(ok)});return d}
+// 낱말 카드: "다시 볼래요"를 누른 낱말은 뒤에서 또 나와요
+function cards(W){const e=document.getElementById('cards');let L,open,know;
+ const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ const draw=()=>{if(!L.length){e.innerHTML=`<div class="wc" role="status"><b class="w">낱말 ${W.length}개를 모두 외웠어요!</b><p>정말 대단해요.</p></div><div class="btns"><button class="btn">처음부터 다시</button></div>`;e.querySelector('button').onclick=start;return}
+  const [w,m]=L[0];e.innerHTML=`<p><b>${W.length}개 중 ${know}개</b>를 외웠어요.</p><div class="wc" aria-live="polite"><b class="w">${w}</b><p>${open?m:'무슨 뜻일까요? 먼저 말해 보세요.'}</p></div><div class="btns">${open?'<button class="btn">알아요</button><button class="btn b">다시 볼래요</button>':'<button class="btn">뜻 보기</button>'}</div>`;
+  const B=e.querySelectorAll('button');if(!open)B[0].onclick=()=>{open=true;draw();e.querySelector('button').focus({preventScroll:true})};else{B[0].onclick=()=>{L.shift();know++;next()};B[1].onclick=()=>{L.push(L.shift());next()}}};
+ const next=()=>{open=false;draw();e.querySelector('button').focus({preventScroll:true})},start=()=>{L=mix([...W]);know=0;open=false;draw()};start()}
+function lessonquiz(Q){const e=document.getElementById('iq'),s=document.getElementById('is');let n=0;const say=()=>s.innerHTML=n===Q.length?`<b>${n}문제를 모두 맞혔어요! 정말 잘했어요.</b>`:`${Q.length}문제 중 <b>${n}문제</b>를 맞혔어요.`;Q.forEach((q,i)=>e.append(one(q,i+1,ok=>{if(ok){n++;say()}})));say()}
+cards([["ORDER BY 키 ASC","<b>오름차순<\/b>. 작은 것부터 큰 것으로. ASC는 안 써도 돼요."],["ORDER BY 키 DESC","<b>내림차순<\/b>. 큰 것부터 작은 것으로."],["ORDER BY 반, 키 DESC","반은 작은 것부터, 반이 같으면 키가 큰 것부터. <b>DESC는 바로 앞의 키에만<\/b> 붙어요."]]);lessonquiz([{"q":"점수가 높은 사람부터 보려면 무엇을 쓸까요?","b":"","o":["ORDER BY 점수 DESC","ORDER BY 점수","ORDER BY 점수 ASC","WHERE 점수 DESC"],"a":0,"w":"큰 것부터는 내림차순 DESC예요.","u":0},{"q":"ASC도 DESC도 쓰지 않으면 어떤 차례가 될까요?","b":"","o":["내림차순","오름차순","넣은 차례","오류"],"a":1,"w":"아무것도 안 쓰면 ASC, 작은 것부터예요.","u":0},{"q":"WHERE와 ORDER BY 가운데 뒤에 쓰는 것은 무엇일까요?","b":"","o":["함께 쓸 수 없다","ORDER BY","아무 데나 써도 된다","WHERE"],"a":1,"w":"먼저 거르고 나중에 줄을 세워요.","u":0},{"q":"ORDER BY 반, 키 DESC에서 반이 같은 학생들은 어떤 차례로 나올까요?","b":"","o":["키가 작은 사람부터","이름 순서","키가 큰 사람부터","반이 큰 순서"],"a":2,"w":"반이 같으면 두 번째 기준인 키 DESC로 줄을 서요.","u":0}]);
+</script></body></html>
