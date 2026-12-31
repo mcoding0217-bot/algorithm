@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정보올림피아드 2차 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="정보올림피아드 2차 대회처럼 푸는 모의고사 5회를 그림과 확인문제로 차근차근 배워요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.cards li{margin:0}.cards a{display:block;height:100%;background:#fff;border-radius:18px;padding:16px 20px;color:var(--ink);text-decoration:none}
+.cards a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.cards .ck{background:#fff0b3}
+.cards h2{font-size:23px;margin:0 0 2px}.cards p{margin:0;font-size:16px;line-height:1.55;color:var(--sub)}.cards .ck p{color:#4d4a2c}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=ecd83741">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=ecd83741">C언어</a><a href="../cpp/?v=ecd83741">C++언어</a><a href="../python/?v=ecd83741">파이썬</a><a href="../pgzero/?v=ecd83741">파이게임 제로</a><a href="../javascript/?v=ecd83741">자바스크립트</a><a href="../jsgame/?v=ecd83741">자바스크립트 게임</a><a href="../data/?v=ecd83741">자료구조</a><a href="../stl/?v=ecd83741">STL</a><a href="../method/?v=ecd83741">알고리즘</a><a href="../contest/?v=ecd83741">대회준비반</a><a href="../math/?v=ecd83741">이산수학</a><a href="../think/?v=ecd83741">컴퓨터 사고력</a><a href="../koi/?v=ecd83741">정보올림피아드 1차</a><a href="../koi2/?v=ecd83741" aria-current="true">정보올림피아드 2차</a><a href="../cospro3/?v=ecd83741">COS Pro 3급(C++)</a><a href="../cospro/?v=ecd83741">COS Pro 2급(C++)</a><a href="../cospro3py/?v=ecd83741">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=ecd83741">COS Pro 2급(파이썬)</a><a href="../ip/?v=ecd83741">정보처리기능사(필기)</a><a href="../algo/?v=ecd83741">대회문제(KOI)</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">정보올림피아드 2차</h1>
+<p style="margin-top:12px">2차 대회는 <b>코딩 문제만 4개</b> 나와요. 1차보다 오래 생각해야 하지만, <b>부분문제</b>마다 점수가 있어서 조금씩 점수를 모을 수 있어요. 1차 모의고사의 2교시를 먼저 풀어 보고 오면 좋아요.</p>
+<ul class="cards"><li><a href="../koisecond1/?v=ecd83741"><h2>모의고사 1회</h2><p>복도 전등 끄기, 꽃밭에 물 주기, 열쇠와 문, 반값 쿠폰 한 장 · 270분 · 400점</p></a></li><li><a href="../koisecond2/?v=ecd83741"><h2>모의고사 2회</h2><p>숫자 띠 접기, 춤 짝꿍 정하기, 소문이 퍼지는 날, 공연장 빌려주기 · 270분 · 400점</p></a></li><li><a href="../koisecond3/?v=ecd83741"><h2>모의고사 3회</h2><p>띄어 앉기, 블록 세 개 뿅, 얼음판 미끄러지기, 비밀 번호 띠 자르기 · 270분 · 400점</p></a></li><li><a href="../koisecond4/?v=ecd83741"><h2>모의고사 4회</h2><p>사탕 똑같이 나누기, 수영장 튜브, 김밥 잔치 준비, 수레 끌고 언덕 넘기 · 270분 · 400점</p></a></li><li><a href="../koisecond5/?v=ecd83741"><h2>모의고사 5회</h2><p>세 모둠 구슬, 붕어빵 기계, 도서관에서 가장 먼 집, 양 끝 카드 가져가기 · 270분 · 400점</p></a></li></ul>
+<section style="margin-top:22px"><h2>2차 대회는 이렇게 나와요</h2>
+<div class="scroll"><table class="tb"><tr><th></th><th>2차 대회</th></tr>
+<tr><td>무엇을</td><td>프로그램을 쓰는 실기 문제만 나와요</td></tr>
+<tr><td>문항</td><td>4문제</td></tr><tr><td>시간</td><td>13시 30분부터 18시까지, 270분</td></tr>
+<tr><td>언어</td><td>C11, C++20, PyPy3, Java 17</td></tr>
+<tr><td>제출</td><td>문제마다 10초에 한 번, 100번까지. 결과를 바로 볼 수 있어요</td></tr>
+<tr><td>점수</td><td>부분문제마다 받아요. 여러 번 낸 답 가운데 가장 높은 점수가 남아요</td></tr></table></div>
+<p>2026년 2차 대회 응시자 안내사항의 내용이에요. 해마다 바뀔 수 있으니 대회 전에 공식 안내를 꼭 확인해요. 모든 문제를 풀 수 있다고 약속하는 언어는 <b>C++뿐</b>이에요.</p>
+<h2 style="margin-top:22px">모의고사 푸는 방법</h2>
+<ul><li>모의고사는 <b>4문제, 270분, 400점</b>이에요. 문제마다 100점으로 정했어요. 시간이 길면 <b>잠깐 멈추기</b>를 눌러 나누어 풀어도 돼요.</li>
+<li>뒤로 갈수록 어려워요. 네 문제를 <b>모두 먼저 읽고</b>, 풀 수 있는 부분문제부터 점수를 모아요.</li>
+<li>제약 조건의 N을 꼭 봐요. N이 5000이나 10000이면 정렬이나 큐처럼 빠른 방법이 필요할 때가 많아요.</li>
+<li>시험을 끝내면 문제마다 푸는 생각과 C++, 파이썬 정답 코드를 볼 수 있어요.</li>
+<li>답과 결과표는 창을 닫으면 지워져요. 남겨 두려면 <b>결과표 저장하기</b>를 눌러요.</li></ul>
+<h2 style="margin-top:22px">미리 배우면 좋아요</h2>
+<p><a href="../greedy/?v=ecd83741">그리디</a>, <a href="../stlsort/?v=ecd83741">정렬</a>, <a href="../twoptr/?v=ecd83741">투 포인터</a>, <a href="../stack/?v=ecd83741">스택</a>, <a href="../queue/?v=ecd83741">큐</a>, <a href="../flood/?v=ecd83741">지도 탐색</a>, <a href="../topo/?v=ecd83741">위상 정렬</a>, <a href="../param/?v=ecd83741">답을 정해 보는 이분 탐색</a>, <a href="../dp/?v=ecd83741">동적 계획법</a>, <a href="../rangedp/?v=ecd83741">구간 동적 계획법</a>이 나와요.</p>
+<p>기출문제의 유형과 난이도를 참고해 모두 새로 만든 문제예요. 실제 대회의 문제나 채점 기준과는 다를 수 있어요. 진짜 기출문제는 <a href="../algo/?v=ecd83741">대회문제(KOI)</a>에서 풀이와 함께 볼 수 있어요.</p></section>
+</div></body></html>

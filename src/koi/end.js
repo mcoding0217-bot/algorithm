@@ -1,5 +1,5 @@
-// 결과표: 1교시와 2교시가 함께 쓴다. 끝낸 순간의 점수를 END에 담아 둔다
-const FULL=Q.reduce((a,q)=>a+q.p,0),NAME='정보올림피아드 1차 {{TITLE}}',clock=()=>{let t=null;try{t=JSON.parse(sessionStorage.getItem(KEY+'-timer'))}catch(e){}return t},span=ms=>ms===null?'재지 않음':ms>=6e4?`${ms/6e4|0}분 ${(ms/1000|0)%60}초`:`${ms/1000|0}초`;
+// 결과표: 1차의 두 교시와 2차가 함께 쓴다. 끝낸 순간의 점수를 END에 담아 둔다
+const FULL=Q.reduce((a,q)=>a+q.p,0),NAME='정보올림피아드 {{ROUND}} {{TITLE}}',clock=()=>{let t=null;try{t=JSON.parse(sessionStorage.getItem(KEY+'-timer'))}catch(e){}return t},span=ms=>ms===null?'재지 않음':ms>=6e4?`${ms/6e4|0}분 ${(ms/1000|0)%60}초`:`${ms/1000|0}초`;
 const sums=()=>{const t=END.r.reduce((a,r)=>a+r[1],0);return{t,by:GROUPS().map(g=>({n:g.n,all:g.L.reduce((a,i)=>a+Q[i].p,0),ok:g.L.reduce((a,i)=>a+END.r[i][1],0)})),tip:t===FULL?'만점이에요! 정말 대단해요!':TIP}};
 function result(){$('res').hidden=!END;document.body.classList.toggle('done',!!END);$('fin').textContent=$('fin2').textContent=END?'결과표 보기':'시험 끝내기';if(!END)return;const s=sums();$('rs1').textContent=`${s.t}점`;$('rs3').textContent=`${FULL}점 만점 · 걸린 시간 ${span(END.t)} · ${END.d}`;$('rs4').textContent=s.tip;
  $('rk').innerHTML=s.by.map(b=>`<li><b>${b.n}</b><span>${b.all}점 중 ${b.ok}점</span><i><u style="width:${b.ok/b.all*100}%"></u></i></li>`).join('');
