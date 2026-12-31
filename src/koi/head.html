@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정보올림피아드 1차 {{TITLE}} - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="{{DESC}}">
+{{FONT}}<style>{{CSS}}
+{{THINK}}
+{{COS}}
+{{KOI}}
+</style></head><body><div class="wrap">
+<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>
+{{MENU}}
+<h1 style="font-size:clamp(30px,6vw,48px)">정보올림피아드 1차 {{TITLE}}</h1>
+<p style="margin:12px 0 18px">{{INTRO}}</p>{{TIMER}}
+<section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
+<div class="key" id="ky"></div>
+<div class="btns" style="margin-bottom:0"><button class="btn" id="fin">시험 끝내기</button><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
+<section id="res" hidden><h2 id="rh" tabindex="-1">{{TITLE}} 결과표</h2><div class="rs"><div><b>총점</b><div id="rs1"></div><p id="rs3"></p></div><ul id="rk" aria-label="나누어 본 결과"></ul></div>
+<p id="rs4"></p><table class="rtb"><thead><tr><th>번호</th><th>문제</th><th>결과</th><th>점수</th></tr></thead><tbody id="rt1"></tbody></table>
+<div class="sv"><label>이름<input id="who" maxlength="20" autocomplete="off"></label><button class="btn" id="sv">결과표 저장하기</button></div><p id="sm" role="status"></p>
+<p style="margin:12px 0 0;color:var(--sub)">문제 이름을 누르면 그 문제의 정답과 풀이를 볼 수 있어요. 이름은 저장하는 그림에만 들어가요.</p></section>
+{{BODY}}
+<section><h2>다음에 할 것</h2><div class="btns" style="margin:0">{{NEXT}}</div></section>
+</div>
+<script>
+{{SCRIPT}}{{TIMERJS}}
+{{END}}
+</script></body></html>

@@ -1,0 +1,8 @@
+// 검산: 보기·단답은 c()로 다시 계산해 r과 견주고, 조작 문제는 될 수 있는 답을 모두 해 보아 가장 좋은 값과 정답 모습을 구한다
+const solve=q=>{let best=null,sol=null,ways=0;const see=(v,r)=>{if(!r.ok)return;if(best===null||q.goal&&(q.goal==='max'?r.v>best:r.v<best)){best=r.v;sol=v;ways=1}else if(r.v===best)ways++};let space=0;
+ if(q.g==='act'){const key=s=>JSON.stringify(s),seen=new Set([key(q.s0)]);let F=[[q.s0,[]]],n=0;while(F.length){for(const [s,p] of F){space++;see(p,q.val(s,p.length))}if(best!==null&&!q.all)break;n++;const N=[];for(const [s,p] of F){const M=q.moves||(q.btn?q.btn(s).map(x=>x[0]):[...q.draw(s).matchAll(/data-a="([^"]+)"/g)].map(x=>x[1]));for(const a of M){const t=q.do(s,String(a));if(!t&&t!==0)continue;const k=key(t);if(!seen.has(k)){seen.add(k);N.push([t,[...p,String(a)]])}}}F=N}}
+ else if(q.g==='place'){const n=q.pos.length;for(const p of comb(q.cards.map((_,i)=>i),n).flatMap(perms)){space++;see(p,W.place.val(q,p))}}
+ else if(q.cand)for(const v of q.cand()){space++;see(v,q.val(v))}
+ else{const z=W.cyc.init(q),K=(q.st||[0,0]).length,I=z.map((_,i)=>i).filter(i=>!(q.fix||[]).includes(i)),T=K**I.length;for(let m=0;m<T;m++){let x=m;const v=[...z];for(const i of I){v[i]=x%K;x=x/K|0}space++;see(v,q.val(v))}}
+ return{best,sol,ways,space}};
+const report=Q.map((q,i)=>{const o={i:i+1,n:q.n,p:q.p};if(q.g){try{Object.assign(o,solve(q))}catch(e){o.err=String(e.stack)}if(o.sol===null)o.err='답이 없음'}else{let v;try{v=q.c(q.x)}catch(e){v=e}if(String(v)!==String(q.r))o.err=`계산 ${v} / 적은 답 ${q.r}`;if(q.x){o.pos=q.x.indexOf(q.r)+1;if(!o.pos||q.x.length!==5||new Set(q.x).size!==5)o.err='보기'}}if(!'NCAD'.includes(q.t)||!q.w||!q.a)o.err='빠짐';return o});

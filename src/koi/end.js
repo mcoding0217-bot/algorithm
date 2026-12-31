@@ -1,0 +1,26 @@
+// 결과표: 1교시와 2교시가 함께 쓴다. 끝낸 순간의 점수를 END에 담아 둔다
+const FULL=Q.reduce((a,q)=>a+q.p,0),NAME='정보올림피아드 1차 {{TITLE}}',clock=()=>{let t=null;try{t=JSON.parse(sessionStorage.getItem(KEY+'-timer'))}catch(e){}return t},span=ms=>ms===null?'재지 않음':ms>=6e4?`${ms/6e4|0}분 ${(ms/1000|0)%60}초`:`${ms/1000|0}초`;
+const sums=()=>{const t=END.r.reduce((a,r)=>a+r[1],0);return{t,by:GROUPS().map(g=>({n:g.n,all:g.L.reduce((a,i)=>a+Q[i].p,0),ok:g.L.reduce((a,i)=>a+END.r[i][1],0)})),tip:t===FULL?'만점이에요! 정말 대단해요!':TIP}};
+function result(){$('res').hidden=!END;document.body.classList.toggle('done',!!END);$('fin').textContent=$('fin2').textContent=END?'결과표 보기':'시험 끝내기';if(!END)return;const s=sums();$('rs1').textContent=`${s.t}점`;$('rs3').textContent=`${FULL}점 만점 · 걸린 시간 ${span(END.t)} · ${END.d}`;$('rs4').textContent=s.tip;
+ $('rk').innerHTML=s.by.map(b=>`<li><b>${b.n}</b><span>${b.all}점 중 ${b.ok}점</span><i><u style="width:${b.ok/b.all*100}%"></u></i></li>`).join('');
+ $('rt1').innerHTML=END.r.map(([c,g],i)=>`<tr><td>${i+1}</td><td><button type="button" data-i="${i}">${Q[i].n}</button><small>${kind(Q[i])}</small></td><td><span class="mk ${c}">${MARK[c]}</span></td><td>${g} / ${Q[i].p}</td></tr>`).join('')}
+const see=()=>{$('res').scrollIntoView({block:'start'});$('rh').focus({preventScroll:true})};
+function finish(){if(END)return;let c=clock();if(c&&c.st==='run'&&c.end>Date.now()){$('tg1').click();c=clock()}const ms=!c||c.st==='ready'?null:c.st==='over'||c.st==='run'?LIMIT:LIMIT-c.left,d=new Date();
+ END={r:[],t:ms,d:`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`};judge();END.r=Q.map((_,i)=>[cls(i),got(i)]);try{sessionStorage.setItem(KEY+'-end',JSON.stringify(END))}catch(e){}show(k);result();see()}
+$('fin').onclick=$('fin2').onclick=()=>{if(END)return see();const n=Q.filter((_,i)=>!S[i]).length;if(confirm(n?`아직 풀지 않은 문제가 ${n}개 있어요. 시험을 끝낼까요? 끝내면 답을 고칠 수 없어요.`:'시험을 끝내고 결과를 볼까요? 끝내면 답을 고칠 수 없어요.'))finish()};
+$('rt1').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)};
+new MutationObserver(()=>{if($('tm').className==='fin'&&!END&&T0())finish()}).observe($('tm'),{attributes:true,attributeFilter:['class']});
+function T0(){const c=clock();return c&&c.st==='over'}
+const who=$('who');try{who.value=sessionStorage.getItem('cos-name')||''}catch(e){}who.oninput=()=>{try{sessionStorage.setItem('cos-name',who.value)}catch(e){}};
+async function paper(){try{const all=$('res').textContent+who.value+NAME+'명문코딩컴퓨터학원 알고리즘 교실 결과표 이름: 총점 만점 걸린 시간 재지 않음 번호 문제 결과 점수 0123456789/';await Promise.all([document.fonts.load('40px Jua',all),document.fonts.load('26px "Gowun Dodum"',all)])}catch(e){}
+ const n=Q.length,H=580+n*54+150,c=document.createElement('canvas'),g=c.getContext('2d'),s=sums(),J='Jua,"Malgun Gothic",sans-serif',D='"Gowun Dodum","Malgun Gothic",sans-serif';c.width=1200;c.height=H;
+ const box=(x,y,w,h,f,r=26)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()},put=(t,x,y,z,f=J,col='#1c2b3a',al='left',max)=>{g.font=`${z}px ${f}`;while(max&&z>16&&g.measureText(t).width>max)g.font=`${--z}px ${f}`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)};
+ box(0,0,1200,H,'#eaf7ff',0);put('명문코딩컴퓨터학원 알고리즘 교실',60,62,28);put(`${NAME} 결과표`,60,130,50,J,'#1c2b3a','left',1080);const nm=who.value.trim();put(nm?`이름: ${nm}`:'이름:',60,206,32,D,'#1c2b3a','left',620);if(!nm){g.fillStyle='#8aa0ae';g.fillRect(150,226,330,2)}put(END.d,1140,206,28,D,'#4a6072','right');
+ box(60,250,460,250,'#fff');put('총점',100,300,32,J,'#4a6072');put(`${s.t}점`,290,362,96,J,'#1668c7','center');put(`${FULL}점 만점 · 걸린 시간 ${span(END.t)}`,290,456,26,D,'#4a6072','center',420);
+ box(540,250,600,250,'#fff');const u=210/s.by.length;s.by.forEach((b,i)=>{const y=280+i*u;put(b.n,570,y,25);put(`${b.all}점 중 ${b.ok}점`,1110,y,24,D,'#4a6072','right');box(570,y+17,540,12,'#e3edf3',6);if(b.ok)box(570,y+17,540*b.ok/b.all,12,'#1668c7',6)});
+ box(60,520,1080,n*54+60,'#fff');[['번호',115,'center'],['문제',170,'left'],['결과',850,'center'],['점수',1040,'center']].forEach(([t,x,a])=>put(t,x,550,24,J,'#4a6072',a));const col={ok:['#bfe6cb','#0c4a24'],part:['#ffe9a8','#5c4300'],no:['#ffc3b0','#7a1c05'],'':['#e8eff4','#4a6072']};
+ END.r.forEach(([k,p],i)=>{const y=603+i*54;g.fillStyle='#e3edf3';g.fillRect(90,y-27,1020,2);put(i+1,115,y,25,D,'#1c2b3a','center');put(Q[i].n,170,y,25,D,'#1c2b3a','left',540);box(775,y-19,150,38,col[k][0],19);put(MARK[k],850,y+1,22,J,col[k][1],'center');put(`${p} / ${Q[i].p}`,1040,y,25,D,'#1c2b3a','center')});
+ box(60,H-110,1080,76,'#fff3b8');put(s.tip,600,H-71,28,J,'#1c2b3a','center',1020);return c}
+$('sv').onclick=async()=>{const b=$('sv');b.disabled=true;try{const c=await paper(),f=await new Promise(r=>c.toBlob(r,'image/png')),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=`${NAME} 결과표${who.value.trim()?' '+who.value.trim().replace(/[\\/:*?"<>|]/g,''):''}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);$('sm').textContent='그림 파일로 저장했어요. 내려받은 파일을 확인해 보세요.'}catch(e){$('sm').textContent='저장하지 못했어요. 다시 눌러 보세요.'}b.disabled=false};
+const again0=$('again').onclick;$('again').onclick=()=>{const e=!!END;again0();if(e&&!END){try{sessionStorage.removeItem(KEY+'-end')}catch(x){}$('sm').textContent=''}result()};
+result();
