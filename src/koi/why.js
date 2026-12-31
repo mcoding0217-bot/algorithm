@@ -9,5 +9,8 @@ function differ(w,o){const a=w.split(/\s+/),b=o.split(/\s+/),num=x=>/^-?\d+$/.te
  return at+(a[i]==='-1'?'답이 없어서 -1을 출력해야 하는 때예요.':b[i]==='-1'?'답이 있는데 -1을 출력했어요.':+b[i]>+a[i]?'내 답이 정답보다 커요.':'내 답이 정답보다 작아요.')}
 // R은 부분문제마다 처음 틀린 실행 결과. a는 입력, w는 정답
 function why(R,q){const f=R.map((r,j)=>r&&{...r,j}).filter(Boolean).sort((x,y)=>x.a.length-y.a.length)[0];if(!f)return '';const o=trim(f.o),done=f.st==='done';
- return `<h3>여기에서 틀렸어요</h3><p>부분문제 ${f.j+1}의 이 입력에서 ${done?'답이 달라요':f.st==='slow'?'시간이 너무 오래 걸려요':'실행하다가 멈춰요'}.</p><div class="wi">입력<pre id="wi">${esc(cut(f.a))}</pre></div><div class="io"><div>나와야 할 출력<pre>${esc(cut(f.w))}</pre></div><div>내 출력<pre class="my">${esc(cut(o)||'(없음)')}</pre></div></div>${done?`<p id="df">${differ(f.w,o)}</p>`:''}<div class="btns"><button type="button" class="btn" id="hv" aria-expanded="false" aria-controls="ht">힌트 보기</button></div><p id="ht" hidden><b>힌트</b> ${q.h}</p>`}
-$('fb').addEventListener('click',e=>{if(e.target.id!=='hv')return;const h=$('ht').hidden=!$('ht').hidden;e.target.textContent=h?'힌트 보기':'힌트 숨기기';e.target.setAttribute('aria-expanded',!h)});
+ return `<h3>여기에서 틀렸어요</h3><p>부분문제 ${f.j+1}의 이 입력에서 ${done?'답이 달라요':f.st==='slow'?'시간이 너무 오래 걸려요':'실행하다가 멈춰요'}.</p><div class="wi">입력<pre id="wi">${esc(cut(f.a))}</pre></div><div class="io"><div>나와야 할 출력<pre>${esc(cut(f.w))}</pre></div><div>내 출력<pre class="my">${esc(cut(o)||'(없음)')}</pre></div></div>${done?`<p id="df">${differ(f.w,o)}</p>`:''}<div class="btns"><button type="button" class="btn hv" id="hv" aria-expanded="false" aria-controls="ht">틀린 부분 힌트 보기</button></div><p class="ht" id="ht" hidden><b>${q.sh?`부분문제 ${f.j+1} 힌트`:'힌트'}</b> ${q.sh?q.sh[f.j]:q.h}</p>`}
+// 힌트 단추 둘: 문제마다 언제나 보이는 hp와, 틀렸을 때 결과에 나오는 hv
+function flip(b,on){const p=$(b.getAttribute('aria-controls'));p.hidden=!on;b.setAttribute('aria-expanded',on);b.textContent=b.textContent.replace(on?'보기':'숨기기',on?'숨기기':'보기')}
+$('card').addEventListener('click',e=>{const b=e.target.closest('.hv');if(b)flip(b,b.getAttribute('aria-expanded')!=='true')});
+function tip0(){$('hq').innerHTML=`<b>힌트</b> ${Q[k].h}`;flip($('hp'),false);$('hp').hidden=SHUT()}

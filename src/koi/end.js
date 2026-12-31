@@ -1,7 +1,7 @@
 // 결과표: 1차의 두 교시와 2차가 함께 쓴다. 끝낸 순간의 점수를 END에 담아 둔다
 const FULL=Q.reduce((a,q)=>a+q.p,0),NAME='정보올림피아드 {{ROUND}} {{TITLE}}',clock=()=>{let t=null;try{t=JSON.parse(sessionStorage.getItem(KEY+'-timer'))}catch(e){}return t},span=ms=>ms===null?'재지 않음':ms>=6e4?`${ms/6e4|0}분 ${(ms/1000|0)%60}초`:`${ms/1000|0}초`;
 // 끝난 뒤 다시 풀기: 총점은 처음 점수 그대로 두고, 그 뒤에 만점이 된 문제만 따로 표시해요
-const REDO='{{ROUND}}'==='1차',wrong=()=>Q.map((_,i)=>i).filter(i=>got(i)<Q[i].p),fixed=i=>REDO&&!RE&&END.r[i][1]<Q[i].p&&got(i)===Q[i].p;
+const REDO=/차$/.test('{{ROUND}}'),wrong=()=>Q.map((_,i)=>i).filter(i=>got(i)<Q[i].p),fixed=i=>REDO&&!RE&&END.r[i][1]<Q[i].p&&got(i)===Q[i].p;
 const sums=()=>{const t=END.r.reduce((a,r)=>a+r[1],0);return{t,by:GROUPS().map(g=>({n:g.n,all:g.L.reduce((a,i)=>a+Q[i].p,0),ok:g.L.reduce((a,i)=>a+END.r[i][1],0)})),tip:t===FULL?'만점이에요! 정말 대단해요!':Q.some((_,i)=>fixed(i))?`다시 풀어서 ${Q.filter((_,i)=>fixed(i)).length}문제를 더 맞혔어요!${wrong().length?` 이제 ${wrong().length}문제 남았어요.`:' 틀린 문제를 모두 해결했어요!'}`:TIP}};
 function result(){$('res').hidden=!SHUT();const w=REDO&&SHUT()?wrong().length:0;for(const b of [$('redo'),$('redo2')]){b.hidden=!w;b.textContent=`틀린 문제만 다시 풀기 (${w}문제)`}$('rd').hidden=!w;document.body.classList.toggle('done',!!END);$('fin').textContent=$('fin2').textContent=RE?'다시 푼 문제 채점하기':END?'결과표 보기':'시험 끝내기';if(!SHUT())return;const s=sums();$('rs1').textContent=`${s.t}점`;$('rs3').textContent=`${FULL}점 만점 · 걸린 시간 ${span(END.t)} · ${END.d}`;$('rs4').textContent=s.tip;
  $('rk').innerHTML=s.by.map(b=>`<li><b>${b.n}</b><span>${b.all}점 중 ${b.ok}점</span><i><u style="width:${b.ok/b.all*100}%"></u></i></li>`).join('');

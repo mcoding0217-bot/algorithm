@@ -1,8 +1,8 @@
 const $=i=>document.getElementById(i),KEY='{{NAME}}',IO=true;
 // S는 1 만점, 3 일부 점수나 틀림. G는 문제마다 통과한 부분문제, N은 제출한 횟수, CC는 언어마다 쓰던 코드
-let S=[],G=[],N=[],CC={cpp:[],py:[]},PY=false,k=0,busy=0,ONE='{{ROUND}}'==='1차',END=null;try{S=JSON.parse(sessionStorage.getItem(KEY))||[];[G,N]=JSON.parse(sessionStorage.getItem(KEY+'-try'))||[[],[]];CC=JSON.parse(sessionStorage.getItem(KEY+'-code'))||CC;PY=sessionStorage.getItem('koi-lang')==='py';END=JSON.parse(sessionStorage.getItem(KEY+'-end'))}catch(e){}
+let S=[],G=[],N=[],CC={cpp:[],py:[]},PY=false,k=0,busy=0,ONE=/차$/.test('{{ROUND}}'),END=null;try{S=JSON.parse(sessionStorage.getItem(KEY))||[];[G,N]=JSON.parse(sessionStorage.getItem(KEY+'-try'))||[[],[]];CC=JSON.parse(sessionStorage.getItem(KEY+'-code'))||CC;PY=sessionStorage.getItem('koi-lang')==='py';END=JSON.parse(sessionStorage.getItem(KEY+'-end'))}catch(e){}
 let C=CC[PY?'py':'cpp'];
-// RE는 시험이 끝난 뒤 다시 푸는 문제 번호들(1차만). SHUT은 답을 고칠 수 없고 풀이가 보이는 때
+// RE는 시험이 끝난 뒤 다시 푸는 문제 번호들(1차와 2차만). SHUT은 답을 고칠 수 없고 풀이가 보이는 때
 let RE=null;try{RE=JSON.parse(sessionStorage.getItem(KEY+'-re'))}catch(e){}const SHUT=()=>!!END&&!RE,LIST=()=>RE||Q.map((_,i)=>i);
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S));sessionStorage.setItem(KEY+'-try',JSON.stringify([G,N]));sessionStorage.setItem(KEY+'-code',JSON.stringify(CC))}catch(e){}};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),tick=s=>esc(s).replace(/`(.*?)`/g,'<code>$1</code>');
@@ -19,7 +19,7 @@ function lang(py,quiet){PY=py;C=CC[py?'py':'cpp'];try{sessionStorage.setItem('ko
 const subs=q=>q.sub.map((s,j)=>`<li${(G[k]||[])[j]?' style="font-weight:700"':''}>(${s.p}점) ${esc(s.c)}${(G[k]||[])[j]?' ✔ 통과':''}</li>`).join('');
 function show(i,move){k=i;const q=Q[i];board0();$('tg').textContent=`${i+1}번 · ${q.p}점`;$('nm').textContent=q.n;$('st').innerHTML=q.q;const li=a=>a.map(t=>`<li>${esc(t)}</li>`).join('');$('pa').innerHTML=li(q.i);$('rt').textContent=q.o;$('lm').innerHTML=li(q.lim);$('su').innerHTML=subs(q);
  $('ex').innerHTML=q.ex.map(([a,r,w],j)=>`<div class="exb"><b>예제 ${j+1}</b><div class="io"><div>입력<pre>${esc(a)}</pre></div><div>출력<pre>${esc(r)}</pre></div></div><p>${esc(w)}</p></div>`).join('');
- lang(PY);$('ta').scrollTop=$('ta').scrollLeft=0;$('sol').hidden=!SHUT();$('sol').innerHTML=SHUT()?`<h3>푸는 생각</h3><p>${q.h}</p>${q.w.split('|').map(t=>`<p>${t}</p>`).join('')}<h3>정답 코드 (C++)</h3><pre tabindex="0">${esc(q.cpp)}</pre><h3>정답 코드 (파이썬)</h3><pre tabindex="0">${esc(q.py)}</pre>`:'';
+ lang(PY);$('ta').scrollTop=$('ta').scrollLeft=0;tip0();$('sol').hidden=!SHUT();$('sol').innerHTML=SHUT()?`<h3>푸는 생각</h3><p>${q.h}</p>${q.w.split('|').map(t=>`<p>${t}</p>`).join('')}<h3>정답 코드 (C++)</h3><pre tabindex="0">${esc(q.cpp)}</pre><h3>정답 코드 (파이썬)</h3><pre tabindex="0">${esc(q.py)}</pre>`:'';
  const L=LIST(),at=L.indexOf(i);$('pv').disabled=!at;$('nx').hidden=at===L.length-1;$('fin2').hidden=at<L.length-1;if(move){$('card').scrollIntoView({block:'start'});$('nm').focus({preventScroll:true})}}
 {{EXEC}}
 const trim=s=>s.replace(/[ \t]+$/gm,'').trim(),WAIT=()=>PY&&!P0?'처음 한 번은 파이썬을 준비하느라 조금 걸려요. ':'';let P0=0;

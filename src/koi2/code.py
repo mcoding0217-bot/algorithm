@@ -1,7 +1,7 @@
 """정보올림피아드 2차 모의고사. 회마다 4문제(100점씩). 화면은 1차 2교시(src/koi/code.html, code.js)와 같이 쓴다
 f: 답을 구하는 함수, b: 따로 쓴 느리고 단순한 풀이, g: b와 견줄 작은 입력, v: (모든 제약, 부분문제마다의 조건)이 맞는지 보는 함수. b, g, v는 code_test.py만 쓴다
 sub: (점수, 조건, 채점 자료를 만드는 함수). 씨앗이 정해져 있어 늘 똑같이 나온다. top은 main 위에 놓는 C++ 코드"""
-import itertools, random, re
+import importlib.util, itertools, pathlib, random, re
 from bisect import bisect_right
 P = {}
 def prob(key, **k): P[key] = k
@@ -2251,11 +2251,12 @@ print(max(d))""")
 HEAD = "#include <iostream>\n#include <string>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <cstdlib>\nusing namespace std;\n\n"
 wrap = lambda s, top="": HEAD + (top + "\n" if top else "") + "int main() {\n" + "".join("    " + l + "\n" for l in s.split("\n")) + "    return 0;\n}\n"
 N = 4
+_hs = importlib.util.spec_from_file_location("koi2hint", pathlib.Path(__file__).with_name("hint.py")); _hm = importlib.util.module_from_spec(_hs); _hs.loader.exec_module(_hm); SH = _hm.SH
 def exam(i):
     out = []
     for j in range(1, N + 1):
-        p = P[i, j]; R.seed(2000 + i * 100 + j); pts = sum(s[0] for s in p["sub"]); assert pts == 100, (i, j, pts)
+        p = P[i, j]; R.seed(2000 + i * 100 + j); pts = sum(s[0] for s in p["sub"]); assert pts == 100 and len(SH[i, j]) == len(p["sub"]), (i, j, pts)
         tick = lambda s: re.sub("`(.*?)`", lambda m: "<code>" + m[1].replace("<", "&lt;") + "</code>", s)
         subs = [{"p": a, "c": c, "d": [[x, str(p["f"](x))] for x in g()]} for a, c, g in p["sub"]]
-        out.append({"n": p["n"], "p": pts, "t": p["t"], "q": p["q"], "i": p["i"], "o": p["o"], "lim": p["lim"], "ex": [[a, str(p["f"](a)), w] for a, w in p["ex"]], "sub": subs, "h": tick(p["hint"]), "w": tick(p["sol"]), "cpp": wrap(p["cpp"], p.get("top", "")), "py": p["py"] + "\n"})
+        out.append({"n": p["n"], "p": pts, "t": p["t"], "q": p["q"], "i": p["i"], "o": p["o"], "lim": p["lim"], "ex": [[a, str(p["f"](a)), w] for a, w in p["ex"]], "sub": subs, "h": tick(p["hint"]), "w": tick(p["sol"]), "sh": SH[i, j], "cpp": wrap(p["cpp"], p.get("top", "")), "py": p["py"] + "\n"})
     return out
