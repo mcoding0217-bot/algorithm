@@ -1,0 +1,678 @@
+# e | B | 시간 계산
+s = 7384
+h = s // 3600
+m = s % 3600 // 60
+print(h, m, s % 60)
+= 2 3 4 | 2 3 184 | 2 4 3 | 3 2 4 | 2 184 4
+~ 7384초에서 2시간(7200초)을 빼면 184초, 곧 3분 4초예요.
+# e | B | 대입 연산자
+x = 10
+x -= 3
+x *= 2
+x //= 5
+print(x)
+= 1 | 2 | 2.8 | 3 | 4
+~ x는 7, 14로 바뀌고, 14 // 5는 몫만 남아 {ans}예요.
+# e | B | 비교의 결과
+a = 5
+print(3 < a < 5, a != 3, a == "5")
+= True True True | False True False | False True True | True True False | False False False
+~ `3 < a < 5`는 a가 3보다 크고 5보다 작다는 뜻이라 거짓이에요. 수 5와 글자 "5"는 달라요.
+# e | L | 반복해서 두 배
+x = 3
+for i in range(5):
+    x = x * 2 - 1
+print(x)
+= 33 | 48 | 65 | 95 | 96
+~ 5, 9, 17, 33, {ans}로 바뀌어요. 다섯 번 되풀이해요.
+# e | L | 짝수와 홀수 따로 더하기
+a = 0
+b = 0
+for i in range(1, 11):
+    if i % 2 == 0:
+        a += i
+    else:
+        b += i
+print(a - b)
+= -5 | 5 | 10 | 25 | 30
+~ 짝수의 합은 30, 홀수의 합은 25예요. 차이는 {ans}예요.
+# e | L | 약수의 합
+s = 0
+for d in range(1, 28):
+    if 28 % d == 0:
+        s += d
+print(s)
+= 27 | 28 | 29 | 55 | 56
+~ 28의 약수 1, 2, 4, 7, 14를 더해요. 28 자신은 반복에 들어가지 않아 합이 {ans}이에요.
+# e | L | while과 조건
+a, b = 2, 40
+c = 0
+while a < b:
+    a += 5
+    b -= 3
+    c += 1
+print(c, a, b)
+= 5 27 25 | 4 22 28 | 5 25 27 | 6 32 22 | 4 27 25
+~ a는 5씩 커지고 b는 3씩 작아져요. 4번째에 22와 28, 5번째에 27과 25가 되어 멈춰요.
+# e | A | 가장 큰 수의 자리
+a = [6, 2, 15, 8, 15]
+m = max(a)
+print(a.index(m), a.count(m), min(a))
+= 2 2 2 | 4 2 2 | 2 1 2 | 3 2 2 | 2 2 1
+~ `index`는 처음 나온 자리를 알려 줘요. 15는 2번 자리에 처음 나오고 모두 2개예요.
+# e | A | 글자 골라 붙이기
+s = "abcdefgh"
+r = ""
+for i in range(1, 8, 3):
+    r += s[i]
+print(r)
+= adg | beh | bdf | behk | ceh
+~ i는 1, 4, 7이에요. 번호를 0부터 세면 b, e, h예요.
+# e | A | 리스트 두 개 붙이기
+a = [1, 2]
+b = [3]
+c = a * 2 + b
+c[2] = 7
+print(c, len(a))
+= [1, 2, 7, 2, 3] 2 | [2, 4, 7] 2 | [1, 2, 1, 7, 3] 2 | [1, 7, 1, 2, 3] 2 | [1, 2, 7, 2, 3] 5
+~ `a * 2`는 [1, 2, 1, 2]이고 3을 이어 붙여요. 그다음 2번 자리의 1을 7로 바꿔요.
+# e | L | 구구단에서 찾기
+c = 0
+for i in range(2, 10):
+    for j in range(1, 10):
+        if i * j == 24:
+            c += 1
+print(c)
+= 2 | 3 | 4 | 6 | 8
+~ 3×8, 4×6, 6×4, 8×3으로 {ans}번 나와요.
+# e | F | 함수를 두 번 쓰기
+def area(w, h=3):
+    return w * h
+
+print(area(4) + area(2, 5))
+= 14 | 18 | 22 | 26 | 에러 발생
+~ h를 주지 않으면 3을 써요. 4 × 3 = 12와 2 × 5 = 10을 더해 {ans}예요.
+# em | L | 등차수열의 규칙
+a, d = 5, 3
+s = 0
+n = 0
+while s <= 100:
+    s += a
+    a += d
+    n += 1
+print(n, s)
+= 7 98 | 8 124 | 6 75 | 8 100 | 7 124
+~ 5, 8, 11, 14, 17, 20, 23까지 더하면 98이에요. 26을 더해야 100을 넘으므로 8번, 124예요.
+# em | A | 가운데 값
+a = [12, 3, 45, 7, 21, 9]
+b = sorted(a)
+n = len(b)
+print((b[n // 2 - 1] + b[n // 2]) // 2, a[0])
+= 10 12 | 10 3 | 26 12 | 12 12 | 10.5 12
+~ 정렬한 3, 7, 9, 12, 21, 45의 가운데 두 수 9와 12의 평균은 10.5인데 `//`라서 10이에요. `sorted`는 a를 바꾸지 않아요.
+# em | F | 거듭제곱 재귀
+def f(a, n):
+    if n == 0:
+        return 1
+    h = f(a, n // 2)
+    if n % 2 == 0:
+        return h * h
+    return h * h * a
+
+print(f(3, 5))
+= 15 | 81 | 125 | 243 | 729
+~ n을 반으로 줄여 가며 거듭제곱을 구해요. 3을 다섯 번 곱한 {ans}이에요.
+# em | A | 대문자와 소문자
+s = "Hello World Python"
+t = ""
+for ch in s:
+    if ch.isupper():
+        t += ch.lower()
+print(t, len(s.split()))
+= hwp 3 | HWP 3 | hwp 18 | hwp 2 | hello 3
+~ 대문자 H, W, P만 소문자로 바꿔 붙여요. 빈칸으로 나누면 낱말이 3개예요.
+# em | B | 여러 진법
+print(bin(20), hex(29), 0b111 + 0xA)
+= 0b10100 0x1d 17 | 10100 1d 17 | 0b10100 0x29 17 | 0b10010 0x1d 17 | 0b10100 0x1d 121
+~ 20은 이진수로 10100, 29는 16 + 13이라 십육진수 1d예요. 0b111은 7, 0xA는 10이에요.
+# em | A | 이차원 리스트 돌리기
+a = [[1, 2, 3], [4, 5, 6]]
+b = []
+for c in range(3):
+    row = []
+    for r in range(2):
+        row.append(a[r][c])
+    b.append(row)
+print(b[2][0], b[0])
+= 3 [1, 4] | 6 [1, 4] | 3 [1, 2] | 5 [3, 6] | 에러 발생
+~ 가로와 세로를 바꾸면 [[1, 4], [2, 5], [3, 6]]이에요.
+# em | L | 완전수처럼 살펴보기
+c = 0
+for n in range(10, 100):
+    a = n // 10
+    b = n % 10
+    if a + b + a * b == n:
+        c += 1
+print(c)
+= 0 | 8 | 9 | 10 | 18
+~ 10a + b = a + b + ab이면 9a = ab, 곧 b = 9예요. 19, 29, …, 99로 {ans}개예요.
+# em | F | 함수가 함수를 부르기
+def f(x):
+    return x + 1 if x % 2 else x // 2
+
+def g(x):
+    n = 0
+    while x > 1:
+        x = f(x)
+        n += 1
+    return n
+
+print(g(10))
+= 3 | 4 | 5 | 6 | 7
+~ 10, 5, 6, 3, 4, 2, 1로 바뀌어 모두 {ans}번이에요.
+# em | P | 튜플과 예외
+a = (1, 2, 3)
+try:
+    a[0] = 5
+    print("A", end=" ")
+except TypeError:
+    print("B", end=" ")
+print(a[0])
+= A 5 | B 1 | B 5 | A 1 | 에러 발생
+~ 튜플은 값을 바꿀 수 없어 TypeError가 나요. 잡아서 B를 찍고, 값은 그대로 1이에요.
+# em | P | 집합
+a = [3, 5, 3, 8, 5, 1]
+b = {5, 8, 9}
+s = set(a) - b
+print(len(set(a)), sorted(s))
+= 4 [1, 3] | 6 [1, 3] | 4 [3, 3, 1] | 4 [1, 3, 9] | 4 [5, 8]
+~ 집합은 겹치는 것을 하나로 만들어 {1, 3, 5, 8}이에요. b에 있는 5와 8을 빼면 1과 3이 남아요.
+# emh | B | 시프트 연산
+x = 5
+print(x << 3, 100 >> 3, (1 << 6) - 1)
+= 40 12 63 | 15 12 63 | 40 12.5 63 | 40 33 5 | 20 25 63
+~ 왼쪽으로 3칸은 8을 곱하고, 오른쪽으로 3칸은 8로 나눈 몫이에요. 1 << 6은 64예요.
+# emh | F | 두 값을 줄이는 재귀
+def f(a, b):
+    if a == 0:
+        return b + 1
+    if b == 0:
+        return f(a - 1, 1)
+    return f(a - 1, f(a, b - 1))
+
+print(f(2, 2))
+= 5 | 6 | 7 | 8 | 9
+~ a가 1이면 b + 2, a가 2이면 2b + 3이 되는 함수예요. 2 × 2 + 3 = {ans}이에요.
+# emh | L | 숨은 규칙
+
+s = 0
+for i in range(1, 100):
+    if i % 10 == i // 10:
+        continue
+    if i % 11 == 1:
+        s += 1
+print(s)
+= 7 | 8 | 9 | 10 | 11
+~ 11로 나눈 나머지가 1인 수는 1, 12, 23, …, 89로 9개예요. 11의 배수를 건너뛰는 `continue`는 이 수들과 상관없어요.
+# emh | A | 달팽이처럼 채우기
+n = 4
+a = [[0] * n for _ in range(n)]
+r, c, dr, dc = 0, 0, 0, 1
+for k in range(1, n * n + 1):
+    a[r][c] = k
+    if not (0 <= r + dr < n and 0 <= c + dc < n) or a[r + dr][c + dc]:
+        dr, dc = dc, -dr
+    r, c = r + dr, c + dc
+print(a[1][1], a[2])
+= 13 [11, 16, 15, 6] | 13 [10, 15, 16, 7] | 16 [11, 16, 15, 6] | 12 [11, 15, 14, 6] | 6 [9, 10, 11, 12]
+~ 오른쪽, 아래, 왼쪽, 위로 돌며 채워요. 바깥을 12까지 채우고 안쪽 네 칸에 13, 14, 15, 16이 시계 방향으로 들어가요.
+# emh | A | 스택 계산
+st = []
+for t in "5 1 2 + 4 * + 3 -".split():
+    if t.isdigit():
+        st.append(int(t))
+    else:
+        b = st.pop()
+        a = st.pop()
+        st.append(a + b if t == "+" else a - b if t == "-" else a * b)
+print(st)
+= [14] | [12] | [17] | [20] | [5, 14]
+~ 1 + 2 = 3, 3 × 4 = 12, 5 + 12 = 17, 17 - 3 = 14 차례로 계산해요.
+# emh | L | 체로 거르기
+a = [1] * 31
+for i in range(2, 6):
+    if a[i]:
+        for j in range(i + i, 31, i):
+            a[j] = 0
+print(sum(a[2:]), sum(a[20:]))
+= 10 2 | 10 3 | 12 2 | 11 3 | 9 2
+~ 2, 3, 5의 배수를 지우면 30까지의 소수만 남아 10개예요. 20부터는 23과 29예요.
+# emh | F | 문자열 재귀
+def f(s):
+    if len(s) < 2:
+        return s
+    return f(s[1:]) + s[0]
+
+print(f("stone") + f("pan"))
+= enotsnap | stonepan | napenots | enotspan | tonesanp
+~ 첫 글자를 맨 뒤로 보내며 거꾸로 만드는 함수예요. enots와 nap을 이어 붙여요.
+# emh | A | 빈도가 가장 많은 수
+a = [2, 7, 2, 9, 7, 7, 2]
+c = [0] * 10
+for x in a:
+    c[x] += 1
+m = 0
+for i in range(10):
+    if c[i] >= c[m]:
+        m = i
+print(m, c[m])
+= 2 3 | 7 3 | 9 1 | 7 2 | 9 3
+~ 2와 7이 똑같이 세 번이에요. `>=`라서 나중에 살핀 7이 남아요.
+# m | L | 이웃한 수의 차이
+a = [4, 9, 3, 12, 7]
+m = 0
+for i in range(len(a) - 1):
+    d = a[i + 1] - a[i]
+    if d > m:
+        m, p = d, i
+print(m, p)
+= 9 2 | 9 3 | 6 1 | 5 0 | 12 3
+~ 차이는 5, -6, 9, -5예요. 가장 큰 것은 9이고 그때 i는 2예요.
+# m | A | 여러 조건의 리스트
+a = [(x, y) for x in range(1, 7) for y in range(x, 7) if x * y == 12 or x + y == 9]
+print(len(a), a[0])
+= 4 (2, 6) | 3 (2, 6) | 8 (2, 6) | 4 (3, 4) | 6 (3, 6)
+~ x ≤ y인 짝 가운데 곱이 12인 (2, 6), (3, 4)와 합이 9인 (3, 6), (4, 5)로 4개예요.
+# mh | P | 문자열 표현
+class P:
+    def __init__(self, n):
+        self.n = n
+    def __str__(self):
+        return "<" + str(self.n) + ">"
+    def __repr__(self):
+        return "P" + str(self.n)
+
+a = P(3)
+print(a, [a, P(5)])
+= <3> [P3, P5] | <3> [<3>, <5>] | P3 [P3, P5] | P3 [<3>, <5>] | 에러 발생
+~ `print(a)`는 `__str__`을, 리스트 안에 든 것은 `__repr__`을 써요.
+# mh | F | 별표 매개변수
+def f(a, *b, **c):
+    return a + len(b) * 10 + sum(c.values()) * 100
+
+print(f(1, 2, 3, x=4, y=5))
+= 921 | 915 | 121 | 951 | 에러 발생
+~ a는 1, b는 (2, 3)이라 길이 2, c의 값은 4 + 5 = 9예요. 1 + 20 + 900 = {ans}이에요.
+# mh | A | 병합하기
+a = [1, 5, 8]
+b = [2, 5, 6, 9]
+i = j = c = 0
+r = []
+while i < len(a) and j < len(b):
+    c += 1
+    if a[i] <= b[j]:
+        r.append(a[i])
+        i += 1
+    else:
+        r.append(b[j])
+        j += 1
+r += a[i:] + b[j:]
+print(r[3], c)
+= 5 6 | 5 7 | 6 6 | 5 5 | 6 7
+~ 정렬된 두 리스트를 합치면 1, 2, 5, 5, 6, 8, 9예요. 여섯 번 견주면 a가 비어서 9는 그냥 붙여요.
+# mh | L | 조건식과 반복
+r = ""
+for i in range(1, 16):
+    r += "FB" if i % 15 == 0 else "F" if i % 3 == 0 else "B" if i % 5 == 0 else ""
+print(r)
+= FBFFBFFB | FBFFBF | FBFBFFB | FBFFBFFBFB | FFBFBFFB
+~ 3은 F, 5는 B, 6은 F, 9는 F, 10은 B, 12는 F, 15는 FB예요.
+# mh | F | 경우를 기억하는 재귀
+memo = {}
+def f(n):
+    if n in memo:
+        return memo[n]
+    if n < 0:
+        return 0
+    if n == 0:
+        return 1
+    memo[n] = f(n - 1) + f(n - 3)
+    return memo[n]
+
+print(f(9), len(memo))
+= 19 9 | 13 9 | 28 9 | 19 10 | 13 8
+~ f(0) = f(1) = f(2) = 1에서 2, 3, 4, 6, 9, 13, 19로 커져요. 1부터 9까지 9개를 기억해요.
+# mh | P | any와 all
+a = [[2, 4, 6], [1, 3], [], [5, 8]]
+print(sum(all(x % 2 == 0 for x in r) for r in a), sum(any(r) for r in a))
+= 2 3 | 1 3 | 1 4 | 2 4 | 3 3
+~ 빈 리스트는 어긋나는 것이 없어 `all`이 참이에요. 그래서 2개, `any`는 빈 리스트만 거짓이라 3개예요.
+# mh | A | 문자열로 압축 풀기
+s = "3a2b10c"
+n = 0
+r = ""
+for ch in s:
+    if ch.isdigit():
+        n = n * 10 + int(ch)
+    else:
+        r += ch * n
+        n = 0
+print(len(r), r[4])
+= 15 b | 15 a | 6 b | 13 b | 15 c
+~ 3개, 2개, 10개로 풀려 길이는 15예요. aaabbccc…에서 4번 글자는 b예요.
+# mh | B | 비트로 부분집합 세기
+c = 0
+w = [3, 5, 6, 9]
+for m in range(1 << 4):
+    s = 0
+    for i in range(4):
+        if m >> i & 1:
+            s += w[i]
+    if s == 14:
+        c += 1
+print(c)
+= 1 | 2 | 3 | 4 | 6
+~ 16가지로 골라 보고 합이 14인 것을 세요. 3 + 5 + 6과 5 + 9로 {ans}가지예요.
+# mh | P | 오류가 지나가는 길
+def f(n):
+    try:
+        if n == 0:
+            raise ValueError
+        f(n - 1)
+        print("a", end="")
+    except ValueError:
+        print("b", end="")
+        if n < 2:
+            raise
+
+try:
+    f(3)
+except ValueError:
+    print("c", end="")
+print("d")
+= bbbad | bbad | bbbcd | bbaad | bcd
+~ n이 0, 1, 2일 때 차례로 b를 찍어요. n이 2이면 다시 던지지 않으니 f(3)은 a를 찍고 무사히 끝나요.
+# mh | A | 구간 합 빠르게
+a = [3, 1, 4, 1, 5, 9, 2, 6]
+p = [0]
+for x in a:
+    p.append(p[-1] + x)
+print(max(p[i + 3] - p[i] for i in range(6)), p[5] - p[2])
+= 17 10 | 16 10 | 17 14 | 16 9 | 20 10
+~ 이어진 세 수의 합 가운데 가장 큰 것은 9 + 2 + 6 = 17이에요. p[5] - p[2]는 4 + 1 + 5예요.
+# h | P | 컨텍스트 관리자
+class C:
+    def __init__(self, n):
+        self.n = n
+    def __enter__(self):
+        print(self.n, end="")
+        return self.n * 2
+    def __exit__(self, *e):
+        print(-self.n, end="")
+        return True
+
+with C(1) as a, C(2) as b:
+    print(a + b, end="")
+    1 / 0
+    print(9, end="")
+print("E")
+= 126-2-1E | 126-1-2E | 1269-2-1E | 123-2-1E | 에러 발생
+~ 들어갈 때 1, 2를 찍고 a + b = 6이에요. 오류가 나도 뒤에서부터 -2, -1을 찍고 나오며, `__exit__`가 참이라 오류는 사라져요.
+# h | F | 부분 적용과 reduce
+from functools import partial, reduce
+def f(a, b, c=0):
+    return a * b - c
+
+g = partial(f, 3, c=2)
+print(reduce(lambda x, y: g(x) + y, [1, 2, 3], 4))
+= 97 | 100 | 119 | 130 | 143
+~ g(x)는 3x - 2예요. 4에서 시작해 10 + 1 = 11, 31 + 2 = 33, 97 + 3 = 100처럼 이어 가며 구해요.
+# h | P | 슬라이스에 넣기
+a = [0, 1, 2, 3, 4, 5]
+a[1:4] = [9]
+a[::2] = [7, 7]
+print(a)
+= [7, 9, 7, 5] | [7, 1, 7, 3, 4, 5] | [7, 9, 7, 7] | [0, 7, 4, 7] | 에러 발생
+~ 1번부터 3번까지를 9 하나로 바꾸면 [0, 9, 4, 5]예요. 한 칸씩 건너뛴 0번과 2번에 7을 넣어요.
+# h | A | 가장 큰 연속 합
+a = [2, -5, 6, -1, 3, -7, 4, 2]
+now = best = a[0]
+s = t = 0
+for i in range(1, len(a)):
+    if now < 0:
+        now, s = 0, i
+    now += a[i]
+    if now > best:
+        best, t = now, s
+print(best, t)
+= 8 2 | 9 2 | 8 4 | 7 6 | 8 0
+~ 앞의 합이 음수이면 버리고 새로 시작해요. 2번 자리의 6 - 1 + 3 = 8이 가장 커요.
+# h | P | 메서드 찾는 차례
+class A:
+    def go(self):
+        return "a" + self.end()
+    def end(self):
+        return "1"
+
+class B(A):
+    def end(self):
+        return "2" + super().end()
+
+class C(A):
+    def go(self):
+        return "c" + super().go()
+    def end(self):
+        return "3"
+
+class D(B, C):
+    pass
+
+print(D().go())
+= ca23 | ca21 | a21 | ca3 | a23
+~ 차례는 D, B, C, A예요. go는 C에서 찾고, end는 B에서 찾는데 B의 `super()`는 A가 아니라 다음 차례인 C예요.
+# h | F | 되추적
+def f(n, r=0, c=0, x=0, y=0):
+    if r == n:
+        return 1
+    s = 0
+    for i in range(n):
+        if not (c >> i & 1 or x >> (r + i) & 1 or y >> (r - i + n) & 1):
+            s += f(n, r + 1, c | 1 << i, x | 1 << (r + i), y | 1 << (r - i + n))
+    return s
+
+print(f(4), f(5))
+= 2 10 | 2 4 | 4 10 | 2 12 | 24 120
+~ 서로 공격하지 못하게 퀸을 놓는 방법의 수예요. 4×4는 2가지, 5×5는 10가지예요.
+# h | P | 정렬의 안정성
+a = ["b2", "a1", "b1", "a2"]
+a.sort(key=lambda s: s[1])
+a.sort(key=lambda s: s[0], reverse=True)
+print(*a)
+= b1 b2 a1 a2 | b2 b1 a2 a1 | b2 b1 a1 a2 | a1 a2 b1 b2 | b1 b2 a2 a1
+~ 숫자로 먼저, 글자로 나중에 정렬해요. 글자가 같으면 앞서 맞춘 숫자의 차례가 지켜지고, `reverse=True`여도 같은 것끼리의 차례는 그대로예요.
+# h | F | 제너레이터 재귀
+def f(a):
+    for x in a:
+        if isinstance(x, list):
+            yield from f(x)
+        else:
+            yield x
+
+r = list(f([1, [2, [3, 4]], [], 5]))
+print(len(r), r[2:4])
+= 5 [3, 4] | 4 [[3, 4], []] | 5 [[3, 4], 5] | 6 [3, 4] | 에러 발생
+~ 겹겹이 든 리스트를 모두 펴면 [1, 2, 3, 4, 5]예요. 빈 리스트에서는 아무것도 나오지 않아요.
+# h | P | 같음을 정하는 메서드
+class K:
+    def __init__(self, a, b):
+        self.a, self.b = a, b
+    def __eq__(self, o):
+        return self.a == o.a
+    def __hash__(self):
+        return hash(self.a)
+
+s = {K(1, 5), K(1, 7), K(2, 5)}
+print(len(s), K(2, 9) in s, K(1, 5) is K(1, 5))
+= 2 True False | 3 False False | 2 False False | 3 True True | 2 True True
+~ a가 같으면 같은 것으로 보아 집합에 2개만 남고 K(2, 9)도 들어 있다고 해요. `is`는 똑같은 물건인지를 보니 거짓이에요.
+# h | A | 위상 정렬
+g = {"a": "cd", "b": "d", "c": "e", "d": "e", "e": ""}
+n = {v: 0 for v in g}
+for v in g:
+    for w in g[v]:
+        n[w] += 1
+r = ""
+while n:
+    v = min(k for k in n if n[k] == 0)
+    del n[v]
+    r += v
+    for w in g[v]:
+        n[w] -= 1
+print(r)
+= abcde | acbde | abdce | bacde | abecd
+~ 먼저 할 일이 없는 것 가운데 이름이 앞선 것부터 골라요. a를 빼면 c도 되지만 b가 앞서므로 a, b, c, d, e예요.
+# h | F | 구간 동적 계획법
+s = "abcba"
+s += "x"
+n = len(s)
+c = 0
+for m in range(2 * n - 1):
+    i, j = m // 2, (m + 1) // 2
+    while i >= 0 and j < n and s[i] == s[j]:
+        c += 1
+        i -= 1
+        j += 1
+print(c)
+= 6 | 7 | 8 | 9 | 12
+~ 가운데를 정해 넓혀 가며 거꾸로 읽어도 같은 부분을 세요. 한 글자 6개에 bcb와 abcba를 더해 {ans}개예요.
+# h | B | 짧은 대입과 연쇄 비교
+a = [5, 8, 2]
+if (n := len(a)) > 2 and a[0] < a[1] > a[2]:
+    n += 1
+print(n, 1 < 2 == 2, True + True)
+= 4 True 2 | 3 True 2 | 4 False 2 | 4 True True | 에러 발생
+~ `:=`는 넣으면서 값도 써요. n은 3에서 4가 돼요. `1 < 2 == 2`는 `1 < 2`이고 `2 == 2`라는 뜻이에요.
+# e | L | 용돈 기입장
+< 5\n3000 -1200 500 -2500 900
+n = int(input())
+a = list(map(int, input().split()))
+now = 0
+low = 0
+for x in a:
+    now += x
+    if now < low:
+        low = now
+print(now, low)
+~ 남은 돈은 3000, 1800, 2300, -200, 700으로 바뀌어요. 마지막은 700, 가장 적을 때는 -200이에요.
+# e | A | 숫자 카드 놀이
+a = [3, 8, 1, 6, 4]
+t = 0
+while len(a) > 1:
+    x = a.pop(0)
+    y = a.pop()
+    if x > y:
+        t += x
+    else:
+        t += y
+print(t, a)
+~ 맨 앞과 맨 뒤를 한 장씩 뽑아 큰 수를 더해요. 4와 8을 더해 12이고 가운데 1이 남아요.
+# em | A | 줄 서서 놀이하기
+a = [1, 2, 3, 4, 5, 6, 7]
+r = []
+i = 0
+while a:
+    i = (i + 2) % len(a)
+    r.append(a.pop(i))
+print(*r)
+~ 둥글게 앉아 세 번째 사람이 차례로 나가요. 3, 6, 2, 7, 5, 1, 4 차례예요.
+# em | L | 거스름돈
+< 1480
+n = int(input())
+r = []
+for c in [500, 100, 50, 10]:
+    r.append(n // c)
+    n %= c
+print(*r, sum(r))
+~ 큰 동전부터 되도록 많이 써요. 500원 2개, 100원 4개, 50원 1개, 10원 3개로 모두 10개예요.
+# em | F | 색종이 자르기
+def f(w, h):
+    if w == 0 or h == 0:
+        return 0
+    if w > h:
+        w, h = h, w
+    return h // w + f(w, h % w)
+
+print(f(8, 21))
+~ 가장 큰 정사각형을 되도록 많이 잘라 내요. 8×8이 2개, 5×5가 1개, 3×3이 1개, 2×2가 1개, 1×1이 2개로 {ans}개예요.
+# mh | A | 바이러스 퍼지는 시간
+< 2 1 1\n1 1 0\n0 1 1
+a = [list(map(int, input().split())) for _ in range(3)]
+t = 0
+while True:
+    new = []
+    for r in range(3):
+        for c in range(3):
+            if a[r][c] == 2:
+                for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                    if 0 <= x < 3 and 0 <= y < 3 and a[x][y] == 1:
+                        new.append((x, y))
+    if not new:
+        break
+    t += 1
+    for x, y in new:
+        a[x][y] = 2
+print(t, sum(r.count(2) for r in a))
+~ 1초마다 위아래와 왼쪽 오른쪽의 1로 퍼져요. 가장 먼 오른쪽 아래까지 4초가 걸리고, 0인 두 칸을 뺀 7칸이 바뀌어요.
+# mh | P | 승강기
+class Lift:
+    def __init__(self):
+        self.now, self.sum = 1, 0
+    def go(self, f):
+        self.sum += abs(self.now - f)
+        self.now = f
+        return self
+
+a = Lift()
+a.go(5).go(2).go(9)
+b = Lift()
+for f in sorted([5, 2, 9]):
+    b.go(f)
+print(a.sum, b.sum)
+~ a는 4 + 3 + 7 = 14층, 차례대로 간 b는 1 + 3 + 4 = 8층을 움직여요.
+# h | F | 구간 나누기
+def f(i, j, a=(2, 3, 4, 5), memo={}):
+    if j - i < 2:
+        return 0
+    if (i, j) not in memo:
+        memo[i, j] = min(f(i, k) + f(k, j) + a[i] * a[k] * a[j] for k in range(i + 1, j))
+    return memo[i, j]
+
+print(f(0, 3), f(1, 3))
+~ 행렬 세 개를 곱하는 가장 적은 횟수예요. 2×3×4 = 24와 2×4×5 = 40을 더한 64가 가장 적고, 뒤의 두 개만 곱하면 60이에요.
+# h | P | 가장 최근에 쓴 것 남기기
+from collections import OrderedDict
+c = OrderedDict()
+hit = 0
+for x in "ABCADBEA":
+    if x in c:
+        hit += 1
+        c.move_to_end(x)
+    else:
+        if len(c) == 3:
+            c.popitem(last=False)
+        c[x] = 1
+print(hit, "".join(c))
+~ 자리가 3개뿐이라 가장 오래 안 쓴 것을 버려요. 네 번째의 A만 이미 있던 것이고, 끝에는 B, E, A가 남아요.
+# h | P | 은행 창구
+import heapq
+jobs = [(0, 5), (1, 3), (2, 8), (3, 2), (4, 1)]
+free = [0, 0]
+wait = last = 0
+for at, need in jobs:
+    t = heapq.heappop(free)
+    start = max(t, at)
+    wait += start - at
+    last = max(last, start + need)
+    heapq.heappush(free, start + need)
+print(wait, last)
+~ 창구 두 개 가운데 먼저 비는 곳으로 가요. 기다린 시간은 0, 0, 2, 2, 3이고 셋째 손님이 12분에 가장 늦게 끝나요.

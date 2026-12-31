@@ -10,7 +10,7 @@ esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("sql", "SQL"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("itc", "청소년 IT경시대회"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("sql", "SQL"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
 # 확인문제의 번호를 메뉴 차례대로 붙인다. 주소의 번호(check10)는 만든 차례라서 이름의 번호와 다를 수 있다
 def nums(M):
     n = 0; out = []
@@ -102,8 +102,11 @@ SQLMENU = tuple((k, SQLDATA[k][0]) for k in SL.NAMES) + (("sqlcheck1", "필기 �
 # 정보올림피아드 1차 모의고사: 1교시(koifirst)는 src/koi/<회>.js와 widgets.js, 2교시(koicode)는 src/koi/code.py
 KOIMENU = sum(((((f"koifirst{i}", f"{i}회 1교시"), (f"koicode{i}", f"{i}회 2교시"))) for i in range(1, 6)), ())
 # 정보올림피아드 2차 모의고사: 문제는 src/koi2/code.py, 화면은 1차 2교시와 같이 쓴다
+# 청소년 IT경시대회 모의고사: 부문(algo, py, c)과 부(e, m, h)마다 3회. 문제는 src/itc/
+ITCPART, ITCLV = {"algo": "알고리즘", "py": "Python", "c": "C언어"}, {"e": "초등부", "m": "중등부", "h": "고등부"}
+ITCMENU = tuple((f"itc{p}{v}{i}", f"{a} {b} {i}회") for p, a in ITCPART.items() for v, b in ITCLV.items() for i in (1, 2, 3))
 KOI2MENU = tuple((f"koisecond{i}", f"모의고사 {i}회") for i in range(1, 11))
-DSC = {"koi": (KOIMENU, "정보올림피아드 1차"), "koi2": (KOI2MENU, "정보올림피아드 2차"), "sql": (SQLMENU, "SQL"), "ip": (IPMENU, "정보처리기능사(필기)"), "ipw": (IPWMENU, "정보처리기능사(실기)"), "stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
+DSC = {"koi": (KOIMENU, "정보올림피아드 1차"), "koi2": (KOI2MENU, "정보올림피아드 2차"), "itc": (ITCMENU, "청소년 IT경시대회"), "sql": (SQLMENU, "SQL"), "ip": (IPMENU, "정보처리기능사(필기)"), "ipw": (IPWMENU, "정보처리기능사(실기)"), "stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
@@ -169,7 +172,7 @@ NAMES = dict(sum((m for m, _ in DSC.values()), ()) + DATAMENU + SORTMENU + MENU 
 def nextlink(name):
     M = COURSE[course(name)][0]
     at = [k for k, _ in M].index(name); k, n = (M[at + 1:] or ([("jsgame", "자바스크립트 게임")] if name[:2] == "jb" else TOP[[k for k, _ in TOP].index(course(name)) + 1:] if course(name) in ("data", *DSC) else TOP[-1:]))[0]
-    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 풀러 가기" if k == "algo" else " 풀기" if "check" in k or k[:4] == "koif" or k[:4] in ("koic", "kois") else " 만들러 가기" if k == "jsgame" else " 만들기" if k[:6] in ("pzgame", "jsgame") or k in ("pzmake", "jsmake") else " 보기" if k == "jsdict" else " 배우기"}</a>'
+    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 풀러 가기" if k == "algo" else " 풀기" if "check" in k or k[:4] == "koif" or k[:4] in ("koic", "kois") or k[:3] == "itc" else " 만들러 가기" if k == "jsgame" else " 만들기" if k[:6] in ("pzgame", "jsgame") or k in ("pzmake", "jsmake") else " 보기" if k == "jsdict" else " 배우기"}</a>'
 # 명령어 카드: <!--k 다음 줄마다 "쓰는 모양 :: 하는 일 :: 괄호 안(| 로 나눔) :: 예 :: 결과 :: 도구나 js"
 # 한 줄로 쓴 예를 여러 줄로 펴 준다. 괄호와 따옴표 안의 쌍반점, 객체의 중괄호는 그대로 둔다
 def spread(s):
@@ -433,10 +436,11 @@ for lv, M in ((3, COS3PYMENU), (2, COS2PYMENU)):
 _s = importlib.util.spec_from_file_location("koicode", S / "koi" / "code.py"); KC = importlib.util.module_from_spec(_s); _s.loader.exec_module(KC)
 KOIABOUT = {}; _cos = rd("cospro/play.js"); _cut = lambda a, b: _cos[_cos.index(a):_cos.index(b)].rstrip()
 KOIEXEC, KOIKEYS = _cut("// 파이썬 실행기", "// 주석과 글자를"), _cut("const ta=$('ta')", "$('hb').onclick=")
-def koipage(name, title, mins, desc, intro, body, script, rnd="1차"):
-    f = lambda s: s.replace("{{NAME}}", name).replace("{{TITLE}}", title).replace("{{ROUND}}", rnd).replace("LIMIT", str(mins * 60000))
-    v = {**timer(mins), "FONT": FONT, "CSS": rd("style.css"), "THINK": rd("think/think.css").rstrip(), "COS": rd("cospro/cos.css").rstrip(), "KOI": rd("koi/koi.css").rstrip(), "MENU": menu("../", name), "TITLE": title, "ROUND": rnd, "NEXT": nextlink(name), "DESC": desc, "INTRO": intro, "BODY": body.rstrip(), "SCRIPT": f(script.rstrip()), "END": f(rd("koi/end.js").rstrip())}
-    (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]] if m[1] in v else m[0], rd("koi/head.html")), encoding="utf-8", newline="\n")
+def koipage(name, title, mins, desc, intro, body, script, rnd="1차", css=""):
+    old, new = "정보올림피아드 {{ROUND}}", "정보올림피아드 " + rnd if rnd[-1] == "차" else rnd      # 청소년 IT경시대회는 이름을 통째로 바꾼다
+    f = lambda s: s.replace(old, new).replace("{{NAME}}", name).replace("{{TITLE}}", title).replace("{{ROUND}}", rnd).replace("LIMIT", str(mins * 60000))
+    v = {**timer(mins), "FONT": FONT, "CSS": rd("style.css"), "THINK": rd("think/think.css").rstrip(), "COS": rd("cospro/cos.css").rstrip(), "KOI": rd("koi/koi.css").rstrip() + css, "MENU": menu("../", name), "TITLE": title, "ROUND": rnd, "NEXT": nextlink(name), "DESC": desc, "INTRO": intro, "BODY": body.rstrip(), "SCRIPT": f(script.rstrip()), "END": f(rd("koi/end.js").rstrip())}
+    (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]] if m[1] in v else m[0], rd("koi/head.html").replace(old, new)), encoding="utf-8", newline="\n")
 KOISOL = json.loads(rd("koi/sol.json"))
 for i in range(1, 6):
     data = rd(f"koi/{i}.js").strip(); names = re.findall(r"^\{n:'(.*?)'", data, re.M); assert len(names) == 20, (i, len(names)); one = {k: x for k, x in KOISOL.items() if k[0] == str(i)}; assert len(one) == 8
@@ -452,6 +456,19 @@ for i in range(1, 11):
     qs = KC2.exam(i); KOIABOUT[f"koisecond{i}"] = ", ".join(q["n"] for q in qs) + " · 270분 · 400점"
     koipage(f"koisecond{i}", f"모의고사 {i}회", 270, "정보올림피아드 2차 대회처럼 270분 동안 코딩 4문제를 C++나 파이썬으로 풀어요. 부분점수가 있어요.", "270분 동안 코딩 4문제를 풀어요. C++와 파이썬 가운데 골라 쓰고, <b>부분문제</b>를 통과할 때마다 점수를 받아요. 여러 번 제출해도 점수가 깎이지 않아요. 네 문제를 모두 읽어 보고 시작해요.",
             rd("koi/code.html"), "const Q=" + json.dumps(qs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ",HEAD=" + json.dumps(KC2.HEAD) + ";\n" + rd("koi/code.js").replace("{{WHY}}", rd("koi/why.js").rstrip()).replace("{{EXEC}}", KOIEXEC).replace("{{KEYS}}", KOIKEYS), "2차")
+_s = importlib.util.spec_from_file_location("itccode", S / "itc" / "code.py"); IC = importlib.util.module_from_spec(_s); _s.loader.exec_module(IC)
+_s = importlib.util.spec_from_file_location("itcload", S / "itc" / "load.py"); IL = importlib.util.module_from_spec(_s); _s.loader.exec_module(IL)
+ITC = "청소년 IT경시대회"; _js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+for name, title in ITCMENU:
+    p, v, i = name[3:-2], name[-2], int(name[-1])
+    if p == "algo":
+        qs = IC.exam(v, i); KOIABOUT[name] = ", ".join(q["n"] for q in qs) + " · 210분 · 400점"
+        koipage(name, title, 210, f"{ITC} 알고리즘 부문 {ITCLV[v]}처럼 210분 동안 코딩 4문제를 C++나 파이썬으로 풀어요. 부분점수가 있어요.", "210분 동안 코딩 4문제를 풀어요. C++와 파이썬 가운데 골라 쓰고, <b>부분문제</b>를 통과할 때마다 점수를 받아요. 여러 번 제출해도 점수가 깎이지 않아요. 네 문제를 모두 읽어 보고 시작해요.",
+                rd("koi/code.html"), "const Q=" + _js(qs) + ",HEAD=" + json.dumps(IC.HEAD) + ";\n" + rd("koi/code.js").replace("{{WHY}}", rd("koi/why.js").rstrip()).replace("{{EXEC}}", KOIEXEC).replace("{{KEYS}}", KOIKEYS), ITC)
+    else:
+        qs = IL.exam(p, v, i); KOIABOUT[name] = "고르기 30문제와 답 쓰기 5문제 · 90분 · 500점"
+        koipage(name, title, 90, f"{ITC} {ITCPART[p]} 부문 {ITCLV[v]}처럼 90분 동안 코드를 읽고 푸는 35문제예요.", "90분 동안 35문제를 풀어요. 30번까지는 다섯 개 가운데 고르고, 31번부터는 답을 직접 써요. 종이에 변수의 값을 적으며 풀어요." + (" 64비트 컴퓨터에서 gcc로 실행했을 때의 결과를 물어요." if p == "c" else " 파이썬 3으로 실행했을 때의 결과를 물어요."),
+                rd("itc/exam.html"), "const Q=" + _js(qs) + ",KD=" + _js(IL.KIND[p]) + ";\n" + rd("itc/play.js"), ITC, "\n" + rd("itc/itc.css").rstrip())
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
@@ -513,6 +530,7 @@ INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들�
           "koi": ("정보올림피아드 1차 대회처럼 푸는 모의고사 5회를", "1차 대회는 <b>생각해서 푸는 1교시</b>와 <b>코딩으로 푸는 2교시</b>로 되어 있어요. 회마다 두 교시를 모두 풀어 볼 수 있어요. 코딩을 아직 배우지 않았으면 1교시부터 도전해요."),
           "koi2": ("정보올림피아드 2차 대회처럼 푸는 모의고사 10회를", "2차 대회는 <b>코딩 문제만 4개</b> 나와요. 1차보다 오래 생각해야 하지만, <b>부분문제</b>마다 점수가 있어서 조금씩 점수를 모을 수 있어요. 1차 모의고사의 2교시를 먼저 풀어 보고 오면 좋아요."),
           "sql": ("그림으로 배우고 바로 실행해 보는 SQL을", "SQL은 <b>자료 창고(데이터베이스)에게 부탁하는 말</b>이에요. 처음부터 쉽게 배우고 직접 실행해 보면서 <b>정보처리기능사 필기와 실기</b>까지 준비해요."),
+          "itc": ("청소년 IT경시대회처럼 푸는 모의고사 27회를", "해마다 3월과 9월에 열리는 대회예요. <b>알고리즘</b>, <b>Python</b>, <b>C언어</b> 가운데 나갈 부문을 고르고, <b>초등부</b>, <b>중등부</b>, <b>고등부</b>마다 3회씩 풀어 봐요."),
           "ipw": ("2027년부터 바뀐 정보처리기능사(프로그래밍기능사) 실기를", "2027년부터 실기는 <b>답을 직접 써 넣는 필답형</b>이에요. C언어, 자바, 파이썬 코드 읽기와 SQL 쓰기를 <b>실제 시험처럼 90분</b> 동안 풀어 봐요."),
           "ip": ("정보처리기능사(프로그래밍기능사) 필기를 쉬운 말과", "정보처리기능사는 <b>프로그램을 만드는 기초를 아는지</b> 보는 나라 자격증이에요. 어려운 말도 붕어빵, 도서관, 편지 같은 <b>쉬운 비유</b>로 배우고 문제로 확인해요."),
           "cospro3": ("COS Pro 3급 C++ 시험처럼 푸는 모의고사 10회를", "COS Pro 3급은 <b>C++로 짧은 프로그램을 쓸 수 있는지</b> 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요."),
@@ -525,6 +543,7 @@ for k, (m, n) in DSC.items():
     for a, b in (("{{TITLE}}", n), ("{{RANGE}}", INTROS[k][0]), ("왼쪽 위부터 차례대로 배워요. 노란색은 배운 것을 확인하는 문제예요.", INTROS[k][1]), ("{{CARDS}}", dscards(m))): assert a in t, a; t = t.replace(a, b)
     if k.startswith("cospro"): a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd({"cospro3py": "cospy/3", "cospro2py": "cospy/2"}.get(k, k) + "/about.html") + "</div></body>")
     if k == "koi2": a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd("koi2/about.html") + "</div></body>")
+    if k == "itc": a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd("itc/about.html") + "</div></body>")
     if k == "koi": a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd("koi/about.html") + "</div></body>")
     if k in ("ip", "ipw", "sql"): a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd(k + "/about.html") + "</div></body>")
     f.write_text(t, encoding="utf-8", newline="\n")

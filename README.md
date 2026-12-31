@@ -2,7 +2,7 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), 정보올림피아드 1차(`koi/`), 정보올림피아드 2차(`koi2/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), SQL(`sql/`), 정보처리기능사 필기(`ip/`), 정보처리기능사 실기(`ipw/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
+위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), 정보올림피아드 1차(`koi/`), 정보올림피아드 2차(`koi2/`), 청소년 IT경시대회(`itc/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), SQL(`sql/`), 정보처리기능사 필기(`ip/`), 정보처리기능사 실기(`ipw/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
 
 - `notepad/` `cnotepad/`: 메모장으로 C++와 C언어를 실행하는 방법(두 쪽의 글이 거의 같으니 함께 고친다)
 - `data/`: 자료구조 메뉴. 그 안에 스택(`stack/`), 큐(`queue/`), 트리(`tree/`), 그래프(`graph/`), 우선순위 큐(`pq/`), 연결 리스트(`linked/`), 정렬(`sort/`), 이진 탐색(`bsearch/`), 맵과 셋(`mapset/`), 확인문제(`datacheck1/`~`datacheck4/`)가 있다
@@ -111,6 +111,12 @@
 - 2교시 문제와 채점 자료는 `src/koi/code.py`, 화면은 `code.html`, `code.js`. 고치면 `py src/koi/code_test.py`로 C++와 파이썬 정답을 실제로 돌려 확인해요. 실행기는 `src/cospro/`의 `engine.js`, `py.js`를 같이 써요.
 - 끝낸 뒤의 "틀린 문제만 다시 풀기"는 `end.js`의 `REDO`(1차만)예요. 다시 푸는 문제 번호는 `RE`에 담고, 총점은 처음 점수 그대로 두어요.
 - 그다음 `py build.py`와 `bash src/koi/test.sh`로 화면을 점검해요. 기출문제는 유형과 난이도만 참고하고 모두 새로 만들어요.
+
+## 청소년 IT경시대회
+- `itc/`: 부문(알고리즘 `itcalgo`, Python `itcpy`, C언어 `itcc`)과 부(초 `e`, 중 `m`, 고 `h`)마다 모의고사 3회, 모두 27회(예: `itcpym2`). 형식은 제7회 대회를 따르고, 문항마다의 점수는 여기서 정한 것이에요. 메뉴 안내는 `src/itc/about.html`.
+- 실제 대회처럼 한 문제를 여러 부에 함께 내요. Python과 C언어는 회마다 64문제(`src/itc/py1.txt`, `c1.txt` 등, 쓰는 법은 `load.py` 맨 위), 알고리즘은 회마다 7문제(`src/itc/code.py`)예요.
+- Python·C언어 문제를 고치면 `py src/itc/check.py`로 코드를 실제로 돌려 답(`ans.json`)을 다시 구해요. 알고리즘은 `py src/itc/code_test.py`.
+- 화면은 `src/koi/`의 `head.html`, `code.html`, `code.js`, `end.js`를 같이 쓰고, 고르는 화면만 `src/itc/`의 `exam.html`, `play.js`, `itc.css`예요. 그다음 `py build.py`, `bash src/itc/test.sh`로 점검해요.
 
 ## 정보올림피아드 2차
 - `koi2/`, `koisecond1`~`koisecond10`: 모의고사 10회(코딩 4문제씩, 270분, 문제마다 100점, 부분문제 점수). 문항 수와 시간은 2026년 2차 대회 응시자 안내사항을 따르고, 문제마다 100점은 여기서 정한 것이에요. 메뉴 안내는 `src/koi2/about.html`.

@@ -1,0 +1,654 @@
+# e | B | 연산자 우선순위
+printf("%d", 20 - 12 / 4 * 2 + 1);
+= 5 | 13 | 15 | 17 | 19
+~ 나누기와 곱하기를 왼쪽부터 해요. 12 / 4 = 3, 3 × 2 = 6이고 20 - 6 + 1 = {ans}예요.
+# e | B | 앞에 붙은 증가
+int a = 3, b = 4;
+int c = ++a * b--;
+printf("%d %d %d", a, b, c);
+= 4 3 16 | 4 3 12 | 4 4 16 | 3 3 12 | 4 3 9
+~ `++a`는 먼저 1을 늘려 4가 되고, `b--`는 4를 쓴 뒤에 줄어요. c는 4 × 4예요.
+# e | B | 실수로 바꾸기
+int a = 9, b = 4;
+printf("%d %.2f", a / b, (double)a / b);
+= 2 2.25 | 2 2.00 | 2.25 2.25 | 3 2.25 | 2 2.30
+~ 정수끼리는 몫 2만 남아요. 하나를 실수로 바꾸면 2.25가 나와요.
+# e | L | 거꾸로 세기
+int s = 0;
+for (int i = 25; i > 5; i -= 6)
+    s = s + i % 5;
+printf("%d", s);
+= 3 | 8 | 9 | 10 | 64
+~ i는 25, 19, 13, 7이에요. 5로 나눈 나머지 0, 4, 3, 2를 더해 {ans}예요.
+# e | L | 조건 겹치기
+int c = 0;
+for (int i = 10; i <= 40; i++)
+    if (i % 5 == 0)
+        if (i % 2 != 0)
+            c++;
+printf("%d", c);
+= 2 | 3 | 4 | 6 | 7
+~ 5의 배수 가운데 홀수인 15, 25, 35를 세어 {ans}개예요.
+# e | L | 저금하기
+int m = 0, d = 0;
+while (m < 1000) {
+    d++;
+    m += 150;
+    if (d % 7 == 0) m -= 100;
+}
+printf("%d %d", d, m);
+= 7 1050 | 7 950 | 8 1100 | 8 1200 | 9 1250
+~ 7일까지 1050원이지만 7일째에 100원을 써서 950원이 돼요. 8일째에 1100원이 되어 멈춰요.
+# e | L | break
+int i, s = 0;
+for (i = 1; i <= 10; i++) {
+    s += i;
+    if (s > 20) break;
+}
+printf("%d %d", i, s);
+= 6 21 | 5 15 | 7 28 | 6 20 | 10 55
+~ 1부터 더하면 1, 3, 6, 10, 15, 21이에요. 21에서 멈추고 그때 i는 6이에요.
+# e | A | 배열 밀기
+int a[5] = {1, 2, 3, 4, 5};
+int t = a[0];
+for (int i = 0; i < 4; i++)
+    a[i] = a[i + 1];
+a[4] = t;
+printf("%d%d%d", a[0], a[3], a[4]);
+= 251 | 145 | 241 | 255 | 512
+~ 한 칸씩 앞으로 당기고 맨 앞의 1을 끝으로 보내요. 배열은 2, 3, 4, 5, 1이 돼요.
+# e | L | 두 겹 반복문
+int c = 0;
+for (int i = 0; i < 6; i++)
+    for (int j = 0; j < 6; j++)
+        if ((i + j) % 4 == 0)
+            c++;
+printf("%d", c);
+= 6 | 8 | 9 | 10 | 12
+~ i + j가 0, 4, 8인 칸을 세요. 1개, 5개, 3개로 모두 {ans}개예요.
+# e | F | 함수에서 함수 부르기
+int big(int a, int b) {
+    if (a > b) return a;
+    return b;
+}
+--
+printf("%d", big(big(4, 9), 7) - big(2, 3));
+= 1 | 2 | 4 | 6 | 7
+~ big(4, 9)는 9, big(9, 7)도 9예요. big(2, 3)은 3이라 9 - 3 = {ans}이에요.
+# e | L | 문자 찍기
+for (int i = 0; i < 6; i += 2)
+    printf("%c", 'A' + i);
+= ACE | ABC | BDF | ACEG | AAA
+~ i는 0, 2, 4예요. A에서 그만큼 뒤에 있는 글자 A, C, E가 나와요.
+# e | A | 짝수 번째 더하기
+int a[7] = {3, 1, 4, 1, 5, 9, 2};
+int s = 0;
+for (int i = 0; i < 7; i += 2)
+    s += a[i];
+printf("%d", s);
+= 11 | 12 | 14 | 16 | 25
+~ 0, 2, 4, 6번의 값 3, 4, 5, 2를 더해 {ans}예요.
+# em | B | 매크로와 괄호
+#define TWICE(x) x + x
+--
+int r = 3 * TWICE(4) - 1;
+printf("%d", r);
+= 11 | 15 | 21 | 23 | 24
+~ 글자 그대로 바뀌어 `3 * 4 + 4 - 1`이 돼요. 12 + 4 - 1 = {ans}예요.
+# em | F | 자릿수 재귀
+int f(int n) {
+    if (n == 0) return 0;
+    return f(n / 10) + (n % 10) * (n % 10);
+}
+--
+printf("%d", f(3142));
+= 10 | 20 | 24 | 29 | 30
+~ 자리마다 제곱해서 더해요. 9 + 1 + 16 + 4 = {ans}이에요.
+# em | A | 배열로 세기
+int a[8] = {3, 1, 3, 2, 3, 1, 5, 1};
+int c[6] = {0};
+for (int i = 0; i < 8; i++)
+    c[a[i]]++;
+printf("%d %d %d", c[1], c[4], c[3]);
+= 3 0 3 | 3 1 3 | 1 5 2 | 2 0 3 | 3 0 2
+~ c[k]는 k가 나온 횟수예요. 1은 세 번, 4는 없고, 3은 세 번 나와요.
+# em | A | 문자열 뒤집기
+char s[] = "stream";
+for (int i = 0, j = 5; i < j; i += 2, j -= 2) {
+    char t = s[i];
+    s[i] = s[j];
+    s[j] = t;
+}
+printf("%s", s);
+= maerts | mteras | mtares | sreamt | mtreas
+~ 0번과 5번, 2번과 3번만 바꿔요. s와 m, r과 e가 서로 바뀌어요.
+# em | B | 진법
+int a = 012, b = 0x12;
+printf("%d %d %x", a, b, 30);
+= 10 18 1e | 12 12 30 | 10 18 30 | 12 18 1e | 10 12 1e
+~ 0으로 시작하면 팔진수라 8 + 2 = 10, 0x는 십육진수라 16 + 2 = 18이에요. 30은 십육진수로 1e예요.
+# em | A | 이차원 배열의 줄 합
+int a[3][3] = {{4, 9, 2}, {3, 5, 8}, {8, 1, 6}};
+int m = 0;
+for (int j = 0; j < 3; j++) {
+    int s = 0;
+    for (int i = 0; i < 3; i++) s += a[i][j];
+    if (s > m) m = s;
+}
+printf("%d", m);
+= 14 | 15 | 16 | 17 | 18
+~ 세로줄의 합은 15, 15, 16이에요. 가로줄이 아니라 세로줄이라는 점을 살펴요.
+# em | L | 숫자 뒤집어 비교하기
+int c = 0;
+for (int n = 10; n < 100; n++) {
+    int r = n % 10 * 10 + n / 10;
+    if (n - r == 27) c++;
+}
+printf("%d", c);
+= 5 | 6 | 7 | 8 | 9
+~ 십의 자리가 일의 자리보다 3 큰 수예요. 30, 41, 52, 63, 74, 85, 96으로 {ans}개예요.
+# em | F | 규칙이 있는 재귀 출력
+void f(int n) {
+    if (n == 0) return;
+    printf("%d", n);
+    f(n / 2);
+    printf("%d", n);
+}
+--
+f(5);
+= 521125 | 521 | 512215 | 52125 | 125521
+~ 들어가면서 5, 2, 1을 찍고, 돌아 나오면서 1, 2, 5를 찍어요.
+# em | L | 최대공약수 구하기
+int a = 48, b = 180, c = 0;
+while (a != b) {
+    if (a > b) a -= b;
+    else b -= a;
+    c++;
+}
+printf("%d %d", a, c);
+= 12 6 | 12 5 | 6 6 | 24 4 | 12 7
+~ 큰 쪽에서 작은 쪽을 빼요. (48, 180)에서 132, 84, 36이 되고, (12, 36), (12, 24), (12, 12)로 끝나요.
+# em | B | 짧은 계산
+int a = 0, b = 5;
+if (a && b++) a = 9;
+if (a || b++) a = 7;
+printf("%d %d", a, b);
+= 7 6 | 7 7 | 9 6 | 7 5 | 0 7
+~ a가 0이면 `&&` 뒤는 보지 않아 b가 그대로예요. `||`에서는 뒤도 보아야 하니 b가 6이 돼요.
+# emh | P | 주소로 넘기기
+void f(int *a, int b) {
+    *a = *a + b;
+    b = *a;
+}
+--
+int x = 4, y = 6;
+f(&x, y);
+f(&y, x);
+printf("%d %d", x, y);
+= 10 16 | 10 10 | 4 6 | 10 6 | 16 10
+~ 주소를 준 것만 바뀌어요. x는 4 + 6 = 10, y는 6 + 10 = 16이에요.
+# emh | B | 시프트와 비트
+int n = 45;
+printf("%d %d %d", n >> 2, n & 15, (n >> 3) & 1);
+= 11 13 1 | 11 13 0 | 22 13 1 | 11 15 1 | 180 13 1
+~ 45는 101101이에요. 오른쪽으로 두 칸 밀면 1011(11), 끝 네 자리는 1101(13), 3번 자리는 1이에요.
+# emh | F | 두 수의 재귀
+int f(int n, int k) {
+    if (k == 0 || k == n) return 1;
+    return f(n - 1, k - 1) + f(n - 1, k);
+}
+--
+printf("%d", f(6, 2) + f(5, 3));
+= 20 | 25 | 30 | 35 | 21
+~ n개에서 k개를 고르는 방법의 수예요. 6개에서 2개는 15, 5개에서 3개는 10이에요.
+# emh | A | 끼워 넣기 정렬
+int a[5] = {4, 2, 5, 1, 3}, c = 0;
+for (int i = 1; i < 5; i++) {
+    int x = a[i], j = i - 1;
+    while (j >= 0 && a[j] > x) {
+        a[j + 1] = a[j];
+        j--;
+        c++;
+    }
+    a[j + 1] = x;
+}
+printf("%d", c);
+= 4 | 5 | 6 | 7 | 10
+~ 한 칸씩 밀린 횟수를 세요. 2를 넣을 때 1번, 5는 0번, 1은 3번, 3은 2번 밀려 {ans}번이에요.
+# emh | L | 소수 판별
+int s = 0;
+for (int n = 20; n <= 40; n++) {
+    int d = 2;
+    while (d * d <= n && n % d) d++;
+    if (d * d > n) s += n;
+}
+printf("%d", s);
+= 83 | 96 | 112 | 120 | 159
+~ 끝까지 나누어지지 않는 소수 23, 29, 31, 37을 더해 {ans}이에요.
+# emh | A | 회전하는 배열
+int a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}, b[3][3];
+for (int i = 0; i < 3; i++)
+    for (int j = 0; j < 3; j++)
+        b[j][2 - i] = a[i][j];
+printf("%d %d %d", b[0][0], b[0][2], b[2][1]);
+= 7 1 6 | 3 9 4 | 7 1 4 | 1 7 6 | 9 3 6
+~ 시계 방향으로 한 번 돌려요. 첫 줄은 7, 4, 1, 끝 줄은 9, 6, 3이 돼요.
+# emh | L | 규칙 찾기
+int a = 1, b = 1;
+for (int i = 0; i < 8; i++) {
+    int t = (a + b * 2) % 10;
+    a = b;
+    b = t;
+}
+printf("%d %d", a, b);
+= 1 1 | 1 3 | 5 1 | 7 3 | 3 5
+~ 앞의 앞 수와 앞 수의 2배를 더해 끝자리만 남겨요. 1, 1, 3, 7, 7, 1, 9, 9, 7, 3처럼 이어지는 것을 차례로 적어 봐요.
+# emh | F | 배열과 재귀
+int a[6] = {3, 8, 2, 7, 5, 1};
+int f(int l, int r) {
+    if (l == r) return a[l];
+    int m = (l + r) / 2, x = f(l, m), y = f(m + 1, r);
+    return x > y ? x - y : y - x;
+}
+--
+printf("%d", f(0, 5));
+= 0 | 2 | 3 | 5 | 8
+~ 반씩 나누어 차이를 구해요. 왼쪽은 |3 - 8| = 5와 2의 차 3, 오른쪽은 |7 - 5| = 2와 1의 차 1이라 {ans}예요.
+# m | A | 문자열 비교
+char a[3][6] = {"kiwi", "grape", "apple"};
+int m = 0;
+for (int i = 1; i < 3; i++)
+    if (strcmp(a[i], a[m]) < 0) m = i;
+printf("%s %d", a[m], m);
+= apple 2 | grape 1 | kiwi 0 | apple 0 | apple 3
+~ `strcmp`가 0보다 작으면 앞의 것이 사전에서 먼저예요. 가장 앞선 apple의 번호는 2예요.
+# m | L | 안쪽 반복만 끝내기
+int c = 0;
+for (int i = 1; i <= 5; i++) {
+    for (int j = 1; j <= 5; j++) {
+        if (j == i) break;
+        if (j % 2) continue;
+        c++;
+    }
+}
+printf("%d", c);
+= 2 | 4 | 6 | 10 | 12
+~ `break`는 안쪽 반복만 끝내요. i보다 작은 짝수를 세면 0, 0, 1, 1, 2개로 모두 {ans}개예요.
+# mh | P | 포인터 옮기기
+int a[] = {5, 10, 15, 20, 25};
+int *p = a, *q = a + 4;
+int x = *p++;
+int y = *--q;
+printf("%d %d %d %d", x, *p, y, (int)(q - p));
+= 5 10 20 2 | 10 10 20 2 | 5 10 25 3 | 5 5 20 3 | 5 10 20 3
+~ `*p++`는 5를 꺼낸 뒤 옮겨 가고, `*--q`는 먼저 옮긴 뒤 20을 꺼내요. 1번과 3번의 사이는 2칸이에요.
+# mh | P | 구조체 포인터
+struct S {
+    int n;
+    struct S *p;
+};
+--
+struct S a = {1, NULL}, b = {2, &a}, c = {3, &b};
+c.p->p->n = 7;
+c.p->n += c.n;
+printf("%d %d", a.n, b.n);
+= 7 5 | 1 5 | 7 2 | 1 7 | 5 7
+~ c에서 화살표를 두 번 따라가면 a라서 7이 되고, 한 번 따라간 b는 2 + 3 = 5가 돼요.
+# mh | F | 메모이제이션
+int d[20], c = 0;
+int f(int n) {
+    if (n < 2) return 1;
+    if (d[n]) return d[n];
+    c++;
+    return d[n] = f(n - 1) + f(n - 2);
+}
+--
+int r = f(9);
+printf("%d %d", r, c);
+= 55 8 | 55 9 | 34 8 | 89 9 | 55 54
+~ 1, 1, 2, 3, 5, 8, 13, 21, 34, 55로 커져요. 2부터 9까지 한 번씩 8번만 계산해요.
+# mh | A | 문자 바꾸기
+char s[] = "Code2Win";
+for (int i = 0; s[i]; i++)
+    if (s[i] >= 'a' && s[i] <= 'z') s[i] = 'a' + (s[i] - 'a' + 13) % 26;
+printf("%s", s);
+= Cbqr2Wva | Pbqr2Jva | Cbqr5Wva | Cpef2Wjo | Cbqr2Wav
+~ 소문자만 13칸 뒤로 보내요. o → b, d → q, e → r, i → v, n → a이고 대문자와 숫자는 그대로예요.
+# mh | B | 부호 없는 수
+unsigned int a = 1;
+int b = -2;
+printf("%s %d", a + b > 0 ? "plus" : "minus", b / 2 * 3 % 2);
+= plus -1 | minus -1 | plus 1 | minus 1 | plus 0
+~ 부호 없는 수와 섞이면 결과도 부호가 없어 아주 큰 수가 돼요. 뒤는 -1 × 3 = -3이고 2로 나눈 나머지는 -1이에요.
+# mh | P | 문자열 포인터 세기
+char s[] = "one two  three";
+char *p = s;
+int c = 0, in = 0;
+while (*p) {
+    if (*p != ' ' && !in) c++;
+    in = *p++ != ' ';
+}
+printf("%d %d", c, (int)(p - s));
+= 3 14 | 4 14 | 3 13 | 3 15 | 11 14
+~ 빈칸이 아닌 글자가 새로 시작될 때만 세어 낱말은 3개예요. p는 끝까지 14칸을 갔어요.
+# mh | L | 빈칸 채우기
+> 5 4 3 2 1
+int a[5] = {1, 2, 3, 4, 5};
+for (int i = 0; i < 5 / 2; i++) {
+    int t = a[i];
+    a[i] = a[□];
+    a[□] = t;
+}
+for (int i = 0; i < 5; i++) printf("%d ", a[i]);
+= 4 - i | 5 - i | i + 1 | 4 | i * 2
+~ 양 끝에서 같은 거리에 있는 것끼리 바꿔요. 0번의 짝은 4번, 1번의 짝은 3번이라 `4 - i`예요.
+# mh | F | 정적 변수와 재귀
+int f(int n) {
+    static int s = 0;
+    s += n;
+    if (n > 1) f(n - 1);
+    return s;
+}
+--
+int a = f(4);
+int b = f(2);
+printf("%d %d", a, b);
+= 10 13 | 10 3 | 4 6 | 10 12 | 4 13
+~ s는 처음 한 번만 0이 되고 계속 쌓여요. 4 + 3 + 2 + 1 = 10, 여기에 2 + 1을 더해 13이에요.
+# mh | A | 스택으로 계산하기
+char s[] = "62-3*5+";
+int st[10], t = 0;
+for (int i = 0; s[i]; i++) {
+    if (s[i] >= '0') st[t++] = s[i] - '0';
+    else {
+        int b = st[--t], a = st[--t];
+        st[t++] = s[i] == '+' ? a + b : s[i] == '-' ? a - b : a * b;
+    }
+}
+printf("%d %d", st[0], t);
+= 17 1 | 5 1 | 17 0 | 32 1 | -7 1
+~ 6 - 2 = 4, 4 × 3 = 12, 12 + 5 = 17이에요. 마지막에는 답 하나만 남아요.
+# mh | P | 열거형과 switch
+enum { RED = 2, GREEN, BLUE = 7, PINK };
+int s = 0;
+for (int i = RED; i <= PINK; i++)
+    switch (i) {
+        case GREEN: s += 10; break;
+        case PINK: s += 100;
+        case RED: s += 1;
+    }
+printf("%d %d", s, GREEN + PINK);
+= 112 11 | 111 11 | 112 10 | 113 11 | 12 9
+~ GREEN은 3, PINK는 8이에요. PINK에는 `break`가 없어 101이 더해져 1 + 10 + 101 = 112예요.
+# h | P | 함수를 넘기기
+int twice(int (*f)(int), int x) { return f(f(x)); }
+int inc(int x) { return x + 1; }
+int sq(int x) { return x * x; }
+--
+printf("%d %d", twice(sq, 3), twice(inc, twice(sq, 2)));
+= 81 18 | 81 17 | 9 18 | 81 6 | 27 18
+~ 받은 함수를 두 번 써요. 3 → 9 → 81이고, 2 → 4 → 16 → 17 → 18이에요.
+# h | P | 연결 리스트에 끼워 넣기
+struct N {
+    int v;
+    struct N *next;
+};
+--
+struct N a[5];
+int x[5] = {4, 1, 5, 2, 3};
+struct N *h = NULL;
+for (int i = 0; i < 5; i++) {
+    struct N **p = &h;
+    while (*p && (*p)->v < x[i]) p = &(*p)->next;
+    a[i].v = x[i];
+    a[i].next = *p;
+    *p = &a[i];
+}
+printf("%d %d", h->next->next->v, a[0].next->v);
+= 3 5 | 5 1 | 3 1 | 5 5 | 2 5
+~ 작은 것부터 이어지도록 자리를 찾아 끼워요. 1, 2, 3, 4, 5가 되니 세 번째는 3, 4 다음은 5예요.
+# h | B | 비트 뒤집기
+unsigned char x = 0x1D, r = 0;
+for (int i = 0; i < 8; i++) {
+    r = r << 1 | (x & 1);
+    x >>= 1;
+}
+printf("%d", r);
+= 29 | 184 | 226 | 92 | 71
+~ 0x1D는 00011101이에요. 거꾸로 하면 10111000이고 128 + 32 + 16 + 8 = {ans}예요.
+# h | P | 배열과 포인터의 크기
+char a[] = "hello";
+char b[10] = "hi";
+char *c = a;
+printf("%d %d %d", (int)sizeof(a), (int)sizeof(b), (int)(strlen(c) + strlen(b)));
+= 6 10 7 | 5 10 7 | 6 2 7 | 6 10 15 | 5 2 7
+~ `sizeof`는 배열의 크기라 끝의 `'\0'`까지 6, b는 10이에요. `strlen`은 글자만 세어 5 + 2예요.
+# h | F | 최소 비용
+int a[6] = {0, 4, 1, 7, 2, 3};
+int f(int n) {
+    if (n <= 0) return 0;
+    int x = f(n - 1), y = f(n - 2);
+    return a[n] + (x < y ? x : y);
+}
+--
+printf("%d", f(5));
+= 5 | 6 | 7 | 9 | 17
+~ 한 칸이나 두 칸씩 올라 5번을 꼭 밟는 가장 적은 비용이에요. 2번, 4번, 5번을 밟으면 1 + 2 + 3 = {ans}이에요.
+# h | A | 접두사 표
+char s[] = "ababaca";
+int p[7] = {0};
+for (int i = 1, j = 0; i < 7; i++) {
+    while (j && s[i] != s[j]) j = p[j - 1];
+    if (s[i] == s[j]) j++;
+    p[i] = j;
+}
+for (int i = 0; i < 7; i++) printf("%d", p[i]);
+= 0012301 | 0012300 | 0012341 | 0123401 | 0011231
+~ 앞부분과 끝부분이 같은 가장 긴 길이예요. ababa에서는 aba로 3, c에서 0으로 돌아가고 마지막 a가 1이에요.
+# h | P | 매크로와 부작용
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+--
+int x = 5, y = 3;
+int m = MAX(x++, y++);
+printf("%d %d %d", m, x, y);
+= 6 7 4 | 5 6 4 | 6 6 4 | 5 7 4 | 6 7 3
+~ x++가 비교할 때와 고를 때 두 번 실행돼요. 비교 뒤 x는 6, 고르면서 6을 돌려주고 7이 돼요.
+# h | F | 서로 부르는 함수
+int b(int n);
+int a(int n) { return n <= 0 ? 1 : b(n - 1) + a(n - 2); }
+int b(int n) { return n <= 0 ? 0 : a(n - 1) + 1; }
+--
+printf("%d %d", a(5), b(5));
+= 7 8 | 8 7 | 9 6 | 10 9 | 5 6
+~ a(0) = 1, b(0) = 0에서 작은 수부터 채워요. a는 1, 1, 3, 3, 7, 7이고 b는 0, 2, 2, 4, 4, 8이에요.
+# h | P | 동적 이차원 배열
+int n = 3;
+int **a = malloc(n * sizeof(int *));
+for (int i = 0; i < n; i++) {
+    a[i] = calloc(n, sizeof(int));
+    for (int j = 0; j <= i; j++) a[i][j] = i + j;
+}
+int *t = a[0];
+a[0] = a[2];
+a[2] = t;
+printf("%d %d %d", a[0][1], a[1][1], a[2][1]);
+for (int i = 0; i < n; i++) free(a[i]);
+free(a);
+= 3 2 0 | 0 2 3 | 3 2 3 | 1 2 0 | 3 1 0
+~ 줄의 주소만 바꿔도 줄 전체가 바뀐 것과 같아요. 2번 줄은 2, 3, 4, 0번 줄은 0, 0, 0이었어요.
+# h | A | 배낭 문제
+int w[4] = {2, 3, 4, 5}, v[4] = {3, 4, 5, 8}, d[9] = {0};
+for (int i = 0; i < 4; i++)
+    for (int j = 8; j >= w[i]; j--)
+        if (d[j - w[i]] + v[i] > d[j]) d[j] = d[j - w[i]] + v[i];
+printf("%d %d", d[8], d[6]);
+= 12 8 | 11 8 | 12 9 | 13 8 | 12 7
+~ 무게 8까지는 3과 5를 골라 4 + 8 = 12예요. 무게 6까지는 5 하나, 또는 2와 4를 골라 8이에요.
+# h | L | 다익스트라
+int g[5][5] = {{0, 2, 7, 0, 0}, {0, 0, 3, 9, 0}, {0, 0, 0, 1, 8}, {0, 0, 0, 0, 4}, {0}};
+int d[5] = {0, 99, 99, 99, 99}, u[5] = {0};
+for (int k = 0; k < 5; k++) {
+    int m = -1;
+    for (int i = 0; i < 5; i++)
+        if (!u[i] && (m < 0 || d[i] < d[m])) m = i;
+    u[m] = 1;
+    for (int i = 0; i < 5; i++)
+        if (g[m][i] && d[m] + g[m][i] < d[i]) d[i] = d[m] + g[m][i];
+}
+printf("%d %d", d[3], d[4]);
+= 6 10 | 11 15 | 8 12 | 6 13 | 8 10
+~ 0 → 1 → 2 → 3으로 2 + 3 + 1 = 6이 가장 짧아요. 여기서 4를 더한 10이 곧장 가는 13보다 짧아요.
+# h | P | void 포인터
+int cmp(const void *a, const void *b) {
+    int x = *(const int *)a, y = *(const int *)b;
+    if (x % 3 != y % 3) return x % 3 - y % 3;
+    return y - x;
+}
+--
+int a[6] = {4, 9, 2, 7, 6, 5};
+qsort(a, 6, sizeof(int), cmp);
+for (int i = 0; i < 6; i++) printf("%d", a[i]);
+= 967452 | 967425 | 694725 | 976542 | 527496
+~ 3으로 나눈 나머지가 작은 것부터, 같으면 큰 수부터 놓아요. (9, 6), (7, 4), (5, 2) 차례예요.
+# e | L | 버스 승객
+< 4\n5 0\n8 3\n2 6\n4 1
+int n, a, b, now = 0, m = 0;
+scanf("%d", &n);
+for (int i = 0; i < n; i++) {
+    scanf("%d %d", &a, &b);
+    now = now - b + a;
+    if (now > m) m = now;
+}
+printf("%d %d", now, m);
+~ 정류장마다 b명이 내리고 a명이 타요. 버스에는 5, 10, 6, 9명이 있게 돼요.
+# e | A | 배열에서 짝 찾기
+int a[6] = {2, 9, 4, 7, 5, 6}, c = 0;
+for (int i = 0; i < 6; i++)
+    for (int j = i + 1; j < 6; j++)
+        if (a[i] + a[j] == 11) c++;
+printf("%d", c);
+~ 합이 11인 짝은 2와 9, 4와 7, 5와 6이에요. 모두 {ans}쌍이에요.
+# em | A | 성적의 순위
+< 6\n70 95 80 95 60 80
+int n, a[10];
+scanf("%d", &n);
+for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+for (int i = 0; i < n; i++) {
+    int r = 1;
+    for (int j = 0; j < n; j++)
+        if (a[j] > a[i]) r++;
+    printf("%d", r);
+}
+~ 나보다 점수가 높은 사람의 수에 1을 더하면 등수예요. 점수가 같으면 등수도 같아요.
+# em | L | 수 만들기
+int c = 0, last = 0;
+for (int x = 0; x <= 10; x++)
+    for (int y = 0; y <= 10; y++)
+        if (3 * x + 5 * y == 41) {
+            c++;
+            last = x * y;
+        }
+printf("%d %d", c, last);
+~ 3x + 5y = 41인 짝은 (2, 7), (7, 4)예요. (12, 1)은 x가 10을 넘어 들어가지 않아요. 마지막 짝의 곱은 28이에요.
+# em | F | 숫자 만들기 놀이
+int c = 0;
+void f(int n) {
+    if (n == 1) {
+        c++;
+        return;
+    }
+    if (n % 2 == 0) f(n / 2);
+    if (n > 2) f(n - 1);
+}
+--
+f(10);
+printf("%d", c);
+~ 1까지 줄이는 방법의 수예요. f(2) = 1, f(3) = 1, f(4) = 2, f(5) = 2, f(6) = 3, f(7) = 3, f(8) = 5, f(9) = 5, f(10) = 2 + 5예요.
+# mh | A | 너비 우선 탐색
+int g[4][5] = {{1, 1, 0, 1, 1}, {0, 1, 0, 1, 0}, {1, 1, 1, 1, 0}, {1, 0, 0, 1, 1}};
+int d[4][5] = {{1}}, q[40], f = 0, r = 0;
+int dx[] = {1, -1, 0, 0}, dy[] = {0, 0, 1, -1};
+q[r++] = 0;
+while (f < r) {
+    int x = q[f] / 5, y = q[f] % 5;
+    f++;
+    for (int k = 0; k < 4; k++) {
+        int nx = x + dx[k], ny = y + dy[k];
+        if (nx < 0 || ny < 0 || nx > 3 || ny > 4 || !g[nx][ny] || d[nx][ny]) continue;
+        d[nx][ny] = d[x][y] + 1;
+        q[r++] = nx * 5 + ny;
+    }
+}
+printf("%d %d %d", d[3][4], d[0][4], r);
+~ 왼쪽 위를 1로 두고 가까운 칸부터 수를 적어요. 오른쪽 아래는 8, 오른쪽 위는 9이고, 갈 수 있는 1의 칸은 13개예요.
+# mh | P | 학생 고르기
+struct S {
+    char name[8];
+    int kor, math;
+};
+--
+struct S a[4] = {{"min", 80, 90}, {"seo", 95, 75}, {"jun", 70, 99}, {"ha", 95, 74}};
+struct S *b = a;
+for (struct S *p = a + 1; p < a + 4; p++)
+    if (p->kor + p->math > b->kor + b->math || p->kor + p->math == b->kor + b->math && p->kor > b->kor) b = p;
+printf("%s %d", b->name, (int)(b - a));
+~ 합은 170, 170, 169, 169예요. 합이 같으면 국어 점수가 높은 seo가 앞서요.
+# h | F | 조합 만들기
+int a[5] = {1, 2, 3, 5, 8}, c = 0, m = 0;
+void f(int i, int s, int k) {
+    if (s > 10) return;
+    if (i == 5) {
+        if (s == 10) c++;
+        if (k > m) m = k;
+        return;
+    }
+    f(i + 1, s + a[i], k + 1);
+    f(i + 1, s, k);
+}
+--
+f(0, 0, 0);
+printf("%d %d", c, m);
+~ 합이 10인 것은 2 + 8과 2 + 3 + 5로 2가지예요. 합이 10 이하이면서 가장 많이 고르면 1, 2, 3이나 1, 2, 5처럼 3개예요.
+# h | P | 이진 검색 트리
+struct N {
+    int v;
+    struct N *l, *r;
+} t[10];
+int n = 0;
+struct N *add(struct N *p, int v) {
+    if (!p) {
+        t[n].v = v;
+        return &t[n++];
+    }
+    if (v < p->v) p->l = add(p->l, v);
+    else p->r = add(p->r, v);
+    return p;
+}
+int f(struct N *p) {
+    if (!p) return 0;
+    int a = f(p->l), b = f(p->r);
+    printf("%d", p->v);
+    return 1 + (a > b ? a : b);
+}
+--
+int a[6] = {5, 2, 8, 1, 4, 3};
+struct N *root = NULL;
+for (int i = 0; i < 6; i++) root = add(root, a[i]);
+int h = f(root);
+printf(" %d", h);
+~ 왼쪽, 오른쪽을 먼저 돌고 자기를 찍는 후위 순회예요. 5 → 2 → 4 → 3으로 이어지는 길이 가장 길어 높이는 4예요.
+# h | B | 상태를 비트로 담기
+int c[4][4] = {{0, 3, 6, 4}, {3, 0, 2, 7}, {6, 2, 0, 5}, {4, 7, 5, 0}};
+int d[16][4];
+for (int m = 0; m < 16; m++)
+    for (int i = 0; i < 4; i++) d[m][i] = 999;
+d[1][0] = 0;
+for (int m = 1; m < 16; m++)
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++)
+            if (!(m >> j & 1) && d[m][i] + c[i][j] < d[m | 1 << j][j]) d[m | 1 << j][j] = d[m][i] + c[i][j];
+int r = 999;
+for (int i = 1; i < 4; i++)
+    if (d[15][i] + c[i][0] < r) r = d[15][i] + c[i][0];
+printf("%d", r);
+~ 네 곳을 모두 한 번씩 들러 돌아오는 가장 짧은 길이예요. 0 → 1 → 2 → 3 → 0으로 3 + 2 + 5 + 4 = {ans}예요.
