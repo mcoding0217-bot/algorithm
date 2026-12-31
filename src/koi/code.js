@@ -26,10 +26,11 @@ const dead=r=>r.ph==='compile'||r.ph==='unsup'||r.st==='dead';
 $('run').onclick=()=>task(async gone=>{const code=$('ta').value;say('',WAIT()+'실행하는 중이에요...');let h='',c='';for(const [i,[a,w]] of Q[k].ex.entries()){const r=await exec({c:code,i:a});if(gone())return;const o=r.o.trimEnd(),ok=r.st==='done'&&trim(r.o)===w;if(!ok)c='x';
   h+=dead(r)?`<h3>실행하지 못했어요</h3>${trouble(r)}`:`<h3>예제 ${i+1} ${ok?'결과가 같아요':'결과가 달라요'}</h3><div class="io"><div>나와야 할 출력<pre>${esc(w)}</pre></div><div>내 출력<pre class="my">${esc(o||'(없음)')}</pre></div></div>${r.st==='done'?'':trouble(r)}`;if(r.st!=='done')break}say(c,h)});
 $('go').onclick=()=>task(async gone=>{const q=Q[k],n=k,code=$('ta').value;say('',WAIT()+'채점하는 중이에요...');const R=[];let err=null;
- for(const [j,s] of q.sub.entries()){let f=null;for(const [a,w] of s.d){const r=await exec({c:code,i:a});if(gone())return;if(dead(r))return say('x','<h3>채점하지 못했어요</h3>'+trouble(r));if(r.st!=='done'||trim(r.o)!==w){f=r;break}}R.push(f);if(f&&f.st!=='done'&&!err)err=f;if(gone())return;say('',`채점하는 중이에요... 부분문제 ${j+1} / ${q.sub.length}`)}
+ for(const [j,s] of q.sub.entries()){let f=null;for(const [a,w] of s.d){const r=await exec({c:code,i:a});if(gone())return;if(dead(r))return say('x','<h3>채점하지 못했어요</h3>'+trouble(r));if(r.st!=='done'||trim(r.o)!==w){f={...r,a,w};break}}R.push(f);if(f&&f.st!=='done'&&!err)err=f;if(gone())return;say('',`채점하는 중이에요... 부분문제 ${j+1} / ${q.sub.length}`)}
  P0=1;N[n]=(N[n]||0)+1;G[n]=q.sub.map((_,j)=>+(!R[j]||!!(G[n]||[])[j]));if(!END)S[n]=got(n)===q.p?1:3;save();board0();$('su').innerHTML=subs(q);const now=q.sub.reduce((a,s,j)=>a+(R[j]?0:s.p),0);
- say(now===q.p?'ok':'x',`<h3>이번 제출 ${now}점 / ${q.p}점</h3><ul class="sp">${q.sub.map((s,j)=>`<li class="${R[j]?'':'ok'}">부분문제 ${j+1} (${s.p}점): ${!R[j]?'통과':R[j].st==='done'?'틀린 답이 있어요':R[j].st==='slow'?'시간이 너무 오래 걸려요':'실행하다가 멈췄어요'}</li>`).join('')}</ul>${err?trouble(err):''}${now<got(n)?`<p>지금까지 통과한 부분문제를 모두 더한 점수는 ${got(n)}점이에요.</p>`:''}`)});
+ say(now===q.p?'ok':'x',`<h3>이번 제출 ${now}점 / ${q.p}점</h3><ul class="sp">${q.sub.map((s,j)=>`<li class="${R[j]?'':'ok'}">부분문제 ${j+1} (${s.p}점): ${!R[j]?'통과':R[j].st==='done'?'틀린 답이 있어요':R[j].st==='slow'?'시간이 너무 오래 걸려요':'실행하다가 멈췄어요'}</li>`).join('')}</ul>${err?trouble(err):''}${now<got(n)?`<p>지금까지 통과한 부분문제를 모두 더한 점수는 ${got(n)}점이에요.</p>`:''}${why(R,q)}`)});
 $('rs').onclick=()=>{if($('ta').value!==first()&&!confirm('지금까지 쓴 코드를 지우고 처음 코드로 돌아갈까요?'))return;busy++;$('run').disabled=$('go').disabled=false;C[k]=null;save();put(first());say('','처음 코드로 돌아왔어요.')};
+{{WHY}}
 {{KEYS}}
 $('lcpp').onclick=()=>lang(false);$('lpy').onclick=()=>lang(true);
 $('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);

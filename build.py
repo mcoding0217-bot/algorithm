@@ -445,13 +445,13 @@ for i in range(1, 6):
             rd("koi/exam.html"), f"const NO={i},SOL={json.dumps(one, separators=(',', ':'))};\n" + rd("koi/widgets.js") + data + "\n" + rd("koi/play.js"))
     qs = KC.exam(i); KOIABOUT[f"koicode{i}"] = ", ".join(q["n"] for q in qs) + " · 100분 · 400점"
     koipage(f"koicode{i}", f"{i}회 2교시", 100, "정보올림피아드 1차 대회 2교시처럼 100분 동안 코딩 3문제를 C++나 파이썬으로 풀어요. 부분점수가 있어요.", "100분 동안 코딩 3문제를 풀어요. C++와 파이썬 가운데 골라 쓰고, <b>부분문제</b>를 통과할 때마다 점수를 받아요. 여러 번 제출해도 점수가 깎이지 않아요.",
-            rd("koi/code.html"), "const Q=" + json.dumps(qs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ",HEAD=" + json.dumps(KC.HEAD) + ";\n" + rd("koi/code.js").replace("{{EXEC}}", KOIEXEC).replace("{{KEYS}}", KOIKEYS))
+            rd("koi/code.html"), "const Q=" + json.dumps(qs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ",HEAD=" + json.dumps(KC.HEAD) + ";\n" + rd("koi/code.js").replace("{{WHY}}", rd("koi/why.js").rstrip()).replace("{{EXEC}}", KOIEXEC).replace("{{KEYS}}", KOIKEYS))
 
 _s = importlib.util.spec_from_file_location("koi2code", S / "koi2" / "code.py"); KC2 = importlib.util.module_from_spec(_s); _s.loader.exec_module(KC2)
 for i in range(1, 11):
     qs = KC2.exam(i); KOIABOUT[f"koisecond{i}"] = ", ".join(q["n"] for q in qs) + " · 270분 · 400점"
     koipage(f"koisecond{i}", f"모의고사 {i}회", 270, "정보올림피아드 2차 대회처럼 270분 동안 코딩 4문제를 C++나 파이썬으로 풀어요. 부분점수가 있어요.", "270분 동안 코딩 4문제를 풀어요. C++와 파이썬 가운데 골라 쓰고, <b>부분문제</b>를 통과할 때마다 점수를 받아요. 여러 번 제출해도 점수가 깎이지 않아요. 네 문제를 모두 읽어 보고 시작해요.",
-            rd("koi/code.html"), "const Q=" + json.dumps(qs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ",HEAD=" + json.dumps(KC2.HEAD) + ";\n" + rd("koi/code.js").replace("{{EXEC}}", KOIEXEC).replace("{{KEYS}}", KOIKEYS), "2차")
+            rd("koi/code.html"), "const Q=" + json.dumps(qs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ",HEAD=" + json.dumps(KC2.HEAD) + ";\n" + rd("koi/code.js").replace("{{WHY}}", rd("koi/why.js").rstrip()).replace("{{EXEC}}", KOIEXEC).replace("{{KEYS}}", KOIKEYS), "2차")
 
 # C++언어 화면: 배울 것을 차례대로 카드로 보여 준다
 INTRO = {"cout": "화면에 출력하기", "notepad": "내 컴퓨터에서 실행 파일 만들기", "cin": "숫자와 글자 입력받기", "if": "조건에 따라 다르게 하기", "for": "정해진 만큼 반복하기", "while": "조건이 맞는 동안 반복하기",
