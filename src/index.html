@@ -6,6 +6,7 @@
 .home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
 .home a{display:block;background:#fff;border-radius:22px;padding:18px;color:var(--ink);text-decoration:none}.home a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
 .home svg{display:block;width:100%;height:auto;border-radius:14px}.home h2{margin:14px 0 4px;font-size:26px}.home p{margin:0;color:var(--sub)}
+.shelf{display:flex;align-items:center;gap:20px;margin:24px 0 0;background:#fff0b3;border-radius:22px;padding:14px 20px;color:var(--ink);text-decoration:none}.shelf:hover,.shelf:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--cw)}.shelf svg{width:110px;flex:none}.shelf h2{margin:0 0 2px;font-size:26px}.shelf p{margin:0}
 .find{margin:22px 0 0}.find label{display:block;font:24px/1.4 Jua,"Malgun Gothic",sans-serif;margin-bottom:8px}
 .find input{display:block;width:100%;min-height:60px;padding:0 20px;font:inherit;font-size:20px;color:var(--ink);background:#fff;border:3px solid #8db8e8;border-radius:18px}.find input:focus{outline:0;border-color:var(--cw)}
 .eg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;color:var(--sub)}.eg .btn{min-height:44px}
@@ -19,6 +20,7 @@
 <form class="find" id="find" role="search"><label for="q">무엇을 배우고 싶어요?</label><input id="q" type="search" placeholder="예: 배열, 정렬, 1257" autocomplete="off" enterkeyhint="search">
 <div class="eg" id="eg"><span>이렇게 찾아봐요</span><button type="button" class="btn b">반복문</button><button type="button" class="btn b">파이썬 리스트</button><button type="button" class="btn b">최단 거리</button><button type="button" class="btn b">배낭</button></div>
 <p id="count" role="status"></p><ul id="hits"></ul><button type="button" class="btn b" id="more" style="margin-top:12px" hidden>모두 보기</button></form>
+<a class="shelf" href="https://mcoding0217-bot.github.io/textbooks/"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="#1c2b3a" stroke-width="3" stroke-linejoin="round"><rect x="20" y="18" width="18" height="56" rx="3" fill="#7fd19a"/><rect x="38" y="26" width="16" height="48" rx="3" fill="#9ecbff"/><rect x="54" y="14" width="20" height="60" rx="3" fill="#ff9d7a"/><path d="M78 26l15-4 12 48-15 4z" fill="#c9a7ff"/><path d="M12 76h98" stroke-width="5" stroke-linecap="round"/></g></svg><div><h2>교재 책장</h2><p>학원 교재 15권을 한 장씩 넘겨 봐요. 수업 비밀번호가 필요해요.</p></div></a>
 <p style="margin-top:22px">메뉴에서 골라도 돼요.</p>
 <nav class="home" aria-label="메뉴">
 <a href="./c/"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#ffe0d1"/><text x="60" y="62" text-anchor="middle" font-family="Consolas,monospace" font-size="52" font-weight="700" fill="#c2410c">C</text></svg><div><h2>C언어</h2><p>printf부터 포인터까지 차근차근 배우고 문제로 확인해요.</p></div></a>
