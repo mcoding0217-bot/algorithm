@@ -248,7 +248,7 @@ def problems(name):
         L = [(n, t) for k, n, t in PROBLEMS[name] if k == s]
         if L: out += f'<h3>{site}</h3><ul class="pb">' + "".join(f'<li><a href="{url}{n}" target="_blank" rel="noopener"><b>{n}</b> {html.escape(t)}</a></li>' for n, t in L) + "</ul>"
     return out + '<p style="margin:14px 0 0">새 창으로 열려요. 답을 제출하려면 그 사이트에 로그인해요.</p></section>'
-# 대회문제와 수업 잇기: src/algo_lessons.txt. 문제 쪽에는 필요한 수업, 수업 쪽에는 풀 수 있는 대회문제를 보여 준다
+# 대회문제와 수업 잇기: src/algo_lessons.txt. 문제 쪽에는 필요한 수업, 수업 쪽에는 풀 수 있는 대회문제를 보여 준다 (파이썬 수업에는 넣지 않는다)
 NEED = {int(l.split(" = ")[0]): l.split(" = ")[1].split() for l in rd("algo_lessons.txt").strip().split("\n") if l[0] != "#"}
 for no in NEED:
     if "long long" in rd(f"{no}.cpp"): NEED[no].insert(sum(k in ("if", "for") for k in NEED[no]), "type")
@@ -262,7 +262,7 @@ def needbox(no):
 def koi(name, body):
     k = name[2:] if course(name) == "python" else name[1:] if course(name) == "c" else name
     L = sorted((len(v), i, no) for i, no in enumerate(KOI) for v in [[x for x in NEED[no] if x != "type" or course(name) != "python"]] if k in v)
-    if not L or course(name) not in ("c", "cpp", "python", "data", "method", "contest") or re.search(r'href="\.\./\d+/"', body): return ""
+    if not L or course(name) not in ("c", "cpp", "data", "method", "contest") or re.search(r'href="\.\./\d+/"', body): return ""
     out = '<section><h2>이제 풀 수 있는 대회문제</h2><p>정보올림피아드에 나온 진짜 문제예요. 그림으로 된 풀이가 있으니 막혀도 괜찮아요. <b>쉽게 닿는 것부터</b> 놓았어요.</p><ul style="padding-left:22px">'
     for _, _, no in L[:8]:
         more = [NAMES[x] for x in NEED[no] if x != k and (x != "type" or course(name) != "python")]
