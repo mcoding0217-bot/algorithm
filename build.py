@@ -11,7 +11,7 @@ esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("adv1", AV.NAME[1]), ("adv2", AV.NAME[2]), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("itc", "청소년 IT경시대회"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("aice2", "에이스 퓨처 2급"), ("sql", "SQL"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("adv1", AV.NAME[1]), ("adv2", AV.NAME[2]), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("itc", "청소년 IT경시대회"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("aice2class", "에이스 퓨처 2급 수업"), ("aice2", "에이스 퓨처 2급"), ("sql", "SQL"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
 # 확인문제의 번호를 메뉴 차례대로 붙인다. 주소의 번호(check10)는 만든 차례라서 이름의 번호와 다를 수 있다
 def nums(M):
     n = 0; out = []
@@ -173,7 +173,7 @@ NAMES = dict(sum((m for m, _ in DSC.values()), ()) + DATAMENU + SORTMENU + MENU 
 def nextlink(name):
     M = COURSE[course(name)][0]
     at = [k for k, _ in M].index(name); k, n = (M[at + 1:] or ([("jsgame", "자바스크립트 게임")] if name[:2] == "jb" else TOP[[k for k, _ in TOP].index(course(name)) + 1:] if course(name) in ("data", *DSC) else TOP[-1:]))[0]
-    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 풀러 가기" if k == "algo" else " 풀기" if "check" in k or k[:4] == "koif" or k[:4] in ("koic", "kois") or k[:3] == "itc" or k == "aice2" else " 만들러 가기" if k == "jsgame" else " 만들기" if k[:6] in ("pzgame", "jsgame") or k in ("pzmake", "jsmake") else " 보기" if k == "jsdict" else " 배우기"}</a>'
+    return f'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../{k}/">{n}{" 풀러 가기" if k == "algo" else " 풀기" if "check" in k or k[:4] == "koif" or k[:4] in ("koic", "kois") or k[:3] == "itc" or k == "aice2" else " 시작하기" if k == "aice2class" else " 만들러 가기" if k == "jsgame" else " 만들기" if k[:6] in ("pzgame", "jsgame") or k in ("pzmake", "jsmake") else " 보기" if k == "jsdict" else " 배우기"}</a>'
 # 명령어 카드: <!--k 다음 줄마다 "쓰는 모양 :: 하는 일 :: 괄호 안(| 로 나눔) :: 예 :: 결과 :: 도구나 js"
 # 한 줄로 쓴 예를 여러 줄로 펴 준다. 괄호와 따옴표 안의 쌍반점, 객체의 중괄호는 그대로 둔다
 def spread(s):
@@ -595,6 +595,10 @@ AICECSS = """.top{max-width:1180px;margin:0 auto;padding:22px 16px 0}.brand{font
 (R / "aice2").mkdir(exist_ok=True)
 (R / "aice2" / "index.html").write_text('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>에이스 퓨처 2급 모의고사 - 명문코딩컴퓨터학원</title>\n<meta name="description" content="초등학생을 위한 에이스(AICE) 퓨처 2급 연습 모의고사 3회, 24문제. 블록을 끼우고 바로 실행해 봐요.">\n'
     + FONT + "<style>" + rd("aice/style.css") + AICECSS + '</style></head><body><header class="top"><a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>\n' + menu("../", "aice2") + '</header>\n<main id="app"></main><div id="toast" role="status"></div>\n<script>' + rd("aice/engine.js") + rd("aice/data.js") + rd("aice/ui.js") + "</script></body></html>\n", encoding="utf-8", newline="\n")
+# 에이스 퓨처 2급 준비 수업: 코디니가 처음인 초등학생용. 원본은 클로드/aice-lesson/src, 여기는 복사본(src/aicelesson/)
+(R / "aice2class").mkdir(exist_ok=True)
+(R / "aice2class" / "index.html").write_text('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>에이스 퓨처 2급 준비 수업 - 명문코딩컴퓨터학원</title>\n<meta name="description" content="코디니를 처음 하는 초등학생을 위한 에이스(AICE) 퓨처 2급 준비 수업 10번. 반짝이는 곳을 따라 블록을 끼워 봐요.">\n'
+    + FONT + "<style>" + rd("aice/style.css") + rd("aicelesson/lesson.css") + AICECSS + '</style></head><body><header class="top"><a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>\n' + menu("../", "aice2class") + '</header>\n<main id="app"></main><div id="toast" role="status"></div>\n<script>const MOCK="../aice2/";' + rd("aicelesson/engine.js") + rd("aicelesson/data.js") + rd("aicelesson/ui.js") + "</script></body></html>\n", encoding="utf-8", newline="\n")
 f = R / "index.html"; t = f.read_text(encoding="utf-8")
 f.write_text(t.replace("{{FINDLIST}}", json.dumps(findlist(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")).replace("{{FINDJS}}", rd("find.js")), encoding="utf-8", newline="\n")
 

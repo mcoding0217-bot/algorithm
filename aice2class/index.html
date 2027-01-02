@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에이스 퓨처 2급 준비 수업 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="코디니를 처음 하는 초등학생을 위한 에이스(AICE) 퓨처 2급 준비 수업 10번. 반짝이는 곳을 따라 블록을 끼워 봐요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--ink:#26324b;--sub:#56627c;--line:#d9e2f0;--main:#2f6fe0}
+*{box-sizing:border-box}body{margin:0;background:#f3f8ff;color:var(--ink);font:18px/1.65 'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all}
+h1,h2,h3{font-family:Jua,'Malgun Gothic',sans-serif;font-weight:400;line-height:1.3;margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,[data-chip]:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+#app{max-width:1180px;margin:0 auto;padding:20px 16px 90px}
+.hero{background:#ffe08a;border-radius:26px;padding:34px 28px;text-align:center}.hero h1{font-size:clamp(36px,7vw,58px)}.hero p{margin:10px 0 0;font-size:20px}
+.facts{list-style:none;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0 0;padding:0}.facts li{background:#fff;border-radius:16px;padding:10px 20px;min-width:140px}.facts b{display:block;font:28px/1.3 Jua,sans-serif}
+.btn{border:0;border-radius:14px;background:var(--main);color:#fff;padding:11px 20px;font-weight:700;min-height:48px}.btn:hover{filter:brightness(1.07)}.btn.line{background:#fff;color:var(--main);box-shadow:inset 0 0 0 2px var(--main)}.btn.green{background:#14833f}.btn.sm{padding:6px 14px;min-height:42px}.btn:disabled{opacity:.35;cursor:default}.btn.wide{display:block;width:100%;margin:16px 0 0;background:#14833f}
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}.card{background:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;border-top:12px solid var(--c)}.card h2{font-size:34px;display:flex;align-items:baseline;gap:10px}.card small{font-size:20px;color:var(--sub)}.card p{margin:0;flex:1;color:var(--sub);font-size:16px}
+.how,.ideas{background:#fff;border-radius:22px;padding:24px;margin:16px 0}.how h2,.ideas h2{font-size:27px}.how ol{margin:10px 0 0;padding-left:26px}
+.ideas>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.ideas article{background:#f3f8ff;border-radius:16px;padding:16px;min-width:0}.ideas h3{font-size:22px}.ideas p{margin:4px 0 10px}.note{color:var(--sub);font-size:15px}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bar>b{font:25px Jua,sans-serif;flex:1}#clock{background:#fff;border-radius:12px;padding:7px 14px;font-weight:700;font-variant-numeric:tabular-nums}#clock.hurry{background:#ffe1e1;color:#b91c1c}
+nav{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700}nav .did{background:#dbe9ff;border-color:#9cc0fb}nav .ok{background:#c9f2d6;border-color:#58c27d}nav .no{background:#ffdada;border-color:#f29a9a}nav .on{box-shadow:0 0 0 3px #ffb300}
+.q{background:#fff;border-radius:24px;padding:24px}.kind{display:inline-block;margin:0 0 8px;background:#e6f0ff;color:#1d4fae;border-radius:10px;padding:2px 12px;font-weight:700;font-size:16px}
+.qt{font-size:26px;display:flex;gap:12px}.qt>b{color:var(--main);font-weight:400}.qt small{font-size:17px;color:var(--sub);white-space:nowrap}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}.two-col>div:first-child{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-start}.two-col .cond{flex:1 1 380px}.two-col .info{flex:1 1 300px;margin:0}.two-col .make{flex-basis:100%;margin:0}.cond{background:#f5f8fd;border-radius:16px;margin:0;padding:14px 16px 14px 38px}.cond li+li{margin-top:6px}
+.info{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}table{border-collapse:collapse;font-size:17px;background:#fff}caption{text-align:left;padding-bottom:4px}th,td{border:1px solid #c4d2e8;padding:5px 12px;text-align:left}th{background:#e6f0ff}.info table{flex:1 1 130px}.emo{font-size:30px;line-height:1.2}.make{font-size:15px;color:var(--sub);margin:12px 0 0}
+.work{background:#fbfcff;background-image:radial-gradient(#d5deec 1.3px,transparent 1.3px);background-size:22px 22px;border-radius:16px;padding:14px;border:1px solid var(--line)}.sc{overflow-x:auto;padding:4px 2px 8px}
+.tt{font-size:21px;margin:18px 0 8px}.tt small{font-size:16px;color:var(--sub)}
+.tray{display:flex;flex-wrap:wrap;gap:10px}.chip{border-radius:12px;padding:5px;background:#eef3fb;max-width:100%;overflow:hidden}[data-chip]{cursor:grab;touch-action:none;user-select:none}.chip.on{background:#ffd23f}.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:.9;background:#ffd23f}
+/* 블록 */
+.prog{display:flex;flex-direction:column;align-items:flex-start;width:max-content;font-size:16px;line-height:1.35}.st{display:flex;flex-direction:column;align-items:flex-start;min-height:20px}
+.bk{display:inline-flex;align-items:center;gap:6px;color:#fff;padding:5px 10px;border-radius:7px;white-space:nowrap;min-height:38px;border:1px solid #ffffff59}.bk.s{min-height:42px}.bk.s{position:relative}.bk.s::before{content:"";position:absolute;left:16px;top:-1px;width:18px;height:4px;background:#ffffff73;border-radius:0 0 5px 5px}
+.start{background:#5f7bd0}.tts{background:#6b46ae}.var{background:#12796d}.num{background:#1f7f39}.str{background:#bfe8e4;color:#153f3b}.stt{background:#a8327c}.cmp{background:#2c74ae}.data{background:#1b7396}.list{background:#2b8479}.join{background:#2a7568}.api{background:#087f92}.tr{background:#75418b}.alert{background:#c84e22}.cls{background:#86529c}
+.two{display:inline-grid;grid-template-columns:auto auto auto;justify-items:start}.dd{background:#ffffffd9;color:#1f2b44;border-radius:6px;padding:2px 8px;display:inline-block}.dd i{font-style:normal;font-size:12px;margin-left:5px;opacity:.7}.bk select{background:#fff;color:#1f2b44;border:2px solid #ffd23f;border-radius:7px;padding:3px 4px;min-height:34px}.bk input{background:#fff;color:#1f2b44;border:2px solid #ffd23f;border-radius:7px;padding:3px 7px;min-height:34px;width:auto}.tx{background:#fff;color:#1f2b44;border-radius:5px;padding:1px 8px;min-width:22px}
+.hole{display:inline-block;width:40px;height:30px;background:#fff;border:0;border-radius:6px;vertical-align:middle}button.hole{border:3px dashed #e0525f}.blank{display:inline-flex;align-items:center;gap:6px;background:#b04a4a;color:#fff;border:0;border-radius:7px;padding:5px 12px;min-height:40px;white-space:nowrap}.no{display:inline-block}button.blank:hover,.over,.on.blank,.on.hole{box-shadow:0 0 0 4px #ffb300}
+.fill{display:inline-flex;align-items:center;gap:4px}.fill>.no{color:#b04a4a;background:#fff;border-radius:50%;font-size:18px;line-height:1;padding:2px}.fill.good>.bk{box-shadow:0 0 0 3px #ffb300}.fill.good{margin:3px 0}.del{border:0;background:#ffffffd9;color:#a32020;border-radius:50%;width:26px;height:26px;padding:0;font-size:13px;flex:none}
+.cb{border-radius:9px;color:#fff;padding:0 0 9px;white-space:nowrap}.cb.wake{background:#97529f}.cb.flow{background:#2c74ae}.hd{padding:5px 10px;min-height:42px;display:flex;align-items:center;gap:7px}.arm{display:flex;padding-left:12px}.arm em{font-style:normal;min-width:62px;padding-top:8px}.wake>.arm em{min-width:0}.arm .st{background:#fbfcff;border-radius:7px 0 0 7px;padding:2px 0;flex:1}.flow .hd .cmp{box-shadow:0 0 0 1px #fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.acts.end{justify-content:space-between;border-top:2px dashed var(--line);padding-top:18px}
+.mc{display:grid;gap:10px;margin-top:16px}.mc>*{display:flex;gap:12px;text-align:left;background:#f5f8fd;border:2px solid var(--line);border-radius:16px;padding:14px 18px}.mc .on{border-color:var(--main);background:#dbe9ff}.mc .ok{border-color:#3bab63;background:#dcf7e5}.mc .no{border-color:#e27979;background:#ffe6e6}
+.msg{border-radius:16px;padding:14px 18px;font:23px/1.4 Jua,sans-serif;margin:16px 0}.msg.ok{background:#dcf7e5;color:#0d6b32}.msg.no{background:#fff0d9;color:#8a4b00}
+.sol,.hintbox,.chat{border-radius:18px;padding:18px;margin-top:16px;background:#fff8e1;overflow-x:auto}.sol h3,.hintbox h3,.chat h3{font-size:22px;margin-bottom:8px}.sol ul,.hintbox ul{margin:0;padding-left:22px}.sol li+li,.hintbox li+li{margin-top:6px}.sol .prog{margin-bottom:16px}.sol .big{font-weight:700;margin:0 0 14px}
+.chat{background:#e9f4ff;display:flex;flex-direction:column;align-items:flex-start;gap:7px}.chat p{margin:0;padding:7px 15px;border-radius:16px;background:#fff}.chat .me,.chat .pic{align-self:flex-end;background:#ffe98f}.chat .al{border:2px solid #c84e22}.chat small{display:block;color:var(--sub);font-size:13px}.chat .er{background:#ffdede;color:#951b1b;font-weight:700}
+.res{display:grid;gap:10px;margin:18px 0}.res button{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 18px;text-align:left}.res span{flex:1}.res em{font-style:normal;font-weight:700}.res .ok em{color:#0d6b32}.res .no em{color:#a8321f}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:#fff3bf;border:3px solid #ffb300;color:var(--ink);font-weight:700;border-radius:16px;padding:12px 22px;max-width:92vw;transition:transform .2s;z-index:60;pointer-events:none}#toast.on{transform:translate(-50%,0)}
+@media(max-width:860px){.sets,.ideas>div,.two-col{grid-template-columns:minmax(0,1fr)}.q{padding:18px 14px}.qt{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+/* 종이 */
+@page{size:A4;margin:12mm}.paper body{background:#fff;font-size:12pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper #app{max-width:none;padding:0}.sheet{break-after:page}.sheet:last-child{break-after:auto}.sheet header{background:#ffe08a;border-radius:12px;padding:8px 18px;margin-bottom:12px}.sheet header h1{font-size:23pt}.sheet header p{margin:4px 0}.sheet header u{display:inline-block;width:26mm;text-decoration:none;border-bottom:1.5px solid #26324b}
+.paper .q{padding:0 0 10px;margin-bottom:12px;border-bottom:2px dashed #c4d2e8;border-radius:0;break-inside:avoid}.paper .qt{font-size:16pt;margin-bottom:6px}.paper .qt small,.paper .tt small{font-size:11pt}.paper .kind{font-size:10.5pt;margin-bottom:3px}.paper .cond{padding:7px 12px 7px 32px;margin-bottom:8px}.paper .cond li+li{margin-top:0}.paper .prog{font-size:10pt;margin-top:10px;zoom:.85}.paper .tray .bk{font-size:10pt;zoom:.85}.paper .tt{font-size:13pt;margin:10px 0 5px}.paper .chip{background:none;padding:2px}.paper table{font-size:11pt}.paper th,.paper td{padding:2px 10px}.paper .info{margin-top:6px}.paper .info table{flex:0 1 auto}.paper .make{font-size:10pt;margin:6px 0 0}
+.write p{display:flex;margin:6px 0 0;height:32px;align-items:end;border-bottom:1.5px solid #8796b2}.write b{font-size:15pt;color:#b04a4a}.paper .mc{gap:5px;margin-top:6px}.paper .mc>*{padding:6px 12px}.paper .sol{padding:10px 14px;margin-top:4px;overflow:visible}.paper .sol h3{font-size:13pt;margin-bottom:3px}.paper .sol .prog{margin:4px 0 10px}.pts{margin:0 0 12px;width:99%}
+.paper #toast{display:none}.arm em{flex:none}.wake>.arm em:empty{display:none}caption{white-space:nowrap}.flow .hd .fill.good>.cmp{box-shadow:0 0 0 3px #ffb300}
+.sub{color:var(--sub);margin:6px 0 16px}.btn.big{font-size:21px;margin-top:16px;min-height:58px;padding:12px 28px}a.btn{text-decoration:none;display:inline-flex;align-items:center}.sec{font-size:29px;margin:28px 0 12px}.sec small{font-size:18px;color:var(--sub);margin-left:8px}
+.hero{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;text-align:left}.hero .robo{width:100%}.robo{display:block}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.les{position:relative;width:100%;height:100%;display:flex;align-items:center;gap:16px;text-align:left;background:#fff;border:0;border-radius:20px;padding:14px 18px}.les:hover{box-shadow:0 0 0 4px var(--c)}.les .em{flex:none;width:66px;height:66px;border-radius:18px;background:var(--c);display:grid;place-items:center;font-size:34px}.les b{display:block;font:400 23px/1.3 Jua,sans-serif}.les small{color:var(--sub);font-size:16px}.stk{margin-left:auto;font-style:normal;font-size:30px}
+nav button{width:auto;border-radius:14px;padding:4px 16px;font:400 18px Jua,sans-serif}
+.learn,.mis{background:#fff;border-radius:24px;padding:26px}.learn{text-align:center}.learn h2{font-size:30px}.learn h2 small{color:var(--sub);font-size:20px;margin-right:6px}.acts.mid{justify-content:center}
+.talk{display:flex;align-items:center;justify-content:center;gap:28px;min-height:300px}.talk .robo{width:170px;flex:none}.say{background:#fff3cf;border-radius:28px;padding:22px 28px;max-width:600px;text-align:left;flex:1}.say p{font-size:22px;margin:8px 0 0}.pic{font-size:54px;line-height:1.2}.dots{display:flex;gap:8px;justify-content:center;margin:12px 0}.dots i{width:12px;height:12px;border-radius:50%;background:#d5e1f2}.dots .on{background:var(--main)}
+.goal{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-between}.goal>div:first-child{flex:1 1 360px}.goal h2{font-size:28px}.goal p{margin:4px 0 0}.goal>div>p:last-child{font-size:20px}.goal .info{margin:0}.emo{font-size:26px}
+.guide{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:14px;background:#ffe89a;border-radius:18px;padding:8px 18px;margin:16px 0;box-shadow:0 3px 0 #f2cf57}.guide p{margin:0;font:400 23px/1.35 Jua,sans-serif;flex:1}.guide b{color:#b3261e;font-weight:400}.guide small{font-size:18px;color:var(--sub)}.guide.soft{background:#e6f1ff;box-shadow:0 3px 0 #c3dbfb}.robo.sm{width:50px;flex:none}
+.lab{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px}.left,.right{min-width:0}
+.stage{position:relative;height:200px;border-radius:18px;background:linear-gradient(#d8f0ff 0 72%,#c9efb9 72%);overflow:hidden}.stage .act{--x:0;position:absolute;left:12px;bottom:18px;width:84px;transform:translateX(calc(var(--x)*200px));transition:transform .7s}.stage .rocket{transform:translate(90px,calc(var(--x)*-170px))}.talking .mouth{animation:mo .25s infinite alternate}.joy{animation:hop .4s 3}@keyframes mo{to{stroke-width:11}}@keyframes hop{50%{bottom:44px}}.wave{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.mark{position:absolute;bottom:8px;left:20px;right:20px;display:flex;justify-content:space-between}.mark i{width:4px;height:12px;background:#8ccf74;border-radius:2px}
+.run{display:flex;gap:8px;margin:10px 0}.run .btn:first-child{flex:1;background:#14833f;font-size:21px}.left .chat{margin:0;max-height:330px;overflow-y:auto;min-height:110px}.em0{color:var(--sub);background:none!important;padding:4px!important;margin:0}.chat .sys{background:#dff3d4;font-size:16px}.chat.want{margin-top:10px;background:#f1f6fd}
+.drawers{display:flex;flex-wrap:wrap;gap:7px}.drawers button{display:flex;align-items:center;gap:7px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:3px 12px 3px 5px;min-height:46px;font-weight:700;font-size:16px}.drawers i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--c)}.drawers .on{background:var(--c);border-color:var(--c)}.drawers button:disabled{opacity:.38;cursor:default}
+.right .tray{min-height:66px;background:#f3f8ff;border-radius:14px;padding:10px;margin:10px 0}.tray .chip{background:#fff}.chip>.bk,.chip>.bk *{pointer-events:none}.move{background:#1f62a8}.work .btn{margin-top:8px}.work{min-height:200px}
+.hot{box-shadow:0 0 0 4px #ff8a00!important;animation:hot .8s infinite alternate;position:relative;z-index:1}@keyframes hot{to{box-shadow:0 0 0 9px #ffc24d}}.sdw{display:inline-block;border-radius:7px}.sdw.over,.chip.on{box-shadow:0 0 0 4px #ffb300}
+.why{font-size:20px;margin:10px 4px}.mine{display:flex;gap:10px;align-items:end;flex-wrap:wrap;background:#f3f8ff;border-radius:16px;padding:14px 16px}.mine label{flex:1 1 260px;font-weight:700}.mine input{display:block;width:100%;margin-top:6px;border:2px solid #9cc0fb;border-radius:12px;padding:9px 12px;font-weight:400}.acts.end>:last-child{margin-left:auto}
+.mock{display:grid;grid-template-columns:270px 1fr;gap:10px;background:#e8f0fb;border-radius:18px;padding:12px;text-align:left}.mt{grid-column:1/-1;display:flex;gap:16px;font-size:16px;color:var(--sub)}.mt b{flex:1;color:var(--ink)}.z{background:#fff;border:2px solid #c9d8ee;border-radius:10px;padding:6px 12px;min-height:44px}.z:hover{border-color:#ffb300}.ml,.mw{display:flex;flex-direction:column;gap:8px;min-width:0}.zs{height:170px;display:grid;place-items:center}.zs .robo{width:90px}.mr,.mo div{display:flex;gap:8px}.mr .z,.mo .z{flex:1}.mr .z{color:var(--main)}.mo{background:#fff;border-radius:10px;padding:8px;font-size:16px}.mo span{display:block;margin-bottom:6px;color:var(--sub)}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .on{background:#fff;border-radius:10px;padding:8px 14px;color:var(--main);font-weight:700}.mb{position:relative;display:flex;gap:8px;flex:1}.zd{display:grid;gap:3px;font-size:16px;text-align:left}.zd span{display:flex;align-items:center;gap:7px}.zd i{font-style:normal;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:14px}.zw{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:16px;overflow:hidden;font-size:16px}.zt{position:absolute;right:10px;bottom:10px;font-size:24px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:0 auto}.boxes div{background:#f3f8ff;border-radius:18px;padding:12px;min-height:110px}.boxes b{font:400 23px Jua,sans-serif}.boxes p{margin:6px 0 0;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.boxes span{background:#fff;color:var(--ink);border-radius:10px;padding:2px 10px;font-size:22px}.one{margin-top:18px}.one .pic{font-size:60px;font-family:Jua,sans-serif}.one p{margin:4px;font-size:21px}.tests p{font-size:21px;margin:8px}.tests .pic{font-size:36px;font-family:Jua,sans-serif;vertical-align:middle;margin-right:8px}
+.qz{background:#f3f8ff;border-radius:18px;padding:16px 20px;margin:12px auto;max-width:760px;text-align:left}.qz h3{font-size:23px;margin-bottom:10px}.qz div{display:flex;flex-wrap:wrap;gap:10px}.qz button{background:#fff;border:2px solid #c9d8ee;border-radius:14px;padding:9px 20px;min-height:50px}.qz .ok{background:#dcf7e5;border-color:#3bab63}.qz .no{background:#ffe6e6;border-color:#e27979}.qz p{margin:10px 0 0;font-weight:700}.yes{color:#0d6b32}.nope{color:#a8321f}
+.todo{text-align:left;max-width:760px;margin:0 auto;padding:0;list-style:none;counter-reset:a}.todo li{counter-increment:a;background:#f3f8ff;border-radius:16px;padding:13px 18px;margin:10px 0;display:flex;gap:14px;font-size:20px}.todo li::before{content:counter(a);flex:none;width:36px;height:36px;border-radius:50%;background:#ffd84d;display:grid;place-items:center;font-family:Jua,sans-serif}
+.bigst{width:170px;height:170px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:84px;margin:10px auto 18px;position:relative;animation:pop .5s}.bigst i{position:absolute;right:-4px;top:-4px;font-size:52px;font-style:normal}@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}}
+/* 진짜 코디니처럼 세로 서랍 */
+.goal h2 .kind{margin:0 6px 0 0;font-family:'Malgun Gothic',sans-serif;vertical-align:4px}.mis{padding:18px 22px}.guide{margin:12px 0}.lab{grid-template-columns:minmax(0,290px) minmax(0,1fr)}.right{display:grid;grid-template-columns:138px minmax(0,1fr);gap:12px;align-items:start}.drawers{display:grid;gap:5px}.drawers button{min-height:44px}.right .tray{margin:0 0 10px;min-height:60px}.bench{min-width:0}.stage{height:170px}.hot{scroll-margin:110px 30px 20px}.msg.calm{background:#eef4fd;color:var(--sub)}#app{padding-top:14px}nav{margin:8px 0 12px}nav button{height:42px}
+@media(max-width:860px){.right{grid-template-columns:minmax(0,1fr)}.drawers{display:flex}.drawers button{min-height:44px;font-size:16px;padding:2px 10px 2px 4px}
+.lab,.path{grid-template-columns:minmax(0,1fr)}.mock{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:110px 1fr;gap:14px;padding:22px 16px}.hero h1{font-size:31px}.hero p{font-size:17px}.talk{flex-direction:column;min-height:0;gap:12px}.talk .robo{width:110px}.say{padding:18px;flex:none}.say p{font-size:20px}.learn,.mis{padding:18px 14px}.right{order:-1}.guide p{font-size:20px}.stage{height:160px}.hero{text-align:left}}
+@media(prefers-reduced-motion:reduce){.hot,.wave,.joy,.bigst,.talking .mouth{animation:none}.hot{box-shadow:0 0 0 7px #ff8a00!important}}
+@media(max-width:600px){.bar>b{order:-1;flex:1 0 100%}.bar{justify-content:space-between;gap:8px}.guide.soft{flex-wrap:wrap}.guide.soft p{flex:1 1 70%}.guide.soft .btn{margin-left:auto}}
+.top{max-width:1180px;margin:0 auto;padding:22px 16px 0}.brand{font:400 19px/1.75 Jua,"Malgun Gothic",sans-serif;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}.menu a:hover{background:#ffd84d}.menu a[aria-current]{background:#1668c7;color:#fff}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px}}
+</style></head><body><header class="top"><a class="brand" href="../?v=3726a837">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=3726a837">C언어</a><a href="../cpp/?v=3726a837">C++언어</a><a href="../python/?v=3726a837">파이썬</a><a href="../pgzero/?v=3726a837">파이게임 제로</a><a href="../javascript/?v=3726a837">자바스크립트</a><a href="../jsgame/?v=3726a837">자바스크립트 게임</a><a href="../data/?v=3726a837">자료구조</a><a href="../stl/?v=3726a837">STL</a><a href="../method/?v=3726a837">알고리즘</a><a href="../contest/?v=3726a837">대회준비반</a><a href="../adv1/?v=3726a837">알고리즘경시대회(고급)1</a><a href="../adv2/?v=3726a837">알고리즘경시대회(고급)2</a><a href="../math/?v=3726a837">이산수학</a><a href="../think/?v=3726a837">컴퓨터 사고력</a><a href="../koi/?v=3726a837">정보올림피아드 1차</a><a href="../koi2/?v=3726a837">정보올림피아드 2차</a><a href="../itc/?v=3726a837">청소년 IT경시대회</a><a href="../cospro3/?v=3726a837">COS Pro 3급(C++)</a><a href="../cospro/?v=3726a837">COS Pro 2급(C++)</a><a href="../cospro3py/?v=3726a837">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=3726a837">COS Pro 2급(파이썬)</a><a href="../aice2class/?v=3726a837" aria-current="true">에이스 퓨처 2급 수업</a><a href="../aice2/?v=3726a837">에이스 퓨처 2급</a><a href="../sql/?v=3726a837">SQL</a><a href="../ip/?v=3726a837">정보처리기능사(필기)</a><a href="../ipw/?v=3726a837">정보처리기능사(실기)</a><a href="../algo/?v=3726a837">대회문제(KOI)</a></nav></header>
+<main id="app"></main><div id="toast" role="status"></div>
+<script>const MOCK="../aice2/";const NUM='①②③④⑤⑥';
+// ===== 블록 만들기 도우미 =====
+const S=s=>({t:'str',s}),N=n=>({t:'num',n}),G=n=>({t:'get',n}),V=x=>typeof x==='string'?S(x):typeof x==='number'?N(x):x;
+const say=(x,lang='한국어')=>({t:'say',lang,x:V(x)}),set=(n,x)=>({t:'set',n,x:V(x)}),stt=()=>({t:'stt',lang:'한국어'});
+const cmp=(a,op,b)=>({t:'cmp',a:V(a),op,b:V(b)}),math=(a,op,b)=>({t:'math',a:V(a),op,b:V(b)}),mod=(a,b)=>({t:'mod',a:V(a),b:V(b)}),tonum=x=>({t:'tonum',x:V(x)});
+const look=(d,k)=>({t:'look',d,k:V(k)}),NUL={t:'nul'},has=(l,x)=>({t:'has',l,x:V(x)}),len=l=>({t:'len',l}),item=(l,i)=>({t:'item',l,i:V(i)});
+const join=(a,b)=>({t:'join',a:V(a),b:V(b)}),inc=(a,b)=>({t:'inc',a:V(a),b:V(b)}),api=(k,r)=>({t:'api',k,r:V(r)}),tr=(from,x,to)=>({t:'tr',from,x:V(x),to});
+const alertB=x=>({t:'alert',x:V(x)}),img=()=>({t:'img'}),icls=m=>({t:'icls',m}),ires=m=>({t:'ires',m}),tcls=(m,x)=>({t:'tcls',m,x:V(x)}),tres=m=>({t:'tres',m});
+const wake=(...b)=>({t:'wake',b}),IF=(c,a,e)=>({t:'if',c,a,e}),IF3=(c,a,c2,a2,e)=>({t:'if',c,a,c2,a2,e}),WH=(c,b)=>({t:'while',c,b}),RE=(n,b)=>({t:'rep',n:V(n),b});
+const sel=()=>({t:'sel',o:'코디니'}),move=x=>({t:'move',x:V(x)}),chat=x=>({t:'chat',x:V(x)}),ANY=s=>({t:'str',s,any:1});
+const B=id=>({t:'?',id,sh:'v'}),BS=id=>({t:'?',id,sh:'s'});
+
+// ===== 블록 모양 (글자 / {d:펼침목록} / {v:값 자리} / {i:직접 쓰는 칸}) =====
+const LANG=['한국어','영어','일본어','중국어'];
+const SPEC={
+ sel:['alert','s','오브젝트 선택',{d:'o'}], move:['move','s','이동방향으로',{v:'x'},'만큼 이동'], chat:['alert','s','채팅창에',{v:'x'},'전송'],
+ say:['tts','s','음성합성(TTS)',{d:'lang'},{v:'x'}], set:['var','s',{d:'n'},'를',{v:'x'},'로 설정'], get:['var','v',{d:'n'}],
+ str:['str','v','“',{i:'s'},'”'], num:['num','v',{i:'n'}], stt:['stt','v','음성 인식(STT)',{d:'lang'}],
+ cmp:['cmp','v',{v:'a'},{d:'op'},{v:'b'}], math:['num','v',{v:'a'},{d:'op'},{v:'b'}], mod:['num','v',{v:'a'},'÷',{v:'b'},'의 나머지'], tonum:['num','v',{v:'x'},'을(를) 숫자로 변환'],
+ look:['data','v',{d:'d'},'데이터 세트에서',{v:'k'},'키 값으로 조회'], nul:['cmp','v','빈 값(NULL)'],
+ has:['list','v',{d:'l'},'에',{v:'x'},'이 포함되어 있는가?'], len:['list','v',{d:'l'},'의 항목수'], item:['list','v',{d:'l'},'의',{v:'i'},'번째 항목'],
+ join:['join','v','문장',{v:'a'},'에 글자',{v:'b'},'(을)를 덧붙이기'], inc:['var','v','문장',{v:'a'},'에 글자',{v:'b'},'포함 여부'],
+ api:['api','v',{d:'k'},'지역',{v:'r'}], tr:['tr','v',{d:'from'},'을(를)',{v:'x'},{d:'to'},'로 번역하기'], alert:['alert','s','알림창에',{v:'x'},'표시'],
+ img:['tts','s','이미지','[삽입하기]'], icls:['cls','s',{d:'m'},'모델로 이미지 분류하기'], ires:['cls','v',{d:'m'},'모델의 분류 결과'],
+ tcls:['cls','s',{d:'m'},'모델로',{v:'x'},'텍스트 분류하기'], tres:['cls','v',{d:'m'},'모델의 텍스트 분류 결과']};
+const NOLIST='목록없음',NOSET='국가도시',NOMODEL='모델없음';
+function opts(t,k,q){
+ if(k==='lang'||k==='from'||k==='to')return LANG;
+ if(k==='n')return q.vars||[]; if(k==='l')return[NOLIST,...Object.keys(q.lists||{})]; if(k==='d')return[NOSET,...Object.keys(q.sets||{})];
+ if(k==='m')return[NOMODEL,...Object.keys(q.models||{})]; if(k==='k')return['기온','습도','하늘'];
+ if(k==='o')return['코디니'];
+ if(k==='op')return t==='cmp'?['=','≠','<','≤','>','≥']:['+','-','×','÷'];
+ return[];
+}
+
+// ===== 진짜로 실행해 보는 부분 =====
+class Oops extends Error{}
+function run(q,fills){
+ const log=[],vars={},res={};let cur=null,pic=null,steps=0;
+ const fail=m=>{throw new Oops(m)};
+ const num=v=>{const n=Number(v);if(v===null||v===''||Number.isNaN(n))fail('숫자가 아닌 것으로 계산하려고 했어요.');return n};
+ const txt=v=>v===null||v===undefined?'빈 값':String(v);
+ function ev(n){
+  if(!n)fail('블록 안에 빈 구멍이 남아 있어요.');
+  if(++steps>20000)fail('프로그램이 멈추지 않아요! 반복이 끝나는 조건을 살펴보세요.');
+  switch(n.t){
+   case'?':if(!fills[n.id])fail('빈칸 '+NUM[n.id-1]+'이 아직 비어 있어요.');return ev(fills[n.id]);
+   case'str':return String(n.s); case'num':return num(n.n); case'get':return n.n in vars?vars[n.n]:'';
+   case'stt':if(n.lang!=='한국어')fail('우리말로 말하니까 음성 인식은 ‘한국어’로 들어야 해요.');if(cur===null)return'';log.push({w:'me',x:cur});return cur;
+   case'cmp':{const a=ev(n.a),b=ev(n.b);if(n.op==='='||n.op==='≠'){const e=(a===null||b===null)?a===b:String(a)===String(b);return n.op==='='?e:!e}
+     const x=num(a),y=num(b);return{'<':x<y,'≤':x<=y,'>':x>y,'≥':x>=y}[n.op]}
+   case'math':{const a=ev(n.a),b=ev(n.b);if(n.op==='+')return typeof a==='number'&&typeof b==='number'?a+b:txt(a)+txt(b);const x=num(a),y=num(b);return n.op==='-'?x-y:n.op==='×'?x*y:x/y}
+   case'mod':return num(ev(n.a))%num(ev(n.b)); case'tonum':return num(ev(n.x)); case'nul':return null;
+   case'look':{if(n.d===NOSET)fail('데이터 세트 이름이 ‘국가도시’로 되어 있어요. ▼를 눌러 이름을 바꿔 주세요.');const k=txt(ev(n.k));return k in q.sets[n.d]?q.sets[n.d][k]:null}
+   case'has':return L(n.l).includes(txt(ev(n.x))); case'len':return L(n.l).length;
+   case'item':{const l=L(n.l),i=num(ev(n.i));if(!l[i-1])fail('리스트에 '+i+'번째 항목은 없어요.');return l[i-1]}
+   case'join':return txt(ev(n.a))+txt(ev(n.b)); case'inc':return txt(ev(n.a)).includes(txt(ev(n.b)));
+   case'api':{const r=txt(ev(n.r)),d=(q.api||{})[r];return d?d[n.k]:''}
+   case'tr':{const x=txt(ev(n.x));if(n.from===n.to)return x;return n.from==='한국어'&&n.to==='영어'&&q.dict[x]?q.dict[x]:'('+n.to+' 번역 오류)'}
+   case'ires':case'tres':if(n.m===NOMODEL)fail('모델 이름이 ‘모델없음’이에요. ▼를 눌러 모델을 골라 주세요.');if(!(n.m in res))fail('아직 분류하지 않았어요. ‘분류하기’ 블록이 먼저 나와야 해요.');return res[n.m];
+  }
+  fail('이 자리에는 맞지 않는 블록이에요.');
+ }
+ const yes=n=>{const v=ev(n);if(typeof v!=='boolean')fail('조건 자리에는 ‘맞나요?’ 하고 물어보는 블록이 들어가야 해요.');return v};
+ const L=l=>l===NOLIST?fail('리스트 이름이 ‘목록없음’이에요. ▼를 눌러 리스트를 골라 주세요.'):q.lists[l];
+ function ex(list){for(const n of list||[])one(n)}
+ function one(n){
+  if(++steps>20000)fail('프로그램이 멈추지 않아요! 반복이 끝나는 조건을 살펴보세요.');
+  switch(n.t){
+   case'?':if(!fills[n.id])fail('빈칸 '+NUM[n.id-1]+'이 아직 비어 있어요.');return one(fills[n.id]);
+   case'say':log.push({w:'ai',x:txt(ev(n.x)),l:n.lang});return; case'alert':log.push({w:'al',x:txt(ev(n.x))});return;
+   case'sel':return; case'move':log.push({w:'mv',x:num(ev(n.x))});return; case'chat':log.push({w:'ch',x:txt(ev(n.x))});return;
+   case'set':vars[n.n]=ev(n.x);return;
+   case'wake':for(const i of q.tests){cur=i;pic=null;log.push({w:'me',x:'지니야!'});ex(n.b)}return;
+   case'if':if(yes(n.c))ex(n.a);else if(n.c2&&yes(n.c2))ex(n.a2);else ex(n.e);return;
+   case'while':while(yes(n.c))ex(n.b);return;
+   case'rep':{const k=num(ev(n.n));for(let i=0;i<k;i++)ex(n.b);return}
+   case'img':pic=cur;log.push({w:'pic',x:cur});return;
+   case'icls':if(n.m===NOMODEL)fail('모델 이름이 ‘모델없음’이에요. ▼를 눌러 모델을 골라 주세요.');if(pic===null)fail('이미지를 아직 넣지 않았어요. ‘이미지 삽입하기’가 먼저예요.');res[n.m]=q.models[n.m].test[pic];return;
+   case'tcls':{if(n.m===NOMODEL)fail('모델 이름이 ‘모델없음’이에요. ▼를 눌러 모델을 골라 주세요.');const x=txt(ev(n.x));res[n.m]=q.models[n.m].test[x]||'(모르는 말)';return}
+  }
+  fail('이 자리에는 맞지 않는 블록이에요.');
+ }
+ try{ex(q.prog);return{log,err:null}}catch(e){if(!(e instanceof Oops)&&!(e instanceof RangeError))throw e;return{log,err:e.message}}
+}
+// 숫자만 살짝 바꾼 문제(alt)로도 확인해서, 답을 그냥 적어 넣은 것은 통과시키지 않음
+const same1=(q,f)=>{const a=run(q,f),b=run(q,q.ans);return!a.err&&JSON.stringify(a.log)===JSON.stringify(b.log)};
+const same=(q,f)=>(!q.need||JSON.stringify(f).includes('"t":"'+q.need+'"'))&&sameX(q,f);
+const sameX=(q,f)=>q.ok?(r=>!r.err&&q.ok(r.log))(run(q,f)):same1(q,f)&&(!q.alt||same1({...q,...q.alt},f));
+// 수업 10번. ms=만들기(첫 번째는 따라 하기), 문제는 모두 새로 만든 것
+const R_='음성인식결과',plus1=set('i',math(G('i'),'+',1));
+// 서랍: 진짜 코디니에서 확인한 이름·차례·색 (2027-01-02)
+const DRAW=[['이벤트','📍','#8faaff'],['인공지능','👾','#b78be8'],['AI 학습','🧠','#d59ae0'],['정보블록','🗂️','#7cc9dd'],['흐름','🔀','#8cc4f0'],['변수','𝒙','#7fd1c4'],['계산','➕','#93d6a4'],['오브젝트','🧸','#ffab8a'],['동작','✥','#84b4e6']];
+// 블록 틀: [서랍, 처음 배우는 수업, 모양]
+const SH=x=>({...x,sd:1});
+const PAL={
+ say:['인공지능',2,{t:'say',lang:'한국어',x:SH(S(''))}],stt:['인공지능',3,stt()],tr:['인공지능',3,{t:'tr',from:'한국어',x:SH(S('')),to:'한국어'}],img:['인공지능',9,img()],
+ icls:['AI 학습',9,icls(NOMODEL)],ires:['AI 학습',9,ires(NOMODEL)],tcls:['AI 학습',10,{t:'tcls',m:NOMODEL,x:SH(S(''))}],tres:['AI 학습',10,tres(NOMODEL)],
+ look:['정보블록',8,{t:'look',d:NOSET,k:SH(S(''))}],api:['정보블록',8,{t:'api',k:'기온',r:null}],
+ cmp:['흐름',5,{t:'cmp',a:null,op:'=',b:null}],nul:['흐름',8,NUL],
+ set:['변수',3,{t:'set',n:'',x:null}],get:['변수',3,G('')],str:['변수',4,S('')],join:['변수',4,{t:'join',a:null,b:SH(S(''))}],inc:['변수',5,{t:'inc',a:SH(S('')),b:SH(S(''))}],
+ item:['변수',7,{t:'item',l:NOLIST,i:SH(N(1))}],len:['변수',7,len(NOLIST)],has:['변수',7,{t:'has',l:NOLIST,x:null}],
+ num:['계산',4,N(0)],tonum:['계산',4,{t:'tonum',x:null}],math:['계산',4,{t:'math',a:SH(N(0)),op:'+',b:SH(N(0))}],mod:['계산',6,{t:'mod',a:null,b:null}],
+ alert:['오브젝트',1,{t:'alert',x:SH(S(''))}],chat:['오브젝트',1,{t:'chat',x:SH(S(''))}],
+ move:['동작',1,{t:'move',x:SH(N(50))}]};
+const DOGCAT={'동물 사진':{cls:{강아지:['🐶','🐕','🐩'],고양이:['🐱','🐈','😸']},test:{'🦮':'강아지','😺':'고양이'}}};
+const WORDS={'말씨 구분':{cls:{'칭찬':['잘했어','멋져','최고야'],'놀림':['바보','못난이','저리 가']},test:{'정말 멋지다':'칭찬','너는 바보':'놀림','네가 최고':'칭찬'}}};
+const L=[
+{n:'코디니야, 안녕!',e:'👋',c:'#ffc14d',big:'화면을 구경하고 로로를 움직여요',
+ cards:[['코딩이 뭐예요?','컴퓨터에게 할 일을 차례대로 알려 주는 거예요. 블록을 쌓기만 하면 돼요. 장난감 블록처럼요!','🧱'],
+  ['코디니가 뭐예요?','블록으로 인공지능을 만드는 놀이터예요. 말하고, 듣고, 사진을 알아보는 AI도 만들 수 있어요.','🎡'],
+  ['블록은 위에서 아래로!','맨 위 블록부터 한 줄씩 차례대로 움직여요. 이것을 순차 구조라고 불러요.','⬇️']],
+ tour:1,
+ ms:[{t:'로로를 앞으로 움직여요',go:'앞으로 100만큼 움직이게 해 주세요.',prog:[sel(),BS(1)],ans:{1:move(100)},ex:'숫자가 커지면 더 멀리 가요. ‘오브젝트 선택’은 누구를 움직일지 고르는 블록이에요.'},
+  {t:'도착하면 인사해요',go:'앞으로 200만큼 간 다음, 채팅창에 “도착!”이라고 써요.',prog:[sel(),BS(1),BS(2)],ans:{1:move(200),2:chat('도착!')},tip:'먼저 할 일이 위, 나중에 할 일이 아래예요.',ex:'블록은 위에서 아래로 차례대로 움직여요.'},
+  {t:'로로의 산책',go:'채팅창에 “출발!”을 쓰고, 150만큼 가고, 알림창에 “다 왔다!”를 보여 줘요.',prog:[sel(),BS(1),BS(2),BS(3)],ans:{1:chat('출발!'),2:move(150),3:alertB('다 왔다!')},tip:'채팅창과 알림창 블록은 둘 다 오브젝트 서랍에 있어요.',ex:'블록 세 개를 차례대로 쌓았어요. 벌써 코딩을 한 거예요!'}],
+ quiz:[['블록은 어떤 차례로 움직일까요?',['위에서 아래로','아래에서 위로','아무렇게나'],0,'맨 위 블록부터 한 줄씩 움직여요.'],['로로를 더 멀리 보내려면?',['숫자를 크게 바꿔요','블록 색을 바꿔요','컴퓨터를 꺼요'],0,'이동하는 숫자가 클수록 멀리 가요.']],
+ real:['크롬에서 aicodiny.com 을 열고 [만들기]를 눌러요.','벌써 놓여 있는 블록의 50을 200으로 바꿔요.','왼쪽 그림 아래의 파란 세모 ▶ 를 눌러 봐요.','안 쓰는 블록은 오른쪽 아래 쓰레기통에 버려요.']},
+{n:'코디니의 입',e:'👄',c:'#ff9a8a',big:'글자를 목소리로 바꿔요 (음성 합성)',
+ cards:[['음성 합성(TTS)','글자를 목소리로 바꿔 주는 기술이에요. AI의 입이라고 생각하면 쉬워요.','👄'],
+  ['어디에서 만날까요?','버스에서 “다음 정류장은…” 하는 안내 목소리, 길 안내 목소리가 음성 합성이에요.','🚌'],
+  ['TTS는 무슨 말?','Text To Speech. 글자(Text)를 말(Speech)로! 글자가 먼저, 말이 나중이에요.','🔤']],
+ ms:[{t:'첫 마디를 시켜 봐요',go:'“안녕? 반가워!”라고 말하게 해 주세요.',prog:[BS(1)],ans:{1:say('안녕? 반가워!')},ex:'따옴표 “ ” 안에 쓴 글자를 그대로 읽어요.'},
+  {t:'로켓 발사!',go:'셋, 둘, 하나를 차례대로 말하고 앞으로 300만큼 날아가요.',prog:[sel(),say('셋'),BS(1),say('하나'),BS(2)],ans:{1:say('둘'),2:move(300)},rocket:1,tip:'셋과 하나 사이에는 무엇이 올까요?',ex:'차례가 바뀌면 로켓이 너무 빨리 날아가요. 코딩에서는 차례가 아주 중요해요.'},
+  {t:'영어로 인사해요',go:'영어로 “Hello!”라고 말하게 해 주세요.',prog:[BS(1)],ans:{1:say('Hello!','영어')},tip:'‘한국어 ▼’를 눌러 ‘영어’로 바꿔요.',ex:'말할 나라 말도 꼭 골라 줘야 바르게 읽어요.'},
+  {t:'내 소개를 해요',go:'내 이름과 좋아하는 것을 말하게 해 주세요. 하고 싶은 말을 마음대로 써요!',prog:[BS(1),BS(2)],ans:{1:{t:'say',lang:'한국어',x:ANY('내 이름은 ○○야')},2:{t:'say',lang:'한국어',x:ANY('나는 ○○를 좋아해')}},ok:g=>g.length===2&&g.every(l=>l.w==='ai'&&l.x.trim()),ex:'와, 로로가 나를 소개해 줬어요!'}],
+ quiz:[['음성 합성(TTS)은 무엇을 할까요?',['글자를 말로 바꿔요','말을 글자로 바꿔요','사진을 찍어요'],0,'음성 합성은 AI의 입이에요.'],['말하는 블록은 어느 서랍에 있나요?',['계산','인공지능','동작'],1,'인공지능 서랍을 열고 ‘음성 합성’을 찾아요.']],
+ real:['[만들기] 화면에서 [인공지능] 서랍을 열어요.','서랍을 아래로 조금 내리면 ‘음성합성(TTS)’ 블록이 있어요. 끌어다 붙여요.','“ ” 안에 하고 싶은 말을 쓰고 ▶ 를 눌러요.','컴퓨터 소리가 켜져 있는지 확인해요.']},
+{n:'코디니의 귀',e:'👂',c:'#c8a2f0',big:'“지니야!” 부르고 내 말을 알아듣게 해요',
+ cards:[['호출어','AI를 부르는 이름이에요. “지니야!” 하고 부르면 귀를 쫑긋 세워요.','📣'],
+  ['음성 인식(STT)','내 말을 글자로 바꿔 주는 기술이에요. AI의 귀라고 생각해요.','👂'],
+  ['음성인식결과','들은 말을 넣어 두는 상자예요. 상자에 넣어 두어야 나중에 꺼내 쓸 수 있어요.','📦']],
+ ms:[{t:'부르면 대답해요',go:'“지니야!” 하고 부르면 “네, 부르셨어요?”라고 대답하게 해 주세요.',prog:[wake(BS(1))],tests:['지니야'],ans:{1:say('네, 부르셨어요?')},ex:'보라색 블록 안에 넣으면, 부를 때마다 움직여요.'},
+  {t:'앵무새 로로',go:'내가 한 말을 똑같이 따라 말하게 해 주세요.',prog:[wake(say('따라 말해 볼게요!'),BS(1),BS(2))],vars:[R_],tests:['나는 멋쟁이','오늘은 신나는 날'],me:1,ans:{1:set(R_,stt()),2:say(G(R_))},tip:'먼저 듣고 상자에 넣어요. 그다음 상자에 든 것을 말해요.',ex:'듣기(STT) → 상자에 넣기 → 말하기(TTS). AI 비서는 모두 이렇게 움직여요!'},
+  {t:'꼬마 통역사',go:'우리말을 들으면 영어로 바꿔서 영어로 말하게 해 주세요.',prog:[wake(say('우리말로 말해 주세요.'),set(R_,stt()),BS(1))],vars:[R_],tests:['안녕하세요','고맙습니다'],dict:{안녕하세요:'Hello',고맙습니다:'Thank you'},ans:{1:say(tr('한국어',G(R_),'영어'),'영어')},tip:'번역 블록은 위가 들어오는 말, 아래가 나가는 말이에요.',ex:'번역만 영어로 하면 안 돼요. 말하는 블록도 ‘영어’로 바꿔야 해요.'}],
+ quiz:[['AI의 귀는 무엇일까요?',['음성 합성(TTS)','음성 인식(STT)','알림창'],1,'인식은 알아듣는 것, 합성은 말하는 것!'],['“지니야!”처럼 AI를 부르는 말은?',['호출어','비밀번호','제목'],0,'부를 호, 호출어예요.'],['들은 말은 어디에 넣어 두나요?',['쓰레기통','음성인식결과 상자','화면 배경'],1,'상자에 넣어 두어야 꺼내 쓸 수 있어요.']],
+ real:['마이크가 있는 컴퓨터나 태블릿이 필요해요.','[인공지능] 서랍 맨 위의 ‘지니야 호출어 감지시 반복 실행’을 끌어와요.','‘음성인식결과를 음성 인식(STT)로 설정’ 블록도 같은 서랍에 있어요.','마이크를 써도 되냐고 물으면 선생님과 함께 [허용]을 눌러요.']},
+{n:'이름표 붙은 상자',e:'📦',c:'#7fd8c8',big:'변수에 넣고, 바꾸고, 더해요',
+ cards:[['변수는 상자예요','이름표를 붙인 상자에 값을 넣어 둬요. 필요할 때 이름을 불러 꺼내요.','📦'],
+  ['한 번에 하나만!','상자에는 하나만 들어가요. 새 값을 넣으면 옛날 값은 사라져요.','♻️'],
+  ['“5”와 5는 달라요','따옴표가 있으면 글자, 없으면 숫자예요. 글자끼리 더하면 5와 5가 55가 돼요!','🤔']],
+ ms:[{t:'사탕 상자',go:'‘사탕’ 상자에 5를 넣고, 알림창에 상자 안을 보여 주세요.',prog:[BS(1),BS(2)],vars:['사탕'],ans:{1:set('사탕',5),2:alertB(G('사탕'))},need:'get',ex:'‘설정’은 상자에 넣기, 이름 블록은 상자에서 꺼내 보기예요.'},
+  {t:'점수를 10점 올려요',go:'지금 점수에 10을 더해서 다시 ‘점수’ 상자에 넣어요.',prog:[set('점수',20),BS(1),alertB(G('점수'))],vars:['점수'],alt:{prog:[set('점수',70),BS(1),alertB(G('점수'))]},ans:{1:set('점수',math(G('점수'),'+',10))},tip:'점수 = 지금 점수 + 10',ex:'지금 점수를 꺼내서 10을 더하고, 같은 상자에 다시 넣었어요.'},
+  {t:'글자를 숫자로!',go:'사과 값은 글자 “500”이에요. 숫자로 바꿔서 1200원이 나오게 해 주세요.',prog:[set('사과',S('500')),set('우유',700),BS(1),alertB(math(G('사과'),'+',G('우유')))],vars:['사과','우유'],alt:{prog:[set('사과',S('300')),set('우유',700),BS(1),alertB(math(G('사과'),'+',G('우유')))]},ans:{1:set('사과',tonum(G('사과')))},tip:'계산 서랍에서 ‘을(를) 숫자로 변환’을 찾아요.',ex:'안 바꾸면 500과 700이 이어져서 500700이 돼요. 더하기 전에 숫자로 변환!'},
+  {t:'이름을 불러 줘요',go:'이름을 들으면 “민지 님, 반가워요!”처럼 말하게 해 주세요.',prog:[wake(say('이름이 뭐예요?'),set('이름',stt()),BS(1))],vars:['이름'],tests:['민지','하준'],me:1,ans:{1:say(join(G('이름'),' 님, 반가워요!'))},tip:'‘문장 □에 글자 □(을)를 덧붙이기’는 말 두 개를 이어 줘요.',ex:'상자에 든 말과 내가 쓴 말을 이어 붙였어요.'}],
+ quiz:[['상자에 3이 들어 있어요. 7을 넣으면?',['3과 7이 같이 있어요','7만 남아요','10이 돼요'],1,'상자에는 값이 하나만 들어가요.'],['글자 “2”와 글자 “3”을 더하면?',['5','23','6'],1,'글자는 이어 붙어요. 그래서 23!']],
+ real:['[변수] 서랍을 열고 [변수만들기]를 눌러요.','이름을 ‘사탕’이라고 써요.','‘사탕을 □로 설정’ 블록에 [계산] 서랍의 숫자를 끼워요.','알림창 블록으로 상자 안을 확인해요.']},
+{n:'만약에!',e:'🚦',c:'#8cc4f0',big:'물어보고 길을 골라요 (조건)',
+ cards:[['만약 ~라면','비가 오면 우산을 쓰고, 아니면 그냥 가요. 이렇게 물어보고 고르는 것이 조건이에요.','☔'],
+  ['비교하는 기호','= 같다, ≠ 다르다, ≥ 크거나 같다(이상), ≤ 작거나 같다(이하)','⚖️'],
+  ['‘이상’은 나도 들어가요','80점 이상이면 80점도 들어가요. 그래서 > 가 아니라 ≥ 를 써요.','🎢']],
+ ms:[{t:'점수를 말하면 칭찬해요',go:'점수가 80 이상이면 “참 잘했어요!”라고 말하게 해 주세요.',prog:[wake(say('몇 점인가요?'),set('점수',stt()),IF(B(1),[say('참 잘했어요!')],[say('다음엔 더 잘할 거예요!')]))],vars:['점수'],tests:['90','80','50'],me:1,ans:{1:cmp(G('점수'),'≥',80)},ex:'80점인 친구도 칭찬을 받았지요? ≥ 에는 80도 들어가요.'},
+  {t:'비밀의 문',go:'“코딩”이라고 말하면 “문이 열렸어요!”라고 말해요.',prog:[wake(say('비밀번호는?'),set(R_,stt()),IF(B(1),[BS(2)],[say('비밀번호가 달라요.')]))],vars:[R_],tests:['코딩','사과'],me:1,ans:{1:cmp(G(R_),'=',S('코딩')),2:say('문이 열렸어요!')},tip:'글자를 견줄 때는 변수 서랍의 “ ” 블록을 써요.',ex:'같으면 ‘하기’로, 다르면 ‘아니라면’으로 가요.'},
+  {t:'배고픈 친구를 찾아요',go:'말 속에 “배고”가 들어 있으면 간식을 준비해요.',prog:[wake(say('무슨 일이에요?'),set(R_,stt()),IF(B(1),[say('간식을 준비할게요!')],[say('같이 놀까요?')]))],vars:[R_],tests:['나 배고파','너무 배고프다','심심해'],me:1,ans:{1:inc(G(R_),S('배고'))},tip:'변수 서랍의 ‘문장 □에 글자 □ 포함 여부’를 써요.',ex:'= 는 말이 똑같아야 하지만, 포함 여부는 그 말이 들어 있기만 하면 돼요.'}],
+ quiz:[['‘120 이상’에 맞는 기호는?',['> 120','≥ 120','≤ 120'],1,'이상은 120도 들어가니까 ≥ 예요.'],['조건이 맞지 않으면 어디로 갈까요?',['하기','아니라면','처음으로'],1,'맞으면 ‘하기’, 아니면 ‘아니라면’!']],
+ real:['[흐름] 서랍을 열고 ‘만약 / 하기 / 아니라면’ 블록을 끌어와요.','같은 서랍을 아래로 내려 ‘판단’에서 ‘□ = □’ 블록을 찾아요.','‘만약’ 옆 구멍에 쏙 끼워요.','= 옆의 ▼ 를 누르면 ≥ 로 바꿀 수 있어요.']},
+{n:'또또또 반복',e:'🔁',c:'#9bdc8f',big:'같은 일을 여러 번 시켜요',
+ cards:[['줄넘기 10번!','“뛰어, 뛰어, 뛰어…”를 10번 쓰지 않아요. “10번 뛰어!” 한 번이면 돼요.','🏃'],
+  ['숫자 세는 상자 i','반복할 때 몇 번째인지 세는 상자예요. 한 번 할 때마다 1씩 늘려요.','🔢'],
+  ['멈추지 않으면 큰일!','i를 바꿔 주지 않으면 영원히 반복해요. 꼭 i + 1 을 기억해요!','♾️']],
+ ms:[{t:'영차! 네 번 가요',go:'50만큼 가면서 “영차!” 하는 일을 4번 반복해요.',prog:[sel(),RE(B(1),[move(50),say('영차!')])],ans:{1:N(4)},ex:'블록 두 개로 여덟 가지 일을 했어요!'},
+  {t:'하나씩 커지는 수',go:'1, 2, 3, 4, 5를 차례대로 말하게 해 주세요.',prog:[set('i',1),RE(5,[say(G('i')),BS(1)])],vars:['i'],ans:{1:plus1},tip:'i에 지금 i보다 1 큰 수를 다시 넣어요.',ex:'i를 i + 1 로 바꿔서 다음 수로 넘어가요. 시험에 정말 자주 나와요!'},
+  {t:'거꾸로 세기',go:'i가 1 이상인 동안 반복해서 5, 4, 3, 2, 1, 발사! 를 말해요.',prog:[set('i',5),WH(B(1),[say(G('i')),set('i',math(G('i'),'-',1))]),say('발사!')],vars:['i'],alt:{prog:[set('i',8),WH(B(1),[say(G('i')),set('i',math(G('i'),'-',1))]),say('발사!')]},ans:{1:cmp(G('i'),'≥',1)},tip:'1도 말해야 해요. 이상은 어떤 기호였지요?',ex:'조건이 맞는 동안만 반복해요. i가 0이 되면 멈춰요.'},
+  {t:'짝수만 말해요',go:'1부터 10까지 세면서 짝수만 말하게 해 주세요.',prog:[set('i',1),RE(10,[IF(B(1),[say(G('i'))]),plus1])],vars:['i'],ans:{1:cmp(mod(G('i'),2),'=',0)},tip:'짝수는 2로 나누면 나머지가 0이에요.',ex:'(i ÷ 2의 나머지) = 0 이면 짝수! 3의 배수는 3으로 나누면 돼요.'}],
+ quiz:[['i를 늘리지 않으면 어떻게 될까요?',['더 빨라져요','멈추지 않을 수 있어요','소리가 커져요'],1,'i가 그대로라서 조건도 그대로예요.'],['7을 2로 나눈 나머지는?',['0','1','3'],1,'7 = 2 × 3 + 1. 나머지가 1이니까 홀수예요.']],
+ real:['[흐름] 서랍에서 ‘10 회 반복 / 하기’ 블록을 끌어와요.','10을 4로 바꿔요.','안에 ‘이동방향으로 50만큼 이동’을 넣고 ▶ 를 눌러요.','멈추지 않으면 네모 ■ 를 눌러 멈춰요.']},
+{n:'칸칸이 기차 리스트',e:'🚂',c:'#ffb86b',big:'여러 개를 번호 붙여 담아요',
+ cards:[['리스트는 기차예요','1번 칸, 2번 칸, 3번 칸… 칸마다 하나씩 태워요. 변수 여러 개를 이어 놓은 것 같아요.','🚂'],
+  ['몇 번째 항목?','번호를 말하면 그 칸에 든 것을 꺼내 줘요.','🎫'],
+  ['항목수와 포함','항목수는 몇 칸인지, 포함은 그 안에 있는지 알려 줘요.','🔍']],
+ ms:[{t:'2번 칸에는 뭐가 있지?',go:'‘간식’ 리스트의 2번째 항목을 말하게 해 주세요.',prog:[BS(1)],lists:{간식:['붕어빵','떡볶이','호떡']},make:'list',ans:{1:say(item('간식',2))},ex:'2번 칸에 탄 떡볶이가 나왔어요!'},
+  {t:'모두 몇 개일까?',go:'간식이 몇 가지인지 세어서 말해요.',prog:[say(join(B(1),'가지 간식이 있어요.'))],lists:{간식:['붕어빵','떡볶이','호떡']},alt:{lists:{간식:['붕어빵','떡볶이','호떡','군밤','어묵']}},make:'list',ans:{1:len('간식')},tip:'항목수 = 들어 있는 개수',ex:'항목수를 쓰면 간식이 늘어나도 고칠 필요가 없어요.'},
+  {t:'가방에 챙겼나?',go:'말한 물건이 ‘소풍 가방’에 있는지 알려 주세요.',prog:[wake(say('무엇을 찾나요?'),set(R_,stt()),IF(B(1),[say('가방에 있어요!')],[say('아직 안 챙겼어요.')]))],vars:[R_],lists:{'소풍 가방':['도시락','물통','모자']},tests:['물통','우산'],me:1,make:'list',ans:{1:has('소풍 가방',G(R_))},tip:'변수 서랍 맨 아래 ‘이 포함되어 있는가?’를 찾아요.',ex:'리스트를 처음부터 끝까지 찾아보고 있다, 없다를 알려 줘요.'},
+  {t:'끝까지 차례대로',go:'간식을 1번부터 끝까지 모두 말하게 해 주세요.',prog:[set('i',1),RE(B(1),[BS(2),plus1])],vars:['i'],lists:{간식:['붕어빵','떡볶이','호떡']},alt:{lists:{간식:['붕어빵','떡볶이','호떡','군밤','어묵']}},make:'list',ans:{1:len('간식'),2:say(item('간식',G('i')))},tip:'항목수만큼 반복하고, i번째 항목을 말해요.',ex:'i가 1, 2, 3으로 커지면서 1번, 2번, 3번 칸을 열어요. 시험 단골 문제!'}],
+ quiz:[['리스트에 3개가 있어요. 항목수는?',['1','2','3'],2,'항목수는 들어 있는 개수예요.'],['‘목록없음’을 그대로 두면?',['저절로 찾아 줘요','어떤 리스트인지 몰라요','더 빨라요'],1,'▼ 를 눌러 리스트 이름을 꼭 골라요.']],
+ real:['[속성] 탭을 누르고 [리스트 추가]를 눌러요.','이름을 ‘간식’이라고 쓰고 항목을 하나씩 넣어요.','[변수] 서랍 맨 아래로 내리면 리스트 블록들이 있어요.','‘목록없음 ▼’을 눌러 ‘간식’으로 바꿔요.']},
+{n:'척척 대답하는 사전',e:'📖',c:'#7cc9dd',big:'데이터 세트와 날씨 정보에서 찾아요',
+ cards:[['데이터 세트는 사전','사전에서 낱말을 찾으면 뜻이 나오지요? 찾는 말이 키, 나오는 답이 값이에요.','📖'],
+  ['없으면 빈 값(NULL)','사전에 없는 말을 찾으면 아무것도 안 나와요. 이것을 빈 값(NULL)이라고 해요.','🕳️'],
+  ['정보블록은 심부름꾼','날씨처럼 멀리 있는 정보를 가져다줘요. 이것을 API라고 불러요.','🏃‍♀️']],
+ ms:[{t:'생일을 찾아 줘요',go:'‘생일’ 데이터 세트에서 서연이의 생일을 찾아 말해요.',prog:[BS(1)],sets:{생일:{민준:'3월 5일',서연:'7월 20일',지우:'11월 2일'}},make:'set',ans:{1:say(look('생일',S('서연')))},ex:'키 ‘서연’으로 찾으니 값 ‘7월 20일’이 나왔어요.'},
+  {t:'동물 소리 박사',go:'동물 이름을 들으면 그 동물의 소리를 말해요.',prog:[wake(say('어떤 동물인가요?'),set(R_,stt()),BS(1))],vars:[R_],sets:{'동물 소리':{소:'음매',오리:'꽥꽥',개구리:'개굴개굴'}},tests:['오리','소'],make:'set',ans:{1:say(look('동물 소리',G(R_)))},tip:'키 자리에 음성인식결과를 넣어요.',ex:'어떤 동물을 말해도 블록 하나로 찾아요. 만약을 여러 번 쓰지 않아도 돼요.'},
+  {t:'모르면 모른다고!',go:'사전에 없는 동물이면 “아직 몰라요.”라고 말해요.',prog:[wake(say('어떤 동물인가요?'),set(R_,stt()),set('소리',look('동물 소리',G(R_))),IF(B(1),[say('아직 몰라요.')],[say(G('소리'))]))],vars:['소리',R_],sets:{'동물 소리':{소:'음매',오리:'꽥꽥',개구리:'개굴개굴'}},tests:['개구리','공룡'],make:'set',ans:{1:cmp(G('소리'),'=',NUL)},tip:'빈 값(NULL) 블록은 흐름 서랍에 있어요.',ex:'찾은 값이 빈 값(NULL)인지 물어보면 모르는 말에도 잘 대답해요.'},
+  {t:'날씨 알리미',go:'지역 이름을 들으면 “21도예요.”처럼 기온을 말해요.',prog:[wake(say('어느 지역인가요?'),set(R_,stt()),BS(1))],vars:[R_],api:{서울:{하늘:'맑음',기온:'21',습도:'40'},부산:{하늘:'비',기온:'18',습도:'85'}},tests:['서울','부산'],ans:{1:say(join(api('기온',G(R_)),'도예요.'))},tip:'말하기 안에 덧붙이기, 덧붙이기 안에 기온!',ex:'기온을 ‘하늘’로 바꾸면 맑은지 흐린지도 알 수 있어요.'}],
+ quiz:[['사전에서 ‘사과’를 찾았어요. ‘사과’는?',['키','값','빈 값'],0,'찾는 말이 키, 나오는 답이 값이에요.'],['데이터 세트에 없는 키로 찾으면?',['0이 나와요','빈 값(NULL)이 나와요','새로 만들어져요'],1,'아무것도 없다는 뜻이 빈 값(NULL)이에요.']],
+ real:['[속성] 탭에서 [데이터 세트 추가]를 눌러요.','이름을 ‘생일’로 쓰고, 키에 친구 이름, 값에 생일을 써요.','[정보블록] 서랍에서 ‘데이터 세트에서 □ 키 값으로 조회’를 찾아요.','날씨 블록도 같은 서랍의 ‘동네별 일기예보’에 있어요.']},
+{n:'AI 선생님이 되자',e:'🐶',c:'#ffd24a',big:'사진을 가르쳐요 (이미지 분류)',
+ cards:[['지도학습','정답 이름표를 붙여서 가르치는 방법이에요. 내가 AI의 선생님이에요!','🏷️'],
+  ['좋은 공부 자료','사진은 많이, 골고루! 이름표는 정확하게! 틀리게 가르치면 틀리게 배워요.','📚'],
+  ['외워요: 넣기 → 분류 → 결과','사진을 넣고, 모델이 분류하고, 결과를 봐요. 늘 이 차례예요.','3️⃣']],
+ train:{cls:['강아지','고양이'],items:[['🐶',0],['🐱',1],['🐕',0],['🐈',1],['🐩',0],['😸',1]],test:[['🦮',0],['😺',1]]},
+ ms:[{t:'이 사진은 뭘까?',go:'사진을 넣고 → 분류하고 → 결과를 말하게 해 주세요.',prog:[wake(say('사진을 보여 주세요.'),BS(1),BS(2),BS(3))],models:DOGCAT,tests:['🦮','😺'],make:'img',ans:{1:img(),2:icls('동물 사진'),3:say(ires('동물 사진'))},ex:'처음 보는 사진인데도 알아맞혔어요. 잘 가르쳤기 때문이에요!'},
+  {t:'동물마다 다르게 인사해요',go:'분류 결과가 강아지면 “멍멍!”, 아니면 “야옹!”이라고 말해요.',prog:[wake(say('사진을 보여 주세요.'),img(),BS(1),IF(B(2),[say('멍멍!')],[say('야옹!')]))],models:DOGCAT,tests:['🦮','😺'],make:'img',ans:{1:icls('동물 사진'),2:cmp(ires('동물 사진'),'=',S('강아지'))},tip:'분류를 먼저 해야 결과가 나와요.',ex:'분류 결과를 ‘만약’과 함께 쓰면 진짜 AI 작품이 돼요.'}],
+ quiz:[['지도학습은 무엇을 함께 주나요?',['문제만','문제와 정답','노래'],1,'정답 이름표를 붙여 가르쳐요.'],['알맞은 차례는?',['분류 → 넣기 → 결과','넣기 → 분류 → 결과','결과 → 분류 → 넣기'],1,'넣기 → 분류 → 결과!']],
+ real:['[AI 학습] 탭에서 [지도학습]을 누르고 [이미지 분류 학습]을 골라요.','클래스 이름을 ‘강아지’, ‘고양이’로 쓰고 사진을 여러 장씩 넣어요.','[학습하기]를 누르고, 모델 이름을 써서 저장해요.','[AI 학습] 서랍에서 분류 블록을 꺼내고 ‘모델없음 ▼’을 내 모델로 바꿔요.']},
+{n:'마음을 읽는 AI',e:'💬',c:'#ff9ec4',big:'말을 가르치고, 모두 합쳐요 (텍스트 분류)',
+ cards:[['텍스트 분류','사진 대신 말을 가르쳐요. 칭찬인지 놀림인지 나누는 AI를 만들 수 있어요.','💬'],
+  ['배운 것을 모두 써요','리스트에서 꺼내고, 반복하고, 분류하고, 만약으로 대답해요. 이미 다 배운 것들이에요!','🧩'],
+  ['시험은 이렇게 나와요','8문제, 60분, 60점 이상이면 합격! 하나는 고르기, 일곱은 블록 끼우기예요.','🏅']],
+ train:{cls:['칭찬','놀림'],items:[['잘했어',0],['바보',1],['멋져',0],['못난이',1],['최고야',0],['저리 가',1]],test:[['정말 멋지다',0],['너는 바보',1]]},
+ ms:[{t:'칭찬일까, 놀림일까?',go:'들은 말을 분류하고 결과를 말하게 해 주세요.',prog:[wake(say('친구에게 들은 말은?'),set(R_,stt()),BS(1),BS(2))],vars:[R_],models:WORDS,tests:['정말 멋지다','너는 바보'],make:'txt',ans:{1:tcls('말씨 구분',G(R_)),2:say(tres('말씨 구분'))},ex:'말은 ‘넣기’가 따로 없어요. 분류 블록 안에 말을 바로 넣어요.'},
+  {t:'고운 말 지킴이',go:'분류 결과가 놀림이면 “고운 말을 써요.”라고 말해요.',prog:[wake(say('무슨 말을 할까요?'),set(R_,stt()),tcls('말씨 구분',G(R_)),IF(B(1),[BS(2)],[say('참 예쁜 말이에요!')]))],vars:[R_],models:WORDS,tests:['너는 바보','네가 최고'],make:'txt',ans:{1:cmp(tres('말씨 구분'),'=',S('놀림')),2:say('고운 말을 써요.')},tip:'텍스트 분류 결과 = “놀림”',ex:'분류 결과와 글자를 견주어서 알맞게 대답했어요.'},
+  {t:'마지막 도전! 모두 합치기',go:'리스트의 말을 1번부터 끝까지 분류해서, 칭찬이면 “칭찬이에요.”라고 말해요.',prog:[set('i',1),RE(B(1),[BS(2),IF(B(3),[say('칭찬이에요.')],[say('놀림이에요.')]),plus1])],vars:['i'],lists:{'들은 말':['정말 멋지다','너는 바보','네가 최고']},models:WORDS,make:'txt',alt:{lists:{'들은 말':['너는 바보','네가 최고']}},ans:{1:len('들은 말'),2:tcls('말씨 구분',item('들은 말',G('i'))),3:cmp(tres('말씨 구분'),'=',S('칭찬'))},tip:'① 개수만큼 반복 ② i번째 말을 분류 ③ 결과가 “칭찬”인지 물어보기',ex:'리스트 + 반복 + AI + 조건! 2급 시험의 마지막 문제와 같은 모양이에요.'}],
+ quiz:[['텍스트 분류는 무엇을 나눌까요?',['사진','말과 글','소리 크기'],1,'텍스트는 글자라는 뜻이에요.'],['시험에서 몇 점이면 합격일까요?',['60점 이상','90점 이상','100점'],0,'60점부터 합격이에요. 할 수 있어요!']],
+ real:['[AI 학습] 탭 → [지도학습] → [텍스트 분류 학습]을 골라요.','‘칭찬’과 ‘놀림’ 클래스에 말을 여러 개씩 넣어요.','[학습하기]를 누르고 모델 이름을 써서 저장해요.','모의고사 1회를 연습하기로 풀어 봐요.']}
+];
+L.forEach((l,i)=>l.ms.forEach(m=>{m.l=i+1;if(!m.ok)delete m.ok}));
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cl=x=>JSON.parse(JSON.stringify(x));
+const KEY='aice-lesson2';let st={view:'home',l:0,s:0,ans:{},ok:{},fin:{},qz:{},tr:{},snd:true},pick=null,slot=null,open='',out=null,help=false,playing=0,card=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const les=()=>L[st.l],steps=l=>[...[['배우기','cards']],...(l.tour?[['화면 구경','tour']]:[]),...(l.train?[['AI 가르치기','train']]:[]),...l.ms.map((m,i)=>[i?'미션 '+i:'따라 하기','m'+i]),['퀴즈','quiz'],['진짜 코디니','real']];
+const cur=()=>steps(les())[st.s][1],mi=()=>{const c=st.view==='les'?cur():'';return c[0]==='m'?+c.slice(1):-1},Q=()=>les().ms[mi()],mk=()=>st.l+'-'+mi(),F=()=>st.ans[mk()]||(st.ans[mk()]={});
+// ===== 로로 =====
+const robo=(c='')=>`<svg class="robo ${c}" viewBox="0 0 120 130" role="img" aria-label="로봇 로로"><path d="M60 22V8" stroke="#5b8def" stroke-width="5"/><circle cx="60" cy="8" r="7" fill="#ffc933"/><rect x="16" y="22" width="88" height="62" rx="26" fill="#7db4ff"/><rect x="27" y="34" width="66" height="38" rx="18" fill="#fff"/><g class="eyes" fill="#26324b"><circle cx="46" cy="50" r="6"/><circle cx="74" cy="50" r="6"/></g><path class="mouth" d="M50 60q10 8 20 0" fill="none" stroke="#e2557b" stroke-width="4" stroke-linecap="round"/><circle cx="35" cy="61" r="4.5" fill="#ffc0cf"/><circle cx="85" cy="61" r="4.5" fill="#ffc0cf"/><rect x="34" y="86" width="52" height="30" rx="13" fill="#a8ceff"/><path d="M34 96q-16 2-15 16M86 96q16 2 15 16" stroke="#7db4ff" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="40" y="114" width="14" height="13" rx="5" fill="#5b8def"/><rect x="66" y="114" width="14" height="13" rx="5" fill="#5b8def"/></svg>`;
+// ===== 블록 그리기 =====
+function dd(n,k,path,q){const v=n[k],o=opts(n.t,k,q);return path?`<select data-p="${path}" data-k="${k}" aria-label="고르기" class="${hot('set',path,k)}">${o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`:`<span class="dd">${esc(v||o[0]||'변수')}<i>▾</i></span>`}
+function val(n,path,q,f,live){if(n){const h=blk(n,path,q,f,live);return path&&n.sd?`<span class="sdw ${hot('slot',path)}${slot===path?' on':''}" data-slot="${path}" data-sh="v">${h}</span>`:h}return path?`<button class="hole${slot===path?' on':''} ${hot('slot',path)}" data-slot="${path}" data-sh="v" aria-label="블록 안 빈 구멍"></button>`:'<span class="hole"></span>'}
+function blk(n,path,q,f,live){
+ if(n.t==='?'){const x=f[n.id];if(x)return`<span class="fill ${live===2?'good':''}"><b class="no">${NUM[n.id-1]}</b>${blk(x,live===1?'b'+n.id:'',q,f,live)}</span>`;
+  const t=`<b class="no">${NUM[n.id-1]}</b> ${live===1?'여기에 끼워요':'빈칸'}`;return live===1?`<button class="blank ${n.sh}${slot==='b'+n.id?' on':''} ${hot('slot','b'+n.id)}" data-slot="b${n.id}" data-sh="${n.sh}">${t}</button>`:`<span class="blank ${n.sh}">${t}</span>`}
+ const C=(k,h)=>`<div class="cb ${k}">${h}</div>`,ro=(l,b)=>`<div class="arm"><em>${l}</em><div class="st">${b.map(x=>blk(x,'',q,f,live)).join('')}</div></div>`,hd=h=>`<div class="hd">${h}</div>`,v=x=>val(x,'',q,f,live);
+ if(n.t==='wake')return C('wake',hd('“ <span class="dd">지니야</span> ” 호출어 감지시 반복 실행')+ro('',n.b));
+ if(n.t==='if')return C('flow',hd('만약 '+v(n.c))+ro('하기',n.a)+(n.e?ro('아니라면',n.e):''));
+ if(n.t==='while')return C('flow',hd('조건이 '+v(n.c)+' 이라면 반복하기')+ro('실행',n.b));
+ if(n.t==='rep')return C('flow',hd(v(n.n)+' 회 반복')+ro('하기',n.b));
+ const sp=SPEC[n.t],h=sp.slice(2).map(p=>typeof p==='string'?(p[0]==='['?`<span class="dd">${p.slice(1,-1)}<i>▾</i></span>`:`<span>${p}</span>`):p.d?dd(n,p.d,path,q):p.v?val(n[p.v],path&&path+'/'+p.v,q,f,live):path?`<input data-p="${path}" data-k="${p.i}" class="${hot('set',path,p.i)}" value="${esc(n[p.i])}" aria-label="${n.t==='num'?'숫자':'글자'} 쓰기" ${n.t==='num'?'inputmode="numeric"':''} size="${Math.max(3,String(n[p.i]).length*1.7|0)}">`:`<span class="tx">${esc(n[p.i])||'&nbsp;'}</span>`).join(' ');
+ return`<span class="bk ${sp[0]} ${sp[1]}${n.t==='tr'?' two':''} ${path?hot('del',path):''}">${h}${path&&!n.sd?`<button class="del" data-del="${path}" aria-label="이 블록 빼기">✕</button>`:''}</span>`}
+const prog=(q,f,live)=>`<div class="prog"><span class="bk start s">시작버튼을 클릭했을 때</span>${q.prog.map(n=>blk(n,'',q,f,live)).join('')}</div>`;
+// ===== 다음에 할 일 찾기 (반짝이는 길잡이) =====
+const J=w=>{const c=String(w).charCodeAt(String(w).length-1);if(c>=48&&c<=57)return'013678'.includes(String.fromCharCode(c));return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28>0},RO=w=>{const s=String(w),c=s.charCodeAt(s.length-1);if(c>=48&&c<=57)return'036'.includes(s.at(-1))?'으로':'로';const b=(c-0xAC00)%28;return c>=0xAC00&&c<=0xD7A3&&b&&b!==8?'으로':'로'};
+const NAME={say:'음성합성(TTS)',stt:'음성 인식(STT)',tr:'번역하기',img:'이미지 삽입하기',icls:'모델로 이미지 분류하기',ires:'모델의 분류 결과',tcls:'텍스트 분류하기',tres:'텍스트 분류 결과',look:'데이터 세트에서 조회',api:'기온 지역',cmp:'□ = □',nul:'빈 값(NULL)',set:'□를 □로 설정',get:'변수 이름',str:'“ ” 글자',join:'덧붙이기',inc:'포함 여부',item:'번째 항목',len:'항목수',has:'포함되어 있는가?',num:'숫자 0',tonum:'숫자로 변환',math:'□ + □',mod:'나머지',alert:'알림창에 표시',chat:'채팅창에 전송',move:'이동방향으로 이동'};
+function diff(h,w,p){
+ if(!h||(h.t!==w.t&&h.sd))return{k:'need',t:w.t,path:p}; if(h.t!==w.t)return{k:'del',path:p};
+ for(const x of SPEC[w.t].slice(2)){if(x.d&&h[x.d]!==w[x.d])return{k:'set',path:p,f:x.d,v:w[x.d]};
+  if(x.i&&(w.any?!String(h.s).trim():String(h[x.i])!==String(w[x.i])))return{k:'set',path:p,f:x.i,v:w[x.i],inp:1,any:w.any,num:w.t==='num'};
+  if(x.v){const r=diff(h[x.v],w[x.v],p+'/'+x.v);if(r)return r}}
+ return null}
+const todo=(q,f)=>{for(const i in q.ans){const r=diff(f[i],q.ans[i],'b'+i);if(r)return r}return null};
+let G_=null; // 지금 반짝일 곳
+function guide(q,f){const r=todo(q,f);if(!r)return{h:'다 됐어요! <b>▶ 실행하기</b>를 눌러요.',run:1};
+ if(r.k==='need'){const d=PAL[r.t][0],pr=NAME[r.t];
+  if(pick===r.t)return{h:'반짝이는 <b>빈 자리</b>를 눌러서 쏙 끼워요.',slot:r.path};
+  if(open!==d)return{h:`<b>${d}</b> 서랍을 열어요.`,draw:d};
+  return{h:`<b>${pr}</b> 블록을 눌러요.`,chip:r.t}}
+ if(r.k==='del')return{h:'이 블록은 여기에 안 맞아요. <b>✕</b>를 눌러서 빼요.',del:r.path};
+ return{h:r.any?`하고 싶은 말을 써요. <small>예: ${esc(r.v)}</small>`:r.inp?`${r.num?'숫자를':'“ ” 안을'} <b>${esc(r.v)}</b>${RO(r.v)} 바꿔 써요.`:`▼ 를 눌러 <b>${esc(r.v)}</b>${J(r.v)?'을':'를'} 골라요.`,set:r.path,f:r.f}}
+function hot(k,p,f){const g=G_;return g&&(k==='slot'?g.slot===p:k==='del'?g.del===p:g.set===p&&g.f===f)?'hot':''}
+// ===== 화면 =====
+const top3=(a,b)=>`<div class="bar">${a}<b>${b}</b><button class="btn line sm" data-a="snd" aria-pressed="${st.snd}">${st.snd?'🔊 소리 켜짐':'🔇 소리 꺼짐'}</button></div>`;
+function home(){const n=L.filter((l,i)=>st.fin[i]).length,nx=L.findIndex((l,i)=>!st.fin[i]);
+ return`<section class="hero"><div>${robo('wave')}</div><div><h1>에이스 퓨처 2급<br>준비 수업</h1><p>코디니가 처음이어도 괜찮아요. 로로와 함께 하나씩 눌러 봐요!</p><button class="btn big" data-l="${nx<0?0:nx}">${n?nx<0?'처음부터 다시 보기':(nx+1)+'번째 수업 이어서 하기':'첫 번째 수업 시작하기'}</button></div></section>
+ <h2 class="sec">수업 10개 <small>스티커 ${n}개 모았어요</small></h2>
+ <ol class="path">${L.map((l,i)=>`<li><button class="les" style="--c:${l.c}" data-l="${i}"><span class="em">${l.e}</span><span><b>${i+1}. ${l.n}</b><small>${l.big}</small></span>${st.fin[i]?'<i class="stk" aria-label="스티커 받음">⭐</i>':''}</button></li>`).join('')}</ol>
+ <section class="how"><h2>다 배웠나요?</h2><p>이제 모의고사에 도전해요. 여기서 끼운 블록이 그대로 나와요!</p><a class="btn green" href="${MOCK}">모의고사 풀러 가기</a></section>
+ <p class="note">에이스(AICE) 퓨처 2급 시험 범위에 맞춰 새로 만든 연습이에요. 날씨와 AI 모델은 연습용으로 미리 만든 값이고, 진짜 코디니에서는 직접 만들어요.</p>`}
+function cards(l){const c=l.cards[card];return`<section class="learn"><div class="talk">${robo()}<div class="say"><span class="pic">${c[2]}</span><h2>${c[0]}</h2><p>${c[1]}</p></div></div><div class="dots">${l.cards.map((x,i)=>`<i class="${i===card?'on':''}"></i>`).join('')}</div>
+ <div class="acts mid">${card?'<button class="btn line" data-a="cb">앞으로</button>':''}${card<2?'<button class="btn" data-a="cn">다음 이야기</button>':'<button class="btn green" data-a="nx">알겠어요! 해 볼래요</button>'}</div></section>`}
+const SPOT=[['run','시작 버튼 ▶','프로그램을 움직이게 하는 단추예요.'],['stage','실행 화면','로로가 움직이는 무대예요.'],['draw','블록 서랍','블록이 종류별로 들어 있어요.'],['work','작업 공간','블록을 끌어다 쌓는 곳이에요.'],['trash','쓰레기통','필요 없는 블록을 버려요.'],['prop','속성 탭','리스트와 데이터 세트를 만드는 곳이에요.'],['shape','모양추가','새 친구나 물건을 무대에 불러와요.'],['stop','멈춤 버튼 ■','움직이는 프로그램을 멈춰요.']];
+let sp=0,spm='';
+function tour(){const d=sp>=SPOT.length,s=SPOT[sp]||SPOT[0],b=(k,h,c='')=>`<button class="z ${c}" data-z="${k}">${h}</button>`;
+ return`<section class="learn"><h2>${d?'화면을 다 알았어요!':`<small>${sp+1} / ${SPOT.length}</small> ‘${s[1]}’${J(s[1].replace(/[^가-힣]/g,''))?'은':'는'} 어디 있을까요?`}</h2><p class="sub">${d?'진짜 코디니도 이렇게 생겼어요.':s[2]+' 그림에서 눌러 봐요.'}</p>
+ <div class="mock"><div class="mt"><b>코디니 화면</b><span>새로 만들기</span><span>불러오기</span><span>저장하기</span></div><div class="ml">${b('stage',robo(),'zs')}<div class="mr">${b('stop','■')}${b('run','▶')}</div><div class="mo"><span>모양 · 채팅</span><div>${b('bg','배경추가')}${b('shape','모양추가')}</div></div></div>
+ <div class="mw"><div class="tabs"><span class="on">블록</span>${b('ai','AI 학습')}${b('snd','소리')}${b('prop','속성')}</div><div class="mb">${b('draw',DRAW.map(x=>`<span><i style="background:${x[2]}">${x[1]}</i>${x[0]}</span>`).join(''),'zd')}${b('work','<span class="bk start s">시작버튼을 클릭했을 때</span><span class="bk move s">이동방향으로 <span class="tx">50</span> 만큼 이동</span>','zw')}${b('trash','🗑️','zt')}</div></div></div>
+ <p class="msg ${spm?spm[0]==='!'?'no':'ok':'calm'}" aria-live="polite">${spm.replace('!','')||'천천히 찾아봐요.'}</p><div class="acts mid">${d?'<button class="btn line" data-a="sp0">한 번 더</button><button class="btn green" data-a="nx">이제 블록을 끼워요</button>':'<button class="btn line" data-a="sphint">어디 있는지 알려 줘요</button>'}</div></section>`}
+function train(l){const t=l.train,a=st.tr[st.l]||(st.tr[st.l]={}),i=t.items.findIndex((x,i)=>a[i]==null),d=i<0,
+  ask=k=>{let n=[0,0];t.items.forEach((x,j)=>{if(x[1]===k)n[a[j]]++});return n[0]===n[1]?-1:n[1]>n[0]?1:0},res=d?t.test.map(x=>ask(x[1])):[];
+ return`<section class="learn"><h2>${d?'로로가 공부를 마쳤어요!':'로로에게 정답을 알려 주세요'}</h2><p class="sub">${d?'처음 보는 것도 알아맞히는지 볼까요?':'이름표를 골라 주면 로로가 하나씩 배워요. 이것이 지도학습이에요.'}</p>
+ <div class="boxes">${t.cls.map((c,k)=>`<div><b>${c}</b><p>${t.items.map((x,j)=>a[j]===k?`<span>${x[0]}</span>`:'').join('')||'아직 없어요'}</p></div>`).join('')}</div>
+ ${d?`<div class="tests">${t.test.map((x,j)=>`<p><span class="pic">${x[0]}</span> 로로의 답: <b>${res[j]<0?'헷갈려요':t.cls[res[j]]}</b> ${res[j]===x[1]?'⭕ 맞았어요!':'❌ 틀렸어요'}</p>`).join('')}</div><p class="msg ${res.every((r,j)=>r===t.test[j][1])?'ok':'no'}">${res.every((r,j)=>r===t.test[j][1])?'바르게 가르쳐서 바르게 배웠어요!':'이름표를 틀리게 붙이면 로로도 틀리게 배워요. 다시 가르쳐 볼까요?'}</p><div class="acts mid"><button class="btn line" data-a="tr0">다시 가르치기 <small>(일부러 틀려 봐도 재미있어요)</small></button><button class="btn green" data-a="nx">이제 블록으로!</button></div>`
+  :`<div class="one"><span class="pic">${t.items[i][0]}</span><p>이것은 무엇일까요? <small>${i+1} / ${t.items.length}</small></p><div class="acts mid">${t.cls.map((c,k)=>`<button class="btn" data-tr="${i}" data-k="${k}">${c}</button>`).join('')}</div></div>`}</section>`}
+function info(q){let h='';const T=(c,b)=>h+=`<table><caption>${c}</caption>${b}</table>`;
+ for(const k in q.lists||{})T(`리스트 <b>${k}</b>`,q.lists[k].map((x,i)=>`<tr><th>${i+1}</th><td>${x}</td></tr>`).join(''));
+ for(const k in q.sets||{})T(`데이터 세트 <b>${k}</b>`,'<tr><th>키</th><th>값</th></tr>'+Object.entries(q.sets[k]).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join(''));
+ for(const k in q.models||{})T(`AI 모델 <b>${k}</b>`,Object.entries(q.models[k].cls).map(([a,b])=>`<tr><th>${a}</th><td class="${q.make==='img'?'emo':''}">${b.join(q.make==='img'?' ':', ')}</td></tr>`).join(''));
+ if(q.api)T('날씨 <small>(연습용)</small>','<tr><th>지역</th><th>하늘</th><th>기온</th></tr>'+Object.entries(q.api).map(([a,b])=>`<tr><td>${a}</td><td>${b.하늘}</td><td>${b.기온}</td></tr>`).join(''));
+ return h&&`<div class="info">${h}</div>`}
+const tmpl=(t,q)=>{const n=cl(PAL[t][2]);if('n'in n&&(t==='set'||t==='get'))n.n=(q.vars||[])[0]||'';return n};
+const avail=(d,q)=>Object.keys(PAL).filter(t=>PAL[t][0]===d&&PAL[t][1]<=q.l&&!((t==='set'||t==='get')&&!q.vars)&&!(/^(icls|ires)$/.test(t)&&q.make!=='img')&&!(/^(tcls|tres)$/.test(t)&&q.make!=='txt')&&!(/^(item|len|has)$/.test(t)&&!q.lists)&&!(t==='look'&&!q.sets)&&!(t==='api'&&!q.api)&&!(t==='tr'&&!q.dict));
+function mission(){const q=Q(),f=F(),i=mi(),on=!i||help,g=G_=on&&!playing&&!(out&&out.ok)?guide(q,f):null,done=st.ok[mk()],lst=open?avail(open,q):[];
+ const h=`<section class="mis"><div class="goal"><div><h2><span class="kind">${i?'미션 '+i:'따라 하기'}</span> ${q.t}</h2><p>${q.go}</p></div>${info(q)}</div>
+ ${g?`<div class="guide">${robo('sm')}<p aria-live="polite">${g.h}</p></div>`:out&&out.ok?'':`<div class="guide soft">${robo('sm')}<p>${playing?'움직이고 있어요. 잘 봐요!':q.tip||'스스로 해 봐요!'}</p>${i&&!playing?'<button class="btn line sm" data-a="help">도와줘요!</button>':''}</div>`}
+ <div class="lab"><div class="left"><div class="stage" id="stage">${robo('act'+(q.rocket?' rocket':''))}<div class="mark">${'<i></i>'.repeat(5)}</div></div><div class="run"><button class="btn ${g&&g.run?'hot':''}" data-a="run">▶ 실행하기</button>${playing?'<button class="btn line" data-a="stop">■ 멈추기</button>':''}</div><div class="chat" id="chat" aria-live="polite">${out&&out.html||'<p class="em0">여기에 로로의 말이 나와요.</p>'}</div></div>
+ <div class="right"><div class="drawers" role="group" aria-label="블록 서랍">${DRAW.map(d=>{const a=avail(d[0],q).length;return`<button data-d="${d[0]}" class="${open===d[0]?'on ':''}${g&&g.draw===d[0]?'hot':''}" ${a?'':'disabled'} style="--c:${d[2]}"><i>${d[1]}</i>${d[0]}</button>`}).join('')}</div>
+ <div class="bench"><div class="tray">${lst.length?lst.map(t=>`<div class="chip${pick===t?' on':''}${g&&g.chip===t?' hot':''}" data-chip="${t}" role="button" tabindex="0">${blk(tmpl(t,q),'',q,{},0)}</div>`).join(''):'<p class="em0">서랍을 누르면 블록이 나와요.</p>'}</div>
+ <div class="work"><div class="sc">${prog(q,f,1)}</div><button class="btn line sm" data-a="clear">모두 빼기</button></div></div></div></div>
+ <div id="end">${out&&out.end||''}${done&&!(out&&out.ok)?'<div class="acts end"><span>이미 성공한 미션이에요 ⭐</span><button class="btn" data-a="nx">다음으로</button></div>':''}</div></section>`;G_=null;return h}
+function quiz(l){const a=st.qz[st.l]||(st.qz[st.l]={}),all=l.quiz.every((q,i)=>a[i]===q[2]);
+ return`<section class="learn"><h2>깜짝 퀴즈!</h2><p class="sub">틀려도 괜찮아요. 다시 고르면 돼요.</p>${l.quiz.map((q,i)=>`<article class="qz"><h3>${i+1}. ${q[0]}</h3><div>${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${a[i]===j?(j===q[2]?'ok':'no'):''}">${o}</button>`).join('')}</div>${a[i]!=null?`<p class="${a[i]===q[2]?'yes':'nope'}">${a[i]===q[2]?'딩동댕! '+q[3]:'조금만 더 생각해 봐요.'}</p>`:''}</article>`).join('')}<div class="acts mid"><button class="btn green" data-a="nx" ${all?'':'disabled'}>${all?'다음으로':'모두 맞히면 열려요'}</button></div></section>`}
+function real(l){return`<section class="learn"><h2>진짜 코디니에서 해 봐요</h2><p class="sub">선생님과 함께 컴퓨터로 해 보는 시간이에요.</p><ol class="todo">${l.real.map(x=>`<li>${x}</li>`).join('')}</ol><div class="acts mid"><a class="btn line" href="https://aicodiny.com/" target="_blank" rel="noopener">코디니 열기</a><button class="btn green" data-a="fin">${st.fin[st.l]?'수업 마치기':'스티커 받기 ⭐'}</button></div></section>`}
+function fin(l){const nx=L[st.l+1];return`<section class="learn finz"><div class="bigst" style="--c:${l.c}">${l.e}<i>⭐</i></div><h2>${st.l+1}번째 수업을 마쳤어요!</h2><p class="sub">“${l.n}” 스티커를 받았어요.</p><div class="acts mid"><button class="btn line" data-a="home">처음 화면</button>${nx?`<button class="btn green" data-l="${st.l+1}">다음 수업: ${nx.n}</button>`:`<a class="btn green" href="${MOCK}">모의고사에 도전하기</a>`}</div></section>`}
+function draw(){const l=les(),y=scrollY;let h;
+ if(st.view==='home')h=home();else if(st.view==='fin')h=top3('<button class="btn line sm" data-a="home">처음으로</button>',l.n)+fin(l);
+ else{const c=cur(),S=steps(l);h=top3('<button class="btn line sm" data-a="home">처음으로</button>',(st.l+1)+'. '+l.n)+`<nav aria-label="수업 차례">${S.map((s,i)=>`<button data-s="${i}" class="${i===st.s?'on ':''}${s[1][0]==='m'&&st.ok[st.l+'-'+s[1].slice(1)]?'did':''}">${s[0]}</button>`).join('')}</nav>`+(c==='cards'?cards(l):c==='tour'?tour():c==='train'?train(l):c==='quiz'?quiz(l):c==='real'?real(l):mission())}
+ $('#app').innerHTML=h;scrollTo(0,y);const t=$('.lab .hot');if(t){const r=t.getBoundingClientRect(),g=$('.guide').getBoundingClientRect();if(r.bottom>innerHeight-6||r.top<g.bottom)scrollBy(0,r.bottom>innerHeight-6?r.bottom-innerHeight+30:r.top-g.height-40);t.scrollIntoView({block:'nearest',inline:'nearest'})}}
+function go(v){stopPlay();Object.assign(st,v);pick=slot=null;open='';out=null;help=false;card=0;save();draw();scrollTo(0,st.view==='home'?0:$('#app').offsetTop)}
+// ===== 실행: 하나씩 보여 주고 소리 내기 =====
+const SP=/[?&]fast/.test(location.search)?0:1,wait=ms=>new Promise(r=>setTimeout(r,ms*SP)),LC={한국어:'ko-KR',영어:'en-US',일본어:'ja-JP',중국어:'zh-CN'};
+function speak(t,lang,me){return new Promise(r=>{const ms=Math.min(6000,700+t.length*170);if(!st.snd||!SP||!window.speechSynthesis)return setTimeout(r,ms*.8*SP);
+ const u=new SpeechSynthesisUtterance(t);u.lang=LC[lang]||'ko-KR';u.pitch=me?1:1.35;u.onend=u.onerror=()=>r();speechSynthesis.speak(u);setTimeout(r,ms+1500)})}
+function stopPlay(){playing=0;try{speechSynthesis.cancel()}catch(e){}}
+async function play(q,f,mine){stopPlay();const id=playing=Math.random(),r=run(mine?{...q,tests:[mine]}:q,f);out=null;pick=slot=null;draw();const ch=$('#chat'),sg=$('#stage');ch.innerHTML='';let x=0;
+ const add=(c,h)=>{ch.insertAdjacentHTML('beforeend',`<p class="${c}">${h}</p>`);ch.scrollTop=1e6};
+ for(const l of r.log.slice(0,60)){if(playing!==id)return;const a=sg.querySelector('.act');
+  if(l.w==='mv'){x+=+l.x;a.style.setProperty('--x',Math.max(-60,Math.min(300,x))/300);add('sys','앞으로 '+l.x+'만큼 이동');await wait(800)}
+  else if(l.w==='ai'){add('ai',(l.l!=='한국어'?`<small>${l.l}</small>`:'')+(esc(l.x)||'(아무 말도 없어요)'));a.classList.add('talking');await speak(l.x,l.l);a.classList.remove('talking');await wait(200)}
+  else if(l.w==='al'){add('al','<small>알림창</small>'+esc(l.x));await wait(900)}else if(l.w==='ch'){add('ai','<small>채팅창</small>'+esc(l.x));await wait(900)}
+  else if(l.w==='pic'){add('me','<span class="emo">'+l.x+'</span>');await wait(900)}else{add('me',esc(l.x));await wait(900)}}
+ if(playing!==id)return;playing=0;const good=!mine&&same(q,f);let end='';
+ if(r.err)add('er',r.err);
+ if(mine){end=out_ok(q)}
+ else if(good){st.ok[mk()]=1;save();end=out_ok(q)}
+ else{const w=q.ok?null:run(q,q.ans);end=`<div class="msg no">${r.err?'아직 다 안 됐어요. 괜찮아요, 천천히 해요!':'거의 다 왔어요! 이렇게 나와야 해요.'}</div>${w&&!r.err?`<div class="chat want">${w.log.slice(0,14).map(l=>`<p class="${l.w==='mv'?'sys':l.w==='ch'?'ai':l.w==='pic'?'me':l.w}">${l.w==='mv'?'앞으로 '+l.x+'만큼 이동':esc(l.x)}</p>`).join('')}</div>`:''}`}
+ out={ok:good||!!mine,html:ch.innerHTML,end};const X=a=>a;draw();const a=$('#stage .act');a.style.transition='none';a.style.setProperty('--x',Math.max(-60,Math.min(300,x))/300);if(good)a.classList.add('joy');
+ if(SP)$('#end').scrollIntoView({block:'nearest',behavior:'smooth'})}
+const out_ok=q=>`<div class="msg ok">성공! 정말 잘했어요! ⭐</div><p class="why">${q.ex}</p>${q.me?`<form class="mine" data-mine><label>내가 하고 싶은 말도 해 볼까요?<input name="t" maxlength="30" placeholder="${/점수/.test(q.vars[0])?'예: 77':'여기에 써요'}"></label><button class="btn line">말하기</button></form>`:''}<div class="acts end"><button class="btn green" data-a="nx">다음으로</button></div>`;
+// ===== 블록 끼우기 =====
+const at=p=>{p=p.split('/');let o=F()[p[0].slice(1)];for(const k of p.slice(1))o=o[k];return o},shape=t=>SPEC[t][1];
+function put(path,n){const p=path.split('/');if(p.length===1){if(n)F()[p[0].slice(1)]=n;else delete F()[p[0].slice(1)]}else at(p.slice(0,-1).join('/'))[p.at(-1)]=n}
+function place(path,t){const b=$(`[data-slot="${path}"]`);if(!b)return;if(b.dataset.sh!==shape(t)){toast(shape(t)==='s'?'이 블록은 한 줄을 차지하는 블록이에요. 줄이 비어 있는 빈칸에 넣어요.':'이 자리에는 한 줄짜리 블록(말하기, 설정, 이동)이 들어가요.');return}
+ put(path,tmpl(t,Q()));pick=slot=null;out=null;$('#toast').className='';save();draw()}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',3200)}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-chip],[data-slot]');if(!t||t.closest('form'))return;const d=t.dataset;
+ if(playing&&(d.del||d.slot||d.chip||d.d))return;
+ if(d.del){const p=d.del.split('/');let n=null;if(p.length>1){const par=at(p.slice(0,-1).join('/'));n=cl(PAL[par.t][2][p.at(-1)]||null)}put(d.del,n);out=null;save();draw();return}
+ if(d.slot){if(pick)place(d.slot,pick);else if(t.tagName==='BUTTON'){slot=slot===d.slot?null:d.slot;draw();if(slot)toast('이제 서랍에서 넣고 싶은 블록을 눌러요.')}return}
+ if(d.chip){if(dragged){dragged=false;return}if(slot)place(slot,d.chip);else{pick=pick===d.chip?null:d.chip;draw();if(pick&&mi()&&!help)toast('이제 빈칸을 눌러요.')}return}
+ if(d.d){open=open===d.d?'':d.d;pick=null;draw();return}
+ if(d.l!==undefined){go({view:'les',l:+d.l,s:0});return}if(d.s!==undefined){go({s:+d.s});return}
+ if(d.q!==undefined){(st.qz[st.l]||(st.qz[st.l]={}))[d.q]=+d.o;save();draw();return}
+ if(d.tr!==undefined){st.tr[st.l][d.tr]=+d.k;save();draw();return}
+ if(d.z){if(sp>=SPOT.length)return;if(d.z===SPOT[sp][0]){spm='맞아요! '+SPOT[sp][1]+'! '+SPOT[sp][2];sp++}else spm='!거기는 아니에요. 다시 찾아봐요.';draw();return}
+ switch(d.a){
+  case'home':go({view:'home'});break;case'cn':card++;draw();break;case'cb':card--;draw();break;
+  case'nx':go({s:Math.min(st.s+1,steps(les()).length-1)});break;case'fin':st.fin[st.l]=1;go({view:'fin'});break;
+  case'snd':st.snd=!st.snd;if(!st.snd)try{speechSynthesis.cancel()}catch(e){}save();if(playing){t.textContent=st.snd?'🔊 소리 켜짐':'🔇 소리 꺼짐'}else draw();break;
+  case'help':help=true;draw();break;case'run':play(Q(),F());break;case'stop':stopPlay();out=null;draw();break;
+  case'clear':stopPlay();st.ans[mk()]={};out=null;pick=slot=null;save();draw();break;
+  case'tr0':st.tr[st.l]={};save();draw();break;case'sp0':sp=0;spm='';draw();break;
+  case'sphint':{const z=$(`[data-z="${SPOT[sp][0]}"]`);z.classList.add('hot');z.scrollIntoView({block:'nearest'});break}}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const v=e.target.t.value.trim();if(v)play(Q(),F(),v)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.chip){e.preventDefault();e.target.click()}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.p){const n=at(d.p);n[d.k]=e.target.tagName==='SELECT'?e.target.value:n.t==='num'?e.target.value.trim():e.target.value;out=null;save();
+ // 바로 다른 단추를 누른 경우에도 그 누름이 사라지지 않게 잠깐 뒤에 다시 그림
+ setTimeout(()=>{if(!playing&&mi()>=0&&!document.querySelector('.ghost'))draw()},120)}});
+// 끌어다 놓기
+let drag=null,dragged=false;
+document.addEventListener('pointerdown',e=>{dragged=false;const c=e.target.closest('[data-chip]');if(c&&e.button===0&&!playing)drag={t:c.dataset.chip,x:e.clientX,y:e.clientY,c,g:null}});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;drag.g=drag.c.cloneNode(true);drag.g.classList.add('ghost');document.body.append(drag.g)}drag.g.style.transform=`translate(${e.clientX-24}px,${e.clientY-22}px)`;
+ document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));const s=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]');if(s)s.classList.add('over')});
+const drop=e=>{if(!drag)return;const{g,t}=drag;drag=null;if(!g)return;g.remove();dragged=true;setTimeout(()=>dragged=false,50);const s=e.type==='pointerup'&&document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]');if(s)place(s.dataset.slot,t)};
+document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
+if(!window.TEACHER){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&L[s.l]&&s.ans&&s.tr){st={...st,...s};if(!steps(les())[st.s])st.s=0}}catch(e){}draw()}
+</script></body></html>

@@ -2,7 +2,7 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 알고리즘경시대회(고급)1(`adv1/`), 알고리즘경시대회(고급)2(`adv2/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), 정보올림피아드 1차(`koi/`), 정보올림피아드 2차(`koi2/`), 청소년 IT경시대회(`itc/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), 에이스 퓨처 2급(`aice2/`), SQL(`sql/`), 정보처리기능사 필기(`ip/`), 정보처리기능사 실기(`ipw/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
+위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 알고리즘경시대회(고급)1(`adv1/`), 알고리즘경시대회(고급)2(`adv2/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), 정보올림피아드 1차(`koi/`), 정보올림피아드 2차(`koi2/`), 청소년 IT경시대회(`itc/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), 에이스 퓨처 2급 수업(`aice2class/`), 에이스 퓨처 2급(`aice2/`), SQL(`sql/`), 정보처리기능사 필기(`ip/`), 정보처리기능사 실기(`ipw/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
 
 - `notepad/` `cnotepad/`: 메모장으로 C++와 C언어를 실행하는 방법(두 쪽의 글이 거의 같으니 함께 고친다)
 - `data/`: 자료구조 메뉴. 그 안에 스택(`stack/`), 큐(`queue/`), 트리(`tree/`), 그래프(`graph/`), 우선순위 큐(`pq/`), 연결 리스트(`linked/`), 정렬(`sort/`), 이진 탐색(`bsearch/`), 맵과 셋(`mapset/`), 확인문제(`datacheck1/`~`datacheck4/`)가 있다
@@ -154,6 +154,8 @@
 ## 에이스(AICE) 퓨처 2급
 
 모의고사 3회, 24문제. 원본은 클로드/aice-future2/src에서 고치고 `check.py`로 점검한 뒤 src/aice/에 복사해요.
+
+준비 수업(`aice2class/`) 10번의 원본은 클로드/aice-lesson/src예요. 같은 방법으로 점검한 뒤 engine.js, data.js, ui.js, lesson.css를 src/aicelesson/에 복사해요.
 
 ## COS Pro 2급(C++)
 - `cospro/`, `coscheck1`~`coscheck10`: 모의고사 10회(10문제씩: 함수 작성 2, 빈칸 4, 한 줄 고치기 4), 50분. 문제는 `src/cospro/<회>.txt`(형식은 `load.py` 맨 위), 화면은 `page.html`, `play.js`, `cos.css`, 결과표와 그림 저장은 `result.js`, 메뉴 안내는 `about.html`.
