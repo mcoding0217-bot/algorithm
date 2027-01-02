@@ -21,7 +21,7 @@
 <form class="find" id="find" role="search"><label for="q">무엇을 배우고 싶어요?</label><input id="q" type="search" placeholder="예: 배열, 정렬, 1257" autocomplete="off" enterkeyhint="search">
 <div class="eg" id="eg"><span>이렇게 찾아봐요</span><button type="button" class="btn b">반복문</button><button type="button" class="btn b">파이썬 리스트</button><button type="button" class="btn b">최단 거리</button><button type="button" class="btn b">배낭</button></div>
 <p id="count" role="status"></p><ul id="hits"></ul><button type="button" class="btn b" id="more" style="margin-top:12px" hidden>모두 보기</button></form>
-<p style="margin-top:22px">메뉴에서 골라도 돼요. 회원가입하고 로그인하면 모든 메뉴가 열려요.</p>
+<p style="margin-top:22px">메뉴에서 골라도 돼요.<span class="mc-out"> 회원가입하고 로그인하면 모든 메뉴가 열려요.</span></p>
 <a class="shelf" href="./path/"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="14" fill="#dff5e6"/><path d="M18 74h26V54h26V36h28" fill="none" stroke="#1668c7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="74" r="8" fill="#1d8a4a"/><path d="M98 34V10" stroke="#1c2b3a" stroke-width="4" stroke-linecap="round"/><path d="M98 10l-24 8 24 8z" fill="#ff8a5c"/></svg><div><h2>코딩 길잡이</h2><p>다음에 무엇을 배우고 어떤 문제를 풀지 차례대로 알려 줘요. 여기에서 회원가입하고 로그인해요.</p></div></a>
 <nav class="home" aria-label="메뉴">
 <a href="./c/"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#ffe0d1"/><text x="60" y="62" text-anchor="middle" font-family="Consolas,monospace" font-size="52" font-weight="700" fill="#c2410c">C</text></svg><div><h2>C언어</h2><p>printf부터 포인터까지 차근차근 배우고 문제로 확인해요.</p></div></a>
@@ -54,4 +54,6 @@
 </nav></div>
 <script>
 const L={{FINDLIST}},VER="{{VER}}";
-{{FINDJS}}</script></body></html>
+{{FINDJS}}
+(()=>{const h=document.querySelector(".shelf h2"),p=document.querySelector(".shelf p"),o=[h.textContent,p.textContent],f=()=>{let n=null;try{if(/(^|; )lp-in=1/.test(document.cookie))n=JSON.parse(localStorage.getItem("lp-now"));else localStorage.removeItem("lp-now")}catch{}
+h.textContent=n?"이어서 공부하기":o[0];p.textContent=n?`${n.nick}님, ${n.text}`:o[1]};f();for(const e of["pageshow","focus"])addEventListener(e,f)})();</script></body></html>

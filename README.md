@@ -158,7 +158,7 @@
 준비 수업(`aice2class/`) 10번의 원본은 클로드/aice-lesson/src예요. 같은 방법으로 점검한 뒤 data.js, ui.js, lesson.css를 src/aicelesson/에 복사해요.
 
 ## 코딩 길잡이
-- `path/`: 학생 화면, `path/teacher.html`: 선생님 화면, `path/privacy.html`: 개인정보 안내. 원본은 클로드/나의학습길이에요. 그곳에서 고치고 `py build.py`와 시험(tests/)을 한 뒤 html, js, css 파일을 `src/path/`에 복사해요. 모든 쪽의 윗줄은 `src/home.html`, 맨 아래 학원 안내는 `src/foot.html`이에요.
+- `path/`: 학생 화면, `path/teacher.html`: 선생님 화면, `path/privacy.html`: 개인정보 안내. 원본은 클로드/나의학습길이에요. 그곳에서 고치고 `py build.py`와 시험(tests/)을 한 뒤 html, js, css 파일을 `src/path/`에 복사해요. 모든 쪽의 윗줄은 `src/home.html`, 맨 아래 학원 안내는 `src/foot.html`이에요. 큰 메뉴는 접어 두고(build.py의 fold), 길잡이에 나오는 수업과 확인문제 끝에는 "다 봤어요" 버튼이 있어요(seen, `path/?seen=수업`).
 - 회원과 기록은 Supabase의 `lp_` 표에 있어요. 만드는 SQL은 원본 폴더의 `supabase.sql`이에요. 비밀 키는 어디에도 적지 않아요.
 - 로그인해야 메뉴와 수업 링크가 열려요(`src/gate.js`, 쿠키 `lp-in`). 주소를 직접 넣으면 수업 쪽은 열려요.
 

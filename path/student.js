@@ -15,7 +15,7 @@ const fromTab=()=>new Promise(r=>{if(!BC)return r(null);const k=setTimeout(r,400
 function leave(m=""){pass(0);tab.set("lp-ticket",null);local.set("lp-ticket",null);me=ticket=null;S=EMPTY();view="today";look=lvl=last=null;msg=m;bad=!!m;form="login";draw()}
 function enter(r){pass(1,local.get("lp-ticket")?30:0);me={uid:r.uid,nick:r.nick};S=apply({...EMPTY(),...r.data},queue());if(queue().length)send()}
 function prob(p,keep){const[a,n,t,u,own]=P[p];return`<li class="p"><span><b class="${a==="백준"?"B":"J"}">${a} ${n}</b><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>${own?` <small><a href="${SITE+own}/" target="_blank" rel="noopener">풀이 보기</a></small>`:""}</span>${keep&&!S.solved[p]?`<button data-keep="${p}" aria-pressed="${!!S.keep[p]}">${S.keep[p]?"✔ 담았어요":"문제모음에 담기"}</button>`:""}<button data-solve="${p}" aria-pressed="${!!S.solved[p]}">${S.solved[p]?"✔ 풀었어요":"풀었어요"}</button></li>`}
-const go=(k,t)=>`<a class="go" href="${SITE+k}/" target="_blank" rel="noopener">${esc(t)}</a>`,boxN=()=>count(boxOf(S));
+const go=(k,t)=>`<a class="go" href="${SITE+k}/">${esc(t)}</a>`,boxN=()=>count(boxOf(S));
 function today(){
   const L=pathOf(S),cur=currentOf(S),v=L.find(x=>x.id===look)||cur;
   if(!v)return`<section class="card"><h2>🎉 끝까지 모두 마쳤어요!</h2><p>${boxN()?`나의 문제모음에 문제가 ${boxN()}개 있어요. 하나씩 다시 풀어 봐요.`:"문제도 모두 풀었어요. 정말 대단해요!"}</p></section>`;
@@ -41,7 +41,17 @@ function level(){const L=pathOf(S);
 const showPw='<label class="ck"><input type="checkbox" data-show>비밀번호 보기</label>';
 const auth=()=>form==="sent"?`<section class="card party"><h2>신청했어요!</h2><p>선생님이 승인하면 로그인할 수 있어요. 아이디 <b>${esc(keepUid)}</b>를 잊지 마세요.</p><button data-form="login">로그인 화면으로</button></section>`:form==="join"?`<section class="card"><h2>회원가입</h2><form id="join"><label>아이디 (영어 소문자와 숫자, 4~16글자)<input name="uid" required minlength="4" maxlength="16" pattern="[A-Za-z0-9]+" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>별명 (선생님이 알아볼 수 있게)<input name="nick" required maxlength="12" autocomplete="off"></label><label>비밀번호 (6글자 이상)<input name="pass" type="password" required minlength="6" maxlength="100" autocomplete="new-password"></label><label>비밀번호 한 번 더<input name="again" type="password" required maxlength="100" autocomplete="new-password"></label>${showPw}<p class="note">다른 사이트에서 쓰는 비밀번호는 쓰지 마세요. 전화번호나 주소도 적지 마세요.</p><button class="next">가입 신청하기</button></form><p class="mid"><button data-form="login">로그인으로 돌아가기</button></p></section>`
 :`<section class="card"><h2>로그인</h2><form id="login"><label>아이디<input name="uid" required maxlength="16" value="${esc(keepUid)}" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>비밀번호<input name="pass" type="password" required maxlength="100" autocomplete="current-password"></label>${showPw}<label class="ck"><input type="checkbox" name="stay">내 컴퓨터예요. 계속 로그인해 둘래요</label><button class="next">로그인</button></form><p class="mid">처음 왔나요? <button class="soft" data-form="join">회원가입</button></p><p class="mid sub">비밀번호를 잊었으면 선생님께 말해 주세요.</p></section>`;
-function draw(){
+// 첫 화면의 "이어서 공부하기"에 보여 줄 말
+function note(){const c=S.lang&&currentOf(S);local.set("lp-now",me&&JSON.stringify({nick:me.nick,text:!S.lang?"어떤 언어로 시작할지 골라 봐요.":!S.start?"어디까지 아는지 알려 주세요.":c?`지금은 ${c.name} 차례예요.`:"모든 수업을 마쳤어요. 정말 대단해요!"}))}
+// 수업 끝의 "다 봤어요"를 누르고 왔을 때: 남은 것이 있으면 그것을, 없으면 다음 수업을 보여 준다
+let seen=new URLSearchParams(location.search).get("seen");
+function arrive(){const k=seen,c=S.lang&&S.start&&currentOf(S);seen=null;if(!k||!c)return;const has=v=>[...v.lesson,...v.check].map(x=>x[0]).indexOf(k),i=has(c);view="today";look=null;bad=false;
+  if(i<0){const v=pathOf(S).find(v=>has(v)>=0);msg=v&&S.done[v.id]?"이미 지나온 수업이에요. 지금 할 공부를 이어서 해요.":"지금 할 공부를 이어서 해요.";return}
+  if(i<c.lesson.length+c.check.length-1)msg=i+1<c.lesson.length?"잘했어요! 다음 수업도 열어 봐요.":"잘했어요! 이제 확인문제를 풀어 봐요.";
+  else if(c.must.some(p=>!S.solved[p]))msg="잘했어요! 이제 아래 문제를 한번씩 읽어 봐요.";
+  else{put("done",c.id);msg=`${c.name}까지 마쳤어요! 다음 공부예요.`}}
+addEventListener("pageshow",e=>e.persisted&&location.reload());
+function draw(){note();
   $("say").innerHTML=(offline?'<p class="note bad">인터넷이 끊겼어요. 기록은 이 기기에 적어 두었다가 다시 이어지면 저장해요.</p>':"")+(msg?`<p class="note ${bad?"bad":"party"}">${esc(msg)}</p>`:"");
   $("nav").innerHTML=$("who").innerHTML="";
   if(!LP.url){$("main").innerHTML='<section class="card"><h2>준비 중이에요</h2><p>곧 만나요!</p></section>';return}
@@ -75,10 +85,10 @@ document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target
   b.disabled=true;keepUid=v.uid.trim().toLowerCase();
   try{const r=f.id==="join"?await rpc("lp_join",{uid:v.uid,nick:v.nick,pass:v.pass}):await rpc("lp_login",{uid:v.uid,pass:v.pass});
     if(r.error)return say(ERR[r.error]||NET);
-    msg="";bad=false;if(f.id==="join")form="sent";else{ticket=r.token;(v.stay?local:tab).set("lp-ticket",ticket);enter(r)}draw();scrollTo(0,0)}catch{say(NET)}});
+    msg="";bad=false;if(f.id==="join")form="sent";else{ticket=r.token;(v.stay?local:tab).set("lp-ticket",ticket);enter(r);arrive()}draw();scrollTo(0,0)}catch{say(NET)}});
 (async()=>{const need=/[?&]need/.test(location.search);if(/[?&]join/.test(location.search))form="join";if(location.search)history.replaceState(null,"",location.pathname);
   if(LP.url)$("main").innerHTML='<section class="card"><p>불러오는 중이에요…</p></section>';
   if(LP.url&&!ticket&&(ticket=await fromTab()))tab.set("lp-ticket",ticket);
   if(!LP.url||!ticket){if(need)msg="회원가입하고 로그인하면 메뉴를 누를 수 있어요.";return draw()}
-  try{const r=await rpc("lp_me",{ticket,ev:[]});if(r.error)return leave("다시 로그인해 주세요.");enter(r);draw()}
+  try{const r=await rpc("lp_me",{ticket,ev:[]});if(r.error)return leave("다시 로그인해 주세요.");enter(r);arrive();draw()}
   catch{$("main").innerHTML=`<section class="card"><p>${NET}</p><button onclick="location.reload()">다시 해 보기</button></section>`}})();

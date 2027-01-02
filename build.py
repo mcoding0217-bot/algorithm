@@ -636,8 +636,16 @@ HOMEBTN = '<a class="mc-btn tohome" href="../"><svg width="20" height="20" viewB
 AUTH = lambda up: f'<span class="mc-auth"><a class="mc-btn mc-new" href="{up}path/?join">회원가입</a><a class="mc-btn mc-in" href="{up}path/?login">로그인</a></span>'
 def bar(*parts): return rd("home.html").strip() + '<div class="mc-bar">' + "".join(parts) + "</div>"
 # 모든 쪽의 맨 아래 학원 안내(로고, 전화). 모양과 내용은 src/foot.html
-def foot(t, up):
-    a, b, c = t.rpartition("</body>"); return a + rd("foot.html").strip().replace("{{UP}}", up) + b + c if b else t
+def foot(t, up, seen=""):
+    a, b, c = t.rpartition("</body>"); return a + seen + rd("foot.html").strip().replace("{{UP}}", up) + b + c if b else t
+# 수업과 확인문제 끝의 "다 봤어요" 버튼: 코딩 길잡이(path/)로 가서 이어서 안내한다. 로그인한 학생에게만 보인다
+GUIDE = json.loads(re.search(r"DATA\s*=\s*(\{.*\})", rd("path/data.js"), re.S)[1])["paths"]
+STEP = {k: kind for p in GUIDE.values() for v in p for kind in ("lesson", "check") for k, _ in v[kind] if k not in dict(TOP)}
+def seen(k): return f'<div class="mc-seen"><a class="mc-btn" href="../path/?seen={k}">{"다 풀었어요!" if STEP[k] == "check" or "check" in k else "다 봤어요!"} 코딩 길잡이로 →</a></div>' if k in STEP else ""
+# 큰 메뉴는 단추 하나로 접어 둔다. 첫 화면과 코딩 길잡이는 그대로
+def fold(t):
+    m = re.search(r'<nav class="menu" aria-label="메뉴">.*?</nav>', t, re.S); now = m and re.search(r'aria-current[^>]*>([^<]+)<', m[0])
+    return t[:m.start()] + f'<details class="mc-menu"><summary class="mc-btn">전체 메뉴{f" <small>지금: {now[1]}</small>" if now else ""}</summary>{m[0]}</details>' + t[m.end():] if m else t
 for p in sorted((S / "path").iterdir()):
     t = p.read_text(encoding="utf-8").replace("<!--MENU-->", menu("../", "path"))      # index.html의 윗줄과 아랫줄은 맨 끝에서 다른 쪽과 함께 넣는다
     if p.suffix == ".html" and p.name != "index.html": t = foot(t.replace(BRAND, bar(BRAND, HOMEBTN)), "../")
@@ -666,4 +674,4 @@ GUARD = '<meta charset="utf-8">' + rd("guard.html").strip()      # 복사 막기
 # 로그인(코딩 길잡이)한 학생만 메뉴와 수업 링크를 누를 수 있다. 표시는 쿠키 lp-in (src/path/core.js의 pass)
 GATE = lambda f: "<script>" + rd("gate.js").strip().replace("{{ROOT}}", "./" if f.parent == R else "../") + "</script>"
 for f in [R / "index.html", *(p for p in R.glob("*/index.html") if p.parent != S)]:
-    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', foot(f.read_text(encoding="utf-8"), "./" if f.parent == R else "../").replace("{{VER}}", VER).replace('<meta charset="utf-8">', GUARD + GATE(f), 1).replace(BRAND, bar(BRAND, HOMEBTN, AUTH("../")), 1).replace("<!--TOPBAR-->", bar(AUTH("./")), 1)), encoding="utf-8", newline="\n")
+    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', foot((lambda t: t if f.parent == R or f.parent.name == "path" else fold(t))(f.read_text(encoding="utf-8")), "./" if f.parent == R else "../", seen(f.parent.name)).replace("{{VER}}", VER).replace('<meta charset="utf-8">', GUARD + GATE(f), 1).replace(BRAND, bar(BRAND, HOMEBTN, AUTH("../")), 1).replace("<!--TOPBAR-->", bar(AUTH("./")), 1)), encoding="utf-8", newline="\n")

@@ -49,5 +49,5 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
 document.addEventListener("input",e=>{if(e.target.id==="letter")draft[note].text=e.target.value});
 document.addEventListener("change",e=>{if(e.target.id==="sort"){sort=e.target.value;draw()}});
 document.addEventListener("submit",async e=>{e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;
-  try{const r=await rpc("lp_tlogin",{pass:new FormData(e.target).get("pass")});if(r.error){msg=r.error==="wrong"?"비밀번호가 맞지 않아요.":ERR[r.error]||NET;bad=true;return draw()}ticket=r.token;tab.set("lp-teacher",ticket);pass(1);ask("list")}catch{msg=NET;bad=true;draw()}});
+  try{const r=await rpc("lp_tlogin",{pass:new FormData(e.target).get("pass")});if(r.error){msg=r.error==="wrong"?"비밀번호가 맞지 않아요.":ERR[r.error]||NET;bad=true;return draw()}ticket=r.token;tab.set("lp-teacher",ticket);pass(2);ask("list")}catch{msg=NET;bad=true;draw()}});
 ticket&&LP.url?ask("list"):draw();
