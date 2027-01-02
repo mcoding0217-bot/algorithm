@@ -11,7 +11,7 @@ esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("path", "나의 학습 길"), ("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pyadv", "파이썬(고급)"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("adv1", AV.NAME[1]), ("adv2", AV.NAME[2]), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("itc", "청소년 IT경시대회"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("aice2class", "에이스 퓨처 2급 수업"), ("aice2", "에이스 퓨처 2급 모의고사"), ("sql", "SQL"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
+TOP = (("path", "코딩 길잡이"), ("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pyadv", "파이썬(고급)"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("adv1", AV.NAME[1]), ("adv2", AV.NAME[2]), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("itc", "청소년 IT경시대회"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("aice2class", "에이스 퓨처 2급 수업"), ("aice2", "에이스 퓨처 2급 모의고사"), ("sql", "SQL"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
 # 확인문제의 번호를 메뉴 차례대로 붙인다. 주소의 번호(check10)는 만든 차례라서 이름의 번호와 다를 수 있다
 def nums(M):
     n = 0; out = []
@@ -628,15 +628,20 @@ AICECSS = """.top{max-width:1180px;margin:0 auto;padding:22px 16px 0}.brand{font
 (R / "aice2class").mkdir(exist_ok=True)
 (R / "aice2class" / "index.html").write_text('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>에이스 퓨처 2급 준비 수업 - 명문코딩컴퓨터학원</title>\n<meta name="description" content="코디니를 처음 하는 초등학생을 위한 에이스(AICE) 퓨처 2급 준비 수업 10번. 반짝이는 곳을 따라 블록을 끼워 봐요.">\n'
     + FONT + "<style>" + rd("aice/style.css") + rd("aicelesson/lesson.css") + AICECSS + '</style></head><body><header class="top"><a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>\n' + menu("../", "aice2class") + '</header>\n<main id="app"></main><div id="toast" role="status"></div>\n<script>const MOCK="../aice2/";' + rd("aice/engine.js") + rd("aicelesson/data.js") + rd("aice/real.js") + rd("aicelesson/ui.js") + "</script></body></html>\n", encoding="utf-8", newline="\n")
-# 나의 학습 길(회원가입, 단계 안내, 선생님 화면). 원본은 클로드/나의학습길, 여기는 복사본(src/path/)
+# 코딩 길잡이(회원가입, 단계 안내, 선생님 화면). 원본은 클로드/나의학습길, 여기는 복사본(src/path/)
 (R / "path").mkdir(exist_ok=True)
 # 모든 쪽의 맨 윗줄: 학원 이름, "홈으로", 오른쪽에 회원가입과 로그인(로그인하면 숨는다). 모양은 src/home.html
 BRAND = '<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>'
-HOMEBTN = '<a class="tb tohome" href="../"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>홈으로</a>'
-AUTH = lambda up: f'<span class="authb"><a class="tb new" href="{up}path/?join">회원가입</a><a class="tb in" href="{up}path/?login">로그인</a></span>'
-def bar(*parts): return rd("home.html").strip() + '<div class="topbar">' + "".join(parts) + "</div>"
+HOMEBTN = '<a class="mc-btn tohome" href="../"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>홈으로</a>'
+AUTH = lambda up: f'<span class="mc-auth"><a class="mc-btn mc-new" href="{up}path/?join">회원가입</a><a class="mc-btn mc-in" href="{up}path/?login">로그인</a></span>'
+def bar(*parts): return rd("home.html").strip() + '<div class="mc-bar">' + "".join(parts) + "</div>"
+# 모든 쪽의 맨 아래 학원 안내(로고, 전화). 모양과 내용은 src/foot.html
+def foot(t, up):
+    a, b, c = t.rpartition("</body>"); return a + rd("foot.html").strip().replace("{{UP}}", up) + b + c if b else t
 for p in sorted((S / "path").iterdir()):
-    (R / "path" / p.name).write_text(p.read_text(encoding="utf-8").replace("<!--MENU-->", menu("../", "path")).replace(BRAND, bar(BRAND, HOMEBTN) if p.name == "teacher.html" else BRAND), encoding="utf-8", newline="\n")
+    t = p.read_text(encoding="utf-8").replace("<!--MENU-->", menu("../", "path"))      # index.html의 윗줄과 아랫줄은 맨 끝에서 다른 쪽과 함께 넣는다
+    if p.suffix == ".html" and p.name != "index.html": t = foot(t.replace(BRAND, bar(BRAND, HOMEBTN)), "../")
+    (R / "path" / p.name).write_text(t, encoding="utf-8", newline="\n")
 f = R / "index.html"; t = f.read_text(encoding="utf-8")
 f.write_text(t.replace("{{FINDLIST}}", json.dumps(findlist(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")).replace("{{FINDJS}}", rd("find.js")), encoding="utf-8", newline="\n")
 
@@ -658,7 +663,7 @@ esc_js = "const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 (R / "jsgame" / "tool.js").write_text(core + f"(()=>{{\nconst IMGS={json.dumps(IMGS)},SNDS={json.dumps(SNDS)};\n" + esc_js + rd("pz/paint.js") + rd("js/easy.js") + rd("js/play.js") + "})();\n", encoding="utf-8", newline="\n")
 (R / "jsgame" / "start.html").write_text(rd("js/start.html"), encoding="utf-8", newline="\n")
 GUARD = '<meta charset="utf-8">' + rd("guard.html").strip()      # 복사 막기. 원본은 클로드/site-guard/guard.html
-# 로그인(나의 학습 길)한 학생만 메뉴와 수업 링크를 누를 수 있다. 표시는 쿠키 lp-in (src/path/core.js의 pass)
+# 로그인(코딩 길잡이)한 학생만 메뉴와 수업 링크를 누를 수 있다. 표시는 쿠키 lp-in (src/path/core.js의 pass)
 GATE = lambda f: "<script>" + rd("gate.js").strip().replace("{{ROOT}}", "./" if f.parent == R else "../") + "</script>"
 for f in [R / "index.html", *(p for p in R.glob("*/index.html") if p.parent != S)]:
-    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', f.read_text(encoding="utf-8").replace("{{VER}}", VER).replace('<meta charset="utf-8">', GUARD + GATE(f), 1).replace(BRAND, bar(BRAND, HOMEBTN, AUTH("../")), 1).replace("<!--TOPBAR-->", bar(AUTH("./")), 1)), encoding="utf-8", newline="\n")
+    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', foot(f.read_text(encoding="utf-8"), "./" if f.parent == R else "../").replace("{{VER}}", VER).replace('<meta charset="utf-8">', GUARD + GATE(f), 1).replace(BRAND, bar(BRAND, HOMEBTN, AUTH("../")), 1).replace("<!--TOPBAR-->", bar(AUTH("./")), 1)), encoding="utf-8", newline="\n")

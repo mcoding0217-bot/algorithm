@@ -269,4 +269,4 @@ pyadv15 = counter deque heapq 순열 조합 itertools
 pyadv16 = class 객체 self
 pyadv17 = class 상속 super str
 pyadv18 = 프로젝트 도서관
-path = 회원가입 로그인 진도 순서 단계 학습길 커리큘럼 문제모음 나의 학습 길
+path = 회원가입 로그인 진도 순서 단계 학습길 커리큘럼 문제모음 나의 학습 길 코딩 길잡이 안내

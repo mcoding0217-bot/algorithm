@@ -36,3 +36,4 @@ textarea{display:block;width:100%;margin-top:4px;padding:14px;font:inherit;color
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font:17px/1.4 "Gowun Dodum","Malgun Gothic",sans-serif;min-height:44px;border:2px solid var(--line)}.chips button[aria-pressed=true]{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
 .brand{font:400 19px/1.75 Jua,"Malgun Gothic",sans-serif;color:var(--ink);text-decoration:none;display:inline-block;padding:0 0 8px}
 .menu{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0}.menu a{font:400 17px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:12px;padding:10px 14px}.menu a:hover{background:var(--goal)}.menu a[aria-current]{background:var(--c);color:#fff}
+.plain{padding-left:24px;list-style:disc}.plain li{display:list-item;padding:4px 0;border:0;background:none}
