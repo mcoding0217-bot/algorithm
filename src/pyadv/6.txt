@@ -1,6 +1,7 @@
 TITLE: 파이썬다운 for
 NAME: 파이썬다운 for
 ABOUT: enumerate와 zip으로 번호 없이 깔끔하게 반복해요.
+STORY: `a[i]`는 이제 안녕! 보물 지도에서 보물을 쏙쏙 꺼내 보자.
 LEAD: 파이썬의 for는 <b>번호가 아니라 값을 바로</b> 꺼내요.
 ## card
 for x in a: :: 값을 앞에서부터 하나씩 꺼내요. :: for x in [3, 8, 5]: ⏎     print(x)

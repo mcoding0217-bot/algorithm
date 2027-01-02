@@ -1,12 +1,21 @@
 TITLE: 마지막 작품
 NAME: 마지막 작품
 ABOUT: 배운 것을 모두 모아 도서관 프로그램을 완성해요.
+STORY: 드디어 마지막! 작은 조각을 하나씩 모아 **진짜 프로그램**을 완성하자. 너라면 할 수 있어!
 LEAD: 큰 프로그램은 <b>작은 조각으로 나누어</b> 만들어요. 8단계로 도서관 프로그램을 완성하고, 내 작품도 만들어요.
 ## card
 1. 무엇을 만들까? :: 할 일을 **명령 목록**으로 적어요. :: menu = ["추가", "대출", "반납", "목록"] ⏎ print(*menu, sep=" / ")
 2. 무엇을 저장할까? :: 값의 모양을 정해요. 이름표가 필요하면 딕셔너리, 값과 할 일이 함께면 클래스예요. :: books = {"어린왕자": None} ⏎ print(books)
 3. 한 조각씩 만들기 :: 조각마다 함수나 메서드 하나로 만들고 **바로 실행해 봐요.** :: def line(n): ⏎     return "-" * n ⏎ print(line(10))
 4. 일부러 망가뜨려 보기 :: 이상한 입력을 넣어 보고 `try`나 `if`로 막아요. :: try: ⏎     n = int("세 권") ⏎ except ValueError: ⏎     print("숫자로 써 주세요")
+## note 비어 있음을 나타내는 None
+<p><code>None</code>은 <b>아직 아무것도 없다</b>는 뜻이에요. 도서관에서는 "빌린 사람이 없음"으로 써요. 비었는지 물어볼 때는 <code>==</code> 대신 <code>is</code>를 써요.</p>
+<pre>who = None
+if who is None:
+    print("책장에 있어요")
+who = "민아"
+if who is not None:
+    print("누가 빌려 갔어요")</pre>
 ## note 우리가 만들 도서관 프로그램
 <p>책을 넣고, 빌려주고, 돌려받고, 기록을 파일로 남겨요. 아래 문제 1번부터 8번까지가 <b>한 단계씩</b>이에요. 앞 단계에서 쓴 코드를 복사해서 이어 쓰면 편해요.</p>
 <ol style="margin-bottom:0"><li>책 한 권 <code>Book</code> 만들기</li><li>빌리기와 돌려주기</li><li>책장 <code>Library</code> 만들기</li><li>책 찾기</li><li>명령 알아듣기</li><li>이상한 입력 막기</li><li>파일에 저장하기</li><li>인기 순위 만들기</li></ol>
@@ -22,14 +31,18 @@ while True:
         books[cmd[1]] = None
         print(f"[{cmd[1]}] 넣었어요")
     elif cmd[0] == "대출":
-        if books[cmd[1]]:
-            print(f"{books[cmd[1]]} 님이 보고 있어요")
+        title = cmd[1]
+        name = cmd[2]
+        if books[title] is None:
+            books[title] = name
+            print(f"{name} 님, 잘 읽어요!")
         else:
-            books[cmd[1]] = cmd[2]
-            print(f"{cmd[2]} 님, 잘 읽어요!")
+            print(f"{books[title]} 님이 보고 있어요")
     elif cmd[0] == "목록":
         for title, who in books.items():
-            print(title, "-", who or "책장에 있음")
+            if who is None:
+                who = "책장에 있음"
+            print(title, "-", who)
 > try: 이 코드에 없는 책을 대출하면 어떻게 될까요? | `반납` 명령을 넣어 보세요.
 ## trap
 한꺼번에 다 만들기 :: 100줄을 쓰고 한 번에 실행하면 어디가 틀렸는지 찾기 어려워요. **10줄마다** 실행해요.
@@ -180,7 +193,7 @@ while True:
 > ask: 5단계의 프로그램을 튼튼하게 만들어요. **없는 책**이면 `없는 책이에요`, 명령이 **모자라거나**(예: `대출 사전`) **모르는 명령**이면 `다시 써 주세요`를 출력하고 계속해요. 입력이 `끝` 없이 끝나도 오류 없이 마쳐요.
 > use: try: ;; except
 > in: 추가 사전\n대출 만화 민아\n대출 사전\n춤추기\n대출 사전 민아\n끝 || 반납 동시집\n추가
-> hint: 없는 키는 `KeyError`, 모자란 자리는 `IndexError`, 입력이 끝나면 `EOFError`예요. 모르는 명령은 두 번째 낱말을 꺼내기 전에 걸러요.
+> hint: 없는 키는 `KeyError`, 모자란 자리는 `IndexError`, 입력이 끝나면 `EOFError`예요. 없는 책을 반납할 때는 `raise KeyError`로 직접 오류를 내도 돼요.
 books = {}
 while True:
     try:
@@ -198,7 +211,8 @@ while True:
                 print("대출 중")
         elif cmd[0] == "반납":
             title = cmd[1]
-            books[title]
+            if title not in books:
+                raise KeyError
             books[title] = None
             print(title, "반납")
         else:
@@ -292,7 +306,10 @@ class Library:
 
     def show(self):
         for title in sorted(self.books):
-            print(title, "-", self.books[title] or "책장")
+            who = self.books[title]
+            if who is None:
+                who = "책장"
+            print(title, "-", who)
 
 lib = Library()
 while True:

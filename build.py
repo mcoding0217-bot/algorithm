@@ -374,18 +374,21 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
 def pyadvpage(n, L):
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"); code = lambda s: f"<pre><code>{esc(s)}</code></pre>"; name = f"pyadv{n}"
     notes = [(t, b) for t, b in L["note"]]; end = [(t, b) for t, b in L["free"]]
-    parts = [("오늘의 명령어" if n < 18 else "작품을 만드는 네 걸음", '<ul class="cds">' + "".join(f'<li{" class=wide" if max(map(len, c["e"].split(chr(10)))) > 36 else ""}><span class="nm1">{esc(c["c"]).replace("  ", "<br>")}</span><p>{c["d"]}</p>{code(c["e"])}<pre class="res">{esc(c["r"])}</pre></li>' for c in L["card"]) + "</ul>"), *notes]
+    parts = [("오늘의 명령어" if n < 18 else "작품을 만드는 네 걸음", '<ul class="cds">' + "".join(f'<li{" class=wide" if max(map(len, c["e"].split(chr(10)))) > 36 else ""}><span class="nm1">{esc(c["c"]).replace("  ", "<br>")}</span><p>{c["d"]}</p>{code(c["e"])}<pre class="res">{esc(c["r"])}</pre></li>' for c in L["card"]) + '</ul><div class="btns" style="margin-bottom:0"><button class="btn" id="hide">결과 가리고 맞혀 보기</button></div>'), *notes]
+    parts += [(s["t"], f'<p>{s["d"]}</p><div class="scroll"><table class="stp"><tr><th class="l">코드</th><th class="l">무엇이 될까요?</th></tr>' + "".join(f"<tr><td class=l><code>{esc(a)}</code></td><td class=l>{PA.md(b)}</td></tr>" for a, b in s["r"]) + "</table></div>") for s in L["step"]]
     if L["cmp"]: parts.append(("C++와 비교하기", "".join(f'<div class="cell"><h3 style="margin-top:0">{c["t"]}</h3><div class="pair"><div><h4>C++</h4>{code(c["cpp"])}</div><div class="p"><h4>파이썬</h4>{code(c["py"])}</div></div><p>{c["d"]}</p></div>' for c in L["cmp"])))
     parts.append(("예제 실행하기", "".join(f'<div class="cell"><h3 style="margin-top:0">{x["t"]}</h3><p style="margin:0">{x["say"]}</p><div id="ex{i}"></div>' + ('<div class="box"><p><b>바꿔 보기</b></p><ul class="tries">' + "".join(f"<li>{t}</li>" for t in x["try"]) + "</ul></div>" if x["try"] else "") + "</div>" for i, x in enumerate(L["ex"]))))
     parts.append(("틀리기 쉬운 곳", "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in L["trap"])))
-    parts.append(("문제 풀기", '<p style="margin:0"><b id="sc" aria-live="polite"></b> 초록은 해낸 것, 주황은 정답을 본 것이에요.</p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div><div id="qs"><h3 class="qt" id="qn"></h3><p class="ask" id="qq"></p><div class="io" id="qi"></div><div id="qr"></div><div class="btns"><button class="btn" id="mark">채점하기</button><button class="btn b" id="hint">힌트 보기</button><button class="btn b" id="ans" title="힌트를 먼저 봐요">정답 보기</button><button class="btn b" id="keep">코드 저장하기</button></div><div id="fb" aria-live="polite" hidden></div><div class="box" id="hb" hidden></div><div class="box" id="ab" hidden></div><div class="btns" style="margin-bottom:0"><button class="btn b" id="pv">이전 문제</button><button class="btn b" id="nx">다음 문제</button></div></div>'))
+    parts.append(("문제 풀기", '<p style="margin:0"><b id="sc" aria-live="polite"></b> 초록은 해낸 것, 주황은 정답을 본 것이에요.<br>1번부터 차례로 어려워져요. 시간이 모자라면 <b>1번부터 5번까지만</b> 풀어도 좋아요.</p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div><div id="qs"><h3 class="qt" id="qn"></h3><p class="ask" id="qq"></p><div class="io" id="qi"></div><div id="qr"></div><div class="btns"><button class="btn" id="mark">채점하기</button><button class="btn b" id="hint">힌트 보기</button><button class="btn b" id="mix">줄 맞추기</button><button class="btn b" id="ans" title="힌트를 먼저 봐요">정답 보기</button><button class="btn b" id="keep">코드 저장하기</button></div><div id="fb" aria-live="polite" hidden></div><div class="box" id="hb" hidden></div><div class="box pz" id="pb" hidden></div><div class="box" id="ab" hidden></div><div class="btns" style="margin-bottom:0"><button class="btn b" id="pv">이전 문제</button><button class="btn b" id="nx">다음 문제</button></div></div>'))
     parts += end
-    v = {"NAME": name, "NO": str(n), "TITLE": L["TITLE"], "DESC": L["ABOUT"], "LEAD": L["LEAD"], "FONT": FONT, "CSS": rd("style.css"), "PAGECSS": rd("pyadv/page.css").rstrip(), "MENU": menu("../", name), "NEXT": nextlink(name),
+    v = {"NAME": name, "NO": str(n), "TITLE": L["TITLE"], "DESC": L["ABOUT"], "LEAD": L["LEAD"], "STORY": L["STORY"], "FONT": FONT, "CSS": rd("style.css"), "PAGECSS": rd("pyadv/page.css").rstrip(), "MENU": menu("../", name), "NEXT": nextlink(name),
          "TOC": "".join(f'<a href="#s{i}">{i} {t}</a>' for i, (t, _) in enumerate(parts, 1)), "BODY": "\n".join(f'<section id="s{i}"><h2>{i}. {t}</h2>{b}</section>' for i, (t, b) in enumerate(parts, 1)), "EX": js([{"c": x["c"], "i": x["i"]} for x in L["ex"]]), "QS": js(L["q"]), "PLAY": rd("pyadv/play.js").rstrip()}
     (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v.get(m[1], m[0]), rd("pyadv/page.html")), encoding="utf-8", newline="\n")
 for n, L in PYADV.items(): pyadvpage(n, L)
 # 실행기: COS Pro 파이썬과 같은 py.js에 연습용 파일 상자(box.py)를 더한 것
-(R / "pyadv").mkdir(exist_ok=True); (R / "pyadv" / "py.js").write_text(rd("cospro/py.js").replace("{{RUN}}", json.dumps(PA.RUN, ensure_ascii=False)), encoding="utf-8", newline="\n")
+(R / "pyadv").mkdir(exist_ok=True)
+for f in (S / "pyadv" / "img").glob("*.png"): (R / "pyadv" / f.name).write_bytes(f.read_bytes())
+(R / "pyadv" / "py.js").write_text(rd("cospro/py.js").replace("{{RUN}}", json.dumps(PA.RUN, ensure_ascii=False)), encoding="utf-8", newline="\n")
 
 THINKABOUT = {}
 for i, (name, title) in enumerate(THINKMENU, 1):
@@ -582,6 +585,9 @@ for k, (m, n) in DSC.items():
     f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")
     for a, b in (("{{TITLE}}", n), ("{{RANGE}}", INTROS[k][0]), ("왼쪽 위부터 차례대로 배워요. 노란색은 배운 것을 확인하는 문제예요.", INTROS[k][1]), ("{{CARDS}}", dscards(m))): assert a in t, a; t = t.replace(a, b)
     if k.startswith("cospro"): a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd({"cospro3py": "cospy/3", "cospro2py": "cospy/2"}.get(k, k) + "/about.html") + "</div></body>")
+    if k == "pyadv":      # 별 모으기
+        plan = ",".join(f"{x}:{30 if 'check' in x else 9}" for x, _ in m); a = '<ul class="cards">'; assert a in t
+        t = t.replace(a, '<style>.stars{display:flex;gap:18px;align-items:center;background:#fff9e0;border-radius:22px;padding:14px 22px;margin:18px 0 0}.stars p{margin:0}.stars>div{flex:1}.bar{height:16px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 2px #f3dc8c;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#ffc21a}.cards .st1{color:#8a5a00;font-weight:700}</style><div class="stars" id="star"></div>\n' + a).replace("</body>", "<script>" + rd("pyadv/course.js").replace("{{PLAN}}", plan) + "</script></body>")
     if k == "koi2": a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd("koi2/about.html") + "</div></body>")
     if k == "itc": a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd("itc/about.html") + "</div></body>")
     if k == "koi": a = "</ul>\n</div></body>"; assert a in t; t = t.replace(a, "</ul>\n" + rd("koi/about.html") + "</div></body>")

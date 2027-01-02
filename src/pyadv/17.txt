@@ -1,6 +1,7 @@
 TITLE: 클래스 ② 물려받기
 NAME: 클래스 2
 ABOUT: 상속으로 물려받고, 객체를 예쁘게 보여 줘요.
+STORY: 드래곤도 슬라임도 모두 몬스터야. 같은 점은 물려받고, 다른 점만 새로 만들어!
 LEAD: 이미 만든 틀을 <b>물려받아</b> 새 틀을 만들어요. 같은 코드를 두 번 쓰지 않아도 돼요.
 ## card
 class Cat(Animal): :: Animal의 값과 할 일을 **모두 물려받아요.** :: class Animal: ⏎     def eat(self): ⏎         print("냠냠") ⏎ class Cat(Animal): ⏎     pass ⏎ Cat().eat()

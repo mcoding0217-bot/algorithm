@@ -1,6 +1,7 @@
 TITLE: lambda와 정렬 기준
 NAME: lambda와 정렬
 ABOUT: 무엇을 보고 줄을 세울지 내가 정해요.
+STORY: 올림픽 순위는 금메달, 은메달, 동메달 차례로 봐. **무엇을 먼저 볼지** 네가 정해 봐!
 LEAD: 이름 없는 짧은 함수 <code>lambda</code>로 <b>줄 세우는 기준</b>을 내 마음대로 정해요.
 ## card
 lambda x: x * 2 :: 이름 없는 **한 줄 함수**예요. `return`은 쓰지 않아요. :: f = lambda x: x * 2 ⏎ print(f(5))

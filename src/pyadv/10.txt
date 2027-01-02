@@ -1,6 +1,7 @@
 TITLE: 파이썬 함수만의 기능
 NAME: 함수의 특별한 기능
 ABOUT: 여러 값 돌려주기, 기본값, 이름으로 넘기기를 배워요.
+STORY: 함수에도 비밀 기능이 있어. 붕어빵을 시킬 때 "하나요"를 안 말해도 하나를 주는 것처럼!
 LEAD: 함수가 무엇인지는 이미 알아요. 오늘은 <b>C++에 없던 편한 기능</b>만 배워요.
 ## card
 return a, b :: 값을 **여러 개** 돌려줘요. 튜플로 묶여서 나와요. :: def both(a): ⏎     return min(a), max(a) ⏎ lo, hi = both([3, 8, 5]) ⏎ print(lo, hi)
@@ -9,7 +10,7 @@ f(b=3, a=1) :: **이름을 적어** 넘기면 차례가 달라도 돼요. :: def
 def f(*args): :: 값을 **몇 개든** 받아 튜플로 묶어요. :: def total(*args): ⏎     return sum(args) ⏎ print(total(1, 2), total(1, 2, 3))
 f(*a) :: 리스트를 풀어서 하나씩 넘겨요. :: def add(a, b): ⏎     return a + b ⏎ print(add(*[3, 4]))
 global x :: 함수 안에서 **바깥 변수**를 바꿀 때 먼저 적어요. :: x = 1 ⏎ def up(): ⏎     global x ⏎     x += 1 ⏎ up() ⏎ print(x)
-return이 없으면 None :: 돌려줄 값이 없다는 뜻이에요. :: def hi(): ⏎     print("안녕") ⏎ print(hi())
+return이 없으면 None :: `None`은 **아무것도 없다**는 뜻이에요. :: def hi(): ⏎     print("안녕") ⏎ print(hi())
 ## cmp 값 두 개 돌려주기
 int lo, hi;            // 전역 변수
 void both(int a, int b) {
@@ -234,7 +235,9 @@ def show(hero):
         text = "없음"
     else:
         text = ",".join(hero["items"])
-    print(f"{hero['name']} ({hero['hp']}) {text}")
+    name = hero["name"]
+    hp = hero["hp"]
+    print(f"{name} ({hp}) {text}")
 
 show(make_hero("별이"))
 show(make_hero("콩이", 50))

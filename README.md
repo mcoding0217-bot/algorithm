@@ -173,4 +173,7 @@ C++의 기초(1·2권)를 배운 학생의 18차시 수업. C++와 겹치는 것
 - 확인문제는 `src/pyadv/check/<번호>.txt`에 짧게 쓰고 `py src/pyadv/fill.py` → `src/checks/pyadv<번호>.txt`(직접 고치지 않는다). 묻는 차시는 build.py의 PYADVCHECK.
 - 실행기 `pyadv/py.js`는 COS Pro 파이썬의 py.js + run.py에 연습용 파일을 넣어 주는 `box.py`를 더한 것.
 - 점검: `py build.py` 뒤에 `bash src/pyadv/test.sh [차시...]` (정답은 맞고 처음 코드는 틀리는지, 예제가 도는지).
+- `STORY:`는 차시 맨 위 아기 뱀 파이의 말, `step`은 코드가 한 겹씩 바뀌는 표. 그림은 `src/pyadv/img/`.
+- 예제는 결과를 가려 두고 먼저 맞혀 보게 한다. 문제의 줄 맞추기(정답 줄을 섞음)와 틀린 곳 알려 주기는 `play.js`, 메뉴 첫 화면의 별 모으기·등급은 `course.js`(기록은 그 컴퓨터에만 남음).
+- 같은 글로 교재 두 권을 만든다: 저장소 밖 `python-adv-textbook`에서 `bash build.sh [1|2]`. 수업 글을 고치면 교재도 다시 만든다. 교재 파일은 여기에 올리지 않는다.
 - 정올·백준 링크는 넣지 않는다.

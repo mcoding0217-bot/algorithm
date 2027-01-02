@@ -1,9 +1,10 @@
 TITLE: 클래스 ① 나만의 틀
 NAME: 클래스 1
 ABOUT: 값과 할 일을 하나로 묶는 틀을 만들어요.
+STORY: 붕어빵 틀 하나면 붕어빵을 백 개도 만들지? 오늘은 **내 펫**을 만드는 틀이야.
 LEAD: 클래스는 <b>붕어빵 틀</b>, 객체는 틀로 찍은 <b>붕어빵</b>이에요. 값과 할 일(함수)을 하나로 묶어요.
 ## card
-class Dog: :: 틀을 만들어요. 이름은 대문자로 시작해요. :: class Dog: ⏎     pass ⏎ a = Dog() ⏎ print(type(a).__name__)
+class Dog: :: 틀을 만들어요. 이름은 대문자로 시작해요. `Dog()`로 객체를 만들어요. :: class Dog: ⏎     pass ⏎ a = Dog() ⏎ a.name = "콩이" ⏎ print(a.name)
 def __init__(self, 값): :: 객체를 만들 때 **저절로** 실행돼요. 처음 값을 넣어요. :: class Dog: ⏎     def __init__(self, name): ⏎         self.name = name ⏎ a = Dog("콩이") ⏎ print(a.name)
 self :: **객체 자기 자신**이에요. `self.name`은 "내 이름"이에요. :: class Dog: ⏎     def __init__(self, age): ⏎         self.age = age ⏎ a = Dog(3) ⏎ b = Dog(7) ⏎ print(a.age, b.age)
 def bark(self): :: 객체가 할 일(**메서드**)을 만들어요. 첫 칸은 언제나 self예요. :: class Dog: ⏎     def bark(self): ⏎         print("멍멍") ⏎ Dog().bark()

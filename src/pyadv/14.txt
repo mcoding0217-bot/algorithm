@@ -1,14 +1,15 @@
 TITLE: 모듈
 NAME: 모듈
 ABOUT: 남이 만든 도구를 가져오고, 내 도구도 만들어요.
+STORY: 주사위, 달력, 계산기… 남이 만든 도구를 가져다 써 보자. 내 도구도 만들고!
 LEAD: 모듈은 <b>함수를 모아 둔 파일</b>이에요. <code>#include</code>처럼 가져와서 써요.
 ## card
 import math :: 모듈을 가져와요. 쓸 때는 앞에 `math.`을 붙여요. :: import math ⏎ print(math.sqrt(16), math.gcd(12, 18))
 from math import sqrt :: 필요한 것만 꺼내 와요. 앞에 아무것도 안 붙여요. :: from math import sqrt ⏎ print(sqrt(25))
-import random as r :: **짧은 별명**을 붙여 가져와요. :: import math as m ⏎ print(m.floor(3.7), m.ceil(3.2))
-random.randint(1, 6) :: 1부터 6까지 아무 수나 뽑아요. **6도 나와요.** :: import random ⏎ n = random.randint(1, 6) ⏎ print(1 <= n <= 6)
-random.choice(a) :: 리스트에서 하나를 뽑아요. :: import random ⏎ x = random.choice(["가위", "바위", "보"]) ⏎ print(len(x) > 0)
-random.shuffle(a) :: 리스트를 **그 자리에서** 섞어요. :: import random ⏎ a = [1, 2, 3] ⏎ random.shuffle(a) ⏎ print(sorted(a))
+import math as m :: **짧은 별명**을 붙여 가져와요. :: import math as m ⏎ print(m.floor(3.7), m.ceil(3.2))
+random.randint(1, 6) :: 1부터 6까지 아무 수나 뽑아요. **6도 나와요.** :: import random ⏎ print(random.randint(1, 6)) :: 4 (할 때마다 달라요)
+random.choice(a) :: 리스트에서 하나를 뽑아요. :: import random ⏎ a = ["가위", "바위", "보"] ⏎ print(random.choice(a)) :: 바위 (할 때마다 달라요)
+random.shuffle(a) :: 리스트를 **그 자리에서** 섞어요. :: import random ⏎ a = [1, 2, 3] ⏎ random.shuffle(a) ⏎ print(a) :: [3, 1, 2] (할 때마다 달라요)
 date(2027, 3, 2) :: 날짜를 만들어요. 빼면 며칠 차이인지 알 수 있어요. :: from datetime import date ⏎ d = date(2027, 3, 2) - date(2027, 2, 1) ⏎ print(d.days)
 d.weekday() :: 요일 번호. **월요일이 0**, 일요일이 6이에요. :: from datetime import date ⏎ print(date(2027, 3, 2).weekday())
 ## cmp 주사위
@@ -145,4 +146,5 @@ y, m, d = map(int, input().split())
 start = date(y, m, d)
 for n in [100, 200, 300]:
     day = start + timedelta(days=n - 1)
-    print(f"{n}일: {day} ({'월화수목금토일'[day.weekday()]})")
+    week = "월화수목금토일"[day.weekday()]
+    print(f"{n}일: {day} ({week})")

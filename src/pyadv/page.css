@@ -20,7 +20,12 @@ textarea.cd{white-space:pre;overflow:auto}
 .fin{background:#fffbe9;box-shadow:inset 0 0 0 3px var(--goal)}
 [hidden]{display:none!important}
 @media(max-width:760px){.cds,.pair,.run{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.stp tr:first-child{display:none}.stp,.stp tbody,.stp tr,.stp td{display:block;width:auto}.stp tr{border-bottom:1px solid #cfe0ea;padding:8px 0}.stp td{border:0;padding:4px 0}.stp td+td::before{content:"→ "}.stp code{overflow-wrap:normal;word-break:normal}}
 /* 코드 속 한글이 얇은 글꼴로 바뀌지 않게 한다 */
 pre,code,textarea,.out,.cds .nm1{font-family:Consolas,"D2Coding","Malgun Gothic",monospace}
 .cds .wide{grid-column:1/-1}.cds li.wide .nm1{overflow-wrap:break-word}
 #qs{margin-top:14px;border-radius:18px}#qs .qt{margin-top:0}#qs.fin{padding:18px}
+.story{display:flex;gap:16px;align-items:center;background:#fff9e0;border-radius:22px;padding:12px 22px 12px 14px;margin:16px 0 0}.story img{flex:none;width:92px;height:auto}.story p{margin:0;font-size:20px}
+.guess .res:not(.open){cursor:pointer;color:transparent;background:#fff0b3;border-color:#f3dc8c;position:relative;user-select:none}.guess .res:not(.open)::after{content:"무엇이 나올까요? 생각하고 눌러요";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink);font:16px/1.4 "Gowun Dodum","Malgun Gothic",sans-serif;text-align:center;white-space:normal}
+.pz button{display:block;width:100%;text-align:left;border:2px solid #9fbccd;border-radius:10px;background:#fff;color:var(--ink);font:16px/1.5 Consolas,"D2Coding","Malgun Gothic",monospace;white-space:pre-wrap;padding:7px 12px;margin-top:6px;cursor:pointer}.pz button:hover{background:var(--cwbg)}.pz button.x{background:#ffe5dc;border-color:#e08a6c}.pz pre:empty{display:none}.pz pre{background:#e3f5e8!important}
+.ok1{display:flex;gap:14px;align-items:center}.ok1 img{width:76px;height:auto;flex:none}

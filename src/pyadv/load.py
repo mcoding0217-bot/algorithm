@@ -15,7 +15,7 @@ def md(s):
 def strip(s): return s.strip("\n").rstrip()
 def load(n):
     t = (D / f"{n}.txt").read_text(encoding="utf-8").replace("\r", ""); head, *parts = re.split(r"^## ", t, flags=re.M)
-    L = dict(l.split(": ", 1) for l in head.strip().split("\n")); L.update(card=[], cmp=[], ex=[], trap=[], q=[], note=[], free=[])
+    L = dict(l.split(": ", 1) for l in head.strip().split("\n")); L.update(card=[], cmp=[], ex=[], trap=[], q=[], note=[], free=[], step=[]); L["STORY"] = md(L["STORY"])
     for p in parts:
         first, _, body = p.partition("\n"); kind, _, title = first.partition(" ")
         if kind == "card":
@@ -23,6 +23,8 @@ def load(n):
                 a = l.split(" :: "); code = a[2].replace(" ⏎ ", "\n"); L["card"].append({"c": a[0], "d": md(a[1]), "e": code, "r": out(code, err=len(a) > 3) if len(a) == 3 else a[3]})
         elif kind == "trap": L["trap"] += [[md(x) for x in l.split(" :: ")] for l in body.strip().split("\n")]
         elif kind in ("note", "free"): L[kind].append([md(title), body.strip()])
+        elif kind == "step":
+            a = body.strip().split("\n"); L["step"].append({"t": md(title), "d": md(a[0]), "r": [l.split(" :: ") for l in a[1:]]})
         elif kind == "cmp":
             a = re.split(r"^===\n", body, flags=re.M); L["cmp"].append({"t": md(title), "cpp": strip(a[0]), "py": strip(a[1]), "d": md(a[2].strip()).replace("\n", "<br>")})
         else:
