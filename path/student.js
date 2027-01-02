@@ -76,7 +76,7 @@ document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target
   try{const r=f.id==="join"?await rpc("lp_join",{uid:v.uid,nick:v.nick,pass:v.pass}):await rpc("lp_login",{uid:v.uid,pass:v.pass});
     if(r.error)return say(ERR[r.error]||NET);
     msg="";bad=false;if(f.id==="join")form="sent";else{ticket=r.token;(v.stay?local:tab).set("lp-ticket",ticket);enter(r)}draw();scrollTo(0,0)}catch{say(NET)}});
-(async()=>{const need=/[?&]need/.test(location.search);if(need)history.replaceState(null,"",location.pathname);
+(async()=>{const need=/[?&]need/.test(location.search);if(/[?&]join/.test(location.search))form="join";if(location.search)history.replaceState(null,"",location.pathname);
   if(LP.url)$("main").innerHTML='<section class="card"><p>불러오는 중이에요…</p></section>';
   if(LP.url&&!ticket&&(ticket=await fromTab()))tab.set("lp-ticket",ticket);
   if(!LP.url||!ticket){if(need)msg="회원가입하고 로그인하면 메뉴를 누를 수 있어요.";return draw()}

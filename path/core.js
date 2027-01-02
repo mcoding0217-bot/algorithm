@@ -14,7 +14,7 @@ const count=b=>b.reduce((a,x)=>a+x.ps.length,0);
 const LS=(s=>({get(k){try{return s().getItem(k)}catch{return null}},set(k,v){try{v==null?s().removeItem(k):s().setItem(k,v)}catch{}}}));
 const local=LS(()=>localStorage),tab=LS(()=>sessionStorage);
 /* 로그인했다는 표시. 알고리즘 사이트의 모든 쪽이 이것을 보고 메뉴를 열어 준다(src/gate.js). 입장표는 넣지 않는다 */
-const pass=(on,days)=>{document.cookie=`lp-in=${on?1:0}; path=${new URL("..",location).pathname}; SameSite=Lax${on?days?`; max-age=${days*86400}`:"":"; max-age=0"}`};
+const pass=(on,days)=>{document.cookie=`lp-in=${on?1:0}; path=${new URL("..",location).pathname}; SameSite=Lax${on?days?`; max-age=${days*86400}`:"":"; max-age=0"}`;document.documentElement.classList.toggle("lp-in",!!on)};
 async function rpc(name,body){const c=new AbortController(),k=setTimeout(()=>c.abort(),12000);
   try{const r=await fetch(`${LP.url}/rest/v1/rpc/${name}`,{method:"POST",headers:{apikey:LP.key,"Content-Type":"application/json"},body:JSON.stringify(body),signal:c.signal,cache:"no-store"});
     if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(k)}}

@@ -630,9 +630,13 @@ AICECSS = """.top{max-width:1180px;margin:0 auto;padding:22px 16px 0}.brand{font
     + FONT + "<style>" + rd("aice/style.css") + rd("aicelesson/lesson.css") + AICECSS + '</style></head><body><header class="top"><a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>\n' + menu("../", "aice2class") + '</header>\n<main id="app"></main><div id="toast" role="status"></div>\n<script>const MOCK="../aice2/";' + rd("aice/engine.js") + rd("aicelesson/data.js") + rd("aice/real.js") + rd("aicelesson/ui.js") + "</script></body></html>\n", encoding="utf-8", newline="\n")
 # 나의 학습 길(회원가입, 단계 안내, 선생님 화면). 원본은 클로드/나의학습길, 여기는 복사본(src/path/)
 (R / "path").mkdir(exist_ok=True)
-HOMEBTN = rd("home.html").strip()      # 모든 쪽의 학원 이름 옆 "홈으로" 버튼
+# 모든 쪽의 맨 윗줄: 학원 이름, "홈으로", 오른쪽에 회원가입과 로그인(로그인하면 숨는다). 모양은 src/home.html
+BRAND = '<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>'
+HOMEBTN = '<a class="tb tohome" href="../"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>홈으로</a>'
+AUTH = lambda up: f'<span class="authb"><a class="tb new" href="{up}path/?join">회원가입</a><a class="tb in" href="{up}path/?login">로그인</a></span>'
+def bar(*parts): return rd("home.html").strip() + '<div class="topbar">' + "".join(parts) + "</div>"
 for p in sorted((S / "path").iterdir()):
-    (R / "path" / p.name).write_text(p.read_text(encoding="utf-8").replace("<!--MENU-->", menu("../", "path")).replace("</a><h1>", "</a>" + (HOMEBTN if p.name == "teacher.html" else "") + "<h1>"), encoding="utf-8", newline="\n")
+    (R / "path" / p.name).write_text(p.read_text(encoding="utf-8").replace("<!--MENU-->", menu("../", "path")).replace(BRAND, bar(BRAND, HOMEBTN) if p.name == "teacher.html" else BRAND), encoding="utf-8", newline="\n")
 f = R / "index.html"; t = f.read_text(encoding="utf-8")
 f.write_text(t.replace("{{FINDLIST}}", json.dumps(findlist(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")).replace("{{FINDJS}}", rd("find.js")), encoding="utf-8", newline="\n")
 
@@ -655,7 +659,6 @@ esc_js = "const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 (R / "jsgame" / "start.html").write_text(rd("js/start.html"), encoding="utf-8", newline="\n")
 GUARD = '<meta charset="utf-8">' + rd("guard.html").strip()      # 복사 막기. 원본은 클로드/site-guard/guard.html
 # 로그인(나의 학습 길)한 학생만 메뉴와 수업 링크를 누를 수 있다. 표시는 쿠키 lp-in (src/path/core.js의 pass)
-BRAND = '<a class="brand" href="../">명문코딩컴퓨터학원 알고리즘 교실</a>'
 GATE = lambda f: "<script>" + rd("gate.js").strip().replace("{{ROOT}}", "./" if f.parent == R else "../") + "</script>"
 for f in [R / "index.html", *(p for p in R.glob("*/index.html") if p.parent != S)]:
-    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', f.read_text(encoding="utf-8").replace("{{VER}}", VER).replace('<meta charset="utf-8">', GUARD + GATE(f), 1).replace(BRAND, BRAND + HOMEBTN, 1)), encoding="utf-8", newline="\n")
+    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', f.read_text(encoding="utf-8").replace("{{VER}}", VER).replace('<meta charset="utf-8">', GUARD + GATE(f), 1).replace(BRAND, bar(BRAND, HOMEBTN, AUTH("../")), 1).replace("<!--TOPBAR-->", bar(AUTH("./")), 1)), encoding="utf-8", newline="\n")
