@@ -1,0 +1,223 @@
+f 파일을 열고 저절로 닫히게 하세요.
+____ open("a.txt", "w", encoding="utf-8") as f:
+    f.write("hi")
+print("저장")
+> out: 저장
+> ans: with
+> why: with 묶음이 끝나면 파일이 저절로 닫혀요.
+---
+c 새로 쓰려고 여는 것은?
+open("a.txt", ____)
+> opt: "r" ;; "w" ;; "a"
+> ans: 2
+> why: w는 write예요. 있던 내용은 지워져요.
+---
+c 뒤에 이어 쓰려고 여는 것은?
+open("a.txt", ____)
+> opt: "a" ;; "w" ;; "r"
+> ans: 1
+> why: a는 append예요.
+---
+o
+with open("a.txt", "w", encoding="utf-8") as f:
+    f.write("A")
+    f.write("B")
+with open("a.txt", "r", encoding="utf-8") as f:
+    print(f.read())
+> ans: AB
+> why: write는 줄을 바꾸지 않아서 붙어요.
+---
+o
+with open("a.txt", "w", encoding="utf-8") as f:
+    f.write("A\n")
+with open("a.txt", "w", encoding="utf-8") as f:
+    f.write("B\n")
+with open("a.txt", "r", encoding="utf-8") as f:
+    print(f.read().strip())
+> ans: B
+> why: 두 번째 w가 앞의 내용을 지웠어요.
+---
+o
+with open("a.txt", "w", encoding="utf-8") as f:
+    f.write("3\n8\n")
+with open("a.txt", "a", encoding="utf-8") as f:
+    f.write("5\n")
+t = 0
+with open("a.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        t += int(line)
+print(t)
+> ans: 16
+> why: a로 이어 써서 3, 8, 5가 모두 있어요.
+---
+e 틀린 줄을 찾으세요.
+with open("a.txt", "w", encoding="utf-8") as f:
+    f.write(7)
+print("저장")
+> out: 저장
+> ans: 2 ;;     f.write(str(7))
+> why: write는 글자만 쓸 수 있어요.
+---
+f 줄 끝의 줄 바꿈을 떼세요.
+line = "사과\n"
+print("[" + line.____() + "]")
+> out: [사과]
+> ans: strip ;; rstrip
+> why: 파일에서 읽은 줄 끝에는 줄 바꿈이 붙어 있어요.
+---
+c 한글이 깨지지 않게 적는 것은?
+open("a.txt", "r", ____)
+> opt: korean=True ;; sep="utf-8" ;; encoding="utf-8"
+> ans: 3
+> why: 쓸 때와 읽을 때 똑같이 적어요.
+---
+f 없는 파일을 열 때 나는 오류를 잡으세요.
+try:
+    open("none.txt", "r")
+except ____:
+    print("없어요")
+> out: 없어요
+> ans: FileNotFoundError ;; OSError
+> why: 파일을 찾지 못했다는 이름의 오류예요.
+---
+o
+line = "민아,90,80"
+name, a, b = line.split(",")
+print(name, int(a) + int(b))
+> ans: 민아 170
+> why: CSV 한 줄은 쉼표로 나뉘어 있어요. 읽은 값은 글자라서 int로 바꿔요.
+---
+c CSV 파일은 어떤 파일일까요?
+-
+> opt: 값을 쉼표로 나눈 표 ;; 그림 파일 ;; 소리 파일
+> ans: 1
+> why: 엑셀에서도 열 수 있어요.
+---
+o
+with open("a.txt", "w", encoding="utf-8") as f:
+    for i in range(3):
+        f.write(f"{i}\n")
+with open("a.txt", "r", encoding="utf-8") as f:
+    print(len(f.readlines()))
+> ans: 3
+> why: 한 줄씩 세 번 썼어요.
+---
+e 틀린 줄을 찾으세요.
+with open("a.txt", "w", encoding="utf-8") as f:
+    f.write("hi")
+with open("a.txt", "w", encoding="utf-8") as f:
+    print(f.read())
+> out: hi
+> ans: 3 ;; with open("a.txt", "r", encoding="utf-8") as f:
+> why: 읽을 때는 r로 열어요.
+---
+c "w"로 이미 있는 파일을 열면?
+open("diary.txt", "w")
+> opt: 오류가 나요 ;; 뒤에 이어 써요 ;; 있던 내용이 지워져요
+> ans: 3
+> why: 소중한 파일을 w로 열지 않게 조심해요.
+---
+f 모듈을 가져오세요.
+____ math
+print(math.sqrt(9))
+> out: 3.0
+> ans: import
+> why: C++의 #include와 비슷해요.
+---
+f math에서 gcd만 꺼내 오세요.
+____ math import gcd
+print(gcd(12, 18))
+> out: 6
+> ans: from
+> why: 이렇게 가져오면 앞에 math.을 붙이지 않아요.
+---
+f 별명을 붙이세요.
+import math ____ m
+print(m.floor(3.7))
+> out: 3
+> ans: as
+> why: as 뒤의 이름으로 짧게 불러요.
+---
+o
+import math
+print(math.ceil(7 / 2))
+> ans: 4
+> why: 3.5를 올림하면 4예요.
+---
+e 틀린 줄을 찾으세요.
+import math
+n = 16
+print(sqrt(n))
+> out: 4.0
+> ans: 3 ;; print(math.sqrt(n))
+> why: import math로 가져오면 앞에 math.을 붙여요.
+---
+c random.randint(1, 6)에서 나올 수 있는 가장 큰 수는?
+import random
+print(random.randint(1, 6))
+> opt: 5 ;; 6 ;; 7
+> ans: 2
+> why: range와 달리 끝 수도 나와요.
+---
+f 리스트에서 하나를 뽑으세요.
+import random
+x = random.____([7, 7, 7])
+print(x)
+> out: 7
+> ans: choice
+> why: 모두 7이라서 무엇을 뽑아도 7이에요.
+---
+o
+import random
+a = [1, 2, 3]
+random.shuffle(a)
+print(len(a), sum(a))
+> ans: 3 6
+> why: 차례만 섞이고 들어 있는 수는 같아요.
+---
+e 틀린 줄을 찾으세요. 3이 나와야 해요.
+import random
+a = [1, 2, 3]
+a = random.shuffle(a)
+print(len(a))
+> out: 3
+> ans: 3 ;; random.shuffle(a)
+> why: shuffle은 a를 직접 섞고 돌려주는 값이 없어요.
+---
+o
+from datetime import date
+print((date(2027, 3, 5) - date(2027, 3, 1)).days)
+> ans: 4
+> why: 날짜끼리 빼면 며칠 차이인지 알 수 있어요.
+---
+o
+from datetime import date, timedelta
+print(date(2027, 1, 31) + timedelta(days=1))
+> ans: 2027-02-01
+> why: 1월 31일의 다음 날이에요. 달도 알아서 넘어가요.
+---
+c weekday()가 0이면 무슨 요일일까요?
+from datetime import date
+print(date(2027, 3, 1).weekday())
+> opt: 월요일 ;; 일요일 ;; 토요일
+> ans: 1
+> why: 월요일이 0, 일요일이 6이에요.
+---
+c 내가 만든 tool.py의 함수를 쓰려면?
+-
+> opt: open("tool.py") ;; import tool ;; input(tool)
+> ans: 2
+> why: 같은 폴더에 있는 파이썬 파일은 그대로 모듈이 돼요.
+---
+c 파일 이름을 random.py로 지으면 안 되는 까닭은?
+import random
+> opt: 내 파일이 진짜 random 대신 불려서 ;; 이름이 너무 길어서 ;; 영어라서
+> ans: 1
+> why: 모듈과 같은 이름은 피해요.
+---
+c if __name__ == "__main__": 안의 코드는 언제 실행될까요?
+if __name__ == "__main__":
+    print("test")
+> opt: import할 때만 ;; 언제나 ;; 그 파일을 직접 실행할 때만
+> ans: 3
+> why: 모듈을 시험하는 코드를 여기에 써요.

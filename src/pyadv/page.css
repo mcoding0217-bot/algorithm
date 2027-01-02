@@ -1,0 +1,26 @@
+.top1{margin:14px 0 0}.top1 h1{font-size:clamp(34px,7vw,54px)}.top1 .no{display:inline-block;margin:0 0 8px;background:var(--goal);border-radius:99px;padding:2px 16px;font-weight:700}.top1 .lead{margin:12px 0 0;font-size:20px}
+.cds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.cds li{margin:0;border:3px solid #cfe3fa;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.cds .nm1{font:700 21px/1.4 Consolas,"D2Coding",monospace;color:#0d4d98;background:none;padding:0;overflow-wrap:anywhere}.cds p{margin:0}
+.cds pre{padding:10px 14px;margin-top:auto}.cds .res{margin:0;background:#e3f5e8;border-color:#bfe6cb}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 10px}.pair h4,.lb{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--sub)}.pair .p pre{background:#fff9e0;border-color:#f3dc8c}
+.cell{margin:0 0 26px}.cell:last-child{margin-bottom:0}
+.run{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:10px}
+textarea{display:block;width:100%;font:17px/1.6 Consolas,"D2Coding",monospace;padding:12px 14px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink);resize:vertical;tab-size:4}
+textarea.cd{white-space:pre;overflow:auto}
+.out{min-height:58px;max-height:420px;overflow:auto;border:3px solid #9fbccd;border-radius:12px;padding:10px 14px;background:#fff;font:700 18px/1.6 Consolas,"D2Coding",monospace;white-space:pre}
+.er:empty,.fl:empty{display:none}.er{margin-top:10px;background:#fff0ea;border-radius:12px;padding:10px 14px}.er p{margin:0}.fl{margin-top:10px}.fl pre{padding:8px 14px}
+.ready{min-height:1.75em;margin:0;color:var(--sub);font-size:16px}
+.tries{margin:10px 0 0}.tries li{margin:0}
+.nums{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:10px 0}.nums button{min-height:46px;border:0;border-radius:10px;background:#eef4f8;color:var(--ink);font:700 17px/1.2 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer;padding:0 2px}
+.nums .ok{background:#bfe6cb}.nums .see{background:#ffd9c9}.nums [aria-current]{box-shadow:inset 0 0 0 3px var(--cw)}
+.qt{font-size:25px;margin:14px 0 6px}.ask{font-size:20px}.io{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.io div{flex:1 1 180px}.io pre{padding:8px 14px;background:#fff}
+.box{background:#fff7d6;border-radius:14px;padding:12px 18px;margin:12px 0}.box p{margin:0}.box pre{margin-top:8px;background:#fff}
+#fb{margin:14px 0 0;padding:12px 18px;border-radius:14px;background:#f4f8fb}#fb p{margin:0}#fb.ok{background:#e3f5e8}#fb.x{background:#fff0ea}#fb .io{margin:10px 0 0}
+.fin{background:#fffbe9;box-shadow:inset 0 0 0 3px var(--goal)}
+[hidden]{display:none!important}
+@media(max-width:760px){.cds,.pair,.run{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* 코드 속 한글이 얇은 글꼴로 바뀌지 않게 한다 */
+pre,code,textarea,.out,.cds .nm1{font-family:Consolas,"D2Coding","Malgun Gothic",monospace}
+.cds .wide{grid-column:1/-1}.cds li.wide .nm1{overflow-wrap:break-word}
+#qs{margin-top:14px;border-radius:18px}#qs .qt{margin-top:0}#qs.fin{padding:18px}

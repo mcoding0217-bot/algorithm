@@ -1,0 +1,122 @@
+TITLE: 입력과 출력
+NAME: 입력과 출력
+ABOUT: 한 줄에 여러 개를 받고, f-string으로 예쁘게 보여 줘요.
+LEAD: <code>input()</code>은 <b>한 줄을 통째로, 글자로</b> 받아요. 이것이 <code>cin</code>과 가장 다른 점이에요.
+## card
+input() :: 한 줄을 **글자로** 받아요. 숫자로 쓰려면 `int()`로 바꿔요. :: name = input() ⏎ print(name) :: 민아를 입력하면 민아
+input().split() :: 한 줄을 **빈칸마다** 나눠요. :: a, b = "빨강 파랑".split() ⏎ print(a) ⏎ print(b)
+map(int, 여러 값) :: 나눈 것을 모두 정수로 바꿔요. :: a, b = map(int, "3 5".split()) ⏎ print(a + b)
+f"{변수}" :: 글자 사이에 값을 넣어요. 앞에 `f`를 붙여요. :: age = 12 ⏎ print(f"나는 {age}살이야")
+f"{x:.2f}" :: 소수 둘째 자리까지 보여 줘요. :: print(f"{3.14159:.2f}")
+f"{n:5}"  f"{n:03}" :: 5칸에 맞추기, 빈자리를 0으로 채워 3자리로 만들기. :: print(f"[{7:5}]") ⏎ print(f"[{7:03}]")
+print(a, b, sep="-") :: 값 사이에 넣을 글자를 정해요. :: print(2027, 3, 2, sep="-")
+print(a, end=" ") :: 끝에 줄을 바꾸는 대신 넣을 글자를 정해요. :: for i in range(3): ⏎     print(i, end=" ")
+## cmp 한 줄에 두 수 받기
+int a, b;
+cin >> a >> b;
+cout << a << " + " << b
+     << " = " << a + b << endl;
+===
+a, b = map(int, input().split())
+print(f"{a} + {b} = {a + b}")
+===
+`cin`은 빈칸과 줄 바꿈을 알아서 건너뛰지만, `input()`은 **딱 한 줄**만 읽어요.\nf-string의 `{ }` 안에는 계산도 쓸 수 있어요.
+## cmp 소수 자리 맞추기
+cout << fixed;
+cout.precision(2);
+cout << 10 / 3.0 << endl;
+===
+print(f"{10 / 3:.2f}")
+===
+`round`는 `3.0`처럼 0을 줄이지만, `:.2f`는 `3.00`처럼 **자리를 꼭 채워요.**
+## ex 이름표 만들기
+> in: 민아 13 152.35
+> say: 한 줄에 글자와 숫자가 섞여 있으면 먼저 나누고, 필요한 것만 바꿔요.
+name, age, height = input().split()
+age = int(age)
+height = float(height)
+print(f"{name}: {age}살, {height:.1f}cm")
+print(f"내년에는 {age + 1}살!")
+> try: 내 이름과 나이, 키로 바꿔 보세요.
+## ex 줄 맞춰 보여 주기
+> say: `<`는 왼쪽, `>`는 오른쪽, `^`는 가운데 맞추기예요. `,`는 세 자리마다 쉼표를 찍어요.
+print(f"[{'cat':<8}]")
+print(f"[{'cat':>8}]")
+print(f"[{'cat':^8}]")
+print(f"{1234567:,}원")
+> try: 8을 12로 바꿔 보세요.
+## ex 한 줄에 이어서
+> say: `end=""`는 아무것도 넣지 않고 바로 이어 줘요. 글자에 숫자를 곱하면 그만큼 되풀이돼요.
+for i in range(1, 4):
+    print("*" * i, end="")
+    print("." * (3 - i))
+print(1, 2, 3, sep=" < ")
+> try: 3을 5로 모두 바꿔 보세요.
+## trap
+글자끼리 더하기 :: `input()`으로 받은 `"3"`과 `"5"`를 더하면 8이 아니라 `"35"`예요. 꼭 `int()`로 바꿔요.
+개수가 맞아야 해요 :: `a, b = input().split()`에 값이 3개 오면 오류가 나요.
+f를 빼먹기 :: `f`가 없으면 `{age}`가 글자 그대로 나와요.
+한 줄에 하나씩 온 입력 :: 줄이 두 개면 `input()`도 두 번 써야 해요.
+## q 한 줄에 두 수
+> ask: 한 줄에 정수 두 개를 입력받아 더한 값을 출력하세요.
+> in: 3 5 || -2 10 || 100 200
+> hint: `a, b = map(int, input().split())`이에요.
+a, b = map(int, input().split())
+print(a + b)
+## q 인사말
+> ask: 이름을 입력받아 `반가워, 이름!`을 출력하세요. f-string으로 써 보세요.
+> use: f"
+> in: 준호 || 보라
+> hint: `f"반가워, {name}!"`이에요.
+name = input()
+print(f"반가워, {name}!")
+## q 날짜 모양
+> ask: 한 줄에 연, 월, 일을 입력받아 `2027-03-02`처럼 출력하세요. 월과 일은 **두 자리**로 맞춰요.
+> in: 2027 3 2 || 2028 12 25 || 2030 10 5
+> hint: 두 자리로 맞추고 0을 채우는 것은 `{m:02}`예요.
+y, m, d = map(int, input().split())
+print(f"{y}-{m:02}-{d:02}")
+## q 원의 넓이
+> ask: 반지름(정수)을 입력받아 넓이를 소수 둘째 자리까지 출력하세요. 원주율은 3.14예요.
+> in: 3 || 10 || 1
+> hint: `f"{값:.2f}"`로 자리를 꼭 채워요.
+r = int(input())
+print(f"{r * r * 3.14:.2f}")
+## q 곱셈식
+> ask: 정수 두 개를 한 줄에 입력받아 `3 x 4 = 12`처럼 출력하세요.
+> in: 3 4 || 12 12
+> hint: `{ }` 안에 `a * b`를 바로 써도 돼요.
+a, b = map(int, input().split())
+print(f"{a} x {b} = {a * b}")
+## q 화살표로 잇기
+> ask: 한 줄에 글자 3개를 입력받아 `집->학교->학원`처럼 출력하세요.
+> use: sep=
+> in: 집 학교 학원 || A B C
+> hint: `print(a, b, c, sep="->")`이에요.
+a, b, c = input().split()
+print(a, b, c, sep="->")
+## q 한 줄에 쓰기
+> ask: n을 입력받아 1부터 n까지 **한 줄에** 빈칸으로 띄워 출력하세요.
+> use: end=
+> in: 5 || 1 || 10
+> hint: `end=" "`를 써요. 줄 끝의 빈칸은 괜찮아요.
+n = int(input())
+for i in range(1, n + 1):
+    print(i, end=" ")
+## q 오른쪽 맞추기
+> ask: 물건 이름과 값을 한 줄에 입력받아, 이름은 왼쪽 8칸, 값은 오른쪽 6칸에 맞춰 붙여서 출력하세요.
+> in: pen 500 || notebook 12000
+> hint: `f"{name:<8}{price:>6}"`이에요. 값은 정수로 바꿔 두면 좋아요.
+name, price = input().split()
+price = int(price)
+print(f"{name:<8}{price:>6}")
+## m 편의점 영수증
+> ask: 첫 줄에 물건 이름, 둘째 줄에 값과 개수를 입력받아 영수증을 만들어요.\n첫 줄 `[이름] 값원 x 개수`, 둘째 줄 `합계: 금액원`(세 자리마다 쉼표), 셋째 줄 `10% 할인: 금액원`(소수 첫째 자리까지, 쉼표 없이)이에요.
+> in: 우유\n1200 3 || 공책\n850 12 || 사탕\n55 1
+> hint: 쉼표는 `{total:,}`, 소수 첫째 자리는 `{total * 0.9:.1f}`예요.
+name = input()
+price, count = map(int, input().split())
+total = price * count
+print(f"[{name}] {price}원 x {count}")
+print(f"합계: {total:,}원")
+print(f"10% 할인: {total * 0.9:.1f}원")

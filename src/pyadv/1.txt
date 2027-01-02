@@ -1,0 +1,169 @@
+TITLE: C++에서 파이썬으로
+NAME: C++에서 파이썬으로
+ABOUT: 아는 코드를 파이썬 모양으로 바꿔요.
+LEAD: 생각하는 법은 그대로, <b>쓰는 모양만</b> 바꾸면 돼요.
+## card
+print(값) :: `cout`과 같아요. 줄은 **저절로** 바뀌어요. :: print("안녕")
+int(input()) :: `cin`으로 정수 하나를 받는 것과 같아요. :: n = int(input()) ⏎ print(n + 1) :: 5를 입력하면 6
+if 조건: :: 괄호와 `{ }` 대신 **콜론과 들여쓰기**를 써요. :: n = 7 ⏎ if n > 5: ⏎     print("커요")
+elif 조건: :: `else if`를 줄여서 써요. :: n = 5 ⏎ if n > 5: ⏎     print("커요") ⏎ elif n == 5: ⏎     print("같아요")
+and  or  not :: `&&`, `||`, `!`를 영어로 써요. :: n = 7 ⏎ print(n > 1 and n < 9) ⏎ print(not n == 7)
+for i in range(a, b): :: a부터 **b 바로 앞까지** 반복해요. :: for i in range(1, 4): ⏎     print(i)
+def 이름(값): :: 함수를 만들어요. 자료형은 안 써요. :: def add(a, b): ⏎     return a + b ⏎ print(add(3, 4))
+## cmp 조건문
+int n;
+cin >> n;
+if (n >= 10 && n < 20) {
+    cout << "십대" << endl;
+} else if (n >= 20) {
+    cout << "어른" << endl;
+} else {
+    cout << "어린이" << endl;
+}
+===
+n = int(input())
+if n >= 10 and n < 20:
+    print("십대")
+elif n >= 20:
+    print("어른")
+else:
+    print("어린이")
+===
+`{ }`가 없으니 **들여쓰기가 묶음을 정해요.** 같은 묶음은 같은 칸(4칸)으로 맞춰요.
+## cmp 반복문
+int sum = 0;
+for (int i = 1; i <= 5; i++) {
+    sum += i;
+}
+cout << sum << endl;
+===
+total = 0
+for i in range(1, 6):
+    total += i
+print(total)
+===
+`range(1, 6)`은 1, 2, 3, 4, 5예요. 끝 수 6은 **들어가지 않아요.**\n파이썬에는 `++`가 없어서 `i += 1`이라고 써요.
+## ex 들여쓰기가 묶음을 정해요
+> say: 마지막 줄은 for 안일까요, 밖일까요?
+for i in range(3):
+    print("안", i)
+print("밖")
+> try: 마지막 줄 앞에 4칸을 넣으면 결과가 어떻게 달라질까요? | `range(3)`을 `range(10, 0, -3)`으로 바꿔 보세요.
+## ex 비교를 이어서 쓰기
+> say: 파이썬은 `80 <= s < 90`처럼 수학 시간과 똑같이 쓸 수 있어요. C++에서는 안 되는 모양이에요.
+> in: 85
+s = int(input())
+if 90 <= s <= 100:
+    print("A")
+elif 80 <= s < 90:
+    print("B")
+else:
+    print("C")
+> try: 입력을 95, 70으로 바꿔 보세요.
+## ex 함수와 while
+> say: 함수는 **부르기 전에** 위쪽에 만들어 둬요. `main`은 필요 없어요.
+def count_down(n):
+    while n > 0:
+        print(n)
+        n -= 1
+    print("출발!")
+
+count_down(3)
+> try: 5부터 세도록 바꿔 보세요.
+## trap
+콜론 빼먹기 :: `if`, `elif`, `else`, `for`, `while`, `def` 줄은 모두 `:`로 끝나요.
+range의 끝 수 :: 1부터 10까지는 `range(1, 11)`이에요. 끝 수는 들어가지 않아요.
+빈 묶음 :: C++의 `{ }`처럼 비워 두면 오류예요. 할 일이 없으면 `pass`라고 써요.
+switch가 없어요 :: C++의 `switch` 대신 `if ~ elif`로 써요. (새 파이썬에는 비슷한 `match`도 있어요.)
+## q 두 배
+> ask: 정수 하나를 입력받아 두 배를 출력하세요.
+> in: 7 || 0 || -12
+> hint: `int(input())`으로 받아요.
+n = int(input())
+print(n * 2)
+## q 짝수와 홀수
+> ask: 정수를 입력받아 짝수면 `짝수`, 아니면 `홀수`를 출력하세요.
+> in: 8 || 3 || 0
+> hint: 2로 나눈 나머지 `n % 2`를 봐요.
+n = int(input())
+if n % 2 == 0:
+    print("짝수")
+else:
+    print("홀수")
+## q C++ 코드 바꾸기
+> ask: 아래 C++ 코드를 파이썬으로 바꾸세요.\n`for (int i = 2; i <= 10; i += 2) cout << i << endl;`
+> hint: `range(시작, 끝, 몇씩)`이에요. 끝 수는 들어가지 않아요.
+for i in range(2, 11, 2):
+    print(i)
+## q 셋 중 가장 큰 수
+> ask: 정수 3개를 한 줄에 하나씩 입력받아 가장 큰 수를 출력하세요. `if`로 풀어 보세요.
+> in: 3\n9\n5 || 10\n2\n7 || -1\n-5\n-3
+> hint: 첫 번째 수를 가장 크다고 해 두고, 더 큰 수가 나오면 바꿔요.
+a = int(input())
+b = int(input())
+c = int(input())
+big = a
+if b > big:
+    big = b
+if c > big:
+    big = c
+print(big)
+## q 놀이기구
+> ask: 키를 입력받아 120 이상 190 이하이면 `탈 수 있어요`, 아니면 `탈 수 없어요`를 출력하세요.
+> in: 130 || 119 || 190 || 191
+> hint: `120 <= h <= 190`처럼 이어서 쓸 수 있어요.
+h = int(input())
+if 120 <= h <= 190:
+    print("탈 수 있어요")
+else:
+    print("탈 수 없어요")
+## q 1부터 n까지의 합
+> ask: n을 입력받아 1부터 n까지 더한 값을 출력하세요.
+> in: 10 || 1 || 100
+> hint: `range(1, n + 1)`이에요.
+n = int(input())
+total = 0
+for i in range(1, n + 1):
+    total += i
+print(total)
+## q 거꾸로 세기
+> ask: n을 입력받아 n부터 1까지 한 줄에 하나씩 출력하고, 마지막에 `발사!`를 출력하세요.
+> in: 3 || 1 || 5
+> hint: `range(n, 0, -1)`은 n부터 1까지 거꾸로 가요.
+n = int(input())
+for i in range(n, 0, -1):
+    print(i)
+print("발사!")
+## q 큰 수 함수
+> ask: 두 수 중 큰 수를 돌려주는 함수 `bigger`를 완성하세요.
+> use: return
+> in: 3\n8 || 9\n2 || 4\n4
+> hint: 함수 안에서 `if`로 비교하고 `return`으로 돌려줘요.
+def bigger(a, b):
+    # 여기를 완성하세요
+
+
+x = int(input())
+y = int(input())
+print(bigger(x, y))
+===
+def bigger(a, b):
+    if a > b:
+        return a
+    return b
+
+x = int(input())
+y = int(input())
+print(bigger(x, y))
+## m 번역기가 되어라!
+> ask: 게임 회사의 C++ 코드를 파이썬으로 옮겨 주세요.\n적의 체력 hp와 한 번의 공격력 power를 입력받아요. 공격할 때마다 **남은 체력**을 한 줄에 하나씩 출력하고, 0보다 작아지면 0으로 출력해요. 체력이 0이 되면 `승리!`를 출력하고 끝나요.
+> in: 10\n4 || 6\n3 || 5\n9
+> hint: `while hp > 0:` 안에서 `hp -= power`를 하고, 0보다 작으면 0으로 바꿔요.
+hp = int(input())
+power = int(input())
+while hp > 0:
+    hp -= power
+    if hp < 0:
+        hp = 0
+    print(hp)
+print("승리!")

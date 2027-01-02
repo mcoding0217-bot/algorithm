@@ -1,0 +1,145 @@
+TITLE: 숫자와 변수가 달라요
+NAME: 숫자와 변수
+ABOUT: 나눗셈, 거듭제곱, 아주 큰 수를 배워요.
+LEAD: 파이썬 변수는 <b>자료형을 적지 않아요.</b> 나눗셈도 C++와 달라요.
+## card
+a = 3 :: 변수를 만들면서 바로 값을 넣어요. 자료형은 파이썬이 알아서 정해요. :: a = 3 ⏎ a = "세 개" ⏎ print(a)
+type(a) :: 지금 들어 있는 값의 자료형을 알려 줘요. :: print(type(3)) ⏎ print(type(3.5)) ⏎ print(type("3"))
+a / b :: 나눗셈. 결과는 **언제나 소수**예요. :: print(7 / 2) ⏎ print(6 / 2)
+a // b :: 몫. 소수점 아래를 버리고 **아래쪽 정수**로 가요. :: print(7 // 2) ⏎ print(-7 // 2)
+a ** b :: a를 b번 곱해요. :: print(2 ** 10)
+a, b = b, a :: 두 변수의 값을 한 번에 바꿔요. :: a, b = 1, 2 ⏎ a, b = b, a ⏎ print(a, b)
+divmod(a, b) :: 몫과 나머지를 한 번에 구해요. :: q, r = divmod(17, 5) ⏎ print(q, r)
+round(x, 자리) :: 그 자리까지 어림해요. :: print(round(3.14159, 2))
+## cmp 두 값 바꾸기
+int a = 3, b = 5;
+int temp = a;
+a = b;
+b = temp;
+cout << a << " " << b << endl;
+===
+a, b = 3, 5
+a, b = b, a
+print(a, b)
+===
+오른쪽을 **먼저 모두 계산한 뒤** 왼쪽에 넣어요. 그래서 `temp`가 필요 없어요.
+## cmp 나눗셈
+cout << 7 / 2 << endl;
+cout << 7 / 2.0 << endl;
+cout << 7 % 2 << endl;
+===
+print(7 // 2)
+print(7 / 2)
+print(7 % 2)
+===
+C++의 `/`는 정수끼리면 몫이에요. 파이썬은 기호가 **둘로 나뉘어** 있어요.
+## ex 끝이 없는 큰 수
+> say: `int`, `long long`은 너무 큰 수를 담지 못해요. 파이썬 정수는 **자릿수 제한이 없어요.**
+print(2 ** 100)
+print(99999999999 * 99999999999)
+> try: `2 ** 1000`은 얼마나 길까요?
+## ex 자료형 바꾸기
+> say: `int()`는 소수점 아래를 버려요. `round()`는 어림해요.
+print(int(3.9))
+print(round(3.9))
+print(float(5))
+print(str(5) + "번")
+print(int("20") + 1)
+> try: 넷째 줄에서 `str`을 빼면 어떤 오류가 날까요?
+## ex 여러 변수에 한 번에
+> say: `divmod`처럼 값을 두 개 주는 것은 변수 두 개로 받아요.
+x = y = 0
+a, b, c = 10, 20, 30
+minute, second = divmod(200, 60)
+print(x, y)
+print(a + b + c)
+print(minute, second)
+> try: 200초를 3700초로 바꿔 보세요.
+## trap
+/의 결과는 소수 :: `6 / 2`는 3이 아니라 `3.0`이에요. 개수나 번호로 쓸 때는 `//`를 써요.
+음수의 몫 :: C++에서 `-7 / 2`는 -3이지만, 파이썬 `-7 // 2`는 **-4**예요. 나머지 `-7 % 2`도 1이에요.
+소수의 작은 오차 :: `0.1 + 0.2`는 정확히 0.3이 아니에요. 같은지 볼 때는 `round`로 어림해서 비교해요.
+딱 가운데의 round :: `round(2.5)`는 3이 아니라 **2**예요. 가운데일 때는 짝수 쪽으로 가요.
+## q 몫과 나머지
+> ask: 정수 두 개를 입력받아 첫 줄에 몫, 둘째 줄에 나머지를 출력하세요.
+> in: 17\n5 || 20\n4 || 3\n7
+> hint: 몫은 `//`, 나머지는 `%`예요.
+a = int(input())
+b = int(input())
+print(a // b)
+print(a % b)
+## q 거듭제곱
+> ask: a와 b를 입력받아 a를 b번 곱한 값을 출력하세요.
+> use: **
+> in: 2\n10 || 7\n30 || 5\n0
+> hint: `a ** b`예요. 아주 큰 수도 괜찮아요.
+a = int(input())
+b = int(input())
+print(a ** b)
+## q 한 줄로 바꾸기
+> ask: `a, b = b, a`를 써서 두 수를 바꾼 뒤 a와 b를 차례로 출력하세요.
+> use: a, b = b, a
+> in: 3\n8 || 100\n-1
+> hint: 바꾼 다음 `print(a, b)`예요.
+a = int(input())
+b = int(input())
+# 여기에서 바꾸세요
+
+print(a, b)
+===
+a = int(input())
+b = int(input())
+a, b = b, a
+print(a, b)
+## q 사탕 나누기
+> ask: 사탕 수와 친구 수를 입력받아, 한 명이 받는 개수와 남는 개수를 한 줄에 출력하세요. `divmod`를 써 보세요.
+> use: divmod
+> in: 23\n4 || 10\n5 || 3\n8
+> hint: `q, r = divmod(a, b)`처럼 변수 두 개로 받아요.
+a = int(input())
+b = int(input())
+q, r = divmod(a, b)
+print(q, r)
+## q 평균
+> ask: 세 과목 점수를 입력받아 평균을 소수 첫째 자리까지 어림해서 출력하세요.
+> in: 90\n80\n85 || 70\n71\n71 || 100\n100\n100
+> hint: `round(값, 1)`이에요.
+a = int(input())
+b = int(input())
+c = int(input())
+print(round((a + b + c) / 3, 1))
+## q 시계 만들기
+> ask: 초를 입력받아 시, 분, 초를 한 줄에 출력하세요.
+> in: 3725 || 59 || 7200
+> hint: 3600으로 나눈 몫이 시예요. 나머지를 다시 60으로 나눠요.
+t = int(input())
+h, t = divmod(t, 3600)
+m, s = divmod(t, 60)
+print(h, m, s)
+## q 마지막 자리
+> ask: 2를 n번 곱한 수의 **마지막 자리 숫자**를 출력하세요.
+> in: 10 || 1 || 300
+> hint: 큰 수도 그대로 계산되니 `2 ** n`을 10으로 나눈 나머지를 구해요.
+n = int(input())
+print(2 ** n % 10)
+## q 버스 몇 대
+> ask: 학생 수와 버스 한 대의 자리 수를 입력받아, 모두 타려면 버스가 몇 대 필요한지 출력하세요.
+> in: 45\n20 || 40\n20 || 1\n30
+> hint: 몫을 구하고, 나머지가 있으면 1대를 더해요.
+n = int(input())
+seat = int(input())
+bus = n // seat
+if n % seat > 0:
+    bus += 1
+print(bus)
+## m 종이접기로 달까지
+> ask: 종이 한 장의 두께는 0.1mm예요. 반으로 접을 때마다 두께가 2배가 돼요. 목표 높이를 **mm**로 입력받아, 몇 번 접으면 목표 이상이 되는지 출력하세요.
+> in: 100 || 384400000000 || 0
+> hint: 소수의 오차를 피하려면 두께를 1로 시작하고 목표에 10을 곱해서 비교해요.
+goal = int(input()) * 10
+thick = 1
+count = 0
+while thick < goal:
+    thick *= 2
+    count += 1
+print(count)

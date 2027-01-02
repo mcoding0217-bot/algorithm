@@ -1,0 +1,201 @@
+f 이름 없는 한 줄 함수를 만드세요.
+f = ____ x: x * 2
+print(f(5))
+> ans: lambda
+> why: lambda 받을 값: 돌려줄 값이에요.
+---
+o
+f = lambda a, b: a * b
+print(f(3, 4))
+> why: 두 값을 받아 곱한 값을 돌려줘요.
+---
+f 글자 길이를 보고 줄 세우세요.
+print(sorted(["ccc", "a", "bb"], ____=len))
+> ans: key
+> why: key는 무엇을 보고 비교할지 정해요.
+---
+o
+a = [("A", 80), ("B", 70)]
+print(sorted(a, key=lambda x: x[1])[0][0])
+> why: 1번 자리인 점수가 작은 B가 앞이에요.
+---
+o
+print(sorted([3, 8, 5], key=lambda x: -x))
+> why: 빼기를 붙이면 큰 것부터예요.
+---
+o
+print(sorted([-5, 3, -1], key=abs))
+> why: 0에서 가까운 차례예요. 값 자체는 바뀌지 않아요.
+---
+c 점수가 큰 것부터, 같으면 이름 차례로 줄 세우는 기준은?
+a = [("민아", 80), ("준호", 80)]
+> opt: lambda x: (x[1], x[0]) ;; lambda x: (-x[1], x[0]) ;; lambda x: (-x[0], x[1])
+> ans: 2
+> why: 점수 x[1]에 빼기를 붙이고, 그다음에 이름 x[0]을 봐요.
+---
+o
+print(max(["fig", "banana", "kiwi"], key=len))
+> why: 가장 긴 낱말을 찾아요.
+---
+o
+print(list(map(lambda x: x + 1, [1, 2, 3])))
+> why: 모두에게 1을 더해요.
+---
+f 2보다 큰 것만 남기세요.
+print(list(____(lambda x: x > 2, [1, 2, 3, 4])))
+> ans: filter
+> why: filter는 참인 것만 남겨요.
+---
+e 틀린 줄을 찾으세요.
+a = ["ccc", "a"]
+b = sorted(a, key=len())
+print(b)
+> ans: 2 ;; b = sorted(a, key=len)
+> why: 함수를 실행하지 않고 이름만 넘겨요.
+---
+o
+d = {"A": 5, "B": 7}
+print(max(d, key=lambda k: d[k]))
+> why: 값이 가장 큰 키를 찾아요.
+---
+o
+a = sorted(["bb", "a", "aa"], key=lambda w: (len(w), w))
+print(a)
+> why: 짧은 것부터, 길이가 같으면 사전 차례예요.
+---
+e 틀린 줄을 찾으세요. 글자를 거꾸로 줄 세워야 해요.
+a = ["A", "C", "B"]
+a.sort(key=lambda x: -x)
+print(a)
+> ans: 2 ;; a.sort(reverse=True)
+> why: 글자에는 빼기를 붙일 수 없어요.
+---
+c [x * 2 for x in a]와 같은 것은?
+a = [1, 2, 3]
+> opt: list(filter(lambda x: x * 2, a)) ;; sorted(a, key=lambda x: x * 2) ;; list(map(lambda x: x * 2, a))
+> ans: 3
+> why: map은 모두에게 같은 일을 해 줘요.
+---
+f 오류가 날 수 있는 줄을 감싸세요.
+____:
+    print(1 // 0)
+except ZeroDivisionError:
+    print("0은 안 돼요")
+> ans: try
+> why: try 안에서 오류가 나면 except로 가요.
+---
+f 오류를 잡으세요.
+try:
+    n = int("셋")
+____ ValueError:
+    print("숫자가 아니에요")
+> ans: except
+> why: except 뒤에 잡을 오류의 이름을 써요.
+---
+o
+try:
+    print("A")
+    print(1 // 0)
+    print("B")
+except ZeroDivisionError:
+    print("C")
+> why: 오류가 난 줄 다음의 B는 하지 않고 바로 except로 가요.
+---
+o
+try:
+    n = int("7")
+except ValueError:
+    print("잘못")
+else:
+    print(n)
+> why: 오류가 없었으니 else를 해요.
+---
+o
+try:
+    print(1 // 0)
+except ZeroDivisionError:
+    print("오류")
+finally:
+    print("끝")
+> why: finally는 언제나 마지막에 해요.
+---
+c int("3.5")를 하면 나는 오류는?
+int("3.5")
+> opt: ValueError ;; TypeError ;; IndexError
+> ans: 1
+> why: 종류는 글자가 맞지만 값의 모양이 정수가 아니에요.
+---
+c [1, 2, 3][5]를 하면 나는 오류는?
+[1, 2, 3][5]
+> opt: KeyError ;; IndexError ;; NameError
+> ans: 2
+> why: 없는 자리를 꺼내면 IndexError예요.
+---
+c "3" + 5를 하면 나는 오류는?
+"3" + 5
+> opt: ValueError ;; NameError ;; TypeError
+> ans: 3
+> why: 글자와 숫자는 종류가 달라서 더할 수 없어요.
+---
+f 오류를 직접 일으키세요.
+def f(n):
+    if n < 0:
+        ____ ValueError("음수예요")
+try:
+    f(-1)
+except ValueError as e:
+    print(e)
+> ans: raise
+> why: raise로 낸 오류의 말이 e에 담겨요.
+---
+o
+t = 0
+for x in ["1", "a", "3"]:
+    try:
+        t += int(x)
+    except ValueError:
+        t += 100
+print(t)
+> why: a만 숫자가 아니라서 100을 더해요. 1 + 100 + 3이에요.
+---
+f 오류가 나도 아무 일 없이 넘어가세요.
+try:
+    int("x")
+except ValueError:
+    ____
+print("계속")
+> ans: pass
+> why: 빈 묶음은 쓸 수 없어서 pass를 써요.
+---
+e 틀린 줄을 찾으세요. 없는 키를 잡아야 해요.
+d = {"a": 1}
+try:
+    print(d["z"])
+except IndexError:
+    print("없어요")
+> ans: 4 ;; except KeyError:
+> why: 딕셔너리의 없는 키는 KeyError예요.
+---
+c 입력이 끝났는데 input()을 또 하면 나는 오류는?
+input()
+> opt: EOFError ;; ValueError ;; FileNotFoundError
+> ans: 1
+> why: 입력이 끝날 때까지 읽을 때 이 오류를 잡아요.
+---
+o
+def f(s):
+    try:
+        return int(s)
+    except ValueError:
+        return -1
+print(f("5"), f("다섯"))
+> why: 바꿀 수 없으면 -1을 돌려줘요.
+---
+c except: 만 쓰는 것이 좋지 않은 까닭은?
+try:
+    n = int(input())
+except:
+    print("오류")
+> opt: 느려서 ;; 문법에 맞지 않아서 ;; 내가 낸 실수까지 숨겨져서
+> ans: 3
+> why: 잡을 오류의 이름을 꼭 써요.

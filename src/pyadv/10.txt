@@ -1,0 +1,241 @@
+TITLE: 파이썬 함수만의 기능
+NAME: 함수의 특별한 기능
+ABOUT: 여러 값 돌려주기, 기본값, 이름으로 넘기기를 배워요.
+LEAD: 함수가 무엇인지는 이미 알아요. 오늘은 <b>C++에 없던 편한 기능</b>만 배워요.
+## card
+return a, b :: 값을 **여러 개** 돌려줘요. 튜플로 묶여서 나와요. :: def both(a): ⏎     return min(a), max(a) ⏎ lo, hi = both([3, 8, 5]) ⏎ print(lo, hi)
+def f(a, b=10): :: b를 안 주면 **기본값** 10을 써요. :: def f(a, b=10): ⏎     return a + b ⏎ print(f(1), f(1, 2))
+f(b=3, a=1) :: **이름을 적어** 넘기면 차례가 달라도 돼요. :: def f(a, b): ⏎     return a - b ⏎ print(f(b=3, a=1))
+def f(*args): :: 값을 **몇 개든** 받아 튜플로 묶어요. :: def total(*args): ⏎     return sum(args) ⏎ print(total(1, 2), total(1, 2, 3))
+f(*a) :: 리스트를 풀어서 하나씩 넘겨요. :: def add(a, b): ⏎     return a + b ⏎ print(add(*[3, 4]))
+global x :: 함수 안에서 **바깥 변수**를 바꿀 때 먼저 적어요. :: x = 1 ⏎ def up(): ⏎     global x ⏎     x += 1 ⏎ up() ⏎ print(x)
+return이 없으면 None :: 돌려줄 값이 없다는 뜻이에요. :: def hi(): ⏎     print("안녕") ⏎ print(hi())
+## cmp 값 두 개 돌려주기
+int lo, hi;            // 전역 변수
+void both(int a, int b) {
+    if (a < b) { lo = a; hi = b; }
+    else { lo = b; hi = a; }
+}
+// main 안에서
+both(8, 3);
+cout << lo << " " << hi << endl;
+===
+def both(a, b):
+    if a < b:
+        return a, b
+    return b, a
+
+lo, hi = both(8, 3)
+print(lo, hi)
+===
+C++ 함수는 값을 하나만 돌려줘서 전역 변수를 쓰기도 했어요. 파이썬은 쉼표로 **나란히 돌려줘요.**
+## ex 기본값과 이름
+> say: `print`의 `sep`과 `end`도 바로 이 기능이에요. 기본값이 정해져 있어서 평소에는 안 적어도 돼요.
+def order(menu, count=1, spicy=False):
+    text = f"{menu} {count}개"
+    if spicy:
+        text += " (맵게)"
+    return text
+
+print(order("김밥"))
+print(order("떡볶이", 2))
+print(order("라면", spicy=True))
+> try: 기본 개수를 2로 바꿔 보세요.
+## ex 리스트를 넘기면
+> say: 숫자를 넘기면 바깥이 그대로지만, **리스트는 같은 상자**를 넘겨서 함수 안에서 바꾸면 바깥도 바뀌어요.
+def change(n, a):
+    n = 100
+    a.append(100)
+
+num = 1
+box = [1]
+change(num, box)
+print(num)
+print(box)
+> try: 바뀌지 않게 하려면 `change(num, box.copy())`로 불러 보세요.
+## ex 함수도 값이에요
+> say: 함수 이름을 변수에 담거나 다른 함수에 넘길 수 있어요. 괄호를 붙이면 그때 실행돼요.
+def plus(a, b):
+    return a + b
+
+def times(a, b):
+    return a * b
+
+def calc(f, a, b):
+    return f(a, b)
+
+print(calc(plus, 3, 4))
+print(calc(times, 3, 4))
+> try: 빼기 함수 `minus`를 만들어 넘겨 보세요.
+## trap
+기본값의 자리 :: 기본값이 있는 것은 **뒤쪽**에 모아요. `def f(a=1, b):`는 오류예요.
+기본값에 빈 리스트 :: `def f(a=[])`의 리스트는 부를 때마다 새로 생기지 않고 **계속 쌓여요.** 기본값을 `None`으로 두고 안에서 만들어요.
+print와 return :: 화면에 보여 주는 것과 돌려주는 것은 달라요. 계산에 다시 쓸 값은 `return`해요.
+함수 안에서 만든 변수 :: 함수 안의 변수는 밖에서 쓸 수 없어요. C++와 같아요.
+## q 몫과 나머지 함수
+> ask: 몫과 나머지를 **함께** 돌려주는 함수 `div`를 완성하세요.
+> use: return
+> in: 17 5 || 20 4
+> hint: `return a // b, a % b`예요.
+def div(a, b):
+    # 여기를 완성하세요
+
+
+a, b = map(int, input().split())
+q, r = div(a, b)
+print(q, r)
+===
+def div(a, b):
+    return a // b, a % b
+
+a, b = map(int, input().split())
+q, r = div(a, b)
+print(q, r)
+## q 기본 할인
+> ask: 함수 `sale(price, rate=10)`을 만드세요. 값에서 rate퍼센트를 깎은 값을 **정수로** 돌려줘요.
+> use: rate=10
+> in: 1000 || 5500
+> hint: 깎는 돈은 `price * rate // 100`이에요.
+# 여기에 sale을 만드세요
+
+
+p = int(input())
+print(sale(p))
+print(sale(p, 50))
+print(sale(rate=0, price=p))
+===
+def sale(price, rate=10):
+    return price - price * rate // 100
+
+p = int(input())
+print(sale(p))
+print(sale(p, 50))
+print(sale(rate=0, price=p))
+## q 몇 개든 평균
+> ask: 값을 몇 개든 받아 평균을 돌려주는 함수 `avg`를 만드세요. 값이 없으면 0을 돌려줘요.
+> use: def avg(*
+> hint: `*args`는 튜플이에요. `len(args) == 0`을 먼저 확인해요.
+# 여기에 avg를 만드세요
+
+
+print(avg(1, 2, 3, 4))
+print(avg(10))
+print(avg())
+===
+def avg(*args):
+    if len(args) == 0:
+        return 0
+    return sum(args) / len(args)
+
+print(avg(1, 2, 3, 4))
+print(avg(10))
+print(avg())
+## q 풀어서 넘기기
+> ask: 한 줄에 정수 3개를 입력받아 리스트 a에 담았어요. 함수를 부르는 줄을 **한 번만** 써서 상자의 부피를 출력하세요.
+> use: volume(*a)
+> in: 2 3 4 || 10 10 10
+> hint: 리스트 앞에 `*`를 붙이면 풀어서 넘겨요.
+def volume(x, y, z):
+    return x * y * z
+
+a = list(map(int, input().split()))
+===
+def volume(x, y, z):
+    return x * y * z
+
+a = list(map(int, input().split()))
+print(volume(*a))
+## q 소수 세기
+> ask: 소수이면 `True`, 아니면 `False`를 돌려주는 함수 `is_prime`을 만들고, n을 입력받아 1부터 n까지 소수가 몇 개인지 출력하세요.
+> use: def is_prime ;; True ;; False
+> in: 10 || 1 || 50
+> hint: 1은 소수가 아니에요. 나누어떨어지는 수를 만나면 바로 `return False`해요.
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True
+
+n = int(input())
+count = 0
+for i in range(1, n + 1):
+    if is_prime(i):
+        count += 1
+print(count)
+## q 점수 분석
+> ask: 점수 리스트를 받아 **합, 평균, 최고점**을 한꺼번에 돌려주는 함수 `report`를 만들고, 점수를 입력받아 세 값을 한 줄에 하나씩 출력하세요. 평균은 소수 첫째 자리까지예요.
+> use: def report
+> in: 90 80 70 || 55 60
+> hint: `return sum(a), sum(a) / len(a), max(a)`를 변수 세 개로 받아요.
+def report(a):
+    return sum(a), sum(a) / len(a), max(a)
+
+total, avg, top = report(list(map(int, input().split())))
+print(total)
+print(f"{avg:.1f}")
+print(top)
+## q 원본 지키기
+> ask: `add_end`는 리스트 뒤에 0을 붙인 **새 리스트**를 돌려줘야 해요. 그런데 지금은 원래 리스트까지 바뀌어요. 원래 리스트가 그대로이도록 함수를 고치세요.
+> hint: 함수 안에서 먼저 `b = a.copy()`를 만들어 거기에 붙여요.
+def add_end(a):
+    a.append(0)
+    return a
+
+box = [1, 2]
+print(add_end(box))
+print(box)
+===
+def add_end(a):
+    b = a.copy()
+    b.append(0)
+    return b
+
+box = [1, 2]
+print(add_end(box))
+print(box)
+## q 계산기
+> ask: 함수를 값으로 담은 딕셔너리로 계산기를 만들어요. `3 + 4`처럼 입력받아 결과를 출력하세요. 연산은 `+`, `-`, `*`이고, 다른 기호면 `모르는 기호`를 출력해요.
+> use: def
+> in: 3 + 4 || 10 - 3 || 6 * 7 || 8 / 2
+> hint: `{"+": plus, "-": minus, "*": times}`에서 꺼낸 함수에 괄호를 붙여 불러요.
+def plus(a, b):
+    return a + b
+
+def minus(a, b):
+    return a - b
+
+def times(a, b):
+    return a * b
+
+table = {"+": plus, "-": minus, "*": times}
+a, op, b = input().split()
+if op in table:
+    print(table[op](int(a), int(b)))
+else:
+    print("모르는 기호")
+## m 캐릭터 만들기 함수
+> ask: 게임 캐릭터를 딕셔너리로 만들어 돌려주는 함수 `make_hero(name, hp=100, *items)`를 만드세요. 키는 `name`, `hp`, `items`(리스트)예요.\n함수 `show(hero)`는 `이름 (체력) 물건,물건`을 출력하고, 물건이 없으면 물건 자리에 `없음`을 출력해요.
+> use: def make_hero(name, hp=100, *items) ;; def show
+> hint: `items`는 튜플로 들어와요. `list(items)`로 바꿔 담고, `",".join(...)`으로 이어요.
+# 여기에 make_hero와 show를 만드세요
+
+
+show(make_hero("별이"))
+show(make_hero("콩이", 50))
+show(make_hero("용사", 200, "검", "방패"))
+===
+def make_hero(name, hp=100, *items):
+    return {"name": name, "hp": hp, "items": list(items)}
+
+def show(hero):
+    if len(hero["items"]) == 0:
+        text = "없음"
+    else:
+        text = ",".join(hero["items"])
+    print(f"{hero['name']} ({hero['hp']}) {text}")
+
+show(make_hero("별이"))
+show(make_hero("콩이", 50))
+show(make_hero("용사", 200, "검", "방패"))

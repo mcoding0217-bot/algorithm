@@ -1,0 +1,141 @@
+TITLE: 문자열 다루기
+NAME: 문자열 다루기
+ABOUT: 자르고, 나누고, 잇고, 바꿔요.
+LEAD: 문자열은 <b>바꿀 수 없어요.</b> 대신 바꾼 <b>새 문자열</b>을 만들어 줘요.
+## card
+s[0]  s[1:4]  s[::-1] :: 리스트처럼 꺼내고 잘라요. :: s = "python" ⏎ print(s[0], s[1:4], s[::-1])
+s.split(",") :: 그 글자를 기준으로 나눠 **리스트**를 만들어요. :: print("a,b,c".split(","))
+"-".join(a) :: 리스트의 글자를 사이에 `-`를 넣어 **하나로 이어요.** :: print("-".join(["a", "b", "c"]))
+s.replace(a, b) :: a를 모두 b로 바꾼 새 문자열을 줘요. :: print("banana".replace("a", "o"))
+s.find(x) :: 처음 나오는 자리. 없으면 **-1**이에요. :: s = "banana" ⏎ print(s.find("n"), s.find("z"))
+s.count(x) :: 몇 번 나오는지 세요. :: print("banana".count("a"))
+s.strip() :: 양쪽 끝의 빈칸을 없애요. :: print("[" + "  hi  ".strip() + "]")
+s.upper()  s.lower() :: 대문자로, 소문자로 바꿔요. :: print("Hi".upper(), "Hi".lower())
+s.isdigit()  s.isalpha() :: 모두 숫자인지, 모두 글자인지 물어봐요. :: print("123".isdigit(), "12a".isdigit())
+## cmp 글자 바꾸기
+string s = "cat";
+s[0] = 'b';
+cout << s << endl;
+===
+s = "cat"
+s = "b" + s[1:]
+print(s)
+===
+파이썬에서 `s[0] = "b"`는 **오류**예요. 잘라 붙이거나 `replace`로 새로 만들어요.
+## cmp 거꾸로 뒤집기
+string s = "level", t = "";
+for (int i = s.size() - 1; i >= 0; i--)
+    t += s[i];
+if (s == t) cout << "같아요" << endl;
+===
+s = "level"
+if s == s[::-1]:
+    print("같아요")
+===
+반복문이 `[::-1]` 하나로 줄어요.
+## ex 나누고 다시 잇기
+> say: `split`과 `join`은 서로 **거꾸로** 하는 짝이에요. 잇는 글자를 앞에 써요.
+date = "2027-03-02"
+y, m, d = date.split("-")
+print(y, m, d)
+print("/".join([m, d, y]))
+print(" ".join("코딩"))
+> try: 날짜를 내 생일로 바꿔 보세요.
+## ex 숫자 리스트 잇기
+> say: `join`은 **글자만** 이을 수 있어요. 숫자는 `str`로 바꿔요.
+a = [1, 2, 3]
+print("+".join([str(x) for x in a]), "=", sum(a))
+print(", ".join(map(str, a)))
+> try: 1부터 10까지의 덧셈식으로 바꿔 보세요.
+## ex 글자와 번호
+> say: `ord`는 글자의 번호(아스키코드), `chr`는 그 번호의 글자예요. C++의 `(int)c`, `(char)n`과 같아요.
+print(ord("A"), chr(66))
+word = "cat"
+secret = ""
+for c in word:
+    secret += chr(ord(c) + 1)
+print(secret)
+> try: 다시 원래 글자로 돌려 보세요.
+## trap
+바꾼 것을 담지 않기 :: `s.replace("a", "b")`만 쓰면 s는 그대로예요. `s = s.replace("a", "b")`라고 써요.
+join의 차례 :: `a.join("-")`이 아니라 `"-".join(a)`예요.
+숫자를 join하기 :: 숫자가 섞이면 오류예요. `map(str, a)`로 바꿔요.
+split()과 split(" ") :: `split()`은 빈칸이 여러 개라도 잘 나눠요. `split(" ")`은 빈 글자가 생길 수 있어요.
+## q 아이디만
+> ask: 이메일 주소를 입력받아 `@` 앞의 아이디만 출력하세요.
+> in: mina@school.kr || star77@code.com
+> hint: `split("@")`한 것의 0번이에요.
+s = input()
+print(s.split("@")[0])
+## q 회문
+> ask: 단어를 입력받아 거꾸로 읽어도 같으면 `회문`, 아니면 `회문 아님`을 출력하세요.
+> in: level || python || 기러기
+> hint: `s == s[::-1]`이에요.
+s = input()
+if s == s[::-1]:
+    print("회문")
+else:
+    print("회문 아님")
+## q 쉼표로 잇기
+> ask: 단어 여러 개를 빈칸으로 띄워 입력받아 `, `로 이어 출력하세요.
+> use: join
+> in: 사과 배 감 || 하나
+> hint: `", ".join(리스트)`예요.
+print(", ".join(input().split()))
+## q 글자 세기
+> ask: 첫 줄에 문장, 둘째 줄에 글자를 입력받아 그 글자가 몇 번 나오는지 출력하세요. **대문자와 소문자를 같게** 봐요.
+> in: Apple and Avocado\na || Hello World\nL || sky\nz
+> hint: 둘 다 `lower()`로 바꾼 뒤 `count`해요.
+s = input().lower()
+c = input().lower()
+print(s.count(c))
+## q 전화번호 가리기
+> ask: `010-1234-5678` 모양의 번호를 입력받아 가운데를 `****`로 바꿔 출력하세요.
+> in: 010-1234-5678 || 010-9999-0000
+> hint: `split("-")`으로 나누고 1번을 바꾼 뒤 `join`해요.
+a = input().split("-")
+a[1] = "****"
+print("-".join(a))
+## q 숫자만 더하기
+> ask: 글자와 숫자가 섞인 문자열을 입력받아 **숫자들의 합**을 출력하세요. 한 글자씩 따로 더해요.
+> use: isdigit
+> in: a1b2c3 || 2027년 3월 || abc
+> hint: `c.isdigit()`이 참인 글자만 `int(c)`로 바꿔 더해요.
+total = 0
+for c in input():
+    if c.isdigit():
+        total += int(c)
+print(total)
+## q 첫 글자 모으기
+> ask: 영어 낱말 여러 개를 입력받아 첫 글자를 **대문자로** 모아 출력하세요. 예: `laugh out loud` → LOL
+> in: laugh out loud || as soon as possible || hello
+> hint: 낱말 w의 첫 글자는 `w[0].upper()`예요.
+s = ""
+for w in input().split():
+    s += w[0].upper()
+print(s)
+## q 두 번째 자리
+> ask: 단어와 글자를 한 줄에 하나씩 입력받아, 그 글자가 **처음 나오는 자리**를 출력하세요. 없으면 `없음`을 출력하세요.
+> use: find
+> in: banana\nn || banana\nz || apple\na
+> hint: `find`의 결과가 -1이면 없는 거예요.
+s = input()
+c = input()
+p = s.find(c)
+if p == -1:
+    print("없음")
+else:
+    print(p)
+## m 시저 암호 풀기
+> ask: 첫 줄에 영어 소문자와 빈칸으로 된 암호, 둘째 줄에 숫자 k를 입력받아요. 글자마다 알파벳을 **k칸 앞으로** 되돌려 원래 글을 출력하세요. a보다 앞이면 z로 돌아가고, 빈칸은 그대로 둬요.
+> in: khoor zruog\n3 || bcd\n1 || a b\n2
+> hint: `(ord(c) - ord("a") - k) % 26`이 새 번호예요. 파이썬의 `%`는 음수도 0~25로 만들어 줘요.
+s = input()
+k = int(input())
+result = ""
+for c in s:
+    if c == " ":
+        result += c
+    else:
+        result += chr((ord(c) - ord("a") - k) % 26 + ord("a"))
+print(result)

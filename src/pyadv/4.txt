@@ -1,0 +1,145 @@
+TITLE: 리스트 ① 배열과 다른 점
+NAME: 리스트
+ABOUT: 저절로 늘어나는 배열, 자르기와 음수 번호를 배워요.
+LEAD: 리스트는 <b>크기가 저절로 늘어나는 배열</b>이에요. 크기를 미리 정하지 않아도 돼요.
+## card
+a = [3, 8, 5] :: 리스트를 만들어요. 비우려면 `[]`예요. :: a = [3, 8, 5] ⏎ print(a) ⏎ print(len(a))
+a.append(x) :: **맨 뒤**에 넣어요. :: a = [3, 8] ⏎ a.append(5) ⏎ print(a)
+a.insert(i, x) :: i번 자리에 끼워 넣어요. 뒤는 한 칸씩 밀려요. :: a = [3, 8] ⏎ a.insert(1, 9) ⏎ print(a)
+a.pop()  a.pop(i) :: 맨 뒤(또는 i번)를 꺼내서 **돌려줘요.** :: a = [3, 8, 5] ⏎ x = a.pop() ⏎ print(x, a)
+a.remove(x) :: 값 x를 찾아 **처음 것 하나만** 지워요. :: a = [3, 8, 3] ⏎ a.remove(3) ⏎ print(a)
+a[-1] :: 뒤에서 첫 번째. `a[-2]`는 뒤에서 두 번째예요. :: a = [3, 8, 5] ⏎ print(a[-1], a[-2])
+a[1:4] :: 1번부터 **4번 바로 앞까지** 잘라서 새 리스트를 만들어요. :: a = [10, 20, 30, 40, 50] ⏎ print(a[1:4]) ⏎ print(a[:2], a[3:])
+x in a :: 안에 있는지 물어봐요. :: a = [3, 8, 5] ⏎ print(8 in a, 7 in a)
+## cmp 값 여러 개 받기
+int a[100], n;
+cin >> n;
+for (int i = 0; i < n; i++)
+    cin >> a[i];
+cout << a[n - 1] << endl;
+===
+n = int(input())
+a = list(map(int, input().split()))
+print(a[-1])
+===
+한 줄에 온 수를 통째로 리스트로 만들어요. 마지막 값은 `a[-1]`이면 돼요.
+## cmp 값 찾기
+int a[3] = {3, 8, 5};
+bool found = false;
+for (int i = 0; i < 3; i++)
+    if (a[i] == 8) found = true;
+if (found) cout << "있어요" << endl;
+===
+a = [3, 8, 5]
+if 8 in a:
+    print("있어요")
+===
+반복문으로 찾던 것을 `in` **한 단어**로 끝내요.
+## ex 잘라 보기
+> say: 세 번째 숫자는 **몇 칸씩** 갈지예요. -1이면 거꾸로 가요.
+a = [0, 10, 20, 30, 40, 50]
+print(a[2:5])
+print(a[::2])
+print(a[::-1])
+print(a[-3:])
+> try: 1, 3, 5번 자리만 나오게 `a[1::2]`를 써 보세요.
+## ex 넣고 빼기
+> say: 리스트를 그대로 `print`하면 대괄호까지 보여요. 리스트끼리 더하면 이어져요.
+team = ["민아", "준호"]
+team.append("보라")
+team.insert(0, "하늘")
+print(team)
+out = team.pop(1)
+print(out, "나감")
+print(team + ["별이"])
+print(team)
+> try: 마지막 두 줄의 결과가 왜 다를까요?
+## ex 여러 종류를 담기
+> say: 리스트에는 숫자와 글자를 섞어 담을 수 있어요. `index`는 자리, `count`는 개수를 알려 줘요.
+a = [5, "별", 2.5, 5]
+print(a.count(5))
+print(a.index("별"))
+b = [0] * 5
+b[2] = 7
+print(b)
+> try: `[0] * 5`를 `[1, 2] * 3`으로 바꿔 보세요.
+## trap
+없는 자리에 넣기 :: 빈 리스트에 `a[0] = 3`은 오류예요. 새로 넣을 때는 `append`를 써요.
+자르기의 끝 번호 :: `a[1:4]`는 1, 2, 3번 **3개**예요. 4번은 들어가지 않아요.
+pop과 remove :: `pop(3)`은 3번 **자리**, `remove(3)`은 값 3을 지워요.
+append의 결과를 받기 :: `a = a.append(5)`라고 쓰면 a가 사라져요(`None`). 그냥 `a.append(5)`라고 써요.
+## q 처음과 끝
+> ask: 한 줄에 정수 여러 개를 입력받아 첫 번째 수와 마지막 수를 한 줄에 출력하세요.
+> in: 3 8 5 9 || 7 || 1 2
+> hint: 마지막은 `a[-1]`이에요.
+a = list(map(int, input().split()))
+print(a[0], a[-1])
+## q 차례대로 모으기
+> ask: n을 입력받고, 다음 n줄의 수를 리스트에 담아 리스트를 그대로 출력하세요.
+> use: append
+> in: 3\n5\n1\n9 || 1\n4
+> hint: 빈 리스트 `[]`를 만들고 반복하며 `append`해요.
+n = int(input())
+a = []
+for i in range(n):
+    a.append(int(input()))
+print(a)
+## q 거꾸로
+> ask: 한 줄에 정수 여러 개를 입력받아 거꾸로 된 리스트를 출력하세요. 반복문 없이 해 보세요.
+> use: [::-1]
+> in: 1 2 3 4 || 9 || 5 5 7
+> hint: 자르기의 세 번째 자리에 -1을 써요.
+a = list(map(int, input().split()))
+print(a[::-1])
+## q 가운데만
+> ask: 수를 여러 개 입력받아 **맨 앞과 맨 뒤를 뺀** 리스트를 출력하세요.
+> in: 9 8 7 6 5 || 1 2 3 || 4 5
+> hint: 1번부터 뒤에서 첫 번째 앞까지, `a[1:-1]`이에요.
+a = list(map(int, input().split()))
+print(a[1:-1])
+## q 있나요?
+> ask: 첫 줄에 수 여러 개, 둘째 줄에 찾을 수를 입력받아 있으면 `몇 번 자리`인지 숫자로, 없으면 `없음`을 출력하세요. 자리는 0번부터예요.
+> in: 3 8 5\n8 || 3 8 5\n7 || 4 4 4\n4
+> hint: `in`으로 먼저 확인하고 `index`로 자리를 찾아요.
+a = list(map(int, input().split()))
+x = int(input())
+if x in a:
+    print(a.index(x))
+else:
+    print("없음")
+## q 대기 줄
+> ask: 이름 여러 명을 한 줄에 입력받아요. 맨 앞 사람을 꺼내 **맨 뒤로** 보낸 리스트를 출력하세요.
+> in: 가 나 다 라 || 하늘 별
+> hint: `pop(0)`으로 꺼낸 것을 `append`해요.
+a = input().split()
+first = a.pop(0)
+a.append(first)
+print(a)
+## q 짝수 번째만
+> ask: 수 여러 개를 입력받아 0번, 2번, 4번…… 자리의 수만 담은 리스트를 출력하세요.
+> in: 1 2 3 4 5 6 || 10 20 30 || 7
+> hint: `a[::2]`는 두 칸씩 가요.
+a = list(map(int, input().split()))
+print(a[::2])
+## q 모두 지우기
+> ask: 첫 줄에 수 여러 개, 둘째 줄에 지울 수를 입력받아, 그 수를 **모두** 지운 리스트를 출력하세요.
+> in: 3 1 3 2 3\n3 || 1 2\n9 || 5 5\n5
+> hint: `while x in a:`로 있는 동안 계속 `remove`해요.
+a = list(map(int, input().split()))
+x = int(input())
+while x in a:
+    a.remove(x)
+print(a)
+## m 카드 섞기 마술
+> ask: 카드 짝수 장을 한 줄에 입력받아요. 반으로 나눈 뒤, 앞 묶음과 뒤 묶음에서 **한 장씩 번갈아** 놓아 새 리스트를 만들어 출력하세요. 예: `1 2 3 4` → 1 3 2 4
+> in: 1 2 3 4 || A B C D E F || 7 8
+> hint: 가운데는 `len(a) // 2`예요. `a[:h]`와 `a[h:]`로 나누고 차례로 `append`해요.
+a = input().split()
+h = len(a) // 2
+left = a[:h]
+right = a[h:]
+result = []
+for i in range(h):
+    result.append(left[i])
+    result.append(right[i])
+print(result)

@@ -1,0 +1,405 @@
+TITLE: 클래스 ② 물려받기
+NAME: 클래스 2
+ABOUT: 상속으로 물려받고, 객체를 예쁘게 보여 줘요.
+LEAD: 이미 만든 틀을 <b>물려받아</b> 새 틀을 만들어요. 같은 코드를 두 번 쓰지 않아도 돼요.
+## card
+class Cat(Animal): :: Animal의 값과 할 일을 **모두 물려받아요.** :: class Animal: ⏎     def eat(self): ⏎         print("냠냠") ⏎ class Cat(Animal): ⏎     pass ⏎ Cat().eat()
+메서드 다시 만들기 :: 같은 이름으로 다시 쓰면 **새것**이 쓰여요. :: class Animal: ⏎     def sound(self): ⏎         print("...") ⏎ class Cat(Animal): ⏎     def sound(self): ⏎         print("야옹") ⏎ Cat().sound()
+super().__init__(값) :: **부모의 것**을 불러서 써요. :: class Animal: ⏎     def __init__(self, name): ⏎         self.name = name ⏎ class Cat(Animal): ⏎     def __init__(self, name, color): ⏎         super().__init__(name) ⏎         self.color = color ⏎ c = Cat("나비", "노랑") ⏎ print(c.name, c.color)
+def __str__(self): :: `print(객체)`를 했을 때 보여 줄 글자를 정해요. :: class Cat: ⏎     def __str__(self): ⏎         return "고양이예요" ⏎ print(Cat())
+def __eq__(self, other): :: `==`로 비교하는 방법을 정해요. :: class P: ⏎     def __init__(self, x): ⏎         self.x = x ⏎     def __eq__(self, other): ⏎         return self.x == other.x ⏎ print(P(3) == P(3))
+def __add__(self, other): :: `+`가 할 일을 정해요. :: class P: ⏎     def __init__(self, x): ⏎         self.x = x ⏎     def __add__(self, other): ⏎         return P(self.x + other.x) ⏎ print((P(3) + P(4)).x)
+isinstance(a, Animal) :: 그 틀(또는 물려받은 틀)로 만든 객체인지 물어봐요. :: class Animal: ⏎     pass ⏎ class Cat(Animal): ⏎     pass ⏎ print(isinstance(Cat(), Animal))
+## cmp 물려받기
+class Animal {
+public:
+    string name;
+    void eat() { cout << name << " 냠냠" << endl; }
+};
+class Cat : public Animal {
+public:
+    void meow() { cout << "야옹" << endl; }
+};
+===
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        print(self.name, "냠냠")
+
+class Cat(Animal):
+    def meow(self):
+        print("야옹")
+
+c = Cat("나비")
+c.eat()
+c.meow()
+===
+C++에도 클래스가 있어요. 아직 안 배웠어도 괜찮아요. **괄호 안에 부모 이름**을 쓰는 것만 기억해요.
+## ex 부모와 자식
+> say: `BossMonster`는 `Monster`의 모든 것을 물려받고, `hit`만 다르게 만들었어요.
+class Monster:
+    def __init__(self, name, hp):
+        self.name = name
+        self.hp = hp
+
+    def hit(self, n):
+        self.hp -= n
+        print(self.name, self.hp)
+
+class BossMonster(Monster):
+    def hit(self, n):
+        print("방패로 막았다!")
+        super().hit(n // 2)
+
+a = Monster("슬라임", 30)
+b = BossMonster("드래곤", 100)
+a.hit(20)
+b.hit(20)
+> try: 두 번에 한 번만 막는 보스를 만들어 보세요.
+## ex 같은 명령, 다른 행동
+> say: 종류가 달라도 **메서드 이름이 같으면** 한 반복문으로 다룰 수 있어요.
+class Circle:
+    def __init__(self, r):
+        self.r = r
+    def area(self):
+        return 3.14 * self.r * self.r
+
+class Square:
+    def __init__(self, a):
+        self.a = a
+    def area(self):
+        return self.a * self.a
+
+for s in [Circle(10), Square(5), Circle(1)]:
+    print(type(s).__name__, s.area())
+> try: 삼각형 `Triangle`을 만들어 리스트에 넣어 보세요.
+## ex print와 +
+> say: `__str__`은 글자를 **돌려줘야** 해요. `print`하면 안 돼요.
+class Money:
+    def __init__(self, won):
+        self.won = won
+
+    def __str__(self):
+        return f"{self.won:,}원"
+
+    def __add__(self, other):
+        return Money(self.won + other.won)
+
+a = Money(12000)
+b = Money(3500)
+print(a)
+print(a + b)
+> try: `__str__`을 지우면 무엇이 나올까요?
+## trap
+super().__init__ 빼먹기 :: 자식의 `__init__`을 새로 만들면 부모의 것은 **저절로 실행되지 않아요.** 꼭 불러 줘요.
+__str__에서 print하기 :: 글자를 `return`해야 해요. 안 그러면 `TypeError`가 나요.
+리스트째 print하기 :: `print([a, b])`는 `__str__`을 쓰지 않아요. 하나씩 꺼내 보여 줘요.
+아무 데나 물려받기 :: "고양이는 동물이다"처럼 **"~는 ~이다"가 맞을 때만** 물려받아요.
+## q 이름표
+> ask: 클래스 `Student`에 `__str__`을 만들어, `print`하면 `3번 민아`처럼 나오게 하세요.
+> use: __str__ ;; return
+> in: 3 민아 || 12 준호
+> hint: `return f"{self.no}번 {self.name}"`이에요.
+class Student:
+    def __init__(self, no, name):
+        self.no = no
+        self.name = name
+
+    # 여기에 __str__을 만드세요
+
+
+no, name = input().split()
+print(Student(no, name))
+===
+class Student:
+    def __init__(self, no, name):
+        self.no = no
+        self.name = name
+
+    def __str__(self):
+        return f"{self.no}번 {self.name}"
+
+no, name = input().split()
+print(Student(no, name))
+## q 강아지와 고양이
+> ask: `Animal`을 물려받은 `Dog`와 `Cat`을 만들어, `sound`가 각각 `콩이: 멍멍`, `나비: 야옹`처럼 나오게 하세요.
+> use: class Dog(Animal) ;; class Cat(Animal)
+> in: 콩이 나비 || 초코 별이
+> hint: 이름은 부모가 `self.name`에 담아 줘요. `sound`만 만들면 돼요.
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+# 여기에 Dog와 Cat을 만드세요
+
+
+a, b = input().split()
+for x in [Dog(a), Cat(b)]:
+    x.sound()
+===
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+class Dog(Animal):
+    def sound(self):
+        print(f"{self.name}: 멍멍")
+
+class Cat(Animal):
+    def sound(self):
+        print(f"{self.name}: 야옹")
+
+a, b = input().split()
+for x in [Dog(a), Cat(b)]:
+    x.sound()
+## q 마법사
+> ask: `Hero`를 물려받은 `Wizard`를 만드세요. 이름, 체력에 더해 **마나**를 받아요. `show`는 부모의 `show`를 먼저 하고, 다음 줄에 `마나 50`처럼 출력해요.
+> use: super()
+> in: 멀린 80 50 || 달이 10 999
+> hint: `super().__init__(name, hp)`와 `super().show()`를 써요.
+class Hero:
+    def __init__(self, name, hp):
+        self.name = name
+        self.hp = hp
+
+    def show(self):
+        print(f"{self.name} 체력 {self.hp}")
+
+# 여기에 Wizard를 만드세요
+
+
+name, hp, mp = input().split()
+Wizard(name, int(hp), int(mp)).show()
+===
+class Hero:
+    def __init__(self, name, hp):
+        self.name = name
+        self.hp = hp
+
+    def show(self):
+        print(f"{self.name} 체력 {self.hp}")
+
+class Wizard(Hero):
+    def __init__(self, name, hp, mp):
+        super().__init__(name, hp)
+        self.mp = mp
+
+    def show(self):
+        super().show()
+        print(f"마나 {self.mp}")
+
+name, hp, mp = input().split()
+Wizard(name, int(hp), int(mp)).show()
+## q 점 더하기
+> ask: 클래스 `Point`에 `+`와 `__str__`을 만드세요. 두 점을 더하면 x끼리, y끼리 더한 새 점이 되고, `(4, 6)`처럼 보여요.
+> use: __add__ ;; __str__
+> in: 1 2 3 4 || 0 0 -5 5
+> hint: `__add__`는 새 `Point`를 `return`해요.
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    # 여기에 __add__와 __str__을 만드세요
+
+
+a, b, c, d = map(int, input().split())
+print(Point(a, b) + Point(c, d))
+===
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        return Point(self.x + other.x, self.y + other.y)
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+a, b, c, d = map(int, input().split())
+print(Point(a, b) + Point(c, d))
+## q 같은 카드
+> ask: 클래스 `Card`에 `==`를 만드세요. **모양과 숫자가 모두 같으면** 같은 카드예요.
+> use: __eq__
+> in: 하트 7 하트 7 || 하트 7 별 7 || 별 3 별 4
+> hint: `return self.shape == other.shape and self.num == other.num`이에요.
+class Card:
+    def __init__(self, shape, num):
+        self.shape = shape
+        self.num = num
+
+    # 여기에 __eq__를 만드세요
+
+
+a, b, c, d = input().split()
+if Card(a, b) == Card(c, d):
+    print("같은 카드")
+else:
+    print("다른 카드")
+===
+class Card:
+    def __init__(self, shape, num):
+        self.shape = shape
+        self.num = num
+
+    def __eq__(self, other):
+        return self.shape == other.shape and self.num == other.num
+
+a, b, c, d = input().split()
+if Card(a, b) == Card(c, d):
+    print("같은 카드")
+else:
+    print("다른 카드")
+## q 도형의 넓이
+> ask: n을 입력받고 다음 n줄에 `원 반지름`, `네모 가로 세로`를 입력받아요. `Circle`과 `Box` 클래스에 `area`를 만들고, 리스트에 담아 **넓이의 합**을 소수 첫째 자리까지 출력하세요. 원주율은 3.14예요.
+> use: class Circle ;; class Box
+> in: 2\n원 10\n네모 3 4 || 1\n네모 5 5
+> hint: 줄을 `split`해서 0번 글자를 보고 어느 객체를 만들지 정해요.
+class Circle:
+    def __init__(self, r):
+        self.r = r
+
+    def area(self):
+        return 3.14 * self.r * self.r
+
+class Box:
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+
+shapes = []
+for i in range(int(input())):
+    s = input().split()
+    if s[0] == "원":
+        shapes.append(Circle(int(s[1])))
+    else:
+        shapes.append(Box(int(s[1]), int(s[2])))
+print(f"{sum([s.area() for s in shapes]):.1f}")
+## q 세뱃돈 통장
+> ask: `Bank`를 물려받은 `KidBank`를 만드세요. **한 번에 10000원까지만** 쓸 수 있어요. 넘게 쓰려 하면 `한 번에 10000원까지예요`를 출력하고, 아니면 부모의 `spend`를 그대로 불러요.
+> use: class KidBank(Bank) ;; super()
+> in: 3000 || 15000
+> hint: `spend`만 다시 만들고, 괜찮을 때 `super().spend(n)`을 불러요.
+class Bank:
+    def __init__(self, money):
+        self.money = money
+
+    def spend(self, n):
+        self.money -= n
+        print(f"{n}원 썼어요")
+
+# 여기에 KidBank를 만드세요
+
+
+b = KidBank(50000)
+b.spend(int(input()))
+print(b.money)
+===
+class Bank:
+    def __init__(self, money):
+        self.money = money
+
+    def spend(self, n):
+        self.money -= n
+        print(f"{n}원 썼어요")
+
+class KidBank(Bank):
+    def spend(self, n):
+        if n > 10000:
+            print("한 번에 10000원까지예요")
+        else:
+            super().spend(n)
+
+b = KidBank(50000)
+b.spend(int(input()))
+print(b.money)
+## q 반 전체를 객체로
+> ask: 클래스 `ClassRoom`을 만드세요. `add(이름, 점수)`로 학생을 넣고, `top()`은 점수가 가장 높은 학생의 이름을 돌려줘요(같으면 먼저 넣은 사람). `print`하면 `학생 3명, 평균 80.0`처럼 나와요.
+> use: class ClassRoom ;; __str__
+> in: 3\n민아 90\n준호 70\n보라 80 || 1\n별이 55
+> hint: 안에 리스트나 딕셔너리를 두고 학생을 담아요. `max(..., key=...)`가 편해요.
+# 여기에 ClassRoom을 만드세요
+
+
+c = ClassRoom()
+for i in range(int(input())):
+    name, score = input().split()
+    c.add(name, int(score))
+print(c)
+print(c.top())
+===
+class ClassRoom:
+    def __init__(self):
+        self.a = []
+
+    def add(self, name, score):
+        self.a.append((name, score))
+
+    def top(self):
+        return max(self.a, key=lambda x: x[1])[0]
+
+    def __str__(self):
+        avg = sum([s for n, s in self.a]) / len(self.a)
+        return f"학생 {len(self.a)}명, 평균 {avg:.1f}"
+
+c = ClassRoom()
+for i in range(int(input())):
+    name, score = input().split()
+    c.add(name, int(score))
+print(c)
+print(c.top())
+## m 자동 전투 게임
+> ask: `Unit`(이름, 체력, 힘)을 만들고, 물려받아 두 종류를 만들어요.\n`Warrior`는 맞을 때 피해가 3 줄어요(0보다 작아지지 않아요). `Archer`는 **세 번째 공격마다** 힘의 2배로 때려요.\n첫 줄에 전사의 이름, 체력, 힘, 둘째 줄에 궁수의 이름, 체력, 힘을 입력받아요. 전사부터 번갈아 공격하고, 공격할 때마다 맞은 쪽의 `이름 남은체력`을 출력해요(0보다 작으면 0). 한쪽이 0이 되면 `이름 승리!`를 출력하고 끝나요. 전사의 힘은 1 이상이에요.
+> use: (Unit) ;; super()
+> in: 철이 30 10\n빛나 25 12 || 용사 100 7\n활이 20 5
+> hint: `Unit`에 `power_now()`(이번 공격의 힘)와 `hit(n)`을 만들고, `Warrior`는 `hit`을, `Archer`는 `power_now`를 다시 만들어요.
+class Unit:
+    def __init__(self, name, hp, power):
+        self.name = name
+        self.hp = hp
+        self.power = power
+
+    def power_now(self):
+        return self.power
+
+    def hit(self, n):
+        self.hp = max(0, self.hp - n)
+        print(self.name, self.hp)
+
+    def attack(self, other):
+        other.hit(self.power_now())
+
+class Warrior(Unit):
+    def hit(self, n):
+        super().hit(max(0, n - 3))
+
+class Archer(Unit):
+    def __init__(self, name, hp, power):
+        super().__init__(name, hp, power)
+        self.count = 0
+
+    def power_now(self):
+        self.count += 1
+        if self.count % 3 == 0:
+            return self.power * 2
+        return self.power
+
+name, hp, power = input().split()
+a = Warrior(name, int(hp), int(power))
+name, hp, power = input().split()
+b = Archer(name, int(hp), int(power))
+while True:
+    a.attack(b)
+    if b.hp == 0:
+        print(a.name, "승리!")
+        break
+    b.attack(a)
+    if a.hp == 0:
+        print(b.name, "승리!")
+        break

@@ -1,0 +1,320 @@
+TITLE: 마지막 작품
+NAME: 마지막 작품
+ABOUT: 배운 것을 모두 모아 도서관 프로그램을 완성해요.
+LEAD: 큰 프로그램은 <b>작은 조각으로 나누어</b> 만들어요. 8단계로 도서관 프로그램을 완성하고, 내 작품도 만들어요.
+## card
+1. 무엇을 만들까? :: 할 일을 **명령 목록**으로 적어요. :: menu = ["추가", "대출", "반납", "목록"] ⏎ print(*menu, sep=" / ")
+2. 무엇을 저장할까? :: 값의 모양을 정해요. 이름표가 필요하면 딕셔너리, 값과 할 일이 함께면 클래스예요. :: books = {"어린왕자": None} ⏎ print(books)
+3. 한 조각씩 만들기 :: 조각마다 함수나 메서드 하나로 만들고 **바로 실행해 봐요.** :: def line(n): ⏎     return "-" * n ⏎ print(line(10))
+4. 일부러 망가뜨려 보기 :: 이상한 입력을 넣어 보고 `try`나 `if`로 막아요. :: try: ⏎     n = int("세 권") ⏎ except ValueError: ⏎     print("숫자로 써 주세요")
+## note 우리가 만들 도서관 프로그램
+<p>책을 넣고, 빌려주고, 돌려받고, 기록을 파일로 남겨요. 아래 문제 1번부터 8번까지가 <b>한 단계씩</b>이에요. 앞 단계에서 쓴 코드를 복사해서 이어 쓰면 편해요.</p>
+<ol style="margin-bottom:0"><li>책 한 권 <code>Book</code> 만들기</li><li>빌리기와 돌려주기</li><li>책장 <code>Library</code> 만들기</li><li>책 찾기</li><li>명령 알아듣기</li><li>이상한 입력 막기</li><li>파일에 저장하기</li><li>인기 순위 만들기</li></ol>
+## ex 완성하면 이런 모습이에요
+> say: 아직 코드를 다 이해하지 않아도 돼요. 먼저 실행해서 **무엇을 하는 프로그램인지** 봐요.
+> in: 추가 어린왕자\n추가 해리포터\n대출 어린왕자 민아\n대출 어린왕자 준호\n목록\n끝
+books = {}
+while True:
+    cmd = input().split()
+    if cmd[0] == "끝":
+        break
+    if cmd[0] == "추가":
+        books[cmd[1]] = None
+        print(f"[{cmd[1]}] 넣었어요")
+    elif cmd[0] == "대출":
+        if books[cmd[1]]:
+            print(f"{books[cmd[1]]} 님이 보고 있어요")
+        else:
+            books[cmd[1]] = cmd[2]
+            print(f"{cmd[2]} 님, 잘 읽어요!")
+    elif cmd[0] == "목록":
+        for title, who in books.items():
+            print(title, "-", who or "책장에 있음")
+> try: 이 코드에 없는 책을 대출하면 어떻게 될까요? | `반납` 명령을 넣어 보세요.
+## trap
+한꺼번에 다 만들기 :: 100줄을 쓰고 한 번에 실행하면 어디가 틀렸는지 찾기 어려워요. **10줄마다** 실행해요.
+뜻을 알 수 없는 이름 :: `a`, `b`, `c2`보다 `title`, `borrower`가 좋아요. 일주일 뒤의 내가 읽을 수 있어야 해요.
+같은 코드 복사하기 :: 같은 코드가 세 번 나오면 함수로 만들어요.
+## q 1단계: 책 한 권
+> ask: 클래스 `Book`을 만드세요. 제목(title)과 쪽수(pages)를 받고, 빌린 사람(who)은 `None`으로 시작해요. `print`하면 `어린왕자 (120쪽) 책장에 있음`처럼 나와요.
+> use: class Book ;; __str__
+> in: 어린왕자 120 || 사전 999
+> hint: 지난 시간의 `__str__`이에요. 글자를 `return`해요.
+# 여기에 Book을 만드세요
+
+
+title, pages = input().split()
+b = Book(title, int(pages))
+print(b)
+print(b.who)
+===
+class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+        self.who = None
+
+    def __str__(self):
+        return f"{self.title} ({self.pages}쪽) 책장에 있음"
+
+title, pages = input().split()
+b = Book(title, int(pages))
+print(b)
+print(b.who)
+## q 2단계: 빌리기와 돌려주기
+> ask: `Book`에 메서드 두 개를 만드세요. `lend(name)`은 책장에 있으면 빌려주고 `True`를, 이미 누가 빌렸으면 `False`를 돌려줘요. `back()`은 책장에 있는 것으로 바꿔요.
+> use: def lend ;; def back
+> in: 민아 준호 || 가 나
+> hint: `self.who is None`이면 책장에 있는 거예요.
+class Book:
+    def __init__(self, title):
+        self.title = title
+        self.who = None
+
+    # 여기에 lend와 back을 만드세요
+
+
+x, y = input().split()
+b = Book("어린왕자")
+print(b.lend(x), b.who)
+print(b.lend(y), b.who)
+b.back()
+print(b.lend(y), b.who)
+===
+class Book:
+    def __init__(self, title):
+        self.title = title
+        self.who = None
+
+    def lend(self, name):
+        if self.who is None:
+            self.who = name
+            return True
+        return False
+
+    def back(self):
+        self.who = None
+
+x, y = input().split()
+b = Book("어린왕자")
+print(b.lend(x), b.who)
+print(b.lend(y), b.who)
+b.back()
+print(b.lend(y), b.who)
+## q 3단계: 책장
+> ask: 클래스 `Library`를 만드세요. 책은 `{제목: Book}` 딕셔너리 `self.books`에 담아요. `add(title)`은 책을 넣고, `show()`는 제목을 **가나다 차례**로 `- 제목`처럼 출력해요. 같은 제목을 또 넣으면 `이미 있어요`를 출력하고 넣지 않아요.
+> use: class Library
+> in: 해리포터 동시집 해리포터 || 사전
+> hint: `if title in self.books:`로 먼저 확인해요.
+class Book:
+    def __init__(self, title):
+        self.title = title
+        self.who = None
+
+# 여기에 Library를 만드세요
+
+
+lib = Library()
+for t in input().split():
+    lib.add(t)
+lib.show()
+===
+class Book:
+    def __init__(self, title):
+        self.title = title
+        self.who = None
+
+class Library:
+    def __init__(self):
+        self.books = {}
+
+    def add(self, title):
+        if title in self.books:
+            print("이미 있어요")
+        else:
+            self.books[title] = Book(title)
+
+    def show(self):
+        for t in sorted(self.books):
+            print("-", t)
+
+lib = Library()
+for t in input().split():
+    lib.add(t)
+lib.show()
+## q 4단계: 책 찾기
+> ask: 함수 `search(titles, word)`를 만드세요. 제목에 word가 **들어 있는** 책만 가나다 차례의 리스트로 돌려줘요. 첫 줄에 제목들, 둘째 줄에 찾을 말을 입력받아 한 줄에 하나씩 출력하고, 없으면 `찾는 책이 없어요`를 출력하세요.
+> use: def search ;; in
+> in: 파이썬첫걸음 어린왕자 즐거운파이썬\n파이썬 || 사전 동시집\n만화
+> hint: `[t for t in titles if word in t]`를 줄 세워요.
+def search(titles, word):
+    return sorted([t for t in titles if word in t])
+
+found = search(input().split(), input())
+for t in found:
+    print(t)
+if len(found) == 0:
+    print("찾는 책이 없어요")
+## q 5단계: 명령 알아듣기
+> ask: 줄마다 명령이 들어와요. `추가 제목`, `대출 제목 이름`, `반납 제목`, `끝`이에요. 대출이 되면 `이름 대출`, 이미 빌려 간 책이면 `대출 중`, 반납하면 `제목 반납`을 출력하세요. `추가`는 아무것도 출력하지 않아요. 없는 책은 나오지 않아요.
+> in: 추가 사전\n대출 사전 민아\n대출 사전 준호\n반납 사전\n대출 사전 준호\n끝 || 추가 동시집\n끝
+> hint: `books[제목] = None`으로 넣고, 빌린 사람의 이름을 값으로 담으면 클래스 없이도 할 수 있어요.
+books = {}
+while True:
+    cmd = input().split()
+    if cmd[0] == "끝":
+        break
+    title = cmd[1]
+    if cmd[0] == "추가":
+        books[title] = None
+    elif cmd[0] == "대출":
+        if books[title] is None:
+            books[title] = cmd[2]
+            print(cmd[2], "대출")
+        else:
+            print("대출 중")
+    elif cmd[0] == "반납":
+        books[title] = None
+        print(title, "반납")
+## q 6단계: 이상한 입력 막기
+> ask: 5단계의 프로그램을 튼튼하게 만들어요. **없는 책**이면 `없는 책이에요`, 명령이 **모자라거나**(예: `대출 사전`) **모르는 명령**이면 `다시 써 주세요`를 출력하고 계속해요. 입력이 `끝` 없이 끝나도 오류 없이 마쳐요.
+> use: try: ;; except
+> in: 추가 사전\n대출 만화 민아\n대출 사전\n춤추기\n대출 사전 민아\n끝 || 반납 동시집\n추가
+> hint: 없는 키는 `KeyError`, 모자란 자리는 `IndexError`, 입력이 끝나면 `EOFError`예요. 모르는 명령은 두 번째 낱말을 꺼내기 전에 걸러요.
+books = {}
+while True:
+    try:
+        cmd = input().split()
+        if cmd[0] == "끝":
+            break
+        if cmd[0] == "추가":
+            books[cmd[1]] = None
+        elif cmd[0] == "대출":
+            title, name = cmd[1], cmd[2]
+            if books[title] is None:
+                books[title] = name
+                print(name, "대출")
+            else:
+                print("대출 중")
+        elif cmd[0] == "반납":
+            title = cmd[1]
+            books[title]
+            books[title] = None
+            print(title, "반납")
+        else:
+            print("다시 써 주세요")
+    except EOFError:
+        break
+    except KeyError:
+        print("없는 책이에요")
+    except IndexError:
+        print("다시 써 주세요")
+## q 7단계: 파일에 저장하기
+> ask: 책과 빌린 사람의 딕셔너리를 `library.txt`에 `제목,이름` 모양으로 한 줄씩 저장하는 `save(books)`와, 파일을 읽어 딕셔너리로 돌려주는 `load()`를 만드세요. 빌린 사람이 없으면 이름 자리를 비워요. 읽을 때 빈 이름은 다시 `None`이 돼요.
+> use: def save ;; def load ;; open(
+> hint: `line.strip().split(",")`으로 나누고, `if who == "":`이면 `None`을 담아요.
+# 여기에 save와 load를 만드세요
+
+
+books = {"어린왕자": "민아", "사전": None, "동시집": "준호"}
+save(books)
+print(load())
+print(load() == books)
+===
+def save(books):
+    with open("library.txt", "w", encoding="utf-8") as f:
+        for title, who in books.items():
+            if who is None:
+                who = ""
+            f.write(f"{title},{who}\n")
+
+def load():
+    books = {}
+    with open("library.txt", "r", encoding="utf-8") as f:
+        for line in f:
+            title, who = line.strip().split(",")
+            if who == "":
+                who = None
+            books[title] = who
+    return books
+
+books = {"어린왕자": "민아", "사전": None, "동시집": "준호"}
+save(books)
+print(load())
+print(load() == books)
+## q 8단계: 인기 순위
+> ask: 대출 기록이 `제목,이름` 모양으로 몇 줄인지 모르게 들어와요. 많이 빌려 간 책부터 `1위 어린왕자 3번`처럼 **3위까지** 출력하세요(횟수가 같으면 가나다 차례). 마지막 줄에는 책을 가장 많이 빌린 사람을 `독서왕: 민아`로 출력하세요. 독서왕은 한 명이에요.
+> use: lambda
+> in: 사전,민아\n어린왕자,민아\n어린왕자,준호\n동시집,보라\n어린왕자,보라\n만화,민아 || 사전,별이
+> hint: 제목과 이름을 따로 세요. `Counter`를 쓰고 `sorted(c.items(), key=...)[:3]`으로 셋만 꺼내요.
+from collections import Counter
+titles = Counter()
+people = Counter()
+while True:
+    try:
+        title, name = input().split(",")
+    except EOFError:
+        break
+    titles[title] += 1
+    people[name] += 1
+for i, (t, n) in enumerate(sorted(titles.items(), key=lambda x: (-x[1], x[0]))[:3], 1):
+    print(f"{i}위 {t} {n}번")
+print("독서왕:", people.most_common(1)[0][0])
+## m 도서관 프로그램 완성하기
+> ask: 조각을 모두 모아요. 명령은 `추가 제목`, `대출 제목 이름`, `반납 제목`, `목록`이고, 입력이 끝나면 마쳐요.\n클래스 `Library`로 만들고 규칙은 이래요. 추가: `[제목] 추가`, 이미 있으면 `이미 있어요`. 대출: `이름 대출`, 누가 빌려 갔으면 `대출 중`, **한 사람이 2권을 빌리고 있으면** `2권까지예요`(이것을 먼저 확인해요). 반납: `제목 반납`, 빌려 간 책이 아니면 `책장에 있어요`. 목록: 가나다 차례로 `제목 - 이름`(없으면 `제목 - 책장`). 없는 책은 `없는 책이에요`, 잘못된 명령은 `다시 써 주세요`.
+> use: class Library ;; try:
+> in: 추가 사전\n추가 만화\n추가 동시집\n대출 사전 민아\n대출 만화 민아\n대출 동시집 민아\n반납 사전\n대출 동시집 민아\n목록 || 추가 사전\n추가 사전\n반납 사전\n대출 별나라 준호\n대출 사전\n노래\n목록
+> hint: 빌린 권수는 `list(self.books.values()).count(name)`으로 셀 수 있어요. 명령을 나누는 곳은 `try`로 감싸 `KeyError`와 `IndexError`를 잡아요.
+class Library:
+    def __init__(self):
+        self.books = {}
+
+    def add(self, title):
+        if title in self.books:
+            return "이미 있어요"
+        self.books[title] = None
+        return f"[{title}] 추가"
+
+    def lend(self, title, name):
+        now = self.books[title]
+        if list(self.books.values()).count(name) >= 2:
+            return "2권까지예요"
+        if now is not None:
+            return "대출 중"
+        self.books[title] = name
+        return f"{name} 대출"
+
+    def back(self, title):
+        if self.books[title] is None:
+            return "책장에 있어요"
+        self.books[title] = None
+        return f"{title} 반납"
+
+    def show(self):
+        for title in sorted(self.books):
+            print(title, "-", self.books[title] or "책장")
+
+lib = Library()
+while True:
+    try:
+        cmd = input().split()
+        if cmd[0] == "추가":
+            print(lib.add(cmd[1]))
+        elif cmd[0] == "대출":
+            print(lib.lend(cmd[1], cmd[2]))
+        elif cmd[0] == "반납":
+            print(lib.back(cmd[1]))
+        elif cmd[0] == "목록":
+            lib.show()
+        else:
+            print("다시 써 주세요")
+    except EOFError:
+        break
+    except KeyError:
+        print("없는 책이에요")
+    except IndexError:
+        print("다시 써 주세요")
+## free 내 작품 만들기
+<p>도서관 프로그램을 완성했다면 이제 <b>내 것</b>을 만들 차례예요. 하나를 고르거나 직접 정해 보세요.</p>
+<ul><li><b>급식 추천기</b>: 메뉴와 별점을 저장하고, 안 먹은 지 오래된 메뉴를 추천해요.</li><li><b>용돈 기입장</b>: 쓴 돈을 파일에 저장하고, 어디에 많이 썼는지 순위를 보여 줘요.</li><li><b>단어 시험기</b>: 단어장을 파일에서 읽어 섞어서 문제를 내고, 틀린 것만 다시 물어봐요.</li><li><b>글자 모험 게임</b>: 방을 옮겨 다니며 괴물과 싸우고 물건을 모아요.</li></ul>
+<div class="box"><p><b>작품 점검표</b></p><ul style="margin:6px 0 0"><li>리스트나 딕셔너리에 값을 저장했나요?</li><li>함수나 클래스로 나누었나요?</li><li>이상한 입력을 넣어도 멈추지 않나요?</li><li>파일에 저장하고 다시 불러올 수 있나요?</li><li>친구가 설명 없이 쓸 수 있나요?</li></ul></div>

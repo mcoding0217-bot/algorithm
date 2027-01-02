@@ -11,7 +11,7 @@ esc = lambda s: html.escape(s, quote=False)
 rd = lambda f: (S / f).read_text(encoding="utf-8")
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
 # 모든 페이지 위쪽의 메뉴. up은 첫 화면까지의 길, on은 지금 있는 메뉴
-TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("adv1", AV.NAME[1]), ("adv2", AV.NAME[2]), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("itc", "청소년 IT경시대회"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("aice2class", "에이스 퓨처 2급 수업"), ("aice2", "에이스 퓨처 2급 모의고사"), ("sql", "SQL"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
+TOP = (("c", "C언어"), ("cpp", "C++언어"), ("python", "파이썬"), ("pyadv", "파이썬(고급)"), ("pgzero", "파이게임 제로"), ("javascript", "자바스크립트"), ("jsgame", "자바스크립트 게임"), ("data", "자료구조"), ("stl", "STL"), ("method", "알고리즘"), ("contest", "대회준비반"), ("adv1", AV.NAME[1]), ("adv2", AV.NAME[2]), ("math", "이산수학"), ("think", "컴퓨터 사고력"), ("koi", "정보올림피아드 1차"), ("koi2", "정보올림피아드 2차"), ("itc", "청소년 IT경시대회"), ("cospro3", "COS Pro 3급(C++)"), ("cospro", "COS Pro 2급(C++)"), ("cospro3py", "COS Pro 3급(파이썬)"), ("cospro2py", "COS Pro 2급(파이썬)"), ("aice2class", "에이스 퓨처 2급 수업"), ("aice2", "에이스 퓨처 2급 모의고사"), ("sql", "SQL"), ("ip", "정보처리기능사(필기)"), ("ipw", "정보처리기능사(실기)"), ("algo", "대회문제(KOI)"))
 # 확인문제의 번호를 메뉴 차례대로 붙인다. 주소의 번호(check10)는 만든 차례라서 이름의 번호와 다를 수 있다
 def nums(M):
     n = 0; out = []
@@ -107,7 +107,12 @@ KOIMENU = sum(((((f"koifirst{i}", f"{i}회 1교시"), (f"koicode{i}", f"{i}회 2
 ITCPART, ITCLV = {"algo": "알고리즘", "py": "Python", "c": "C언어"}, {"e": "초등부", "m": "중등부", "h": "고등부"}
 ITCMENU = tuple((f"itc{p}{v}{i}", f"{a} {b} {i}회") for p, a in ITCPART.items() for v, b in ITCLV.items() for i in (1, 2, 3))
 KOI2MENU = tuple((f"koisecond{i}", f"모의고사 {i}회") for i in range(1, 11))
-DSC = {"koi": (KOIMENU, "정보올림피아드 1차"), "koi2": (KOI2MENU, "정보올림피아드 2차"), "itc": (ITCMENU, "청소년 IT경시대회"), "sql": (SQLMENU, "SQL"), "ip": (IPMENU, "정보처리기능사(필기)"), "ipw": (IPWMENU, "정보처리기능사(실기)"), "stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "adv1": (AV.menu(1), AV.NAME[1]), "adv2": (AV.menu(2), AV.NAME[2]), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
+# 파이썬(고급): C++를 배운 학생의 18차시 수업. 내용은 src/pyadv/<차시>.txt, 확인문제는 src/pyadv/check/<번호>.txt → py src/pyadv/fill.py → src/checks/pyadv<번호>.txt
+_s = importlib.util.spec_from_file_location("pyadvload", S / "pyadv" / "load.py"); PA = importlib.util.module_from_spec(_s); _s.loader.exec_module(PA)
+PYADV = {n: PA.load(n) for n in range(1, PA.COUNT + 1)}
+PYADVCHECK = ((1, 2), (3, 4), (5, 6), (7, 8), (9, 10), (11, 12), (13, 14), (15,), (16, 17))      # 확인문제마다 묻는 차시
+PYADVMENU = sum(((((f"pyadv{n}", f"{n}. {L['NAME']}"),) + tuple((f"pyadvcheck{i}", f"확인문제 {i}") for i, c in enumerate(PYADVCHECK, 1) if c[-1] == n)) for n, L in PYADV.items()), ())
+DSC = {"pyadv": (PYADVMENU, "파이썬(고급)"), "koi": (KOIMENU, "정보올림피아드 1차"), "koi2": (KOI2MENU, "정보올림피아드 2차"), "itc": (ITCMENU, "청소년 IT경시대회"), "sql": (SQLMENU, "SQL"), "ip": (IPMENU, "정보처리기능사(필기)"), "ipw": (IPWMENU, "정보처리기능사(실기)"), "stl": (STLMENU, "STL"), "method": (METHODMENU, "알고리즘"), "contest": (CONTESTMENU, "대회준비반"), "adv1": (AV.menu(1), AV.NAME[1]), "adv2": (AV.menu(2), AV.NAME[2]), "math": (MATHMENU, "이산수학"), "think": (THINKMENU, "컴퓨터 사고력"), "cospro3": (COS3MENU, "COS Pro 3급(C++)"), "cospro": (COSMENU, "COS Pro 2급(C++)"), "cospro3py": (COS3PYMENU, "COS Pro 3급(파이썬)"), "cospro2py": (COS2PYMENU, "COS Pro 2급(파이썬)")}
 _at = [k for k, _ in DATAMENU].index("sort") + 1      # 정렬 다음에는 정렬 안의 메뉴가 이어진다
 COURSE = {**DSC, "data": (DATAMENU[:_at] + SORTMENU + DATAMENU[_at:], "자료구조"), "javascript": (JBMENU, "자바스크립트"), "c": (CMENU, "C언어"), "cpp": (MENU, "C++언어"), "python": (PYMENU, "파이썬"), "pgzero": (PZMENU, "파이게임 제로"), "jsgame": (JSMENU, "자바스크립트 게임")}
 def course(name): return next((c for c, (m, _) in COURSE.items() if name in dict(m)), None)
@@ -347,7 +352,7 @@ def check(no, *topics):
         if "pic" in m: pics.append(f"{len(data)}:()=>{m['pic']}")
         data.append(d)
     assert len(data) == 30, (no, len(data))
-    lang, num = re.fullmatch(r"([a-z]*)(\d+)", str(no)).groups(); py = lang in ("py", "pz", "js", "jb"); name = f"{lang}check{num}"
+    lang, num = re.fullmatch(r"([a-z]*)(\d+)", str(no)).groups(); py = lang in ("py", "pyadv", "pz", "js", "jb"); name = f"{lang}check{num}"
     mock = "모의고사" in NAMES[name]      # 모의고사에는 80분 타이머를 넣는다
     v = {**timer(80 if mock else 0), "PY": "true" if py else "false", "TITLE": {"py": "파이썬 ", "c": "C언어 ", "pz": "파이게임 제로 ", "js": "자바스크립트 게임 ", "jb": "자바스크립트 ", "sort": "정렬 ", "data": "자료구조 ", **{k: n + " " for k, (_, n) in DSC.items()}, "": ""}[lang] + NAMES[name], "TOPIC": "이산수학 전체" if len(topics) == len(MATHS) else ", ".join(NAMES[t] for t in topics), "NAME": name, "FONT": FONT, "CSS": rd("style.css") + ("".join("\n" + rd(f).rstrip() for f in ("sort/sort.css", "ds/ds.css", "math/math.css")) if lang == "math" else ""), "MENU": menu("../", name), "NEXT": nextlink(name),
          "PICS": (rd("ds/net.js").split("function netdraw")[0] + rd("math/math.js") if pics else "") + "const PICS={" + ",".join(pics) + "};", "INTRO": "30문제로 확인해요. 그림이나 표를 그리며 천천히 풀어요. 답에는 숫자만 써도 돼요." if lang == "math" else "30문제로 확인해요. 빈칸을 채우고, 결과를 알아맞히고, 틀린 줄을 찾아봐요.",
@@ -364,7 +369,23 @@ for a in ((1, "cout", "cin", "if", "for", "while"), (2, "for2"), (3, "array"), (
           ("js5", "jsgame1", "jsgame2", "jsgame3", "jsgame4", "jsgame5", "jsgame6"), ("sort1", "sort"), ("data1", "stack", "queue"), ("data2", "tree", "graph"), ("data3", "pq", "linked"), ("data4", "bsearch", "mapset"),
           ("stl1", "stlvector", "stlpair", "stliter"), ("stl2", "stlstack", "stldeque", "stlpq"), ("stl3", "stlset", "stlmap", "stlsort", "stlalgo"),
           ("method1", "brute", "greedy"), ("method2", "backtrack", "divide"), ("method3", "dp", "prefix", "twoptr"), ("method4", "bigo"), ("method5", "dp2"), ("contest11", "bit"), ("contest12", "matching"), ("contest1", "dq", "unionfind"), ("contest2", "mst"), ("contest3", "topo"), ("contest4", "dijkstra", "segtree", "trie"), ("contest9", "bitdp", "rangedp", "treedp"), ("contest10", "kmp", "ccw"), ("contest7", "number", "compress", "sweep"), ("contest8", "fenwick", "lazy", "lca"), ("contest5", "floyd", "bellman"), ("contest6", "flood", "param", "mono"),
-          ("math1", "mathpattern", "mathlogic", "mathset"), ("math2", "mathcount", "mathperm", "mathpigeon"), ("math3", "mathmod", "mathbase", "mathxor"), ("math4", "mathrec", "mathprob"), ("math5", "mathgraph", "mathtree", "mathpath"), ("math6", "mathgame", "mathpuzzle", "mathcode", "mathflow"), ("math7", *MATHS), *((f"math{i}", *MATHS) for i in range(8, 13))): check(*a)
+          ("math1", "mathpattern", "mathlogic", "mathset"), ("math2", "mathcount", "mathperm", "mathpigeon"), ("math3", "mathmod", "mathbase", "mathxor"), ("math4", "mathrec", "mathprob"), ("math5", "mathgraph", "mathtree", "mathpath"), ("math6", "mathgame", "mathpuzzle", "mathcode", "mathflow"), *((f"pyadv{i}", *(f"pyadv{n}" for n in c)) for i, c in enumerate(PYADVCHECK, 1)), ("math7", *MATHS), *((f"math{i}", *MATHS) for i in range(8, 13))): check(*a)
+
+def pyadvpage(n, L):
+    js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"); code = lambda s: f"<pre><code>{esc(s)}</code></pre>"; name = f"pyadv{n}"
+    notes = [(t, b) for t, b in L["note"]]; end = [(t, b) for t, b in L["free"]]
+    parts = [("오늘의 명령어" if n < 18 else "작품을 만드는 네 걸음", '<ul class="cds">' + "".join(f'<li{" class=wide" if max(map(len, c["e"].split(chr(10)))) > 36 else ""}><span class="nm1">{esc(c["c"]).replace("  ", "<br>")}</span><p>{c["d"]}</p>{code(c["e"])}<pre class="res">{esc(c["r"])}</pre></li>' for c in L["card"]) + "</ul>"), *notes]
+    if L["cmp"]: parts.append(("C++와 비교하기", "".join(f'<div class="cell"><h3 style="margin-top:0">{c["t"]}</h3><div class="pair"><div><h4>C++</h4>{code(c["cpp"])}</div><div class="p"><h4>파이썬</h4>{code(c["py"])}</div></div><p>{c["d"]}</p></div>' for c in L["cmp"])))
+    parts.append(("예제 실행하기", "".join(f'<div class="cell"><h3 style="margin-top:0">{x["t"]}</h3><p style="margin:0">{x["say"]}</p><div id="ex{i}"></div>' + ('<div class="box"><p><b>바꿔 보기</b></p><ul class="tries">' + "".join(f"<li>{t}</li>" for t in x["try"]) + "</ul></div>" if x["try"] else "") + "</div>" for i, x in enumerate(L["ex"]))))
+    parts.append(("틀리기 쉬운 곳", "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in L["trap"])))
+    parts.append(("문제 풀기", '<p style="margin:0"><b id="sc" aria-live="polite"></b> 초록은 해낸 것, 주황은 정답을 본 것이에요.</p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div><div id="qs"><h3 class="qt" id="qn"></h3><p class="ask" id="qq"></p><div class="io" id="qi"></div><div id="qr"></div><div class="btns"><button class="btn" id="mark">채점하기</button><button class="btn b" id="hint">힌트 보기</button><button class="btn b" id="ans" title="힌트를 먼저 봐요">정답 보기</button><button class="btn b" id="keep">코드 저장하기</button></div><div id="fb" aria-live="polite" hidden></div><div class="box" id="hb" hidden></div><div class="box" id="ab" hidden></div><div class="btns" style="margin-bottom:0"><button class="btn b" id="pv">이전 문제</button><button class="btn b" id="nx">다음 문제</button></div></div>'))
+    parts += end
+    v = {"NAME": name, "NO": str(n), "TITLE": L["TITLE"], "DESC": L["ABOUT"], "LEAD": L["LEAD"], "FONT": FONT, "CSS": rd("style.css"), "PAGECSS": rd("pyadv/page.css").rstrip(), "MENU": menu("../", name), "NEXT": nextlink(name),
+         "TOC": "".join(f'<a href="#s{i}">{i} {t}</a>' for i, (t, _) in enumerate(parts, 1)), "BODY": "\n".join(f'<section id="s{i}"><h2>{i}. {t}</h2>{b}</section>' for i, (t, b) in enumerate(parts, 1)), "EX": js([{"c": x["c"], "i": x["i"]} for x in L["ex"]]), "QS": js(L["q"]), "PLAY": rd("pyadv/play.js").rstrip()}
+    (R / name).mkdir(exist_ok=True); (R / name / "index.html").write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v.get(m[1], m[0]), rd("pyadv/page.html")), encoding="utf-8", newline="\n")
+for n, L in PYADV.items(): pyadvpage(n, L)
+# 실행기: COS Pro 파이썬과 같은 py.js에 연습용 파일 상자(box.py)를 더한 것
+(R / "pyadv").mkdir(exist_ok=True); (R / "pyadv" / "py.js").write_text(rd("cospro/py.js").replace("{{RUN}}", json.dumps(PA.RUN, ensure_ascii=False)), encoding="utf-8", newline="\n")
 
 THINKABOUT = {}
 for i, (name, title) in enumerate(THINKMENU, 1):
@@ -526,6 +547,7 @@ ABOUT = {"mathpattern": "되풀이되는 것과 커지는 것을 찾아요.", "m
          "bitdp": "켜고 끈 모습을 숫자 하나로 적어요.", "rangedp": "짧은 구간부터 답을 늘려 가요.", "treedp": "나무의 아래에서 위로 답을 올려요.", "kmp": "긴 글에서 말을 빨리 찾아요.", "ccw": "꺾이는 방향으로 점과 선 문제를 풀어요.",
          "sort": f"차례대로 줄을 세우는 방법 {len(SORTS)}가지를 움직이는 그림과 C++, 파이썬 코드로 배워요."}
 ABOUT.update(THINKABOUT); ABOUT.update(COSABOUT); ABOUT.update(KOIABOUT); ABOUT.update(ADVABOUT); ABOUT.update(IPABOUT)
+ABOUT.update({f"pyadv{n}": L["ABOUT"] for n, L in PYADV.items()}); ABOUT.update({f"pyadvcheck{i}": ", ".join(PYADV[n]["NAME"] for n in c) + " 30문제" for i, c in enumerate(PYADVCHECK, 1)})
 ABOUT.update(bigo="1초 안에 끝나는지 미리 어림해요.", dp2="배낭 문제와 점점 커지는 수를 더 빨리 풀어요.", bit="0과 1을 자리마다 한꺼번에 계산해요.", matching="사람과 일을 가장 많이 짝지어요.")
 def dscards(items):
     out, since = "", []
@@ -554,6 +576,7 @@ INTROS = {"stl": ("STL의 vector, set, map을", "STL은 C++에 <b>미리 만들�
           "cospro": ("COS Pro 2급 C++ 시험처럼 푸는 모의고사 10회를", "COS Pro 2급은 <b>C++의 기초로 간단한 문제를 푸는 힘</b>을 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있어요."),
           "cospro3py": ("COS Pro 3급 파이썬 시험처럼 푸는 모의고사 10회를", "COS Pro 3급은 <b>파이썬으로 짧은 프로그램을 쓸 수 있는지</b> 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요."),
           "cospro2py": ("COS Pro 2급 파이썬 시험처럼 푸는 모의고사 10회를", "COS Pro 2급은 <b>파이썬의 기초로 간단한 문제를 푸는 힘</b>을 보는 자격증 시험이에요. 모의고사마다 50분 동안 10문제를 풀어요. 코드를 바로 실행하고 채점할 수 있고, 끝나면 결과표가 나와요."),
+          "pyadv": ("C++를 배운 학생을 위한 파이썬(고급) 18차시를", "C++의 기초를 배운 학생을 위한 수업이에요. 이미 아는 것은 빼고 <b>파이썬에서 새로 배울 것만</b> 차례대로 담았어요. 코드를 바로 실행하고 채점할 수 있어요. 노란색은 배운 것을 확인하는 문제예요."),
           "contest": ("덱, 다익스트라, 세그먼트 트리를", "대회에 나오는 <b>조금 어려운 도구</b>들이에요. 자료구조와 알고리즘을 먼저 배우고 오면 훨씬 쉬워요.")}
 for k, (m, n) in DSC.items():
     f = R / k / "index.html"; make("course.html", f, nav=menu("../", k)); t = f.read_text(encoding="utf-8")

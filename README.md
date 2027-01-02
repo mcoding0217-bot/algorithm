@@ -161,3 +161,16 @@
 - `cospro/`, `coscheck1`~`coscheck10`: 모의고사 10회(10문제씩: 함수 작성 2, 빈칸 4, 한 줄 고치기 4), 50분. 문제는 `src/cospro/<회>.txt`(형식은 `load.py` 맨 위), 화면은 `page.html`, `play.js`, `cos.css`, 결과표와 그림 저장은 `result.js`, 메뉴 안내는 `about.html`.
 - 코드 실행과 채점은 브라우저 안에서 해요. `src/cospro/engine.js`는 cpp-editor의 `src/engine.js`를 복사한 것이라, 그쪽 실행기를 고치면 다시 복사해요.
 - 기출문제는 유형과 난이도만 참고하고 문제는 새로 만들어요. 고친 뒤 `py build.py`와 `bash src/cospro/test.sh`로 점검해요.
+
+## 파이썬(고급) (`pyadv`)
+
+C++의 기초(1·2권)를 배운 학생의 18차시 수업. C++와 겹치는 것은 빼고 파이썬에서 새로 배울 것만 담는다.
+
+- 수업은 `src/pyadv/<차시>.txt`. 맨 앞 네 줄은 TITLE/NAME(메뉴 이름)/ABOUT/LEAD, 그다음은 `## 종류 제목`으로 나눈다.
+  - `card` 쓰는 모양 :: 뜻 :: 예(` ⏎ `는 줄 바꿈) — 결과는 저절로 구한다. 입력이 필요한 예만 네 번째 칸에 결과를 쓴다
+  - `cmp` C++ 코드 `===` 파이썬 코드 `===` 설명, `ex` 실행 예제(`> say`, `> in`, `> try`, 일부러 오류를 내면 `> err: 1`), `trap` 제목 :: 설명, `note`·`free`는 HTML
+  - `q` 문제 8개와 `m` 미션 1개: `> ask`, `> hint`, `> use`(꼭 쓸 것, ` ;; `로 나눔), `> in`(입력, ` || `로 여러 개). 처음 코드가 있으면 `===` 앞에 쓴다. 뒤는 정답
+- 확인문제는 `src/pyadv/check/<번호>.txt`에 짧게 쓰고 `py src/pyadv/fill.py` → `src/checks/pyadv<번호>.txt`(직접 고치지 않는다). 묻는 차시는 build.py의 PYADVCHECK.
+- 실행기 `pyadv/py.js`는 COS Pro 파이썬의 py.js + run.py에 연습용 파일을 넣어 주는 `box.py`를 더한 것.
+- 점검: `py build.py` 뒤에 `bash src/pyadv/test.sh [차시...]` (정답은 맞고 처음 코드는 틀리는지, 예제가 도는지).
+- 정올·백준 링크는 넣지 않는다.

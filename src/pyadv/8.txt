@@ -1,0 +1,151 @@
+TITLE: 튜플과 집합
+NAME: 튜플과 집합
+ABOUT: 바뀌지 않는 묶음과 겹치지 않는 묶음을 배워요.
+LEAD: 튜플은 <b>바꿀 수 없는 묶음</b>, 집합은 <b>같은 것이 없는 묶음</b>이에요.
+## card
+t = (3, 5) :: 튜플을 만들어요. 꺼내는 법은 리스트와 같아요. :: t = (3, 5) ⏎ print(t[0], len(t))
+x, y = t :: 묶음을 풀어 변수에 나눠 담아요. :: t = (3, 5) ⏎ x, y = t ⏎ print(x + y)
+s = {1, 2, 2} :: 집합을 만들어요. **겹치는 것은 하나만** 남아요. :: s = {1, 2, 2} ⏎ print(len(s))
+set(a) :: 리스트를 집합으로 바꿔요. 빈 집합은 `set()`이에요. :: print(len(set([3, 3, 8, 8, 8])))
+s.add(x)  s.discard(x) :: 넣고 빼요. `discard`는 없는 것을 빼도 괜찮아요. :: s = {1, 2} ⏎ s.add(5) ⏎ s.discard(1) ⏎ print(sorted(s))
+a & b :: **둘 다** 있는 것(교집합)이에요. :: print(sorted({1, 2, 3} & {2, 3, 4}))
+a | b :: 모두 **합친** 것(합집합)이에요. :: print(sorted({1, 2, 3} | {2, 3, 4}))
+a - b :: a에만 있는 것(차집합)이에요. :: print(sorted({1, 2, 3} - {2, 3, 4}))
+## cmp 중복 없애기
+int a[5] = {3, 8, 3, 5, 8};
+bool seen[101] = {false};
+int count = 0;
+for (int i = 0; i < 5; i++)
+    if (!seen[a[i]]) {
+        seen[a[i]] = true;
+        count++;
+    }
+cout << count << endl;
+===
+a = [3, 8, 3, 5, 8]
+print(len(set(a)))
+===
+나왔는지 적어 두는 배열이 필요 없어요. 집합이 **알아서 하나만** 남겨요.
+## ex 튜플은 바꿀 수 없어요
+> say: 바뀌면 안 되는 값(좌표, 날짜)을 튜플로 만들면 실수로 바꾸는 일을 막아 줘요. 실행해서 오류를 직접 봐요.
+> err: 1
+p = (10, 20)
+print(p[0])
+p[0] = 99
+> try: 둥근 괄호를 대괄호로 바꾸면 어떻게 될까요?
+## ex 튜플을 담은 리스트
+> say: 값 두 개를 짝지어 담을 때 많이 써요. `for`에서 바로 풀 수 있어요. 튜플은 **앞의 값부터** 비교해서 줄을 서요.
+points = [(3, 1), (1, 5), (1, 2)]
+for x, y in points:
+    print(f"x={x}, y={y}")
+print(sorted(points))
+> try: 점을 하나 더 넣어 보세요.
+## ex 두 반의 취미
+> say: 집합에는 **차례가 없어요.** 그래서 `s[0]`을 쓸 수 없고, 보여 줄 때는 `sorted`로 줄을 세워요.
+one = {"축구", "게임", "독서"}
+two = {"게임", "그림", "독서"}
+print("둘 다:", sorted(one & two))
+print("모두:", sorted(one | two))
+print("1반만:", sorted(one - two))
+print("한 반만:", sorted(one ^ two))
+> try: 취미를 더 넣어 보세요. `^`는 한쪽에만 있는 것이에요.
+## trap
+빈 집합은 set() :: `{ }`는 빈 집합이 아니라 빈 **딕셔너리**예요. 다음 시간에 배워요.
+값이 하나인 튜플 :: `(3)`은 그냥 숫자예요. 하나짜리는 쉼표를 붙여 `(3,)`이라고 써요.
+집합의 차례를 믿기 :: 집합은 넣은 차례로 나오지 않아요. 차례가 필요하면 `sorted`를 써요.
+집합에 리스트 넣기 :: 리스트는 바뀔 수 있어서 집합에 넣을 수 없어요. 튜플로 바꿔 넣어요.
+## q 서로 다른 수
+> ask: 수 여러 개를 입력받아 서로 다른 수가 몇 개인지 출력하세요.
+> use: set(
+> in: 3 8 3 5 8 || 1 1 1 || 7
+> hint: `len(set(a))`예요.
+a = input().split()
+print(len(set(a)))
+## q 중복 없이 줄 세우기
+> ask: 수 여러 개를 입력받아 겹치는 것을 없애고 작은 것부터 빈칸으로 띄워 출력하세요.
+> in: 5 3 5 1 3 || 9 9 || 10 2
+> hint: `sorted(set(a))`는 리스트예요. 정수로 바꾸는 것도 잊지 마세요.
+a = list(map(int, input().split()))
+print(*sorted(set(a)))
+## q 함께 아는 친구
+> ask: 두 줄에 친구 이름을 입력받아 **둘 다** 아는 친구를 가나다 차례로 띄워 출력하세요. 없으면 `없음`을 출력하세요.
+> use: &
+> in: 민아 준호 보라\n보라 하늘 민아 || 가 나\n다 라
+> hint: 집합으로 바꿔 `&`를 해요. 집합이 비었는지는 `len`으로 알아봐요.
+a = set(input().split())
+b = set(input().split())
+both = a & b
+if len(both) > 0:
+    print(*sorted(both))
+else:
+    print("없음")
+## q 안 온 사람
+> ask: 첫 줄에 전체 이름, 둘째 줄에 온 사람의 이름을 입력받아 **안 온 사람**을 가나다 차례로 한 줄에 하나씩 출력하세요. 적어도 한 명은 안 왔어요.
+> in: 민아 준호 보라 하늘\n보라 민아 || 가 나 다\n나
+> hint: 전체에서 온 사람을 빼는 `-`예요.
+a = set(input().split())
+b = set(input().split())
+for name in sorted(a - b):
+    print(name)
+## q 좌표 옮기기
+> ask: 점 (x, y)와 움직일 만큼 (dx, dy)을 한 줄씩 입력받아 새 점을 **튜플로** 출력하세요. 예: `(4, 7)`
+> in: 1 2\n3 5 || 0 0\n-1 4
+> hint: 튜플을 그대로 `print`하면 괄호까지 나와요.
+x, y = map(int, input().split())
+dx, dy = map(int, input().split())
+print((x + dx, y + dy))
+## q 로또 검사
+> ask: 수 6개를 입력받아 **모두 다르고** 1부터 45 사이이면 `좋아요`, 아니면 `잘못됐어요`를 출력하세요.
+> in: 3 8 15 22 31 45 || 3 3 15 22 31 45 || 1 2 3 4 5 46
+> hint: `len(set(a)) == 6`과 `min`, `max`를 함께 봐요.
+a = list(map(int, input().split()))
+if len(set(a)) == 6 and min(a) >= 1 and max(a) <= 45:
+    print("좋아요")
+else:
+    print("잘못됐어요")
+## q 점 줄 세우기
+> ask: n을 입력받고 다음 n줄에 점의 x, y를 입력받아요. 점을 튜플로 리스트에 담고, **x가 작은 것부터**(같으면 y가 작은 것부터) 줄 세워 한 줄에 하나씩 튜플로 출력하세요.
+> in: 3\n3 1\n1 5\n1 2 || 1\n0 0
+> hint: `a.append((x, y))`로 담고 `sort`하면 앞의 값부터 비교해요.
+n = int(input())
+a = []
+for i in range(n):
+    x, y = map(int, input().split())
+    a.append((x, y))
+a.sort()
+for p in a:
+    print(p)
+## q 처음 겹친 수
+> ask: 수 여러 개를 입력받아 앞에서부터 볼 때 **처음으로 다시 나온 수**를 출력하세요. 겹치는 수가 없으면 `없음`을 출력하세요.
+> use: add
+> in: 3 8 5 8 3 || 1 2 3 || 4 4
+> hint: 본 수를 집합에 넣어 가며, 이미 있으면 출력하고 `break`해요. `for ~ else`가 어울려요.
+a = list(map(int, input().split()))
+seen = set()
+for x in a:
+    if x in seen:
+        print(x)
+        break
+    seen.add(x)
+else:
+    print("없음")
+## m 로봇 청소기
+> ask: 로봇이 (0, 0)에서 출발해요. 명령 글자 `U`는 y를 1 크게, `D`는 1 작게, `R`은 x를 1 크게, `L`은 1 작게 해요. 명령을 한 줄에 붙여서 입력받아, 첫 줄에 마지막 자리를 튜플로, 둘째 줄에 **지나간 서로 다른 칸의 수**(출발 칸도 세요)를 출력하세요.
+> use: set
+> in: RRUL || UDUD || R
+> hint: 지나간 자리 `(x, y)`를 집합에 `add`하면 겹치는 칸이 저절로 하나로 세어져요.
+x, y = 0, 0
+visited = set()
+visited.add((x, y))
+for c in input():
+    if c == "U":
+        y += 1
+    elif c == "D":
+        y -= 1
+    elif c == "R":
+        x += 1
+    else:
+        x -= 1
+    visited.add((x, y))
+print((x, y))
+print(len(visited))

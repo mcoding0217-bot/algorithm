@@ -1,0 +1,148 @@
+TITLE: 모듈
+NAME: 모듈
+ABOUT: 남이 만든 도구를 가져오고, 내 도구도 만들어요.
+LEAD: 모듈은 <b>함수를 모아 둔 파일</b>이에요. <code>#include</code>처럼 가져와서 써요.
+## card
+import math :: 모듈을 가져와요. 쓸 때는 앞에 `math.`을 붙여요. :: import math ⏎ print(math.sqrt(16), math.gcd(12, 18))
+from math import sqrt :: 필요한 것만 꺼내 와요. 앞에 아무것도 안 붙여요. :: from math import sqrt ⏎ print(sqrt(25))
+import random as r :: **짧은 별명**을 붙여 가져와요. :: import math as m ⏎ print(m.floor(3.7), m.ceil(3.2))
+random.randint(1, 6) :: 1부터 6까지 아무 수나 뽑아요. **6도 나와요.** :: import random ⏎ n = random.randint(1, 6) ⏎ print(1 <= n <= 6)
+random.choice(a) :: 리스트에서 하나를 뽑아요. :: import random ⏎ x = random.choice(["가위", "바위", "보"]) ⏎ print(len(x) > 0)
+random.shuffle(a) :: 리스트를 **그 자리에서** 섞어요. :: import random ⏎ a = [1, 2, 3] ⏎ random.shuffle(a) ⏎ print(sorted(a))
+date(2027, 3, 2) :: 날짜를 만들어요. 빼면 며칠 차이인지 알 수 있어요. :: from datetime import date ⏎ d = date(2027, 3, 2) - date(2027, 2, 1) ⏎ print(d.days)
+d.weekday() :: 요일 번호. **월요일이 0**, 일요일이 6이에요. :: from datetime import date ⏎ print(date(2027, 3, 2).weekday())
+## cmp 주사위
+#include <cstdlib>
+#include <ctime>
+// main 안에서
+srand(time(0));
+int n = rand() % 6 + 1;
+cout << n << endl;
+===
+import random
+n = random.randint(1, 6)
+print(n)
+===
+`srand`가 필요 없어요. 파이썬은 **알아서 매번 다르게** 섞어 줘요.
+## note 내 모듈 만들기
+<p>파이썬 파일은 <b>그대로 모듈이 돼요.</b> <code>mytool.py</code>라는 파일을 만들고, 같은 폴더의 다른 파일에서 <code>import mytool</code>이라고 써요. 이 페이지에는 아래 파일이 미리 들어 있어요.</p>
+<p class="lb">mytool.py</p><pre>RATE = 10
+
+def double(n):
+    return n * 2
+
+def hello(name):
+    return f"안녕, {name}!"
+
+if __name__ == "__main__":
+    print("mytool을 직접 실행했어요")</pre>
+<p style="margin-top:12px"><code>if __name__ == "__main__":</code> 안은 <b>그 파일을 직접 실행할 때만</b> 일해요. <code>import</code>로 가져올 때는 일하지 않아요. 그래서 모듈을 시험해 보는 코드를 여기에 써요.</p>
+## ex 내 모듈 가져오기
+> say: 위의 `mytool.py`를 가져와서 써요. 함수도 변수도 꺼낼 수 있어요.
+import mytool
+from mytool import hello
+
+print(mytool.double(21))
+print(hello("민아"))
+print(mytool.RATE)
+> try: `from mytool import double as d`로 바꿔 보세요.
+## ex 날짜 계산
+> say: 오늘은 `date.today()`로 알 수 있어요. 여기서는 결과가 늘 같도록 날짜를 정해 뒀어요.
+from datetime import date, timedelta
+start = date(2027, 3, 2)
+print(start + timedelta(days=100))
+names = "월화수목금토일"
+print(names[start.weekday()] + "요일")
+print(start.year, start.month, start.day)
+> try: `start`를 `date.today()`로 바꿔 오늘부터 100일 뒤를 알아보세요.
+## ex 뽑기
+> say: `random.sample(a, 2)`는 **겹치지 않게** 2개를 뽑아요. `random.seed(숫자)`를 쓰면 늘 같은 결과가 나와서 시험할 때 좋아요.
+import random
+friends = ["민아", "준호", "보라", "하늘"]
+print("청소 당번:", random.sample(friends, 2))
+lotto = sorted(random.sample(range(1, 46), 6))
+print("번호:", lotto)
+> try: 여러 번 실행해 보세요. 맨 위에 `random.seed(7)`을 넣으면 어떻게 될까요?
+## trap
+내 파일 이름을 random.py로 :: 내 파일 이름이 모듈과 같으면 **내 파일을 먼저** 가져와서 오류가 나요. 다른 이름을 지어요.
+앞에 붙이는 이름 :: `import math`라고 했으면 `math.sqrt`예요. `sqrt`만 쓰면 오류예요.
+shuffle의 결과를 받기 :: `b = random.shuffle(a)`는 `None`이에요. a가 직접 섞여요.
+randint와 range :: `randint(1, 6)`은 6이 **나오고**, `range(1, 6)`은 6이 **안 나와요.**
+## q 빗변의 길이
+> ask: 직각삼각형의 두 변을 한 줄에 입력받아 빗변의 길이를 소수 둘째 자리까지 출력하세요. `math` 모듈을 써요.
+> use: math
+> in: 3 4 || 1 1 || 5 12
+> hint: 빗변은 `math.sqrt(a * a + b * b)`예요.
+import math
+a, b = map(int, input().split())
+print(f"{math.sqrt(a * a + b * b):.2f}")
+## q 올림으로 상자 세기
+> ask: 물건 수와 상자 하나에 들어가는 수를 입력받아 필요한 상자 수를 `math.ceil`로 구하세요.
+> use: ceil
+> in: 23 5 || 20 5 || 1 10
+> hint: `math.ceil(a / b)`예요.
+import math
+a, b = map(int, input().split())
+print(math.ceil(a / b))
+## q 분수 줄이기
+> ask: `6/8`처럼 분수를 입력받아 **가장 간단한 분수**로 출력하세요.
+> use: gcd
+> in: 6/8 || 10/5 || 7/9
+> hint: `split("/")`으로 나누고, 둘의 최대공약수 `math.gcd(a, b)`로 나눠요.
+import math
+a, b = map(int, input().split("/"))
+g = math.gcd(a, b)
+print(f"{a // g}/{b // g}")
+## q D-day
+> ask: 두 날짜를 `연 월 일`로 한 줄씩 입력받아 두 날짜 사이가 며칠인지 출력하세요. 뒤의 날짜가 더 늦어요.
+> use: date
+> in: 2027 3 2\n2027 7 20 || 2027 12 31\n2028 1 1 || 2028 2 28\n2028 3 1
+> hint: `date(y, m, d)`끼리 빼고 `.days`를 꺼내요.
+from datetime import date
+y, m, d = map(int, input().split())
+a = date(y, m, d)
+y, m, d = map(int, input().split())
+b = date(y, m, d)
+print((b - a).days)
+## q 무슨 요일일까?
+> ask: 날짜를 `연 월 일`로 입력받아 `화요일`처럼 출력하세요.
+> use: weekday
+> in: 2027 3 2 || 2027 1 1 || 2028 2 29
+> hint: `"월화수목금토일"[번호]`로 글자를 골라요.
+from datetime import date
+y, m, d = map(int, input().split())
+print("월화수목금토일"[date(y, m, d).weekday()] + "요일")
+## q 주사위 검사
+> ask: 주사위를 1000번 굴려 리스트에 담으세요. 그리고 `가장 작은 수 가장 큰 수 개수`를 한 줄에 출력하세요.
+> use: random
+> hint: `[random.randint(1, 6) for i in range(1000)]`이에요. 1000번이면 1과 6이 꼭 나온다고 봐도 돼요.
+import random
+a = [random.randint(1, 6) for i in range(1000)]
+print(min(a), max(a), len(a))
+## q 내 모듈로 계산
+> ask: `mytool`을 가져와서, 입력받은 수를 `double`로 **두 번** 두 배 한 값을 출력하세요.
+> use: mytool ;; double
+> in: 5 || 0 || -3
+> hint: `mytool.double(mytool.double(n))`처럼 겹쳐 쓸 수 있어요.
+import mytool
+n = int(input())
+print(mytool.double(mytool.double(n)))
+## q 섞어도 그대로
+> ask: 1부터 10까지의 리스트를 섞은 뒤, 섞은 리스트의 **길이와 합**을 한 줄에 출력하세요. 꼭 `shuffle`을 써요.
+> use: shuffle(
+> hint: 섞어도 들어 있는 수는 같아요. `a = list(range(1, 11))`로 만들어요.
+import random
+a = list(range(1, 11))
+random.shuffle(a)
+print(len(a), sum(a))
+## m 기념일 계산기
+> ask: 친구를 처음 만난 날을 `연 월 일`로 입력받아, 100일째, 200일째, 300일째 되는 날을 `100일: 2027-06-09 (수)`처럼 출력하세요. **만난 날이 1일째**예요.
+> use: timedelta
+> in: 2027 3 2 || 2028 1 1
+> hint: 100일째는 99일 뒤예요. 날짜를 f-string에 넣으면 `2027-06-09` 모양으로 나와요.
+from datetime import date, timedelta
+y, m, d = map(int, input().split())
+start = date(y, m, d)
+for n in [100, 200, 300]:
+    day = start + timedelta(days=n - 1)
+    print(f"{n}일: {day} ({'월화수목금토일'[day.weekday()]})")

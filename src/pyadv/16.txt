@@ -1,0 +1,351 @@
+TITLE: 클래스 ① 나만의 틀
+NAME: 클래스 1
+ABOUT: 값과 할 일을 하나로 묶는 틀을 만들어요.
+LEAD: 클래스는 <b>붕어빵 틀</b>, 객체는 틀로 찍은 <b>붕어빵</b>이에요. 값과 할 일(함수)을 하나로 묶어요.
+## card
+class Dog: :: 틀을 만들어요. 이름은 대문자로 시작해요. :: class Dog: ⏎     pass ⏎ a = Dog() ⏎ print(type(a).__name__)
+def __init__(self, 값): :: 객체를 만들 때 **저절로** 실행돼요. 처음 값을 넣어요. :: class Dog: ⏎     def __init__(self, name): ⏎         self.name = name ⏎ a = Dog("콩이") ⏎ print(a.name)
+self :: **객체 자기 자신**이에요. `self.name`은 "내 이름"이에요. :: class Dog: ⏎     def __init__(self, age): ⏎         self.age = age ⏎ a = Dog(3) ⏎ b = Dog(7) ⏎ print(a.age, b.age)
+def bark(self): :: 객체가 할 일(**메서드**)을 만들어요. 첫 칸은 언제나 self예요. :: class Dog: ⏎     def bark(self): ⏎         print("멍멍") ⏎ Dog().bark()
+a.bark() :: 점을 찍어 일을 시켜요. self 자리에는 a가 저절로 들어가요. :: class Dog: ⏎     def __init__(self, name): ⏎         self.name = name ⏎     def bark(self, n): ⏎         print(self.name, "멍" * n) ⏎ a = Dog("콩이") ⏎ a.bark(3)
+a.age += 1 :: 객체의 값은 밖에서도 바꿀 수 있어요. :: class Dog: ⏎     def __init__(self): ⏎         self.age = 1 ⏎ a = Dog() ⏎ a.age += 1 ⏎ print(a.age)
+## note 왜 필요할까요?
+<p>캐릭터가 이름, 체력, 공격력을 가진다면 변수 3개가 필요해요. 캐릭터가 10명이면 30개예요. 게다가 "공격하기" 함수에 늘 세 값을 함께 넘겨야 해요.</p>
+<p style="margin:0">클래스를 쓰면 <b>한 캐릭터의 값과 할 일이 한 덩어리</b>가 돼요. 사실 여러분은 이미 객체를 쓰고 있었어요. <code>a.append(3)</code>의 <code>a</code>가 리스트 객체, <code>append</code>가 메서드예요.</p>
+## cmp 따로따로와 한 덩어리
+// 배열로 따로 저장
+string name[2] = {"용사", "마법사"};
+int hp[2] = {100, 60};
+void hit(int i, int n) {
+    hp[i] -= n;      // hp는 전역 배열
+}
+// main 안에서
+hit(0, 30);
+cout << name[0] << " " << hp[0] << endl;
+===
+class Hero:
+    def __init__(self, name, hp):
+        self.name = name
+        self.hp = hp
+
+    def hit(self, n):
+        self.hp -= n
+
+a = Hero("용사", 100)
+b = Hero("마법사", 60)
+a.hit(30)
+print(a.name, a.hp)
+===
+번호로 짝을 맞추지 않아요. `a.hit(30)`은 "a야, 30만큼 맞아라"예요.
+## ex 통장
+> say: 값을 아무렇게나 바꾸지 않고 **메서드로** 바꾸면, 잘못된 일을 막을 수 있어요.
+class Bank:
+    def __init__(self, owner):
+        self.owner = owner
+        self.money = 0
+
+    def save(self, n):
+        self.money += n
+
+    def spend(self, n):
+        if n > self.money:
+            print("돈이 모자라요")
+        else:
+            self.money -= n
+
+me = Bank("민아")
+me.save(5000)
+me.spend(8000)
+me.spend(1500)
+print(me.owner, me.money)
+> try: 객체를 하나 더 만들어 따로 움직이는지 보세요.
+## ex 객체 여러 개를 리스트에
+> say: 객체도 리스트에 담고, `lambda`로 줄 세울 수 있어요.
+class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+a = [Student("민아", 80), Student("준호", 95), Student("보라", 70)]
+for s in sorted(a, key=lambda s: -s.score):
+    print(s.name, s.score)
+print(sum([s.score for s in a]) / len(a))
+> try: 이름 차례로 줄 세워 보세요.
+## ex 메서드가 메서드를 불러요
+> say: 안에서 내 메서드를 부를 때도 앞에 `self.`을 붙여요.
+class Clicker:
+    def __init__(self):
+        self.n = 0
+
+    def up(self):
+        self.n += 1
+        if self.is_ten():
+            print("10이 됐어요!")
+
+    def is_ten(self):
+        return self.n == 10
+
+c = Clicker()
+for i in range(12):
+    c.up()
+print(c.n)
+> try: `self.is_ten()`에서 `self.`을 지우면 어떤 오류가 날까요?
+## trap
+self 빼먹기 :: 메서드의 첫 칸에 `self`가 없으면 `takes 0 positional arguments`라는 오류가 나요.
+self. 빼먹기 :: 메서드 안에서 `hp -= 1`이라고 쓰면 오류예요. `self.hp -= 1`이라고 써요.
+밑줄은 두 개씩 :: `_init_`이 아니라 `__init__`이에요. 앞뒤로 **두 개씩**이에요.
+괄호 없이 만들기 :: `a = Dog`는 객체가 아니라 틀 그 자체예요. `Dog()`라고 괄호를 붙여요.
+## q 자기소개
+> ask: 이름과 나이를 가지는 클래스 `Person`을 만들고, `hello` 메서드가 `저는 민아, 13살이에요`를 출력하게 하세요.
+> use: class Person ;; self
+> in: 민아 13 || 준호 15
+> hint: `__init__`에서 `self.name`과 `self.age`에 담아요.
+# 여기에 Person을 만드세요
+
+
+name, age = input().split()
+p = Person(name, int(age))
+p.hello()
+===
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def hello(self):
+        print(f"저는 {self.name}, {self.age}살이에요")
+
+name, age = input().split()
+p = Person(name, int(age))
+p.hello()
+## q 사각형
+> ask: 가로와 세로를 가지는 클래스 `Rect`를 만드세요. `area()`는 넓이를, `around()`는 둘레를 **돌려줘요.**
+> use: class Rect ;; return
+> in: 3 5 || 10 1
+> hint: `return self.w * self.h`처럼 돌려줘요.
+# 여기에 Rect를 만드세요
+
+
+w, h = map(int, input().split())
+r = Rect(w, h)
+print(r.area())
+print(r.around())
+===
+class Rect:
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+
+    def around(self):
+        return (self.w + self.h) * 2
+
+w, h = map(int, input().split())
+r = Rect(w, h)
+print(r.area())
+print(r.around())
+## q 틀린 곳 고치기
+> ask: 오류가 나는 클래스예요. **두 곳**을 고쳐 `3`이 나오게 하세요.
+> hint: 메서드의 첫 칸과, 내 값을 쓸 때 앞에 붙이는 말을 확인하세요.
+class Light:
+    def __init__(self):
+        self.power = 0
+
+    def up():
+        power += 1
+
+a = Light()
+a.up()
+a.up()
+a.up()
+print(a.power)
+===
+class Light:
+    def __init__(self):
+        self.power = 0
+
+    def up(self):
+        self.power += 1
+
+a = Light()
+a.up()
+a.up()
+a.up()
+print(a.power)
+## q 전등 스위치
+> ask: 클래스 `Switch`를 만드세요. 처음에는 꺼져 있고, `push()`를 할 때마다 켜짐과 꺼짐이 바뀌어요. `state()`는 `켜짐`이나 `꺼짐`을 돌려줘요.
+> use: class Switch
+> in: 1 || 4 || 0
+> hint: `self.on = not self.on`이면 반대로 바뀌어요.
+# 여기에 Switch를 만드세요
+
+
+s = Switch()
+for i in range(int(input())):
+    s.push()
+print(s.state())
+===
+class Switch:
+    def __init__(self):
+        self.on = False
+
+    def push(self):
+        self.on = not self.on
+
+    def state(self):
+        if self.on:
+            return "켜짐"
+        return "꺼짐"
+
+s = Switch()
+for i in range(int(input())):
+    s.push()
+print(s.state())
+## q 학생 점수
+> ask: 클래스 `Student`를 만드세요. 이름을 받고 점수 리스트는 비어 있어요. `add(점수)`는 점수를 넣고, `avg()`는 평균을 돌려줘요(점수가 없으면 0).
+> use: class Student ;; append
+> in: 90 80 70 || 100
+> hint: `__init__`에서 `self.scores = []`를 만들어요.
+# 여기에 Student를 만드세요
+
+
+a = Student("민아")
+print(a.avg())
+for x in input().split():
+    a.add(int(x))
+print(a.name, a.avg())
+===
+class Student:
+    def __init__(self, name):
+        self.name = name
+        self.scores = []
+
+    def add(self, x):
+        self.scores.append(x)
+
+    def avg(self):
+        if len(self.scores) == 0:
+            return 0
+        return sum(self.scores) / len(self.scores)
+
+a = Student("민아")
+print(a.avg())
+for x in input().split():
+    a.add(int(x))
+print(a.name, a.avg())
+## q 자판기
+> ask: 클래스 `Machine`을 만드세요. 음료 이름과 개수를 받아 시작해요. `buy()`를 하면 개수가 1 줄고 `이름 나왔어요`를 출력하고, 0개면 `다 팔렸어요`를 출력해요.
+> use: class Machine
+> in: 콜라 2 || 물 0
+> hint: `buy` 안에서 먼저 `self.count`가 0인지 확인해요.
+# 여기에 Machine을 만드세요
+
+
+name, n = input().split()
+m = Machine(name, int(n))
+for i in range(3):
+    m.buy()
+===
+class Machine:
+    def __init__(self, name, count):
+        self.name = name
+        self.count = count
+
+    def buy(self):
+        if self.count == 0:
+            print("다 팔렸어요")
+        else:
+            self.count -= 1
+            print(f"{self.name} 나왔어요")
+
+name, n = input().split()
+m = Machine(name, int(n))
+for i in range(3):
+    m.buy()
+## q 객체 줄 세우기
+> ask: n을 입력받고 다음 n줄에 책 제목과 쪽수를 입력받아 `Book` 객체로 리스트에 담으세요. **쪽수가 적은 것부터** 제목만 한 줄에 하나씩 출력하세요. 쪽수는 모두 달라요.
+> use: class Book ;; key=
+> in: 3\n어린왕자 120\n해리포터 400\n동시집 80 || 1\n사전 999
+> hint: `key=lambda b: b.pages`예요.
+class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+books = []
+for i in range(int(input())):
+    title, pages = input().split()
+    books.append(Book(title, int(pages)))
+for b in sorted(books, key=lambda b: b.pages):
+    print(b.title)
+## q 서로 공격하기
+> ask: 클래스 `Hero`를 완성하세요. `attack(other)`는 **다른 객체**의 체력을 내 힘만큼 깎고 `용사 -> 괴물 (남은 체력 70)`처럼 출력해요. 체력은 0보다 작아지지 않아요.
+> use: other.hp
+> in: 30 || 150
+> hint: 상대의 체력은 `other.hp`예요. `max(0, 값)`을 쓰면 0보다 작아지지 않아요.
+class Hero:
+    def __init__(self, name, hp, power):
+        self.name = name
+        self.hp = hp
+        self.power = power
+
+    # 여기에 attack을 만드세요
+
+
+a = Hero("용사", 100, int(input()))
+b = Hero("괴물", 100, 15)
+a.attack(b)
+b.attack(a)
+===
+class Hero:
+    def __init__(self, name, hp, power):
+        self.name = name
+        self.hp = hp
+        self.power = power
+
+    def attack(self, other):
+        other.hp = max(0, other.hp - self.power)
+        print(f"{self.name} -> {other.name} (남은 체력 {other.hp})")
+
+a = Hero("용사", 100, int(input()))
+b = Hero("괴물", 100, 15)
+a.attack(b)
+b.attack(a)
+## m 반려동물 키우기
+> ask: 클래스 `Pet`을 만드세요. 이름을 받고 **배부름 5, 행복 5**로 시작해요.\n`먹기`는 배부름 +3(10까지만), `놀기`는 행복 +3(10까지만)이고 배부름 -2, `자기`는 배부름 -1이에요. 배부름이 0 이하가 되면 0으로 만들고 바로 `이름: 배고파요!`를 출력해요.\n첫 줄에 이름, 둘째 줄에 할 일들을 한 줄로 입력받아 차례대로 하고, 마지막에 `이름 배부름 행복`을 출력하세요.
+> use: class Pet ;; self
+> in: 콩이\n먹기 놀기 자기 || 별이\n놀기 놀기 놀기 || 달이\n먹기 먹기
+> hint: 배부름을 줄이는 일은 메서드 `hungry(n)` 하나로 만들어 `놀기`와 `자기`가 함께 써요. 10까지만은 `min(10, 값)`이에요.
+class Pet:
+    def __init__(self, name):
+        self.name = name
+        self.full = 5
+        self.happy = 5
+
+    def hungry(self, n):
+        self.full -= n
+        if self.full <= 0:
+            self.full = 0
+            print(f"{self.name}: 배고파요!")
+
+    def eat(self):
+        self.full = min(10, self.full + 3)
+
+    def play(self):
+        self.happy = min(10, self.happy + 3)
+        self.hungry(2)
+
+    def sleep(self):
+        self.hungry(1)
+
+p = Pet(input())
+for x in input().split():
+    if x == "먹기":
+        p.eat()
+    elif x == "놀기":
+        p.play()
+    else:
+        p.sleep()
+print(p.name, p.full, p.happy)

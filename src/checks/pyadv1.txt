@@ -1,0 +1,205 @@
+f C++의 cout처럼 화면에 보여 주는 명령을 쓰세요.
+____("안녕")
+> out: 안녕
+> ans: print
+> why: print는 값을 보여 주고 줄도 바꿔 줘요.
+---
+f else if를 파이썬답게 줄여 쓰세요.
+n = 5
+if n > 5:
+    print("big")
+____ n == 5:
+    print("same")
+> out: same
+> ans: elif
+> why: else if를 줄인 말이 elif예요.
+---
+f C++의 && 대신 쓰는 낱말을 쓰세요.
+n = 7
+if n > 1 ____ n < 9:
+    print("ok")
+> out: ok
+> ans: and
+> why: 파이썬은 and, or, not을 영어로 써요.
+---
+o
+for i in range(1, 4):
+    print(i)
+> ans: 1\n2\n3
+> why: 끝 수 4는 들어가지 않아요.
+---
+o
+for i in range(0, 10, 4):
+    print(i)
+> ans: 0\n4\n8
+> why: 0부터 4씩 커져요. 10보다 작은 0, 4, 8이에요.
+---
+o
+for i in range(3, 0, -1):
+    print(i)
+> ans: 3\n2\n1
+> why: -1씩 작아져요. 0은 들어가지 않아요.
+---
+c 파이썬에서 묶음을 정하는 것은 무엇일까요?
+if n > 3:
+    print("A")
+    print("B")
+> opt: 중괄호 { } ;; 들여쓰기 ;; 세미콜론 ;
+> ans: 2
+> why: 같은 칸에 맞춰 쓴 줄이 한 묶음이에요.
+---
+e 틀린 줄을 찾으세요.
+n = 8
+if n % 2 == 0
+    print("짝수")
+> out: 짝수
+> ans: 2 ;; if n % 2 == 0:
+> why: if 줄은 콜론으로 끝나요.
+---
+e 틀린 줄을 찾으세요. 1부터 3까지 나와야 해요.
+i = 1
+while i <= 3:
+    print(i)
+    i++
+> out: 1\n2\n3
+> ans: 4 ;;     i += 1
+> why: 파이썬에는 ++가 없어요.
+---
+e 틀린 줄을 찾으세요. 15가 나와야 해요.
+total = 0
+for i in range(1, 5):
+    total += i
+print(total)
+> out: 15
+> ans: 2 ;; for i in range(1, 6):
+> why: 5까지 더하려면 끝 수를 6으로 써야 해요.
+---
+o
+for i in range(2):
+    print("A")
+print("B")
+> ans: A\nA\nB
+> why: B는 들여쓰지 않아서 반복이 끝난 뒤에 한 번만 나와요.
+---
+o
+n = 85
+if 90 <= n <= 100:
+    print("A")
+elif 80 <= n < 90:
+    print("B")
+else:
+    print("C")
+> ans: B
+> why: 파이썬은 80 <= n < 90처럼 이어서 비교할 수 있어요.
+---
+f 함수를 만드는 낱말을 쓰세요.
+____ add(a, b):
+    return a + b
+print(add(2, 3))
+> out: 5
+> ans: def
+> why: 자료형 대신 def를 써요.
+---
+c 정수 하나를 입력받는 바른 코드는?
+-
+> opt: cin >> n ;; n = input(int) ;; n = int(input())
+> ans: 3
+> why: input()으로 받은 글자를 int로 바꿔요.
+---
+f 몫만 나오게 기호를 쓰세요.
+print(17 ____ 5)
+> out: 3
+> ans: //
+> why: /는 소수, //는 몫이에요.
+---
+o
+print(7 / 2)
+> ans: 3.5
+> why: /의 결과는 언제나 소수예요.
+---
+o
+print(6 / 2)
+> ans: 3.0
+> why: 나누어떨어져도 3이 아니라 3.0이에요.
+---
+o
+print(-7 // 2)
+> ans: -4
+> why: 아래쪽 정수로 가서 -3이 아니라 -4예요.
+---
+o
+print(2 ** 5)
+> ans: 32
+> why: 2를 다섯 번 곱하면 32예요.
+---
+o
+a, b = 3, 8
+a, b = b, a
+print(a, b)
+> ans: 8 3
+> why: 오른쪽을 먼저 계산한 뒤 넣어서 두 값이 바뀌어요.
+---
+f 두 변수의 값을 한 줄로 바꾸세요.
+a, b = 1, 2
+a, b = ____
+print(a, b)
+> out: 2 1
+> ans: b, a
+> why: temp 변수가 필요 없어요.
+---
+o
+q, r = divmod(23, 5)
+print(q, r)
+> ans: 4 3
+> why: 23을 5로 나누면 몫 4, 나머지 3이에요.
+---
+o
+print(int(3.9))
+> ans: 3
+> why: int는 소수점 아래를 버려요.
+---
+o
+print(round(3.14159, 2))
+> ans: 3.14
+> why: 둘째 자리까지 어림해요.
+---
+f 변수에 든 값의 자료형을 알아보세요.
+n = 3.5
+print(____(n))
+> out: <class 'float'>
+> ans: type
+> why: type은 자료형을 알려 줘요.
+---
+c 파이썬에서 2 ** 200을 계산하면?
+print(2 ** 200)
+> opt: 자릿수가 많아도 정확히 나와요 ;; 너무 커서 이상한 값이 나와요 ;; 오류가 나요
+> ans: 1
+> why: 파이썬 정수는 자릿수 제한이 없어요.
+---
+e 틀린 줄을 찾으세요. 나이는 13번이 아니라 13살이라고 나와야 해요.
+age = 13
+text = age + "살"
+print(text)
+> out: 13살
+> ans: 2 ;; text = str(age) + "살"
+> why: 숫자와 글자는 바로 이을 수 없어요. str로 바꿔요.
+---
+o
+a = 3
+a = "셋"
+print(a)
+> ans: 셋
+> why: 파이썬 변수는 다른 종류의 값으로 바꿔 담을 수 있어요.
+---
+c 7 % 3과 결과가 같은 것은?
+print(7 % 3)
+> opt: 7 // 3 ;; 7 - 7 // 3 * 3 ;; 7 / 3
+> ans: 2
+> why: 7에서 몫 2와 3을 곱한 6을 빼면 나머지 1이에요.
+---
+o
+x = y = 5
+x += 1
+print(x, y)
+> ans: 6 5
+> why: 둘 다 5로 시작하지만, x만 6이 돼요.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬(고급) - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="C++를 배운 학생을 위한 파이썬(고급) 18차시를 그림과 확인문제로 차근차근 배워요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.cards li{margin:0}.cards a{display:block;height:100%;background:#fff;border-radius:18px;padding:16px 20px;color:var(--ink);text-decoration:none}
+.cards a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.cards .ck{background:#fff0b3}
+.cards h2{font-size:23px;margin:0 0 2px}.cards p{margin:0;font-size:16px;line-height:1.55;color:var(--sub)}.cards .ck p{color:#4d4a2c}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=a98b5581">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=a98b5581">C언어</a><a href="../cpp/?v=a98b5581">C++언어</a><a href="../python/?v=a98b5581">파이썬</a><a href="../pyadv/?v=a98b5581" aria-current="true">파이썬(고급)</a><a href="../pgzero/?v=a98b5581">파이게임 제로</a><a href="../javascript/?v=a98b5581">자바스크립트</a><a href="../jsgame/?v=a98b5581">자바스크립트 게임</a><a href="../data/?v=a98b5581">자료구조</a><a href="../stl/?v=a98b5581">STL</a><a href="../method/?v=a98b5581">알고리즘</a><a href="../contest/?v=a98b5581">대회준비반</a><a href="../adv1/?v=a98b5581">알고리즘경시대회(고급)1</a><a href="../adv2/?v=a98b5581">알고리즘경시대회(고급)2</a><a href="../math/?v=a98b5581">이산수학</a><a href="../think/?v=a98b5581">컴퓨터 사고력</a><a href="../koi/?v=a98b5581">정보올림피아드 1차</a><a href="../koi2/?v=a98b5581">정보올림피아드 2차</a><a href="../itc/?v=a98b5581">청소년 IT경시대회</a><a href="../cospro3/?v=a98b5581">COS Pro 3급(C++)</a><a href="../cospro/?v=a98b5581">COS Pro 2급(C++)</a><a href="../cospro3py/?v=a98b5581">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=a98b5581">COS Pro 2급(파이썬)</a><a href="../aice2class/?v=a98b5581">에이스 퓨처 2급 수업</a><a href="../aice2/?v=a98b5581">에이스 퓨처 2급 모의고사</a><a href="../sql/?v=a98b5581">SQL</a><a href="../ip/?v=a98b5581">정보처리기능사(필기)</a><a href="../ipw/?v=a98b5581">정보처리기능사(실기)</a><a href="../algo/?v=a98b5581">대회문제(KOI)</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">파이썬(고급)</h1>
+<p style="margin-top:12px">C++의 기초를 배운 학생을 위한 수업이에요. 이미 아는 것은 빼고 <b>파이썬에서 새로 배울 것만</b> 차례대로 담았어요. 코드를 바로 실행하고 채점할 수 있어요. 노란색은 배운 것을 확인하는 문제예요.</p>
+<ul class="cards"><li><a href="../pyadv1/?v=a98b5581"><h2>1. C++에서 파이썬으로</h2><p>아는 코드를 파이썬 모양으로 바꿔요.</p></a></li><li><a href="../pyadv2/?v=a98b5581"><h2>2. 숫자와 변수</h2><p>나눗셈, 거듭제곱, 아주 큰 수를 배워요.</p></a></li><li><a href="../pyadvcheck1/?v=a98b5581" class=ck><h2>확인문제 1</h2><p>C++에서 파이썬으로, 숫자와 변수 30문제</p></a></li><li><a href="../pyadv3/?v=a98b5581"><h2>3. 입력과 출력</h2><p>한 줄에 여러 개를 받고, f-string으로 예쁘게 보여 줘요.</p></a></li><li><a href="../pyadv4/?v=a98b5581"><h2>4. 리스트</h2><p>저절로 늘어나는 배열, 자르기와 음수 번호를 배워요.</p></a></li><li><a href="../pyadvcheck2/?v=a98b5581" class=ck><h2>확인문제 2</h2><p>입력과 출력, 리스트 30문제</p></a></li><li><a href="../pyadv5/?v=a98b5581"><h2>5. 리스트 짧게 쓰기</h2><p>정렬과 합을 한 줄로, 한 줄 리스트와 2차원 리스트를 배워요.</p></a></li><li><a href="../pyadv6/?v=a98b5581"><h2>6. 파이썬다운 for</h2><p>enumerate와 zip으로 번호 없이 깔끔하게 반복해요.</p></a></li><li><a href="../pyadvcheck3/?v=a98b5581" class=ck><h2>확인문제 3</h2><p>리스트 짧게 쓰기, 파이썬다운 for 30문제</p></a></li><li><a href="../pyadv7/?v=a98b5581"><h2>7. 문자열 다루기</h2><p>자르고, 나누고, 잇고, 바꿔요.</p></a></li><li><a href="../pyadv8/?v=a98b5581"><h2>8. 튜플과 집합</h2><p>바뀌지 않는 묶음과 겹치지 않는 묶음을 배워요.</p></a></li><li><a href="../pyadvcheck4/?v=a98b5581" class=ck><h2>확인문제 4</h2><p>문자열 다루기, 튜플과 집합 30문제</p></a></li><li><a href="../pyadv9/?v=a98b5581"><h2>9. 딕셔너리</h2><p>번호 대신 이름표로 값을 찾아요.</p></a></li><li><a href="../pyadv10/?v=a98b5581"><h2>10. 함수의 특별한 기능</h2><p>여러 값 돌려주기, 기본값, 이름으로 넘기기를 배워요.</p></a></li><li><a href="../pyadvcheck5/?v=a98b5581" class=ck><h2>확인문제 5</h2><p>딕셔너리, 함수의 특별한 기능 30문제</p></a></li><li><a href="../pyadv11/?v=a98b5581"><h2>11. lambda와 정렬</h2><p>무엇을 보고 줄을 세울지 내가 정해요.</p></a></li><li><a href="../pyadv12/?v=a98b5581"><h2>12. 오류 처리</h2><p>오류가 나도 프로그램이 멈추지 않게 해요.</p></a></li><li><a href="../pyadvcheck6/?v=a98b5581" class=ck><h2>확인문제 6</h2><p>lambda와 정렬, 오류 처리 30문제</p></a></li><li><a href="../pyadv13/?v=a98b5581"><h2>13. 파일 다루기</h2><p>파일을 읽고 쓰고, 엑셀에서도 열리는 점수표를 다뤄요.</p></a></li><li><a href="../pyadv14/?v=a98b5581"><h2>14. 모듈</h2><p>남이 만든 도구를 가져오고, 내 도구도 만들어요.</p></a></li><li><a href="../pyadvcheck7/?v=a98b5581" class=ck><h2>확인문제 7</h2><p>파일 다루기, 모듈 30문제</p></a></li><li><a href="../pyadv15/?v=a98b5581"><h2>15. 강력한 도구 상자</h2><p>Counter, deque, heapq와 순열, 조합을 배워요.</p></a></li><li><a href="../pyadvcheck8/?v=a98b5581" class=ck><h2>확인문제 8</h2><p>강력한 도구 상자 30문제</p></a></li><li><a href="../pyadv16/?v=a98b5581"><h2>16. 클래스 1</h2><p>값과 할 일을 하나로 묶는 틀을 만들어요.</p></a></li><li><a href="../pyadv17/?v=a98b5581"><h2>17. 클래스 2</h2><p>상속으로 물려받고, 객체를 예쁘게 보여 줘요.</p></a></li><li><a href="../pyadvcheck9/?v=a98b5581" class=ck><h2>확인문제 9</h2><p>클래스 1, 클래스 2 30문제</p></a></li><li><a href="../pyadv18/?v=a98b5581"><h2>18. 마지막 작품</h2><p>배운 것을 모두 모아 도서관 프로그램을 완성해요.</p></a></li></ul>
+</div></body></html>

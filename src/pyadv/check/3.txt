@@ -1,0 +1,187 @@
+f 모두 더하세요.
+a = [3, 8, 5]
+print(____(a))
+> ans: sum
+> why: sum은 합을 구해요.
+---
+f 원래 리스트는 두고 줄 세운 새 리스트를 만드세요.
+a = [3, 8, 5]
+b = ____(a)
+print(a, b)
+> ans: sorted
+> why: sort는 a를 직접 바꾸고, sorted는 새로 만들어 줘요.
+---
+f 큰 것부터 줄 세우세요.
+a = [3, 8, 5]
+a.sort(____=True)
+print(a)
+> ans: reverse
+> why: reverse=True는 거꾸로라는 뜻이에요.
+---
+o
+a = [3, 1, 2]
+a.sort()
+print(a)
+> why: 작은 것부터 줄을 서요.
+---
+o
+a = [3, 1, 2]
+b = a.sort()
+print(b)
+> why: sort는 돌려주는 값이 없어서 None이에요.
+---
+o
+print([x * 2 for x in [1, 2, 3]])
+> why: 하나씩 꺼내 두 배로 만들어 담아요.
+---
+o
+print([x for x in [1, 2, 3, 4] if x % 2 == 0])
+> why: 짝수만 남아요.
+---
+f 1부터 5까지의 제곱을 만드세요.
+print([____ for i in range(1, 6)])
+> ans: i * i ;; i ** 2
+> why: for 앞에 담을 값을 써요.
+---
+f 60점 이상만 담으세요.
+a = [55, 60, 90]
+print([x for x in a ____ x >= 60])
+> ans: if
+> why: 조건은 맨 뒤에 if로 써요.
+---
+f 대괄호 없이 띄워서 보여 주세요.
+a = [3, 8, 5]
+print(____a)
+> ans: *
+> why: *를 붙이면 풀어서 넘겨요.
+---
+o
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+> why: b = a는 복사가 아니라 같은 상자에 붙인 다른 이름이에요.
+---
+o
+a = [1, 2]
+b = a.copy()
+b.append(3)
+print(a)
+> why: 복사본을 바꿔도 원래 것은 그대로예요.
+---
+o
+g = [[1, 2], [3, 4]]
+print(g[1][0])
+> why: 1번 줄의 0번 칸이에요.
+---
+c 2줄 3칸짜리 표를 바르게 만든 것은?
+-
+> opt: [[0] * 3 for i in range(2)] ;; [[0] * 3] * 2 ;; [0] * 2 * 3
+> ans: 1
+> why: 두 번째 것은 같은 줄을 두 번 넣어서 함께 바뀌어요.
+---
+o
+g = [[0] * 2] * 2
+g[0][0] = 5
+print(g)
+> why: 두 줄이 같은 리스트라서 함께 바뀌어요.
+---
+e 틀린 줄을 찾으세요. 평균 5.0이 나와야 해요.
+a = [3, 7, 5]
+avg = sum(a) / size(a)
+print(avg)
+> ans: 2 ;; avg = sum(a) / len(a)
+> why: 개수는 len으로 알아봐요.
+---
+f 리스트의 값을 바로 꺼내세요.
+for x ____ [3, 8]:
+    print(x)
+> ans: in
+> why: 번호 없이 값을 꺼내요.
+---
+f 번호와 값을 함께 꺼내세요.
+for i, x in ____(["가", "나"]):
+    print(i, x)
+> ans: enumerate
+> why: enumerate는 번호도 함께 줘요.
+---
+o
+for i, x in enumerate(["가", "나"], 1):
+    print(i, x)
+> why: 두 번째 값 1은 시작 번호예요.
+---
+f 두 리스트를 나란히 꺼내세요.
+for n, s in ____(["A", "B"], [90, 80]):
+    print(n, s)
+> ans: zip
+> why: zip은 지퍼처럼 짝을 지어 줘요.
+---
+o
+for a, b in zip([1, 2, 3], [10, 20]):
+    print(a + b)
+> why: 짧은 쪽에 맞춰 2번만 돌아요.
+---
+o
+a = [1, 2, 3]
+for x in a:
+    x = x * 10
+print(a)
+> why: x만 바뀌고 리스트는 그대로예요.
+---
+o
+for x in [1, 3, 5]:
+    if x == 3:
+        print("찾음")
+        break
+else:
+    print("없음")
+> why: break로 나와서 else는 하지 않아요.
+---
+o
+for x in [1, 3, 5]:
+    if x == 4:
+        break
+else:
+    print("없음")
+> why: 끝까지 돌았기 때문에 else를 해요.
+---
+c for의 짝인 else는 언제 실행될까요?
+for x in a:
+    if x == 3:
+        break
+else:
+    print("끝")
+> opt: break로 나왔을 때 ;; 언제나 ;; break 없이 끝까지 돌았을 때
+> ans: 3
+> why: 찾지 못했을 때 할 일을 쓰기 좋아요.
+---
+o
+a = [3, 8, 5]
+for x, y in zip(a, a[1:]):
+    print(y - x)
+> why: 이웃끼리 짝지어요. 8-3=5, 5-8=-3이에요.
+---
+e 틀린 줄을 찾으세요. 1. A가 나와야 해요.
+a = ["A"]
+for x, i in enumerate(a, 1):
+    print(f"{i}. {x}")
+> ans: 2 ;; for i, x in enumerate(a, 1):
+> why: enumerate는 번호가 앞, 값이 뒤예요.
+---
+o
+n = 0
+for c in "banana":
+    if c in "aeiou":
+        n += 1
+print(n)
+> why: 글자를 하나씩 꺼내 모음 a를 3번 세요.
+---
+o
+for x in reversed([1, 2, 3]):
+    print(x, end="")
+> why: 뒤에서부터 꺼내 이어서 보여 줘요.
+---
+o
+a = [70, 95, 80]
+print(max(a), a.index(max(a)))
+> why: 가장 큰 95는 1번 자리에 있어요.

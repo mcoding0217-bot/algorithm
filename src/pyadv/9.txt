@@ -1,0 +1,169 @@
+TITLE: 딕셔너리
+NAME: 딕셔너리
+ABOUT: 번호 대신 이름표로 값을 찾아요.
+LEAD: 딕셔너리는 <b>번호 대신 이름표(키)로</b> 값을 찾는 묶음이에요.
+## card
+d = {"사과": 3, "배": 5} :: **키: 값**을 쉼표로 나눠 써요. 비우려면 `{}`예요. :: d = {"사과": 3, "배": 5} ⏎ print(d["배"])
+d[키] = 값 :: 없는 키면 새로 넣고, 있는 키면 값을 바꿔요. :: d = {"사과": 3} ⏎ d["감"] = 7 ⏎ d["사과"] = 4 ⏎ print(d)
+d.get(키, 기본값) :: 키가 없으면 오류 대신 **기본값**을 줘요. :: d = {"사과": 3} ⏎ print(d.get("사과", 0), d.get("귤", 0))
+키 in d :: 그 **키**가 있는지 물어봐요. :: d = {"사과": 3} ⏎ print("사과" in d, 3 in d)
+for k, v in d.items(): :: 키와 값을 함께 꺼내요. :: d = {"사과": 3, "배": 5} ⏎ for k, v in d.items(): ⏎     print(k, v)
+d.keys()  d.values() :: 키만, 값만 꺼내요. :: d = {"사과": 3, "배": 5} ⏎ print(list(d.keys())) ⏎ print(sum(d.values()))
+d.pop(키)  del d[키] :: 키와 값을 지워요. `pop`은 값을 돌려줘요. :: d = {"사과": 3, "배": 5} ⏎ print(d.pop("배")) ⏎ print(d)
+## cmp 글자 수 세기
+string s = "banana";
+int cnt[26] = {0};
+for (int i = 0; i < s.size(); i++)
+    cnt[s[i] - 'a']++;
+for (int i = 0; i < 26; i++)
+    if (cnt[i] > 0)
+        cout << (char)(i + 'a') << " "
+             << cnt[i] << endl;
+===
+s = "banana"
+cnt = {}
+for c in s:
+    cnt[c] = cnt.get(c, 0) + 1
+for c in sorted(cnt):
+    print(c, cnt[c])
+===
+배열의 번호로 바꾸지 않고 **글자 그대로** 세요. 한글도, 낱말도 셀 수 있어요.
+## ex 전화번호부
+> say: 값을 찾기 전에 `in`으로 있는지 물어보면 안전해요.
+> in: 준호
+book = {"민아": "1234", "준호": "5678"}
+name = input()
+if name in book:
+    print(f"{name}의 번호는 {book[name]}")
+else:
+    print("없는 이름이에요")
+> try: 없는 이름을 입력해 보세요. `if`를 지우고 바로 찾으면 어떤 오류가 날까요?
+## ex 값 안에 리스트
+> say: 값에는 리스트도, 딕셔너리도 넣을 수 있어요.
+score = {"민아": [90, 80], "준호": [70, 100]}
+score["민아"].append(85)
+for name, a in score.items():
+    print(name, a, sum(a) / len(a))
+> try: 친구를 한 명 더 넣어 보세요.
+## ex 한 줄로 만들기
+> say: 리스트처럼 딕셔너리도 한 줄로 만들 수 있어요. `dict(zip(a, b))`는 두 리스트를 키와 값으로 묶어요.
+print({x: x * x for x in range(1, 5)})
+names = ["민아", "준호"]
+ages = [13, 14]
+print(dict(zip(names, ages)))
+> try: 키와 값을 뒤바꾼 `{v: k for k, v in d.items()}`도 만들어 보세요.
+## trap
+없는 키 찾기 :: `d["귤"]`처럼 없는 키를 찾으면 `KeyError`예요. `in`이나 `get`을 써요.
+값으로 찾기 :: `in`은 **키만** 봐요. 값은 `x in d.values()`로 봐요.
+처음 세는 키 :: 처음 나온 키에 바로 `d[c] += 1`을 하면 오류예요. `d.get(c, 0) + 1`을 넣어요.
+돌면서 지우기 :: 딕셔너리를 돌면서 키를 지우면 오류가 나요. 남길 것만 모아 새로 만들어요.
+## q 단어장
+> ask: 단어장이 준비돼 있어요. 영어 낱말을 입력받아 뜻을 출력하고, 없으면 `모르는 단어`를 출력하세요.
+> in: cat || bird || apple
+> hint: `get(키, 기본값)`을 쓰면 한 줄이에요.
+d = {"cat": "고양이", "dog": "개", "apple": "사과"}
+===
+d = {"cat": "고양이", "dog": "개", "apple": "사과"}
+w = input()
+print(d.get(w, "모르는 단어"))
+## q 낱말 세기
+> ask: 낱말 여러 개를 입력받아 `낱말 개수`를 **처음 나온 차례**로 한 줄씩 출력하세요.
+> in: 배 감 배 배 귤 감 || 별
+> hint: `d[w] = d.get(w, 0) + 1`로 세고 `items()`로 꺼내요. 넣은 차례가 그대로 남아요.
+d = {}
+for w in input().split():
+    d[w] = d.get(w, 0) + 1
+for k, v in d.items():
+    print(k, v)
+## q 장보기 계산
+> ask: 가격표가 준비돼 있어요. 산 물건을 한 줄에 여러 개 입력받아 모두 얼마인지 출력하세요.
+> in: 우유 빵 우유 || 사탕 || 빵 사탕 사탕
+> hint: 물건마다 `price[x]`를 더해요.
+price = {"우유": 1200, "빵": 1500, "사탕": 300}
+===
+price = {"우유": 1200, "빵": 1500, "사탕": 300}
+total = 0
+for x in input().split():
+    total += price[x]
+print(total)
+## q 이름과 점수 묶기
+> ask: 첫 줄에 이름들, 둘째 줄에 점수들을 입력받아 딕셔너리로 묶어 그대로 출력하세요. 점수는 정수예요.
+> use: zip
+> in: 민아 준호\n90 80 || 보라\n100
+> hint: `dict(zip(names, scores))`예요.
+names = input().split()
+scores = list(map(int, input().split()))
+print(dict(zip(names, scores)))
+## q 가장 많이 나온 것
+> ask: 투표 결과(이름 여러 개)를 입력받아 가장 많이 나온 이름과 표 수를 한 줄에 출력하세요. 1등은 한 명뿐이에요.
+> in: 민아 준호 민아 || 보라 || 가 나 나 다 나 가
+> hint: 먼저 세고, `items()`로 돌면서 가장 큰 값을 가진 키를 기억해요.
+d = {}
+for w in input().split():
+    d[w] = d.get(w, 0) + 1
+best = ""
+most = 0
+for k, v in d.items():
+    if v > most:
+        best = k
+        most = v
+print(best, most)
+## q 평균보다 높은 친구
+> ask: 점수표가 준비돼 있어요. 평균보다 점수가 높은 친구의 이름을 적힌 차례대로 한 줄에 하나씩 출력하세요.
+> use: items()
+> hint: 평균은 `sum(d.values()) / len(d)`예요.
+d = {"민아": 90, "준호": 60, "보라": 85, "하늘": 70}
+===
+d = {"민아": 90, "준호": 60, "보라": 85, "하늘": 70}
+avg = sum(d.values()) / len(d)
+for name, s in d.items():
+    if s > avg:
+        print(name)
+## q 첫 글자로 모으기
+> ask: 영어 낱말 여러 개를 입력받아 **첫 글자가 같은 것끼리** 리스트로 모아, 첫 글자의 알파벳 차례로 `a ['ant', 'apple']`처럼 출력하세요.
+> in: ant bee apple cat bear || dog
+> hint: 키가 없으면 먼저 빈 리스트 `d[c] = []`를 넣고, `append`해요.
+d = {}
+for w in input().split():
+    c = w[0]
+    if c not in d:
+        d[c] = []
+    d[c].append(w)
+for c in sorted(d):
+    print(c, d[c])
+## q 애너그램
+> ask: 두 낱말을 한 줄씩 입력받아 **같은 글자를 같은 개수만큼** 쓰면 `같은 글자`, 아니면 `다른 글자`를 출력하세요.
+> in: listen\nsilent || aab\nabb || abc\nabcd
+> hint: 낱말마다 글자를 센 딕셔너리를 만들어 `==`로 비교해요. 줄을 세워 비교해도 돼요.
+def count(s):
+    d = {}
+    for c in s:
+        d[c] = d.get(c, 0) + 1
+    return d
+
+if count(input()) == count(input()):
+    print("같은 글자")
+else:
+    print("다른 글자")
+## m 게임 가방
+> ask: 가방을 관리하는 프로그램이에요. 첫 줄에 명령의 수 n, 다음 n줄에 명령이 있어요.\n`줍기 물건 개수`는 물건을 넣고, `쓰기 물건 개수`는 빼요. 쓰려는 개수가 모자라면 `부족해요`를 출력하고 빼지 않아요. 다 쓰고 0개가 되면 가방에서 지워요.\n끝나면 가방을 `물건: 개수`로 **가나다 차례**로 출력하고, 비었으면 `빈 가방`을 출력하세요.
+> in: 4\n줍기 물약 3\n줍기 검 1\n쓰기 물약 2\n쓰기 방패 1 || 2\n줍기 열쇠 1\n쓰기 열쇠 1 || 3\n줍기 나무 5\n줍기 나무 2\n쓰기 나무 9
+> hint: 가진 개수는 `bag.get(물건, 0)`이에요. 0이 되면 `del bag[물건]`으로 지워요.
+n = int(input())
+bag = {}
+for i in range(n):
+    cmd, item, count = input().split()
+    count = int(count)
+    have = bag.get(item, 0)
+    if cmd == "줍기":
+        bag[item] = have + count
+    elif have < count:
+        print("부족해요")
+    else:
+        bag[item] = have - count
+        if bag[item] == 0:
+            del bag[item]
+if len(bag) == 0:
+    print("빈 가방")
+for item in sorted(bag):
+    print(f"{item}: {bag[item]}")

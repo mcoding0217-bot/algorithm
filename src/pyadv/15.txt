@@ -1,0 +1,176 @@
+TITLE: 강력한 도구 상자
+NAME: 강력한 도구 상자
+ABOUT: Counter, deque, heapq와 순열, 조합을 배워요.
+LEAD: 자주 쓰는 일은 <b>이미 만들어진 도구</b>가 있어요. 대회 문제에서도 큰 힘이 돼요.
+## card
+Counter(a) :: 무엇이 **몇 번** 나왔는지 한 번에 세요. :: from collections import Counter ⏎ c = Counter("banana") ⏎ print(c["a"], c["z"])
+c.most_common(2) :: 많이 나온 것부터 2개를 (값, 개수)로 줘요. :: from collections import Counter ⏎ print(Counter("banana").most_common(2))
+deque(a) :: **앞뒤로** 빠르게 넣고 빼는 줄이에요. :: from collections import deque ⏎ q = deque([1, 2, 3]) ⏎ q.append(4) ⏎ print(q.popleft(), list(q))
+q.appendleft(x)  q.rotate(1) :: 앞에 넣기, 오른쪽으로 한 칸 돌리기예요. :: from collections import deque ⏎ q = deque([1, 2, 3]) ⏎ q.rotate(1) ⏎ print(list(q))
+heapq.heappush(h, x) :: 넣으면 **가장 작은 것**이 늘 맨 앞에 오게 해요. :: import heapq ⏎ h = [] ⏎ for x in [5, 1, 3]: ⏎     heapq.heappush(h, x) ⏎ print(h[0])
+heapq.heappop(h) :: 가장 작은 것을 꺼내요. :: import heapq ⏎ h = [1, 5, 3] ⏎ heapq.heapify(h) ⏎ print(heapq.heappop(h), heapq.heappop(h))
+permutations(a, 2) :: 2개를 뽑아 **줄 세우는** 모든 방법이에요. :: from itertools import permutations ⏎ for p in permutations([1, 2, 3], 2): ⏎     print(p, end=" ")
+combinations(a, 2) :: 2개를 **고르기만** 하는 모든 방법이에요. :: from itertools import combinations ⏎ for c in combinations([1, 2, 3], 2): ⏎     print(c, end=" ")
+## cmp 둘을 고르는 모든 방법
+int a[4] = {3, 8, 5, 2}, best = 0;
+for (int i = 0; i < 4; i++)
+    for (int j = i + 1; j < 4; j++)
+        if (a[i] + a[j] <= 10 && a[i] + a[j] > best)
+            best = a[i] + a[j];
+cout << best << endl;
+===
+from itertools import combinations
+a = [3, 8, 5, 2]
+best = 0
+for x, y in combinations(a, 2):
+    if best < x + y <= 10:
+        best = x + y
+print(best)
+===
+3개를 고르려면 C++는 for를 하나 더 써야 하지만, 파이썬은 **숫자 2를 3으로** 바꾸면 돼요.
+## ex 낱말 순위
+> say: `Counter`는 딕셔너리와 똑같이 쓸 수 있고, 없는 키는 오류 대신 **0**을 줘요.
+from collections import Counter
+song = "비 눈 비 비 해 눈 비"
+c = Counter(song.split())
+print(c["비"], c["바람"])
+for word, n in c.most_common(2):
+    print(word, n)
+print(sum(c.values()))
+> try: `most_common(2)`를 `most_common(1)[0][0]`으로 바꿔 1등 낱말만 꺼내 보세요.
+## ex 급한 것부터 꺼내기
+> say: 튜플을 넣으면 **앞의 값**으로 차례를 정해요. 큰 것부터 꺼내려면 빼기를 붙여 넣어요.
+import heapq
+todo = []
+heapq.heappush(todo, (3, "게임"))
+heapq.heappush(todo, (1, "숙제"))
+heapq.heappush(todo, (2, "청소"))
+while todo:
+    n, work = heapq.heappop(todo)
+    print(n, work)
+> try: (0, "저녁 먹기")를 중간에 넣어 보세요.
+## ex 모든 경우 해 보기
+> say: 숫자 카드로 만들 수 있는 수를 모두 만들어요. `product`는 **같은 것을 또 뽑는** 경우까지 만들어요.
+from itertools import permutations, product
+cards = "123"
+nums = [int("".join(p)) for p in permutations(cards, 2)]
+print(nums)
+print(len(nums), max(nums))
+print(len(list(product(cards, repeat=2))))
+> try: 카드를 `"1123"`으로 바꾸면 같은 수가 생겨요. `set`으로 없애 보세요.
+## trap
+list.pop(0)은 느려요 :: 앞에서 꺼낼 때마다 뒤를 모두 당겨요. 줄이 길면 `deque`의 `popleft`를 써요.
+heap은 정렬된 리스트가 아니에요 :: 맨 앞 `h[0]`이 가장 작다는 것만 믿을 수 있어요.
+경우가 너무 많을 때 :: 10개를 줄 세우는 방법은 300만 개가 넘어요. 개수가 많으면 다른 방법을 찾아요.
+비어 있는데 꺼내기 :: 빈 `deque`나 heap에서 꺼내면 `IndexError`예요. `while q:`로 확인해요.
+## q 반장 선거
+> ask: 투표한 이름들을 입력받아 가장 많이 나온 이름과 표 수를 한 줄에 출력하세요. 1등은 한 명이에요.
+> use: Counter ;; most_common
+> in: 민아 준호 민아 보라 || 별이
+> hint: `most_common(1)[0]`은 (이름, 표 수) 튜플이에요.
+from collections import Counter
+name, n = Counter(input().split()).most_common(1)[0]
+print(name, n)
+## q 애너그램 한 줄로
+> ask: 두 낱말을 한 줄씩 입력받아 같은 글자를 같은 개수만큼 쓰면 `같아요`, 아니면 `달라요`를 출력하세요. `Counter`로 풀어요.
+> use: Counter
+> in: listen\nsilent || aab\nabb || abc\nabcd
+> hint: `Counter`끼리 `==`로 비교할 수 있어요.
+from collections import Counter
+if Counter(input()) == Counter(input()):
+    print("같아요")
+else:
+    print("달라요")
+## q 은행 줄
+> ask: 명령의 수 n과 명령 n줄을 입력받아요. `들어옴 이름`은 줄 뒤에 서고, `부름`은 맨 앞사람의 이름을 출력하고 내보내요. 줄이 비었으면 `없음`을 출력하세요.
+> use: deque ;; popleft
+> in: 5\n들어옴 민아\n들어옴 준호\n부름\n부름\n부름 || 2\n부름\n들어옴 보라
+> hint: `cmd = input().split()`에서 `cmd[0]`이 명령이에요.
+from collections import deque
+q = deque()
+for i in range(int(input())):
+    cmd = input().split()
+    if cmd[0] == "들어옴":
+        q.append(cmd[1])
+    elif len(q) > 0:
+        print(q.popleft())
+    else:
+        print("없음")
+## q 폭탄 돌리기
+> ask: 사람 수 n과 수 k를 한 줄에 입력받아요. 1번부터 n번까지 둥글게 앉아, **k번째 사람이 계속 빠져요.** 마지막에 남는 사람의 번호를 출력하세요.
+> use: deque
+> in: 7 3 || 5 1 || 1 4
+> hint: 앞사람을 꺼내 뒤로 보내는 일을 k - 1번 하고, 그다음 사람을 빼요.
+from collections import deque
+n, k = map(int, input().split())
+q = deque(range(1, n + 1))
+while len(q) > 1:
+    for i in range(k - 1):
+        q.append(q.popleft())
+    q.popleft()
+print(q[0])
+## q 작은 것끼리 합치기
+> ask: 구슬 묶음의 개수들을 입력받아요. **가장 작은 두 묶음**을 꺼내 합쳐서 다시 넣는 일을 하나가 남을 때까지 해요. 합칠 때마다 합친 개수만큼 점수를 얻어요. 점수의 합을 출력하세요.
+> use: heapq
+> in: 10 20 40 || 1 2 3 4 || 5
+> hint: `heapify`로 바꾸고, `heappop` 두 번, `heappush` 한 번을 되풀이해요.
+import heapq
+h = list(map(int, input().split()))
+heapq.heapify(h)
+total = 0
+while len(h) > 1:
+    x = heapq.heappop(h) + heapq.heappop(h)
+    total += x
+    heapq.heappush(h, x)
+print(total)
+## q 카드 세 장
+> ask: 첫 줄에 목표 수, 둘째 줄에 카드의 수들(3장 이상)을 입력받아요. 서로 다른 세 장의 합 가운데 **목표를 넘지 않는 가장 큰 합**을 출력하세요. 없으면 0이에요.
+> use: combinations
+> in: 21\n5 6 7 8 9 || 10\n9 9 9 || 100\n10 20 30 40
+> hint: `for c in combinations(a, 3):`에서 `sum(c)`를 봐요.
+from itertools import combinations
+goal = int(input())
+a = list(map(int, input().split()))
+best = 0
+for c in combinations(a, 3):
+    if best < sum(c) <= goal:
+        best = sum(c)
+print(best)
+## q 숫자 카드로 만든 수
+> ask: 0이 아닌 숫자 카드들을 붙여서 입력받아(예: `123`), 카드를 **모두 써서** 만들 수 있는 서로 다른 수가 몇 개인지, 그 가운데 가장 큰 수는 무엇인지 한 줄에 출력하세요.
+> use: permutations
+> in: 123 || 112 || 7
+> hint: `set`에 담으면 같은 수가 사라져요.
+from itertools import permutations
+s = input()
+nums = set([int("".join(p)) for p in permutations(s)])
+print(len(nums), max(nums))
+## q 자물쇠
+> ask: 0과 1로만 된 n자리 비밀번호 가운데 **1이 딱 k개**인 것이 몇 개인지 출력하세요. n과 k를 한 줄에 입력받아요.
+> use: product
+> in: 3 2 || 4 0 || 5 3
+> hint: `product([0, 1], repeat=n)`으로 모두 만들고 `sum(p) == k`인 것을 세요.
+from itertools import product
+n, k = map(int, input().split())
+count = 0
+for p in product([0, 1], repeat=n):
+    if sum(p) == k:
+        count += 1
+print(count)
+## m 병원 응급실
+> ask: 명령의 수 n과 명령 n줄을 입력받아요. `접수 이름 급한정도`는 환자를 받아요(급한 정도는 클수록 급해요). `진료`는 **가장 급한 환자**의 이름을 출력하고 내보내요. 급한 정도가 같으면 **먼저 온 사람**이 먼저예요. 환자가 없으면 `환자 없음`을 출력해요.\n끝나면 남은 환자 수를 `남은 환자: n`으로 출력하세요.
+> use: heapq
+> in: 7\n접수 민아 3\n접수 준호 9\n접수 보라 9\n진료\n진료\n진료\n진료 || 3\n진료\n접수 하늘 1\n접수 별이 5
+> hint: `(-급한정도, 온 차례, 이름)` 튜플을 heap에 넣어요.
+import heapq
+h = []
+n = int(input())
+for i in range(n):
+    cmd = input().split()
+    if cmd[0] == "접수":
+        heapq.heappush(h, (-int(cmd[2]), i, cmd[1]))
+    elif h:
+        print(heapq.heappop(h)[2])
+    else:
+        print("환자 없음")
+print(f"남은 환자: {len(h)}")

@@ -1,0 +1,277 @@
+f 틀을 만드는 낱말을 쓰세요.
+____ Dog:
+    pass
+print(Dog.__name__)
+> ans: class
+> why: 클래스 이름은 대문자로 시작해요.
+---
+f 객체를 만들 때 저절로 실행되는 메서드를 쓰세요.
+class Dog:
+    def ____(self, name):
+        self.name = name
+print(Dog("콩이").name)
+> ans: __init__
+> why: 밑줄을 앞뒤로 두 개씩 써요.
+---
+f 메서드의 첫 칸을 채우세요.
+class Dog:
+    def bark(____):
+        print("멍멍")
+Dog().bark()
+> ans: self
+> why: self는 객체 자기 자신이에요.
+---
+c self.name에서 self는 무엇일까요?
+class Dog:
+    def __init__(self, name):
+        self.name = name
+> opt: 클래스의 이름 ;; 파일의 이름 ;; 지금 그 객체 자신
+> ans: 3
+> why: "내 이름"이라는 뜻이에요.
+---
+o
+class P:
+    def __init__(self, x):
+        self.x = x
+a = P(3)
+b = P(7)
+a.x += 1
+print(a.x, b.x)
+> why: a와 b는 따로따로라서 a만 바뀌어요.
+---
+e 틀린 줄을 찾으세요. 1이 나와야 해요.
+class Light:
+    def __init__(self):
+        self.p = 0
+    def up(self):
+        p += 1
+a = Light()
+a.up()
+print(a.p)
+> ans: 5 ;;         self.p += 1
+> why: 내 값을 쓸 때는 self.을 붙여요.
+---
+e 틀린 줄을 찾으세요.
+class Dog:
+    def bark():
+        print("멍멍")
+a = Dog()
+a.bark()
+> ans: 2 ;;     def bark(self):
+> why: 메서드의 첫 칸은 언제나 self예요.
+---
+e 틀린 줄을 찾으세요. 5가 나와야 해요.
+class Dog:
+    def __init__(self):
+        self.age = 5
+a = Dog
+print(a.age)
+> ans: 4 ;; a = Dog()
+> why: 괄호를 붙여야 객체가 만들어져요.
+---
+o
+class Rect:
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+    def area(self):
+        return self.w * self.h
+print(Rect(3, 5).area())
+> why: 만든 객체의 가로와 세로를 곱해요.
+---
+o
+class C:
+    def __init__(self):
+        self.n = 0
+    def up(self):
+        self.n += 2
+c = C()
+for i in range(3):
+    c.up()
+print(c.n)
+> why: 2씩 세 번 커져서 6이에요.
+---
+o
+class S:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+a = [S("A", 80), S("B", 95)]
+print(max(a, key=lambda s: s.score).name)
+> why: 점수가 가장 큰 객체의 이름이에요.
+---
+c a.append(3)에서 append는 무엇일까요?
+a = [1, 2]
+a.append(3)
+> opt: 리스트 객체의 메서드 ;; 클래스의 이름 ;; 모듈
+> ans: 1
+> why: 리스트도 객체예요. 점을 찍어 일을 시켜요.
+---
+o
+class H:
+    def __init__(self, hp):
+        self.hp = hp
+    def attack(self, other):
+        other.hp -= 10
+a = H(50)
+b = H(50)
+a.attack(b)
+print(a.hp, b.hp)
+> why: 상대인 b의 체력만 10 줄어요.
+---
+o
+class P:
+    def __init__(self, x):
+        self.x = x
+a = P(1)
+b = a
+b.x = 9
+print(a.x)
+> why: b = a는 같은 객체에 붙인 다른 이름이에요.
+---
+c 클래스를 쓰면 좋은 점은?
+-
+> opt: 프로그램이 저절로 빨라져요 ;; 값과 할 일을 한 덩어리로 묶어요 ;; 오류가 나지 않아요
+> ans: 2
+> why: 캐릭터가 많아져도 헷갈리지 않아요.
+---
+f Animal을 물려받으세요.
+class Animal:
+    def eat(self):
+        print("냠냠")
+class Cat(____):
+    pass
+Cat().eat()
+> ans: Animal
+> why: 괄호 안에 부모의 이름을 써요.
+---
+o
+class A:
+    def hi(self):
+        print("A")
+class B(A):
+    def hi(self):
+        print("B")
+B().hi()
+> why: 같은 이름으로 다시 만들면 새것이 쓰여요.
+---
+o
+class A:
+    def hi(self):
+        print("A")
+class B(A):
+    def hi(self):
+        super().hi()
+        print("B")
+B().hi()
+> why: super()로 부모의 hi를 먼저 불렀어요.
+---
+f 부모의 __init__을 부르세요.
+class A:
+    def __init__(self, x):
+        self.x = x
+class B(A):
+    def __init__(self, x):
+        ____().__init__(x)
+print(B(5).x)
+> ans: super
+> why: 자식이 __init__을 새로 만들면 부모의 것을 직접 불러야 해요.
+---
+f print할 때 보여 줄 글자를 정하는 메서드를 쓰세요.
+class Cat:
+    def ____(self):
+        return "고양이"
+print(Cat())
+> ans: __str__
+> why: 글자를 return으로 돌려줘요.
+---
+e 틀린 줄을 찾으세요.
+class Cat:
+    def __str__(self):
+        print("고양이")
+print(Cat())
+> ans: 3 ;;         return "고양이"
+> why: __str__은 보여 주지 않고 글자를 돌려줘요.
+---
+f +가 할 일을 정하는 메서드를 쓰세요.
+class M:
+    def __init__(self, w):
+        self.w = w
+    def ____(self, other):
+        return M(self.w + other.w)
+print((M(3) + M(4)).w)
+> ans: __add__
+> why: a + b를 하면 a의 __add__가 불려요.
+---
+f ==로 비교하는 방법을 정하는 메서드를 쓰세요.
+class P:
+    def __init__(self, x):
+        self.x = x
+    def ____(self, other):
+        return self.x == other.x
+print(P(3) == P(3))
+> ans: __eq__
+> why: equal(같다)에서 온 이름이에요.
+---
+o
+class P:
+    def __init__(self, x):
+        self.x = x
+print(P(3) == P(3))
+> why: __eq__가 없으면 값이 같아도 서로 다른 객체라서 거짓이에요.
+---
+o
+class Animal:
+    pass
+class Cat(Animal):
+    pass
+print(isinstance(Cat(), Animal))
+> why: 물려받은 틀로 만든 객체도 Animal이에요.
+---
+o
+class C:
+    def area(self):
+        return 10
+class S:
+    def area(self):
+        return 20
+print(sum([x.area() for x in [C(), S()]]))
+> why: 메서드 이름이 같아서 한 번에 다룰 수 있어요.
+---
+c 물려받기가 어울리는 것은?
+-
+> opt: 바퀴는 자동차를 물려받아요 ;; 집은 사람을 물려받아요 ;; 강아지는 동물을 물려받아요
+> ans: 3
+> why: "강아지는 동물이다"처럼 말이 되어야 해요.
+---
+o
+class A:
+    def __init__(self):
+        self.x = 1
+class B(A):
+    def up(self):
+        self.x += 5
+b = B()
+b.up()
+print(b.x)
+> why: B는 __init__도 물려받아서 x가 1로 시작해요.
+---
+e 틀린 줄을 찾으세요. 3이 나와야 해요.
+class A:
+    def __init__(self):
+        self.x = 3
+class B(A):
+    def __init__(self):
+        self.y = 1
+print(B().x)
+> ans: 6 ;;         super().__init__()
+> why: 부모의 __init__을 부르지 않아서 x가 없어요.
+---
+o
+class W:
+    def __init__(self, n):
+        self.n = n
+    def __str__(self):
+        return f"{self.n:,}원"
+print(W(12000))
+> why: __str__이 돌려준 글자가 나와요.

@@ -1,0 +1,174 @@
+TITLE: 파일 다루기
+NAME: 파일 다루기
+ABOUT: 파일을 읽고 쓰고, 엑셀에서도 열리는 점수표를 다뤄요.
+LEAD: <code>with open</code>으로 파일을 열면 <b>닫는 것까지 저절로</b> 해 줘요.
+## note 연습용 파일
+<p>이 페이지에는 아래 파일 3개가 미리 들어 있어요. <b>실행할 때마다 처음 모습으로 돌아와요.</b> 내 컴퓨터의 파일은 바뀌지 않아요.</p>
+<div class="io"><div><p class="lb">memo.txt</p><pre>사과
+바나나
+포도</pre></div><div><p class="lb">num.txt</p><pre>3
+8
+5
+10</pre></div><div><p class="lb">score.csv</p><pre>이름,국어,수학
+민아,90,80
+준호,70,100
+보라,85,95</pre></div></div>
+## card
+with open(이름, "r", encoding="utf-8") as f: :: **읽으려고** 열어요. `encoding`은 한글이 깨지지 않게 해요. :: with open("memo.txt", "r", encoding="utf-8") as f: ⏎     print(f.read())
+f.read() :: 파일 전체를 글자 하나로 읽어요. :: with open("num.txt", "r", encoding="utf-8") as f: ⏎     s = f.read() ⏎ print(s.split())
+for line in f: :: **한 줄씩** 읽어요. 줄 끝의 줄 바꿈은 `strip()`으로 떼요. :: with open("memo.txt", "r", encoding="utf-8") as f: ⏎     for line in f: ⏎         print(line.strip(), end="/")
+open(이름, "w") :: **새로 쓰려고** 열어요. 있던 내용은 모두 지워져요. :: with open("new.txt", "w", encoding="utf-8") as f: ⏎     f.write("안녕\n") ⏎ print("저장했어요")
+open(이름, "a") :: **뒤에 이어** 써요. :: with open("memo.txt", "a", encoding="utf-8") as f: ⏎     f.write("귤\n") ⏎ with open("memo.txt", "r", encoding="utf-8") as f: ⏎     print(f.read().split())
+f.write(글자) :: 글자를 써요. 줄을 바꾸려면 `\n`을 직접 넣어요. :: with open("n.txt", "w", encoding="utf-8") as f: ⏎     f.write(str(7) + "\n") ⏎ print("숫자는 str로!")
+csv.reader(f) :: 쉼표로 나눈 표(CSV)를 한 줄씩 **리스트로** 읽어요. :: import csv ⏎ with open("score.csv", "r", encoding="utf-8") as f: ⏎     for row in csv.reader(f): ⏎         print(row)
+## cmp 파일에서 읽어 더하기
+freopen("num.txt", "r", stdin);
+int a, sum = 0;
+while (cin >> a)
+    sum += a;
+cout << sum << endl;
+===
+total = 0
+with open("num.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        total += int(line)
+print(total)
+===
+들여쓴 묶음이 끝나면 파일이 **저절로 닫혀요.** `int`는 줄 끝의 줄 바꿈을 알아서 무시해요.
+## ex 쓰고 다시 읽기
+> say: `"w"`로 쓴 다음 `"r"`로 다시 열어 확인해요. 만든 파일은 화면 아래에 보여요.
+menu = ["김밥", "라면", "우동"]
+with open("menu.txt", "w", encoding="utf-8") as f:
+    for i, m in enumerate(menu, 1):
+        f.write(f"{i}. {m}\n")
+
+with open("menu.txt", "r", encoding="utf-8") as f:
+    print(f.read())
+> try: `\n`을 지우면 파일이 어떻게 될까요?
+## ex 점수표 계산하기
+> say: 첫 줄은 제목이라 `next`로 한 줄 건너뛰어요. 읽은 값은 모두 **글자**라서 `int`로 바꿔요.
+import csv
+with open("score.csv", "r", encoding="utf-8") as f:
+    r = csv.reader(f)
+    next(r)
+    for name, kor, math in r:
+        print(name, (int(kor) + int(math)) / 2)
+> try: 수학이 90점 이상인 사람만 나오게 해 보세요.
+## ex 점수표 저장하기
+> say: 엑셀에서 열 때 한글이 깨지지 않게 하려면 `encoding="utf-8-sig"`를 써요. `newline=""`은 빈 줄이 끼는 것을 막아요.
+import csv
+rows = [["이름", "점수"], ["민아", 90], ["준호", 85]]
+with open("result.csv", "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.writer(f)
+    for row in rows:
+        w.writerow(row)
+print("저장했어요")
+> try: 친구를 한 명 더 넣어 보세요.
+## trap
+"w"는 지우고 시작해요 :: 있는 파일을 `"w"`로 열면 내용이 모두 사라져요. 이어 쓰려면 `"a"`예요.
+숫자를 write하기 :: `f.write(7)`은 오류예요. `str(7)`이나 f-string으로 써요.
+파일이 없을 때 :: 없는 파일을 `"r"`로 열면 `FileNotFoundError`예요. `try`로 잡을 수 있어요.
+한글이 깨질 때 :: 쓸 때와 읽을 때 모두 `encoding="utf-8"`을 적어요.
+파일의 자리 :: 내 컴퓨터에서는 **파이썬 파일과 같은 폴더**에 있는 파일을 열어요.
+## q 줄 번호 붙이기
+> ask: `memo.txt`를 읽어 `1: 사과`처럼 줄 번호를 붙여 출력하세요.
+> use: open( ;; enumerate
+> hint: `for i, line in enumerate(f, 1):`이고 `line.strip()`을 써요.
+with open("memo.txt", "r", encoding="utf-8") as f:
+    for i, line in enumerate(f, 1):
+        print(f"{i}: {line.strip()}")
+## q 가장 큰 수
+> ask: `num.txt`에 있는 수 가운데 가장 큰 수와 모두 몇 개인지를 한 줄에 출력하세요.
+> use: open(
+> hint: 모두 `int`로 바꿔 리스트에 담아요. 글자인 채로 비교하면 10보다 8이 커요.
+with open("num.txt", "r", encoding="utf-8") as f:
+    a = [int(line) for line in f]
+print(max(a), len(a))
+## q 저장하고 확인하기
+> ask: 이름 여러 개를 한 줄에 입력받아 `name.txt`에 **한 줄에 하나씩** 저장하고, 그 파일을 다시 읽어 내용을 그대로 출력하세요.
+> use: "w" ;; write
+> in: 민아 준호 보라 || 별이
+> hint: 이름 뒤에 `"\n"`을 붙여 써요.
+with open("name.txt", "w", encoding="utf-8") as f:
+    for x in input().split():
+        f.write(x + "\n")
+with open("name.txt", "r", encoding="utf-8") as f:
+    print(f.read())
+## q 이어 쓰기
+> ask: 과일 하나를 입력받아 `memo.txt`의 **뒤에 이어** 쓰고, 파일이 모두 몇 줄인지 출력하세요.
+> use: "a"
+> in: 귤 || 수박
+> hint: `"a"`로 열어 쓰고, `"r"`로 다시 열어 줄을 세요.
+x = input()
+with open("memo.txt", "a", encoding="utf-8") as f:
+    f.write(x + "\n")
+with open("memo.txt", "r", encoding="utf-8") as f:
+    print(len(f.readlines()))
+## q 없는 파일
+> ask: 파일 이름을 입력받아 있으면 내용을 출력하고, 없으면 `파일이 없어요`를 출력하세요.
+> use: try: ;; FileNotFoundError
+> in: memo.txt || secret.txt
+> hint: `open`하는 줄을 `try` 안에 넣어요.
+name = input()
+try:
+    with open(name, "r", encoding="utf-8") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("파일이 없어요")
+## q 수학 1등
+> ask: `score.csv`를 읽어 수학 점수가 가장 높은 사람의 이름과 점수를 한 줄에 출력하세요.
+> use: csv
+> hint: 첫 줄을 `next`로 건너뛰고, 지금까지 가장 높은 점수를 기억해요.
+import csv
+best = ""
+top = -1
+with open("score.csv", "r", encoding="utf-8") as f:
+    r = csv.reader(f)
+    next(r)
+    for name, kor, math in r:
+        if int(math) > top:
+            best = name
+            top = int(math)
+print(best, top)
+## q 짝수만 골라 저장
+> ask: `num.txt`에서 **짝수만** 골라 `even.txt`에 한 줄에 하나씩 저장하고, `even.txt`를 다시 읽어 그 합을 출력하세요.
+> use: even.txt ;; write
+> hint: 파일 두 개는 차례대로 열어도 돼요. 먼저 읽어 리스트에 담아 두세요.
+with open("num.txt", "r", encoding="utf-8") as f:
+    a = [int(line) for line in f]
+with open("even.txt", "w", encoding="utf-8") as f:
+    for x in a:
+        if x % 2 == 0:
+            f.write(f"{x}\n")
+with open("even.txt", "r", encoding="utf-8") as f:
+    print(sum([int(line) for line in f]))
+## q 딕셔너리로 읽기
+> ask: `score.csv`를 읽어 `{이름: 국어와 수학의 합}` 딕셔너리를 만들고, 이름을 입력받아 합을 출력하세요. 없는 이름이면 0을 출력하세요.
+> in: 민아 || 하늘 || 보라
+> hint: `d[name] = int(kor) + int(math)`로 담고 `d.get(이름, 0)`으로 찾아요.
+import csv
+d = {}
+with open("score.csv", "r", encoding="utf-8") as f:
+    r = csv.reader(f)
+    next(r)
+    for name, kor, math in r:
+        d[name] = int(kor) + int(math)
+print(d.get(input(), 0))
+## m 성적 처리 프로그램
+> ask: `score.csv`를 읽어 학생마다 총점을 구하고, **총점이 높은 차례**로 `rank.csv`에 저장해요. 첫 줄은 `등수,이름,총점`, 다음 줄부터 `1,보라,180`처럼 써요(총점이 같으면 가나다 차례).\n저장한 뒤 `rank.csv`를 다시 읽어 내용을 그대로 출력하세요.
+> use: rank.csv ;; sort
+> hint: (이름, 총점) 튜플을 담아 `key=lambda x: (-x[1], x[0])`으로 줄 세워요. 줄마다 f-string으로 쓰면 쉬워요.
+import csv
+a = []
+with open("score.csv", "r", encoding="utf-8") as f:
+    r = csv.reader(f)
+    next(r)
+    for name, kor, math in r:
+        a.append((name, int(kor) + int(math)))
+a.sort(key=lambda x: (-x[1], x[0]))
+with open("rank.csv", "w", encoding="utf-8") as f:
+    f.write("등수,이름,총점\n")
+    for i, (name, total) in enumerate(a, 1):
+        f.write(f"{i},{name},{total}\n")
+with open("rank.csv", "r", encoding="utf-8") as f:
+    print(f.read())

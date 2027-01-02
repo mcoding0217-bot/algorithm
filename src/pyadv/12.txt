@@ -1,0 +1,201 @@
+TITLE: 오류 처리
+NAME: 오류 처리
+ABOUT: 오류가 나도 프로그램이 멈추지 않게 해요.
+LEAD: 오류가 나면 프로그램이 멈춰요. <code>try</code>를 쓰면 <b>멈추지 않고 다음 일을 할 수 있어요.</b>
+## card
+try: ~ except: :: try 안에서 오류가 나면 **except로 건너가요.** :: try: ⏎     print(10 // 0) ⏎ except ZeroDivisionError: ⏎     print("0으로 나눌 수 없어요")
+except ValueError: :: 값의 모양이 잘못됐을 때예요. :: try: ⏎     n = int("셋") ⏎ except ValueError: ⏎     print("숫자가 아니에요")
+except (A, B): :: 여러 오류를 한 번에 잡아요. :: try: ⏎     print([1, 2][5]) ⏎ except (IndexError, KeyError): ⏎     print("그런 것은 없어요")
+except 오류 as e: :: 오류가 한 말을 e에 담아요. :: try: ⏎     int("x") ⏎ except ValueError as e: ⏎     print(e)
+else: :: 오류가 **없었을 때만** 해요. :: try: ⏎     n = int("7") ⏎ except ValueError: ⏎     print("잘못") ⏎ else: ⏎     print("좋아요", n)
+finally: :: 오류가 있든 없든 **언제나** 마지막에 해요. :: try: ⏎     print(1 // 0) ⏎ except ZeroDivisionError: ⏎     print("오류") ⏎ finally: ⏎     print("끝")
+raise ValueError("말") :: 내가 **직접 오류를** 일으켜요. :: def age(n): ⏎     if n < 0: ⏎         raise ValueError("나이는 0보다 커야 해요") ⏎ try: ⏎     age(-3) ⏎ except ValueError as e: ⏎     print(e)
+## cmp 잘못된 입력
+int n;
+cin >> n;          // 글자를 넣으면?
+if (cin.fail())
+    cout << "숫자가 아니에요" << endl;
+else
+    cout << n * 2 << endl;
+===
+try:
+    n = int(input())
+    print(n * 2)
+except ValueError:
+    print("숫자가 아니에요")
+===
+C++는 잘못된 값을 넣고도 계속 가지만, 파이썬은 **바로 오류로 알려 줘요.** 그래서 잡아서 처리하기 쉬워요.
+## ex 오류 메시지 읽기
+> say: 일부러 오류를 내 봤어요. **맨 마지막 줄**에 오류 이름과 까닭이 있어요. 어느 줄에서 났는지도 나와요.
+> err: 1
+d = {"사과": 3}
+a = [1, 2, 3]
+print(a[2])
+print(d["귤"])
+> try: `a[2]`를 `a[3]`으로 바꾸면 오류 이름이 무엇으로 바뀔까요? | `"3" + 5`도 써 보세요.
+## ex 될 때까지 다시 입력받기
+> say: `while True`와 함께 쓰면 바른 값이 올 때까지 물어볼 수 있어요.
+> in: 열둘\n12살\n12
+while True:
+    try:
+        age = int(input())
+        break
+    except ValueError:
+        print("숫자로 다시 써 주세요")
+print(f"{age}살이군요!")
+> try: 음수를 넣어도 다시 묻게 해 보세요.
+## ex 입력이 끝날 때까지 읽기
+> say: 더 읽을 줄이 없으면 `EOFError`가 나요. C++의 `while (cin >> a)`와 같은 일을 해요.
+> in: 3\n8\n5
+total = 0
+while True:
+    try:
+        total += int(input())
+    except EOFError:
+        break
+print("합:", total)
+> try: 입력에 줄을 더 넣어 보세요.
+## trap
+except만 쓰기 :: 오류 이름 없이 `except:`만 쓰면 내가 낸 **실수까지 숨겨져요.** 이름을 꼭 써요.
+try를 너무 길게 :: 오류가 날 수 있는 줄만 try에 넣어요. 그래야 어디가 문제인지 알 수 있어요.
+if로 되는 일 :: 0으로 나누는지처럼 미리 알 수 있으면 `if`로 확인해도 좋아요.
+많이 만나는 오류 이름 :: `NameError` 없는 이름, `TypeError` 종류가 안 맞음, `IndexError` 없는 자리, `KeyError` 없는 키, `ValueError` 잘못된 값이에요.
+## q 안전한 나눗셈
+> ask: 정수 두 개를 한 줄에 입력받아 몫을 출력하세요. 0으로 나누면 `나눌 수 없어요`를 출력하세요. `try`로 풀어 보세요.
+> use: try: ;; except ZeroDivisionError
+> in: 10 3 || 5 0 || 0 4
+> hint: 나누는 줄을 `try` 안에 넣어요.
+a, b = map(int, input().split())
+try:
+    print(a // b)
+except ZeroDivisionError:
+    print("나눌 수 없어요")
+## q 숫자일까?
+> ask: 한 줄을 입력받아 정수로 바꿀 수 있으면 1을 더한 값을, 아니면 `숫자가 아니에요`를 출력하세요.
+> use: try: ;; except ValueError
+> in: 12 || 열둘 || -5 || 3.5
+> hint: `int(input())`을 `try` 안에서 해요. `int("3.5")`도 오류예요.
+try:
+    print(int(input()) + 1)
+except ValueError:
+    print("숫자가 아니에요")
+## q 숫자만 더하기
+> ask: 한 줄에 숫자와 글자가 섞여 있어요. 정수로 바꿀 수 있는 것만 더한 값을 출력하세요.
+> use: try: ;; except
+> in: 3 사과 5 배 -2 || 가 나 || 10
+> hint: 하나씩 꺼내 `try` 안에서 바꿔 더하고, 오류면 `pass`해요.
+total = 0
+for x in input().split():
+    try:
+        total += int(x)
+    except ValueError:
+        pass
+print(total)
+## q 끝까지 읽기
+> ask: 정수가 한 줄에 하나씩 **몇 줄인지 모르게** 들어와요. 모두 읽어 가장 큰 수를 출력하세요. 적어도 한 줄은 있어요.
+> use: EOFError
+> in: 3\n8\n5 || -7 || 1\n2\n3\n4
+> hint: 리스트에 `append`하다가 `EOFError`가 나면 `break`해요.
+a = []
+while True:
+    try:
+        a.append(int(input()))
+    except EOFError:
+        break
+print(max(a))
+## q 자리와 키
+> ask: 첫 줄에 수 여러 개, 둘째 줄에 자리 번호를 입력받아 그 자리의 값을 출력하세요. 번호가 숫자가 아니면 `번호가 아니에요`, 없는 자리면 `없는 자리예요`를 출력하세요.
+> use: except ValueError ;; except IndexError
+> in: 5 6 7\n1 || 5 6 7\n9 || 5 6 7\n둘
+> hint: `except`를 두 개 이어서 쓸 수 있어요.
+a = input().split()
+try:
+    i = int(input())
+    print(a[i])
+except ValueError:
+    print("번호가 아니에요")
+except IndexError:
+    print("없는 자리예요")
+## q 성공과 마무리
+> ask: 한 줄을 입력받아 정수로 바꿔요. 성공하면 `성공: 값`, 실패하면 `실패`를 출력하고, 어느 쪽이든 마지막에 `검사 끝`을 출력하세요.
+> use: finally:
+> in: 42 || abc
+> hint: 언제나 하는 일은 `finally`에 써요.
+try:
+    n = int(input())
+    print(f"성공: {n}")
+except ValueError:
+    print("실패")
+finally:
+    print("검사 끝")
+## q 안전한 변환 함수
+> ask: 함수 `to_int(s, default=0)`을 만드세요. s를 정수로 바꿔 돌려주고, 바꿀 수 없으면 default를 돌려줘요.
+> use: def to_int(s, default=0) ;; try:
+> hint: `try` 안에서 `return int(s)`, `except`에서 `return default`예요.
+# 여기에 to_int를 만드세요
+
+
+print(to_int("15"))
+print(to_int("열"))
+print(to_int("x", -1))
+===
+def to_int(s, default=0):
+    try:
+        return int(s)
+    except ValueError:
+        return default
+
+print(to_int("15"))
+print(to_int("열"))
+print(to_int("x", -1))
+## q 잘못된 점수 막기
+> ask: 함수 `check(score)`를 만드세요. 점수가 0보다 작거나 100보다 크면 `ValueError`를 **직접 일으켜요.** 오류의 말은 `점수가 이상해요`예요. 괜찮으면 점수를 그대로 돌려줘요.
+> use: raise ValueError
+> in: 80 || 120 || -1
+> hint: `raise ValueError("점수가 이상해요")`예요.
+# 여기에 check를 만드세요
+
+
+try:
+    print(check(int(input())))
+except ValueError as e:
+    print(e)
+===
+def check(score):
+    if score < 0 or score > 100:
+        raise ValueError("점수가 이상해요")
+    return score
+
+try:
+    print(check(int(input())))
+except ValueError as e:
+    print(e)
+## m 절대 멈추지 않는 계산기
+> ask: 줄마다 `8 / 2`처럼 식이 들어와요(몇 줄인지 몰라요). 연산은 `+ - * /`이고 수는 정수예요. 줄마다 결과를 출력하되, 나눗셈은 **몫**을 출력해요.\n0으로 나누면 `0으로 나눌 수 없어요`, 그 밖에 잘못된 식(개수가 다르거나, 숫자가 아니거나, 모르는 기호)은 모두 `잘못된 식`을 출력해요. 입력이 끝나면 `계산 n번 성공`을 출력하고 끝내요.
+> use: EOFError ;; ZeroDivisionError ;; ValueError
+> in: 8 / 2\n5 / 0\n3 +\n둘 + 3\n7 * 6 || 1 ^ 2 || 10 - 15\n2 + 2
+> hint: `a, op, b = input().split()`은 개수가 다르면 `ValueError`예요. 모르는 기호도 `raise ValueError`로 보내면 한곳에서 처리할 수 있어요.
+ok = 0
+while True:
+    try:
+        a, op, b = input().split()
+        a = int(a)
+        b = int(b)
+        if op == "+":
+            print(a + b)
+        elif op == "-":
+            print(a - b)
+        elif op == "*":
+            print(a * b)
+        elif op == "/":
+            print(a // b)
+        else:
+            raise ValueError
+        ok += 1
+    except EOFError:
+        break
+    except ZeroDivisionError:
+        print("0으로 나눌 수 없어요")
+    except ValueError:
+        print("잘못된 식")
+print(f"계산 {ok}번 성공")

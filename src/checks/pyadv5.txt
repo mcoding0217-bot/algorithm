@@ -1,0 +1,225 @@
+o
+d = {"사과": 3, "배": 5}
+print(d["배"])
+> ans: 5
+> why: 배라는 이름표의 값은 5예요.
+---
+o
+d = {"a": 1}
+d["b"] = 2
+d["a"] = 9
+print(d)
+> ans: {'a': 9, 'b': 2}
+> why: 없는 키는 새로 넣고, 있는 키는 값을 바꿔요.
+---
+f 없는 키면 0이 나오게 하세요.
+d = {"a": 1}
+print(d.____("z", 0))
+> out: 0
+> ans: get
+> why: get은 키가 없어도 오류가 나지 않아요.
+---
+f 키와 값을 함께 꺼내세요.
+d = {"a": 1, "b": 2}
+for k, v in d.____():
+    print(k, v)
+> out: a 1\nb 2
+> ans: items
+> why: items는 (키, 값)을 하나씩 줘요.
+---
+f 값만 모두 더하세요.
+d = {"a": 1, "b": 2}
+print(sum(d.____()))
+> out: 3
+> ans: values
+> why: 값만 꺼낼 때는 values예요.
+---
+o
+d = {"a": 1, "b": 2}
+print("b" in d, 2 in d)
+> ans: True False
+> why: in은 키만 봐요. 2는 값이라서 거짓이에요.
+---
+o
+d = {}
+for c in "aba":
+    d[c] = d.get(c, 0) + 1
+print(d)
+> ans: {'a': 2, 'b': 1}
+> why: 처음이면 0에 1을 더해요. a는 2번, b는 1번이에요.
+---
+e 틀린 줄을 찾으세요. 글자를 세어야 해요.
+d = {}
+for c in "aa":
+    d[c] = d[c] + 1
+print(d)
+> out: {'a': 2}
+> ans: 3 ;;     d[c] = d.get(c, 0) + 1
+> why: 처음에는 키가 없어서 KeyError가 나요.
+---
+c d = {"a": 1}일 때 d["z"]를 꺼내면?
+print(d["z"])
+> opt: 0이 나와요 ;; None이 나와요 ;; KeyError가 나요
+> ans: 3
+> why: 없는 키를 대괄호로 찾으면 오류예요.
+---
+o
+d = {"a": 1, "b": 2}
+x = d.pop("a")
+print(x, d)
+> ans: 1 {'b': 2}
+> why: pop은 값을 돌려주고 그 키를 지워요.
+---
+o
+print(dict(zip(["a", "b"], [1, 2])))
+> ans: {'a': 1, 'b': 2}
+> why: 앞의 것이 키, 뒤의 것이 값이 돼요.
+---
+o
+print({x: x * x for x in [1, 2, 3]})
+> ans: {1: 1, 2: 4, 3: 9}
+> why: 키: 값 모양으로 한 줄에 만들어요.
+---
+o
+d = {"b": 1, "a": 2}
+for k in sorted(d):
+    print(k, d[k])
+> ans: a 2\nb 1
+> why: sorted는 키를 줄 세워요.
+---
+o
+d = {"민아": [90, 80]}
+d["민아"].append(70)
+print(len(d["민아"]))
+> ans: 3
+> why: 값이 리스트라서 append할 수 있어요.
+---
+c 친구 이름으로 전화번호를 찾기에 가장 좋은 것은?
+-
+> opt: 딕셔너리 ;; 집합 ;; 튜플
+> ans: 1
+> why: 이름표(키)로 값을 찾는 묶음이에요.
+---
+o
+def f(a):
+    return min(a), max(a)
+lo, hi = f([3, 8, 5])
+print(hi - lo)
+> ans: 5
+> why: 3과 8을 함께 돌려받아 빼요.
+---
+f 값 두 개를 함께 돌려주세요.
+def f(a, b):
+    ____ a + b, a * b
+x, y = f(3, 4)
+print(x, y)
+> out: 7 12
+> ans: return
+> why: 쉼표로 나란히 돌려줄 수 있어요.
+---
+o
+def f(a, b=10):
+    return a + b
+print(f(1), f(1, 2))
+> ans: 11 3
+> why: b를 안 주면 기본값 10을 써요.
+---
+o
+def f(a, b):
+    return a - b
+print(f(b=3, a=10))
+> ans: 7
+> why: 이름을 적었으니 a는 10, b는 3이에요.
+---
+f 값을 몇 개든 받게 하세요.
+def total(____args):
+    return sum(args)
+print(total(1, 2, 3))
+> out: 6
+> ans: *
+> why: *를 붙이면 모두 튜플로 묶어 받아요.
+---
+f 리스트를 풀어서 넘기세요.
+def add(a, b):
+    return a + b
+a = [3, 4]
+print(add(____))
+> out: 7
+> ans: *a
+> why: 부를 때의 *는 하나씩 풀어 줘요.
+---
+o
+def f():
+    print("A")
+print(f())
+> ans: A\nNone
+> why: A를 보여 준 뒤, 돌려준 것이 없어서 None이 나와요.
+---
+e 틀린 줄을 찾으세요.
+def f(a=1, b):
+    return a + b
+print(f(1, 2))
+> out: 3
+> ans: 1 ;; def f(a, b=1):
+> why: 기본값이 있는 것은 뒤쪽에 써요.
+---
+o
+def f(a):
+    a.append(9)
+x = [1]
+f(x)
+print(x)
+> ans: [1, 9]
+> why: 리스트는 같은 상자를 넘겨서 바깥도 바뀌어요.
+---
+o
+def f(n):
+    n = 100
+x = 1
+f(x)
+print(x)
+> ans: 1
+> why: 숫자는 함수 안에서 바꿔도 바깥은 그대로예요.
+---
+f 바깥 변수를 바꾸겠다고 알리세요.
+n = 1
+def up():
+    ____ n
+    n += 1
+up()
+print(n)
+> out: 2
+> ans: global
+> why: global을 적어야 바깥의 n을 바꿀 수 있어요.
+---
+o
+def twice(f, x):
+    return f(f(x))
+def plus(x):
+    return x + 3
+print(twice(plus, 1))
+> ans: 7
+> why: 함수도 넘길 수 있어요. 1 → 4 → 7이에요.
+---
+e 틀린 줄을 찾으세요. 14가 나와야 해요.
+def double(x):
+    print(x * 2)
+a = double(5) + 4
+print(a)
+> out: 14
+> ans: 2 ;;     return x * 2
+> why: 계산에 다시 쓸 값은 return으로 돌려줘요.
+---
+c print(f("김밥"))의 결과는?
+def f(menu, n=1):
+    return menu + str(n)
+> opt: 김밥 ;; 김밥1 ;; 오류
+> ans: 2
+> why: n을 안 줬으니 기본값 1을 써요.
+---
+o
+def f(*a):
+    return len(a)
+print(f(), f(5, 6))
+> ans: 0 2
+> why: 몇 개를 받았는지 세요. 하나도 없어도 돼요.

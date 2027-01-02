@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬(고급) 확인문제 7: 13. 파일 다루기, 14. 모듈 - 명문코딩컴퓨터학원 알고리즘 교실</title>
+<meta name="description" content="13. 파일 다루기, 14. 모듈에서 배운 것을 빈칸 채우기, 결과 알아내기, 틀린 줄 찾기 30문제로 확인해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:12px 0}
+.nums button{height:44px;border:0;border-radius:10px;background:#eef4f8;color:var(--ink);font:700 17px/1 "Gowun Dodum","Malgun Gothic",sans-serif;cursor:pointer}
+.nums .ok{background:#bfe6cb}.nums .see{background:#ffd9c9}.nums [aria-current]{box-shadow:inset 0 0 0 3px var(--cw)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;color:var(--sub)}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px}
+.tag{display:inline-block;background:var(--cwbg);color:#0d4d98;border-radius:99px;padding:2px 14px;font-size:16px;font-weight:700}
+.qt{font-size:21px;font-weight:700;margin:10px 0 12px}
+.io{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.io div{flex:1 1 180px;max-width:340px}.io p{margin:0 0 2px;font-size:16px;font-weight:700;color:var(--sub)}.io pre{padding:8px 14px;background:#fff}
+.bk{display:inline-block;min-width:3.2em;padding:0 8px;border-radius:7px;background:var(--goal);font-weight:700;text-align:center}
+.cl{display:block;width:100%;min-height:2em;padding:2px 10px;border:0;border-radius:7px;background:none;color:var(--ink);font:inherit;text-align:left;white-space:pre;cursor:pointer}.cl:hover{background:var(--cwbg)}.cl.pick{background:#ffe5dc}.cl.good{background:#bfe6cb}.cl span{display:inline-block;width:2em;color:#5d6f7d}
+#code.ls{display:inline-block;min-width:100%}
+.an{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0 0}.an label{flex:1 1 220px;max-width:420px;margin:0}
+.an input,.an textarea{font:700 20px/1.5 Consolas,"D2Coding",monospace}.an textarea{display:block;width:100%;height:4.4em;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+#op{display:grid;gap:8px;margin-top:14px;max-width:520px}#op .btn{text-align:left;padding:10px 18px;white-space:normal}#op .ok{background:#bfe6cb;color:var(--ink)}#op .x{background:var(--ccwbg);color:#a32c10}
+#fb{min-height:5.4em;margin:14px 0 0;padding:12px 18px;border-radius:14px;background:#f4f8fb}#fb p{margin:0}#fb.ok{background:#e3f5e8}#fb.x{background:#fff0ea}
+#fb code{white-space:pre-wrap}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=a98b5581">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=a98b5581">C언어</a><a href="../cpp/?v=a98b5581">C++언어</a><a href="../python/?v=a98b5581">파이썬</a><a href="../pyadv/?v=a98b5581" aria-current="true">파이썬(고급)</a><a href="../pgzero/?v=a98b5581">파이게임 제로</a><a href="../javascript/?v=a98b5581">자바스크립트</a><a href="../jsgame/?v=a98b5581">자바스크립트 게임</a><a href="../data/?v=a98b5581">자료구조</a><a href="../stl/?v=a98b5581">STL</a><a href="../method/?v=a98b5581">알고리즘</a><a href="../contest/?v=a98b5581">대회준비반</a><a href="../adv1/?v=a98b5581">알고리즘경시대회(고급)1</a><a href="../adv2/?v=a98b5581">알고리즘경시대회(고급)2</a><a href="../math/?v=a98b5581">이산수학</a><a href="../think/?v=a98b5581">컴퓨터 사고력</a><a href="../koi/?v=a98b5581">정보올림피아드 1차</a><a href="../koi2/?v=a98b5581">정보올림피아드 2차</a><a href="../itc/?v=a98b5581">청소년 IT경시대회</a><a href="../cospro3/?v=a98b5581">COS Pro 3급(C++)</a><a href="../cospro/?v=a98b5581">COS Pro 2급(C++)</a><a href="../cospro3py/?v=a98b5581">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=a98b5581">COS Pro 2급(파이썬)</a><a href="../aice2class/?v=a98b5581">에이스 퓨처 2급 수업</a><a href="../aice2/?v=a98b5581">에이스 퓨처 2급 모의고사</a><a href="../sql/?v=a98b5581">SQL</a><a href="../ip/?v=a98b5581">정보처리기능사(필기)</a><a href="../ipw/?v=a98b5581">정보처리기능사(실기)</a><a href="../algo/?v=a98b5581">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="파이썬(고급) 메뉴"><a href="../pyadv1/?v=a98b5581">1. C++에서 파이썬으로</a><a href="../pyadv2/?v=a98b5581">2. 숫자와 변수</a><a href="../pyadvcheck1/?v=a98b5581" class=ck>확인문제 1</a><a href="../pyadv3/?v=a98b5581">3. 입력과 출력</a><a href="../pyadv4/?v=a98b5581">4. 리스트</a><a href="../pyadvcheck2/?v=a98b5581" class=ck>확인문제 2</a><a href="../pyadv5/?v=a98b5581">5. 리스트 짧게 쓰기</a><a href="../pyadv6/?v=a98b5581">6. 파이썬다운 for</a><a href="../pyadvcheck3/?v=a98b5581" class=ck>확인문제 3</a><a href="../pyadv7/?v=a98b5581">7. 문자열 다루기</a><a href="../pyadv8/?v=a98b5581">8. 튜플과 집합</a><a href="../pyadvcheck4/?v=a98b5581" class=ck>확인문제 4</a><a href="../pyadv9/?v=a98b5581">9. 딕셔너리</a><a href="../pyadv10/?v=a98b5581">10. 함수의 특별한 기능</a><a href="../pyadvcheck5/?v=a98b5581" class=ck>확인문제 5</a><a href="../pyadv11/?v=a98b5581">11. lambda와 정렬</a><a href="../pyadv12/?v=a98b5581">12. 오류 처리</a><a href="../pyadvcheck6/?v=a98b5581" class=ck>확인문제 6</a><a href="../pyadv13/?v=a98b5581">13. 파일 다루기</a><a href="../pyadv14/?v=a98b5581">14. 모듈</a><a href="../pyadvcheck7/?v=a98b5581" class=ck aria-current="true">확인문제 7</a><a href="../pyadv15/?v=a98b5581">15. 강력한 도구 상자</a><a href="../pyadvcheck8/?v=a98b5581" class=ck>확인문제 8</a><a href="../pyadv16/?v=a98b5581">16. 클래스 1</a><a href="../pyadv17/?v=a98b5581">17. 클래스 2</a><a href="../pyadvcheck9/?v=a98b5581" class=ck>확인문제 9</a><a href="../pyadv18/?v=a98b5581">18. 마지막 작품</a></nav>
+<h1 style="font-size:clamp(34px,7vw,52px)">파이썬(고급) 확인문제 7</h1>
+<p style="margin:12px 0 18px"><b>13. 파일 다루기, 14. 모듈</b>에서 배운 것을 30문제로 확인해요. 빈칸을 채우고, 결과를 알아맞히고, 틀린 줄을 찾아봐요.</p>
+<section><p style="margin:0"><b id="sc" aria-live="polite"></b></p><div class="nums" id="ns" role="group" aria-label="문제 번호"></div>
+<div class="key"><span><i style="background:#bfe6cb"></i>맞힌 문제</span><span><i style="background:#ffd9c9"></i>정답을 본 문제</span><span><i style="background:#eef4f8"></i>아직 안 푼 문제</span></div>
+<div class="btns" style="margin-bottom:0"><button class="btn b" id="left">남은 문제로 가기</button><button class="btn b" id="again">처음부터 다시 풀기</button></div></section>
+<section id="card"><span class="tag" id="tg"></span><p class="qt" id="qt" tabindex="-1"></p><div class="io" id="io"></div><div id="pic"></div><pre tabindex="0"><code id="code"></code></pre>
+<form class="an" id="fm"><label><span id="lb"></span><input id="i1" autocomplete="off" autocapitalize="off" spellcheck="false"><textarea id="i2" autocapitalize="off" spellcheck="false"></textarea></label><button class="btn">확인하기</button></form>
+<div id="op"></div><div id="fb" aria-live="polite"></div>
+<div class="btns"><button class="btn b" id="pv">이전 문제</button><button class="btn" id="nx">다음 문제</button><button class="btn b" id="sh">정답 보기</button></div></section>
+<section><h2>다시 배우기</h2><p>헷갈리는 것이 있으면 다시 보고 와도 돼요.</p><div class="btns"><a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../pyadv13/?v=a98b5581">13. 파일 다루기</a><a class="btn b" style="text-decoration:none;display:inline-flex;align-items:center" href="../pyadv14/?v=a98b5581">14. 모듈</a></div><h3>다음에 배울 것</h3><div class="btns"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../pyadv15/?v=a98b5581">15. 강력한 도구 상자 배우기</a></div></section>
+</div>
+<script>
+const $=i=>document.getElementById(i),Q=[{"t": "f", "q": "파일을 열고 저절로 닫히게 하세요.", "c": "____ open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"hi\")\nprint(\"저장\")", "why": "with 묶음이 끝나면 파일이 저절로 닫혀요.", "out": "저장", "ans": ["with"]}, {"t": "c", "q": "새로 쓰려고 여는 것은?", "c": "open(\"a.txt\", ____)", "why": "w는 write예요. 있던 내용은 지워져요.", "ans": 2, "opt": ["\"r\"", "\"w\"", "\"a\""]}, {"t": "c", "q": "뒤에 이어 쓰려고 여는 것은?", "c": "open(\"a.txt\", ____)", "why": "a는 append예요.", "ans": 1, "opt": ["\"a\"", "\"w\"", "\"r\""]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "with open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"A\")\n    f.write(\"B\")\nwith open(\"a.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())", "why": "write는 줄을 바꾸지 않아서 붙어요.", "ans": ["AB"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "with open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"A\\n\")\nwith open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"B\\n\")\nwith open(\"a.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())", "why": "두 번째 w가 앞의 내용을 지웠어요.", "ans": ["B"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "with open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"3\\n8\\n\")\nwith open(\"a.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"5\\n\")\nt = 0\nwith open(\"a.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        t += int(line)\nprint(t)", "why": "a로 이어 써서 3, 8, 5가 모두 있어요.", "ans": ["16"]}, {"t": "e", "q": "틀린 줄을 찾으세요.", "c": "with open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(7)\nprint(\"저장\")", "why": "write는 글자만 쓸 수 있어요.", "out": "저장", "ans": 2, "fix": "    f.write(str(7))"}, {"t": "f", "q": "줄 끝의 줄 바꿈을 떼세요.", "c": "line = \"사과\\n\"\nprint(\"[\" + line.____() + \"]\")", "why": "파일에서 읽은 줄 끝에는 줄 바꿈이 붙어 있어요.", "out": "[사과]", "ans": ["strip", "rstrip"]}, {"t": "c", "q": "한글이 깨지지 않게 적는 것은?", "c": "open(\"a.txt\", \"r\", ____)", "why": "쓸 때와 읽을 때 똑같이 적어요.", "ans": 3, "opt": ["korean=True", "sep=\"utf-8\"", "encoding=\"utf-8\""]}, {"t": "f", "q": "없는 파일을 열 때 나는 오류를 잡으세요.", "c": "try:\n    open(\"none.txt\", \"r\")\nexcept ____:\n    print(\"없어요\")", "why": "파일을 찾지 못했다는 이름의 오류예요.", "out": "없어요", "ans": ["FileNotFoundError", "OSError"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "line = \"민아,90,80\"\nname, a, b = line.split(\",\")\nprint(name, int(a) + int(b))", "why": "CSV 한 줄은 쉼표로 나뉘어 있어요. 읽은 값은 글자라서 int로 바꿔요.", "ans": ["민아 170"]}, {"t": "c", "q": "CSV 파일은 어떤 파일일까요?", "c": "-", "why": "엑셀에서도 열 수 있어요.", "ans": 1, "opt": ["값을 쉼표로 나눈 표", "그림 파일", "소리 파일"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "with open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    for i in range(3):\n        f.write(f\"{i}\\n\")\nwith open(\"a.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(len(f.readlines()))", "why": "한 줄씩 세 번 썼어요.", "ans": ["3"]}, {"t": "e", "q": "틀린 줄을 찾으세요.", "c": "with open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"hi\")\nwith open(\"a.txt\", \"w\", encoding=\"utf-8\") as f:\n    print(f.read())", "why": "읽을 때는 r로 열어요.", "out": "hi", "ans": 3, "fix": "with open(\"a.txt\", \"r\", encoding=\"utf-8\") as f:"}, {"t": "c", "q": "\"w\"로 이미 있는 파일을 열면?", "c": "open(\"diary.txt\", \"w\")", "why": "소중한 파일을 w로 열지 않게 조심해요.", "ans": 3, "opt": ["오류가 나요", "뒤에 이어 써요", "있던 내용이 지워져요"]}, {"t": "f", "q": "모듈을 가져오세요.", "c": "____ math\nprint(math.sqrt(9))", "why": "C++의 #include와 비슷해요.", "out": "3.0", "ans": ["import"]}, {"t": "f", "q": "math에서 gcd만 꺼내 오세요.", "c": "____ math import gcd\nprint(gcd(12, 18))", "why": "이렇게 가져오면 앞에 math.을 붙이지 않아요.", "out": "6", "ans": ["from"]}, {"t": "f", "q": "별명을 붙이세요.", "c": "import math ____ m\nprint(m.floor(3.7))", "why": "as 뒤의 이름으로 짧게 불러요.", "out": "3", "ans": ["as"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "import math\nprint(math.ceil(7 / 2))", "why": "3.5를 올림하면 4예요.", "ans": ["4"]}, {"t": "e", "q": "틀린 줄을 찾으세요.", "c": "import math\nn = 16\nprint(sqrt(n))", "why": "import math로 가져오면 앞에 math.을 붙여요.", "out": "4.0", "ans": 3, "fix": "print(math.sqrt(n))"}, {"t": "c", "q": "random.randint(1, 6)에서 나올 수 있는 가장 큰 수는?", "c": "import random\nprint(random.randint(1, 6))", "why": "range와 달리 끝 수도 나와요.", "ans": 2, "opt": ["5", "6", "7"]}, {"t": "f", "q": "리스트에서 하나를 뽑으세요.", "c": "import random\nx = random.____([7, 7, 7])\nprint(x)", "why": "모두 7이라서 무엇을 뽑아도 7이에요.", "out": "7", "ans": ["choice"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "import random\na = [1, 2, 3]\nrandom.shuffle(a)\nprint(len(a), sum(a))", "why": "차례만 섞이고 들어 있는 수는 같아요.", "ans": ["3 6"]}, {"t": "e", "q": "틀린 줄을 찾으세요. 3이 나와야 해요.", "c": "import random\na = [1, 2, 3]\na = random.shuffle(a)\nprint(len(a))", "why": "shuffle은 a를 직접 섞고 돌려주는 값이 없어요.", "out": "3", "ans": 3, "fix": "random.shuffle(a)"}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "from datetime import date\nprint((date(2027, 3, 5) - date(2027, 3, 1)).days)", "why": "날짜끼리 빼면 며칠 차이인지 알 수 있어요.", "ans": ["4"]}, {"t": "o", "q": "화면에 무엇이 나올까요?", "c": "from datetime import date, timedelta\nprint(date(2027, 1, 31) + timedelta(days=1))", "why": "1월 31일의 다음 날이에요. 달도 알아서 넘어가요.", "ans": ["2027-02-01"]}, {"t": "c", "q": "weekday()가 0이면 무슨 요일일까요?", "c": "from datetime import date\nprint(date(2027, 3, 1).weekday())", "why": "월요일이 0, 일요일이 6이에요.", "ans": 1, "opt": ["월요일", "일요일", "토요일"]}, {"t": "c", "q": "내가 만든 tool.py의 함수를 쓰려면?", "c": "-", "why": "같은 폴더에 있는 파이썬 파일은 그대로 모듈이 돼요.", "ans": 2, "opt": ["open(\"tool.py\")", "import tool", "input(tool)"]}, {"t": "c", "q": "파일 이름을 random.py로 지으면 안 되는 까닭은?", "c": "import random", "why": "모듈과 같은 이름은 피해요.", "ans": 1, "opt": ["내 파일이 진짜 random 대신 불려서", "이름이 너무 길어서", "영어라서"]}, {"t": "c", "q": "if __name__ == \"__main__\": 안의 코드는 언제 실행될까요?", "c": "if __name__ == \"__main__\":\n    print(\"test\")", "why": "모듈을 시험하는 코드를 여기에 써요.", "ans": 3, "opt": ["import할 때만", "언제나", "그 파일을 직접 실행할 때만"]}],KEY='pyadvcheck7',MA=KEY.startsWith('math');
+const PICS={};
+const TYPE={f:'빈칸 채우기',o:MA?'답 쓰기':'결과 알아내기',e:'틀린 줄 찾기',c:'고르기'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// 푼 기록: 1은 맞힘, 2는 정답을 봄. 새로고침해도 남고, 창을 닫으면 지워져요
+let S=[],k=0,tried=false;try{S=JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 비교하기 좋게 다듬어요
+const PY=true,plain=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/"/g,PY?"'":'"').replace(/[₩￦]/g,'\\'),line=s=>plain(s).split('\n').map(x=>x.trim().replace(/\s+/g,' ')).join('\n').trim(),bare=s=>plain(s).replace(/("[^"]*"|'[^']*')|\s+/g,(m,x)=>x||''),word=s=>bare(s).replace(/;+$/,'');
+// 이산수학은 '15번'처럼 단위를 붙여 써도 맞아요
+const num=s=>plain(s).replace(/[\s,]+/g,'').replace(/(\d)[가-힣]+$/,'$1').toUpperCase(),same=(q,t)=>MA?num(t)===num(q.ans[0]):q.t==='o'?line(t)===line(q.ans[0]):q.ans.some(a=>word(a)===word(t)||a==='\\n'&&/^["']\\n["']$/.test(word(t)));
+function board(){const n=S.filter(x=>x===1).length;$('sc').textContent=n===Q.length?`${Q.length}문제를 모두 맞혔어요! 정말 대단해요!`:`${Q.length}문제 중 ${n}문제를 맞혔어요.`;$('left').hidden=n===Q.length;
+ [...$('ns').children].forEach((b,i)=>{b.className=S[i]===1?'ok':S[i]===2?'see':'';b.setAttribute('aria-label',`${i+1}번 ${S[i]===1?'맞힘':S[i]===2?'정답을 봄':'안 풂'}`);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+const right=q=>q.t==='c'?q.opt[q.ans-1]:q.t==='e'?`${q.ans}번 줄 → ${q.fix}`:q.ans[0];
+const say=(c,h)=>{$('fb').className=c;$('fb').innerHTML=h};
+function mark(q){if(q.t==='f')document.querySelector('.bk').textContent=q.ans[0];if(q.t==='e')$('code').children[q.ans-1].classList.add('good');if(q.t==='c')$('op').children[q.ans-1].classList.add('ok')}
+function good(){const q=Q[k];S[k]=1;save();board();mark(q);say('ok',`<p><b>맞았어요!</b></p><p>${esc(q.why)}</p>${q.t==='e'?`<p>고친 줄: <code>${esc(q.fix)}</code></p>`:''}`);$('sh').hidden=true;if(k<Q.length-1)$('nx').focus({preventScroll:true})}
+function bad(h){tried=true;$('sh').hidden=false;say('x',`<p><b>아쉬워요.</b></p><p>${h}</p>`)}
+function show(i,move){k=i;tried=false;const q=Q[i],L=q.c.split('\n');board();$('tg').textContent=`${i+1}번 · ${TYPE[q.t]}`;$('qt').textContent=q.q;
+ $('io').innerHTML=(q.in?`<div><p>입력</p><pre>${esc(q.in)}</pre></div>`:'')+(q.out&&q.t!=='o'?`<div><p>나와야 하는 결과</p><pre>${esc(q.out)}</pre></div>`:'');
+ $('pic').innerHTML=PICS[i]?PICS[i]():'';$('code').parentNode.hidden=q.c==='-';$('code').className=q.t==='e'?'ls':'';$('code').innerHTML=q.t==='e'?L.map((x,j)=>`<button type="button" class="cl"><span>${j+1}</span>${esc(x)}</button>`).join(''):esc(q.c).replace('____','<span class="bk">?</span>');
+ const typed=q.t==='f'||q.t==='o';$('fm').hidden=!typed;$('i1').hidden=q.t!=='f'&&!MA;$('i2').hidden=q.t!=='o'||MA;$('i1').value=$('i2').value='';$('lb').textContent=q.t==='f'?'빈칸에 들어갈 것':/^(pz|js|sort|data|stl|method|contest|math)/.test(KEY)?'답':'화면에 나오는 것 (줄이 바뀌면 Enter)';
+ $('op').hidden=q.t!=='c';$('op').innerHTML=q.t==='c'?q.opt.map(x=>`<button type="button" class="btn b">${esc(x)}</button>`).join(''):'';
+ [...$('op').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('x');bad('다른 것을 골라 보세요.')}});
+ if(q.t==='e')[...$('code').children].forEach((b,j)=>b.onclick=()=>{if(j===q.ans-1)good();else{b.classList.add('pick');bad(`${j+1}번 줄은 괜찮아요. 다른 줄을 살펴보세요.`)}});
+ $('pv').disabled=!i;$('nx').disabled=i===Q.length-1;$('sh').hidden=true;
+ if(S[i]){mark(q);say(S[i]===1?'ok':'',`<p><b>${S[i]===1?'맞힌 문제예요.':'정답을 본 문제예요. 다시 풀어 봐요.'}</b> 정답: <code>${esc(right(q))}</code></p><p>${esc(q.why)}</p>`)}
+ else say('',q.t==='e'?'<p>틀린 줄을 눌러 보세요.</p>':q.t==='c'?'<p>알맞은 것을 눌러 보세요.</p>':'<p>답을 쓰고 "확인하기"를 눌러요.</p>');
+ if(move){$('card').scrollIntoView({block:'start'});$('qt').focus({preventScroll:true})}}
+$('i1').oninput=()=>{const b=document.querySelector('.bk');if(b)b.textContent=$('i1').value||'?'};
+$('fm').onsubmit=e=>{e.preventDefault();const q=Q[k],t=$(q.t==='f'||MA?'i1':'i2').value;if(!t.trim()){say('','<p>답을 먼저 써 주세요.</p>');return}
+ if(same(q,t))return good();const a=[].concat(q.ans);if(MA)return bad('문제를 다시 읽고, 그림이나 표를 그려 보세요.');
+ bad(a.some(x=>bare(x)===bare(t))?'글자는 맞아요! 빈칸이나 줄 바꾸기를 확인해 보세요.':a.some(x=>word(x).toLowerCase()===word(t).toLowerCase())?'거의 맞았어요! 대문자와 소문자를 확인해 보세요.':q.t==='f'?'코드를 천천히 읽고 다시 써 보세요.':'컴퓨터가 된 것처럼 한 줄씩 따라가 보세요.')};
+$('sh').onclick=()=>{const q=Q[k];S[k]=2;save();board();mark(q);say('',`<p><b>정답:</b> <code>${esc(right(q))}</code></p><p>${esc(q.why)}</p>`);$('sh').hidden=true};
+$('pv').onclick=()=>show(k-1,true);$('nx').onclick=()=>show(k+1,true);
+$('left').onclick=()=>{for(let d=1;d<=Q.length;d++){const j=(k+d)%Q.length;if(S[j]!==1)return show(j,true)}};
+$('again').onclick=()=>{if(!S.some(Boolean)||confirm('푼 기록을 지우고 처음부터 다시 풀까요?')){S=[];save();show(0,true)}};
+Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>show(i,true);$('ns').append(b)});
+show(Math.max(0,Q.findIndex((q,i)=>S[i]!==1)));
+</script></body></html>

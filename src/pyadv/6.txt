@@ -1,0 +1,162 @@
+TITLE: 파이썬다운 for
+NAME: 파이썬다운 for
+ABOUT: enumerate와 zip으로 번호 없이 깔끔하게 반복해요.
+LEAD: 파이썬의 for는 <b>번호가 아니라 값을 바로</b> 꺼내요.
+## card
+for x in a: :: 값을 앞에서부터 하나씩 꺼내요. :: for x in [3, 8, 5]: ⏎     print(x)
+for c in 글자: :: 글자를 하나씩 꺼내요. :: for c in "abc": ⏎     print(c, end="/")
+enumerate(a) :: **번호와 값**을 함께 꺼내요. :: for i, x in enumerate(["가", "나"]): ⏎     print(i, x)
+enumerate(a, 1) :: 번호를 1부터 세요. :: for i, x in enumerate(["가", "나"], 1): ⏎     print(i, x)
+zip(a, b) :: 두 리스트를 **나란히** 꺼내요. :: for n, s in zip(["민아", "준호"], [90, 80]): ⏎     print(n, s)
+for ~ else: :: `break` 없이 **끝까지 돌았을 때만** else를 해요. :: for x in [1, 3, 5]: ⏎     if x == 4: ⏎         break ⏎ else: ⏎     print("4는 없어요")
+reversed(a) :: 뒤에서부터 꺼내요. :: for x in reversed([1, 2, 3]): ⏎     print(x, end=" ")
+## cmp 번호와 값
+string a[3] = {"사과", "배", "감"};
+for (int i = 0; i < 3; i++)
+    cout << i + 1 << ". " << a[i] << endl;
+===
+a = ["사과", "배", "감"]
+for i, name in enumerate(a, 1):
+    print(f"{i}. {name}")
+===
+`a[i]`를 쓰지 않아서 **자리를 벗어나는 실수**가 사라져요.
+## cmp 찾았는지 표시하기
+bool prime = true;
+int n = 7;
+for (int i = 2; i < n; i++)
+    if (n % i == 0) { prime = false; break; }
+if (prime) cout << "소수" << endl;
+===
+n = 7
+for i in range(2, n):
+    if n % i == 0:
+        break
+else:
+    print("소수")
+===
+`prime` 같은 표시 변수가 필요 없어요. `else`를 **for와 같은 칸**에 써요.
+## ex 값으로 도는 것과 번호로 도는 것
+> say: 값을 **바꿀** 때는 번호가 필요해요. x를 바꿔도 리스트는 그대로예요.
+a = [1, 2, 3]
+for x in a:
+    x = x * 10
+print(a)
+for i, x in enumerate(a):
+    a[i] = x * 10
+print(a)
+> try: 한 줄 리스트 `a = [x * 10 for x in a]`로도 바꿔 보세요.
+## ex 나란히 비교하기
+> say: 길이가 다르면 **짧은 쪽**에 맞춰 끝나요.
+answer = [1, 3, 2, 4]
+mine = [1, 2, 2, 4]
+score = 0
+for a, m in zip(answer, mine):
+    if a == m:
+        score += 25
+print(score, "점")
+> try: `enumerate(zip(answer, mine), 1)`로 몇 번을 틀렸는지도 알려 주세요. 변수는 `i, (a, m)`처럼 받아요.
+## ex 이웃끼리 비교하기
+> say: `zip(a, a[1:])`는 **옆에 있는 둘**을 짝지어 줘요.
+a = [3, 8, 5, 9]
+for x, y in zip(a, a[1:]):
+    print(f"{x} -> {y} : {y - x}")
+> try: 바로 앞보다 커진 곳이 몇 번인지 세어 보세요.
+## trap
+돌면서 지우기 :: 리스트를 돌면서 `remove`하면 몇 개를 건너뛰어요. 남길 것만 모아 새 리스트를 만들어요.
+값만 필요한데 번호 쓰기 :: `for i in range(len(a))`는 번호가 꼭 필요할 때만 써요.
+enumerate의 차례 :: 앞이 번호, 뒤가 값이에요. `for i, x in enumerate(a)`
+else의 자리 :: `else`를 `if`와 같은 칸에 쓰면 `if`의 짝이 돼요. `for`와 맞춰요.
+## q 모두 더하기
+> ask: 수 여러 개를 입력받아 **양수만** 더한 값을 출력하세요. 번호 없이 `for x in a`로 돌아 보세요.
+> in: 3 -1 5 || -1 -2 || 10
+> hint: 꺼낸 x가 0보다 클 때만 더해요.
+a = list(map(int, input().split()))
+total = 0
+for x in a:
+    if x > 0:
+        total += x
+print(total)
+## q 번호 붙이기
+> ask: 메뉴 여러 개를 한 줄에 입력받아 `1. 김밥`처럼 1번부터 번호를 붙여 출력하세요.
+> use: enumerate
+> in: 김밥 라면 떡볶이 || 우동
+> hint: `enumerate(a, 1)`은 1부터 세요.
+a = input().split()
+for i, x in enumerate(a, 1):
+    print(f"{i}. {x}")
+## q 성적표
+> ask: 첫 줄에 이름들, 둘째 줄에 점수들을 입력받아 `민아: 90`처럼 한 줄씩 출력하세요.
+> use: zip
+> in: 민아 준호\n90 80 || 보라\n100
+> hint: `for n, s in zip(names, scores):`예요.
+names = input().split()
+scores = input().split()
+for n, s in zip(names, scores):
+    print(f"{n}: {s}")
+## q 틀린 번호
+> ask: 첫 줄에 정답, 둘째 줄에 내 답을 입력받아 **틀린 문제 번호**(1번부터)를 한 줄에 하나씩 출력하세요. 틀린 것은 적어도 하나 있어요.
+> in: 1 2 3 4\n1 3 3 1 || 5 5\n5 4
+> hint: 번호를 세는 변수를 쓰거나, `enumerate(zip(a, b), 1)`을 `i, (x, y)`로 받아요.
+a = input().split()
+b = input().split()
+for i, (x, y) in enumerate(zip(a, b), 1):
+    if x != y:
+        print(i)
+## q 소수일까?
+> ask: 2 이상인 정수를 입력받아 소수면 `소수`, 아니면 `소수 아님`을 출력하세요. `for ~ else`로 풀어 보세요.
+> use: else: ;; break
+> in: 7 || 9 || 2 || 91
+> hint: 나누어떨어지면 `소수 아님`을 출력하고 `break`, `else`에서 `소수`를 출력해요.
+n = int(input())
+for i in range(2, n):
+    if n % i == 0:
+        print("소수 아님")
+        break
+else:
+    print("소수")
+## q 모음 세기
+> ask: 영어 소문자 단어를 입력받아 모음(a, e, i, o, u)이 몇 개인지 출력하세요.
+> in: banana || sky || education
+> hint: 글자를 하나씩 꺼내 `c in "aeiou"`인지 봐요.
+s = input()
+count = 0
+for c in s:
+    if c in "aeiou":
+        count += 1
+print(count)
+## q 더 오른 날
+> ask: 날마다의 기온을 입력받아 **바로 전날보다 높아진 날**이 며칠인지 출력하세요.
+> in: 10 12 11 15 || 5 5 5 || 1 2 3
+> hint: `zip(a, a[1:])`로 이웃을 짝지어요.
+a = list(map(int, input().split()))
+count = 0
+for x, y in zip(a, a[1:]):
+    if y > x:
+        count += 1
+print(count)
+## q 가위바위보
+> ask: 첫 줄에 내가 낸 것들, 둘째 줄에 친구가 낸 것들(가위, 바위, 보)을 입력받아 내가 **이긴 횟수**를 출력하세요.
+> in: 가위 바위 보\n보 보 바위 || 가위 가위\n바위 가위
+> hint: 이기는 짝 `["가위보", "바위가위", "보바위"]`를 만들고 `x + y`가 들어 있는지 봐요.
+a = input().split()
+b = input().split()
+win = ["가위보", "바위가위", "보바위"]
+count = 0
+for x, y in zip(a, b):
+    if x + y in win:
+        count += 1
+print(count)
+## m 보물 지도
+> ask: 첫 줄에 줄 수 n, 다음 n줄에 지도가 있어요. `.`은 땅, `*`은 보물이에요. 보물이 있는 곳을 `2줄 3칸`처럼 위에서부터 차례대로 모두 출력하세요(1부터 세요). 보물이 하나도 없으면 `보물이 없어요`를 출력하세요.
+> use: enumerate
+> in: 3\n..*\n...\n*.. || 2\n..\n.. || 1\n**
+> hint: 줄마다 `enumerate(글자, 1)`로 칸 번호를 세요. 찾은 개수도 세어 두세요.
+n = int(input())
+count = 0
+for i in range(1, n + 1):
+    for j, c in enumerate(input(), 1):
+        if c == "*":
+            print(f"{i}줄 {j}칸")
+            count += 1
+if count == 0:
+    print("보물이 없어요")
