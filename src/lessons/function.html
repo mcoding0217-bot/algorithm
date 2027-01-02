@@ -23,9 +23,9 @@ LEAD: 함수는 <b>일을 하나 맡아서 해 주는 작은 기계</b>예요. �
 <h3>함수 안에서 바꾸면 main도 바뀐다고 생각하는 것</h3><p>재료는 <b>복사해서</b> 넣어요. 함수 안의 a를 바꿔도 main의 x는 그대로예요. 위의 "값은 복사돼요"에서 확인해 봐요.</p></section>
 <section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
 <!--js-->
-const F={'add: 더하기':['add','return a + b;',(a,b)=>a+b],'sub: 빼기':['sub','return a - b;',(a,b)=>a-b],'mul: 곱하기':['mul','return a * b;',(a,b)=>a*b],'big: 더 큰 수':['big','if (a > b) return a;\n    return b;',Math.max]};
-$('mf').innerHTML=opts(Object.keys(F));
-const mw=()=>{const [n,c,f]=F[$('mf').value],a=$('ma').value,b=$('mb').value;if(![a,b].every(x=>/^-?\d{1,3}$/.test(x))){$('ms').innerHTML='<p>-999부터 999까지의 정수를 써 주세요.</p>';return}$('mc').textContent=`int ${n}(int a, int b) {\n    ${c}\n}\n\ncout << ${n}(${+a}, ${+b});`;$('ms').innerHTML=`<p>${n} 기계에 ${J(+a,'과','와')} ${eul(+b)} 넣으면 <b>${iga(f(+a,+b))}</b> 나와요.</p>`};
+const FX={'add: 더하기':['add','return a + b;',(a,b)=>a+b],'sub: 빼기':['sub','return a - b;',(a,b)=>a-b],'mul: 곱하기':['mul','return a * b;',(a,b)=>a*b],'big: 더 큰 수':['big','if (a > b) return a;\n    return b;',Math.max]};
+$('mf').innerHTML=opts(Object.keys(FX));
+const mw=()=>{const [n,c,f]=FX[$('mf').value],a=$('ma').value,b=$('mb').value;if(![a,b].every(x=>/^-?\d{1,3}$/.test(x))){$('ms').innerHTML='<p>-999부터 999까지의 정수를 써 주세요.</p>';return}$('mc').textContent=`int ${n}(int a, int b) {\n    ${c}\n}\n\ncout << ${n}(${+a}, ${+b});`;$('ms').innerHTML=`<p>${n} 기계에 ${J(+a,'과','와')} ${eul(+b)} 넣으면 <b>${iga(f(+a,+b))}</b> 나와요.</p>`};
 ['mf','ma','mb'].forEach(i=>$(i).oninput=mw);mw();
 const rd=(s,x)=>{s.v[x]=s.read();s.at('cin',`입력에서 <b>${eul(s.v[x])}</b> 읽어서 main의 ${x}에 넣어요.`);return s.v[x]};
 const FN=(f,m)=>TOP+f+'\n\n'+inMain(m).slice(TOP.length);

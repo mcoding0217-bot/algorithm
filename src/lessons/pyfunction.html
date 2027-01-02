@@ -25,9 +25,9 @@ return :: 결과를 돌려주고 함수를 <b>끝내요.</b>
 <h3>함수 안의 상자를 밖에서 쓰는 것</h3><p>함수 안에서 만든 상자는 함수가 끝나면 사라져요. 밖에서는 쓸 수 없어요.</p></section>
 <section><h2>퀴즈로 확인해요</h2><p id="score" aria-live="polite"></p><div id="quiz"></div></section>
 <!--js-->
-const F={'add: 더하기':['add','return a + b',(a,b)=>a+b],'sub: 빼기':['sub','return a - b',(a,b)=>a-b],'mul: 곱하기':['mul','return a * b',(a,b)=>a*b],'big: 더 큰 수':['big','if a > b:\n        return a\n    return b',Math.max]};
-$('mf').innerHTML=opts(Object.keys(F));
-const mw=()=>{const [n,c,f]=F[$('mf').value],a=$('ma').value,b=$('mb').value;if(![a,b].every(x=>/^-?\d{1,3}$/.test(x))){$('ms').innerHTML='<p>-999부터 999까지의 정수를 써 주세요.</p>';return}$('mc').textContent=`def ${n}(a, b):\n    ${c}\n\nprint(${n}(${+a}, ${+b}))`;$('ms').innerHTML=`<p>${n} 기계에 ${J(+a,'과','와')} ${eul(+b)} 넣으면 <b>${iga(f(+a,+b))}</b> 나와요.</p>`};
+const FX={'add: 더하기':['add','return a + b',(a,b)=>a+b],'sub: 빼기':['sub','return a - b',(a,b)=>a-b],'mul: 곱하기':['mul','return a * b',(a,b)=>a*b],'big: 더 큰 수':['big','if a > b:\n        return a\n    return b',Math.max]};
+$('mf').innerHTML=opts(Object.keys(FX));
+const mw=()=>{const [n,c,f]=FX[$('mf').value],a=$('ma').value,b=$('mb').value;if(![a,b].every(x=>/^-?\d{1,3}$/.test(x))){$('ms').innerHTML='<p>-999부터 999까지의 정수를 써 주세요.</p>';return}$('mc').textContent=`def ${n}(a, b):\n    ${c}\n\nprint(${n}(${+a}, ${+b}))`;$('ms').innerHTML=`<p>${n} 기계에 ${J(+a,'과','와')} ${eul(+b)} 넣으면 <b>${iga(f(+a,+b))}</b> 나와요.</p>`};
 ['mf','ma','mb'].forEach(i=>$(i).oninput=mw);mw();
 const two=(lo,hi)=>({ask:`${lo}부터 ${hi}까지의 정수 2개, 한 줄에`,check:ints(2,lo,hi)}),xy=s=>{[s.v.x,s.v.y]=s.ln().map(Number);s.at('x, y',`x에 ${s.v.x}, y에 ${s.v.y}. 이렇게 넣어요.`);return [s.v.x,s.v.y]};
 tracer('t1',[
