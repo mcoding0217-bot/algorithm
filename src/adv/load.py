@@ -55,13 +55,14 @@ def notes(v):
         a, b = l.split(" ", 1)
         if a == "짝": k[a].append(b.split(" => "))
         else: assert a not in k, l; k[a] = b
-    for a, x in N.items(): assert set("알눈느빠왜짝") <= set(x) and len(x["짝"]) == 3 and all(len(y) == 2 for y in x["짝"]), a
+    for a, x in N.items(): assert set("구예비알눈느빠왜짝") <= set(x) and len(x["짝"]) == 3 and all(len(y) == 2 for y in x["짝"]), a
     return N
+easy_ = lambda n: f'<div class="like"><b>🙂 쉽게 생각하면</b><p>{rich(n["비"])}</p></div>'
 def algo(n):
     a, b = n["알"].split(": ", 1); return a, b
 def whybox(n):
     r = lambda k, c, t: '<div class="%s"><b>%s</b><p>%s</p><strong>%s</strong></div>' % (c, t, *map(rich, n[k].split(" | ")))
-    return f'<div class="vs">{r("느", "bad", "🐢 그냥 풀면")}{r("빠", "good", "🚀 이 방법이면")}</div><p>{rich(n["왜"])}</p>'
+    return f'<div class="vs">{r("느", "bad", "🐢 그냥 풀면")}{r("빠", "good", "🚀 이 방법이면")}</div><h4>이렇게 하면 왜 답이 나올까요?</h4><p>{rich(n["왜"])}</p>'
 def pairs(n): return table(["문제에서는", "코드에서는"], n["짝"], cls="l")
 def grid(T):
     o = f'<h4>✏️ {rich(T["t"])}</h4><div class="scroll"><table class="hg"><tr><th>{rich(T["corner"])}</th>' + "".join(f"<th>{rich(x)}</th>" for x in T["head"]) + "</tr>"
@@ -77,8 +78,8 @@ def rules(R):
 def picture(v, f, alt): return f'<div class="pic"><img src="../{"adv%d" % v}/img/{f}.webp" alt="{q(alt)}" loading="lazy"></div>' if f else ""
 def example(ex):
     return "".join(f'<div class="ex2"><div><h4>입력{" 예 %d" % (i + 1) if len(ex) > 1 else " 예"}</h4><pre>{html.escape(a, quote=False)}</pre></div><div><h4>출력{" 예 %d" % (i + 1) if len(ex) > 1 else " 예"}</h4><pre>{html.escape(b, quote=False)}</pre></div></div>' for i, (a, b) in enumerate(ex))
-def statement(v, e):
-    return paras(e["text"]) + picture(v, e["fig"], e["t"] + " 문제를 그린 그림") + f'<h3>입력</h3>{paras(e["io"][0])}<h3>출력</h3>{paras(e["io"][1])}' + example(e["ex"])
+def statement(v, e, n):
+    return paras(e["text"]) + picture(v, e["fig"], e["t"] + " 문제를 그린 그림") + f'<h3>입력</h3>{paras(e["io"][0])}<h3>출력</h3>{paras(e["io"][1])}<div class="ask"><b>🎯 무엇을 구하나요?</b><p>{rich(n["구"])}</p></div>' + example(e["ex"]) + f'<h3>예제의 답은 왜 이럴까요?</h3><p>{rich(n["예"])}</p>'
 def be(a):
     """이에요/예요. 영어 줄임말은 XOR만 받침이 있다"""
     c = re.sub(r"\(.*?\)", "", a).strip()[-1]
@@ -92,8 +93,8 @@ def sites(key, n):
 def slows(e): return "".join(hide(f"🎯 부분 점수 코드 보기 ({html.escape(a)})", plain(re.sub("[«»]", "", c))) for a, c in e["slow"])
 def problem(v, e, n, name):
     key = e["site"].split()[1]; a, easy = algo(n); hints = e["hint"].split("\n")
-    P = [("문제 읽기", statement(v, e) + "<h3>먼저 스스로 생각해 봐요</h3><p>막힐 때만 하나씩 열어 봐요.</p>" + "".join(hide(f"💡 힌트 {i + 1}" if len(hints) > 1 else "💡 힌트", f"<p>{rich(h)}</p>") for i, h in enumerate(hints)))]
-    alg = (f'<p class="al"><b>{rich(a)}</b><span>{rich(easy)}</span></p><h3>👀 어떻게 알아챘을까요?</h3><p>{rich(n["눈"])}</p>')
+    P = [("문제 읽기", statement(v, e, n) + "<h3>먼저 스스로 생각해 봐요</h3><p>막힐 때만 하나씩 열어 봐요.</p>" + "".join(hide(f"💡 힌트 {i + 1}" if len(hints) > 1 else "💡 힌트", f"<p>{rich(h)}</p>") for i, h in enumerate(hints)))]
+    alg = (f'<p class="al"><b>{rich(a)}</b><span>{rich(easy)}</span></p><h3>👀 어떻게 알아챘을까요?</h3><p>{rich(n["눈"])}</p>' + easy_(n))
     # 2권은 스스로 찾는 연습이라 눌러야 보인다
     P.append(("어떤 알고리즘을 쓸까요?", alg if v == 1 else "<p>N의 크기와 문제의 말을 보고 먼저 떠올려 봐요. 아래쪽에는 풀이가 있으니 <b>생각한 다음</b> 내려가요.</p>" + hide("어떤 알고리즘인지 보기", alg)))
     P.append(("왜 이렇게 해야 할까요?", whybox(n) + (note("조심해요", [e["why"]]) if e["why"] else "")))
@@ -143,15 +144,18 @@ def mock(v, M, Q, A, N):
     for j, (e, (t, hs)) in enumerate(zip(Q, A["H"])):
         n = N[e["site"].split()[1]]; a, easy = algo(n); assert t == e["t"]
         sub = '<div class="sub"><b>내가 맞힌 점수</b>' + "".join(f'<label><input type="checkbox" data-p="{p}"> {rich(x)} <b>{p}점</b></label>' for x, p in e["pts"]) + "</div>"
-        sol = f'<p class="al"><b>{rich(a)}</b><span>{rich(easy)}</span></p><h3>👀 어떻게 알아챌까요?</h3><p>{rich(n["눈"])}</p><h3>왜 이렇게 해야 할까요?</h3>{whybox(n)}<h3>문제에 이렇게 적용해요</h3>{pairs(n)}' + paras(e["note"])
-        parts.append((f'{html.escape(e["t"])} <small>{sum(p for _, p in e["pts"])}점</small>', statement(v, e) + sub + "<h3>막힐 때만 봐요</h3>" + "".join(hide(f"💡 힌트 {k + 1}", f"<p>{rich(h)}</p>") for k, h in enumerate(hs)) + hide("풀이 보기", sol) + hide("정답 코드 보기", answer(e["src"]), "") + slows(e)))
+        sol = f'<p class="al"><b>{rich(a)}</b><span>{rich(easy)}</span></p><h3>👀 어떻게 알아챌까요?</h3><p>{rich(n["눈"])}</p>{easy_(n)}<h3>왜 이렇게 해야 할까요?</h3>{whybox(n)}<h3>문제에 이렇게 적용해요</h3>{pairs(n)}' + paras(e["note"])
+        parts.append((f'{html.escape(e["t"])} <small>{sum(p for _, p in e["pts"])}점</small>', statement(v, e, n) + sub + "<h3>막힐 때만 봐요</h3>" + "".join(hide(f"💡 힌트 {k + 1}", f"<p>{rich(h)}</p>") for k, h in enumerate(hs)) + hide("풀이 보기", sol) + hide("정답 코드 보기", answer(e["src"]), "") + slows(e)))
     toc, body = sections(parts); toc = re.sub(r" ?<small>.*?</small>", "", toc)
     timer = rd("timer.html").replace("MIN", str(M["mins"])).replace("TOT", str(tot))
     return dict(name=f"adv{v}m{i}", title=f"모의고사 {i}회", desc=f'{NAME[v]} 모의고사 {i}회. {M["mins"]}분 동안 새 문제 4개를 풀고 힌트와 풀이로 확인해요.', lead=TALK[i], chip=html.escape(M["t"]), toc=toc, body=timer + body, mins=M["mins"], probs=[r[0] for r in M["rows"]], tot=tot)
 STEPS = [("문제 읽기", "쉬운 말과 그림으로 읽어요. 막히면 힌트를 <b>하나씩만</b> 열어요."), ("어떤 알고리즘을 쓸까요?", "문제의 어느 말을 보고 알아채는지 배워요."), ("왜 이렇게 해야 할까요?", "그냥 풀 때와 몇 번 계산하는지 견주어 봐요."), ("문제에 어떻게 적용할까요?", "문제의 말이 코드에서 무엇이 되는지 짝지어 봐요."), ("손으로 해 보기", "표의 ? 칸을 생각하고 눌러서 확인해요."), ("소스코드 힌트", "빈칸을 채워 코드를 완성해요."), ("정답 보기", "다 해 본 다음에 열어요."), ("직접 내고 채점받기", "백준과 정올에 내 봐요.")]
+WORDS = [["N, M, K", "문제에서 정해 주는 수예요. **N이 얼마나 큰지**가 가장 큰 힌트!"], ["상자, 칸, 배열", "수를 담는 곳이에요. `a[3]`은 a 상자의 3번 칸이에요."], ["줄 세우기, 정렬", "작은 것부터 차례로 놓기예요. `sort`를 써요."], ["이분 탐색", "줄 세운 곳에서 **반씩 줄이며** 찾기예요."], ["구간", "l번부터 r번까지처럼 **이어진 칸들**이에요."], ["점과 길", "도시와 도로처럼 생각해요. 점과 길을 모은 것이 **그래프**예요."], ["트리, 뿌리, 잎", "동그랗게 도는 길이 없는 나무 모양이에요. 맨 위가 **뿌리**, 맨 아래가 **잎**이에요."], ["부모, 자식", "트리에서 바로 위가 부모, 바로 아래가 자식이에요."], ["대장, 부하", "세그먼트 트리에서 구간을 맡은 칸이 대장, 그 구간을 반씩 나눠 맡은 두 칸이 부하예요."], ["재귀", "함수가 **자기 자신을 다시 부르는** 것이에요."], ["DP, 다이나믹", "작은 답을 적어 두고 큰 답에 **다시 쓰는** 방법이에요."], ["1,000,000,007로 나눈 나머지", "답이 너무 커서 나머지만 적으라는 뜻이에요. 코드에서는 `MOD`라고 써요."], ["INF", "\"아직 몰라요, 아직 못 가요\"를 나타내는 **아주 큰 수**예요."], ["long long", "약 21억보다 큰 수를 담는 상자예요."], ["이야기의 수", "한 번 실행해서 **따로 푸는 문제가 몇 개**인지예요. 이야기마다 상자를 비워요!"]]
 def start(v, E):
     P = [(t, blocks(v, x)) for t, x in splith(E) if "시작해요" not in t and "이 책은" not in t and "무엇이 다를까요" not in t or "대회 문제는" in t]
     if v == 2: P.insert(0, ("고급 1과 무엇이 다를까요?", table(["고급 1", "고급 2"], [["단원 이름이 힌트예요.", "**어떤 방법인지** 스스로 찾아요."], ["힌트가 세 개예요.", "힌트가 **하나**예요."], ["만점 풀이만 봐요.", "**부분 점수**부터 차례로 풀어요."], ["천천히 풀어요.", "모의고사는 **시계**를 켜고 풀어요."]])))
+    P.append(("문제가 어려워 보일 때", "<p>알고리즘 이름을 몰라도 괜찮아요. 아래 네 가지를 차례로 물어보면 길이 보여요.</p>" + table(["나에게 묻기", "예) 구간 합 구하기"], [["**① 무엇을 구하나요?** 한 문장으로 말해 봐요.", "l번부터 r번까지 더한 수"], ["**② 작은 예제를 손으로 풀면?** 내가 하는 일을 지켜봐요.", "1 + 4 + 1을 더해서 6"], ["**③ 그대로 하면 몇 번 계산하나요?** 1억 번이 넘으면 느려요.", "10만 × 10만 = 100억 번. 너무 느려요!"], ["**④ 똑같은 일을 또 하는 곳은 어디인가요?** 거기를 줄이는 것이 알고리즘이에요.", "같은 수를 자꾸 또 더해요 → 미리 더해 적어 둬요"]], cls="l") + note("알고리즘은 외우는 마법이 아니에요", ["**같은 일을 두 번 하지 않는 방법**일 뿐이에요. 처음 읽고 모르는 것은 당연해요. 힌트를 열어도 지는 게 아니에요!"])))
+    P.append(("자주 나오는 말", table(["말", "쉬운 뜻"], WORDS, cls="l")))
     P.append(("문제마다 이 차례로 배워요", "<ol>" + "".join(f"<li><b>{a}</b><br>{b}</li>" for a, b in STEPS) + "</ol>" + note("별은 어려운 정도예요", ["★☆☆ 쉬워요", "★★☆ 생각해야 해요", "★★★ 도전! 선생님과 함께 풀어도 좋아요."]) + (note("점수에 대해", ["부분 점수 계획표의 점수는 **이 사이트의 연습 점수**예요. 백준에서는 모든 경우를 맞혀야 '맞았습니다'가 나와요."]) if v == 2 else "")))
     P.append(("Dev-C++ 준비하기", "<p>코드는 모두 <b>C++14</b>예요. 켜지 않으면 <code>for(int y : g[x])</code>에서 오류가 나요.</p><ol><li>메뉴에서 <b>도구 → 컴파일러 설정</b>을 눌러요.</li><li><b>컴파일러 추가 명령</b> 칸을 체크하고 <code>-std=c++14</code>라고 써요.</li></ol>"))
     toc, body = sections(P); lead = "새 알고리즘 15가지를 쉬운 것부터 배우고 백준 문제 32개를 풀어요. <b>다이나믹과 그래프</b>까지 배우고 오면 좋아요." if v == 1 else "알고리즘이 <b>둘씩 섞인</b> 문제 13개와 모의고사 3회를 풀어요. 고급 1을 먼저 배우고 와요."
@@ -160,7 +164,21 @@ def end(v, E):
     P = [(t.replace("1권에서 배운 것", "이런 문제는 이 방법으로").replace("2권에서 배운 것", "이렇게 섞어요"), blocks(v, x)) for t, x in splith(E) if "오답 노트" not in t]
     toc, body = sections(P)
     return dict(name=f"adv{v}end", title="대회 점수 올리기" if v == 1 else "대회 준비 마무리", desc=f"{NAME[v]}에서 배운 것을 한눈에 정리하고 대회에서 점수를 더 받는 방법을 알아봐요.", lead="새 알고리즘 15단원과 32문제를 모두 만났어요. 어떤 문제에 어떤 방법을 쓰는지 한눈에 봐요." if v == 1 else "섞인 문제 13개와 모의고사 12문제를 모두 만났어요. 틀린 문제를 <b>다시 푸는 것</b>이 상을 받는 지름길이에요.", chip="정리", toc=toc, body=body)
-DATA = {v: json.loads(rd(f"vol{v}.json")) for v in (1, 2)}; NOTE = {v: notes(v) for v in (1, 2)}
+# 교재 글 가운데 사이트에서 더 쉽게 바꾼 말: (문제 번호 또는 None=모두, 바꿀 말, 새 말). 교재에서 말이 바뀌면 여기서 멈춘다
+FIX = [(None, "첫 줄에 이야기의 수", "첫 줄에 이야기(따로 푸는 문제)의 수"), (None, "아이들에게 먼저", "자식에게 먼저"), (None, "공짜로 지나가면 아래층으로 내려가요", "공짜로 지나가면 다음 층으로 가요"),
+    ("11657", "첫 번째에는 3번과 2번 도시의 시간만 몰라요 → 알아요로 바뀌어요.", "첫째 바퀴에는 1 → 3과 1 → 2만 쓸모가 있어요. 2번과 3번 도시의 시간을 알게 돼요."), ("11657", "두 번째에는 3→4와 2→3이", "둘째 바퀴에는 3→4와 2→3이"), ("11657", '["1번", ["0", "5"', '["첫째 바퀴", ["0", "5"'), ("11657", '["2번", ["0"', '["둘째 바퀴", ["0"'), ("11657", '["3번", ["0"', '["셋째 바퀴", ["0"'),
+    ("11868", "3, 5, 7도 해 봐요.", "3, 5, 7도 해 봐요. (3과 5는 위 표와 같고, 7만 달라요)"), ("2098", "dp의 칸을 말로 풀어 봐요.", "dp의 칸을 말로 풀어 봐요. (스위치는 맨 오른쪽이 0번 도시예요)"),
+    ("1162", "1층은 포장 0개, 2층은 포장 1개!", "첫째 층은 포장 0개, 둘째 층은 포장 1개!"), ("3176", "4과 ", "4와 "), ("9370", '"교차로"', '"도착한 곳"'), ("5419", "y를 1, 2, 3 …번으로 바꿔요.", "y를 1, 2, 3 …번으로 바꿔요. **높은 섬이 1번**이에요.")]
+DATA = {v: json.loads(rd(f"vol{v}.json")) for v in (1, 2)}
+for no, a, b in FIX:
+    n = 0
+    for E in DATA.values():
+        for i, e in enumerate(E):
+            if no and (e["k"] != "q" or e["site"] != "백준 " + no): continue
+            s = json.dumps(e, ensure_ascii=False); k = s.count(a)
+            if k: n += k; E[i] = json.loads(s.replace(a, b))
+    assert n, (no, a)
+NOTE = {v: notes(v) for v in (1, 2)}
 def menu(v):
     return (("adv%dstart" % v, "시작하기 전에"), *((f"adv{v}u{i}", u[0]) for i, u in enumerate(UNITS[v], 1)), *((f"adv2m{i}", f"모의고사 {i}회") for i in (1, 2, 3) if v == 2), (f"adv{v}end", "대회 점수 올리기" if v == 1 else "대회 준비 마무리"))
 def pages(v, lessons):
