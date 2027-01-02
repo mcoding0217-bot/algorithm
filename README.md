@@ -157,6 +157,10 @@
 
 준비 수업(`aice2class/`) 10번의 원본은 클로드/aice-lesson/src예요. 같은 방법으로 점검한 뒤 data.js, ui.js, lesson.css를 src/aicelesson/에 복사해요.
 
+## 나의 학습 길
+- `path/`: 학생 화면, `path/teacher.html`: 선생님 화면. 원본은 클로드/나의학습길이에요. 그곳에서 고치고 `py build.py`와 시험(tests/)을 한 뒤 html, js, css 파일을 `src/path/`에 복사해요.
+- 회원과 기록은 Supabase의 `lp_` 표에 있어요. 만드는 SQL은 원본 폴더의 `supabase.sql`이에요. 비밀 키는 어디에도 적지 않아요.
+
 ## COS Pro 2급(C++)
 - `cospro/`, `coscheck1`~`coscheck10`: 모의고사 10회(10문제씩: 함수 작성 2, 빈칸 4, 한 줄 고치기 4), 50분. 문제는 `src/cospro/<회>.txt`(형식은 `load.py` 맨 위), 화면은 `page.html`, `play.js`, `cos.css`, 결과표와 그림 저장은 `result.js`, 메뉴 안내는 `about.html`.
 - 코드 실행과 채점은 브라우저 안에서 해요. `src/cospro/engine.js`는 cpp-editor의 `src/engine.js`를 복사한 것이라, 그쪽 실행기를 고치면 다시 복사해요.
