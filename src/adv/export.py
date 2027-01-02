@@ -10,7 +10,10 @@ txt = lambda L: "\n".join("".join(t for t, _ in l).rstrip() for l in L).strip("\
 both = lambda src, inp: [[[k, t] for t, k in l] for l in run(src, inp)]      # i: 넣은 글자, o: 나온 글자
 class Rec:
     def __init__(s, vol, *a): s.vol, s.ev, s.n, s.figs, s.ks = vol, [], 0, set(), dict(q=0, w=0, ex=0); s.add("intro")
-    def add(s, k, **v): s.ev.append(dict(k=k, **v))
+    skip = False
+    def add(s, k, **v):
+        if k in ("h1", "unit"): s.skip = v["t"] in ("문제가 어려워 보일 때", "자주 나오는 말")      # 사이트는 load.py의 start()가 따로 보여 준다
+        if not s.skip: s.ev.append(dict(k=k, **v))
     def __getattr__(s, k):
         if k.startswith("__"): raise AttributeError(k)
         return lambda *a, **kw: None      # 새 쪽, 차례처럼 종이에만 필요한 것
