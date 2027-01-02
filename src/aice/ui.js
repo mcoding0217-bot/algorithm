@@ -1,12 +1,11 @@
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cl=x=>JSON.parse(JSON.stringify(x));
 const KEY='aice-future2';let st={view:'home',set:0,q:0,mode:'',ans:[],end:0,done:false},pick=null,slot=null,out='',timer=0;
-const NUM='①②③④';
 // ===== 블록 그리기 =====  path가 있으면 고칠 수 있는 블록
 function dd(n,k,path,q){const v=n[k];return path?`<select data-p="${path}" data-k="${k}" aria-label="고르기">${opts(n.t,k,q).map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<span class="dd">${esc(v)}<i>▾</i></span>`}
 function val(n,path,q,f,live){if(n)return blk(n,path,q,f,live);return path?`<button class="hole${slot===path?' on':''}" data-slot="${path}" data-sh="v" aria-label="블록 안 빈 구멍"></button>`:'<span class="hole"></span>'}
 function blk(n,path,q,f,live){
  if(n.t==='?'){const x=f[n.id];if(x)return`<span class="fill ${live===2?'good':''}"><b class="no">${NUM[n.id-1]}</b>${blk(x,live===1?'b'+n.id:'',q,f,live)}</span>`;
-  const t=`<b class="no">${NUM[n.id-1]}</b> 이 블록을 바꾸세요`;return live===1?`<button class="blank ${n.sh}${slot==='b'+n.id?' on':''}" data-slot="b${n.id}" data-sh="${n.sh}">${t}</button>`:`<span class="blank ${n.sh}">${t}</span>`}
+  const t=`<b class="no">${NUM[n.id-1]}</b> ${live===1?'여기에 끼워요':'이 블록을 바꾸세요'}`;return live===1?`<button class="blank ${n.sh}${slot==='b'+n.id?' on':''}" data-slot="b${n.id}" data-sh="${n.sh}">${t}</button>`:`<span class="blank ${n.sh}">${t}</span>`}
  const C=(k,h)=>`<div class="cb ${k}">${h}</div>`,ro=(l,b)=>`<div class="arm"><em>${l}</em><div class="st">${b.map(x=>blk(x,'',q,f,live)).join('')}</div></div>`,hd=h=>`<div class="hd">${h}</div>`,v=x=>val(x,'',q,f,live);
  if(n.t==='wake')return C('wake',hd('“ <span class="dd">지니야</span> ” 호출어 감지시 반복 실행')+ro('',n.b));
  if(n.t==='if')return C('flow',hd('만약 '+v(n.c))+ro('하기',n.a)+(n.c2?hd('다른 경우 '+v(n.c2))+ro('하기',n.a2):'')+(n.e?ro('아니라면',n.e):''));
@@ -26,18 +25,22 @@ function info(q){let h='';
  return h&&`<div class="info">${h}</div>${q.make?`<p class="make"><b>진짜 시험에서는</b> 이것도 직접 만들어요: ${MAKE[q.make]}</p>`:''}`}
 const head=(q,i)=>`<h2 class="qt"><b>${i+1}</b> <span>${q.title} <small>${PT[i]}점</small></span></h2>`;
 const conds=q=>q.cond?`<ol class="cond">${q.cond.map(c=>`<li>${c}</li>`).join('')}</ol>`:'';
+const who=q=>!q.tests?'':q.make==='img'?'<p class="who">▶ 를 누르면 사진을 <b>컴퓨터가 대신</b> 하나씩 넣어 봐요.</p>':`<p class="who">▶ 를 누르면 <b>컴퓨터가 대신</b> ${q.tests.map(x=>`“${x}”`).join(', ')} 하고 말해 봐요. 마이크는 필요 없어요.</p>`;
 const sol=(q,ans)=>`<div class="sol"><h3>정답</h3>${q.mc?`<p class="big">${NUM[q.a]} ${q.mc[q.a]}</p>`:prog(q,q.ans,2)}<h3>쉬운 풀이</h3><ul>${q.ex.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 // ===== 채점 · 저장 =====
 const right=(q,a)=>q.mc?a===q.a:!!a&&same(q,a);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const Q=()=>EXAMS[st.set].qs[st.q];
 const filled=(q,a)=>q.mc?a!=null:Object.keys(q.ans).every(k=>a&&a[k]);
-function go(v){Object.assign(st,v);pick=slot=null;out='';save();draw();scrollTo(0,0)}
+function go(v){Object.assign(st,v);pick=slot=null;out='';save();draw();scrollTo(0,st.view==='home'?0:$('#app').offsetTop)}
+const busy=()=>st.mode&&!st.done&&st.ans.some((a,i)=>a!=null&&(typeof a==='number'||Object.keys(a).length));
+// 지우기 전에 한 번 더 물어봄. 처음 누르면 글자가 바뀌고 false
+const sure=(t,word,msg)=>{if(t.dataset.sure)return true;t.dataset.sure=1;t.textContent=word;t.classList.add('ask');toast(msg);return false};
 function begin(set,mode){go({view:'test',set,mode,q:0,ans:EXAMS[set].qs.map(q=>q.mc?null:{}),done:false,end:mode==='exam'?Date.now()+36e5:0})}
 // ===== 화면 =====
 function home(){return`<section class="hero"><h1>에이스 퓨처 2급<br>모의고사</h1><p>빈칸에 블록을 끼워 넣고, 진짜로 실행해 봐요!</p>
  <ul class="facts"><li><b>8문제</b>고르기 1 + 블록 7</li><li><b>60분</b>시험 시간</li><li><b>60점</b>이상이면 합격</li></ul></section>
- ${st.view==='home'&&st.ans.length&&!st.done&&st.mode?`<button class="btn wide" data-a="resume">풀던 ${EXAMS[st.set].name} 이어서 하기</button>`:''}
+ ${st.view==='home'&&st.ans.length&&!st.done&&st.mode?`<div class="again"><button class="btn wide" data-a="resume">풀던 ${EXAMS[st.set].name} 이어서 하기 <small>(${st.mode==='exam'?'시험':'연습'} ${st.q+1}번)</small></button><button class="btn line" data-a="restart">↺ 처음부터 다시 시작하기</button></div>`:''}
  <div class="sets">${EXAMS.map((e,i)=>`<section class="card" style="--c:${e.c}"><h2>${e.name}<small>${e.sub}</small></h2><p>${e.qs.map(q=>q.kind).slice(1).join(', ')}</p><button class="btn" data-a="prac" data-i="${i}">연습하기</button><button class="btn line" data-a="exam" data-i="${i}">시험 보기 (60분)</button></section>`).join('')}</div>
  <section class="how"><h2>이렇게 풀어요</h2><ol><li>아래에 있는 <b>주어진 블록</b>을 눌러요.</li><li>빨간 <b>빈칸</b>을 누르면 쏙 들어가요. 끌어다 놓아도 돼요.</li><li>블록 안의 <b>▼ 이름</b>과 <b>숫자</b>, <b>글자</b>도 알맞게 바꿔요.</li><li><b>실행해 보기</b>로 잘 되는지 확인해요.</li></ol></section>
  <section class="ideas"><h2>시험 전에 꼭 기억할 10가지</h2><div>${IDEAS.map(([t,d,b])=>`<article><h3>${t}</h3><p>${d}</p><div class="sc">${blk(b,'',{},{},0)}</div></article>`).join('')}</div></section>
@@ -46,19 +49,22 @@ function test(){const e=EXAMS[st.set],q=Q(),a=st.ans[st.q],ex=st.mode==='exam',s
  const nav=e.qs.map((x,i)=>`<button data-go="${i}" class="${i===st.q?'on ':''}${show?(right(x,st.ans[i])?'ok':'no'):filled(x,st.ans[i])?'did':''}" aria-label="${i+1}번 문제">${i+1}</button>`).join('');
  const main=q.mc?`<div class="mc">${q.mc.map((m,i)=>`<button data-mc="${i}" class="${a===i?'on':''}${show?(i===q.a?' ok':a===i?' no':''):''}" ${show?'disabled':''}><b>${NUM[i]}</b><span>${m}</span></button>`).join('')}</div>`
   :`<div class="work"><div class="sc">${prog(q,a,show?0:1)}</div></div>${show?'':`<h3 class="tt">주어진 블록 <small>여러 번 써도 돼요</small></h3>${tray(q,1)}`}`;
- return`<div class="bar"><button class="btn line sm" data-a="home">처음으로</button><b>${e.name} ${show?'다시 보기':ex?'시험':'연습'}</b>${ex&&!show?'<span id="clock"></span>':''}</div><nav>${nav}</nav>
- <article class="q"><p class="kind">${q.kind}</p>${head(q,st.q)}<div class="${q.mc?'':'two-col'}">${q.mc?'':`<div>${conds(q)}${info(q)}</div>`}<div>${main}
- <div class="acts">${q.mc||show?'':'<button class="btn" data-a="run">▶ 실행해 보기</button><button class="btn line" data-a="clear">모두 빼기</button>'}${ex||show?'':'<button class="btn green" data-a="check">정답 확인</button><button class="btn line" data-a="hint">힌트</button><button class="btn line" data-a="sol">풀이 보기</button>'}</div><div id="out" aria-live="polite">${show?`<p class="msg ${right(q,a)?'ok':'no'}">${right(q,a)?'맞았어요!':'아쉬워요. 풀이를 보고 다시 해 봐요.'}</p>`+sol(q):out}</div></div></div>
+ return`<div class="bar"><button class="btn line sm" data-a="home">처음으로</button><b>${e.name} ${show?'다시 보기':ex?'시험':'연습'}</b>${ex&&!show?'<span id="clock"></span>':''}<button class="btn line sm" data-a="restart">↺ 처음부터 다시 시작하기</button></div><nav>${nav}</nav>
+ <article class="q"><p class="kind">${q.kind}</p>${head(q,st.q)}<div class="${q.mc?'':'two-col'}">${q.mc?'':`<div>${conds(q)}${info(q)}${show?'':who(q)}</div>`}<div>${main}
+ <div class="acts">${q.mc||show?'':'<button class="btn" data-a="run">▶ 실행해 보기</button><button class="btn line" data-a="clear">모두 빼기</button>'}${ex||show?'':'<button class="btn green" data-a="check">정답 확인</button><button class="btn line" data-a="hint">힌트</button><button class="btn line" data-a="sol">풀이 보기</button>'}${!q.mc&&(show||!ex)?'<button class="btn code" data-a="real">🖥️ 실제 코디니에서 해 보기</button>':''}</div><div id="out" aria-live="polite">${show?`<p class="msg ${right(q,a)?'ok':'no'}">${right(q,a)?'맞았어요!':'아쉬워요. 풀이를 보고 다시 해 봐요.'}</p>`+(out||sol(q)):out}</div></div></div>
  <div class="acts end"><button class="btn line" data-go="${st.q-1}" ${st.q?'':'disabled'}>이전 문제</button>${st.q<7?`<button class="btn" data-go="${st.q+1}">다음 문제</button>`:show?'<button class="btn" data-a="result">점수 보기</button>':`<button class="btn green" data-a="${ex?'submit':'finish'}">${ex?'다 풀었어요! 내기':'점수 보기'}</button>`}</div></article>`}
 function result(){const e=EXAMS[st.set],ok=e.qs.map((q,i)=>right(q,st.ans[i])),s=ok.reduce((t,o,i)=>t+(o?PT[i]:0),0);
  return`<section class="hero"><h1>${s}점</h1><p>${s===100?'만점이에요! 정말 대단해요!':s>=60?'합격이에요! 잘했어요!':'60점까지 '+(60-s)+'점 남았어요. 틀린 문제를 다시 보면 꼭 할 수 있어요!'}</p></section>
  <div class="res">${e.qs.map((q,i)=>`<button data-go="${i}" class="${ok[i]?'ok':'no'}"><b>${i+1}</b><span>${q.kind}</span><em>${ok[i]?'○ '+PT[i]+'점':'✕ 다시 보기'}</em></button>`).join('')}</div>
- <div class="acts end"><button class="btn line" data-a="home">처음으로</button><button class="btn" data-a="prac" data-i="${st.set}">${e.name} 다시 연습하기</button></div>`}
+ <div class="acts end"><button class="btn line" data-a="home">처음으로</button><button class="btn" data-a="prac" data-i="${st.set}">${e.name} 연습으로 다시 풀기</button><button class="btn green" data-a="restart">↺ 처음부터 다시 시작하기</button></div>`}
 function draw(){const y=scrollY;$('#app').innerHTML=st.view==='test'?test():st.view==='result'?result():home();scrollTo(0,y);clearInterval(timer);if(st.view==='test'&&st.mode==='exam'&&!st.done){const t=()=>{const s=Math.max(0,Math.ceil((st.end-Date.now())/1000)),c=$('#clock');if(c){c.textContent=`남은 시간 ${s/60|0}분 ${String(s%60).padStart(2,'0')}초`;c.className=s<300?'hurry':''}if(!s)go({view:'result',done:true,q:0})};timer=setInterval(t,1000);t()}}
-function runView(q,a){const r=run(q,a);return`<div class="chat"><h3>실행 결과</h3>${r.log.slice(0,60).map(l=>`<p class="${l.w}">${l.w==='al'?'<small>알림창</small>':l.l&&l.l!=='한국어'?`<small>${l.l} 음성</small>`:''}${l.w==='pic'?pic(q,l.x):esc(l.w==='me'&&q.pics&&q.pics[l.x]?'':l.x)||'(아무 말도 없어요)'}</p>`).join('')}${r.err?`<p class="er">멈췄어요! ${r.err}</p>`:''}</div>`}
+const chatLog=(q,log)=>`<div class="chat">${lines(q,log)}</div>`;
+const lines=(q,log)=>log.slice(0,60).map(l=>`<p class="${l.w}">${l.w==='al'?'<small>알림창</small>':l.l&&l.l!=='한국어'?`<small>${l.l} 음성</small>`:''}${l.w==='pic'?pic(q,l.x):esc(l.w==='me'&&q.pics&&q.pics[l.x]?'':l.x)||'(아무 말도 없어요)'}</p>`).join('');
+function runView(q,a){const r=run(q,a);return`<div class="chat"><h3>실행 결과</h3>${lines(q,r.log)}${r.err?`<p class="er">멈췄어요! ${r.err}</p>`:''}</div>`}
 // ===== 블록 끼우기 =====
 function place(path,i){const q=Q(),f=st.ans[st.q],n=cl(q.tray[i]),sh=SPEC[n.t][1],b=$(`[data-slot="${path}"]`);
  if(!b)return;if(b.dataset.sh!==sh){toast(sh==='s'?'이 블록은 위아래로 끼우는 블록이에요. 줄이 비어 있는 빈칸에 넣어요.':'이 빈칸에는 위아래로 끼우는 블록(설정, 말하기 등)이 들어가요.');return}
+ if(sh==='v'){const m=fitAt(q,f,path,n.t);if(m){toast(m);return}}
  const p=path.split('/'),id=p[0].slice(1);if(p.length===1)f[id]=n;else{let o=f[id];for(const k of p.slice(1,-1))o=o[k];o[p[p.length-1]]=n}pick=slot=null;out='';$('#toast').className='';save();draw()}
 function at(path){const p=path.split('/');let o=st.ans[st.q][p[0].slice(1)];for(const k of p.slice(1))o=o[k];return o}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',3200)}
@@ -72,17 +78,21 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-c
  const set_=h=>{out=h;draw();$('#out').scrollIntoView({block:'nearest',behavior:'smooth'})};
  switch(d.a){
   case'home':go({view:'home'});break;case'resume':go({view:'test'});break;
-  case'prac':begin(+d.i,'prac');break;case'exam':begin(+d.i,'exam');break;
+  case'prac':case'exam':if(busy()&&!sure(t,'새로 시작할래요',`풀던 ${EXAMS[st.set].name} 답이 지워져요. 괜찮으면 한 번 더 눌러요.`))break;begin(+d.i,d.a);break;
+  case'restart':if(!st.done&&!sure(t,'네, 다시 시작할래요','지금까지 쓴 답이 모두 지워져요. 괜찮으면 한 번 더 눌러요.'))break;$('#toast').className='';begin(st.set,st.mode);break;
+  case'real':set_(realPanel(q,x=>pic(q,x),l=>chatLog(q,l)));break;
   case'run':set_(runView(q,a));break;case'clear':st.ans[st.q]={};out='';pick=slot=null;save();draw();break;
   case'hint':set_(`<div class="hintbox"><h3>힌트</h3><ul>${q.hint.map(h=>`<li>${h}</li>`).join('')}</ul></div>`);break;
   case'sol':set_(sol(q));break;
   case'check':if(!filled(q,a)){set_(`<p class="msg no">${q.mc?'먼저 답을 골라 주세요.':'아직 빈칸이 남아 있어요.'}</p>`);break}
-   set_(right(q,a)?`<p class="msg ok">딩동댕! 맞았어요!</p>${sol(q)}`:`<p class="msg no">조금만 더! ${q.mc?'힌트를 보고 다시 골라 봐요.':'실행 결과를 보고 어디가 이상한지 찾아봐요.'}</p>${q.mc?'':runView(q,a)}`);break;
+   set_(right(q,a)?`<p class="msg ok">딩동댕! 맞았어요!</p>${sol(q)}`:`<p class="msg no">조금만 더! ${q.mc?'힌트를 보고 다시 골라 봐요.':'실행 결과를 보고 어디가 이상한지 찾아봐요.'}</p>${q.mc?'':runView(q,a)+`<div class="want"><h3>이렇게 나와야 해요</h3>${chatLog(q,run(q,q.ans).log)}</div>`}`);break;
   case'submit':{const n=EXAMS[st.set].qs.filter((x,i)=>!filled(x,st.ans[i])).length;if(n&&!t.dataset.sure){t.dataset.sure=1;t.textContent='그래도 낼래요';toast(`아직 ${n}문제가 비어 있어요. 그래도 내려면 한 번 더 눌러요.`);break}go({view:'result',done:true});break}
   case'finish':case'result':go({view:'result',done:true});break}
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.chip!==undefined){e.preventDefault();e.target.click()}});
-document.addEventListener('change',e=>{const d=e.target.dataset;if(d.p){at(d.p)[d.k]=e.target.value.trim();out='';save();draw()}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.p){at(d.p)[d.k]=e.target.value.trim();out='';save();redraw()}});
+let held=false,late=false;const redraw=()=>{if(held){late=true;return}setTimeout(draw,30)};
+document.addEventListener('pointerdown',()=>{held=true},true);for(const k of['pointerup','pointercancel'])document.addEventListener(k,()=>{held=false;if(late){late=false;setTimeout(draw,30)}},true);
 // 끌어다 놓기
 let drag=null,dragged=false;
 document.addEventListener('pointerdown',e=>{dragged=false;const c=e.target.closest('[data-chip]');if(c&&e.button===0)drag={i:+c.dataset.chip,x:e.clientX,y:e.clientY,c,g:null}});

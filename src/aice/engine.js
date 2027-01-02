@@ -1,3 +1,4 @@
+const NUM='①②③④⑤⑥';
 // ===== 블록 만들기 도우미 =====
 const S=s=>({t:'str',s}),N=n=>({t:'num',n}),G=n=>({t:'get',n}),V=x=>typeof x==='string'?S(x):typeof x==='number'?N(x):x;
 const say=(x,lang='한국어')=>({t:'say',lang,x:V(x)}),set=(n,x)=>({t:'set',n,x:V(x)}),stt=()=>({t:'stt',lang:'한국어'});
@@ -6,11 +7,14 @@ const look=(d,k)=>({t:'look',d,k:V(k)}),NUL={t:'nul'},has=(l,x)=>({t:'has',l,x:V
 const join=(a,b)=>({t:'join',a:V(a),b:V(b)}),inc=(a,b)=>({t:'inc',a:V(a),b:V(b)}),api=(k,r)=>({t:'api',k,r:V(r)}),tr=(from,x,to)=>({t:'tr',from,x:V(x),to});
 const alertB=x=>({t:'alert',x:V(x)}),img=()=>({t:'img'}),icls=m=>({t:'icls',m}),ires=m=>({t:'ires',m}),tcls=(m,x)=>({t:'tcls',m,x:V(x)}),tres=m=>({t:'tres',m});
 const wake=(...b)=>({t:'wake',b}),IF=(c,a,e)=>({t:'if',c,a,e}),IF3=(c,a,c2,a2,e)=>({t:'if',c,a,c2,a2,e}),WH=(c,b)=>({t:'while',c,b}),RE=(n,b)=>({t:'rep',n:V(n),b});
+const sel=()=>({t:'sel',o:'코디니'}),move=x=>({t:'move',x:V(x)}),chat=x=>({t:'chat',x:V(x)}),ANY=s=>({t:'str',s,any:1});
 const B=id=>({t:'?',id,sh:'v'}),BS=id=>({t:'?',id,sh:'s'});
 
 // ===== 블록 모양 (글자 / {d:펼침목록} / {v:값 자리} / {i:직접 쓰는 칸}) =====
-const LANG=['한국어','영어','일본어','중국어'];
+// 언어·정보 이름은 진짜 코디니와 같게. 음성은 ‘영어(미국)’, 번역은 ‘영어’
+const LANG=['한국어','영어','일본어','중국어간체'],VOICE=['한국어','일본어','영어(미국)','영어(영국)','중국어간체'],LN=l=>l.replace(/\(.*\)|간체/g,'');
 const SPEC={
+ sel:['alert','s','오브젝트 선택',{d:'o'}], move:['move','s','이동방향으로',{v:'x'},'만큼 이동'], chat:['alert','s','채팅창에',{v:'x'},'전송'],
  say:['tts','s','음성합성(TTS)',{d:'lang'},{v:'x'}], set:['var','s',{d:'n'},'를',{v:'x'},'로 설정'], get:['var','v',{d:'n'}],
  str:['str','v','“',{i:'s'},'”'], num:['num','v',{i:'n'}], stt:['stt','v','음성 인식(STT)',{d:'lang'}],
  cmp:['cmp','v',{v:'a'},{d:'op'},{v:'b'}], math:['num','v',{v:'a'},{d:'op'},{v:'b'}], mod:['num','v',{v:'a'},'÷',{v:'b'},'의 나머지'], tonum:['num','v',{v:'x'},'을(를) 숫자로 변환'],
@@ -22,9 +26,10 @@ const SPEC={
  tcls:['cls','s',{d:'m'},'모델로',{v:'x'},'텍스트 분류하기'], tres:['cls','v',{d:'m'},'모델의 텍스트 분류 결과']};
 const NOLIST='목록없음',NOSET='국가도시',NOMODEL='모델없음';
 function opts(t,k,q){
- if(k==='lang'||k==='from'||k==='to')return LANG;
+ if(k==='lang')return VOICE;if(k==='from'||k==='to')return LANG;
  if(k==='n')return q.vars||[]; if(k==='l')return[NOLIST,...Object.keys(q.lists||{})]; if(k==='d')return[NOSET,...Object.keys(q.sets||{})];
- if(k==='m')return[NOMODEL,...Object.keys(q.models||{})]; if(k==='k')return['기온','습도','하늘'];
+ if(k==='m')return[NOMODEL,...Object.keys(q.models||{})]; if(k==='k')return['기온','강수확률','습도','하늘','낮최고기온'];
+ if(k==='o')return['코디니'];
  if(k==='op')return t==='cmp'?['=','≠','<','≤','>','≥']:['+','-','×','÷'];
  return[];
 }
@@ -40,11 +45,12 @@ function run(q,fills){
   if(!n)fail('블록 안에 빈 구멍이 남아 있어요.');
   if(++steps>20000)fail('프로그램이 멈추지 않아요! 반복이 끝나는 조건을 살펴보세요.');
   switch(n.t){
-   case'?':if(!fills[n.id])fail('빈칸 '+'①②③④'[n.id-1]+'이 아직 비어 있어요.');return ev(fills[n.id]);
+   case'?':if(!fills[n.id])fail('빈칸 '+NUM[n.id-1]+'이 아직 비어 있어요.');return ev(fills[n.id]);
    case'str':return String(n.s); case'num':return num(n.n); case'get':return n.n in vars?vars[n.n]:'';
    case'stt':if(n.lang!=='한국어')fail('우리말로 말하니까 음성 인식은 ‘한국어’로 들어야 해요.');if(cur===null)return'';log.push({w:'me',x:cur});return cur;
    case'cmp':{const a=ev(n.a),b=ev(n.b);if(n.op==='='||n.op==='≠'){const e=(a===null||b===null)?a===b:String(a)===String(b);return n.op==='='?e:!e}
-     const x=num(a),y=num(b);return{'<':x<y,'≤':x<=y,'>':x>y,'≥':x>=y}[n.op]}
+     // 진짜 코디니처럼 글자끼리는 가나다·숫자 모양 차례로 견줌("90" > "120")
+     const tt=typeof a==='string'&&typeof b==='string',x=tt?a:num(a),y=tt?b:num(b);return{'<':x<y,'≤':x<=y,'>':x>y,'≥':x>=y}[n.op]}
    case'math':{const a=ev(n.a),b=ev(n.b);if(n.op==='+')return typeof a==='number'&&typeof b==='number'?a+b:txt(a)+txt(b);const x=num(a),y=num(b);return n.op==='-'?x-y:n.op==='×'?x*y:x/y}
    case'mod':return num(ev(n.a))%num(ev(n.b)); case'tonum':return num(ev(n.x)); case'nul':return null;
    case'look':{if(n.d===NOSET)fail('데이터 세트 이름이 ‘국가도시’로 되어 있어요. ▼를 눌러 이름을 바꿔 주세요.');const k=txt(ev(n.k));return k in q.sets[n.d]?q.sets[n.d][k]:null}
@@ -63,8 +69,9 @@ function run(q,fills){
  function one(n){
   if(++steps>20000)fail('프로그램이 멈추지 않아요! 반복이 끝나는 조건을 살펴보세요.');
   switch(n.t){
-   case'?':if(!fills[n.id])fail('빈칸 '+'①②③④'[n.id-1]+'이 아직 비어 있어요.');return one(fills[n.id]);
-   case'say':log.push({w:'ai',x:txt(ev(n.x)),l:n.lang});return; case'alert':log.push({w:'al',x:txt(ev(n.x))});return;
+   case'?':if(!fills[n.id])fail('빈칸 '+NUM[n.id-1]+'이 아직 비어 있어요.');return one(fills[n.id]);
+   case'say':log.push({w:'ai',x:txt(ev(n.x)),l:LN(n.lang)});return; case'alert':log.push({w:'al',x:txt(ev(n.x))});return;
+   case'sel':return; case'move':log.push({w:'mv',x:num(ev(n.x))});return; case'chat':log.push({w:'ch',x:txt(ev(n.x))});return;
    case'set':vars[n.n]=ev(n.x);return;
    case'wake':for(const i of q.tests){cur=i;pic=null;log.push({w:'me',x:'지니야!'});ex(n.b)}return;
    case'if':if(yes(n.c))ex(n.a);else if(n.c2&&yes(n.c2))ex(n.a2);else ex(n.e);return;
@@ -80,4 +87,5 @@ function run(q,fills){
 }
 // 숫자만 살짝 바꾼 문제(alt)로도 확인해서, 답을 그냥 적어 넣은 것은 통과시키지 않음
 const same1=(q,f)=>{const a=run(q,f),b=run(q,q.ans);return!a.err&&JSON.stringify(a.log)===JSON.stringify(b.log)};
-const same=(q,f)=>same1(q,f)&&(!q.alt||same1({...q,...q.alt},f));
+const same=(q,f)=>(!q.need||JSON.stringify(f).includes('"t":"'+q.need+'"'))&&sameX(q,f);
+const sameX=(q,f)=>q.ok?(r=>!r.err&&q.ok(r.log))(run(q,f)):same1(q,f)&&(!q.alt||same1({...q,...q.alt},f));

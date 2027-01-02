@@ -155,7 +155,7 @@
 
 모의고사 3회, 24문제. 원본은 클로드/aice-future2/src에서 고치고 `check.py`로 점검한 뒤 src/aice/에 복사해요.
 
-준비 수업(`aice2class/`) 10번의 원본은 클로드/aice-lesson/src예요. 같은 방법으로 점검한 뒤 engine.js, data.js, ui.js, lesson.css를 src/aicelesson/에 복사해요.
+준비 수업(`aice2class/`) 10번의 원본은 클로드/aice-lesson/src예요. 같은 방법으로 점검한 뒤 data.js, ui.js, lesson.css를 src/aicelesson/에 복사해요.
 
 ## COS Pro 2급(C++)
 - `cospro/`, `coscheck1`~`coscheck10`: 모의고사 10회(10문제씩: 함수 작성 2, 빈칸 4, 한 줄 고치기 4), 50분. 문제는 `src/cospro/<회>.txt`(형식은 `load.py` 맨 위), 화면은 `page.html`, `play.js`, `cos.css`, 결과표와 그림 저장은 `result.js`, 메뉴 안내는 `about.html`.

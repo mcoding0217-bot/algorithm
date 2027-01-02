@@ -42,7 +42,7 @@ function hot(k,p,f){const g=G_;return g&&(k==='slot'?g.slot===p:k==='del'?g.del=
 const top3=(a,b)=>`<div class="bar">${a}<b>${b}</b><button class="btn line sm" data-a="snd" aria-pressed="${st.snd}">${st.snd?'🔊 소리 켜짐':'🔇 소리 꺼짐'}</button></div>`;
 function home(){const n=L.filter((l,i)=>st.fin[i]).length,nx=L.findIndex((l,i)=>!st.fin[i]);
  return`<section class="hero"><div>${robo('wave')}</div><div><h1>에이스 퓨처 2급<br>준비 수업</h1><p>코디니가 처음이어도 괜찮아요. 로로와 함께 하나씩 눌러 봐요!</p><button class="btn big" data-l="${nx<0?0:nx}">${n?nx<0?'처음부터 다시 보기':(nx+1)+'번째 수업 이어서 하기':'첫 번째 수업 시작하기'}</button></div></section>
- <h2 class="sec">수업 10개 <small>스티커 ${n}개 모았어요</small></h2>
+ <h2 class="sec">수업 10개 <small>스티커 ${n}개 모았어요</small>${Object.keys(st.ok).length||n?'<button class="btn line sm" data-a="wipe">↺ 처음부터 다시 시작하기</button>':''}</h2>
  <ol class="path">${L.map((l,i)=>`<li><button class="les" style="--c:${l.c}" data-l="${i}"><span class="em">${l.e}</span><span><b>${i+1}. ${l.n}</b><small>${l.big}</small></span>${st.fin[i]?'<i class="stk" aria-label="스티커 받음">⭐</i>':''}</button></li>`).join('')}</ol>
  <section class="how"><h2>다 배웠나요?</h2><p>이제 모의고사에 도전해요. 여기서 끼운 블록이 그대로 나와요!</p><a class="btn green" href="${MOCK}">모의고사 풀러 가기</a></section>
  <p class="note">에이스(AICE) 퓨처 2급 시험 범위에 맞춰 새로 만든 연습이에요. 날씨와 AI 모델은 연습용으로 미리 만든 값이고, 진짜 코디니에서는 직접 만들어요.</p>`}
@@ -70,16 +70,16 @@ function info(q){let h='';const T=(c,b)=>h+=`<table><caption>${c}</caption>${b}<
 const tmpl=(t,q)=>{const n=cl(PAL[t][2]);if('n'in n&&(t==='set'||t==='get'))n.n=(q.vars||[])[0]||'';return n};
 const avail=(d,q)=>Object.keys(PAL).filter(t=>PAL[t][0]===d&&PAL[t][1]<=q.l&&!((t==='set'||t==='get')&&!q.vars)&&!(/^(icls|ires)$/.test(t)&&q.make!=='img')&&!(/^(tcls|tres)$/.test(t)&&q.make!=='txt')&&!(/^(item|len|has)$/.test(t)&&!q.lists)&&!(t==='look'&&!q.sets)&&!(t==='api'&&!q.api)&&!(t==='tr'&&!q.dict));
 function mission(){const q=Q(),f=F(),i=mi(),on=!i||help,g=G_=on&&!playing&&!(out&&out.ok)?guide(q,f):null,done=st.ok[mk()],lst=open?avail(open,q):[];
- const h=`<section class="mis"><div class="goal"><div><h2><span class="kind">${i?'미션 '+i:'따라 하기'}</span> ${q.t}</h2><p>${q.go}</p></div>${info(q)}</div>
+ const h=`<section class="mis"><div class="goal"><div><h2><span class="kind">${i?'미션 '+i:'따라 하기'}</span> ${q.t}</h2><p>${q.go}</p>${!q.tests?'':q.make==='img'?'<p class="who">▶ 를 누르면 사진을 컴퓨터가 대신 넣어 봐요.</p>':`<p class="who">▶ 를 누르면 컴퓨터가 대신 ${q.tests.map(x=>`“${x}”`).join(', ')} 하고 말해 봐요.</p>`}</div>${info(q)}</div>
  ${g?`<div class="guide">${robo('sm')}<p aria-live="polite">${g.h}</p></div>`:out&&out.ok?'':`<div class="guide soft">${robo('sm')}<p>${playing?'움직이고 있어요. 잘 봐요!':q.tip||'스스로 해 봐요!'}</p>${i&&!playing?'<button class="btn line sm" data-a="help">도와줘요!</button>':''}</div>`}
  <div class="lab"><div class="left"><div class="stage" id="stage">${robo('act'+(q.rocket?' rocket':''))}<div class="mark">${'<i></i>'.repeat(5)}</div></div><div class="run"><button class="btn ${g&&g.run?'hot':''}" data-a="run">▶ 실행하기</button>${playing?'<button class="btn line" data-a="stop">■ 멈추기</button>':''}</div><div class="chat" id="chat" aria-live="polite">${out&&out.html||'<p class="em0">여기에 로로의 말이 나와요.</p>'}</div></div>
  <div class="right"><div class="drawers" role="group" aria-label="블록 서랍">${DRAW.map(d=>{const a=avail(d[0],q).length;return`<button data-d="${d[0]}" class="${open===d[0]?'on ':''}${g&&g.draw===d[0]?'hot':''}" ${a?'':'disabled'} style="--c:${d[2]}"><i>${d[1]}</i>${d[0]}</button>`}).join('')}</div>
  <div class="bench"><div class="tray">${lst.length?lst.map(t=>`<div class="chip${pick===t?' on':''}${g&&g.chip===t?' hot':''}" data-chip="${t}" role="button" tabindex="0">${blk(tmpl(t,q),'',q,{},0)}</div>`).join(''):'<p class="em0">서랍을 누르면 블록이 나와요.</p>'}</div>
  <div class="work"><div class="sc">${prog(q,f,1)}</div><button class="btn line sm" data-a="clear">모두 빼기</button></div></div></div></div>
- <div id="end">${out&&out.end||''}${done&&!(out&&out.ok)?'<div class="acts end"><span>이미 성공한 미션이에요 ⭐</span><button class="btn" data-a="nx">다음으로</button></div>':''}</div></section>`;G_=null;return h}
+ <div id="end">${out&&out.end||''}${done&&!(out&&out.ok)?'<div class="acts end"><span>이미 성공한 미션이에요 ⭐</span><button class="btn code" data-a="real">🖥️ 실제 코디니에서 해 보기</button><button class="btn" data-a="nx">다음으로</button></div><div id="realbox"></div>':''}</div></section>`;G_=null;return h}
 function quiz(l){const a=st.qz[st.l]||(st.qz[st.l]={}),all=l.quiz.every((q,i)=>a[i]===q[2]);
  return`<section class="learn"><h2>깜짝 퀴즈!</h2><p class="sub">틀려도 괜찮아요. 다시 고르면 돼요.</p>${l.quiz.map((q,i)=>`<article class="qz"><h3>${i+1}. ${q[0]}</h3><div>${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${a[i]===j?(j===q[2]?'ok':'no'):''}">${o}</button>`).join('')}</div>${a[i]!=null?`<p class="${a[i]===q[2]?'yes':'nope'}">${a[i]===q[2]?'딩동댕! '+q[3]:'조금만 더 생각해 봐요.'}</p>`:''}</article>`).join('')}<div class="acts mid"><button class="btn green" data-a="nx" ${all?'':'disabled'}>${all?'다음으로':'모두 맞히면 열려요'}</button></div></section>`}
-function real(l){return`<section class="learn"><h2>진짜 코디니에서 해 봐요</h2><p class="sub">선생님과 함께 컴퓨터로 해 보는 시간이에요.</p><ol class="todo">${l.real.map(x=>`<li>${x}</li>`).join('')}</ol><div class="acts mid"><a class="btn line" href="https://aicodiny.com/" target="_blank" rel="noopener">코디니 열기</a><button class="btn green" data-a="fin">${st.fin[st.l]?'수업 마치기':'스티커 받기 ⭐'}</button></div></section>`}
+function real(l){return`<section class="learn"><h2>진짜 코디니에서 해 봐요</h2><p class="sub">선생님과 함께 컴퓨터로 해 보는 시간이에요.</p><ol class="todo">${l.real.map(x=>`<li>${x}</li>`).join('')}</ol><div class="acts mid"><a class="btn line" href="https://aicodiny.com/codex" target="_blank" rel="noopener">코디니 열기</a><button class="btn green" data-a="fin">${st.fin[st.l]?'수업 마치기':'스티커 받기 ⭐'}</button></div></section>`}
 function fin(l){const nx=L[st.l+1];return`<section class="learn finz"><div class="bigst" style="--c:${l.c}">${l.e}<i>⭐</i></div><h2>${st.l+1}번째 수업을 마쳤어요!</h2><p class="sub">“${l.n}” 스티커를 받았어요.</p><div class="acts mid"><button class="btn line" data-a="home">처음 화면</button>${nx?`<button class="btn green" data-l="${st.l+1}">다음 수업: ${nx.n}</button>`:`<a class="btn green" href="${MOCK}">모의고사에 도전하기</a>`}</div></section>`}
 function draw(){const l=les(),y=scrollY;let h;
  if(st.view==='home')h=home();else if(st.view==='fin')h=top3('<button class="btn line sm" data-a="home">처음으로</button>',l.n)+fin(l);
@@ -91,6 +91,7 @@ const SP=/[?&]fast/.test(location.search)?0:1,wait=ms=>new Promise(r=>setTimeout
 function speak(t,lang,me){return new Promise(r=>{const ms=Math.min(6000,700+t.length*170);if(!st.snd||!SP||!window.speechSynthesis)return setTimeout(r,ms*.8*SP);
  const u=new SpeechSynthesisUtterance(t);u.lang=LC[lang]||'ko-KR';u.pitch=me?1:1.35;u.onend=u.onerror=()=>r();speechSynthesis.speak(u);setTimeout(r,ms+1500)})}
 function stopPlay(){playing=0;try{speechSynthesis.cancel()}catch(e){}}
+const chatWant=log=>`<div class="chat want">${log.slice(0,14).map(l=>`<p class="${l.w==='mv'?'sys':l.w==='ch'?'ai':l.w==='pic'?'me':l.w}">${l.w==='mv'?'앞으로 '+l.x+'만큼 이동':esc(l.x)}</p>`).join('')}</div>`;
 async function play(q,f,mine){stopPlay();const id=playing=Math.random(),r=run(mine?{...q,tests:[mine]}:q,f);out=null;pick=slot=null;draw();const ch=$('#chat'),sg=$('#stage');ch.innerHTML='';let x=0;
  const add=(c,h)=>{ch.insertAdjacentHTML('beforeend',`<p class="${c}">${h}</p>`);ch.scrollTop=1e6};
  for(const l of r.log.slice(0,60)){if(playing!==id)return;const a=sg.querySelector('.act');
@@ -102,14 +103,15 @@ async function play(q,f,mine){stopPlay();const id=playing=Math.random(),r=run(mi
  if(r.err)add('er',r.err);
  if(mine){end=out_ok(q)}
  else if(good){st.ok[mk()]=1;save();end=out_ok(q)}
- else{const w=q.ok?null:run(q,q.ans);end=`<div class="msg no">${r.err?'아직 다 안 됐어요. 괜찮아요, 천천히 해요!':'거의 다 왔어요! 이렇게 나와야 해요.'}</div>${w&&!r.err?`<div class="chat want">${w.log.slice(0,14).map(l=>`<p class="${l.w==='mv'?'sys':l.w==='ch'?'ai':l.w==='pic'?'me':l.w}">${l.w==='mv'?'앞으로 '+l.x+'만큼 이동':esc(l.x)}</p>`).join('')}</div>`:''}`}
+ else{const w=q.ok?null:run(q,q.ans);end=`<div class="msg no">${r.err?'아직 다 안 됐어요. 괜찮아요, 천천히 해요!':'거의 다 왔어요! 이렇게 나와야 해요.'}</div>${w&&!r.err?chatWant(w.log):''}`}
  out={ok:good||!!mine,html:ch.innerHTML,end};const X=a=>a;draw();const a=$('#stage .act');a.style.transition='none';a.style.setProperty('--x',Math.max(-60,Math.min(300,x))/300);if(good)a.classList.add('joy');
  if(SP)$('#end').scrollIntoView({block:'nearest',behavior:'smooth'})}
-const out_ok=q=>`<div class="msg ok">성공! 정말 잘했어요! ⭐</div><p class="why">${q.ex}</p>${q.me?`<form class="mine" data-mine><label>내가 하고 싶은 말도 해 볼까요?<input name="t" maxlength="30" placeholder="${/점수/.test(q.vars[0])?'예: 77':'여기에 써요'}"></label><button class="btn line">말하기</button></form>`:''}<div class="acts end"><button class="btn green" data-a="nx">다음으로</button></div>`;
+const out_ok=q=>`<div class="msg ok">성공! 정말 잘했어요! ⭐</div><p class="why">${q.ex}</p>${q.me?`<form class="mine" data-mine><label>내가 하고 싶은 말도 해 볼까요?<input name="t" maxlength="30" placeholder="${/점수/.test(q.vars[0])?'예: 77':'여기에 써요'}"></label><button class="btn line">말하기</button></form>`:''}<div class="acts end"><button class="btn code" data-a="real">🖥️ 실제 코디니에서 해 보기</button><button class="btn green" data-a="nx">다음으로</button></div><div id="realbox"></div>`;
 // ===== 블록 끼우기 =====
 const at=p=>{p=p.split('/');let o=F()[p[0].slice(1)];for(const k of p.slice(1))o=o[k];return o},shape=t=>SPEC[t][1];
 function put(path,n){const p=path.split('/');if(p.length===1){if(n)F()[p[0].slice(1)]=n;else delete F()[p[0].slice(1)]}else at(p.slice(0,-1).join('/'))[p.at(-1)]=n}
 function place(path,t){const b=$(`[data-slot="${path}"]`);if(!b)return;if(b.dataset.sh!==shape(t)){toast(shape(t)==='s'?'이 블록은 한 줄을 차지하는 블록이에요. 줄이 비어 있는 빈칸에 넣어요.':'이 자리에는 한 줄짜리 블록(말하기, 설정, 이동)이 들어가요.');return}
+ if(shape(t)==='v'){const m=fitAt(Q(),F(),path,t);if(m){toast(m);return}}
  put(path,tmpl(t,Q()));pick=slot=null;out=null;$('#toast').className='';save();draw()}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',3200)}
 document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-chip],[data-slot]');if(!t||t.closest('form'))return;const d=t.dataset;
@@ -123,7 +125,9 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-c
  if(d.tr!==undefined){st.tr[st.l][d.tr]=+d.k;save();draw();return}
  if(d.z){if(sp>=SPOT.length)return;if(d.z===SPOT[sp][0]){spm='맞아요! '+SPOT[sp][1]+'! '+SPOT[sp][2];sp++}else spm='!거기는 아니에요. 다시 찾아봐요.';draw();return}
  switch(d.a){
-  case'home':go({view:'home'});break;case'cn':card++;draw();break;case'cb':card--;draw();break;
+  case'home':go({view:'home'});break;
+  case'wipe':if(!t.dataset.sure){t.dataset.sure=1;t.textContent='네, 모두 지울래요';t.classList.add('ask');toast('스티커와 만든 것이 모두 지워져요. 괜찮으면 한 번 더 눌러요.');break}$('#toast').className='';Object.assign(st,{l:0,s:0,ans:{},ok:{},fin:{},qz:{},tr:{}});sp=0;spm='';go({view:'home'});break;
+  case'real':{const b=$('#realbox');b.innerHTML=b.innerHTML?'':realPanel(Q(),x=>x,chatWant);if(b.innerHTML)b.scrollIntoView({block:'start',behavior:'smooth'});break}case'cn':card++;draw();break;case'cb':card--;draw();break;
   case'nx':go({s:Math.min(st.s+1,steps(les()).length-1)});break;case'fin':st.fin[st.l]=1;go({view:'fin'});break;
   case'snd':st.snd=!st.snd;if(!st.snd)try{speechSynthesis.cancel()}catch(e){}save();if(playing){t.textContent=st.snd?'🔊 소리 켜짐':'🔇 소리 꺼짐'}else draw();break;
   case'help':help=true;draw();break;case'run':play(Q(),F());break;case'stop':stopPlay();out=null;draw();break;
@@ -135,7 +139,9 @@ document.addEventListener('submit',e=>{e.preventDefault();const v=e.target.t.val
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.chip){e.preventDefault();e.target.click()}});
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.p){const n=at(d.p);n[d.k]=e.target.tagName==='SELECT'?e.target.value:n.t==='num'?e.target.value.trim():e.target.value;out=null;save();
  // 바로 다른 단추를 누른 경우에도 그 누름이 사라지지 않게 잠깐 뒤에 다시 그림
- setTimeout(()=>{if(!playing&&mi()>=0&&!document.querySelector('.ghost'))draw()},120)}});
+ redraw()}});
+let held=false,late=false;const later=()=>setTimeout(()=>{if(!playing&&mi()>=0&&!document.querySelector('.ghost'))draw()},30),redraw=()=>{if(held)late=true;else later()};
+document.addEventListener('pointerdown',()=>{held=true},true);for(const k of['pointerup','pointercancel'])document.addEventListener(k,()=>{held=false;if(late){late=false;later()}},true);
 // 끌어다 놓기
 let drag=null,dragged=false;
 document.addEventListener('pointerdown',e=>{dragged=false;const c=e.target.closest('[data-chip]');if(c&&e.button===0&&!playing)drag={t:c.dataset.chip,x:e.clientX,y:e.clientY,c,g:null}});
