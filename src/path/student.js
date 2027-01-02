@@ -2,14 +2,18 @@ let S=EMPTY(),me=null,ticket=tab.get("lp-ticket")||local.get("lp-ticket"),view="
 // 아직 서버에 안 보낸 일은 기기에 적어 두었다가 이어서 보낸다
 const qkey=()=>"lp-q-"+me.uid,queue=()=>{try{return JSON.parse(local.get(qkey()))||[]}catch{return[]}},setQueue=q=>local.set(qkey(),q.length?JSON.stringify(q):null);
 const apply=(d,q)=>{for(const e of q)e.k==="lang"?(d.lang!==e.id&&d.start!=="teacher"&&(d.start=""),d.lang=e.id):e.k==="start"?(d.start=e.id,d.done=Object.fromEntries([...e.ids.map(x=>[x,2]),...Object.entries(d.done).filter(x=>x[1]===1)])):e.on?d[e.k][e.id]=1:delete d[e.k][e.id];return d};
-function put(k,id,on=true,ids){const e=ids?{k,id,ids}:{k,id,on};apply(S,[e]);setQueue([...queue(),e]);send()}
+function put(k,id,on=true,ids){const e=ids?{k,id,ids}:{k,id,on};e.n=Math.random().toString(36).slice(2);apply(S,[e]);setQueue([...queue(),e]);send()}
 async function send(){if(sending||!me)return;sending=true;const was=offline;
   try{while(me&&queue().length){const q=queue().slice(0,200),r=await rpc("lp_me",{ticket,ev:q});if(r.error){leave(r.error==="login"?"시간이 오래 지났어요. 다시 로그인해 주세요.":"");break}
-    setQueue(queue().slice(q.length));S=apply({...EMPTY(),...r.data},queue())}offline=false}catch{offline=true}
+    const done=new Set(q.map(e=>e.n));setQueue(queue().filter(e=>!done.has(e.n)));S=apply({...EMPTY(),...r.data},queue())}offline=false}catch{offline=true}
   sending=false;if(was!==offline)draw()}
 addEventListener("online",send);setInterval(()=>offline&&send(),15000);
-function leave(m=""){tab.set("lp-ticket",null);local.set("lp-ticket",null);me=ticket=null;S=EMPTY();view="today";look=lvl=last=null;msg=m;bad=!!m;form="login";draw()}
-function enter(r){me={uid:r.uid,nick:r.nick};S=apply({...EMPTY(),...r.data},queue());if(queue().length)send()}
+// 로그인한 탭이 열려 있으면 새 탭에서 다시 로그인하지 않도록 입장표를 넘겨받는다
+const BC="BroadcastChannel"in window?new BroadcastChannel("lp-ticket"):null;
+BC&&BC.addEventListener("message",e=>{if(e.data==="ask"&&ticket&&me)BC.postMessage({ticket})});
+const fromTab=()=>new Promise(r=>{if(!BC)return r(null);const k=setTimeout(r,400,null);BC.addEventListener("message",e=>{if(e.data.ticket){clearTimeout(k);r(e.data.ticket)}});BC.postMessage("ask")});
+function leave(m=""){pass(0);tab.set("lp-ticket",null);local.set("lp-ticket",null);me=ticket=null;S=EMPTY();view="today";look=lvl=last=null;msg=m;bad=!!m;form="login";draw()}
+function enter(r){pass(1,local.get("lp-ticket")?30:0);me={uid:r.uid,nick:r.nick};S=apply({...EMPTY(),...r.data},queue());if(queue().length)send()}
 function prob(p,keep){const[a,n,t,u,own]=P[p];return`<li class="p"><span><b class="${a==="백준"?"B":"J"}">${a} ${n}</b><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>${own?` <small><a href="${SITE+own}/" target="_blank" rel="noopener">풀이 보기</a></small>`:""}</span>${keep&&!S.solved[p]?`<button data-keep="${p}" aria-pressed="${!!S.keep[p]}">${S.keep[p]?"✔ 담았어요":"문제모음에 담기"}</button>`:""}<button data-solve="${p}" aria-pressed="${!!S.solved[p]}">${S.solved[p]?"✔ 풀었어요":"풀었어요"}</button></li>`}
 const go=(k,t)=>`<a class="go" href="${SITE+k}/" target="_blank" rel="noopener">${esc(t)}</a>`,boxN=()=>count(boxOf(S));
 function today(){
@@ -72,6 +76,9 @@ document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target
   try{const r=f.id==="join"?await rpc("lp_join",{uid:v.uid,nick:v.nick,pass:v.pass}):await rpc("lp_login",{uid:v.uid,pass:v.pass});
     if(r.error)return say(ERR[r.error]||NET);
     msg="";bad=false;if(f.id==="join")form="sent";else{ticket=r.token;(v.stay?local:tab).set("lp-ticket",ticket);enter(r)}draw();scrollTo(0,0)}catch{say(NET)}});
-(async()=>{if(!LP.url||!ticket)return draw();$("main").innerHTML='<section class="card"><p>불러오는 중이에요…</p></section>';
+(async()=>{const need=/[?&]need/.test(location.search);if(need)history.replaceState(null,"",location.pathname);
+  if(LP.url)$("main").innerHTML='<section class="card"><p>불러오는 중이에요…</p></section>';
+  if(LP.url&&!ticket&&(ticket=await fromTab()))tab.set("lp-ticket",ticket);
+  if(!LP.url||!ticket){if(need)msg="회원가입하고 로그인하면 메뉴를 누를 수 있어요.";return draw()}
   try{const r=await rpc("lp_me",{ticket,ev:[]});if(r.error)return leave("다시 로그인해 주세요.");enter(r);draw()}
   catch{$("main").innerHTML=`<section class="card"><p>${NET}</p><button onclick="location.reload()">다시 해 보기</button></section>`}})();

@@ -653,5 +653,7 @@ esc_js = "const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 (R / "jsgame" / "tool.js").write_text(core + f"(()=>{{\nconst IMGS={json.dumps(IMGS)},SNDS={json.dumps(SNDS)};\n" + esc_js + rd("pz/paint.js") + rd("js/easy.js") + rd("js/play.js") + "})();\n", encoding="utf-8", newline="\n")
 (R / "jsgame" / "start.html").write_text(rd("js/start.html"), encoding="utf-8", newline="\n")
 GUARD = '<meta charset="utf-8">' + rd("guard.html").strip()      # 복사 막기. 원본은 클로드/site-guard/guard.html
+# 로그인(나의 학습 길)한 학생만 메뉴와 수업 링크를 누를 수 있다. 표시는 쿠키 lp-in (src/path/core.js의 pass)
+GATE = lambda f: "<script>" + rd("gate.js").strip().replace("{{ROOT}}", "./" if f.parent == R else "../") + "</script>"
 for f in [R / "index.html", *(p for p in R.glob("*/index.html") if p.parent != S)]:
-    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', f.read_text(encoding="utf-8").replace("{{VER}}", VER).replace('<meta charset="utf-8">', GUARD, 1)), encoding="utf-8", newline="\n")
+    f.write_text(re.sub(r'href="((?:\.\.?/)(?:\w+/)?|\w+/)"', rf'href="\1?v={VER}"', f.read_text(encoding="utf-8").replace("{{VER}}", VER).replace('<meta charset="utf-8">', GUARD + GATE(f), 1)), encoding="utf-8", newline="\n")

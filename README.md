@@ -160,6 +160,7 @@
 ## 나의 학습 길
 - `path/`: 학생 화면, `path/teacher.html`: 선생님 화면. 원본은 클로드/나의학습길이에요. 그곳에서 고치고 `py build.py`와 시험(tests/)을 한 뒤 html, js, css 파일을 `src/path/`에 복사해요.
 - 회원과 기록은 Supabase의 `lp_` 표에 있어요. 만드는 SQL은 원본 폴더의 `supabase.sql`이에요. 비밀 키는 어디에도 적지 않아요.
+- 로그인해야 메뉴와 수업 링크가 열려요(`src/gate.js`, 쿠키 `lp-in`). 주소를 직접 넣으면 수업 쪽은 열려요.
 
 ## COS Pro 2급(C++)
 - `cospro/`, `coscheck1`~`coscheck10`: 모의고사 10회(10문제씩: 함수 작성 2, 빈칸 4, 한 줄 고치기 4), 50분. 문제는 `src/cospro/<회>.txt`(형식은 `load.py` 맨 위), 화면은 `page.html`, `play.js`, `cos.css`, 결과표와 그림 저장은 `result.js`, 메뉴 안내는 `about.html`.
