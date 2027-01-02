@@ -31,7 +31,9 @@ const sol=(q,ans)=>`<div class="sol"><h3>정답</h3>${q.mc?`<p class="big">${NUM
 const right=(q,a)=>q.mc?a===q.a:!!a&&same(q,a);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const Q=()=>EXAMS[st.set].qs[st.q];
-const filled=(q,a)=>q.mc?a!=null:Object.keys(q.ans).every(k=>a&&a[k]);
+const hollow=n=>!n||Object.values(n).some(v=>v===null||typeof v==='object'&&hollow(v));
+const filled=(q,a)=>q.mc?a!=null:Object.keys(q.ans).every(k=>a&&!hollow(a[k]));
+const lack=(q,a)=>{if(q.mc)return'먼저 답을 골라 주세요.';const k=Object.keys(q.ans),e=k.filter(i=>!a[i]).map(i=>NUM[i-1]),h=k.filter(i=>a[i]&&hollow(a[i])).map(i=>NUM[i-1]);return e.length?`빨간 빈칸 ${e.join(', ')}번이 아직 비어 있어요.`:`${h.join(', ')}번에 끼운 블록 안에 하얀 구멍이 남아 있어요. 구멍에도 블록을 넣어 주세요.`};
 function go(v){Object.assign(st,v);pick=slot=null;out='';save();draw();scrollTo(0,st.view==='home'?0:$('#app').offsetTop)}
 const busy=()=>st.mode&&!st.done&&st.ans.some((a,i)=>a!=null&&(typeof a==='number'||Object.keys(a).length));
 // 지우기 전에 한 번 더 물어봄. 처음 누르면 글자가 바뀌고 false
@@ -40,7 +42,7 @@ function begin(set,mode){go({view:'test',set,mode,q:0,ans:EXAMS[set].qs.map(q=>q
 // ===== 화면 =====
 function home(){return`<section class="hero"><h1>에이스 퓨처 2급<br>모의고사</h1><p>빈칸에 블록을 끼워 넣고, 진짜로 실행해 봐요!</p>
  <ul class="facts"><li><b>8문제</b>고르기 1 + 블록 7</li><li><b>60분</b>시험 시간</li><li><b>60점</b>이상이면 합격</li></ul></section>
- ${st.view==='home'&&st.ans.length&&!st.done&&st.mode?`<div class="again"><button class="btn wide" data-a="resume">풀던 ${EXAMS[st.set].name} 이어서 하기 <small>(${st.mode==='exam'?'시험':'연습'} ${st.q+1}번)</small></button><button class="btn line" data-a="restart">↺ 처음부터 다시 시작하기</button></div>`:''}
+ ${st.view==='home'&&st.ans.length&&!st.done&&st.mode?`<div class="again"><button class="btn wide" data-a="resume">풀던 ${EXAMS[st.set].name} 이어서 하기 <small>(${st.mode==='exam'?'시험':'연습'} ${st.q+1}번${st.mode==='exam'?', 시간은 계속 가고 있어요':''})</small></button><button class="btn line" data-a="restart">↺ 처음부터 다시 시작하기</button></div>`:''}
  <div class="sets">${EXAMS.map((e,i)=>`<section class="card" style="--c:${e.c}"><h2>${e.name}<small>${e.sub}</small></h2><p>${e.qs.map(q=>q.kind).slice(1).join(', ')}</p><button class="btn" data-a="prac" data-i="${i}">연습하기</button><button class="btn line" data-a="exam" data-i="${i}">시험 보기 (60분)</button></section>`).join('')}</div>
  <section class="how"><h2>이렇게 풀어요</h2><ol><li>아래에 있는 <b>주어진 블록</b>을 눌러요.</li><li>빨간 <b>빈칸</b>을 누르면 쏙 들어가요. 끌어다 놓아도 돼요.</li><li>블록 안의 <b>▼ 이름</b>과 <b>숫자</b>, <b>글자</b>도 알맞게 바꿔요.</li><li><b>실행해 보기</b>로 잘 되는지 확인해요.</li></ol></section>
  <section class="ideas"><h2>시험 전에 꼭 기억할 10가지</h2><div>${IDEAS.map(([t,d,b])=>`<article><h3>${t}</h3><p>${d}</p><div class="sc">${blk(b,'',{},{},0)}</div></article>`).join('')}</div></section>
@@ -57,7 +59,7 @@ function result(){const e=EXAMS[st.set],ok=e.qs.map((q,i)=>right(q,st.ans[i])),s
  return`<section class="hero"><h1>${s}점</h1><p>${s===100?'만점이에요! 정말 대단해요!':s>=60?'합격이에요! 잘했어요!':'60점까지 '+(60-s)+'점 남았어요. 틀린 문제를 다시 보면 꼭 할 수 있어요!'}</p></section>
  <div class="res">${e.qs.map((q,i)=>`<button data-go="${i}" class="${ok[i]?'ok':'no'}"><b>${i+1}</b><span>${q.kind}</span><em>${ok[i]?'○ '+PT[i]+'점':'✕ 다시 보기'}</em></button>`).join('')}</div>
  <div class="acts end"><button class="btn line" data-a="home">처음으로</button><button class="btn" data-a="prac" data-i="${st.set}">${e.name} 연습으로 다시 풀기</button><button class="btn green" data-a="restart">↺ 처음부터 다시 시작하기</button></div>`}
-function draw(){const y=scrollY;$('#app').innerHTML=st.view==='test'?test():st.view==='result'?result():home();scrollTo(0,y);clearInterval(timer);if(st.view==='test'&&st.mode==='exam'&&!st.done){const t=()=>{const s=Math.max(0,Math.ceil((st.end-Date.now())/1000)),c=$('#clock');if(c){c.textContent=`남은 시간 ${s/60|0}분 ${String(s%60).padStart(2,'0')}초`;c.className=s<300?'hurry':''}if(!s)go({view:'result',done:true,q:0})};timer=setInterval(t,1000);t()}}
+function draw(){const y=scrollY;$('#app').innerHTML=st.view==='test'?test():st.view==='result'?result():home();scrollTo(0,y);clearInterval(timer);if(st.view==='test'&&st.mode==='exam'&&!st.done){const t=()=>{const s=Math.max(0,Math.ceil((st.end-Date.now())/1000)),c=$('#clock');if(c){c.textContent=`남은 시간 ${s/60|0}분 ${String(s%60).padStart(2,'0')}초`;c.className=s<300?'hurry':''}if(!s){go({view:'result',done:true,q:0});toast('60분이 다 됐어요! 지금까지 푼 것으로 점수를 매겼어요.')}};timer=setInterval(t,1000);t()}}
 const chatLog=(q,log)=>`<div class="chat">${lines(q,log)}</div>`;
 const lines=(q,log)=>log.slice(0,60).map(l=>`<p class="${l.w}">${l.w==='al'?'<small>알림창</small>':l.l&&l.l!=='한국어'?`<small>${l.l} 음성</small>`:''}${l.w==='pic'?pic(q,l.x):esc(l.w==='me'&&q.pics&&q.pics[l.x]?'':l.x)||'(아무 말도 없어요)'}</p>`).join('');
 function runView(q,a){const r=run(q,a);return`<div class="chat"><h3>실행 결과</h3>${lines(q,r.log)}${r.err?`<p class="er">멈췄어요! ${r.err}</p>`:''}</div>`}
@@ -84,9 +86,9 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-c
   case'run':set_(runView(q,a));break;case'clear':st.ans[st.q]={};out='';pick=slot=null;save();draw();break;
   case'hint':set_(`<div class="hintbox"><h3>힌트</h3><ul>${q.hint.map(h=>`<li>${h}</li>`).join('')}</ul></div>`);break;
   case'sol':set_(sol(q));break;
-  case'check':if(!filled(q,a)){set_(`<p class="msg no">${q.mc?'먼저 답을 골라 주세요.':'아직 빈칸이 남아 있어요.'}</p>`);break}
+  case'check':if(!filled(q,a)){set_(`<p class="msg no">${lack(q,a)}</p>`);break}
    set_(right(q,a)?`<p class="msg ok">딩동댕! 맞았어요!</p>${sol(q)}`:`<p class="msg no">조금만 더! ${q.mc?'힌트를 보고 다시 골라 봐요.':'실행 결과를 보고 어디가 이상한지 찾아봐요.'}</p>${q.mc?'':runView(q,a)+`<div class="want"><h3>이렇게 나와야 해요</h3>${chatLog(q,run(q,q.ans).log)}</div>`}`);break;
-  case'submit':{const n=EXAMS[st.set].qs.filter((x,i)=>!filled(x,st.ans[i])).length;if(n&&!t.dataset.sure){t.dataset.sure=1;t.textContent='그래도 낼래요';toast(`아직 ${n}문제가 비어 있어요. 그래도 내려면 한 번 더 눌러요.`);break}go({view:'result',done:true});break}
+  case'submit':{const n=EXAMS[st.set].qs.filter((x,i)=>!filled(x,st.ans[i])).length;if(n&&!t.dataset.sure){t.dataset.sure=1;t.textContent='그래도 낼래요';toast(`아직 ${n}문제를 다 채우지 않았어요. 그래도 내려면 한 번 더 눌러요.`);break}go({view:'result',done:true});break}
   case'finish':case'result':go({view:'result',done:true});break}
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.chip!==undefined){e.preventDefault();e.target.click()}});
