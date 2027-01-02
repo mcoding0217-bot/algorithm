@@ -2,7 +2,7 @@
 
 알고리즘 문제를 그림으로 설명하는 사이트예요.
 
-위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), 정보올림피아드 1차(`koi/`), 정보올림피아드 2차(`koi2/`), 청소년 IT경시대회(`itc/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), SQL(`sql/`), 정보처리기능사 필기(`ip/`), 정보처리기능사 실기(`ipw/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
+위쪽 메뉴는 C언어(`c/`), C++언어(`cpp/`), 파이썬(`python/`), 파이게임 제로(`pgzero/`), 자바스크립트(`javascript/`), 자바스크립트 게임(`jsgame/`), 자료구조(`data/`), STL(`stl/`), 알고리즘(`method/`), 대회준비반(`contest/`), 알고리즘경시대회(고급)1(`adv1/`), 알고리즘경시대회(고급)2(`adv2/`), 이산수학(`math/`), 컴퓨터 사고력(`think/`), 정보올림피아드 1차(`koi/`), 정보올림피아드 2차(`koi2/`), 청소년 IT경시대회(`itc/`), COS Pro 3급(`cospro3/`), COS Pro 2급(`cospro/`), COS Pro 3급 파이썬(`cospro3py/`), COS Pro 2급 파이썬(`cospro2py/`), SQL(`sql/`), 정보처리기능사 필기(`ip/`), 정보처리기능사 실기(`ipw/`), 대회문제(KOI)(`algo/`, 문제 목록)예요.
 
 - `notepad/` `cnotepad/`: 메모장으로 C++와 C언어를 실행하는 방법(두 쪽의 글이 거의 같으니 함께 고친다)
 - `data/`: 자료구조 메뉴. 그 안에 스택(`stack/`), 큐(`queue/`), 트리(`tree/`), 그래프(`graph/`), 우선순위 큐(`pq/`), 연결 리스트(`linked/`), 정렬(`sort/`), 이진 탐색(`bsearch/`), 맵과 셋(`mapset/`), 확인문제(`datacheck1/`~`datacheck4/`)가 있다
@@ -10,6 +10,9 @@
 - `stl/`: STL 메뉴(C++만). `stlvector/`~`stlalgo/` 10개와 `stlcheck1~3/`. 자료구조와 같은 틀이라 글은 `src/lessons/stl*.html`, 프로그램은 `src/ds/*.txt`(묶음은 `load.py`의 `PAGES`). 파이썬 코드는 화면에 안 나오고 점검할 때만 쓴다
 - `method/`: 알고리즘 메뉴. `brute/ greedy/ backtrack/ divide/ dp/ prefix/ twoptr/`와 `methodcheck1~3/`. 자료구조와 같은 틀
 - `contest/`: 대회준비반 메뉴. `dq/`부터 차례는 `build.py`의 `CONTESTMENU`, 확인문제는 `contestcheck<번호>/`. 자료구조와 같은 틀
+- `adv1/` `adv2/`: 알고리즘경시대회(고급) 메뉴(C++만). 단원은 `adv1u1/`~`adv1u15/`, `adv2u1/`~`adv2u4/`, 문제는 `adv1u1p1/`처럼 단원 뒤에 p번호, 모의고사는 `adv2m1~3/`
+  - 내용은 교재 원고(클로드/contest-textbook)에서 `py src/adv/export.py`로 꺼낸 `src/adv/vol1.json`, `vol2.json`과 그림 `adv1/img`, `adv2/img`. 문제마다 "사용한 알고리즘, 알아채는 방법, 왜, 적용, 정올 번호"는 `src/adv/notes1.txt`, `notes2.txt`에 직접 쓴다
+  - 화면은 `src/adv/load.py`(내용), `page.html`, `adv.css`, `adv.js`. 단원 소개와 미리 보면 좋은 수업은 `load.py`의 `UNITS`. 점검은 `py src/adv/test.py`
 - `math/`: 이산수학 메뉴(코드 없음). 차례는 `build.py`의 `MATHMENU`: 수업 18개(`mathpattern/`~`mathflow/`), 확인문제 `mathcheck1~6/`, 모의고사 `mathcheck7/ 9/ 11/`(영재원 1~3), `mathcheck8/ 10/ 12/`(정보올림피아드 1차 1~3). 모의고사에는 80분 타이머(`src/math/timer.html`, `timer.js`)가 저절로 붙는다
   - 글은 `src/lessons/math*.html`, 놀이(`<이름>play`)와 한 걸음씩 풀이(`solve`)는 `src/math/<이름>.js`, 함께 쓰는 그림 도구는 `src/math/math.js`. 풀이의 `chk`는 답을 따로 세어 보는 점검용 함수이고 `src/sort/page.js`가 답과 비교한다
   - 문제는 `src/checks/math*.txt`. `> v:`는 정답을 계산하는 파이썬 식(`py src/tools/check_math.py`로 점검), `> pic:`은 그림. 기출문제를 베끼지 않고 새로 만든다

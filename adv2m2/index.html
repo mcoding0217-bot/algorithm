@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모의고사 2회 - 알고리즘경시대회(고급)2 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="알고리즘경시대회(고급)2 모의고사 2회. 120분 동안 새 문제 4개를 풀고 힌트와 풀이로 확인해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+h4{margin:16px 0 6px;font-size:17px}
+.chip{display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:99px;background:#fff0b3;font-size:16px}
+.hero.one{grid-template-columns:1fr}.hero h1{font-size:clamp(32px,6.5vw,52px)}
+.pic{margin:14px 0;overflow-x:auto}.pic img{display:block;width:100%;min-width:560px;height:auto;border-radius:14px}
+.tx td,.tx th{white-space:normal}.tx.l td{text-align:left}.tx.l td:first-child{width:42%}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}.ex2.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.ex2 h4{color:var(--sub);margin-top:8px}
+pre.o{background:#fff;border:3px solid #9fbccd;font-weight:700}pre.o i{font-style:normal;color:#b4410e}
+.op{margin:10px 0}.op>div{margin-top:10px;padding:14px 18px;border-radius:14px;background:#f6fafd;border:1px solid var(--line)}.op>div>:last-child{margin-bottom:0}
+.op .btn{text-align:left}.op .btn[aria-expanded=true]{background:#e6edf2}
+.al{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 6px}.al b{font:400 24px/1.3 Jua,"Malgun Gothic",sans-serif;background:var(--cw);color:#fff;border-radius:14px;padding:8px 18px}.al span{font-size:19px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 14px}.vs div{border-radius:16px;padding:14px 18px}.vs p{margin:4px 0}.vs strong{font-size:19px}.vs .bad{background:#ffe9e1}.vs .good{background:#daf3e1}
+.key{border:3px solid #bfe6cb;border-radius:16px;padding:12px 18px;margin:16px 0}.key b:first-child{color:#17703a}.key p{margin:4px 0 0;font-size:19px}
+.st2 ol{margin:8px 0}.st2 li{padding:8px 14px;border-radius:12px}.st2 li.on{background:var(--goal)}.st2 li.no{visibility:hidden}
+.hg{width:auto}.hg th,.hg td{border:1px solid var(--line);padding:8px 12px}.hg th{background:var(--cwbg);color:#0d4d98}.hg td{font-weight:700}
+.hc{min-width:48px;min-height:40px;padding:0 10px;border:2px dashed #e0a800;border-radius:10px;background:#fff7d6;font:inherit;font-weight:700;color:#7a5600;cursor:pointer}.hc.w{min-width:76px;margin:0 4px}.hc:disabled{border:2px solid #9ad0ad;background:#e3f6e9;color:#17703a;cursor:default}
+.rule{background:var(--cwbg);border-radius:16px;padding:14px 18px;margin:18px 0 10px}.rule p{margin:0 0 6px;line-height:2.3}.rule p:first-child{line-height:1.6}
+.bk{white-space:nowrap}.bk b{color:#a32c10;margin-right:2px}.bk input{display:inline-block;width:auto;max-width:72vw;font:700 16px/1.3 Consolas,"D2Coding",monospace;padding:3px 7px;border-radius:8px;background:#fff7d6;user-select:text}.bk.ok input{background:#d6f2df;border-color:#4aa86a}.bk.x input{background:var(--ccwbg);border-color:#d9755b}
+.cb pre code{display:inline-block;min-width:100%}mark{background:var(--goal);color:inherit;border-radius:5px;padding:0 3px}
+.hp{list-style:none;padding:0}.hp b{color:#a32c10}.rs{min-height:1.75em;font-weight:700}
+.go{list-style:none;padding:0;display:grid;gap:10px}.go li{margin:0}.go a{display:block;padding:14px 20px;border-radius:14px;background:var(--cwbg);text-decoration:none;color:var(--ink)}.go a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.go b{color:#0d4d98;margin-right:8px}
+.cds{display:grid;gap:14px}.cds>div{border:2px solid #cfe3fa;border-radius:16px;padding:14px 18px}.cds p{margin:0 0 8px}.cds p code{font-weight:700}.cds .ot{white-space:pre-wrap;margin:0;font-weight:700;color:#17703a}.cds h4{margin:10px 0 2px;color:var(--sub);font-size:15px}
+.wm{border-top:1px solid var(--line);padding:6px 0 14px}.wm pre.o{margin-bottom:8px}
+.pl{list-style:none;padding:0;display:grid;gap:12px}.pl li{margin:0}.pl a{display:grid;gap:2px;padding:16px 20px;border-radius:16px;background:var(--cwbg);color:var(--ink);text-decoration:none}.pl a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.pl b{font:400 22px/1.4 Jua,"Malgun Gothic",sans-serif}.pl span{color:#0d4d98}.pl small{font-size:16px;color:var(--sub)}
+.need{margin:0 0 16px}.need a{display:inline-block;margin:4px 4px 0 0;padding:6px 14px;border-radius:10px;background:#fff;text-decoration:none}
+.sub{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:16px 0}.sub label{display:flex;gap:10px;align-items:center;margin:8px 0 0;cursor:pointer}.sub input{width:24px;height:24px;flex:none;margin:0}h2 small{font-size:18px;color:var(--sub)}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+#tm{position:sticky;top:0;z-index:5;margin:0 0 18px;padding:10px 18px;border-radius:0 0 18px 18px;background:#fff3b8;box-shadow:0 3px 10px #2a5a7a26}#tm .r{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}#tt{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}#tm .sc{margin-left:auto}#tm .g{height:8px;margin-top:8px;border-radius:9px;background:#fff;overflow:hidden}#tb{display:block;height:100%;background:var(--cw)}#tm p{margin:6px 0 0}#tm p:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:640px){.ex2,.ex2.wide,.vs{grid-template-columns:minmax(0,1fr)}.key p,.al span{font-size:18px}.hg th,.hg td{padding:6px 8px}}
+.tx td:last-child b{word-break:keep-all}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=1369167e">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=1369167e">C언어</a><a href="../cpp/?v=1369167e">C++언어</a><a href="../python/?v=1369167e">파이썬</a><a href="../pgzero/?v=1369167e">파이게임 제로</a><a href="../javascript/?v=1369167e">자바스크립트</a><a href="../jsgame/?v=1369167e">자바스크립트 게임</a><a href="../data/?v=1369167e">자료구조</a><a href="../stl/?v=1369167e">STL</a><a href="../method/?v=1369167e">알고리즘</a><a href="../contest/?v=1369167e">대회준비반</a><a href="../adv1/?v=1369167e">알고리즘경시대회(고급)1</a><a href="../adv2/?v=1369167e" aria-current="true">알고리즘경시대회(고급)2</a><a href="../math/?v=1369167e">이산수학</a><a href="../think/?v=1369167e">컴퓨터 사고력</a><a href="../koi/?v=1369167e">정보올림피아드 1차</a><a href="../koi2/?v=1369167e">정보올림피아드 2차</a><a href="../itc/?v=1369167e">청소년 IT경시대회</a><a href="../cospro3/?v=1369167e">COS Pro 3급(C++)</a><a href="../cospro/?v=1369167e">COS Pro 2급(C++)</a><a href="../cospro3py/?v=1369167e">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=1369167e">COS Pro 2급(파이썬)</a><a href="../sql/?v=1369167e">SQL</a><a href="../ip/?v=1369167e">정보처리기능사(필기)</a><a href="../ipw/?v=1369167e">정보처리기능사(실기)</a><a href="../algo/?v=1369167e">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="알고리즘경시대회(고급)2 메뉴"><a href="../adv2start/?v=1369167e">시작하기 전에</a><a href="../adv2u1/?v=1369167e">부분 점수 받기</a><a href="../adv2u2/?v=1369167e">DP 섞기</a><a href="../adv2u3/?v=1369167e">그래프와 트리 섞기</a><a href="../adv2u4/?v=1369167e">자료구조 섞기</a><a href="../adv2m1/?v=1369167e">모의고사 1회</a><a href="../adv2m2/?v=1369167e" aria-current="true">모의고사 2회</a><a href="../adv2m3/?v=1369167e">모의고사 3회</a><a href="../adv2end/?v=1369167e">대회 준비 마무리</a></nav>
+<header class="hero one"><div><span class="chip">시·도, 대학 대회 대비</span><h1>모의고사 2회</h1><p style="margin-top:12px">이번에는 <b>알고리즘 이름</b>을 먼저 떠올려 봐요. 문제마다 어떤 방법인지 종이에 작게 적어요.</p></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 시험 보는 방법</a><a href="#s2">2 돌리는 목걸이</a><a href="#s3">3 무너지는 다리</a><a href="#s4">4 힘든 징검다리</a><a href="#s5">5 바쁜 집배원</a></nav>
+<div id="tm" data-min="120"><div class="r"><span id="tl">시험 시간</span><b id="tt" role="timer">120:00</b><button class="btn" id="tg1" type="button">시작하기</button><button class="btn b" id="tr" type="button" hidden>다시 120분</button><span class="sc">내 점수 <b id="ts">0</b> / 100점</span></div><div class="g"><i id="tb"></i></div><p id="tp" aria-live="polite"></p></div>
+<section id="s1"><h2>1. 시험 보는 방법</h2><ul><li>120분 동안 4문제, 100점 만점이에요. 위쪽의 <b>시작하기</b>를 누르고 혼자 풀어요.</li><li>코드는 Dev-C++ 같은 내 프로그램에서 쓰고, 예제로 확인해요.</li><li>막히면 작은 경우부터 풀어 <b>부분 점수</b>를 받아요.</li><li>시간이 끝나면 풀이를 보고, 맞힌 점수에 표시해요. 총점은 저절로 더해져요.</li></ul><h3>시간은 이렇게 써요</h3><div class="scroll"><table class="tx l"><tr><th>언제</th><th>무엇을 하나요?</th></tr><tr><td>0~10분</td><td>모두 읽고 떠오르는 방법을 적어요.</td></tr><tr><td>10~60분</td><td>쉬운 두 문제를 끝내요.</td></tr><tr><td>60~110분</td><td>남은 두 문제는 <b>부분 점수</b>부터!</td></tr><tr><td>110~120분</td><td>배열 크기와 <code>long long</code>을 확인해요.</td></tr></table></div></section>
+<section id="s2"><h2>2. 돌리는 목걸이 <small>20점</small></h2><p>글자 구슬 N개를 꿴 목걸이 두 개가 있어요. 한 줄로 펴면 A와 B예요.</p><p>A의 <b>맨 앞 구슬을 맨 뒤로</b> 옮기는 것을 한 번 돌리기라고 해요.</p><p>A를 <b>적어도 몇 번</b> 돌려야 B와 똑같아질까요? 아무리 돌려도 안 되면 -1을 말해요.</p><div class="pic"><img src="../adv2/img/d_m21.webp" alt="돌리는 목걸이 문제를 그린 그림" loading="lazy"></div><h3>입력</h3><p>첫 줄에 N (500,000까지)</p><p>둘째 줄에 A, 셋째 줄에 B (영어 작은 글자)</p><h3>출력</h3><p>가장 적게 돌리는 횟수</p><div class="ex2"><div><h4>입력 예 1</h4><pre>6
+abcabd
+abdabc</pre></div><div><h4>출력 예 1</h4><pre>3</pre></div></div><div class="ex2"><div><h4>입력 예 2</h4><pre>3
+aab
+abb</pre></div><div><h4>출력 예 2</h4><pre>-1</pre></div></div><div class="sub"><b>내가 맞힌 점수</b><label><input type="checkbox" data-p="8"> N이 2,000까지 <b>8점</b></label><label><input type="checkbox" data-p="12"> N이 500,000까지 <b>12점</b></label></div><h3>막힐 때만 봐요</h3><div class="op"><button class="btn b sh" type="button" aria-expanded="false">💡 힌트 1</button><div hidden><p>A를 두 번 이어 써 보세요. 돌린 모습이 어디에 있나요?</p></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">💡 힌트 2</button><div hidden><p>긴 글에서 낱말 찾기 = <b>KMP</b></p></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">풀이 보기</button><div hidden><p class="al"><b>KMP</b><span>두 번 이어 쓴 글에서 찾는 방법</span></p><h3>👀 어떻게 알아챌까요?</h3><p>돌리는 목걸이예요. 돌린 모습은 모두 "두 번 이어 쓴 글" 안에 들어 있어요!</p><h3>왜 이렇게 해야 할까요?</h3><div class="vs"><div class="bad"><b>🐢 그냥 풀면</b><p>돌릴 때마다 비교하기</p><strong>50만 × 50만 = 2,500억 번</strong></div><div class="good"><b>🚀 이 방법이면</b><p>이어 쓰고 KMP 한 번</p><strong>약 200만 번</strong></div></div><p>abc를 두 번 쓰면 abcabc예요. 1번 칸부터 세 글자는 bca, 바로 한 번 돌린 모습이에요! 그래서 B가 처음 나오는 자리가 곧 돌린 횟수예요.</p><h3>문제에 이렇게 적용해요</h3><div class="scroll"><table class="tx l"><tr><th>문제에서는</th><th>코드에서는</th></tr><tr><td>A를 돌리기</td><td><code>A + A</code></td></tr><tr><td>B와 똑같아지기</td><td>그 안에서 B를 KMP로 찾기</td></tr><tr><td>적어도 몇 번</td><td>처음 찾은 자리의 번호</td></tr></table></div><p>A를 <b>두 번 이어 쓰면</b> 돌린 모습이 모두 그 안에 들어 있어요. abcabd → abcabdabcabd</p><p>그 안에서 B를 <b>KMP</b>로 찾아요. 처음 나온 자리가 돌린 횟수예요.</p></div></div><div class="op"><button class="btn  sh" type="button" aria-expanded="false">정답 코드 보기</button><div hidden><div class="cb"><pre tabindex="0"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+int main()
+{
+    <span class="c">//빠르게 입력받기</span>
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+    int n;
+    string a, b;
+    cin &gt;&gt; n &gt;&gt; a &gt;&gt; b;
+    <span class="c">//b의 되돌아갈 자리</span>
+    vector&lt;int&gt; f(n, 0);
+    for(int i=1, j=0; i&lt;n; i++)
+    {
+        while(j &gt; 0 &amp;&amp; b[i] != b[j])
+            j = f[j - 1];
+        if(b[i] == b[j])
+            j++;
+        f[i] = j;
+    }
+    <span class="c">//a를 두 번 이어 쓰고 b 찾기</span>
+    string t = a + a;
+    for(int i=0, j=0; i&lt;2*n; i++)
+    {
+        while(j &gt; 0 &amp;&amp; t[i] != b[j])
+            j = f[j - 1];
+        if(t[i] == b[j])
+            j++;
+        if(j == n)
+        {
+            cout &lt;&lt; i - n + 1;
+            return 0;
+        }
+    }
+    cout &lt;&lt; -1;
+    return 0;
+}</code></pre></div><div class="btns"><button class="btn cp" type="button">코드 복사하기</button></div></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">🎯 부분 점수 코드 보기 (돌릴 때마다 비교하기)</button><div hidden><pre tabindex="0"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main()
+{
+    int n;
+    string a, b;
+    cin &gt;&gt; n &gt;&gt; a &gt;&gt; b;
+    for(int k=0; k&lt;n; k++)
+    {
+        bool same = true;
+        for(int i=0; i&lt;n; i++)
+            if(a[(i + k) % n] != b[i])
+            {
+                same = false;
+                break;
+            }
+        if(same)
+        {
+            cout &lt;&lt; k;
+            return 0;
+        }
+    }
+    cout &lt;&lt; -1;
+    return 0;
+}</code></pre></div></div></section>
+<section id="s3"><h2>3. 무너지는 다리 <small>25점</small></h2><p>마을 N개와 다리 M개가 있어요. 다리로 이어진 마을끼리는 서로 오갈 수 있어요.</p><p>오래된 다리가 <b>1번부터 차례로 하나씩</b> 모두 무너져요.</p><p>다리가 하나 무너질 때마다, 서로 오갈 수 있는 마을 무리 중에서 <b>사람이 가장 많은 무리의 사람 수</b>를 구해 주세요.</p><div class="pic"><img src="../adv2/img/d_m22.webp" alt="무너지는 다리 문제를 그린 그림" loading="lazy"></div><h3>입력</h3><p>첫 줄에 N과 M (100,000까지)</p><p>둘째 줄에 마을마다 사람 수 (10,000까지)</p><p>다음 M줄에 다리가 잇는 두 마을 (1번 다리부터)</p><h3>출력</h3><p>M줄에 다리가 무너진 뒤의 답</p><div class="ex2"><div><h4>입력 예</h4><pre>4 4
+5 3 8 2
+1 2
+3 4
+1 3
+2 4</pre></div><div><h4>출력 예</h4><pre>18
+13
+8
+8</pre></div></div><div class="sub"><b>내가 맞힌 점수</b><label><input type="checkbox" data-p="10"> N과 M이 1,000까지 <b>10점</b></label><label><input type="checkbox" data-p="15"> N과 M이 100,000까지 <b>15점</b></label></div><h3>막힐 때만 봐요</h3><div class="op"><button class="btn b sh" type="button" aria-expanded="false">💡 힌트 1</button><div hidden><p>무너지는 차례를 <b>거꾸로</b> 보면 어떤 일이 생기나요?</p></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">💡 힌트 2</button><div hidden><p>합치기는 유니온 파인드! 무리마다 사람 수도 함께 적어요.</p></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">풀이 보기</button><div hidden><p class="al"><b>유니온 파인드와 거꾸로 보기</b><span>나누기를 합치기로 바꾸는 방법</span></p><h3>👀 어떻게 알아챌까요?</h3><p>다리가 하나씩 무너져요. 나누는 일은 어렵지만 시간을 거꾸로 돌리면 합치는 일이 돼요!</p><h3>왜 이렇게 해야 할까요?</h3><div class="vs"><div class="bad"><b>🐢 그냥 풀면</b><p>무너질 때마다 새로 묶기</p><strong>10만 × 20만 = 200억 번</strong></div><div class="good"><b>🚀 이 방법이면</b><p>거꾸로 다리를 하나씩 놓기</p><strong>약 10만 번</strong></div></div><p>유니온 파인드는 합치기만 잘하고 나누기는 못해요. 그래서 모두 무너진 마지막 모습에서 시작해 다리를 다시 놓아요. 합칠 때 가장 큰 무리는 커지기만 하니 답도 쉽게 적어요.</p><h3>문제에 이렇게 적용해요</h3><div class="scroll"><table class="tx l"><tr><th>문제에서는</th><th>코드에서는</th></tr><tr><td>마지막 모습</td><td>다리가 하나도 없고 모두 혼자</td></tr><tr><td>다리를 다시 놓기</td><td>두 무리를 합치고 사람 수 더하기</td></tr><tr><td>대답 차례</td><td>놓기 전에 답을 적고, 거꾸로 보여 주기</td></tr></table></div><p>나누는 것은 어렵지만 <b>합치는 것은 유니온 파인드</b>로 쉬워요. 시간을 거꾸로 돌려요!</p><p>모두 무너진 모습에서 시작해 마지막 다리부터 다시 놓아요. 놓기 <b>전에</b> 답을 적어 둬요.</p></div></div><div class="op"><button class="btn  sh" type="button" aria-expanded="false">정답 코드 보기</button><div hidden><div class="cb"><pre tabindex="0"><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int p[100001], sum[100001], a[100001], b[100001], ans[100001];
+int find(int x)
+{
+    if(p[x] == x)
+        return x;
+    return p[x] = find(p[x]);
+}
+int main()
+{
+    <span class="c">//빠르게 입력받기</span>
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+    int n, m, best = 0;
+    cin &gt;&gt; n &gt;&gt; m;
+    for(int i=1; i&lt;=n; i++)
+    {
+        cin &gt;&gt; sum[i];
+        p[i] = i;
+        best = max(best, sum[i]);
+    }
+    for(int i=1; i&lt;=m; i++)
+        cin &gt;&gt; a[i] &gt;&gt; b[i];
+    <span class="c">//거꾸로 보면 다리가 하나씩 생겨요</span>
+    for(int i=m; i&gt;=1; i--)
+    {
+        ans[i] = best;
+        int x = find(a[i]), y = find(b[i]);
+        if(x != y)
+        {
+            if(sum[x] &lt; sum[y])
+                swap(x, y);
+            p[y] = x;
+            sum[x] += sum[y];
+            best = max(best, sum[x]);
+        }
+    }
+    for(int i=1; i&lt;=m; i++)
+        cout &lt;&lt; ans[i] &lt;&lt; '\n';
+    return 0;
+}</code></pre></div><div class="btns"><button class="btn cp" type="button">코드 복사하기</button></div></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">🎯 부분 점수 코드 보기 (무너질 때마다 새로 묶기)</button><div hidden><pre tabindex="0"><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int p[1001], w[1001], sum[1001], a[1001], b[1001];
+int find(int x)
+{
+    if(p[x] == x)
+        return x;
+    return p[x] = find(p[x]);
+}
+int main()
+{
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for(int i=1; i&lt;=n; i++)
+        cin &gt;&gt; w[i];
+    for(int i=1; i&lt;=m; i++)
+        cin &gt;&gt; a[i] &gt;&gt; b[i];
+    for(int k=1; k&lt;=m; k++)
+    {
+        for(int i=1; i&lt;=n; i++)
+        {
+            p[i] = i;
+            sum[i] = 0;
+        }
+        for(int i=k+1; i&lt;=m; i++)
+            p[find(a[i])] = find(b[i]);
+        int best = 0;
+        for(int i=1; i&lt;=n; i++)
+        {
+            int r = find(i);
+            sum[r] += w[i];
+            best = max(best, sum[r]);
+        }
+        cout &lt;&lt; best &lt;&lt; '\n';
+    }
+    return 0;
+}</code></pre></div></div></section>
+<section id="s4"><h2>4. 힘든 징검다리 <small>25점</small></h2><p>강에 돌 N개가 한 줄로 있어요. 돌마다 밟을 때 <b>드는 힘</b>이 달라요.</p><p>왼쪽 땅에서 시작해 오른쪽 땅까지 가요. 한 번에 <b>1칸부터 K칸까지</b> 앞으로 뛸 수 있어요.</p><p>땅을 밟는 데는 힘이 들지 않아요. 드는 힘의 합을 가장 작게 하면 얼마일까요?</p><div class="pic"><img src="../adv2/img/d_m23.webp" alt="힘든 징검다리 문제를 그린 그림" loading="lazy"></div><h3>입력</h3><p>첫 줄에 돌의 수 N (1,000,000까지)과 K (1부터 N까지)</p><p>둘째 줄에 돌마다 드는 힘 (1부터 1,000,000까지)</p><h3>출력</h3><p>가장 작은 힘의 합</p><div class="ex2"><div><h4>입력 예 1</h4><pre>6 2
+4 1 7 9 2 3</pre></div><div><h4>출력 예 1</h4><pre>10</pre></div></div><div class="ex2"><div><h4>입력 예 2</h4><pre>3 3
+5 5 5</pre></div><div><h4>출력 예 2</h4><pre>5</pre></div></div><div class="sub"><b>내가 맞힌 점수</b><label><input type="checkbox" data-p="10"> N과 K가 3,000까지 <b>10점</b></label><label><input type="checkbox" data-p="15"> N이 1,000,000까지 <b>15점</b></label></div><h3>막힐 때만 봐요</h3><div class="op"><button class="btn b sh" type="button" aria-expanded="false">💡 힌트 1</button><div hidden><p><code>d[i]</code> = i번 돌까지 오는 가장 작은 힘</p></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">💡 힌트 2</button><div hidden><p>앞 K칸 중 가장 작은 값은 <b>덱</b>으로!</p></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">풀이 보기</button><div hidden><p class="al"><b>DP와 덱</b><span>앞 K칸에서 가장 작은 값을 바로 아는 방법</span></p><h3>👀 어떻게 알아챌까요?</h3><p>"앞 K칸 중 가장 작은 값"이 돌마다 필요해요. 이것은 한 칸씩 미는 창문! 덱을 써요.</p><h3>왜 이렇게 해야 할까요?</h3><div class="vs"><div class="bad"><b>🐢 그냥 풀면</b><p>앞 K칸을 모두 보기</p><strong>100만 × 100만 번 (못 해요)</strong></div><div class="good"><b>🚀 이 방법이면</b><p>덱의 맨 앞만 보기</p><strong>많아야 200만 번</strong></div></div><p>DP 식은 쉽지만 가장 작은 값을 찾는 줄이 느려요. 그 줄만 덱으로 바꾸면 돼요. 뒤에 온 값이 더 작으면 앞의 값은 답이 될 수 없으니 버려요.</p><h3>문제에 이렇게 적용해요</h3><div class="scroll"><table class="tx l"><tr><th>문제에서는</th><th>코드에서는</th></tr><tr><td>i번 돌까지 드는 힘</td><td><code>d[i]</code></td></tr><tr><td>1칸부터 K칸까지 뛰기</td><td><code>d[i-K]</code>부터 <code>d[i-1]</code>까지의 창문</td></tr><tr><td>오른쪽 땅</td><td>힘이 0인 N + 1번 돌</td></tr></table></div><p><code>d[i]</code> = i번 돌까지 오는 가장 작은 힘 = <b>바로 앞 K칸의 d 중 가장 작은 것</b> + 이 돌의 힘</p><p>"창문 안의 가장 작은 값"은 <b>덱</b>으로 바로 알 수 있어요. 오른쪽 땅은 힘이 0인 N + 1번 돌이에요.</p></div></div><div class="op"><button class="btn  sh" type="button" aria-expanded="false">정답 코드 보기</button><div hidden><div class="cb"><pre tabindex="0"><code>#include &lt;iostream&gt;
+#include &lt;deque&gt;
+using namespace std;
+long long d[1000002];
+int main()
+{
+    <span class="c">//빠르게 입력받기</span>
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+    int n, k;
+    cin &gt;&gt; n &gt;&gt; k;
+    <span class="c">//값이 커지는 차례로 번호를 담는 덱</span>
+    deque&lt;int&gt; q;
+    q.push_back(0);
+    for(int i=1; i&lt;=n+1; i++)
+    {
+        long long a = 0;
+        if(i &lt;= n)
+            cin &gt;&gt; a;
+        <span class="c">//K칸보다 먼 돌은 버리기</span>
+        while(q.front() &lt; i - k)
+            q.pop_front();
+        d[i] = d[q.front()] + a;
+        while(!q.empty() &amp;&amp; d[q.back()] &gt;= d[i])
+            q.pop_back();
+        q.push_back(i);
+    }
+    cout &lt;&lt; d[n + 1];
+    return 0;
+}</code></pre></div><div class="btns"><button class="btn cp" type="button">코드 복사하기</button></div></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">🎯 부분 점수 코드 보기 (앞 K칸을 모두 보기)</button><div hidden><pre tabindex="0"><code>#include &lt;iostream&gt;
+using namespace std;
+long long d[1000002];
+int main()
+{
+    int n, k;
+    cin &gt;&gt; n &gt;&gt; k;
+    for(int i=1; i&lt;=n+1; i++)
+    {
+        long long a = 0;
+        if(i &lt;= n)
+            cin &gt;&gt; a;
+        d[i] = d[i - 1];
+        for(int j=i-1; j&gt;=0 &amp;&amp; j&gt;=i-k; j--)
+            if(d[j] &lt; d[i])
+                d[i] = d[j];
+        d[i] += a;
+    }
+    cout &lt;&lt; d[n + 1];
+    return 0;
+}</code></pre></div></div></section>
+<section id="s5"><h2>5. 바쁜 집배원 <small>30점</small></h2><p>집 N개가 <b>트리 모양</b> 길로 이어져 있어요. 집배원은 1번 집에서 출발해요.</p><p>편지를 받을 집이 K개 있어요. 어떤 차례로 가도 좋아요.</p><p>마지막 편지를 준 곳에서 <b>일이 끝나요</b>. 1번 집으로 돌아오지 않아도 돼요!</p><p>걷는 거리를 가장 짧게 하면 얼마일까요?</p><div class="pic"><img src="../adv2/img/d_m24.webp" alt="바쁜 집배원 문제를 그린 그림" loading="lazy"></div><h3>입력</h3><p>첫 줄에 N (2부터 100,000까지)과 K (1부터 N까지)</p><p>다음 N − 1줄에 두 집과 길의 길이 (1,000까지)</p><p>마지막 줄에 편지를 받을 집의 번호 K개</p><h3>출력</h3><p>가장 짧은 거리</p><div class="ex2"><div><h4>입력 예 1</h4><pre>6 3
+1 2 4
+1 3 2
+2 4 3
+2 5 1
+3 6 5
+4 5 3</pre></div><div><h4>출력 예 1</h4><pre>13</pre></div></div><div class="ex2"><div><h4>입력 예 2</h4><pre>3 1
+1 2 5
+2 3 1
+1</pre></div><div><h4>출력 예 2</h4><pre>0</pre></div></div><div class="sub"><b>내가 맞힌 점수</b><label><input type="checkbox" data-p="12"> N이 50까지, K가 7까지 <b>12점</b></label><label><input type="checkbox" data-p="18"> N이 100,000까지 <b>18점</b></label></div><h3>막힐 때만 봐요</h3><div class="op"><button class="btn b sh" type="button" aria-expanded="false">💡 힌트 1</button><div hidden><p>먼저 1번으로 돌아온다고 생각해 보세요.</p></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">💡 힌트 2</button><div hidden><p>안 돌아오면 어느 길을 한 번 아낄 수 있나요?</p></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">풀이 보기</button><div hidden><p class="al"><b>트리와 DFS</b><span>꼭 지나는 길만 더하는 방법</span></p><h3>👀 어떻게 알아챌까요?</h3><p>나무에서는 길이 하나뿐이에요. 어떤 차례로 가든 꼭 지나는 길은 정해져 있어요!</p><h3>왜 이렇게 해야 할까요?</h3><div class="vs"><div class="bad"><b>🐢 그냥 풀면</b><p>가는 차례를 모두 해 보기</p><strong>7집이면 5,040가지, 집이 늘면 끝나지 않아요</strong></div><div class="good"><b>🚀 이 방법이면</b><p>길마다 한 번씩만 보기</p><strong>약 10만 번</strong></div></div><p>1번으로 돌아온다면 들어간 길로 꼭 다시 나와요. 그래서 필요한 길을 두 번씩 걸어요. 안 돌아와도 되면 마지막에 나오는 길을 아껴요. 가장 먼 집을 마지막에 가면 가장 많이 아껴요!</p><h3>문제에 이렇게 적용해요</h3><div class="scroll"><table class="tx l"><tr><th>문제에서는</th><th>코드에서는</th></tr><tr><td>꼭 지나는 길</td><td>아래쪽에 편지 집이 있는 길</td></tr><tr><td>돌아올 때의 거리</td><td>그 길의 합 × 2</td></tr><tr><td>돌아오지 않아도 됨</td><td>가장 먼 편지 집까지의 거리를 빼기</td></tr></table></div><p>1번으로 <b>돌아온다면</b> 꼭 지나는 길을 모두 두 번씩 걸어요. (편지 집이 아래에 있는 길만!)</p><p>돌아오지 않으니 <b>마지막 집에서 1번까지의 길</b>을 한 번 아껴요. 가장 먼 집을 마지막에 가요!</p><p>답 = 꼭 지나는 길의 합 × 2 − 가장 먼 편지 집까지의 거리</p></div></div><div class="op"><button class="btn  sh" type="button" aria-expanded="false">정답 코드 보기</button><div hidden><div class="cb"><pre tabindex="0"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+vector&lt;pair&lt;int,int&gt; &gt; g[100001];
+int up[100001], len[100001], dep[100001];
+bool need[100001];
+int main()
+{
+    <span class="c">//빠르게 입력받기</span>
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+    int n, k, a, b, w;
+    cin &gt;&gt; n &gt;&gt; k;
+    for(int i=1; i&lt;n; i++)
+    {
+        cin &gt;&gt; a &gt;&gt; b &gt;&gt; w;
+        g[a].push_back(make_pair(b, w));
+        g[b].push_back(make_pair(a, w));
+    }
+    int far = 0;
+    vector&lt;int&gt; home;
+    while(k--)
+    {
+        cin &gt;&gt; a;
+        home.push_back(a);
+        need[a] = true;
+    }
+    <span class="c">//위에서 아래로 차례 정하기</span>
+    vector&lt;int&gt; o;
+    o.push_back(1);
+    for(int i=0; i&lt;(int)o.size(); i++)
+    {
+        int x = o[i];
+        for(auto e : g[x])
+            if(e.first != up[x])
+            {
+                int y = e.first;
+                up[y] = x;
+                len[y] = e.second;
+                dep[y] = dep[x] + e.second;
+                o.push_back(y);
+            }
+    }
+    for(int x : home)
+        far = max(far, dep[x]);
+    <span class="c">//아래에서 위로: 꼭 지나는 길만 두 번씩</span>
+    int sum = 0;
+    for(int i=n-1; i&gt;=1; i--)
+    {
+        int x = o[i];
+        if(need[x])
+        {
+            sum += len[x] * 2;
+            need[up[x]] = true;
+        }
+    }
+    cout &lt;&lt; sum - far;
+    return 0;
+}</code></pre></div><div class="btns"><button class="btn cp" type="button">코드 복사하기</button></div></div></div><div class="op"><button class="btn b sh" type="button" aria-expanded="false">🎯 부분 점수 코드 보기 (가는 차례를 모두 해 보기)</button><div hidden><pre tabindex="0"><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int d[51][51];
+int main()
+{
+    int n, k, a, b, w;
+    cin &gt;&gt; n &gt;&gt; k;
+    for(int i=1; i&lt;=n; i++)
+        for(int j=1; j&lt;=n; j++)
+            d[i][j] = (i == j) ? 0 : 100000000;
+    for(int i=1; i&lt;n; i++)
+    {
+        cin &gt;&gt; a &gt;&gt; b &gt;&gt; w;
+        d[a][b] = d[b][a] = w;
+    }
+    for(int m=1; m&lt;=n; m++)
+        for(int i=1; i&lt;=n; i++)
+            for(int j=1; j&lt;=n; j++)
+                d[i][j] = min(d[i][j], d[i][m] + d[m][j]);
+    int h[50];
+    for(int i=0; i&lt;k; i++)
+        cin &gt;&gt; h[i];
+    sort(h, h + k);
+    int best = 100000000;
+    do
+    {
+        int x = 1, sum = 0;
+        for(int i=0; i&lt;k; i++)
+        {
+            sum += d[x][h[i]];
+            x = h[i];
+        }
+        best = min(best, sum);
+    }
+    while(next_permutation(h, h + k));
+    cout &lt;&lt; best;
+    return 0;
+}</code></pre></div></div></section>
+<section><h2>다음에 할 것</h2><div class="nx2"><a class="btn" href="../adv2m3/?v=1369167e">모의고사 3회 풀기</a></div></section>
+</div>
+<script>
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+// 누르면 열리고 닫히는 칸
+$$('.sh').forEach(b=>{const t=b.textContent;b.onclick=()=>{const d=b.nextElementSibling;d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden);b.textContent=d.hidden?t:t.replace(/보기/,'닫기').replace(/^(💡 힌트.*)$/,'$1 닫기')}});
+// 표의 ? 칸
+const open=b=>{b.innerHTML=b.dataset.h;b.disabled=true;b.removeAttribute('aria-label')};
+$$('.hc').forEach(b=>b.onclick=()=>open(b));
+$$('.hand .all').forEach(b=>b.onclick=()=>$$('.hc',b.closest('.hand')).forEach(open));
+// 한 걸음씩
+$$('.st2').forEach(s=>{const L=$$('li',s),p=s.querySelector('.pv'),n=s.querySelector('.nx');let i=0;const draw=()=>{L.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('no',k>i)});p.disabled=!i;n.disabled=i===L.length-1};p.onclick=()=>{i--;draw()};n.onclick=()=>{i++;draw()};draw()});
+// 빈칸 코드: 띄어쓰기와 끝의 쌍반점은 따지지 않고, 더하기는 차례가 달라도 맞다
+const norm=s=>{s=s.replace(/\s/g,'').replace(/;+$/,'');if(/\+\+|--/.test(s)||!s.includes('+'))return s;const o=[];let d=0,c='';for(const x of s){if('([{'.includes(x))d++;if(')]}'.includes(x))d--;if(x==='-'&&!d||'*/%<>=&|,?'.includes(x)&&!d)return s;if(x==='+'&&!d){o.push(c);c=''}else c+=x}return[...o,c].sort().join('+')};
+$$('.fill').forEach(f=>{const I=$$('input',f),r=f.querySelector('.rs');
+ const see=i=>{const s=i.closest('.bk'),v=i.value.trim();s.classList.remove('ok','x');if(!v)return 0;const ok=norm(v)===norm(i.dataset.a);s.classList.add(ok?'ok':'x');return+ok};
+ f.querySelector('.ck').onclick=()=>{const n=I.map(see).reduce((a,b)=>a+b,0);r.className='rs '+(n===I.length?'cw':'');r.textContent=n===I.length?'모두 맞았어요! 이제 처음부터 안 보고 써 봐요.':`${I.length}칸 가운데 ${n}칸 맞았어요. 빨간 칸과 빈 칸은 도움말을 보고 다시 생각해 봐요. 다르게 써도 맞을 때가 있으니, 실행해서 확인해도 좋아요.`};
+ f.querySelector('.cl').onclick=()=>{I.forEach(i=>{i.value='';i.closest('.bk').classList.remove('ok','x')});r.textContent='';I[0].focus()};
+ I.forEach((i,k)=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();see(i);if(I[k+1])I[k+1].focus()}})});
+$$('.cp').forEach(b=>b.onclick=async()=>{const t=b.closest('.btns').previousElementSibling.querySelector('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'복사했어요!':'복사가 안 돼요';setTimeout(()=>b.textContent='코드 복사하기',2000)});
+// 모의고사: 타이머와 점수. 끝나는 시각을 적어 두어 새로고침해도 이어진다
+(()=>{const m=document.getElementById('tm');if(!m)return;const $=i=>document.getElementById(i),K=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean).pop(),ALL=m.dataset.min*6e4,C=$$('.sub input');
+ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(K+k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+ let T=get('-time',{st:'ready',left:ALL});const S=get('-score',[]);C.forEach((c,i)=>{c.checked=!!S[i];c.onchange=sum});
+ function sum(){$('ts').textContent=C.reduce((a,c)=>a+(c.checked?+c.dataset.p:0),0);put('-score',C.map(c=>c.checked))}
+ const left=()=>T.st==='run'?Math.max(0,T.end-Date.now()):T.left;
+ function draw(){const t=left(),s=Math.ceil(t/1e3);if(T.st==='run'&&!t){T={st:'over',left:0};put('-time',T)}
+  $('tt').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('tb').style.width=t/ALL*100+'%';$('tl').textContent=T.st==='run'?'남은 시간':T.st==='wait'?'멈춤':'시험 시간';
+  $('tg1').hidden=T.st==='over';$('tg1').textContent=T.st==='run'?'잠깐 멈추기':T.st==='wait'?'이어서 하기':'시작하기';$('tr').hidden=T.st==='ready'||T.st==='run';
+  const say=T.st==='over'?'시간 끝! 풀이를 보고 맞힌 점수에 표시해요.':T.st==='run'&&t<=6e5?'10분도 안 남았어요! 부분 점수부터 챙겨요.':'';if($('tp').textContent!==say)$('tp').textContent=say}
+ $('tg1').onclick=()=>{T=T.st==='run'?{st:'wait',left:left()}:{st:'run',end:Date.now()+T.left};put('-time',T);draw()};
+ $('tr').onclick=()=>{T={st:'ready',left:ALL};put('-time',T);draw()};sum();draw();setInterval(draw,500)})();
+</script></body></html>

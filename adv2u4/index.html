@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><!--guard--><meta name="robots" content="noarchive,noimageindex,noai,noimageai"><meta name="tdm-reservation" content="1"><style>html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],[data-copy],[data-copy] *{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}@media print{html{-webkit-user-select:auto;user-select:auto}}</style><script>(()=>{const el=t=>t&&t.nodeType===3?t.parentElement:t,free=t=>{t=el(t);return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copy]'))},made=t=>t&&t.closest&&(t.closest('video,audio,canvas')||t.tagName==='IMG'&&/^blob:/.test(t.src));const cb=navigator.clipboard;if(cb&&cb.writeText){const w=cb.writeText.bind(cb);cb.writeText=t=>w(t).catch(e=>{document.documentElement.dataset.copy='';throw e})}addEventListener('contextmenu',e=>{if(!free(e.target)&&!made(e.target))e.preventDefault()});for(const n of['copy','cut'])addEventListener(n,e=>{if(!free(e.target)&&!free(document.activeElement))e.preventDefault()});addEventListener('dragstart',e=>{const t=el(e.target);if(t&&/^(IMG|A)$/.test(t.tagName)&&!t.closest('[draggable="true"]'))e.preventDefault()});addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const c=e.code;if(c==='KeyU'||c==='KeyS'||c==='KeyP'||c==='KeyA'&&!free(e.target))e.preventDefault()})})()</script><!--/guard--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자료구조 섞기 - 알고리즘경시대회(고급)2 - 명문코딩컴퓨터학원</title>
+<meta name="description" content="알고리즘경시대회(고급)2 4단원 자료구조 섞기 : 정렬과 트리. 그림과 쉬운 연습으로 배우고 백준 문제까지 풀어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#eaf7ff;--card:#fff;--ink:#1c2b3a;--sub:#4a6072;--line:#cfe3ef;--cw:#1668c7;--cwbg:#dcebff;--ccw:#c93b1c;--ccwbg:#ffe5dc;--goal:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3,.btn,.brand{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:0}
+h2{font-size:28px;line-height:1.3;margin:0 0 12px}
+h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:#0b5cad}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;display:inline-block;padding:6px 0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.menu a{font:400 20px/1.3 Jua,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:11px 22px}
+.menu.sub{gap:8px;margin-top:-8px}.menu.sub a{font-size:17px;padding:9px 14px;border-radius:12px}
+@media(max-width:520px){.menu{gap:6px}.menu a{font-size:18px;padding:12px 12px}.menu.sub{gap:6px}.menu.sub a{font-size:15px;padding:11px 10px}}
+.menu.s3 a{font-size:16px;padding:7px 12px}@media(max-width:520px){.menu.s3 a{padding:9px 10px;font-size:15px}}
+.menu a:hover{background:var(--goal)}.menu .ck{background:#fff0b3}.menu a[aria-current],.menu.sub a[aria-current]{background:var(--cw);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:7px 15px;font-size:16px}
+.toc a:hover{background:var(--goal)}
+section{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0 0 18px;scroll-margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;margin:16px 0 0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.wheel{max-width:330px;margin:0 auto}}
+.wheel svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{font-size:18px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#ffd84d;color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffca1f}.btn:disabled{background:#e6edf2;color:#5d6f7d;cursor:default}
+.lang .btn[aria-pressed=true]{background:var(--cw);color:#fff}
+.btn.b{background:var(--cwbg);color:#0d4d98}.btn.r{background:var(--ccwbg);color:#a32c10}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.cw{color:var(--cw);font-weight:700}.ccw{color:var(--ccw);font-weight:700}
+.note{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:16px;color:var(--sub)}
+td.l,th.l{text-align:left;white-space:normal}
+tr.on td{background:#fff7d6}
+pre{margin:0;background:#f4f8fb;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:16px/1.6 Consolas,"D2Coding",monospace;word-break:normal;overflow-wrap:normal;tab-size:4}
+code{font-family:Consolas,"D2Coding",monospace;background:#eef4f8;border-radius:6px;padding:1px 6px;word-break:normal}
+pre code{background:none;padding:0}
+pre .c{color:#2b7a3d}
+.say{min-height:9.5em}
+.same{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.same b{background:var(--goal);border-radius:12px;padding:6px 14px}
+label{display:block;margin:0 0 10px}
+input{display:block;width:100%;font:inherit;padding:8px 12px;border:2px solid #9fbccd;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#b3261e;font-weight:700}
+li{margin-bottom:8px}ol,ul{padding-left:1.4em;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:26px 0}
+.list a{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:24px;color:var(--ink);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 3px var(--cw)}
+.list h2{margin:0 0 4px}.list p{margin:0;color:var(--sub)}
+@media(max-width:520px){.list a{grid-template-columns:1fr}.list .wheel{max-width:150px;margin:0}}
+
+h4{margin:16px 0 6px;font-size:17px}
+.chip{display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:99px;background:#fff0b3;font-size:16px}
+.hero.one{grid-template-columns:1fr}.hero h1{font-size:clamp(32px,6.5vw,52px)}
+.pic{margin:14px 0;overflow-x:auto}.pic img{display:block;width:100%;min-width:560px;height:auto;border-radius:14px}
+.tx td,.tx th{white-space:normal}.tx.l td{text-align:left}.tx.l td:first-child{width:42%}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}.ex2.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.ex2 h4{color:var(--sub);margin-top:8px}
+pre.o{background:#fff;border:3px solid #9fbccd;font-weight:700}pre.o i{font-style:normal;color:#b4410e}
+.op{margin:10px 0}.op>div{margin-top:10px;padding:14px 18px;border-radius:14px;background:#f6fafd;border:1px solid var(--line)}.op>div>:last-child{margin-bottom:0}
+.op .btn{text-align:left}.op .btn[aria-expanded=true]{background:#e6edf2}
+.al{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 6px}.al b{font:400 24px/1.3 Jua,"Malgun Gothic",sans-serif;background:var(--cw);color:#fff;border-radius:14px;padding:8px 18px}.al span{font-size:19px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 14px}.vs div{border-radius:16px;padding:14px 18px}.vs p{margin:4px 0}.vs strong{font-size:19px}.vs .bad{background:#ffe9e1}.vs .good{background:#daf3e1}
+.key{border:3px solid #bfe6cb;border-radius:16px;padding:12px 18px;margin:16px 0}.key b:first-child{color:#17703a}.key p{margin:4px 0 0;font-size:19px}
+.st2 ol{margin:8px 0}.st2 li{padding:8px 14px;border-radius:12px}.st2 li.on{background:var(--goal)}.st2 li.no{visibility:hidden}
+.hg{width:auto}.hg th,.hg td{border:1px solid var(--line);padding:8px 12px}.hg th{background:var(--cwbg);color:#0d4d98}.hg td{font-weight:700}
+.hc{min-width:48px;min-height:40px;padding:0 10px;border:2px dashed #e0a800;border-radius:10px;background:#fff7d6;font:inherit;font-weight:700;color:#7a5600;cursor:pointer}.hc.w{min-width:76px;margin:0 4px}.hc:disabled{border:2px solid #9ad0ad;background:#e3f6e9;color:#17703a;cursor:default}
+.rule{background:var(--cwbg);border-radius:16px;padding:14px 18px;margin:18px 0 10px}.rule p{margin:0 0 6px;line-height:2.3}.rule p:first-child{line-height:1.6}
+.bk{white-space:nowrap}.bk b{color:#a32c10;margin-right:2px}.bk input{display:inline-block;width:auto;max-width:72vw;font:700 16px/1.3 Consolas,"D2Coding",monospace;padding:3px 7px;border-radius:8px;background:#fff7d6;user-select:text}.bk.ok input{background:#d6f2df;border-color:#4aa86a}.bk.x input{background:var(--ccwbg);border-color:#d9755b}
+.cb pre code{display:inline-block;min-width:100%}mark{background:var(--goal);color:inherit;border-radius:5px;padding:0 3px}
+.hp{list-style:none;padding:0}.hp b{color:#a32c10}.rs{min-height:1.75em;font-weight:700}
+.go{list-style:none;padding:0;display:grid;gap:10px}.go li{margin:0}.go a{display:block;padding:14px 20px;border-radius:14px;background:var(--cwbg);text-decoration:none;color:var(--ink)}.go a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.go b{color:#0d4d98;margin-right:8px}
+.cds{display:grid;gap:14px}.cds>div{border:2px solid #cfe3fa;border-radius:16px;padding:14px 18px}.cds p{margin:0 0 8px}.cds p code{font-weight:700}.cds .ot{white-space:pre-wrap;margin:0;font-weight:700;color:#17703a}.cds h4{margin:10px 0 2px;color:var(--sub);font-size:15px}
+.wm{border-top:1px solid var(--line);padding:6px 0 14px}.wm pre.o{margin-bottom:8px}
+.pl{list-style:none;padding:0;display:grid;gap:12px}.pl li{margin:0}.pl a{display:grid;gap:2px;padding:16px 20px;border-radius:16px;background:var(--cwbg);color:var(--ink);text-decoration:none}.pl a:hover{box-shadow:inset 0 0 0 3px var(--cw)}.pl b{font:400 22px/1.4 Jua,"Malgun Gothic",sans-serif}.pl span{color:#0d4d98}.pl small{font-size:16px;color:var(--sub)}
+.need{margin:0 0 16px}.need a{display:inline-block;margin:4px 4px 0 0;padding:6px 14px;border-radius:10px;background:#fff;text-decoration:none}
+.sub{background:#fff7d6;border-radius:14px;padding:14px 18px;margin:16px 0}.sub label{display:flex;gap:10px;align-items:center;margin:8px 0 0;cursor:pointer}.sub input{width:24px;height:24px;flex:none;margin:0}h2 small{font-size:18px;color:var(--sub)}
+.nx2{display:flex;flex-wrap:wrap;gap:10px}.nx2 a{text-decoration:none;display:inline-flex;align-items:center}
+#tm{position:sticky;top:0;z-index:5;margin:0 0 18px;padding:10px 18px;border-radius:0 0 18px 18px;background:#fff3b8;box-shadow:0 3px 10px #2a5a7a26}#tm .r{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}#tt{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}#tm .sc{margin-left:auto}#tm .g{height:8px;margin-top:8px;border-radius:9px;background:#fff;overflow:hidden}#tb{display:block;height:100%;background:var(--cw)}#tm p{margin:6px 0 0}#tm p:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:640px){.ex2,.ex2.wide,.vs{grid-template-columns:minmax(0,1fr)}.key p,.al span{font-size:18px}.hg th,.hg td{padding:6px 8px}}
+.tx td:last-child b{word-break:keep-all}
+</style></head><body><div class="wrap">
+<a class="brand" href="../?v=1369167e">명문코딩컴퓨터학원 알고리즘 교실</a>
+<nav class="menu" aria-label="메뉴"><a href="../c/?v=1369167e">C언어</a><a href="../cpp/?v=1369167e">C++언어</a><a href="../python/?v=1369167e">파이썬</a><a href="../pgzero/?v=1369167e">파이게임 제로</a><a href="../javascript/?v=1369167e">자바스크립트</a><a href="../jsgame/?v=1369167e">자바스크립트 게임</a><a href="../data/?v=1369167e">자료구조</a><a href="../stl/?v=1369167e">STL</a><a href="../method/?v=1369167e">알고리즘</a><a href="../contest/?v=1369167e">대회준비반</a><a href="../adv1/?v=1369167e">알고리즘경시대회(고급)1</a><a href="../adv2/?v=1369167e" aria-current="true">알고리즘경시대회(고급)2</a><a href="../math/?v=1369167e">이산수학</a><a href="../think/?v=1369167e">컴퓨터 사고력</a><a href="../koi/?v=1369167e">정보올림피아드 1차</a><a href="../koi2/?v=1369167e">정보올림피아드 2차</a><a href="../itc/?v=1369167e">청소년 IT경시대회</a><a href="../cospro3/?v=1369167e">COS Pro 3급(C++)</a><a href="../cospro/?v=1369167e">COS Pro 2급(C++)</a><a href="../cospro3py/?v=1369167e">COS Pro 3급(파이썬)</a><a href="../cospro2py/?v=1369167e">COS Pro 2급(파이썬)</a><a href="../sql/?v=1369167e">SQL</a><a href="../ip/?v=1369167e">정보처리기능사(필기)</a><a href="../ipw/?v=1369167e">정보처리기능사(실기)</a><a href="../algo/?v=1369167e">대회문제(KOI)</a></nav><nav class="menu sub" aria-label="알고리즘경시대회(고급)2 메뉴"><a href="../adv2start/?v=1369167e">시작하기 전에</a><a href="../adv2u1/?v=1369167e">부분 점수 받기</a><a href="../adv2u2/?v=1369167e">DP 섞기</a><a href="../adv2u3/?v=1369167e">그래프와 트리 섞기</a><a href="../adv2u4/?v=1369167e" aria-current="true">자료구조 섞기</a><a href="../adv2m1/?v=1369167e">모의고사 1회</a><a href="../adv2m2/?v=1369167e">모의고사 2회</a><a href="../adv2m3/?v=1369167e">모의고사 3회</a><a href="../adv2end/?v=1369167e">대회 준비 마무리</a></nav><nav class="menu sub s3" aria-label="자료구조 섞기 문제"><a href="../adv2u4/?v=1369167e" aria-current="true">배우기</a><a href="../adv2u4p1/?v=1369167e">1. 달리기</a><a href="../adv2u4p2/?v=1369167e">2. 영화 수집</a><a href="../adv2u4p3/?v=1369167e">3. 데이터 구조</a><a href="../adv2u4p4/?v=1369167e">4. 북서풍</a></nav>
+<header class="hero one"><div><span class="chip">4단원</span><h1>자료구조 섞기</h1><p style="margin-top:12px">줄을 세우면 <b>절반은 풀린 거예요</b>. 나머지 절반은 트리에게 맡겨요.</p></div></header>
+<nav class="toc" aria-label="차례"><a href="#s1">1 먼저 카드 세 장</a><a href="#s2">2 좌표 압축 : 큰 수를 번호로</a><a href="#s3">3 펜윅 트리 : 짧은 세그먼트 트리</a><a href="#s4">4 문제 풀기</a></nav>
+<p class="need">어려우면 먼저 보고 와요: <a href="../compress/?v=1369167e">좌표 압축</a> <a href="../fenwick/?v=1369167e">펜윅 트리</a> <a href="../segtree/?v=1369167e">세그먼트 트리</a></p><section id="s1"><h2>1. 먼저 카드 세 장</h2><p>이 단원에서 가장 중요한 코드예요. 지금은 구경만 하고, 다 배운 다음에 다시 봐요.</p><div class="cds"><div><p><code>lower_bound로 번호 바꾸기</code> 좌표 압축</p><pre tabindex="0"><code>a[i] = lower_bound(b.begin(), b.end(),
+          a[i]) - b.begin() + 1;</code></pre><h4>뜻</h4><p class="ot">큰 수를 1, 2, 3 …
+순서 번호로!</p></div><div><p><code>i &amp; -i</code> 켜진 스위치 중 맨 오른쪽</p><pre tabindex="0"><code>cout &lt;&lt; (6 &amp; -6) &lt;&lt; ' ' &lt;&lt; (8 &amp; -8);</code></pre><h4>결과</h4><p class="ot">2 8</p></div><div><p><code>add(i, v)   sum(i)</code> 펜윅 트리 : 두 줄 함수</p><pre tabindex="0"><code>for(; i &lt;= n; i += i &amp; -i) t[i] += v;
+for(; i &gt; 0; i -= i &amp; -i) s += t[i];</code></pre><h4>뜻</h4><p class="ot">고칠 때는 위로
+더할 때는 아래로</p></div></div></section>
+<section id="s2"><h2>2. 좌표 압축 : 큰 수를 번호로</h2><div class="pic"><img src="../adv2/img/d_comp.webp" alt="좌표 압축 : 큰 수를 번호로 그림" loading="lazy"></div><p>수가 10억까지 나와도 <b>몇 번째로 작은지만</b> 알면 되는 문제가 많아요. 줄 세운 다음 번호로 바꿔요.</p><div class="ex2 wide"><div><h4>예제 코드</h4><pre tabindex="0"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main()
+{
+    int a[5] = {900, 20, 7000, 20, 350};
+    vector&lt;int&gt; b(a, a + 5);
+    sort(b.begin(), b.end());
+    <span class="c">//같은 수는 하나만 남기기</span>
+    <span class="c">//unique가 겹친 수를 뒤로 밀면 erase가 지워요</span>
+    b.erase(unique(b.begin(), b.end()), b.end());
+    for(int i=0; i&lt;5; i++)
+    {
+        auto it = lower_bound(b.begin(), b.end(), a[i]);
+        cout &lt;&lt; it - b.begin() + 1 &lt;&lt; ' ';
+    }
+    return 0;
+}</code></pre></div><div><h4>실행 결과</h4><pre class="o">3 1 4 1 2 </pre></div></div></section>
+<section id="s3"><h2>3. 펜윅 트리 : 짧은 세그먼트 트리</h2><div class="pic"><img src="../adv2/img/d_fen.webp" alt="펜윅 트리 : 짧은 세그먼트 트리 그림" loading="lazy"></div><p><b>한 칸 고치기</b>와 <b>앞에서부터 합</b>만 필요하면 더 짧은 도구가 있어요. 함수가 두 줄이에요!</p><div class="ex2 wide"><div><h4>예제 코드</h4><pre tabindex="0"><code>#include &lt;iostream&gt;
+using namespace std;
+int t[9], n = 8;
+void add(int i, int v)
+{
+    for(; i&lt;=n; i+=i&amp;-i)
+        t[i] += v;
+}
+int sum(int i)
+{
+    int s = 0;
+    for(; i&gt;0; i-=i&amp;-i)
+        s += t[i];
+    return s;
+}
+int main()
+{
+    add(3, 5);
+    add(6, 2);
+    cout &lt;&lt; sum(2) &lt;&lt; ' ' &lt;&lt; sum(5) &lt;&lt; ' ' &lt;&lt; sum(8);
+    return 0;
+}</code></pre></div><div><h4>실행 결과</h4><pre class="o">0 5 7</pre></div></div><div class="note"><p><b>i &amp; -i가 뭐예요?</b></p><p>i를 2진수로 쓸 때 <b>맨 오른쪽에 켜진 스위치</b>의 값이에요. 6은 110이니까 2!</p><p>3번 칸을 고치면 3 → 4 → 8번을 고쳐요. 5번까지 더할 때는 5 → 4번을 더해요.</p></div></section>
+<section id="s4"><h2>4. 문제 풀기</h2><p>위에서부터 차례대로 풀어요. 문제를 누르면 <b>힌트 → 알고리즘 → 이유 → 적용 → 빈칸 코드 → 정답</b> 순서로 볼 수 있어요.</p><ul class="pl"><li><a href="../adv2u4p1/?v=1369167e"><b>1. 달리기</b><span>백준 2517 · ★★☆</span><small>선수 N명이 한 줄로 달리고 있어요. 앞사람부터 실력을 알려 줘요.</small></a></li><li><a href="../adv2u4p2/?v=1369167e"><b>2. 영화 수집</b><span>백준 3653 · ★★☆</span><small>영화 DVD가 위에서부터 1번, 2번, …, n번 순서로 쌓여 있어요.</small></a></li><li><a href="../adv2u4p3/?v=1369167e"><b>3. 데이터 구조</b><span>백준 12899 · ★★☆</span><small>수를 담는 상자가 있어요. 명령은 두 가지예요.</small></a></li><li><a href="../adv2u4p4/?v=1369167e"><b>4. 북서풍</b><span>백준 5419 · ★★★</span><small>바다에 섬이 n개 있어요. 북서풍이 불어서 배는 동쪽, 남쪽, 그 사이 쪽으로만 갈 수 있어요.</small></a></li></ul></section>
+<section><h2>다음에 할 것</h2><div class="nx2"><a class="btn" href="../adv2u4p1/?v=1369167e">달리기 풀기</a></div></section>
+</div>
+<script>
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+// 누르면 열리고 닫히는 칸
+$$('.sh').forEach(b=>{const t=b.textContent;b.onclick=()=>{const d=b.nextElementSibling;d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden);b.textContent=d.hidden?t:t.replace(/보기/,'닫기').replace(/^(💡 힌트.*)$/,'$1 닫기')}});
+// 표의 ? 칸
+const open=b=>{b.innerHTML=b.dataset.h;b.disabled=true;b.removeAttribute('aria-label')};
+$$('.hc').forEach(b=>b.onclick=()=>open(b));
+$$('.hand .all').forEach(b=>b.onclick=()=>$$('.hc',b.closest('.hand')).forEach(open));
+// 한 걸음씩
+$$('.st2').forEach(s=>{const L=$$('li',s),p=s.querySelector('.pv'),n=s.querySelector('.nx');let i=0;const draw=()=>{L.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('no',k>i)});p.disabled=!i;n.disabled=i===L.length-1};p.onclick=()=>{i--;draw()};n.onclick=()=>{i++;draw()};draw()});
+// 빈칸 코드: 띄어쓰기와 끝의 쌍반점은 따지지 않고, 더하기는 차례가 달라도 맞다
+const norm=s=>{s=s.replace(/\s/g,'').replace(/;+$/,'');if(/\+\+|--/.test(s)||!s.includes('+'))return s;const o=[];let d=0,c='';for(const x of s){if('([{'.includes(x))d++;if(')]}'.includes(x))d--;if(x==='-'&&!d||'*/%<>=&|,?'.includes(x)&&!d)return s;if(x==='+'&&!d){o.push(c);c=''}else c+=x}return[...o,c].sort().join('+')};
+$$('.fill').forEach(f=>{const I=$$('input',f),r=f.querySelector('.rs');
+ const see=i=>{const s=i.closest('.bk'),v=i.value.trim();s.classList.remove('ok','x');if(!v)return 0;const ok=norm(v)===norm(i.dataset.a);s.classList.add(ok?'ok':'x');return+ok};
+ f.querySelector('.ck').onclick=()=>{const n=I.map(see).reduce((a,b)=>a+b,0);r.className='rs '+(n===I.length?'cw':'');r.textContent=n===I.length?'모두 맞았어요! 이제 처음부터 안 보고 써 봐요.':`${I.length}칸 가운데 ${n}칸 맞았어요. 빨간 칸과 빈 칸은 도움말을 보고 다시 생각해 봐요. 다르게 써도 맞을 때가 있으니, 실행해서 확인해도 좋아요.`};
+ f.querySelector('.cl').onclick=()=>{I.forEach(i=>{i.value='';i.closest('.bk').classList.remove('ok','x')});r.textContent='';I[0].focus()};
+ I.forEach((i,k)=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();see(i);if(I[k+1])I[k+1].focus()}})});
+$$('.cp').forEach(b=>b.onclick=async()=>{const t=b.closest('.btns').previousElementSibling.querySelector('code').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'복사했어요!':'복사가 안 돼요';setTimeout(()=>b.textContent='코드 복사하기',2000)});
+// 모의고사: 타이머와 점수. 끝나는 시각을 적어 두어 새로고침해도 이어진다
+(()=>{const m=document.getElementById('tm');if(!m)return;const $=i=>document.getElementById(i),K=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean).pop(),ALL=m.dataset.min*6e4,C=$$('.sub input');
+ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(K+k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+ let T=get('-time',{st:'ready',left:ALL});const S=get('-score',[]);C.forEach((c,i)=>{c.checked=!!S[i];c.onchange=sum});
+ function sum(){$('ts').textContent=C.reduce((a,c)=>a+(c.checked?+c.dataset.p:0),0);put('-score',C.map(c=>c.checked))}
+ const left=()=>T.st==='run'?Math.max(0,T.end-Date.now()):T.left;
+ function draw(){const t=left(),s=Math.ceil(t/1e3);if(T.st==='run'&&!t){T={st:'over',left:0};put('-time',T)}
+  $('tt').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('tb').style.width=t/ALL*100+'%';$('tl').textContent=T.st==='run'?'남은 시간':T.st==='wait'?'멈춤':'시험 시간';
+  $('tg1').hidden=T.st==='over';$('tg1').textContent=T.st==='run'?'잠깐 멈추기':T.st==='wait'?'이어서 하기':'시작하기';$('tr').hidden=T.st==='ready'||T.st==='run';
+  const say=T.st==='over'?'시간 끝! 풀이를 보고 맞힌 점수에 표시해요.':T.st==='run'&&t<=6e5?'10분도 안 남았어요! 부분 점수부터 챙겨요.':'';if($('tp').textContent!==say)$('tp').textContent=say}
+ $('tg1').onclick=()=>{T=T.st==='run'?{st:'wait',left:left()}:{st:'run',end:Date.now()+T.left};put('-time',T);draw()};
+ $('tr').onclick=()=>{T={st:'ready',left:ALL};put('-time',T);draw()};sum();draw();setInterval(draw,500)})();
+</script></body></html>
